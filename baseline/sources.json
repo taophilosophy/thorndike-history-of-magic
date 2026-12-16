@@ -1,0 +1,230 @@
+{
+  "schema": "thorndike-sources/v1",
+  "book": {
+    "title": "A History of Magic and Experimental Science",
+    "author": "Lynn Thorndike",
+    "author_life": "1882-1965",
+    "volumes": 8,
+    "first_publication": "1923-1958"
+  },
+  "retrieved_at": "2026-12-16",
+  "rights_basis": "作者 1965 年逝世；依中华人民共和国著作权法，著作财产权保护期已于 2015 年 12 月 31 日届满，自 2016 年 1 月 1 日起在中华人民共和国境内进入公有领域。",
+  "volumes": [
+    {
+      "volume": 1,
+      "roman": "I",
+      "title_en": "A History of Magic and Experimental Science, Volume I: During the First Thirteen Centuries of Our Era",
+      "title_zh": "第一卷 公元最初十三个世纪（上）",
+      "folder": "Volume_I_The_First_Thirteen_Centuries_of_Our_Era",
+      "edition": "Second printing with corrections, Macmillan, 1929",
+      "edition_verified": true,
+      "printed_pages": "xl + 835",
+      "witness": {
+        "type": "scan-pdf",
+        "source": "Internet Archive / Digital Library of India",
+        "identifier": "in.ernet.dli.2015.166236",
+        "url": "https://archive.org/details/in.ernet.dli.2015.166236",
+        "download_url": "https://archive.org/download/in.ernet.dli.2015.166236/2015.166236.A-History-Of-Magic-And-Experimental-Science-During-The-First-Thirteen-Centuries-Of-Our-Era-Volume-1.pdf",
+        "file": "_sources/vol1_1929_dli.pdf",
+        "sha256": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2",
+        "bytes": 80056227,
+        "pdf_pages": 894
+      },
+      "verification": {
+        "sha256_verified": true,
+        "pages_checked": true,
+        "status": "pending-ex04",
+        "notes": "书名页显示 Second Printing with corrections, Volume I, Macmillan, 1929。"
+      }
+    },
+    {
+      "volume": 2,
+      "roman": "II",
+      "title_en": "A History of Magic and Experimental Science, Volume II: During the First Thirteen Centuries of Our Era",
+      "title_zh": "第二卷 公元最初十三个世纪（下）",
+      "folder": "Volume_II_The_First_Thirteen_Centuries_of_Our_Era",
+      "edition": "Second printing with corrections, Macmillan, 1929",
+      "edition_verified": false,
+      "printed_pages": "vi + 1036",
+      "witness": {
+        "type": "scan-pdf",
+        "source": "Internet Archive / ARLIMA (Google scan)",
+        "identifier": "ahistoryofmagicthorn2ed",
+        "url": "https://archive.org/details/ahistoryofmagicthorn2ed",
+        "download_url": "https://archive.org/download/ahistoryofmagicthorn2ed/ahistoryofmagicthorn2ed.pdf",
+        "file": "_sources/vol2_1929_arlima.pdf",
+        "sha256": "ab28dfb788c737f2fc3619bdd065cdc83d69191471a9f200c62f3b4364ec0d06",
+        "bytes": 592618656,
+        "pdf_pages": 1054
+      },
+      "verification": {
+        "sha256_verified": true,
+        "pages_checked": true,
+        "status": "pending-ex04",
+        "notes": "待 ex-04 核对书名页与版权页。"
+      }
+    },
+    {
+      "volume": 3,
+      "roman": "III",
+      "title_en": "A History of Magic and Experimental Science, Volume III: Fourteenth and Fifteenth Centuries",
+      "title_zh": "第三卷 十四与十五世纪（上）",
+      "folder": "Volume_III_Fourteenth_and_Fifteenth_Centuries",
+      "edition": "First edition, Columbia University Press, 1934",
+      "edition_verified": false,
+      "printed_pages": "xxvi + 827",
+      "witness": {
+        "type": "scan-pdf",
+        "source": "IGNCA / Central Archaeological Library, ASI (Wayback Machine snapshot)",
+        "identifier": "Asi_data/38120.pdf",
+        "archive_acc_no": "38120",
+        "url": "https://web.archive.org/web/20220922061521id_/https://ignca.gov.in/Asi_data/38120.pdf",
+        "file": "_sources/vol3_ignca_38120.pdf",
+        "sha256": "4c14ff7eed92009544a8f51b8acae6a1b0d823dd81a9f851e70493b2515589ed",
+        "bytes": 98237394,
+        "pdf_pages": 860
+      },
+      "verification": {
+        "sha256_verified": true,
+        "pages_checked": true,
+        "status": "pending-ex04",
+        "notes": "扫描件带 Government of India, Department of Archaeology, Central Archaeological Library 馆藏章。"
+      }
+    },
+    {
+      "volume": 4,
+      "roman": "IV",
+      "title_en": "A History of Magic and Experimental Science, Volume IV: Fourteenth and Fifteenth Centuries",
+      "title_zh": "第四卷 十四与十五世纪（下）",
+      "folder": "Volume_IV_Fourteenth_and_Fifteenth_Centuries",
+      "edition": "First edition, Columbia University Press, 1934",
+      "edition_verified": false,
+      "printed_pages": "xviii + 767",
+      "witness": {
+        "type": "scan-pdf",
+        "source": "Internet Archive / Digital Library of India (IGNCA)",
+        "identifier": "in.ernet.dli.2015.530350",
+        "url": "https://archive.org/details/in.ernet.dli.2015.530350",
+        "download_url": "https://archive.org/download/in.ernet.dli.2015.530350/2015.530350.history-of.pdf",
+        "file": "_sources/vol4_dli.pdf",
+        "sha256": "566e6c6d5dcb72b45ad0ecb6b02d6d5a8ab5d2ab346df39ba0eee4214c398015",
+        "bytes": 32647854,
+        "pdf_pages": 794
+      },
+      "verification": {
+        "sha256_verified": true,
+        "pages_checked": true,
+        "status": "pending-ex04",
+        "notes": "扫描件带 Central Archaeological Library 馆藏章。"
+      }
+    },
+    {
+      "volume": 5,
+      "roman": "V",
+      "title_en": "A History of Magic and Experimental Science, Volume V: The Sixteenth Century",
+      "title_zh": "第五卷 十六世纪（上）",
+      "folder": "Volume_V_The_Sixteenth_Century",
+      "edition": "First edition, Columbia University Press, 1941",
+      "edition_verified": false,
+      "printed_pages": "xxii + 695",
+      "witness": {
+        "type": "scan-pdf",
+        "source": "Internet Archive / Digital Library of India (IGNCA)",
+        "identifier": "in.ernet.dli.2015.530351",
+        "url": "https://archive.org/details/in.ernet.dli.2015.530351",
+        "download_url": "https://archive.org/download/in.ernet.dli.2015.530351/2015.530351.history-of.pdf",
+        "file": "_sources/vol5_dli.pdf",
+        "sha256": "f3f3e52dda51f2afb7c47d2e284f5ee3620448cf9b18f8c30680eeb891fa116b",
+        "bytes": 30607359,
+        "pdf_pages": 726
+      },
+      "verification": {
+        "sha256_verified": true,
+        "pages_checked": true,
+        "status": "pending-ex04",
+        "notes": "待 ex-04 核对书名页与版权页。"
+      }
+    },
+    {
+      "volume": 6,
+      "roman": "VI",
+      "title_en": "A History of Magic and Experimental Science, Volume VI: The Sixteenth Century",
+      "title_zh": "第六卷 十六世纪（下）",
+      "folder": "Volume_VI_The_Sixteenth_Century",
+      "edition": "First edition, Columbia University Press, 1941",
+      "edition_verified": false,
+      "printed_pages": "xviii + 766",
+      "witness": {
+        "type": "scan-pdf",
+        "source": "Internet Archive / ARLIMA (Google scan)",
+        "identifier": "ahistoryofmagicthorn6",
+        "url": "https://archive.org/details/ahistoryofmagicthorn6",
+        "download_url": "https://archive.org/download/ahistoryofmagicthorn6/ahistoryofmagicthorn6.pdf",
+        "file": "_sources/vol6_arlima.pdf",
+        "sha256": "eee87ee90fb0479c0c04ba7996ea710886aeceea9185322c022a90f29e0b3e2e",
+        "bytes": 461179545,
+        "pdf_pages": 796
+      },
+      "verification": {
+        "sha256_verified": true,
+        "pages_checked": true,
+        "status": "pending-ex04",
+        "notes": "Google 扫描，University of Michigan 原藏。"
+      }
+    },
+    {
+      "volume": 7,
+      "roman": "VII",
+      "title_en": "A History of Magic and Experimental Science, Volume VII: The Seventeenth Century",
+      "title_zh": "第七卷 十七世纪（上）",
+      "folder": "Volume_VII_The_Seventeenth_Century",
+      "edition": "First edition, Columbia University Press, 1958",
+      "edition_verified": false,
+      "printed_pages": "x + 695",
+      "witness": {
+        "type": "scan-pdf",
+        "source": "IGNCA / Central Archaeological Library, ASI (Wayback Machine snapshot)",
+        "identifier": "Asi_data/38124.pdf",
+        "archive_acc_no": "38124",
+        "url": "https://web.archive.org/web/20221017092417id_/https://ignca.gov.in/Asi_data/38124.pdf",
+        "file": "_sources/vol7_ignca_38124.pdf",
+        "sha256": "94b7a4f60020aae79dd0e9a6aeed8fc17d9cdccbe6029d1bc27baffb4a16164d",
+        "bytes": 100329393,
+        "pdf_pages": 714
+      },
+      "verification": {
+        "sha256_verified": true,
+        "pages_checked": true,
+        "status": "pending-ex04",
+        "notes": "对应 ASI 书目第 38124 号（714 页）。"
+      }
+    },
+    {
+      "volume": 8,
+      "roman": "VIII",
+      "title_en": "A History of Magic and Experimental Science, Volume VIII: The Seventeenth Century",
+      "title_zh": "第八卷 十七世纪（下）",
+      "folder": "Volume_VIII_The_Seventeenth_Century",
+      "edition": "First edition, Columbia University Press, 1958",
+      "edition_verified": false,
+      "printed_pages": "viii + 808",
+      "witness": {
+        "type": "scan-pdf",
+        "source": "IGNCA / Central Archaeological Library, ASI (Wayback Machine snapshot)",
+        "identifier": "Asi_data/38125.pdf",
+        "archive_acc_no": "38125",
+        "url": "https://web.archive.org/web/20220922115324id_/https://ignca.gov.in/Asi_data/38125.pdf",
+        "file": "_sources/vol8_ignca_38125.pdf",
+        "sha256": "df45c9dc6fe19ed56c9c86fb272699c957fca7eb8264a05d4e2743082611e40d",
+        "bytes": 88486294,
+        "pdf_pages": 822
+      },
+      "verification": {
+        "sha256_verified": true,
+        "pages_checked": true,
+        "status": "pending-ex04",
+        "notes": "对应 ASI 书目第 38125 号（822 页）。"
+      }
+    }
+  ]
+}

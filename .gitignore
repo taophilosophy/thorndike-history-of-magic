@@ -179,3 +179,10 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+# local source scans and runtime state (not committed)
+_sources/
+state/
+script/
+.work/
+node_modules/
+target/

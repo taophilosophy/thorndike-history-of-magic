@@ -1,0 +1,21 @@
+# 归属与第三方材料
+
+1. 原著
+   - 书名：A History of Magic and Experimental Science
+   - 作者：Lynn Thorndike（1882—1965）
+   - 出版：New York: Macmillan, 1923；New York: Columbia University Press, 1934—1958
+   - 本项目为简体中文翻译与校勘工程；原书在中华人民共和国境内已进入公有领域，见 `RIGHTS.md`。
+
+2. SEP-CN 项目
+   - 来源：https://github.com/taophilosophy/SEP-CN
+   - 许可：BSD-2-Clause
+   - 本项目沿用其规则库、ADR、任务状态机、术语与审校流程、GitBook 组织方式与 Rust 工具链设计；`rules/` 目录为 SEP-CN 对应内容的复用副本，项目特定覆盖见 `rules/00-book-project.md`。
+
+3. 扫描底本
+   - 各卷图像底本来自 Internet Archive 的 Digital Library of India 扫描件、ARLIMA 上传的 Google 扫描件，以及 IGNCA 中央考古图书馆（Central Archaeological Library, ASI）扫描件（经 Wayback Machine 存档获取）。
+   - 来源、哈希与页数登记于 `baseline/sources.json`；扫描件本身不纳入公开仓库。
+
+4. 工具与依赖
+   - Rust 依赖及其许可见 `Cargo.lock` 与 `deny.toml` 的检查结果。
+
+如发现归属遗漏或错误，请通过仓库 issue 反馈。

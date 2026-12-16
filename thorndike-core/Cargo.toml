@@ -1,0 +1,19 @@
+[package]
+name = "thorndike-core"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "《魔法与实验科学史》翻译项目检查与工具内核"
+
+[[bin]]
+name = "thorndike"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+regex.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+
+[lints]
+workspace = true
