@@ -3,6 +3,7 @@
  "source": "_sources/alt/manifest.json",
  "retrieved_at": "2026-12-16",
  "note": "35 个对校本清单（对账用，不计入底本文本；底本见 baseline/sources.json）。由 _sources/alt/manifest.json 机械转装；文件相对 _sources/。",
+ "copies_expected": 35,
  "copies": [
  {
   "volume": 1,

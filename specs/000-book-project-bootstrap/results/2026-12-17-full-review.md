@@ -9,9 +9,9 @@
 | 编号 | 发现 | 处置（ADR-0127） |
 | ---- | ---- | ---- |
 | F-01 | `.workbuddy` 未在 `junk.rs` 白名单与 `.gitignore`，`check repo`／`cargo test`／覆盖率皆红 | 已修：`junk` 改读 `rules/layout.json` 单一源；`.gitignore` 增运行态例外；测试与覆盖率复绿 |
-| F-02 | 继承 `rules/` 为 SEP-CN 旧快照，缺 ADR-0126，与 SEP-CN HEAD 差异 17 文件 | 已修：再基线至 `86517e62b...`；ADP-0127 记清单 |
+| F-02 | 继承 `rules/` 为 SEP-CN 旧快照，缺 ADR-0126，与 SEP-CN HEAD 差异 17 文件 | 已修：首轮再基线至 `86517e62b...`（ADR-0127）；2026-12-18 二次再基线至 `a1c9a40ac...`（ADR-0128） |
 | F-03 | `00-book-project` 与继承规则在登记册（TBX／Markdown）、目录与工具命令上冲突，缺适配表 | 已修：`00-book-project.md` §8 适配豁免表；采 TBX-Core 单一机器源 |
-| F-04 | `rules/layout.json` 为 SEP-CN 版且缺 `thorndike-core` | 已修：本书版 layout（42 条）；`junk` 单源读取 |
+| F-04 | `rules/layout.json` 为 SEP-CN 版且缺 `thorndike-core` | 已修：本书版 layout（41 条）；`junk` 单源读取 |
 | F-05 | 工具链覆盖缺口（六轴、术语、体例等未实现） | 已列 `specs/060.../tasks.md` T-10–T-27 与优先级；翻译恢复前按任务实施 |
 | F-06 | CI 缺少 markdownlint 门；`rules/05/ci-workflows.md` 仍为 SEP-CN 表 | 已修：CI 增 markdownlint 两步；`05/ci-workflows.md` 重写为本书版；`.markdownlint-cli2.jsonc` 本书化 |
 | F-07 | `pipeline.json`／`naming.json`／`axioms.json`／`standards.json` 为继承表 | 已标 `book_project_note` 继承参照；状态机以 `00-book-project` §5.2 为准 |
@@ -27,14 +27,14 @@
 | ---- | ---- |
 | `cargo fmt --all -- --check` | 0 |
 | `cargo clippy --all-targets --locked -- -D warnings -D unsafe_code` | 0 |
-| `cargo test --locked` | 0（52 单元 + 5 CLI 集成，全过） |
+| `cargo test --locked` | 0（102 单元 + 6 CLI 集成，全过；2026-12-18 定稿复测） |
 | `cargo doc --no-deps --locked` | 0 |
 | `cargo deny check` | 0 |
 | `thorndike check repo` | 0（仅 `E_JUNK` 修复后 ok） |
 | `thorndike check all` | 0（含 8 底本、35 对校本、大小、页锚与台账） |
 | `thorndike termbase check` | 0（0 词条，两 MD 与 TBX 渲染一致） |
-| `cargo llvm-cov` | 行覆盖 91.93%（≥90% 通过；CI 阈值同） |
-| `markdownlint-cli2`（en 只读） | 0 issue（9 文件；修复 01_Introduction 的 MD012 重复空行后）；默认规则面全仓只读仍有存量 MD060 表格式告警（rules/reference、ADR 等继承文档），CI 定为告警级；本地经 `bun run …markdownlint-cli2-bin.mjs` 实跑（`bunx` 包装损坏） |
+| `cargo llvm-cov` | 行覆盖 93.17%（≥90% 通过；CI 阈值同，2026-12-18 定稿复测） |
+| `markdownlint-cli2`（en 只读） | 0 issue（9 文件；修复 01_Introduction 的 MD012 重复空行后）；默认规则面全仓只读为 709 issues／101 files（2026-12-18 基线；含 `specs/060`、TBX 登记册与历史规则债），CI 定为告警级；本地经 `bun run …markdownlint-cli2-bin.mjs` 实跑（`bunx` 包装损坏） |
 
 ## 3 版次核验与底本
 
@@ -42,7 +42,8 @@
 
 ## 4 待续事项（非本轮阻断）
 
-1. `markdownlint` 本机入口修复后须跑通默认规则面与 `en/**/*.md`。
+1. `markdownlint` 默认面仍为告警级，基线 709／101；清理到可接受水平后再考虑升硬门（另立 ADR）。
 2. 六轴工具 Rust 实现（`specs/060.../tasks.md` T-10–T-19）与 `baseline` 词表／样章／逻辑金样本建立（T-22–T-24）。
 3. 翻译恢复后：试金石名单按 `specs/060.../trial.md` 规程选定并获用户裁定。
 4. `rules/05/tools.md` 与 `rules/05/ci-workflows.md` 等文本中历史 SEP-CN 引用按 `00-book-project.md` §8 阅读；如需逐条清理另立 ADR。
+5. 2026-12-18 二次复核：CI YAML 曾无效（三次 0 job）、coverage 落根目录触发 `E_JUNK`，已于 ADR-0128 修复；CI 实际运行待提交推送后观察。

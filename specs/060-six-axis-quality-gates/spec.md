@@ -75,11 +75,13 @@ pending → cleared → ex-04_checked → tr-02_checked → tr-03_checked → tr
 
 ## 5 顺序依赖（五条，不可换位）
 
-1. **q1 引文先于 q2 逻辑**：引文命题不属译者责任，先锁 hash，q2–q6 不得改引文内部（P30）。
+1. **q1 引文先于 q2 逻辑**：引文命题不属译者责任，先锁 hash，q2–q6 不得改引文内部（P30：引文 hash 在 q2–q6 出口守恒；见 `rules/axioms.json`）。
 2. **q2 逻辑先于 q3 语法**：“说什么”先于“说得对不对”。
 3. **q3 语法先于 q4 语域**：ISO 5060 的 Style 以语法可接受为前提。
 4. **q5 计量先于 q6 标点**：量值形态牵动连接号与空格。
 5. **q6 标点先于 rv-09 三校**：`rv-09` 只留结构与交付格式。
+
+> P30／P32 是继承 `rules/axioms.json` 的公理编号：P30＝引文锁定先于语法、引文 hash 在 q2–q6 出口守恒；P32＝q 链重入上限 1（同一件同一轮第二次退回按 rework 登记 Critical）。二者在本书只作判据参照，状态机仍以 `rules/00-book-project.md` §5.2 为准。
 
 ## 6 全量回炉与迁移（本书版）
 
@@ -87,7 +89,7 @@ pending → cleared → ex-04_checked → tr-02_checked → tr-03_checked → tr
 
 * 回退目标态为 `rv-02_checked`（承 ADR-0043 全量回退；steps 留史，不得静默清空）。
 * q 链内发现问题按三层落位：本工序可外科式修者就地修；涉及命题内容者退回 q2；涉及重译或术语者退回 `rv-02_checked`／`tr-02` 并 `changes:` 登记。
-* **q 链重入上限 1**：同一件同一轮第二次退回按返工登记（P32）。
+* **q 链重入上限 1**：同一件同一轮第二次退回按返工登记（P32：同一件同一轮第二次退回按 rework 登记 Critical；见 `rules/axioms.json`）。
 * q1 引文 hash、q5 量值清单 hash 在 q6 出口各核一次，不守恒即硬失败（“六类不得互相侵蚀”）。
 * 禁止以 `clear` 或机械批量替换代替定点修复；回退凭证写入任务 `steps` 与 `evidence`。
 
@@ -101,7 +103,7 @@ pending → cleared → ex-04_checked → tr-02_checked → tr-03_checked → tr
 
 ## 8 数据、工具与承载体（本仓 Rust 路线）
 
-本仓用户全局要求与 `rules/05/rust-engineering.md`、ADR-0102 均要求 Rust 化并禁止 `unsafe`。SEP-CN 的六轴 Python 工具（`cite_audit.py`、`logic_audit.py` 等，本已迁为 SEP-CN 的 Rust `sep qchain`／`sep auduit`）**不复制**到本仓；六轴工具须在 `thorndike-core`（或独立 crate）以 Rust 重写：
+本仓用户全局要求与 `rules/05/rust-engineering.md`、ADR-0102 均要求 Rust 化并禁止 `unsafe`。SEP-CN 的六轴 Python 工具（`cite_audit.py`、`logic_audit.py` 等，本已迁为 SEP-CN 的 Rust `sep qchain`／`sep audit` 各轴子命令）**不复制**到本仓；六轴工具须在 `thorndike-core`（或独立 crate）以 Rust 重写：
 
 | 待建件 | 内容 | 说明 |
 | ---- | ---- | ---- |
@@ -179,7 +181,8 @@ pending → cleared → ex-04_checked → tr-02_checked → tr-03_checked → tr
 7. **原文补齐边界**：`verifiable` 是否只覆盖有通行定本的古典与经典著作，现代外文著作一律按 `unavailable`。
 8. **引文承载形态**：补入原文与英译是否统一方括号 `[…]`，原文是否入脚注。
 9. **术语级括注范围**：全部术语首现括注，还是只对“首现且可能歧义”的术语。
-10. **规则接入**：是否在 `rules/00-book-project.md` §5.2 加六轴判据表路径与试金石指针（规则变更需走 ADR）。
+
+已落地、不再待裁：**规则接入（原第 10 项）**——ADR-0127 第 11 条已在 `rules/00-book-project.md` §5.2 写入六轴判据表路径与试金石指针；ADR-0128 的二次再基线不改变该指针。
 
 ## 14 复刻偏差（摘要，详见 `results/2026-12-17-replication-record.md`）
 
@@ -201,5 +204,5 @@ pending → cleared → ex-04_checked → tr-02_checked → tr-03_checked → tr
 | 试金石制度与记录 | `trial.md` |
 | 复刻来源钉与偏差 | `results/2026-12-17-replication-record.md` |
 | 继承规则引用 | `rules/04-translation-workflow.md` 六轴独立质量工序节；`rules/00-book-project.md` §5.2 |
-| 规则基线 | `rules/standards.json`、`rules/ADR-0079`（继承） |
+| 规则基线 | `rules/standards.json`；`rules/adr/0079-六轴独立质量工序与状态机v3.md`（继承；再基线见 ADR-0127／0128） |
 | SEP-CN 原文件 | SEP-CN commit `86517e62b68b7cd89c7188f86c5111c8e82ea467` 的 `specs/060-six-axis-quality-gates/` |

@@ -6,6 +6,8 @@
 - 单一 owner：本文件是 Rust 工程约束的**唯一正文**；其他文件只引用，不复制条文。预算数值的唯一正文是 ADR-0111 表 1；标准登记的唯一正文是 `rules/standards.json`。
 - 助动词：应／不应＝要求；宜／不宜＝推荐，偏离须留痕；可＝允许。
 
+> **本书适配注（ADR-0128，2026-12-18）**：本文件正文继承自 SEP-CN（HEAD `a1c9a40ac65a0fd3d07a2ecd478a4166c179ea7b`）。本书实际工程为 `thorndike-core/`（二进制 `thorndike`）；正文中的 `sep-core`／`sep` 读作对应物，`sep golden`／`sep clean`／`sep sync` 等未实现子命令按 `rules/00-book-project.md` §8.3 读作待建或不适用。第六条“清理”与第七条“CI 第三方白名单”由 ADR-0128 增补本书口径。
+
 ## 1 结构
 
 **R1.1** `sep-core` 应是根 workspace 成员；根 `Cargo.toml` 统一 `[workspace.dependencies]`、`[workspace.lints]`、`[profile.*]`。
@@ -57,10 +59,10 @@
 
 ## 7 CI 第三方白名单
 
-**R7.1** 白名单只允许三类：格式（markdownlint-cli2／autocorrect／md-padding）、分析（lychee／CodeQL／Sonar／Scorecard）、PDF（weasyprint／mdconv）。每项应在 `rules/05/ci-workflows.md` 注明理由与替代方案。
+**R7.1** 白名单分四类：格式（markdownlint-cli2／autocorrect／md-padding）、分析（lychee／CodeQL／Sonar／Scorecard）、**构建支持（actions/checkout／dtolnay/rust-toolchain／Swatinem/rust-cache／oven-sh/setup-bun，ADR-0128）**、PDF（weasyprint／mdconv）。每项应在 `rules/05/ci-workflows.md` 注明理由与替代方案。
 **R7.2** 白名单外不应出现 `setup-python`、以 `python` 直接调用 `tools/` 下脚本或内联 Python；`create-pdf.yml` 按 2026-12-03 裁定豁免。
-**R7.3** `Auto-Assign` 与 GitHub 平台 action 不占白名单名额，但不应承载门禁判据；`cargo-deny-action` 应改直跑 `cargo deny` 或显式钉版并说明。
-**R7.4** 新增第三方 action 应钉 SHA；分析类只产报告，不阻断，除非另立 ADR。
+**R7.3** `Auto-Assign` 与 GitHub 平台 action 不占白名单名额，但不应承载门禁判据；`cargo-deny-action` 应改直跑 `cargo deny` 或显式钉版并说明。`dependency-review` 的 PR 阻断为 ADR-0128 登记的例外。
+**R7.4** 新增第三方 action 应钉 SHA；分析类只产报告，不阻断，除非另立 ADR（`dependency-review` 的 `fail-on-severity: moderate` 例外见 ADR-0128）。
 - owner：§7；判定器：`rg 'setup-python|python\s+tools/|python3 -c' .github/workflows`、工作流 diff；偏离出口：ADR。
 
 ## 8 脚本分层
@@ -68,7 +70,7 @@
 **R8.1** 脚本分四层：Tier A＝`rules/05/tools.md` 登记的非废弃长期工具；Tier B＝CI 直接调用脚本；Tier C＝`specs/**/bin` 一次性战役脚本；Tier D＝`script/` 本地草稿。
 **R8.2** Tier A＋B 应全部由 `sep` 承担；Tier C 应分类留档，仍被文档调用者升 Tier B；Tier D 不应迁移，按清理策略处置。
 **R8.3** 每件迁移应以 Python 为 oracle 做逐字节／逐字段 parity，过 ≥3 件试金石，补 Rust 单测，删 Python，更新 `rules/05/tools.md` 与 `tool-inventory.json`。
-**R8.4** 目标态 `git ls-files 'tools/*.py'` 应为空；`python -m unittest` 不应作为门禁；`pyproject.toml`／`uv.lock`／`tools/__init__.py` 应退役。
+**R8.4** 目标态 `git ls-files 'tools/*.py'` 应为空；原 `unittest` 子进程门不应作为门禁（已随 ADR-0126 移除，代以 `sep check python-zero`）；`pyproject.toml`／`uv.lock`／`tools/__init__.py` 应退役（前二者已删）。
 - owner：§8；判定器：`git ls-files 'tools/*.py'`、`sep check --list-gates`、`results/tool-inventory.json`；偏离出口：ADR。
 
 ## 9 标准对标

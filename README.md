@@ -22,10 +22,10 @@
 
 ```sh
 cargo test --locked
-cargo run --locked --release -- check repo   # CI 同口径（不含底本 PDF 哈希）
+cargo run --locked --release -- check repo   # CI 仓库门禁（不含底本 PDF 哈希；CI 另跑 termbase／lint）
 cargo run --locked --release -- check all    # 本地全量（需 _sources/ 底本在位）
 ```
 
 参与方式见 [CONTRIBUTING.md](CONTRIBUTING.md)，安全报告见 [SECURITY.md](SECURITY.md)，依赖清单见 [DEPENDENCIES.md](DEPENDENCIES.md)。
 
-翻译与校勘工作正在进行中；尚未完成的条目仅保留标题骨架。
+中文翻译暂停期间，尚未完成的条目仅保留标题骨架；原文转写与治理进度见上文。

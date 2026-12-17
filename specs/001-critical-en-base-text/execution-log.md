@@ -56,3 +56,12 @@
 * `results/lean-check.txt` SHA-256：`3650f4496cb0edec6d4b7d88ee418b86206c260c62720b6841dbd24bafa8c1dd`。
 * `results/a3-checks.txt` SHA-256：`291729aa937c86b4f4c9970c26a227acab5a3b45b4ada5a1d31d215396b120b8`。
 * markdownlint 对 `specs/001-critical-en-base-text/*.md` 共 5 文件复核 0 issue；`check doc-size` ok；`check repo` 仍仅因 `.workbuddy` 的 `E_JUNK` 失败（见上条未决项）。
+
+## 2026-12-18（状态对齐与基准钉更新；不重写旧记录）
+
+* **A3 复绿**：上文 2026-12-17 所记 `.workbuddy` 的 `E_JUNK` 已由 ADR-0127 第 3–4 条修复；2026-12-18 复测 `cargo run --locked --release -- check repo` 输出 `ok`（exit 0）。`results/a3-checks.txt` 保留当时的红记录，不改写。
+* **A4 仍未执行**：43 行副本基线登记未获开工批准，`results/copy-registry.json` 尚未生成；本任务书 A 组不因此视为全完成。
+* **G1 已执行**：卷 II 版权页注记、卷 III–V 后印次（1960 第三印／1959 第三印）、卷 VI–VIII 初印状态已随 000 全量复核（ADR-0127 第 7 条）写入 `baseline/sources.json`；提交 `7d9f52b` 收纳该批底本元数据与台账改动；`baseline/alt-sources.json` 的 35 本对校本登记在更早的提交 `3ab2689`，并经 ADR-0127 第 7 条确认纳入 43 本口径。G2 部分完成：核验表已接入 `baseline/README.md` 与 000 复核报告，001 最终报告（F5）尚未建立。
+* **`7d9f52b` 归属**：该提交同时含本任务书 A1–A3 文件与 000 工程的 `baseline/`、`en/`、`zh/` 改动；后者属 000 的翻译暂停回退、页级／版式台账与底本版次修复，不是本任务书 D-04 的交付。证据：`git show --stat 7d9f52b`、`specs/000-book-project-bootstrap/execution-log.md` §6–§7、`specs/000-book-project-bootstrap/results/2026-12-17-full-review.md` F-09。
+* **基准钉（2026-12-18 核对时刻）**：`HEAD`＝`7d9f52b91b2a1278e31e02c370dec00f345dfba4`；`baseline/sources.json` SHA-256＝`41ab08a82fec10f3b958c1b5ab8f1b211068ab6b56c6b4be900b7c185c23efbd`；`baseline/alt-sources.json` SHA-256＝`ee672b91d9723a3349d24d761d0b1fc559f0a7a689dc2bfb008d9a1f56a88259`；`_sources/alt/manifest.json` SHA-256＝`63ace34de87d9d31ddc3869f907564ce0a12f7ec471e5150fd46bd833aeb7795`；`_sources/alt/manifest.csv` SHA-256＝`8716b5f13e16b04261d7736f8affb4a78e8e2b737991df745d9936496d1dee30`。工作树有未提交规则／文档改动且 `baseline/alt-sources.json` 可能有并发编辑，**开工前须重新钉定**并以新值为准。
+* **未做**：未执行任何页图转写，未写 `en/`、`zh/`、`baseline/transcription/`；未提交、未推送。

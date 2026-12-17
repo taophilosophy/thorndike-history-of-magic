@@ -32,7 +32,7 @@
       },
       "verification": {
         "sha256_verified": true,
-        "pages_checked": true,
+        "page_count_verified": true,
         "status": "pending-ex04",
         "notes": "书名页显示 Second Printing with corrections, Volume I, Macmillan, 1929。"
       }
@@ -59,7 +59,7 @@
       },
       "verification": {
         "sha256_verified": true,
-        "pages_checked": true,
+        "page_count_verified": true,
         "status": "pending-ex04",
         "notes": "版权页已见：Copyright, 1923, By The Macmillan Company … Reprinted with corrections, August, 1929。核验见 _sources/audit/baseline_verification-2026-12-16.md。"
       }
@@ -86,7 +86,7 @@
       },
       "verification": {
         "sha256_verified": true,
-        "pages_checked": true,
+        "page_count_verified": true,
         "status": "pending-ex04",
         "notes": "版权页：Copyright © 1934, Columbia University Press — First printing 1934 / Second printing 1953 / Third printing 1960；底本扫描为 1960 第三印，文字裁定仍以初版初印读法为准（specs/001 D-03）。扫描件带 Government of India, Department of Archaeology, Central Archaeological Library 馆藏章。核验见 _sources/audit/baseline_verification-2026-12-16.md。"
       }
@@ -113,7 +113,7 @@
       },
       "verification": {
         "sha256_verified": true,
-        "pages_checked": true,
+        "page_count_verified": true,
         "status": "pending-ex04",
         "notes": "版权页同卷 III：First printing 1934 / Second printing 1953 / Third printing 1960；底本扫描为 1960 第三印，文字裁定仍以初版初印读法为准（specs/001 D-03）。扫描件带 Central Archaeological Library 馆藏章。核验见 _sources/audit/baseline_verification-2026-12-16.md。"
       }
@@ -140,7 +140,7 @@
       },
       "verification": {
         "sha256_verified": true,
-        "pages_checked": true,
+        "page_count_verified": true,
         "status": "pending-ex04",
         "notes": "版权页：Copyright © 1941, Columbia University Press — First printing 1941 / Second printing 1951 / Third printing 1959；底本扫描为 1959 第三印，文字裁定仍以初版初印读法为准（specs/001 D-03）。核验见 _sources/audit/baseline_verification-2026-12-16.md。"
       }
@@ -167,7 +167,7 @@
       },
       "verification": {
         "sha256_verified": true,
-        "pages_checked": true,
+        "page_count_verified": true,
         "status": "pending-ex04",
         "notes": "版权页：COPYRIGHT 1941 BY COLUMBIA UNIVERSITY PRESS, NEW YORK（无后印记录，初版初印）。Google 扫描，University of Michigan 原藏。核验见 _sources/audit/baseline_verification-2026-12-16.md。"
       }
@@ -194,7 +194,7 @@
       },
       "verification": {
         "sha256_verified": true,
-        "pages_checked": true,
+        "page_count_verified": true,
         "status": "pending-ex04",
         "notes": "版权页：PUBLISHED 1958, COLUMBIA UNIVERSITY PRESS, NEW YORK（无后印记录，初版初印）。对应 ASI 书目第 38124 号（714 页）。核验见 _sources/audit/baseline_verification-2026-12-16.md。"
       }
@@ -221,7 +221,7 @@
       },
       "verification": {
         "sha256_verified": true,
-        "pages_checked": true,
+        "page_count_verified": true,
         "status": "pending-ex04",
         "notes": "版权页：PUBLISHED 1958, COLUMBIA UNIVERSITY PRESS, NEW YORK（无后印记录，初版初印）。对应 ASI 书目第 38125 号（822 页）。核验见 _sources/audit/baseline_verification-2026-12-16.md。"
       }

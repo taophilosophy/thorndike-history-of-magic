@@ -1,6 +1,6 @@
 # 规则目录
 
-> **本书适配注（ADR-0127，2026-12-17）**：本规则库继承自 SEP-CN（BSD-2-Clause，见 `NOTICE`），并于 2026-12-17 按 SEP-CN HEAD `86517e62b68b7cd89c7188f86c5111c8e82ea467` 再基线。本文件及多数继承规则中的 SEP-CN 项目专有路径（`html/`、`zh/mu-lu-s.md`、`zh/<letter>/`、`tools/`、`sep-core/`、`public/` 等）、命令（`sep …`）与规格链接（`specs/NNN-*`，除本仓 `000-book-project-bootstrap`、`001-critical-en-base-text`、`060-six-axis-quality-gates` 外）属 SEP-CN 原项目，本仓未携入，不构成活引用；本书适用映射与豁免以 `rules/00-book-project.md` §8 为准，冲突时以该文件为先。
+> **本书适配注（ADR-0127／ADR-0128，2026-12-18）**：本规则库继承自 SEP-CN（BSD-2-Clause，见 `NOTICE`），并于 2026-12-17 按 SEP-CN `86517e6`、2026-12-18 按 `a1c9a40ac` 二次再基线。本文件及多数继承规则中的 SEP-CN 项目专有路径（`html/`、`zh/mu-lu-s.md`、`zh/<letter>/`、`tools/`、`sep-core/`、`public/` 等）、命令（`sep …`）与规格链接（`specs/NNN-*`，除本仓 `000-book-project-bootstrap`、`001-critical-en-base-text`、`060-six-axis-quality-gates` 外）属 SEP-CN 原项目，本仓未携入，不构成活引用；本书适用映射与豁免以 `rules/00-book-project.md` §8 为准，冲突时以该文件为先。
 
 本目录是本书继承自 SEP-CN（斯坦福哲学百科全书）的规则库存放处（项目覆盖层为 `rules/00-book-project.md`）。任何体例、结构、流程、治理问题，先查这里，并按适配注阅读 SEP-CN 专有条文。
 

@@ -192,3 +192,6 @@ target/
 .workbuddy-ai/
 .zcode/
 .secrets/
+
+# coverage artifacts (local/CI)
+lcov.info

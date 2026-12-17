@@ -6,8 +6,10 @@
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | `clap`（`derive`） | 4.6 | 命令行参数解析与子命令 | MIT OR Apache-2.0 | 手写参数解析（可去依赖但易错、缺 `--help`） | 编译期 proc-macro，release 增量很小 |
 | `regex` | 1.13 | 页锚点、脚注、SUMMARY 链接、边注粗体行匹配 | MIT OR Apache-2.0 | 手写扫描器（维护成本高） | 有限自动机，无回溯；体积约数百 KB |
+| `roxmltree` | 0.21.3 | TBX 术语／人名库的只读、命名空间感知 XML 解析（ADR-0129） | MIT OR Apache-2.0 | 手写 XML 解析器（无法可靠处理命名空间、实体与良构性，且易把坏库判绿） | 纯 Rust、禁止 `unsafe`、默认关闭 DTD／外部实体；仅复用已在树中的 `memchr` |
 | `serde_json` | 1.0 | JSON 信封、`sources.json` 与 JSONL 台账解析 | MIT OR Apache-2.0 | 手写 JSON 解析（风险高，不建议） | 保留默认 BTreeMap 顺序，已移除 `preserve_order`（去掉 `indexmap`） |
-| `sha2` | 0.11 | 底本 PDF SHA-256 流式校验 | MIT OR Apache-2.0 | 系统 `sha256sum`（跨平台不稳、引入外部进程） | 纯 Rust 实现，含 `digest` 生态 |
+| `sha2` | 0.11 | 底本 PDF SHA-256 流式校验；TBX 推荐 `id` 的 `SHA-256(key)` 前缀 | MIT OR Apache-2.0 | 系统 `sha256sum`（跨平台不稳、引入外部进程） | 纯 Rust 实现，含 `digest` 生态 |
+| `unicode-normalization` | 0.1.26 | TBX 渲染排序键的 NFC 折叠（`(NFC 折叠 key, key, id)`；ADR-0129） | (MIT OR Apache-2.0) AND Unicode-3.0 | 仅 ASCII 折叠（不满足本书剖面 NFC 要求，变音符键排序不可复现） | 纯 Rust；传递依赖 `tinyvec`（Zlib OR Apache-2.0 OR MIT） |
 
 ## 供应链约束
 

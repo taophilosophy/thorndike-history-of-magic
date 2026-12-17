@@ -42,6 +42,8 @@
 * 不改 `baseline/sources.json`、`baseline/transcription/` 已有台账与 `en/` 既有文件（本轮；后续批次执行须另行批准）。
 * Lean 证明不涉及原书内容正确性、OCR 准确率统计或历史学命题；只是任务书流程规则的机器检查。
 
+**既有改动归属（2026-12-18 补注）**：提交 `7d9f52b`（2026-12-17 17:34 CST）同时收纳两类产物：①本任务书 A1–A3 的 `specs/001-critical-en-base-text/` 文件与 Lean 证明；②`baseline/README.md`、`baseline/sources.json`、`baseline/transcription/vol1/{pages,layout}.jsonl`、`en/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/01_Introduction.md`（印刷页 8–11 转写）与 `zh/.../01_Introduction.md`（回退为 H1 骨架）。后者属 000 启动工程的翻译暂停回退、页级／版式台账与底本版次修复（见 `specs/000-book-project-bootstrap/execution-log.md` §6–§7、`specs/000-book-project-bootstrap/results/2026-12-17-full-review.md` F-09，后由 ADR-0127 第 7 条确认），**不属**本任务书 D-04 的“本轮交付边界”。证据：`git show --stat 7d9f52b` 及上述日志。
+
 ### 0.5 整体验收判据（任务书全量执行完成时）
 
 | 判据 | 二值条件 |
@@ -58,7 +60,9 @@
 
 ### 1.1 有效扫描本清单（基准钉）
 
-有效副本共 43 个：`baseline/sources.json` 登记的 8 个底本，加上 `_sources/alt/manifest.csv` 的 35 个副本。副本清单与 SHA-256 以既有清单文件为单一事实源，本规格不复制全部哈希；执行前以 `git rev-parse HEAD` 与该两文件哈希钉定基线。
+有效副本共 43 个：`baseline/sources.json` 登记的 8 个底本，加上 `_sources/alt/manifest.json`（同目录 `manifest.csv` 为导出版）的 35 个副本；入库事实源为 `baseline/alt-sources.json`（由 `manifest.json` 机械转装，`check sources` 机检）。副本清单与 SHA-256 以该登记为准，本规格不复制全部哈希；执行前以 `git rev-parse HEAD` 与相关清单哈希钉定基线。
+
+**基准钉（2026-12-18 核对时刻）**：`HEAD`＝`7d9f52b91b2a1278e31e02c370dec00f345dfba4`；`baseline/sources.json` SHA-256＝`41ab08a82fec10f3b958c1b5ab8f1b211068ab6b56c6b4be900b7c185c23efbd`；`baseline/alt-sources.json` SHA-256＝`ee672b91d9723a3349d24d761d0b1fc559f0a7a689dc2bfb008d9a1f56a88259`；`_sources/alt/manifest.json` SHA-256＝`63ace34de87d9d31ddc3869f907564ce0a12f7ec471e5150fd46bd833aeb7795`；`_sources/alt/manifest.csv` SHA-256＝`8716b5f13e16b04261d7736f8affb4a78e8e2b737991df745d9936496d1dee30`。由于工作树含未提交的规则与文档改动，且 `baseline/alt-sources.json` 可能有并发编辑，**开工前必须重新钉定** HEAD 与上述清单哈希，并以重新钉定值为准；本钉只证明 2026-12-18 文档核对时的对应关系。
 
 | 卷 | 底本 | `alt/` 副本数 | 有效合计 | 文字基准（D-03） |
 | -- | ---- | ------------: | -------: | ---------------- |

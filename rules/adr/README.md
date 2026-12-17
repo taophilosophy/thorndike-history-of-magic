@@ -129,7 +129,7 @@
 | [0095](0095-ISO5060评分卡与学术编校清单.md) | ISO 5060 评分卡与学术编校清单（七类映射；机读评分卡与计分器；H2 分层抽样器；评估者登记与校准模板；出版 1/10000 与服务 1.5‰ 分写；八项编校清单） | accepted |
 | [0096](0096-记录归档度量与AI治理.md) | 记录、归档、度量与 AI 治理（八类归档 manifest 与缺项硬红；留存／销毁／访问；八项指标基线 pending_pilot；AI 风险／影响／回归／供应商／事件；发布后五项） | accepted |
 | [0097](0097-阶段轨与线级标记登记.md) | 阶段轨与线级标记登记（naming v2：stages 60／campaigns 6／marks 8／state_stage_map 19；阶段为派生视图、永不写入；ST1–ST9＋ST10–ST14；`stage_of.py` 唯一读取入口；specs/063 实施） | accepted |
-| [0098](0098-Python项目根文件.md) | Python 项目根文件（允许 `pyproject.toml`／`uv.lock`；requires-python `>=3.15`、运行时零依赖、crawl／pdf／xml 可选组；`.venv` 本地态；layout v2 根白名单三条；uv 锁与 7 天冷却） | accepted |
+| [0098](0098-Python项目根文件.md) | Python 项目根文件（允许 `pyproject.toml`／`uv.lock`；requires-python `>=3.15`、运行时零依赖、crawl／pdf／xml 可选组；`.venv` 本地态；layout v2 根白名单三条；uv 锁与 7 天冷却） | superseded（0126） |
 | [0099](0099-Rust内核工程根目录.md) | Rust 内核工程根目录（`sep-core/`，二进制 `sep`；toolchain 1.100；`forbid(unsafe_code)`；clap／tokio／rayon／serde；退出码 0／1／2／3 与告警不入失败码；cargo-deny；layout v3；**工具链部分由 [0109](0109-工具链滚动stable.md) 取代**） | accepted |
 | [0100](0100-本地运行态根目录登记.md) | 本地运行态根目录登记（仅保留 `.mimosa`；撤回 `.screenshots` 与 `CLAUDE-SECURITY-SMOKE`，后者与 ADR-0023／clean.py 冲突或无引用） | accepted |
 | [0101](0101-R5抓取依赖与CDLA许可准入.md) | R5 抓取依赖与 CDLA 许可准入（`ureq` 阻塞＋tokio spawn_blocking；白名单逐跳；双账与 unchanged；CDLA 依赖准入与供应链审计） | accepted |
@@ -154,3 +154,10 @@
 | [0120](0120-en-markdown千文件变动前置批准.md) | en markdown 千文件变动前置批准（一次操作／批次写入或重写 `en/**/*.md` ≥1000 件，或覆盖全部 `en/` 的重转，须先询用户并取得明确批准；不得拆批规避；批准不继承） | accepted |
 | [0121](0121-Markdown-lint中英共用与转换链集成.md) | Markdown lint 中英共用规则面与 1.1／1.2／1.3 集成（`MD060` compact＋aligned_delimiter、CJK 记 2；中文加 md-padding＋autocorrect；en 不通过改转换器／补丁，禁关规则；补丁与转换规则分工；`lint-en` 只读 CI） | accepted |
 | [0122](0122-en-Related-Entries本地交叉引用.md) | en Related Entries 本地交叉引用（相对／绝对／归档 SEP 条目链接统一为 `../<letter>/<slug>.md`；内层方括号转义；本地目标缺失只登记 `missing_entry_links`／TSV，不回退外链、不删链；纳入 1.1／1.2／1.3 验收） | accepted |
+| [0123](0123-主题通用化与按卷TOC.md) | 主题通用化：核心＋预设＋按卷 TOC（放弃 GitBook 适配） | accepted |
+| [0124](0124-数学渲染单文件MathJax-3.2.2.md) | 数学渲染改用单文件 MathJax 3.2.2（CSP 与零外联约束） | superseded（0125） |
+| [0125](0125-恢复MathJax-4与自托管字形.md) | 恢复 MathJax 4.1.3 并自托管 newcm 字形（取代 0124） | accepted |
+| [0126](0126-术语在线通道冻结退役与Python面清零.md) | 术语在线通道冻结退役与 Python 面清零（A3.4 补记：Python 项目根文件与 CI Python 面退役；新增 `python-zero` 门） | accepted |
+| [0127](0127-规则再基线与本书适配.md) | 规则再基线与本书适配（首轮 HEAD `86517e6`；二次再基线见 [0128](0128-二次再基线与CI真实化.md)） | accepted |
+| [0128](0128-二次再基线与CI真实化.md) | 二次再基线至 `a1c9a40ac`；CI YAML／coverage／termbase 真实化；构建支持 action 白名单与 markdownlint 债务基线 | accepted |
+| [0129](0129-TBX-profile与空库纪律.md) | TBX profile 与空库纪律（本书 `tbx-profile.md`；命名空间感知解析；空库 `entries=0`；渲染原子写与确定性） | accepted |

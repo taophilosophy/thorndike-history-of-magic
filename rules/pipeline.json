@@ -1,9 +1,9 @@
 {
  "schema": "sep-pipeline/v2",
- "book_project_note": "继承自 SEP-CN（2026-12-17 再基线，只读复制）；本文件仅作继承参照（ADR-0127）。本书状态机以 rules/00-book-project.md §5.2 为准。",
+ "book_project_note": "继承自 SEP-CN（ADR-0127；2026-12-18 二次再基线至 a1c9a40ac65a0fd3d07a2ecd478a4166c179ea7b，ADR-0128）。本文件仅作继承参照：其中 rv-03–rv-08 的 gate_owner=true／六器 level=hard 描述 SEP-CN 已启用的 T1，不代表本书实现；本书六轴工具未实现、试金石未执行，状态链与门禁以 rules/00-book-project.md §5.2 和 specs/060-six-axis-quality-gates/trial.md §5 为准。",
  "status": "accepted",
  "date": "2026-11-25",
- "revision": "重构：16 节点扩为 22（新增 q1–q6 六轴独立工序，ADR-0079；顺序 s2.5→引文→逻辑→语法→语域→计量→标点→S3；首期 gate_owner=false，T1 升硬）；2026-11-25 补记 S6 对象域双登记（ADR-0079 分析裁定）；2026-11-25 节点 id 改用 identifier（ex/tr/rv/sg，ADR-0080），旧名转 aliases",
+ "revision": "重构：16 节点扩为 22（新增 q1–q6 六轴独立工序，ADR-0079；顺序 s2.5→引文→逻辑→语法→语域→计量→标点→S3；首期 gate_owner=false，T1 升硬）；2026-11-25 补记 S6 对象域双登记（ADR-0079 分析裁定）；2026-11-25 节点 id 改用 identifier（ex/tr/rv/sg，ADR-0080），旧名转 aliases；2026-12-17 T1：rv-03–rv-08 gate_owner=true、六器 criteria_carrier level=hard",
  "note": "本文件管“有哪些工位、每个工位做什么”；journal-schema.json 管“怎么记事件”。二者不重复。",
  "principles": [
   "一个节点只对一个对象负责：对象变了就是两个节点，哪怕工序名相同",
@@ -368,8 +368,8 @@
    "criteria": [
     "cite_audit"
    ],
-   "gate_owner": false,
-   "gate_note": "T0 报告档；T1 起 gate_owner=true（ADR-0079 §6）",
+   "gate_owner": true,
+   "gate_note": "T1 新件硬拦（2026-12-17 启用；ADR-0079 §6）",
    "products": [
     "cite-manifest.json"
    ],
@@ -396,8 +396,8 @@
    "criteria": [
     "logic_audit"
    ],
-   "gate_owner": false,
-   "gate_note": "T0 报告档；T1 起 gate_owner=true（ADR-0079 §6）",
+   "gate_owner": true,
+   "gate_note": "T1 新件硬拦（2026-12-17 启用；ADR-0079 §6）",
    "products": [
     "logic-skeleton.jsonl"
    ],
@@ -424,8 +424,8 @@
    "criteria": [
     "grammar_audit"
    ],
-   "gate_owner": false,
-   "gate_note": "T0 报告档；T1 起 gate_owner=true（ADR-0079 §6）",
+   "gate_owner": true,
+   "gate_note": "T1 新件硬拦（2026-12-17 启用；ADR-0079 §6）",
    "products": [
     "grammar-report.json"
    ],
@@ -451,8 +451,8 @@
    "criteria": [
     "register_audit"
    ],
-   "gate_owner": false,
-   "gate_note": "T0 报告档；T1 起 gate_owner=true（ADR-0079 §6）",
+   "gate_owner": true,
+   "gate_note": "T1 新件硬拦（2026-12-17 启用；ADR-0079 §6）",
    "products": [
     "register-report.md"
    ],
@@ -479,8 +479,8 @@
    "criteria": [
     "measure_audit"
    ],
-   "gate_owner": false,
-   "gate_note": "T0 报告档；T1 起 gate_owner=true（ADR-0079 §6）",
+   "gate_owner": true,
+   "gate_note": "T1 新件硬拦（2026-12-17 启用；ADR-0079 §6）",
    "products": [
     "measure-manifest.json"
    ],
@@ -507,8 +507,8 @@
    "criteria": [
     "punct_audit"
    ],
-   "gate_owner": false,
-   "gate_note": "T0 报告档；T1 起 gate_owner=true（ADR-0079 §6）",
+   "gate_owner": true,
+   "gate_note": "T1 新件硬拦（2026-12-17 启用；ADR-0079 §6）",
    "products": [
     "punct-report.json"
    ],
@@ -812,17 +812,17 @@
   "measure_audit": {
    "kind": "rust",
    "path": "sep-core/src/checks/measure.rs",
-   "level": "warn"
+   "level": "hard"
   },
   "punct_audit": {
    "kind": "rust",
    "path": "sep-core/src/checks/punct.rs",
-   "level": "warn"
+   "level": "hard"
   },
   "register_audit": {
    "kind": "rust",
    "path": "sep-core/src/checks/register.rs",
-   "level": "warn"
+   "level": "hard"
   },
   "check_yuanwen_fidelity": {
    "kind": "rust",
@@ -832,12 +832,12 @@
   "cite_audit": {
    "kind": "rust",
    "path": "sep-core/src/checks/cite.rs",
-   "level": "warn"
+   "level": "hard"
   },
   "logic_audit": {
    "kind": "rust",
    "path": "sep-core/src/checks/logic.rs",
-   "level": "warn"
+   "level": "hard"
   },
   "en_source_audit": {
    "kind": "rust",
@@ -862,7 +862,7 @@
   "grammar_audit": {
    "kind": "rust",
    "path": "sep-core/src/checks/grammar.rs",
-   "level": "warn"
+   "level": "hard"
   },
   "check_summary": {
    "kind": "rust",

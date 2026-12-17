@@ -12,20 +12,53 @@ use sha2::{Digest, Sha256};
 const SKIP_DIRS: &[&str] = &[".git", "target", "node_modules", "_sources", ".mimosa"];
 
 /// 收集目录下指定扩展名的全部文件（递归、确定性跳过无关目录）。
+///
+/// 不跟随符号链接：目录项先以 [`fs::symlink_metadata`] 判定，符号链接一律跳过；
+/// 递归目录前再以 canonicalize 复核仍在起始目录内并去重，避免链接把遍历
+/// 引到仓库外或形成环。
 pub fn collect_files(dir: &Path, ext: &str, out: &mut Vec<PathBuf>) {
+    let Ok(metadata) = fs::symlink_metadata(dir) else {
+        return;
+    };
+    if !metadata.is_dir() || metadata.file_type().is_symlink() {
+        return;
+    }
+    let Ok(start) = fs::canonicalize(dir) else {
+        return;
+    };
+    let mut visited = BTreeSet::new();
+    visited.insert(start.clone());
+    collect_dir(dir, ext, out, &start, &mut visited);
+}
+
+/// 递归收集实现：保持调用方给定的路径形态，边界判定使用 canonical path。
+fn collect_dir(dir: &Path, ext: &str, out: &mut Vec<PathBuf>, start: &Path, visited: &mut BTreeSet<PathBuf>) {
     let Ok(entries) = fs::read_dir(dir) else {
         return;
     };
-    for entry in entries.flatten() {
+    let mut entries: Vec<_> = entries.flatten().collect();
+    entries.sort_by_key(std::fs::DirEntry::file_name);
+    for entry in entries {
         let path = entry.path();
         let name = entry.file_name();
         let name_str = name.to_string_lossy();
         if SKIP_DIRS.contains(&name_str.as_ref()) {
             continue;
         }
-        if path.is_dir() {
-            collect_files(&path, ext, out);
-        } else if path.extension().and_then(|s| s.to_str()) == Some(ext) {
+        let Ok(metadata) = fs::symlink_metadata(&path) else {
+            continue;
+        };
+        if metadata.file_type().is_symlink() {
+            continue;
+        }
+        if metadata.is_dir() {
+            let Ok(canonical) = fs::canonicalize(&path) else {
+                continue;
+            };
+            if canonical.starts_with(start) && visited.insert(canonical) {
+                collect_dir(&path, ext, out, start, visited);
+            }
+        } else if metadata.is_file() && path.extension().and_then(|s| s.to_str()) == Some(ext) {
             out.push(path);
         }
     }
@@ -157,6 +190,81 @@ pub fn sort_page_labels(labels: &BTreeSet<String>) -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::fs;
+
+    fn temp_dir(tag: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!("thorndike-util-{tag}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    #[test]
+    fn collect_files_recurses_and_skips_excluded_dirs() {
+        let dir = temp_dir("collect");
+        fs::create_dir_all(dir.join("sub/deep")).unwrap();
+        fs::create_dir_all(dir.join(".git")).unwrap();
+        fs::create_dir_all(dir.join("target")).unwrap();
+        for (path, content) in [
+            ("a.md", "a"),
+            ("b.txt", "b"),
+            ("sub/c.md", "c"),
+            ("sub/deep/d.md", "d"),
+            (".git/e.md", "e"),
+            ("target/f.md", "f"),
+        ] {
+            fs::write(dir.join(path), content).unwrap();
+        }
+        let mut files = Vec::new();
+        collect_files(&dir, "md", &mut files);
+        let rels: Vec<String> = files
+            .iter()
+            .map(|path| path.strip_prefix(&dir).unwrap().to_string_lossy().replace('\\', "/"))
+            .collect();
+        assert_eq!(rels, ["a.md", "sub/c.md", "sub/deep/d.md"]);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn collect_files_skips_symlinked_files_dirs_and_loops() {
+        use std::os::unix::fs::symlink;
+        let root = temp_dir("symlink");
+        let outside = temp_dir("symlink-outside");
+        fs::write(root.join("real.md"), "").unwrap();
+        fs::write(outside.join("outside.md"), "").unwrap();
+        symlink(outside.join("outside.md"), root.join("file-link.md")).unwrap();
+        symlink(&outside, root.join("dir-link")).unwrap();
+        symlink(&root, root.join("loop")).unwrap();
+        let mut files = Vec::new();
+        collect_files(&root, "md", &mut files);
+        assert_eq!(files, vec![root.join("real.md")]);
+        let mut linked_start = Vec::new();
+        collect_files(&root.join("dir-link"), "md", &mut linked_start);
+        assert!(linked_start.is_empty());
+        let _ = fs::remove_dir_all(&root);
+        let _ = fs::remove_dir_all(&outside);
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn collect_files_skips_symlinked_file_when_privilege_allows() {
+        let root = temp_dir("symlink");
+        let outside = temp_dir("symlink-outside");
+        fs::write(root.join("real.md"), "").unwrap();
+        fs::write(outside.join("outside.md"), "").unwrap();
+        // Windows 普通账户默认无创建符号链接的特权；不可创建时跳过本测试。
+        if std::os::windows::fs::symlink_file(outside.join("outside.md"), root.join("file-link.md")).is_err() {
+            let _ = fs::remove_dir_all(&root);
+            let _ = fs::remove_dir_all(&outside);
+            return;
+        }
+        let mut files = Vec::new();
+        collect_files(&root, "md", &mut files);
+        assert_eq!(files, vec![root.join("real.md")]);
+        let _ = fs::remove_dir_all(&root);
+        let _ = fs::remove_dir_all(&outside);
+    }
 
     #[test]
     fn romans_convert_and_reject_invalid() {

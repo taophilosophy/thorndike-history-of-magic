@@ -7,7 +7,103 @@ use serde_json::json;
 use crate::outcome::{AppError, Outcome};
 use crate::util::{collect_files, count_quote_marks, is_apostrophe, rel};
 
-/// 执行引号体例检查（跳过围栏代码块）。
+/// 围栏代码块的开闭状态（字符与围栏长度，闭合围栏不得短于开启围栏）。
+#[derive(Clone, Copy)]
+struct Fence {
+    marker: char,
+    len: usize,
+}
+
+/// 识别行首围栏代码块（允许前置缩进），支持 ``` 与 ~~~。
+fn opening_fence(line: &str) -> Option<Fence> {
+    let trimmed = line.trim_start();
+    let marker = trimmed.chars().next()?;
+    if !matches!(marker, '`' | '~') {
+        return None;
+    }
+    let len = trimmed.chars().take_while(|&ch| ch == marker).count();
+    if len < 3 {
+        return None;
+    }
+    // CommonMark：反引号围栏的信息串不得再含反引号。
+    if marker == '`' && trimmed.chars().skip(len).any(|ch| ch == '`') {
+        return None;
+    }
+    Some(Fence { marker, len })
+}
+
+/// 判断当前行是否闭合给定围栏（允许前置缩进与行末空白）。
+fn closes_fence(line: &str, fence: Fence) -> bool {
+    let trimmed = line.trim_start();
+    let len = trimmed.chars().take_while(|&ch| ch == fence.marker).count();
+    len >= fence.len && trimmed.chars().skip(len).all(char::is_whitespace)
+}
+
+/// 将一行中的行内代码跨度替换为等长空白。
+///
+/// 保守策略：仅当同一行内存在等长的闭合反引号串时才掩蔽；找不到闭合串时
+/// 原样保留（宁可多报，也不把普通文本误判为代码而漏报）。
+fn mask_inline_code(line: &str) -> String {
+    let chars: Vec<char> = line.chars().collect();
+    let mut masked = chars.clone();
+    let mut i = 0usize;
+    while i < chars.len() {
+        if chars[i] != '`' {
+            i += 1;
+            continue;
+        }
+        let run_start = i;
+        let mut open_len = 0usize;
+        while i < chars.len() && chars[i] == '`' {
+            open_len += 1;
+            i += 1;
+        }
+        let mut j = i;
+        while j < chars.len() {
+            if chars[j] != '`' {
+                j += 1;
+                continue;
+            }
+            let mut close_len = 0usize;
+            while j < chars.len() && chars[j] == '`' {
+                close_len += 1;
+                j += 1;
+            }
+            if close_len == open_len {
+                for slot in &mut masked[run_start..j] {
+                    *slot = ' ';
+                }
+                i = j;
+                break;
+            }
+        }
+    }
+    masked.into_iter().collect()
+}
+
+/// 按行掩蔽围栏代码块与行内代码，返回保持行结构的文本行。
+fn mask_code_blocks(text: &str) -> Vec<String> {
+    let mut fence: Option<Fence> = None;
+    let mut masked = Vec::new();
+    for line in text.lines() {
+        if let Some(open) = fence {
+            masked.push(" ".repeat(line.chars().count()));
+            if closes_fence(line, open) {
+                fence = None;
+            }
+            continue;
+        }
+        if let Some(open) = opening_fence(line) {
+            fence = Some(open);
+            masked.push(" ".repeat(line.chars().count()));
+            continue;
+        }
+        masked.push(mask_inline_code(line));
+    }
+    masked
+}
+
+/// 执行引号体例检查（跳过围栏代码块与行内代码）。
 pub fn check(root: &Path) -> Result<Outcome, AppError> {
     let zh_dir = root.join("zh");
     if !zh_dir.exists() {
@@ -23,15 +119,9 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
             outcome.err("E_QUOTE_READ", format!("读取失败: {}", rel(root, file)));
             continue;
         };
-        let mut in_fence = false;
-        for (lineno, line) in text.lines().enumerate() {
-            if line.trim_start().starts_with("```") {
-                in_fence = !in_fence;
-                continue;
-            }
-            if in_fence {
-                continue;
-            }
+        let masked = mask_code_blocks(&text);
+        let scan_text = masked.join("\n");
+        for (lineno, line) in masked.iter().enumerate() {
             let chars: Vec<char> = line.chars().collect();
             for (i, &ch) in chars.iter().enumerate() {
                 let bad = match ch {
@@ -54,8 +144,8 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
                 }
             }
         }
-        let d_open = count_quote_marks(&text, '“');
-        let d_close = count_quote_marks(&text, '”');
+        let d_open = count_quote_marks(&scan_text, '“');
+        let d_close = count_quote_marks(&scan_text, '”');
         if d_open != d_close {
             issues += 1;
             outcome.err(
@@ -63,8 +153,8 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
                 format!("{}: 双引号不成对（“={d_open}，”={d_close}）", rel(root, file)),
             );
         }
-        let s_open = count_quote_marks(&text, '‘');
-        let s_close = count_quote_marks(&text, '’');
+        let s_open = count_quote_marks(&scan_text, '‘');
+        let s_close = count_quote_marks(&scan_text, '’');
         if s_open != s_close {
             issues += 1;
             outcome.err(
@@ -113,6 +203,60 @@ mod tests {
     fn ignores_fenced_code_blocks() {
         let root = temp_zh("fence");
         fs::write(root.join("zh/a.md"), "```text\n\"直引号\"\n「直角」\n```\n").unwrap();
+        let outcome = check(&root).unwrap();
+        assert!(outcome.is_ok(), "{:?}", outcome.errors);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn ignores_unbalanced_quotes_inside_backtick_fence() {
+        let root = temp_zh("fenceround");
+        fs::write(
+            root.join("zh/a.md"),
+            "```text\n“围栏内未闭合\n‘围栏内亦未闭合\n\"直引号\"\n```\n",
+        )
+        .unwrap();
+        let outcome = check(&root).unwrap();
+        assert!(outcome.is_ok(), "{:?}", outcome.errors);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn ignores_quotes_inside_indented_tilde_fence() {
+        let root = temp_zh("tilde");
+        fs::write(root.join("zh/a.md"), "  ~~~markdown\n  “未闭合\n  「直角」\n  ~~~\n").unwrap();
+        let outcome = check(&root).unwrap();
+        assert!(outcome.is_ok(), "{:?}", outcome.errors);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn fence_close_requires_matching_marker_and_length() {
+        let root = temp_zh("fencelen");
+        // 四个反引号开启：三个反引号与波浪线都不得提前闭合，末尾才闭合。
+        fs::write(root.join("zh/a.md"), "````text\n```\n~~~\n“围栏内未闭合\n````\n").unwrap();
+        let outcome = check(&root).unwrap();
+        assert!(outcome.is_ok(), "{:?}", outcome.errors);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn resumes_quote_checks_after_fence_closes() {
+        let root = temp_zh("afterfence");
+        fs::write(root.join("zh/a.md"), "```text\n“围栏内未闭合\n```\n“围栏外也未闭合\n").unwrap();
+        let outcome = check(&root).unwrap();
+        assert!(outcome.errors.iter().any(|f| f.code == "E_QUOTE_PAIR"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn ignores_quotes_inside_inline_code() {
+        let root = temp_zh("inline");
+        fs::write(
+            root.join("zh/a.md"),
+            "正文用“弯引号”，代码 `“未闭合` 与 `\"直双引号\"`、`'直单引号'` 均豁免。\n",
+        )
+        .unwrap();
         let outcome = check(&root).unwrap();
         assert!(outcome.is_ok(), "{:?}", outcome.errors);
         let _ = fs::remove_dir_all(&root);

@@ -133,7 +133,15 @@ fn aggregate(root: &Path, items: &[(&str, CheckWhat)]) -> Result<Outcome, AppErr
                 data.insert(name.to_string(), outcome.data.clone());
                 all.merge(outcome);
             }
-            Err(err) => all.err("E_CHECK", format!("{name}: {}", err.message())),
+            Err(err) => {
+                let message = format!("{name}: {}", err.message());
+                all.err(err.code(), message.as_str());
+                let wrapped = match err {
+                    AppError::Missing(_) => AppError::Missing(message),
+                    AppError::Data(_) => AppError::Data(message),
+                };
+                all.fail(wrapped);
+            }
         }
     }
     all.data = Value::Object(data);

@@ -74,3 +74,10 @@
 * **CI 与 markdownlint**：CI 增 markdownlint 只读步骤（en 硬门，默认全仓告警级）；`en/` 修复 MD012 后 en 只读 0 issue；规则与 `ci-workflows` 表更新。
 * **覆盖率**：本地 `cargo llvm-cov` 行覆盖 91.93%（CI 阈值 90%）。
 * **未提交**：本批改动待本次提交/推送；001 任务书重写列为 B 组待办（用户 2026-12-17 指示）。
+
+## 8. 更正与复测（2026-12-18）
+
+* **check repo 复绿**：§6 记录的 `E_JUNK`（根目录 `.workbuddy`）已由 ADR-0127 第 3–4 条修复（`check junk` 读取 `rules/layout.json` 单一源、`.gitignore` 增运行态例外）；2026-12-18 复测 `cargo run --locked --release -- check repo` 输出 `ok`（exit 0）。§6 所记“check repo 因 `.workbuddy` 红”为当时实测，保留不改。
+* **ADR-0127/0128 已落地**：首轮再基线至 SEP-CN `86517e6`、二次再基线至 `a1c9a40ac` 与 CI 真实化，见 `rules/adr/0127-规则再基线与本书适配.md`、`rules/adr/0128-二次再基线与CI真实化.md`；改动在当前工作树，尚未提交。
+* **门禁复测**：2026-12-18 同日代码并发改动定稿后，`cargo test --locked` 102 项单元 + 6 项 CLI 集成全过；`cargo llvm-cov --locked --workspace --summary-only --fail-under-lines 90` 行覆盖率 93.17%。此前同日 01:25 时点曾测得 52 单元 + 5 集成、91.93%（与 2026-12-17 记录一致）；中间 101+6／93.14% 为加入 termbase 测试前状态。本日志以定稿后的 102+6／93.17% 为最新。§6 的“45 单元 + 5 集成／92.68%”为 2026-12-17 代码拆分前的旧实测，保留为历史；`spec.md` §8 的同一旧数已更正。
+* **底本字段**：`baseline/sources.json` 的 `verification.pages_checked` 更名为 `page_count_verified`，口径见 `baseline/README.md`；该更名不改变 `check sources` 的机检字段（哈希、字节数、`pdf_pages` 仍为必填）。

@@ -74,7 +74,7 @@ en/
 
 3.4 `en/` 与 `zh/` 的卷文件夹、章文件名逐字镜像；`zh/SUMMARY.md` 是 GitBook 目录唯一数据源。中文标题显示在 `zh/SUMMARY.md` 链接文字中。
 
-3.5 登记册（ADR-0127，承 ADR-0106）：术语与人名的**唯一机器事实源**为 `baseline/termbase/terms.tbx` 与 `baseline/termbase/persons.tbx`（TBX-Core）；`zh/shu-yu-biao.md` 与 `zh/ren-ming-biao.md` 是 `thorndike termbase render` 生成的装配产物，**禁手改**；`thorndike termbase check` 验 TBX 与装配产物一致性。新增术语／人名须先入 TBX，再重渲染。
+3.5 登记册（ADR-0127，承 ADR-0106）：术语与人名的**唯一机器事实源**为 `baseline/termbase/terms.tbx` 与 `baseline/termbase/persons.tbx`（TBX-Core）；`zh/shu-yu-biao.md` 与 `zh/ren-ming-biao.md` 是 `thorndike termbase render` 生成的装配产物，**禁手改**；`thorndike termbase check` 验 TBX 与装配产物一致性。本书 TBX 剖面（字段、空库、id 与渲染纪律）见 `baseline/termbase/tbx-profile.md`（ADR-0129）。新增术语／人名须先入 TBX，再重渲染。
 
 3.6 页面 H1：
 
@@ -154,7 +154,7 @@ pending → cleared → ex-04_checked（源审计）→ tr-02_checked（初译�
 
 ## 8. 继承规则适配与豁免（ADR-0127，2026-12-17）
 
-8.1 规则再基线与层次：`rules/` 除本文件与 `layout.json` 外于 2026-12-17 升级至 SEP-CN HEAD `86517e62b68b7cd89c7188f86c5111c8e82ea467`（含继承 ADR-0126）；本文件是本书覆盖层，与继承规则冲突时以本文件为准；其余继承规则中的 SEP-CN 专有内容按本节读作对应或豁免。
+8.1 规则再基线与层次：`rules/` 除本文件与 `layout.json` 外先于 2026-12-17 升级至 SEP-CN `86517e62b68b7cd89c7188f86c5111c8e82ea467`（ADR-0127），再于 2026-12-18 二次升级至 `a1c9a40ac65a0fd3d07a2ecd478a4166c179ea7b`（ADR-0128）；本文件是本书覆盖层，与继承规则冲突时以本文件为准；其余继承规则中的 SEP-CN 专有内容按本节读作对应或豁免。
 
 8.2 目录与对象映射：
 
@@ -172,11 +172,11 @@ pending → cleared → ex-04_checked（源审计）→ tr-02_checked（初译�
 | `sep-core/`、`sep` 命令 | 本书为 `thorndike-core/`、`thorndike` 命令（同口径 JSON 信封与退出码） |
 | `checks.yml`、`rust.yml` 等工作流（`rules/05/ci-workflows.md` 旧表） | 本书为 `.github/workflows/ci.yml` + `.github/dependabot.yml`（`rules/05/ci-workflows.md` 已重写） |
 
-8.3 命令映射与豁免：继承规则中 `sep check <项>` 的命令面，本书已实现者读作 `thorndike check <项>`（`sources`、`summary`、`quotes`、`doc-size`、`junk`、`pages`、`transcription`、`all`、`repo`）；`sep termbase …` 读作 `thorndike termbase check|render`；其余 `sep` 子命令（`golden`、`clean`、`fetch`、`assemble`、`campaign`、`sync`、`progress`、`task`、`check` 中未实现项等）**本书不适用／待建**，相关规划条文仅作语义参照，不构成已实现承诺。
+8.3 命令映射与豁免：继承规则中 `sep check <项>` 的命令面，本书已实现者读作 `thorndike check <项>`（`sources`、`summary`、`quotes`、`doc-size`、`junk`、`pages`、`transcription`、`all`、`repo`）；`sep termbase …` 读作 `thorndike termbase check|render`（继承的 `check --kind terms|persons` 读作一次校验两库，本书不提供分库开关）；其余 `sep` 子命令（`golden`、`clean`、`fetch`、`assemble`、`campaign`、`sync`、`progress`、`task`、`check` 中未实现项等）**本书不适用／待建**，相关规划条文仅作语义参照，不构成已实现承诺。
 
 8.4 规则地图引用：`rules/README.md` 与继承规则指向 `specs/NNN-*` 的链接，除本仓实际存在的 `specs/000-book-project-bootstrap`、`specs/001-critical-en-base-text`、`specs/060-six-axis-quality-gates` 外，均属 SEP-CN 原项目规格，本仓未携入，不构成活引用。
 
-8.5 机器可读规则表：`rules/pipeline.json`、`rules/naming.json`、`rules/axioms.json`、`rules/standards.json` 为继承参照（文件内 `book_project_note` 已注明）；标准以 `standards.json` 引用，状态机以本文件 §5.2 为准。`rules/layout.json` 为本书版（`thorndike check junk` 唯一白名单源）；`rules/01` 的根级表以该文件为准。
+8.5 机器可读规则表：`rules/pipeline.json`、`rules/naming.json`、`rules/axioms.json`、`rules/standards.json` 为继承参照（文件内 `book_project_note` 已注明）；标准以 `standards.json` 引用，状态机以本文件 §5.2 为准。`pipeline.json` 中 rv-03–rv-08 的 `gate_owner=true`／六器 `level=hard` 是 SEP-CN T1 的参照值，不表示本书已启用六轴硬门（本书见 `specs/060-six-axis-quality-gates/trial.md` §5）。`rules/layout.json` 为本书版（`thorndike check junk` 唯一白名单源）；`rules/01` 的根级表以该文件为准。
 
 8.6 校验单一源：新增根级条目先登记 `rules/layout.json` 并走 ADR；`thorndike check junk` 直接读取之。任务记录协议见 `tasks/README.md`。
 

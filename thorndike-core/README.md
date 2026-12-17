@@ -95,11 +95,12 @@ cargo clippy --all-targets --locked -- -D warnings -D unsafe_code
 cargo test --locked
 RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --locked
 cargo deny check
-cargo llvm-cov --locked --workspace --summary-only
+cargo llvm-cov --locked --workspace --summary-only --fail-under-lines 90
+cargo run --locked --release -- termbase check
 cargo run --locked --release -- check repo
 ```
 
-CI（`.github/workflows/ci.yml`）执行同一组命令，并运行行覆盖率门禁（≥90%，当前实测 92.68%）；Dependabot 每周检查 Cargo 与 GitHub Actions 升级。依赖与替代方案见根目录 `DEPENDENCIES.md`。
+CI（`.github/workflows/ci.yml`）执行上述标准命令的 CI 可执行子集，并另跑 `termbase check`、覆盖率阈值（`--fail-under-lines 90`）与 markdownlint 两步；当前行覆盖率 93.17%（2026-12-18 定稿实测），数值以 CI 日志为准。本地 `check all` 额外校验 `_sources/` 的 8 底本＋35 对校本哈希。Dependabot 每周检查 Cargo 与 GitHub Actions 升级。依赖与替代方案见根目录 `DEPENDENCIES.md`。
 
 ## 只读约束
 

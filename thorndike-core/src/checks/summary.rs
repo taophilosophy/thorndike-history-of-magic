@@ -39,12 +39,45 @@ pub fn first_h1(text: &str) -> Option<String> {
         .and_then(|line| line.strip_prefix("# ").map(|s| s.trim().to_string()))
 }
 
+/// 判断链接目标是否为显式允许的根 README 特例（仅限 `../README.md`）。
+fn is_root_readme(target: &str) -> bool {
+    target == "../README.md"
+}
+
+/// 校验 SUMMARY 链接目标是否为安全的相对路径；违规时返回原因。
+fn target_path_error(target: &str) -> Option<&'static str> {
+    if target.is_empty() {
+        return Some("链接目标为空");
+    }
+    if target.contains('\\') {
+        return Some("链接目标含反斜杠");
+    }
+    if target.starts_with('/') {
+        return Some("链接目标为绝对路径");
+    }
+    let bytes = target.as_bytes();
+    if bytes.len() >= 2 && bytes[0].is_ascii_alphabetic() && bytes[1] == b':' {
+        return Some("链接目标含 Windows 盘符");
+    }
+    if is_root_readme(target) {
+        return None;
+    }
+    if target.split('/').any(|part| part == "..") {
+        return Some("链接目标含上一级组件（..）");
+    }
+    None
+}
+
 /// 执行目录检查。
 pub fn check(root: &Path) -> Result<Outcome, AppError> {
     let path = root.join("zh/SUMMARY.md");
     let text =
         std::fs::read_to_string(&path).map_err(|e| AppError::Missing(format!("无法读取 {}: {e}", rel(root, &path))))?;
     let zh_dir = root.join("zh");
+    let zh_canonical = std::fs::canonicalize(&zh_dir)
+        .map_err(|e| AppError::Missing(format!("无法解析 {}: {e}", rel(root, &zh_dir))))?;
+    let root_readme = root.join("README.md");
+    let root_readme_canonical = std::fs::canonicalize(&root_readme).ok();
     let mut outcome = Outcome::new(json!({"links": 0, "checked": 0}));
     let mut links = 0usize;
     let mut checked = 0usize;
@@ -66,7 +99,19 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
         if !seen.insert(target.clone()) {
             outcome.warn("W_SUMMARY_DUP", format!("第 {} 行重复路径: {target}", idx + 1));
         }
-        let resolved = zh_dir.join(&target);
+        if let Some(reason) = target_path_error(&target) {
+            outcome.err(
+                "E_SUMMARY_PATH",
+                format!("第 {} 行链接目标不安全: {target}（{reason}）", idx + 1),
+            );
+            continue;
+        }
+        let is_readme = is_root_readme(&target);
+        let resolved = if is_readme {
+            root_readme.clone()
+        } else {
+            zh_dir.join(&target)
+        };
         if !resolved.exists() {
             outcome.err(
                 "E_SUMMARY_MISSING",
@@ -74,8 +119,26 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
             );
             continue;
         }
+        let Ok(canonical) = std::fs::canonicalize(&resolved) else {
+            outcome.err(
+                "E_SUMMARY_PATH",
+                format!("第 {} 行链接目标无法解析真实路径: {target}", idx + 1),
+            );
+            continue;
+        };
+        let confined = if is_readme {
+            root_readme_canonical.as_ref().is_some_and(|path| path == &canonical)
+        } else {
+            canonical.starts_with(&zh_canonical)
+        };
+        if !confined {
+            outcome.err(
+                "E_SUMMARY_PATH",
+                format!("第 {} 行链接目标逃逸 zh/ 范围: {target}", idx + 1),
+            );
+            continue;
+        }
         checked += 1;
-        let is_readme = target.starts_with("../") || target.ends_with("README.md");
         if !is_readme && target.ends_with(".md") {
             match std::fs::read_to_string(&resolved) {
                 Ok(content) => match first_h1(&content) {
@@ -114,6 +177,8 @@ mod tests {
     fn first_h1_skips_front_matter() {
         let text = "---\ntitle: x\n---\n\n# 第一章 导论 Introduction\n";
         assert_eq!(first_h1(text).as_deref(), Some("第一章 导论 Introduction"));
+        let crlf = "---\r\ntitle: x\r\n---\r\n\r\n# 第一章 导论 Introduction\r\n";
+        assert_eq!(first_h1(crlf).as_deref(), Some("第一章 导论 Introduction"));
     }
 
     #[test]
@@ -155,6 +220,107 @@ mod tests {
         assert!(codes.contains(&"E_SUMMARY_HEADER"));
         assert!(codes.contains(&"E_SUMMARY_MISSING"));
         assert!(outcome.warnings.iter().any(|f| f.code == "W_SUMMARY_EXTERNAL"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn rejects_absolute_parent_and_backslash_targets_but_allows_root_readme() {
+        let root = temp_root("escape");
+        fs::write(root.join("README.md"), "# 根 README\n").unwrap();
+        fs::write(root.join("zh/vol/a.md"), "# 允许的页面\n").unwrap();
+        fs::write(
+            root.join("zh/SUMMARY.md"),
+            "# Table of contents\n\n* [绝对](/etc/passwd)\n* [盘符](C:/Windows/win.ini)\n* [上级](../secret.md)\n* [反斜杠](vol\\a.md)\n* [根 README](../README.md)\n* [允许的页面](vol/a.md)\n",
+        )
+        .unwrap();
+        let outcome = check(&root).unwrap();
+        let path_errors = outcome.errors.iter().filter(|f| f.code == "E_SUMMARY_PATH").count();
+        assert_eq!(path_errors, 4, "{:?}", outcome.errors);
+        assert!(!outcome.errors.iter().any(|f| f.code == "E_SUMMARY_MISSING"));
+        assert_eq!(outcome.data["links"], 6);
+        assert_eq!(outcome.data["checked"], 2);
+        // 根 README 特例不做 H1 比对；zh/ 内页面正常比对。
+        assert!(
+            !outcome
+                .errors
+                .iter()
+                .any(|f| f.code == "E_SUMMARY_H1" || f.code == "E_SUMMARY_H1_MISSING")
+        );
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn duplicate_links_warn_and_are_checked_twice() {
+        let root = temp_root("dup");
+        fs::write(root.join("zh/vol/a.md"), "# 重复页\n").unwrap();
+        fs::write(
+            root.join("zh/SUMMARY.md"),
+            "# Table of contents\n\n* [重复页](vol/a.md)\n* [重复页](vol/a.md)\n",
+        )
+        .unwrap();
+        let outcome = check(&root).unwrap();
+        assert!(outcome.is_ok(), "{:?}", outcome.errors);
+        assert!(outcome.warnings.iter().any(|f| f.code == "W_SUMMARY_DUP"));
+        assert_eq!(outcome.data["links"], 2);
+        assert_eq!(outcome.data["checked"], 2);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn target_front_matter_is_skipped_for_h1_comparison() {
+        let root = temp_root("frontmatter");
+        fs::write(
+            root.join("zh/vol/a.md"),
+            "---\ntitle: 元数据\n---\n\n# 第一章 导论 Introduction\n",
+        )
+        .unwrap();
+        fs::write(
+            root.join("zh/SUMMARY.md"),
+            "# Table of contents\n\n* [第一章 导论 Introduction](vol/a.md)\n",
+        )
+        .unwrap();
+        let outcome = check(&root).unwrap();
+        assert!(outcome.is_ok(), "{:?}", outcome.errors);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn rejects_symlink_target_escaping_zh_even_if_it_exists() {
+        let root = temp_root("symlink");
+        fs::write(root.join("zh/vol/a.md"), "# 正常\n").unwrap();
+        fs::write(root.join("secret.md"), "# 仓库外\n").unwrap();
+        std::os::unix::fs::symlink(root.join("secret.md"), root.join("zh/vol/link.md")).unwrap();
+        fs::write(
+            root.join("zh/SUMMARY.md"),
+            "# Table of contents\n\n* [链接](vol/link.md)\n",
+        )
+        .unwrap();
+        let outcome = check(&root).unwrap();
+        assert!(outcome.errors.iter().any(|f| f.code == "E_SUMMARY_PATH"));
+        assert!(!outcome.errors.iter().any(|f| f.code == "E_SUMMARY_MISSING"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn rejects_symlink_target_escaping_zh_when_privilege_allows() {
+        let root = temp_root("symlink");
+        fs::write(root.join("zh/vol/a.md"), "# 正常\n").unwrap();
+        fs::write(root.join("secret.md"), "# 仓库外\n").unwrap();
+        let link = root.join("zh/vol/link.md");
+        // Windows 普通账户默认无创建符号链接的特权；不可创建时跳过本测试。
+        if std::os::windows::fs::symlink_file(root.join("secret.md"), &link).is_err() {
+            let _ = fs::remove_dir_all(&root);
+            return;
+        }
+        fs::write(
+            root.join("zh/SUMMARY.md"),
+            "# Table of contents\n\n* [链接](vol/link.md)\n",
+        )
+        .unwrap();
+        let outcome = check(&root).unwrap();
+        assert!(outcome.errors.iter().any(|f| f.code == "E_SUMMARY_PATH"));
         let _ = fs::remove_dir_all(&root);
     }
 

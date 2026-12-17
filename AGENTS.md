@@ -42,4 +42,4 @@
 * 八卷扫描底本已获取并登记哈希。
 * GitBook 骨架与继承规则库已建立。
 * 翻译流程暂停，`zh/` 仅保留骨架；当前工作为 `en/` 原文逐页转写与原文治理（卷一第 1 章已完成印刷页 1–11，配页级台账 `pages.jsonl` 与版式台账 `layout.jsonl`）。
-* 工程门禁：`cargo test --locked`、`cargo clippy --all-targets --locked -- -D warnings -D unsafe_code`、`cargo deny check`、`cargo run --locked --release -- check repo`（本地全量用 `check all`）。
+* 工程门禁：`cargo test --locked`、`cargo clippy --all-targets --locked -- -D warnings -D unsafe_code`、`cargo deny check`、`cargo run --locked --release -- termbase check`、`cargo run --locked --release -- check repo`（本地全量用 `check all`）；CI 另跑 markdownlint 与覆盖率阈值。

@@ -1,7 +1,7 @@
 # 001 任务勾选摘要（`tasks.md`）
 
 * 正本：`ren-wu-shu-001.md`；验收：`spec.md` §0.5；顺序：`plan.md`
-* 状态词见任务书 §0.1。**本轮只完成 A1–A3；B–G 未获开工批准。**
+* 状态词见任务书 §0.1。**本任务书本轮只交付 A1–A3；B–F 未获开工批准；A4 未执行；G1 已由 000 复核（ADR-0127）另行完成。**
 
 ## A 组 立项、基准与 Lean 证明
 
@@ -9,8 +9,8 @@
 | ---- | ---- | -------- | ---- |
 | A1 任务书与四件套 | 完成 | 任务书＋spec/plan/tasks/execution-log 齐备 | `specs/001-critical-en-base-text/` |
 | A2 Lean 4 形式化证明 | 完成 | Lean 4.37.0 编译 exit 0、无 `sorryAx`、无 Mathlib | `bin/lean/Thorndike001.lean`、`results/lean-check.txt` |
-| A3 立项包机检 | 完成（新增文件）；repo 余 `.workbuddy` E_JUNK | doc-size 通过；新增 md markdownlint 0 error；新增文件不产生 repo 错误 | `results/a3-checks.txt`、`execution-log.md` |
-| A4 副本基线登记 | 待执行 | 43 行无缺无重、哈希对账 0 差 | `results/copy-registry.json` |
+| A3 立项包机检 | 完成（2026-12-18 复核）；历史 `.workbuddy` E_JUNK 已由 ADR-0127 修复，`check repo` 复测 `ok` | doc-size 通过；新增 md markdownlint 0 error；新增文件不产生 repo 错误 | `results/a3-checks.txt`（历史红记录）、`execution-log.md` 2026-12-18 条 |
+| A4 副本基线登记 | 待执行（未获批准；`results/copy-registry.json` 尚未生成） | 43 行无缺无重、哈希对账 0 差 | `results/copy-registry.json` |
 
 ## B 组 逐副本全页转写（待批准）
 
@@ -49,15 +49,15 @@
 | F4 边界核验 | 待执行 | `zh/` 无改动；PDF 未入库；排除项未混入 |
 | F5 收口报告 | 待执行 | `results/001-final-report.md` 归档 |
 
-## G 组 登记维护（另行批准）
+## G 组 登记维护（G1 已随 000 复核执行；G2 另行批准）
 
-| 任务 | 状态 | 验收要点 |
-| ---- | ---- | -------- |
-| G1 `sources.json` 元数据校正 | 待执行 | 卷 II 核验状态、卷 III–V 印次注记如实；`check sources` 通过 |
-| G2 版次证据留档 | 待执行 | 核验/抽校结论接入报告引用 |
+| 任务 | 状态 | 验收要点 | 证据 |
+| ---- | ---- | -------- | ---- |
+| G1 `sources.json` 元数据校正 | 已执行（2026-12-17，随 000 复核／ADR-0127；提交 `7d9f52b`） | 卷 II 核验状态、卷 III–V 印次注记如实；`check sources` 43 本口径通过 | `baseline/sources.json`、`baseline/alt-sources.json`、`_sources/audit/baseline_verification-2026-12-16.md` |
+| G2 版次证据留档 | 部分完成：`baseline/README.md` 与 000 复核报告已引用；001 最终报告（F5）未建 | 核验/抽校结论接入报告引用 | `_sources/audit/baseline_verification-2026-12-16.md`、`baseline/README.md`、`specs/000-book-project-bootstrap/results/2026-12-17-full-review.md` §3 |
 
 ## 计数口径
 
 * 有效扫描本：8（底本）＋35（`alt`）＝**43**；任务书与 `spec.md` 同口径。
 * 排除：ABBYY 5 个、calibre 电子书、`witnesses/` 文本与 OCR。
-* 轮次：A 组本轮；B 组建议按卷八批执行；C/D/E 各卷各批；F/G 收口批。
+* 轮次：A1–A3 本轮；A4 与 B 组待批准后按卷八批执行；C/D/E 各卷各批；F/G 收口批（其中 G1 已随 000 复核完成）。

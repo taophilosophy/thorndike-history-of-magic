@@ -87,11 +87,15 @@
     "!.github/**"
   ],
   // 键名必须为 ignores（markdownlint-cli2 官方 README；ignoreGlobs 是死键静默无效）。
-  // SUMMARY.md 为 GitBook 目录（同构多行属结构设计，结构由 check summary 管辖）。
+  // zh/SUMMARY.md 为本书 GitBook 目录（同构多行属结构设计，结构由 check summary 管辖）。
   // en/SUMMARY.md 与 en/SUMMARY-en.md 若导出时生成，同 SUMMARY 口径豁免。
+  // 两本登记册为 `thorndike termbase render` 的装配产物（禁手改）；形态由 termbase check 管，
+  // 暂不纳入 MD060 表格对齐（生成器后续按 ADR-0061 收口）。
   "ignores": [
-    "SUMMARY.md",
+    "zh/SUMMARY.md",
     "en/SUMMARY.md",
-    "en/SUMMARY-en.md"
+    "en/SUMMARY-en.md",
+    "zh/shu-yu-biao.md",
+    "zh/ren-ming-biao.md"
   ]
 }

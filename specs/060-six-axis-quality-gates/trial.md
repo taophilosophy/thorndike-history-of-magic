@@ -105,3 +105,4 @@
 3. `baseline/register-baseline.md` 语域样章与 `baseline/logic-baseline.jsonl` 逻辑骨架金样本经用户裁定后入库（现未建）。
 4. 六节点 `gate_owner=true` 只在上述三项完成后开启；状态机改动按本仓 ADR 流程（当前按 `rules/00-book-project.md` §5.2 为准）。
 5. T1 后每章均须走过 rv-03–rv-08；`sg-03` 终审仍须用户显式指定（ADR-0054）。
+6. 规则接入已落地：ADR-0127 第 11 条已将六轴判据路径与本文件指针写入 `rules/00-book-project.md` §5.2；该指针不启用 `gate_owner=true`，也不表示试金石已执行（ADR-0128 第 6 条）。

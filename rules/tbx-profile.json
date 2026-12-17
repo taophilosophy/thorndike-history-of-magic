@@ -1,5 +1,6 @@
 {
  "schema": "sep-cn-tbx-profile/1",
+ "book_project_note": "继承自 SEP-CN，仅作语义参照。本书 TBX 剖面以 baseline/termbase/tbx-profile.md 与 ADR-0129 为准：TBX 是唯一机器源，Markdown 为渲染装配产物；本文件“两表是事实源、TBX 是交换视图”在本书不适用。",
  "date": "2026-11-29",
  "note": "064 T177（EP-02）TBX-Core 项目剖面：标准对齐、字段、数据质量维度与候选流程。两表（shu-yu-biao.md／ren-ming-biao.md）仍是事实源；TBX 样本是由两表生成的交换视图，不反向改写。",
  "standards": [

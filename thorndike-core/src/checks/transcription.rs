@@ -75,30 +75,45 @@ pub fn join_printed_lines(lines: &[String]) -> String {
     out
 }
 
+/// `sources.json` 中的卷号→目录名与卷号→PDF 哈希映射。
+#[derive(Debug, Default)]
+struct SourceRegistry {
+    folders: BTreeMap<u64, String>,
+    hashes: BTreeMap<u64, String>,
+}
+
 /// 从 `sources.json` 读取卷号→目录名、卷号→PDF 哈希映射。
-fn load_source_registry(root: &Path) -> (BTreeMap<u64, String>, BTreeMap<u64, String>) {
-    let mut folders = BTreeMap::new();
-    let mut hashes = BTreeMap::new();
-    let Ok(text) = std::fs::read_to_string(root.join("baseline/sources.json")) else {
-        return (folders, hashes);
+fn load_source_registry(root: &Path) -> Result<SourceRegistry, AppError> {
+    let path = root.join("baseline/sources.json");
+    let text =
+        std::fs::read_to_string(&path).map_err(|e| AppError::Missing(format!("无法读取 {}: {e}", rel(root, &path))))?;
+    let doc: Value =
+        serde_json::from_str(&text).map_err(|e| AppError::Data(format!("baseline/sources.json 不是有效 JSON: {e}")))?;
+    let Some(volumes) = doc.get("volumes").and_then(Value::as_array) else {
+        return Err(AppError::Data("baseline/sources.json 缺少 volumes 数组".to_string()));
     };
-    let Ok(doc) = serde_json::from_str::<Value>(&text) else {
-        return (folders, hashes);
-    };
-    if let Some(volumes) = doc.get("volumes").and_then(Value::as_array) {
-        for vol in volumes {
-            let number = json_u64(vol, "volume");
-            let folder = json_str(vol, "folder");
-            if number != 0 && !folder.is_empty() {
-                folders.insert(number, folder);
-            }
-            let sha = vol.get("witness").map(|w| json_str(w, "sha256")).unwrap_or_default();
-            if number != 0 && !sha.is_empty() {
-                hashes.insert(number, sha);
-            }
+    let mut registry = SourceRegistry::default();
+    for vol in volumes {
+        let number = json_u64(vol, "volume");
+        let folder = json_str(vol, "folder");
+        if number != 0 && !folder.is_empty() {
+            registry.folders.insert(number, folder);
+        }
+        let sha = vol.get("witness").map(|w| json_str(w, "sha256")).unwrap_or_default();
+        if number != 0 && !sha.is_empty() {
+            registry.hashes.insert(number, sha);
         }
     }
-    (folders, hashes)
+    Ok(registry)
+}
+
+/// 判断某卷页级台账是否存在（兼容 `vol<N>` 与 `sources.json` 登记目录名两种命名）。
+fn page_ledger_present(root: &Path, volume: u64, folder: Option<&str>) -> bool {
+    let base = root.join("baseline/transcription");
+    if base.join(format!("vol{volume}")).join("pages.jsonl").is_file() {
+        return true;
+    }
+    folder.is_some_and(|name| base.join(name).join("pages.jsonl").is_file())
 }
 
 fn folder_to_volume(rel_en: &str, folders: &BTreeMap<u64, String>) -> Option<u64> {
@@ -516,28 +531,49 @@ fn validate_layout_against_en(
                 .is_some_and(|p| p.footnotes.iter().any(|n| n.key == key && flag(n)))
         };
         for note in &page.footnotes {
-            if note.continues_on_next_page
-                && !has_note(page.scan_page + 1, &note.key, |n| n.continued_from_previous_page)
-            {
-                outcome.err(
-                    "E_LAYOUT_CONT",
-                    format!(
-                        "p.{} 脚注 {} 标记继续至下一页，但下一页无对应续接记录",
-                        page.printed_page, note.key
+            if note.continues_on_next_page {
+                match page.scan_page.checked_add(1) {
+                    Some(next) => {
+                        if !has_note(next, &note.key, |n| n.continued_from_previous_page) {
+                            outcome.err(
+                                "E_LAYOUT_CONT",
+                                format!(
+                                    "p.{} 脚注 {} 标记继续至下一页，但下一页无对应续接记录",
+                                    page.printed_page, note.key
+                                ),
+                            );
+                        }
+                    }
+                    None => outcome.err(
+                        "E_LAYOUT_CONT",
+                        format!(
+                            "p.{} 脚注 {} 标记继续至下一页，但 scan_page={} 已达上界",
+                            page.printed_page, note.key, page.scan_page
+                        ),
                     ),
-                );
+                }
             }
-            if note.continued_from_previous_page && page.scan_page == 0
-                || (note.continued_from_previous_page
-                    && !has_note(page.scan_page - 1, &note.key, |n| n.continues_on_next_page))
-            {
-                outcome.err(
-                    "E_LAYOUT_CONT",
-                    format!(
-                        "p.{} 脚注 {} 标记承接上页，但上一页无对应续出记录",
-                        page.printed_page, note.key
+            if note.continued_from_previous_page {
+                match page.scan_page.checked_sub(1) {
+                    Some(previous) => {
+                        if !has_note(previous, &note.key, |n| n.continues_on_next_page) {
+                            outcome.err(
+                                "E_LAYOUT_CONT",
+                                format!(
+                                    "p.{} 脚注 {} 标记承接上页，但上一页无对应续出记录",
+                                    page.printed_page, note.key
+                                ),
+                            );
+                        }
+                    }
+                    None => outcome.err(
+                        "E_LAYOUT_CONT",
+                        format!(
+                            "p.{} 脚注 {} 标记承接上页，但 scan_page={} 无上一页",
+                            page.printed_page, note.key, page.scan_page
+                        ),
                     ),
-                );
+                }
             }
         }
     }
@@ -554,8 +590,8 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
         "footnote_defs": 0,
         "margin_notes": 0
     }));
-    let (folders, source_hashes) = load_source_registry(root);
-    let ledgers = parse_page_ledgers(root, &source_hashes, &mut outcome)?;
+    let registry = load_source_registry(root)?;
+    let ledgers = parse_page_ledgers(root, &registry.hashes, &mut outcome)?;
     outcome.data["ledger_entries"] = json!(ledgers.total);
     let layouts = parse_layout_ledgers(root, &ledgers.scan_map, &mut outcome)?;
     outcome.data["layout_entries"] = json!(layouts.len());
@@ -572,7 +608,7 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
 
     for file in &en_files {
         let rel_file = rel(root, file);
-        let volume = folder_to_volume(&rel_file, &folders);
+        let volume = folder_to_volume(&rel_file, &registry.folders);
         let Ok(text) = std::fs::read_to_string(file) else {
             outcome.err("E_TR_READ", format!("读取失败: {rel_file}"));
             continue;
@@ -668,13 +704,33 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
 
     validate_layout_against_en(&layouts, &page_slices, &mut outcome);
 
-    // 页级台账与 en/ 页锚点全集对账（按卷）。
-    for (vol, ledger_pages) in &ledgers.by_volume {
-        let Some(marker_pages) = markers_by_volume.get(vol) else {
+    // 页级台账与 en/ 页锚点全集对账（按卷）；整卷台账缺失单独报告。
+    let mut reconcile_volumes: BTreeSet<u64> = ledgers.by_volume.keys().copied().collect();
+    reconcile_volumes.extend(markers_by_volume.keys().copied());
+    for vol in reconcile_volumes {
+        let folder = registry.folders.get(&vol).map(String::as_str);
+        let Some(marker_pages) = markers_by_volume.get(&vol) else {
             outcome.err(
                 "E_TR_LEDGER_MARKER",
                 format!("第 {vol} 卷台账存在，但 en/ 中无任何页锚点"),
             );
+            continue;
+        };
+        let Some(ledger_pages) = ledgers.by_volume.get(&vol) else {
+            if page_ledger_present(root, vol, folder) {
+                outcome.err(
+                    "E_TR_LEDGER_MARKER",
+                    format!("第 {vol} 卷 pages.jsonl 存在但未登记该卷页记录；en/ 锚点为 {marker_pages:?}"),
+                );
+            } else {
+                outcome.err(
+                    "E_TR_LEDGER_MISSING",
+                    format!(
+                        "第 {vol} 卷 en/ 有 {} 个页锚点，但 baseline/transcription/vol{vol}/pages.jsonl 缺失",
+                        marker_pages.len()
+                    ),
+                );
+            }
             continue;
         };
         let missing: Vec<_> = ledger_pages.difference(marker_pages).cloned().collect();
@@ -829,6 +885,89 @@ mod tests {
         fs::write(root.join("baseline/transcription/vol1/pages.jsonl"), "{bad\n").unwrap();
         let err = check(&root).unwrap_err();
         assert_eq!(err.exit_code(), 3);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn missing_volume_ledger_is_reported_when_en_has_markers() {
+        let root = temp_root("ledgermissing");
+        write_fixture(&root);
+        fs::remove_file(root.join("baseline/transcription/vol1/pages.jsonl")).unwrap();
+        let outcome = check(&root).unwrap();
+        let missing = outcome
+            .errors
+            .iter()
+            .filter(|f| f.code == "E_TR_LEDGER_MISSING")
+            .count();
+        assert_eq!(missing, 1, "{:?}", outcome.errors);
+        assert!(!outcome.errors.iter().any(|f| f.code == "E_TR_LEDGER_MARKER"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn folder_named_page_ledger_satisfies_volume_presence() {
+        let root = temp_root("folderledger");
+        write_fixture(&root);
+        let folder = root.join("baseline/transcription/Volume_I");
+        fs::create_dir_all(&folder).unwrap();
+        fs::rename(
+            root.join("baseline/transcription/vol1/pages.jsonl"),
+            folder.join("pages.jsonl"),
+        )
+        .unwrap();
+        fs::rename(
+            root.join("baseline/transcription/vol1/layout.jsonl"),
+            folder.join("layout.jsonl"),
+        )
+        .unwrap();
+        let outcome = check(&root).unwrap();
+        assert!(outcome.is_ok(), "{:?}", outcome.errors);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn missing_sources_registry_is_input_error() {
+        let root = temp_root("nosources");
+        fs::remove_file(root.join("baseline/sources.json")).unwrap();
+        let err = check(&root).unwrap_err();
+        assert_eq!(err.exit_code(), 2);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn invalid_sources_registry_is_data_error() {
+        let root = temp_root("badsources");
+        fs::write(root.join("baseline/sources.json"), "{not-json").unwrap();
+        let err = check(&root).unwrap_err();
+        assert_eq!(err.exit_code(), 3);
+
+        fs::write(root.join("baseline/sources.json"), r#"{"volumes":{}}"#).unwrap();
+        let err = check(&root).unwrap_err();
+        assert_eq!(err.exit_code(), 3);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn scan_page_upper_bound_does_not_overflow() {
+        let root = temp_root("overflow");
+        let ledger = format!(
+            r#"{{"volume":1,"scan_page":{},"printed_page":"1","status":"ok","source_sha256":"abc"}}"#,
+            u64::MAX
+        );
+        fs::write(root.join("baseline/transcription/vol1/pages.jsonl"), ledger + "\n").unwrap();
+        let layout = format!(
+            r#"{{"volume":1,"scan_page":{},"printed_page":"1","running_head":null,"margin_notes":[],"footnote_columns":1,"footnotes":[{{"key":"fn1-1","columns":["full"],"continues_on_next_page":true}}]}}"#,
+            u64::MAX
+        );
+        fs::write(root.join("baseline/transcription/vol1/layout.jsonl"), layout + "\n").unwrap();
+        let en = "# C\n\n<!-- p.1 -->\n\nText[^fn1-1]\n\n[^fn1-1]: note\n";
+        fs::write(root.join("en/Volume_I/01.md"), en).unwrap();
+        let outcome = check(&root).unwrap();
+        assert!(
+            outcome.errors.iter().any(|f| f.code == "E_LAYOUT_CONT"),
+            "{:?}",
+            outcome.errors
+        );
         let _ = fs::remove_dir_all(&root);
     }
     #[test]

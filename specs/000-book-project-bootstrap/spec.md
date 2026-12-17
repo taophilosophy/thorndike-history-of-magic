@@ -28,12 +28,14 @@
 | ---- | ---- | ---- | ---- |
 | I | Macmillan, 1929（第二版修订重印） | 894 | Internet Archive / DLI（`in.ernet.dli.2015.166236`） |
 | II | Macmillan, 1929（第二版修订重印） | 1054 | Internet Archive / ARLIMA（`ahistoryofmagicthorn2ed`） |
-| III | Columbia University Press, 1934 | 860 | IGNCA ASI 38120（Wayback Machine） |
-| IV | Columbia University Press, 1934 | 794 | Internet Archive / DLI（`in.ernet.dli.2015.530350`） |
-| V | Columbia University Press, 1941 | 726 | Internet Archive / DLI（`in.ernet.dli.2015.530351`） |
+| III | 1960 第三印（初版 Columbia University Press, 1934） | 860 | IGNCA ASI 38120（Wayback Machine） |
+| IV | 1960 第三印（初版 Columbia University Press, 1934） | 794 | Internet Archive / DLI（`in.ernet.dli.2015.530350`） |
+| V | 1959 第三印（初版 Columbia University Press, 1941） | 726 | Internet Archive / DLI（`in.ernet.dli.2015.530351`） |
 | VI | Columbia University Press, 1941 | 796 | Internet Archive / ARLIMA（`ahistoryofmagicthorn6`） |
 | VII | Columbia University Press, 1958 | 714 | IGNCA ASI 38124（Wayback Machine） |
 | VIII | Columbia University Press, 1958 | 822 | IGNCA ASI 38125（Wayback Machine） |
+
+注：卷 III–V 的“1960 第三印／1959 第三印”指扫描底本的实际印次；文字基准仍为初版初印（`specs/001` D-03），版次核验证据见 `_sources/audit/baseline_verification-2026-12-16.md` 与 `baseline/sources.json` 的 `verification.notes`。
 
 ## 4. 工程结构
 
@@ -88,5 +90,5 @@ _sources/                    本地扫描底本（gitignore）
 * `zh/` 试点回退：`zh/Volume_I_.../01_Introduction.md` 仅留 H1 骨架；`zh/shu-yu-biao.md`、`zh/ren-ming-biao.md` 清空试点条目，只留标题骨架。
 * 页级台账补齐印刷页 8–11（`baseline/transcription/vol1/pages.jsonl`，11 条），核对两处细节：`fn10-7` 自 p.10 右栏续至 p.11 左栏并跨入右栏、随后为 `fn11-1..3`；p.11 页末止于句中（“dominate all the”），两条边注分别锚定第 2、3 段。
 * 新增逐页版式台账 `baseline/transcription/vol1/layout.jsonl`（11 条）：页眉三段、边注侧别/原折行/段落锚点、脚注分栏与跨页续接；`en/` 脚注定义按页面次序整理。
-* 检查内核重构为 `lib.rs` 模块化 + 薄二进制入口；新增 `check repo`（CI 全仓门禁）与 `check transcription` 的版式台账判据；测试 45 项单元 + 5 项 CLI 集成，行覆盖率 92.68%；CI（Rust-only，含覆盖率 ≥90%、cargo-deny）、Dependabot、`DEPENDENCIES.md`、`CONTRIBUTING.md`、`SECURITY.md`、`CITATION.cff` 就位。
+* 检查内核重构为 `lib.rs` 模块化 + 薄二进制入口；新增 `check repo`（CI 全仓门禁）与 `check transcription` 的版式台账判据；测试 102 项单元 + 6 项 CLI 集成，行覆盖率 93.17%（2026-12-18 代码定稿后复测）；CI（Rust 构建 + Bun markdownlint；含覆盖率 ≥90%、cargo-deny、termbase check）、Dependabot、`DEPENDENCIES.md`、`CONTRIBUTING.md`、`SECURITY.md`、`CITATION.cff` 就位。
 * 详细复核见 `specs/000-book-project-bootstrap/results/2026-12-17-full-review.md`。

@@ -24,6 +24,15 @@ impl AppError {
         }
     }
 
+    /// JSON 信封中的稳定错误码：输入缺失为 `E_INPUT`，数据错误为 `E_DATA`。
+    #[must_use]
+    pub fn code(&self) -> &'static str {
+        match self {
+            Self::Missing(_) => "E_INPUT",
+            Self::Data(_) => "E_DATA",
+        }
+    }
+
     /// 错误信息正文。
     #[must_use]
     pub fn message(&self) -> &str {
@@ -89,6 +98,8 @@ pub struct Outcome {
     pub warnings: Vec<Finding>,
     /// 结构化统计数据。
     pub data: Value,
+    /// 导致检查无法继续的输入/数据错误；优先决定退出码。
+    pub failure: Option<AppError>,
 }
 
 impl Outcome {
@@ -99,6 +110,7 @@ impl Outcome {
             errors: Vec::new(),
             warnings: Vec::new(),
             data,
+            failure: None,
         }
     }
 
@@ -112,32 +124,57 @@ impl Outcome {
         self.warnings.push(Finding::warn(code, message));
     }
 
-    /// 合并另一结果的全部发现（数据由调用方决定是否合并）。
+    /// 记录导致检查无法继续的错误；多种错误并存时保留退出码最高者。
+    pub fn fail(&mut self, err: AppError) {
+        if self
+            .failure
+            .as_ref()
+            .is_none_or(|current| err.exit_code() > current.exit_code())
+        {
+            self.failure = Some(err);
+        }
+    }
+
+    /// 合并另一结果的全部发现与失败状态（数据由调用方决定是否合并）。
     pub fn merge(&mut self, other: Self) {
         self.errors.extend(other.errors);
         self.warnings.extend(other.warnings);
+        if let Some(failure) = other.failure {
+            self.fail(failure);
+        }
     }
 
-    /// 是否无错误。
+    /// 是否无错误且无不可继续的失败。
     #[must_use]
     pub fn is_ok(&self) -> bool {
-        self.errors.is_empty()
+        self.failure.is_none() && self.errors.is_empty()
     }
 
-    /// 判据退出码：无错误为 0，否则为 1。
+    /// 判据退出码：输入缺失为 2，数据错误为 3，否则无错误为 0、有错误为 1。
     #[must_use]
     pub fn exit_code(&self) -> u8 {
-        if self.is_ok() { 0 } else { 1 }
+        if let Some(failure) = &self.failure {
+            failure.exit_code()
+        } else if self.errors.is_empty() {
+            0
+        } else {
+            1
+        }
     }
 
     /// 渲染标准 JSON 信封。
     #[must_use]
     pub fn envelope(&self, tool: &str) -> Value {
         let code = self.exit_code();
+        let failure = self
+            .failure
+            .as_ref()
+            .map(|err| json!({"code": err.code(), "message": err.message()}));
         json!({
             "tool": tool,
             "ok": self.is_ok(),
             "exit_code": code,
+            "failure": failure,
             "warnings": self.warnings.iter().map(Finding::to_json).collect::<Vec<_>>(),
             "errors": self.errors.iter().map(Finding::to_json).collect::<Vec<_>>(),
             "data": self.data,
@@ -147,12 +184,14 @@ impl Outcome {
     /// 渲染输入/数据错误的标准 JSON 信封。
     #[must_use]
     pub fn error_envelope(tool: &str, err: &AppError) -> Value {
+        let code = err.code();
         json!({
             "tool": tool,
             "ok": false,
             "exit_code": err.exit_code(),
+            "failure": {"code": code, "message": err.message()},
             "warnings": [],
-            "errors": [{"level": "error", "code": "E_INPUT", "message": err.message()}],
+            "errors": [{"level": "error", "code": code, "message": err.message()}],
             "data": {},
         })
     }
@@ -166,6 +205,8 @@ mod tests {
     fn app_error_exit_codes() {
         assert_eq!(AppError::Missing(String::new()).exit_code(), 2);
         assert_eq!(AppError::Data(String::new()).exit_code(), 3);
+        assert_eq!(AppError::Missing(String::new()).code(), "E_INPUT");
+        assert_eq!(AppError::Data(String::new()).code(), "E_DATA");
         assert_eq!(AppError::Missing("abc".into()).message(), "abc");
     }
 
@@ -182,8 +223,27 @@ mod tests {
         let envelope = outcome.envelope("thorndike");
         assert_eq!(envelope["ok"], false);
         assert_eq!(envelope["exit_code"], 1);
+        assert!(envelope["failure"].is_null());
         assert_eq!(envelope["warnings"].as_array().unwrap().len(), 1);
         assert_eq!(envelope["errors"][0]["code"], "E");
+    }
+
+    #[test]
+    fn outcome_failure_dominates_exit_code_and_envelope() {
+        let mut outcome = Outcome::new(json!({}));
+        outcome.err("E_CHECK", "sources: 缺少输入");
+        outcome.fail(AppError::Missing("sources: 缺少输入".into()));
+        assert!(!outcome.is_ok());
+        assert_eq!(outcome.exit_code(), 2);
+        let envelope = outcome.envelope("thorndike");
+        assert_eq!(envelope["exit_code"], 2);
+        assert_eq!(envelope["failure"]["code"], "E_INPUT");
+        assert_eq!(envelope["failure"]["message"], "sources: 缺少输入");
+
+        outcome.fail(AppError::Data("sources: 数据损坏".into()));
+        assert_eq!(outcome.exit_code(), 3);
+        let envelope = outcome.envelope("thorndike");
+        assert_eq!(envelope["failure"]["code"], "E_DATA");
     }
 
     #[test]
@@ -192,11 +252,16 @@ mod tests {
         let mut b = Outcome::new(json!({}));
         b.err("E_B", "b");
         b.warn("W_B", "wb");
+        b.fail(AppError::Missing("b missing".into()));
         a.merge(b);
         assert_eq!(a.errors.len(), 1);
         assert_eq!(a.warnings.len(), 1);
+        assert_eq!(a.exit_code(), 2);
+        assert_eq!(a.failure.as_ref().map(AppError::code), Some("E_INPUT"));
         let envelope = Outcome::error_envelope("thorndike", &AppError::Data("bad".into()));
         assert_eq!(envelope["exit_code"], 3);
+        assert_eq!(envelope["errors"][0]["code"], "E_DATA");
+        assert_eq!(envelope["failure"]["code"], "E_DATA");
         assert_eq!(envelope["errors"][0]["message"], "bad");
     }
 }

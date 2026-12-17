@@ -1,12 +1,25 @@
 # baseline 目录
 
-* `sources.json`：八卷底本登记（卷次、版次、PDF 路径、SHA-256、字节数、页数、来源 URL、获取日期、核验状态）。
-* `alt-sources.json`：35 个对校本登记（卷次、文件、页数、字节数、SHA-256、印次年、页宽、文本层与来源注记）；与 8 个底本合计 43 本有效扫描本。文件路径相对 `_sources/`。
+* `sources.json`：八卷底本登记（卷次、版次、PDF 路径、SHA-256、字节数、页数、来源 URL、获取日期、核验状态）；`verification` 字段口径见下节。
+* `alt-sources.json`：35 个对校本登记（卷次、文件、页数、字节数、SHA-256、印次年、页宽、文本层与来源注记）；与 8 个底本合计 43 本有效扫描本。文件路径相对 `_sources/`；`printing_year` 的已知疑点见“对校本登记”节。
 * `termbase/terms.tbx`、`termbase/persons.tbx`：术语与人名的 TBX-Core 唯一机器事实源（ADR-0106／ADR-0127）；`zh/shu-yu-biao.md`、`zh/ren-ming-biao.md` 是 `thorndike termbase render` 生成的装配产物，禁手改。
 * `witnesses/`：第二见证本（Project Gutenberg 等）与扫描底本的逐页差异记录；仅作辅助，不作底稿。
 * `transcription/<volume>/pages.jsonl`：逐页转写台账（页级）。
 * `transcription/<volume>/layout.jsonl`：逐页版式台账（页面结构分析）。
 * `errata/`：原书文字与排印疑点登记。
+
+## 底本登记字段（`sources.json`）
+
+| 字段 | 口径 |
+| ---- | ---- |
+| `edition` | 版次／印次著录：初版年份与实际扫描印次并列（如 “Third printing, 1960 (first edition, Columbia University Press, 1934)”）。 |
+| `edition_verified` | 书名页／版权页的版次与印次已核对；仅表示版次著录有据，不表示全部书页已审计。 |
+| `verification.sha256_verified` | PDF 的 SHA-256 与字节数已按登记值复核（`thorndike check sources` 可机检）。 |
+| `verification.page_count_verified` | PDF 页数已与登记值及扫描实页核对；**不**表示逐页内容已转写，也不表示页序映射、逐页图像质量已审计。2026-12-18 由旧字段 `pages_checked` 更名，语义收紧为“页数核对”。 |
+| `verification.status` | 源审计（`ex-04`）工作流状态。当前取值 `pending-ex04`＝版次与来源已核，页序映射、缺页／重页、遮挡与清晰度审计尚待执行；新增取值须先在本 README 登记。 |
+| `verification.notes` | 核验证据摘要（版权页原文、馆藏章、审计报告引用）。 |
+
+> 页级内容质量另见 `baseline/transcription/<volume>/pages.jsonl` 的 `status`；两者不是同一口径。
 
 ## 页级台账 `pages.jsonl`
 
@@ -41,6 +54,14 @@
 * 页眉：偶数页 `页码 | MAGIC AND EXPERIMENTAL SCIENCE | CHAP.`；奇数页 `I | INTRODUCTION | 页码`；章首页无页眉。
 * 页末多与下页首句接续（p.1–11 全部止于句中），`<!-- p.N -->` 必须落在词间断点处。
 
+## 对校本登记（`alt-sources.json`）
+
+* 35 个副本由 `_sources/alt/manifest.json` 机械转装；`file` 相对 `_sources/`，`sha256`／`bytes`／`pages` 由 `check sources` 与 8 个底本一并核对（43 本口径）。
+* `printing_year` 是**清单著录值，不是经过页图核验的印次结论**。卷四、卷五的 IGNCA 副本存在疑点：
+  * `alt/vol4/vol4_1934_ignca38121.pdf`：`printing_year` 为 `"1934"`，但同条 `source_note` 记 “IGNCA/ASI 38121；版权页列 1934/1953/1960 印次”；该字段可能表示初版／版次年份而非实际印次年。
+  * `alt/vol5/vol5_1941_ignca38122.pdf`：`printing_year` 为 `"1941"`，但同条 `source_note` 记 “IGNCA/ASI 38122；版权页列 1941/1951/1959 印次”；同上。
+* 在上述副本的版权页页图逐条核对前，**不得**据 `printing_year` 断言其为初印或第三印，也不得把底本卷四／卷五已核的 1960／1959 第三印结论移用于这两个 IGNCA 副本；副本印次只作见证属性记录，异文比较按 `specs/001` D-03 以初版初印读法为基准。
+
 ## 校验
 
 ```sh
@@ -49,4 +70,4 @@ cargo run --locked --release -- check all       # 追加 8 底本与 35 对校�
 cargo run --locked --release -- termbase check  # TBX 与两 Markdown 装配产物一致
 ```
 
-`check transcription` 完整校验规则见 `thorndike-core/README.md`。底本 PDF 不纳入 Git。版次核验证据见 `_sources/audit/baseline_verification-2026-12-16.md`：卷 III–IV 为 1960 第三印、卷 V 为 1959 第三印（扫描底本为后印次，文字基准仍为初版初印）。
+`check transcription` 完整校验规则见 `thorndike-core/README.md`。底本 PDF 不纳入 Git。底本版次核验证据见 `_sources/audit/baseline_verification-2026-12-16.md`：底本卷 III–IV 为 1960 第三印、卷 V 为 1959 第三印（扫描底本为后印次，文字基准仍为初版初印）。对校本卷四／五 IGNCA 副本的 `printing_year` 疑点见上节；该结论不适用于对校本。

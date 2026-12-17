@@ -88,3 +88,19 @@
 | `specs/060-six-axis-quality-gates/checklists/q6-punct.md` | `6ba78d290dabdbfecfc81f31007aba2916e1f8e87808eb9ab1ef5808e9351fc9` |
 
 > 注：以上哈希为 2026-12-17 全部文件定稿后复算；本记录自身哈希不复列（自指不可）。
+
+## 7 更正与补充（2026-12-18，不改写上文）
+
+1. **`check repo` 已复绿**：§5 所记“仍仅因 `.workbuddy` 的 `E_JUNK` 红”为 2026-12-17 当时状态。ADR-0127 第 3–4 条已使 `check junk` 读取 `rules/layout.json` 单一源并在 `.gitignore` 增运行态例外；2026-12-18 复测 `thorndike check repo` 为 `ok`，`cargo test --locked` 102 单元＋6 CLI 集成全过，行覆盖率 93.17%（代码定稿后复测）。
+2. **六轴规则接入已落地**：§4 第 4 项（是否在 `rules/00-book-project.md` §5.2 加六轴判据表路径与试金石指针）已由 ADR-0127 第 11 条落地；ADR-0128 二次再基线不改变该指针，不再是待裁项。
+3. **规则基线升级已落地**：§4 第 5 项（继承 `rules/` 旧快照升级）已由 ADR-0127（首轮至 SEP-CN `86517e6`）与 ADR-0128（二次至 `a1c9a40ac`、CI 真实化）落地；ADR-0126 已入库（`git ls-files` 可查），ADR-0128 在当前工作树、尚未提交。
+4. **六轴工具批准表述**：`tasks.md` E 节原记“2026-12-17 获批准”与同文件 B 组、`plan.md` 及本记录 §4 第 1 项的“待批准／未开工”矛盾；本仓无独立批准凭据，已改为“拟定、待批准”，工具 T-10–T-19 仍为 pending。§4 第 1 项继续有效。
+5. **§6 哈希失效提示**：因 2026-12-18 修正 `spec.md`、`tasks.md`、`trial.md`，§6 所列为 2026-12-17 定稿版哈希，现仅具历史价值；修正后实测如下（`plan.md` 与六判据表未改，原哈希仍有效）：
+
+| 文件（本仓） | 2026-12-18 SHA-256 |
+| ---- | ---- |
+| `specs/060-six-axis-quality-gates/spec.md` | `f0815771738d5afcdbc61ac0459b825f04505225a3aef171293dc3869419c89c` |
+| `specs/060-six-axis-quality-gates/tasks.md` | `71f7aba93bac448d225a95049c9c5a3e1e3f6730379d84cf42731cd2eb6ef3fc` |
+| `specs/060-six-axis-quality-gates/trial.md` | `8bfada900f28b26d18186dfd52d8f7a14988d7548be2c9091acf44ae09e8af51` |
+
+> 本更正不篡改上文任何记录；§5 的红状态与 §6 的旧哈希为其时实测。
