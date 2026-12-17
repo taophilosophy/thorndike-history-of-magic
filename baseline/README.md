@@ -1,14 +1,52 @@
 # baseline 目录
 
-* `sources.json`：八卷底本登记（卷次、版次、PDF 路径、SHA-256、页数、来源 URL、获取日期、核验状态）。
+* `sources.json`：八卷底本登记（卷次、版次、PDF 路径、SHA-256、字节数、页数、来源 URL、获取日期、核验状态）。
+* `alt-sources.json`：35 个对校本登记（卷次、文件、页数、字节数、SHA-256、印次年、页宽、文本层与来源注记）；与 8 个底本合计 43 本有效扫描本。文件路径相对 `_sources/`。
+* `termbase/terms.tbx`、`termbase/persons.tbx`：术语与人名的 TBX-Core 唯一机器事实源（ADR-0106／ADR-0127）；`zh/shu-yu-biao.md`、`zh/ren-ming-biao.md` 是 `thorndike termbase render` 生成的装配产物，禁手改。
 * `witnesses/`：第二见证本（Project Gutenberg 等）与扫描底本的逐页差异记录；仅作辅助，不作底稿。
-* `transcription/<volume>/pages.jsonl`：逐页转写台账（扫描页序、印刷页码、状态、备注、源哈希）。
+* `transcription/<volume>/pages.jsonl`：逐页转写台账（页级）。
+* `transcription/<volume>/layout.jsonl`：逐页版式台账（页面结构分析）。
 * `errata/`：原书文字与排印疑点登记。
+
+## 页级台账 `pages.jsonl`
+
+每行一条 JSON，字段：
+
+| 字段 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| `volume` | u64 | 是 | 卷号（1–8） |
+| `scan_page` | u64 | 是 | 扫描底本 PDF 页序（1 起） |
+| `printed_page` | string | 是 | 印刷页标签（阿拉伯数字如 `"8"`，罗马数字如 `"xii"`，无页码可用 `scan.N`） |
+| `status` | enum | 是 | `ok` / `unclear` / `missing`；非 `ok` 触发告警并须对照 `errata/` |
+| `notes` | string | 否 | 页级摘要：承接关系、边注、脚注范围、跨页续接、分栏提示 |
+| `source_sha256` | string | 是 | 该卷底本 PDF 的 SHA-256，须与 `sources.json` 一致 |
+
+## 版式台账 `layout.jsonl`
+
+逐页记录扫描页面的物理结构（基准：卷一扫描页 47–57，印刷页 1–11）。每行一条 JSON：
+
+| 字段 | 类型 | 说明 |
+| ---- | ---- | ---- |
+| `volume` / `scan_page` / `printed_page` | u64 / u64 / string | 与 `pages.jsonl` 同键对应 |
+| `running_head` | null 或 `{left,center,right}` | 页眉三段式结构（偶数页左页码、中书名、右 `CHAP.`；奇数页左章号 `I`、中 `INTRODUCTION`、右页码）；章首页为 `null` |
+| `margin_notes` | 数组 | 每条含 `side`（`left`/`right`）、`text`（还原后的边注短句）、`printed_lines`（原书逐行折行，行末连字符保留）、`paragraph_anchor`（所依附段落的原文起首，须在对应页 `en/` 正文中命中） |
+| `footnote_columns` | 0 / 1 / 2 | 页面底部脚注栏数（0 为无脚注；1 为通栏；2 为左右双栏） |
+| `footnotes` | 数组 | 每条含 `key`（`fn<页>-<序号>`）、`columns`（`["full"]` 或 `["left"]`/`["right"]`/`["left","right"]`）；跨页续接用 `continues_on_next_page: true` 与 `continued_from_previous_page: true` 成对标记 |
+| `notes` | string | 本页结构说明：边注对应段落、脚注分栏流向、跨栏断字合并、页末是否断句等 |
+
+### 结构说明（卷一印刷页 1–11 实测）
+
+* 正文为单栏排版，正文宽度随边注位置内缩；页边短注随机出现在左外缘或右外缘，常排成 2–4 小行，个别 7 行（p.5）。转写规则为对应段首加粗短句，并在 `layout.jsonl` 保留原折行与侧别。
+* 脚注集中在页面底部，按栏自左向右、自上而下排；同一脚注可跨左右栏（`fn2-1`、`fn3-1`、`fn5-3`、`fn6-4`、`fn7-1`、`fn10-6`），甚至跨页续接（`fn10-7` 自 p.10 右栏底部续至 p.11 左栏再跨至右栏，随后才是 `fn11-1..3`）。
+* 页眉：偶数页 `页码 | MAGIC AND EXPERIMENTAL SCIENCE | CHAP.`；奇数页 `I | INTRODUCTION | 页码`；章首页无页眉。
+* 页末多与下页首句接续（p.1–11 全部止于句中），`<!-- p.N -->` 必须落在词间断点处。
 
 ## 校验
 
 ```sh
-thorndike check sources
+cargo run --locked --release -- check repo      # 台账、页锚点、脚注与版式结构
+cargo run --locked --release -- check all       # 追加 8 底本与 35 对校本哈希（需本地 _sources/）
+cargo run --locked --release -- termbase check  # TBX 与两 Markdown 装配产物一致
 ```
 
-核对 `_sources/` 中 PDF 的 SHA-256 与 PDF 页数是否与 `sources.json` 一致。底本 PDF 不纳入 Git。
+`check transcription` 完整校验规则见 `thorndike-core/README.md`。底本 PDF 不纳入 Git。版次核验证据见 `_sources/audit/baseline_verification-2026-12-16.md`：卷 III–IV 为 1960 第三印、卷 V 为 1959 第三印（扫描底本为后印次，文字基准仍为初版初印）。

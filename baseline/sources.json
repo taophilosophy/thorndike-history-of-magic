@@ -44,7 +44,7 @@
       "title_zh": "第二卷 公元最初十三个世纪（下）",
       "folder": "Volume_II_The_First_Thirteen_Centuries_of_Our_Era",
       "edition": "Second printing with corrections, Macmillan, 1929",
-      "edition_verified": false,
+      "edition_verified": true,
       "printed_pages": "vi + 1036",
       "witness": {
         "type": "scan-pdf",
@@ -61,7 +61,7 @@
         "sha256_verified": true,
         "pages_checked": true,
         "status": "pending-ex04",
-        "notes": "待 ex-04 核对书名页与版权页。"
+        "notes": "版权页已见：Copyright, 1923, By The Macmillan Company … Reprinted with corrections, August, 1929。核验见 _sources/audit/baseline_verification-2026-12-16.md。"
       }
     },
     {
@@ -70,8 +70,8 @@
       "title_en": "A History of Magic and Experimental Science, Volume III: Fourteenth and Fifteenth Centuries",
       "title_zh": "第三卷 十四与十五世纪（上）",
       "folder": "Volume_III_Fourteenth_and_Fifteenth_Centuries",
-      "edition": "First edition, Columbia University Press, 1934",
-      "edition_verified": false,
+      "edition": "Third printing, 1960 (first edition, Columbia University Press, 1934)",
+      "edition_verified": true,
       "printed_pages": "xxvi + 827",
       "witness": {
         "type": "scan-pdf",
@@ -88,7 +88,7 @@
         "sha256_verified": true,
         "pages_checked": true,
         "status": "pending-ex04",
-        "notes": "扫描件带 Government of India, Department of Archaeology, Central Archaeological Library 馆藏章。"
+        "notes": "版权页：Copyright © 1934, Columbia University Press — First printing 1934 / Second printing 1953 / Third printing 1960；底本扫描为 1960 第三印，文字裁定仍以初版初印读法为准（specs/001 D-03）。扫描件带 Government of India, Department of Archaeology, Central Archaeological Library 馆藏章。核验见 _sources/audit/baseline_verification-2026-12-16.md。"
       }
     },
     {
@@ -97,8 +97,8 @@
       "title_en": "A History of Magic and Experimental Science, Volume IV: Fourteenth and Fifteenth Centuries",
       "title_zh": "第四卷 十四与十五世纪（下）",
       "folder": "Volume_IV_Fourteenth_and_Fifteenth_Centuries",
-      "edition": "First edition, Columbia University Press, 1934",
-      "edition_verified": false,
+      "edition": "Third printing, 1960 (first edition, Columbia University Press, 1934)",
+      "edition_verified": true,
       "printed_pages": "xviii + 767",
       "witness": {
         "type": "scan-pdf",
@@ -115,7 +115,7 @@
         "sha256_verified": true,
         "pages_checked": true,
         "status": "pending-ex04",
-        "notes": "扫描件带 Central Archaeological Library 馆藏章。"
+        "notes": "版权页同卷 III：First printing 1934 / Second printing 1953 / Third printing 1960；底本扫描为 1960 第三印，文字裁定仍以初版初印读法为准（specs/001 D-03）。扫描件带 Central Archaeological Library 馆藏章。核验见 _sources/audit/baseline_verification-2026-12-16.md。"
       }
     },
     {
@@ -124,8 +124,8 @@
       "title_en": "A History of Magic and Experimental Science, Volume V: The Sixteenth Century",
       "title_zh": "第五卷 十六世纪（上）",
       "folder": "Volume_V_The_Sixteenth_Century",
-      "edition": "First edition, Columbia University Press, 1941",
-      "edition_verified": false,
+      "edition": "Third printing, 1959 (first edition, Columbia University Press, 1941)",
+      "edition_verified": true,
       "printed_pages": "xxii + 695",
       "witness": {
         "type": "scan-pdf",
@@ -142,7 +142,7 @@
         "sha256_verified": true,
         "pages_checked": true,
         "status": "pending-ex04",
-        "notes": "待 ex-04 核对书名页与版权页。"
+        "notes": "版权页：Copyright © 1941, Columbia University Press — First printing 1941 / Second printing 1951 / Third printing 1959；底本扫描为 1959 第三印，文字裁定仍以初版初印读法为准（specs/001 D-03）。核验见 _sources/audit/baseline_verification-2026-12-16.md。"
       }
     },
     {
@@ -152,7 +152,7 @@
       "title_zh": "第六卷 十六世纪（下）",
       "folder": "Volume_VI_The_Sixteenth_Century",
       "edition": "First edition, Columbia University Press, 1941",
-      "edition_verified": false,
+      "edition_verified": true,
       "printed_pages": "xviii + 766",
       "witness": {
         "type": "scan-pdf",
@@ -169,7 +169,7 @@
         "sha256_verified": true,
         "pages_checked": true,
         "status": "pending-ex04",
-        "notes": "Google 扫描，University of Michigan 原藏。"
+        "notes": "版权页：COPYRIGHT 1941 BY COLUMBIA UNIVERSITY PRESS, NEW YORK（无后印记录，初版初印）。Google 扫描，University of Michigan 原藏。核验见 _sources/audit/baseline_verification-2026-12-16.md。"
       }
     },
     {
@@ -179,7 +179,7 @@
       "title_zh": "第七卷 十七世纪（上）",
       "folder": "Volume_VII_The_Seventeenth_Century",
       "edition": "First edition, Columbia University Press, 1958",
-      "edition_verified": false,
+      "edition_verified": true,
       "printed_pages": "x + 695",
       "witness": {
         "type": "scan-pdf",
@@ -196,7 +196,7 @@
         "sha256_verified": true,
         "pages_checked": true,
         "status": "pending-ex04",
-        "notes": "对应 ASI 书目第 38124 号（714 页）。"
+        "notes": "版权页：PUBLISHED 1958, COLUMBIA UNIVERSITY PRESS, NEW YORK（无后印记录，初版初印）。对应 ASI 书目第 38124 号（714 页）。核验见 _sources/audit/baseline_verification-2026-12-16.md。"
       }
     },
     {
@@ -206,7 +206,7 @@
       "title_zh": "第八卷 十七世纪（下）",
       "folder": "Volume_VIII_The_Seventeenth_Century",
       "edition": "First edition, Columbia University Press, 1958",
-      "edition_verified": false,
+      "edition_verified": true,
       "printed_pages": "viii + 808",
       "witness": {
         "type": "scan-pdf",
@@ -223,7 +223,7 @@
         "sha256_verified": true,
         "pages_checked": true,
         "status": "pending-ex04",
-        "notes": "对应 ASI 书目第 38125 号（822 页）。"
+        "notes": "版权页：PUBLISHED 1958, COLUMBIA UNIVERSITY PRESS, NEW YORK（无后印记录，初版初印）。对应 ASI 书目第 38125 号（822 页）。核验见 _sources/audit/baseline_verification-2026-12-16.md。"
       }
     }
   ]

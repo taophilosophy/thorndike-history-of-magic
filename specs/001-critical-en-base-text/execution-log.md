@@ -1,0 +1,58 @@
+# 001 执行记录（`execution-log.md`）
+
+* 规格：`specs/001-critical-en-base-text`；正本：`ren-wu-shu-001.md`
+* 记录规则：只追加；每次记录日期、动作、输出、证据与未决项。
+
+## 2026-12-17 01:05 CST（阶段 0：立项包与 Lean 证明）
+
+### 输入与裁定
+
+* 用户指令（2026-12-16）：OCR 所有版本、比较原文，建立纯洁干净且符合学术要求的 `en/` 底本 Markdown；markdownlint 必须通过；中文翻译除非批准一律禁止；不计成本；建立任务书 001 及 specs 四件套并作 Lean 证明，但不执行具体转写任务；禁止本地大模型、禁止本机资源 OCR、只用会话模型直通、禁止下载离线模型。
+* 用户逐项答复：D-01 选 **Lean 4 形式化证明**；D-02 选 **全部有效扫描本（8 底本＋35 alt＝43）**；D-03 选 **底本为准、逐条裁定**；D-04 选 **只交立项包＋Lean 证明**。裁定登记见 `spec.md` §0.2。
+* 追加线索：用户提示 Lean 已在 SEP-CN 项目有下载。经查，SEP-CN 侧仅有不完整/损坏的试验件（`Temp/lean-trial-065` 的 bin 为空；`C:/迅雷下载/lean-4.36.0-windows.tar.zst.xltd` 的 zstd 流在约 1 MB 处即报损坏），不可用于机器验证；故按 `lean-toolchain` 钉定版本自 GitHub Release 取得官方 `v4.37.0` 工具链，仅解压至 `_sources/toolchains/lean-4.37.0-windows/`（gitignored），未改动 SEP-CN 任何文件。
+
+### 产出文件（新增，均在 `specs/001-critical-en-base-text/`）
+
+| 文件 | 行数 | SHA-256（写入时） |
+| ---- | ---: | ----------------- |
+| `spec.md` | 199 | `f4fab83125b26fcca223180997f46783d03e987e0a5306c4a2528d68aa8132fc` |
+| `ren-wu-shu-001.md` | 170 | `1ab412319143723b30d751604194e5170972c1ae89c6d5fcd423835d3d9ed97e` |
+| `plan.md` | 49 | `3f9a1fdcfd135b84169b5ebf4d5348a24a43e1d5f20e09dfebbcd0bfe8161723` |
+| `tasks.md` | 63 | `aec2a3f8475bbf8a36deb711b40ba5400caa94cb84d1b942054cb077b1cc106d` |
+| `bin/lean/Thorndike001.lean` | — | `8d73cd0af72a6bc593507d7ae057dca777998c237de010b28fc078153abf78d8` |
+| `bin/lean/lean-toolchain` | 1 | `32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e` |
+| `results/lean-check.txt` | — | 编译输出存档 |
+| `results/a3-checks.txt` | — | 机检输出存档 |
+
+### 基准钉
+
+* `HEAD`：`ae0eb76f822baf8637e3e1efe6245093d7e542d3`（项目仓库；未提交本轮新增文件）
+* `baseline/sources.json` SHA-256：`a64def1b6231b1f80001029c8252fce6ddea9a899611cf6cc8a72537e15002c5`
+* `_sources/alt/manifest.csv` SHA-256：`8716b5f13e16b04261d7736f8affb4a78e8e2b737991df745d9936496d1dee30`
+* `.markdownlint-cli2.jsonc` SHA-256：`748b1c4f690b9cfca22fa13462a22f1a94bd462133a61fa705715f6a61f55790`
+
+### Lean 4 机器验证
+
+* 工具链：Lean `v4.37.0`（`x86_64-w64-windows-gnu`，commit `8ace68f13a4e75a6379035dc8cb6366221ca8c1d`，Release），路径 `_sources/toolchains/lean-4.37.0-windows/bin/lean.exe`。
+* 命令：`lean Thorndike001.lean`（cwd：`specs/001-critical-en-base-text/bin/lean`）。
+* 结果：退出码 0，无 error／warning；7 条 `#print axioms` 均不含 `sorryAx`（仅 `propext`、`Classical.choice`、`Quot.sound`）。输出见 `results/lean-check.txt`。
+* 依赖：仅核心库 `Init`；无 Mathlib、无 lake 外部依赖、无本地 LLM/OCR。
+
+### 机检（阶段 0 新增文档）
+
+* `thorndike check doc-size`：`ok`，退出码 0。
+* markdownlint（只读规则面，新增 `specs/001-critical-en-base-text/*.md`）：0 issue（见 `results/a3-checks.txt`）。
+* `thorndike check repo`：仅 1 项 `E_JUNK`——根目录未登记条目 `.workbuddy`（本会话记忆目录）。`rules/layout.json` 已把 `.workbuddy` 登记为 untracked runtime 目录，但 `thorndike-core/src/checks/junk.rs` 的 `ALLOWED_ROOT` 未收录、`.gitignore` 未忽略。该问题属仓库治理/工具不一致，本轮未获权改代码、规则或 `.gitignore`，未处理；与 `specs/001` 新增文件无关，待治理会话修复。
+
+### 未做与未决
+
+* 未执行任何页面的读图转写、未写 `en/`、`zh/`、`baseline/sources.json`、`baseline/transcription/`；未调用本地 OCR 或本地/离线模型；未下载模型权重；未改动 SEP-CN。
+* 阶段 1 及以后（A4 副本基线登记、试金石、B–G 组）状态为待用户批准；`tasks.md` 已记。
+* 卷 III、VII、VIII 低清页图（约 100–150 dpi）仍需用户提供高清借阅/全览页图后终转写；该事项不阻塞阶段 0。
+
+## 2026-12-17 01:09 CST（阶段 0 补记：状态回填与机检落盘）
+
+* `tasks.md` 回填 A2／A3 完成状态后最终 SHA-256：`fa331b8c601b4dd46993044eeb9638b183f234f6671efd9a8add1220284403a2`（此前表中“写入时”哈希为回填前版本）。
+* `results/lean-check.txt` SHA-256：`3650f4496cb0edec6d4b7d88ee418b86206c260c62720b6841dbd24bafa8c1dd`。
+* `results/a3-checks.txt` SHA-256：`291729aa937c86b4f4c9970c26a227acab5a3b45b4ada5a1d31d215396b120b8`。
+* markdownlint 对 `specs/001-critical-en-base-text/*.md` 共 5 文件复核 0 issue；`check doc-size` ok；`check repo` 仍仅因 `.workbuddy` 的 `E_JUNK` 失败（见上条未决项）。

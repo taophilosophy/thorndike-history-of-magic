@@ -1,0 +1,20 @@
+# 阶段 0 机检记录 — specs/001-critical-en-base-text
+date: 2026-12-17 01:09:13 +0800
+
+## check doc-size
+ok
+exit=0
+
+## markdownlint (read-only; new spec md only)
+markdownlint-cli2 v0.24.2 (markdownlint v0.42.2)
+Finding: specs/001-critical-en-base-text/*.md !bun.lock !SUMMARY.md !en/SUMMARY.md !en/SUMMARY-en.md !tools/tests/fixtures/**
+Linting: 5 files
+Summary: 0 issues in 0 files
+exit=0
+
+## check repo
+fail
+error [E_JUNK]: 根目录出现未登记条目: .workbuddy
+exit=1
+
+note: E_JUNK .workbuddy 为仓库既有工具白名单与 rules/layout.json 不一致，非 specs/001 新增文件。

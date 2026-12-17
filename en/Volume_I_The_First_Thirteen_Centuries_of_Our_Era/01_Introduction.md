@@ -24,7 +24,35 @@ Aim of this book—Period covered—How to study the history of thought—Defini
 
 **Divination in early China.** Of the five classics included in the Confucian Canon, *The Book of Changes* (*I Ching* or *Yi-King*), regarded by<!-- p.7 --> some as the oldest work in Chinese literature and dated back as early as 3000 B.C., in its rudimentary form appears to have been a method of divination by means of eight possible combinations in triplets of a line and a broken line. Thus, if *a* be a line and *b* a broken line, we may have *aaa*, *bbb*, *aab*, *bba*, *abb*, *baa*, *aba*, and *bab*. Possibly there is a connection with the use of knotted cords which, Chinese writers state, preceded written characters, like the method used in ancient Peru. More certain would seem the resemblance to the medieval method of divination known as geomancy, which we shall encounter later in our Latin authors. Magic and astrology might, of course, be traced all through Chinese history and literature. But, contenting ourselves with this single example of the antiquity of such arts in the civilization of the far east, let us turn to other ancient cultures which had a closer and more unmistakable influence upon the western world.
 
-**Magic in ancient Egypt.** Of the ancient Egyptians Budge writes, “The belief in magic influenced their minds . . . from the earliest to the latest period of their history . . . in a manner which, at this stage in the history of the world, is very difficult to understand.”[^fn7-1] To the ordinary historical student the evidence for this assertion does not seem quite so overwhelming as the Egyptologists would have us think. It looks thinner when we begin to spread it out over a stretch of four
+**Magic in ancient Egypt.** Of the ancient Egyptians Budge writes, “The belief in magic influenced their minds . . . from the earliest to the latest period of their history . . . in a manner which, at this stage in the history of the world, is very difficult to understand.”[^fn7-1] To the ordinary historical student the evidence for this assertion does not seem quite so overwhelming as the Egyptologists would have us think. It looks thinner when we begin to spread it out over a stretch of four<!-- p.8 --> thousand years, and it scarcely seems scientific to adduce details from medieval Arabic tales or from the late Greek fiction of the Pseudo-Callisthenes or from papyri of the Christian era concerning the magic of early Egypt. And it may be questioned whether two stories preserved in the Westcar papyrus, written many centuries afterwards, are alone “sufficient to prove that already in the Fourth Dynasty the working of magic was a recognized art among the Egyptians.”[^fn8-1]
+
+**Magic and Egyptian religion.** At any rate we are told that the belief in magic not only was predynastic and prehistoric, but was “older in Egypt than the belief in God.”[^fn8-2] In the later religion of the Egyptians, along with more lofty and intellectual conceptions, magic was still a principal ingredient.[^fn8-3] Their mythology was affected by it[^fn8-4] and they not only combated demons with magical formulae but believed that they could terrify and coerce the very gods by the same method, compelling them to appear, to violate the course of nature by miracles, or to admit the human soul to an equality with themselves.[^fn8-5]
+
+**Mortuary magic.** Magic was as essential in the future life as here on earth among the living. Many, if not most, of the observances and objects connected with embalming and burial had a magic purpose or mode of operation; for instance, the “magic eyes placed over the opening in the side of the body through which the embalmer removed the intestines,”[^fn8-6] or the mannikins and models of houses buried with the dead. In the process of embalming the wrapping of each bandage was accompanied by the utterance of magic words.[^fn8-7] In “the oldest chapter of human thought extant”—the Pyramid<!-- p.9 --> Texts written in hieroglyphic at the tombs at Sakkara of Pharaohs of the fifth and sixth dynasties (c. 2625-2475 B.C.), magic is so manifest that some have averred “that the whole body of Pyramid Texts is simply a collection of magical charms.”[^fn9-1] The scenes and objects painted on the walls of the tombs, such as those of nobles in the fifth and sixth dynasties, were employed with magic intent and were meant to be realized in the future life; and with the twelfth dynasty the Egyptians began to paint on the insides of the coffins the objects that were formerly actually placed within.[^fn9-2] Under the Empire the famous *Book of the Dead* is a collection of magic pictures, charms, and incantations for the use of the deceased in the hereafter,[^fn9-3] and while it is not of the early period, we hear that “a book with words of magic power” was buried with a pharaoh of the Old Kingdom. Budge has “no doubt that the object of every religious text ever written on tomb, stele, amulet, coffin, papyrus, etc., was to bring the gods under the power of the deceased, so that he might be able to compel them to do his will.”[^fn9-4] Breasted, on the other hand, thinks that the amount and complexity of this mortuary magic increased greatly in the later period under popular and priestly influence.[^fn9-5]
+
+**Magic in daily life.** Breasted nevertheless believes that magic had played a great part in daily life throughout the whole course of Egyptian history. He writes, “It is difficult for the modern mind to understand how completely the belief in magic penetrated the whole substance of life, dominating popular custom and constantly appearing in the simplest acts of the daily household routine, as much a matter of course as<!-- p.10 --> sleep or the preparation of food. It constituted the very atmosphere in which the men of the early oriental world lived. Without the saving and salutary influence of such magical agencies constantly invoked, the life of an ancient household in the East was unthinkable.”[^fn10-1]
+
+**Power of words, images, amulets.** Most of the main features and varieties of magic known to us at other times and places appear somewhere in the course of Egypt’s long history. For one thing we find the ascription of magic power to words and names. The power of words, says Budge, was thought to be practically unlimited, and “the Egyptians invoked their aid in the smallest as well as in the greatest events of their life.”[^fn10-2] Words might be spoken, in which case they “must be uttered in a proper tone of voice by a duly qualified man,” or they might be written, in which case the material upon which they were written might be of importance.[^fn10-3] In speaking of mortuary magic we have already noted the employment of pictures, models, mannikins, and other images, figures, and objects. Wax figures were also used in sorcery,[^fn10-4] and amulets are found from the first, although their particular forms seem to have altered with different periods.[^fn10-5] Scarabs are of course the most familiar example.
+
+**Magic in Egyptian medicine.** Egyptian medicine was full of magic and ritual and its therapeusis consisted mainly of “collections of incantations and weird random mixtures of roots and refuse.”[^fn10-6] Already we find the recipe and the occult virtue conceptions, the elaborate polypharmacy and the accompanying hocus-pocus which we shall meet in Pliny and the middle ages. The Egyptian doctors used herbs from other countries and preferred compound medicines containing a dozen ingredients to simple medicines.[^fn10-7] Already we find such magic<!-- p.11 --> logic as that the hair of a black calf will keep one from growing gray.[^fn11-1] Already the parts of animals are a favorite ingredient in medical compounds, especially those connected with the organs of generation, on which account they were presumably looked upon as life-giving, or those which were recommended mainly by their nastiness and were probably thought to expel the demons of disease by their disagreeable properties.
+
+**Demons and disease.** In ancient Egypt, however, disease seems not to have been identified with possession by demons to the extent that it was in ancient Assyria and Babylonia. While Breasted asserts that “disease was due to hostile spirits and against these only magic could avail,”[^fn11-2] Budge contents himself with the more cautious statement that there is “good reason for thinking that some diseases were attributed to . . . evil spirits . . . entering . . . human bodies . . . but the texts do not afford much information”[^fn11-3] on this point. Certainly the beliefs in evil spirits and in magic do not always have to go together, and magic might be employed against disease whether or not it was ascribed to a demon.
+
+**Magic and science.** In the case of medicine as in that of religion Breasted takes the view that the amount of magic became greater in the Middle and New Kingdoms than in the Old Kingdom. This is true so far as the amount of space occupied by it in extant records is concerned. But it would be rash to assume that this marks a decline from a more rational and scientific attitude in the Old Kingdom. Yet Breasted rather gives this impression when he writes concerning the Old Kingdom that many of its recipes were useful and rational, that “medicine was already in the possession of much empirical wisdom, displaying close and accurate observation,” and that what “precluded any progress toward real science was the belief in magic, which later began to dominate all the
+
+[^fn1-1]: Lectures on the Philosophy of Religion; quoted by Sir James Frazer, *The Magic Art* (1911), I, 426.
+
+[^fn2-1]: That field has already been treated by Joseph Hansen, *Zauberwahn, Inquisition und Hexenprozess im Mittelalter*, 1900, and will be further illuminated by *A History of Witchcraft in Europe*, soon to be edited by Professor George L. Burr from H. C. Lea’s materials. See also a work just published by Miss M. A. Murray, *The Witch-Cult in Western Europe*, Oxford, 1921.
+
+[^fn3-1]: Some of my scientific friends have urged me to begin with Aristotle, as being a much abler scientist than Pliny, but this would take us rather too far back in time and I have not felt equal to a treatment of the science of the genuine Aristotle *per se*, although in the course of this book I shall say something of his medieval influence and more especially of the Pseudo-Aristotle.
+
+[^fn5-1]: Frazer has, of course, repeatedly made the point that modern science is an outgrowth from primitive magic. Carveth Read, *The Origin of Man*, 1920, in his chapter on “Magic and Science” contends that “in no case . . . is Science derived from Magic” (p. 337), but this is mainly a logical and ideal distinction, since he admits that “for ages” science “is in the hands of wizards.”
+
+[^fn5-2]: I am glad to see that other writers on magic are taking this view; for instance, E. Doutté, *Magie et religion dans l’Afrique du Nord*, Alger, 1909, p. 351.
+
+[^fn5-3]: *Golden Bough*, 1894, I, 420. W. I. Thomas, “The Relation of the Medicine-Man to the Origin of the Professional Occupations” (reprinted in his *Source Book for Social Origins*, 4th edition, pp. 281-303), in which he disputes Herbert Spencer’s “thesis that the medicine-man is the source and origin of the learned and artistic occupations,” does not really conflict with Frazer’s statement, since for Thomas the medicine-man is a priest rather than a magician. Thomas remarks later in the same book (p. 437), “Furthermore, the whole attempt of the savage to control the outside world, so far as it contained a theory or a doctrine, was based on magic.”
+
+[^fn5-4]: *Chaldean Magic and Sorcery*, 1878, p. 70.
 
 [^fn6-1]: Jules Combarieu, *La musique et la magie*, Paris, 1909, p. v.
 
@@ -42,16 +70,46 @@ Aim of this book—Period covered—How to study the history of thought—Defini
 
     The following later but briefer treatments add little to Budge: Alfred Wiedemann, *Magie und Zauberei im Alten Ägypten*, Leipzig, 1905, and *Die Amulette der alten Ägypter*, Leipzig, 1910, both in *Der Alte Orient*; Alexandre Moret, *La magie dans l’Égypte ancienne*, Paris, 1906, in *Musée Guimet, Annales, Bibliothèque de vulgarisation*, XX, 241-81.
 
-[^fn5-1]: Frazer has, of course, repeatedly made the point that modern science is an outgrowth from primitive magic. Carveth Read, *The Origin of Man*, 1920, in his chapter on “Magic and Science” contends that “in no case . . . is Science derived from Magic” (p. 337), but this is mainly a logical and ideal distinction, since he admits that “for ages” science “is in the hands of wizards.”
+[^fn8-1]: Budge (1899), p. 19. At pp. 7-10 Budge dates the Westcar Papyrus about 1550 B. C. and Cheops, of whom the tale is told, in 3800 B. C. It is now customary to date the Fourth Dynasty, to which Cheops belonged, about 2900-2750 B. C. Breasted, *History of Egypt*, pp. 122-3, speaks of a folk tale preserved in the papyrus Westcar some nine (?) centuries after the fall of the Fourth Dynasty.
 
-[^fn5-2]: I am glad to see that other writers on magic are taking this view; for instance, E. Doutté, *Magie et religion dans l’Afrique du Nord*, Alger, 1909, p. 351.
+[^fn8-2]: Budge, p. ix.
 
-[^fn5-3]: *Golden Bough*, 1894, I, 420. W. I. Thomas, “The Relation of the Medicine-Man to the Origin of the Professional Occupations” (reprinted in his *Source Book for Social Origins*, 4th edition, pp. 281-303), in which he disputes Herbert Spencer’s “thesis that the medicine-man is the source and origin of the learned and artistic occupations,” does not really conflict with Frazer’s statement, since for Thomas the medicine-man is a priest rather than a magician. Thomas remarks later in the same book (p. 437), “Furthermore, the whole attempt of the savage to control the outside world, so far as it contained a theory or a doctrine, was based on magic.”
+[^fn8-3]: Budge, pp. xxiii-xxiv.
 
-[^fn5-4]: *Chaldean Magic and Sorcery*, 1878, p. 70.
+[^fn8-4]: For magical myths see E. Naville, *The Old Egyptian Faith*, English translation by C. Campbell, 1909, p. 233 et seq.
 
-[^fn1-1]: Lectures on the Philosophy of Religion; quoted by Sir James Frazer, *The Magic Art* (1911), I, 426.
+[^fn8-5]: Budge, pp. 3-4; Lenormant, *Chaldean Magic*, p. 100; Wiedemann (1905), pp. 12, 14, 31.
 
-[^fn2-1]: That field has already been treated by Joseph Hansen, *Zauberwahn, Inquisition und Hexenprozess im Mittelalter*, 1900, and will be further illuminated by *A History of Witchcraft in Europe*, soon to be edited by Professor George L. Burr from H. C. Lea’s materials. See also a work just published by Miss M. A. Murray, *The Witch-Cult in Western Europe*, Oxford, 1921.
+[^fn8-6]: So labelled in the Egyptian Museum at Cairo.
 
-[^fn3-1]: Some of my scientific friends have urged me to begin with Aristotle, as being a much abler scientist than Pliny, but this would take us rather too far back in time and I have not felt equal to a treatment of the science of the genuine Aristotle *per se*, although in the course of this book I shall say something of his medieval influence and more especially of the Pseudo-Aristotle.
+[^fn8-7]: Budge, p. 185.
+
+[^fn9-1]: Breasted (1912), pp. 84-5, 93-5. “Systematic study” of the Pyramid Texts has been possible “only since the appearance of Sethe’s great edition.”—*Die Altägyptischen Pyramidentexte*, Leipzig, 1908-1910, 2 vols.
+
+[^fn9-2]: Budge, pp. 104-7.
+
+[^fn9-3]: Many of them are to enable the dead man to leave his tomb at will; hence the Egyptian title, “The Chapters of Going Forth by Day.” Breasted, *History of Egypt*, p. 175.
+
+[^fn9-4]: Budge, p. 28.
+
+[^fn9-5]: *History of Egypt*, p. 175; pp. 249-50 for the further increase in mortuary magic after the Middle Kingdom, and pp. 369-70, 390, etc., for Ikhnaton’s vain effort to suppress this mortuary magic. See also Breasted (1912), pp. 95-6, 281, 292-6, etc.
+
+[^fn10-1]: Breasted (1912), pp. 290-1.
+
+[^fn10-2]: Budge, pp. xi, 170-1.
+
+[^fn10-3]: Budge, p. 4.
+
+[^fn10-4]: Budge, pp. 67-70, 73, 77.
+
+[^fn10-5]: Budge, pp. 27-28, 41, 60.
+
+[^fn10-6]: From the abstract of a paper on *The History of Egyptian Medicine*, read by T. Wingate Todd at the annual meeting of the American Historical Association, 1919. See also B. Holmes and P. G. Kitterman, *Medicine in Ancient Egypt: the Hieratic Material*, Cincinnati, 1914, 34 pp., reprinted from *The Lancet-Clinic*.
+
+[^fn10-7]: See H. L. Löring, *Die über die medicinischen Kenntnisse der alten Aegypter berichtenden Papyri vergleichen mit den medic. Schriften griech. u. römischer Autoren*, Leipzig, 1888. Also Joret, I (1897) 310-11, and the article there cited by G. Ebers, Ein Kopferecept aus dem Papyrus Ebers, in *Zeitschrift f. aegypt. Sprache*, XII (1874), p. 106. M. A. Ruffer, *Palaeopathology of Egypt*, 1921.
+
+[^fn11-1]: *History of Egypt*, p. 101.
+
+[^fn11-2]: *Ibid.*, p. 102.
+
+[^fn11-3]: Budge, p. 206.

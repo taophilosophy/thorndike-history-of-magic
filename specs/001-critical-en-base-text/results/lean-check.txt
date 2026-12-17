@@ -1,0 +1,16 @@
+# Lean check — specs/001-critical-en-base-text
+date_utc: 2026-12-16T17:01:37Z
+toolchain: leanprover/lean4:v4.37.0
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+command: lean Thorndike001.lean (cwd specs/001-critical-en-base-text/bin/lean)
+result: exit 0
+--- stdout/stderr ---
+'Thorndike001.existsUnique_of_length_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thorndike001.baseline_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thorndike001.plan_covers' depends on axioms: [propext, Quot.sound]
+'Thorndike001.allPages_covers' depends on axioms: [propext, Quot.sound]
+'Thorndike001.distinct_len_two' depends on axioms: [propext]
+'Thorndike001.adjudicateWith_witnessed' depends on axioms: [propext]
+'Thorndike001.translate_requires_approval' depends on axioms: [propext, Classical.choice]
+--- warnings/errors ---
+stderr_lines: 0
