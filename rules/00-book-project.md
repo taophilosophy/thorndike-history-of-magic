@@ -131,7 +131,7 @@ pending → cleared → ex-04_checked（源审计）→ tr-02_checked（初译�
 
 6.2 首批检查项：
 
-* `thorndike check sources`：核对 `baseline/sources.json` 与 `_sources/` PDF 的 SHA-256、页数；
+* `thorndike check sources`：核对 `baseline/sources.json` 8 底本与 `baseline/alt-sources.json` 35 对校本的 SHA-256、字节数、必填字段与数量（43 本口径）；`pdf_pages` 只校验字段，实际 PDF 页数由 2026-12-16 审计（`_sources/audit/`）另核；
 * `thorndike check summary`：核对 `zh/SUMMARY.md` 链接文件存在、H1 与目录文字一致；
 * `thorndike check quotes`：检查 `zh/` 中的直角引号、直引号与引号配对；
 * `thorndike check doc-size`：叙事/规则/规格文件超限检查；

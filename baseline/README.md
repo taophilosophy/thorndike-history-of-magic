@@ -15,7 +15,7 @@
 | `edition` | 版次／印次著录：初版年份与实际扫描印次并列（如 “Third printing, 1960 (first edition, Columbia University Press, 1934)”）。 |
 | `edition_verified` | 书名页／版权页的版次与印次已核对；仅表示版次著录有据，不表示全部书页已审计。 |
 | `verification.sha256_verified` | PDF 的 SHA-256 与字节数已按登记值复核（`thorndike check sources` 可机检）。 |
-| `verification.page_count_verified` | PDF 页数已与登记值及扫描实页核对；**不**表示逐页内容已转写，也不表示页序映射、逐页图像质量已审计。2026-12-18 由旧字段 `pages_checked` 更名，语义收紧为“页数核对”。 |
+| `verification.page_count_verified` | 2026-12-16 外部审计（PyMuPDF/pypdf 读取实际页树）已将 PDF 页数与登记值核对；**不**表示逐页内容已转写，也不表示页序映射、逐页图像质量已审计。2026-12-18 由旧字段 `pages_checked` 更名，语义收紧为“页数核对”。`thorndike check sources` 当前只校验 `pdf_pages` 字段为正整数并输出 `pdf_pages_verified:false`，不解析 PDF 页树。 |
 | `verification.status` | 源审计（`ex-04`）工作流状态。当前取值 `pending-ex04`＝版次与来源已核，页序映射、缺页／重页、遮挡与清晰度审计尚待执行；新增取值须先在本 README 登记。 |
 | `verification.notes` | 核验证据摘要（版权页原文、馆藏章、审计报告引用）。 |
 
@@ -56,7 +56,7 @@
 
 ## 对校本登记（`alt-sources.json`）
 
-* 35 个副本由 `_sources/alt/manifest.json` 机械转装；`file` 相对 `_sources/`，`sha256`／`bytes`／`pages` 由 `check sources` 与 8 个底本一并核对（43 本口径）。
+* 35 个副本由 `_sources/alt/manifest.json` 机械转装；`file` 相对 `_sources/`，`sha256`／`bytes`／`pages` 为登记字段；`check sources` 校验文件存在、哈希／字节数与字段类型，页数由 2026-12-16 外部审计另核（机检当前不解析 PDF 页树）。
 * `printing_year` 是**清单著录值，不是经过页图核验的印次结论**。卷四、卷五的 IGNCA 副本存在疑点：
   * `alt/vol4/vol4_1934_ignca38121.pdf`：`printing_year` 为 `"1934"`，但同条 `source_note` 记 “IGNCA/ASI 38121；版权页列 1934/1953/1960 印次”；该字段可能表示初版／版次年份而非实际印次年。
   * `alt/vol5/vol5_1941_ignca38122.pdf`：`printing_year` 为 `"1941"`，但同条 `source_note` 记 “IGNCA/ASI 38122；版权页列 1941/1951/1959 印次”；同上。
