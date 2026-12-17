@@ -90,9 +90,9 @@
 * **验收**：新增文档无体积超限；markdownlint 对新增 `specs/` 文件 0 error；`thorndike check repo` 中与本次新增相关的检查无新增 error（既有他人会话改动若存在另记基线，不混为本任务问题）。
 * **证据**：`results/a3-checks.txt`。
 
-#### 001-A4 副本基线登记（待执行）
+#### 001-A4 副本基线登记（已完成，2026-12-18 补遗）
 
-* **状态**：待执行（须批准后做；仍属只读清点，不 OCR、不改 `en/`）。
+* **状态**：已完成（只读清点，不 OCR、不改 `en/`）。产物 `results/copy-registry.json`（43 行）与 `results/2026-12-18-a4-check.txt`；页树机器复核仍未实现，见收口报告 §3。
 * **任务**：生成 `results/copy-registry.json`：43 行的 `volume`、`copy_id`、相对路径、SHA-256、PDF 页数、图像宽度、版次/印次注记、角色（底本/对校本）；与 `baseline/sources.json`、`_sources/alt/manifest.csv` 对账。
 * **验收**：43 行无缺无重；哈希重算一致；排除项（5 ABBYY、ebook、witnesses）单独列出不计入 43；对账差异为 0。
 * **证据**：`results/copy-registry.json`、对账脚本输出。

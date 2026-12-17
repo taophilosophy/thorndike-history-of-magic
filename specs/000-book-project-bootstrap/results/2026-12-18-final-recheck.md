@@ -29,15 +29,15 @@
 | `thorndike check all` | ok（8 底本＋35 对校本，合计 43） |
 | `thorndike termbase check` | ok（0 词条，两 MD 与 TBX 渲染一致） |
 | `markdownlint-cli2`（en 只读） | 9 文件 0 issue |
-| `markdownlint-cli2`（默认面） | 709 issues／101 files（告警级基线；含 `specs/060` 与历史继承债，见 §3） |
+| `markdownlint-cli2`（默认面） | 712 issues／102 files（告警级基线；含 `specs/060` 与历史继承债，见 §3） |
 | GitHub CI | run `50155052239`（`5bc5403`）success：quality job 全步骤通过，dependency-review 因 push 事件跳过 |
 
 ## 3. 剩余事项（不阻断当前阶段）
 
-1. **markdownlint 默认面 709／101**：CI 为告警级，未升硬门；其中主要是继承规则与 ADR 的 MD060／MD004 债务，另有 `specs/060` 新文档表格式。若要升硬门，建议先制定分批清理与计数棘轮（另立 ADR），不得对 `en/` 运行 `--fix`。
+1. **markdownlint 默认面 712／102**：CI 为告警级，未升硬门；其中主要是继承规则与 ADR 的 MD060／MD004 债务，另有 `specs/060` 新文档表格式。若要升硬门，建议先制定分批清理与计数棘轮（另立 ADR），不得对 `en/` 运行 `--fix`。
 2. **PDF 页树未入机检**：`check sources` 只校验 `pdf_pages` 字段；实际页数由 2026-12-16 外部审计（PyMuPDF/pypdf）核对。若要求全自动复算，需引入纯 Rust PDF 页树解析（新增依赖并走供应链审查）。
 3. **六轴工具未实现**：`specs/060` 判据表与试金石制度已复刻，但 Rust 六器未落地；T1／试金石仍待翻译恢复后按 `trial.md` §5 执行。
-4. **A4 全量副本登记**：43 本“有效口径”成立，但 `results/copy-registry.json` 的逐本逐页登记仍未执行（specs/001 A4 待批准）。
+4. **A4 全量副本登记**：43 本“有效口径”成立；`results/copy-registry.json`（43 行，`copy_id`／哈希各唯一 43，分卷 7／8／4／4／4／6／6／4）已于 2026-12-18 补遗生成并经 `check sources` 对账；PDF 页树机器复核仍未实现（见上条）。
 5. **文档历史数值**：`specs/000/execution-log` 的 §6 与 2026-12-17 复核报告保留旧时点数字，已在 §8 与结果表追加更正；不把历史值当现状。
 6. **`journal` 路径规则**：本书采用 `journal/vol<NN>/<章>.ndjson`（`journal/README.md`）；继承 `rules/01` 的 SEP 词条式 `journal/<letter>/<slug>.ndjson` 属 SEP-CN 专用，按 `00-book-project.md` §8 视为不适用，后续如需统一可立 ADR。
 

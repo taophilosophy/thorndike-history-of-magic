@@ -34,7 +34,7 @@
 | `thorndike check all` | 0（含 8 底本、35 对校本、大小、页锚与台账） |
 | `thorndike termbase check` | 0（0 词条，两 MD 与 TBX 渲染一致） |
 | `cargo llvm-cov` | 行覆盖 93.17%（≥90% 通过；CI 阈值同，2026-12-18 定稿复测） |
-| `markdownlint-cli2`（en 只读） | 0 issue（9 文件；修复 01_Introduction 的 MD012 重复空行后）；默认规则面全仓只读为 709 issues／101 files（2026-12-18 基线；含 `specs/060`、TBX 登记册与历史规则债），CI 定为告警级；本地经 `bun run …markdownlint-cli2-bin.mjs` 实跑（`bunx` 包装损坏） |
+| `markdownlint-cli2`（en 只读） | 0 issue（9 文件；修复 01_Introduction 的 MD012 重复空行后）；默认规则面全仓只读为 712 issues／102 files（2026-12-18 基线；含 `specs/060`、TBX 登记册与历史规则债），CI 定为告警级；本地经 `bun run …markdownlint-cli2-bin.mjs` 实跑（`bunx` 包装损坏） |
 
 ## 3 版次核验与底本
 
@@ -42,7 +42,7 @@
 
 ## 4 待续事项（非本轮阻断）
 
-1. `markdownlint` 默认面仍为告警级，基线 709／101；清理到可接受水平后再考虑升硬门（另立 ADR）。
+1. `markdownlint` 默认面仍为告警级，基线 712／102；清理到可接受水平后再考虑升硬门（另立 ADR）。
 2. 六轴工具 Rust 实现（`specs/060.../tasks.md` T-10–T-19）与 `baseline` 词表／样章／逻辑金样本建立（T-22–T-24）。
 3. 翻译恢复后：试金石名单按 `specs/060.../trial.md` 规程选定并获用户裁定。
 4. `rules/05/tools.md` 与 `rules/05/ci-workflows.md` 等文本中历史 SEP-CN 引用按 `00-book-project.md` §8 阅读；如需逐条清理另立 ADR。

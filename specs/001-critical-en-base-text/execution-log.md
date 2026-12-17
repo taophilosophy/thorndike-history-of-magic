@@ -65,3 +65,10 @@
 * **`7d9f52b` 归属**：该提交同时含本任务书 A1–A3 文件与 000 工程的 `baseline/`、`en/`、`zh/` 改动；后者属 000 的翻译暂停回退、页级／版式台账与底本版次修复，不是本任务书 D-04 的交付。证据：`git show --stat 7d9f52b`、`specs/000-book-project-bootstrap/execution-log.md` §6–§7、`specs/000-book-project-bootstrap/results/2026-12-17-full-review.md` F-09。
 * **基准钉（2026-12-18 核对时刻）**：`HEAD`＝`7d9f52b91b2a1278e31e02c370dec00f345dfba4`；`baseline/sources.json` SHA-256＝`41ab08a82fec10f3b958c1b5ab8f1b211068ab6b56c6b4be900b7c185c23efbd`；`baseline/alt-sources.json` SHA-256＝`ee672b91d9723a3349d24d761d0b1fc559f0a7a689dc2bfb008d9a1f56a88259`；`_sources/alt/manifest.json` SHA-256＝`63ace34de87d9d31ddc3869f907564ce0a12f7ec471e5150fd46bd833aeb7795`；`_sources/alt/manifest.csv` SHA-256＝`8716b5f13e16b04261d7736f8affb4a78e8e2b737991df745d9936496d1dee30`。工作树有未提交规则／文档改动且 `baseline/alt-sources.json` 可能有并发编辑，**开工前须重新钉定**并以新值为准。
 * **未做**：未执行任何页图转写，未写 `en/`、`zh/`、`baseline/transcription/`；未提交、未推送。
+
+## 2026-12-18（A4 副本基线登记补遗；不改写上文）
+
+* **A4 已执行**：按“复核，补遗”指令生成 `results/copy-registry.json`（43 行），来源为 `baseline/sources.json`（8 底本）＋`baseline/alt-sources.json`（35 对校本）。上文“A4 仍未执行”为补遗前状态，保留为历史。
+* **对账结果**：43 行；`copy_id` 唯一 43；`sha256` 唯一 43；分卷 7／8／4／4／4／6／6／4；43 个路径全部存在；`thorndike check sources` 返回 `checked=8`、`verified=8`、`alt_files=35`、`alt_checked=35`、`total=43`；`pdf_pages_verified=false`（`pdf_pages` 字段只作登记，实际页树由 2026-12-16 外部审计另核）。
+* **证据**：`results/copy-registry.json` SHA-256＝`aea189ffb657abec0e6a5402a3a990b362b2b2879e1830852f6c1b0a2d2ed6c8`；核验记录 `results/2026-12-18-a4-check.txt`。
+* **边界**：本补遗未读页图、未 OCR、未改 `en/`、`zh/`、`baseline/transcription/`；3 页试金石仍待批准，阶段 1 未整段完成。
