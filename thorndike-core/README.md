@@ -1,0 +1,106 @@
+# thorndike-core
+
+《A History of Magic and Experimental Science》原文转写与翻译项目的只读检查内核（二进制名 `thorndike`）。纯 Rust，无 Node.js / Python / Bun 运行时依赖，crate 级 `#![forbid(unsafe_code)]`。
+
+## 结构
+
+```text
+thorndike-core/
+  Cargo.toml           包与二进制声明（edition 2024，继承 workspace lints）
+  src/lib.rs           库入口：导出检查模块、结果模型与 CLI 执行函数
+  src/bin/thorndike.rs 薄入口：解析参数 → 执行 → 输出 → 退出码
+  src/cli.rs           clap 命令枚举、检查分派与文本/JSON 渲染
+  src/outcome.rs       结果模型：Finding / Outcome / AppError / JSON 信封
+  src/termbase.rs      TBX 机器载体验证与两 Markdown 装配产物渲染
+  src/util.rs          文件遍历、SHA-256、罗马数字、引号与 JSON 辅助
+  src/checks/          七项只读检查器
+    sources.rs         底本与对校（alt）PDF SHA-256 / 字节数 / 登记完整性
+    summary.rs         zh/SUMMARY.md 首行、链接与 H1 一致性
+    quotes.rs          zh/ 禁止引号、直引号与配对
+    doc_size.rs        规则 ≤300 行/30KB；一般文档 ≤1000 行/100KB
+    junk.rs            根目录白名单（读 rules/layout.json 单源）
+    pages.rs           en 页锚点与 zh 页码脚注配对（骨架态零告警）
+    transcription.rs   页级台账、页锚点、脚注配对与版式台账
+  tests/cli.rs         二进制级集成测试（退出码/信封/真实仓库门禁）
+```
+
+## 命令
+
+```text
+thorndike [--json] [--root <DIR>] check <WHAT>
+```
+
+| `WHAT` | 作用 |
+| ---- | ---- |
+| `sources` | 核对 `baseline/sources.json`（8 底本）与 `baseline/alt-sources.json`（35 对校本，见 `check all`）的 SHA-256、字节数、必填字段 |
+| `summary` | 核对 `zh/SUMMARY.md` 首行 `# Table of contents`、链接存在与目标 H1 一致 |
+| `quotes` | 检查 `zh/` 中禁止的引号、直引号、成对性（跳过围栏代码块） |
+| `doc-size` | 单体文档体积预算（ADR 与参考方法论豁免） |
+| `junk` | 根目录白名单（ADR-0023） |
+| `pages` | 核对 `en/` 页锚点与 `zh/` 页码脚注；`zh/` 骨架态不产生待译告警 |
+| `transcription` | 页级/版式台账、页锚点顺序、脚注配对、边注与分栏/续接一致性 |
+| `all` | 聚合全部七项（含 8 底本与 35 对校本哈希；需本地 `_sources/`，缺失即 `E_SOURCE_MISSING`） |
+| `repo` | 聚合除 `sources` 外的六项（CI 用，无需 PDF） |
+
+```text
+thorndike [--json] [--root <DIR>] termbase check
+thorndike [--json] [--root <DIR>] termbase render
+```
+
+| `termbase` 子命令 | 作用 |
+| ---- | ---- |
+| `check` | 验 `baseline/termbase/terms.tbx`、`persons.tbx` 的必填字段／状态／唯一性，并验 `zh/shu-yu-biao.md`、`zh/ren-ming-biao.md` 与 TBX 渲染产物一致（`E_TB_MD_DRIFT`） |
+| `render` | 由两 TBX 重渲染两份 Markdown 登记册（装配产物；禁手改） |
+
+### 退出码与信封
+
+| 退出码 | 含义 |
+| ---- | ---- |
+| 0 | 全部判据通过（可有告警） |
+| 1 | 判据违例（存在 error 级发现） |
+| 2 | 必要输入缺失（`E_INPUT` / `AppError::Missing`） |
+| 3 | 输入数据无效（`AppError::Data`，如 JSONL 解析失败） |
+
+`--json` 输出：
+
+```json
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "warnings": [],
+  "errors": [],
+  "data": {}
+}
+```
+
+## 版式台账（`layout.jsonl`）判据
+
+`baseline/transcription/<volume>/layout.jsonl` 逐页描述页面结构，字段与示例见 `baseline/README.md`。`check transcription` 强制校验：
+
+1. 每条记录的 `volume/scan_page/printed_page` 与 `pages.jsonl` 一一对应，无孤儿、无缺失、无重复。
+2. `running_head` 为 `null` 或含非空 `left/center/right`，且左右之一包含印刷页标签。
+3. `margin_notes`：`side ∈ {left,right}`；`printed_lines` 按行末连字符还原后必须等于 `text`；`paragraph_anchor` 必须出现在对应页 `en/` 正文中。
+4. 每页 `en/` 正文中以 `**…**` 开头的段落式边注集合必须与 `layout.jsonl` 完全一致。
+5. 每页脚注：单栏须 `["full"]`；双栏仅允许 `left`/`right`（可跨栏 `["left","right"]`）；键须符合 `fn<页>-<序号>` 且页号与印刷页一致（除非显式 `continued_from_previous_page`）。
+6. 页内 `en/` 脚注引用集合 = 版式记录中非续接条目的键集合；引用键页号前缀须与当前页号一致。
+7. 跨页续接必须成对：前页 `continues_on_next_page` ↔ 后页 `continued_from_previous_page`。
+8. 各卷 `pages.jsonl` 印刷页集合与 `en/` 页锚点全集一致；台账 `source_sha256` 与 `baseline/sources.json` 登记哈希一致。
+
+## 开发与门禁
+
+```sh
+cargo fmt --all -- --check
+cargo clippy --all-targets --locked -- -D warnings -D unsafe_code
+cargo test --locked
+RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --locked
+cargo deny check
+cargo llvm-cov --locked --workspace --summary-only
+cargo run --locked --release -- check repo
+```
+
+CI（`.github/workflows/ci.yml`）执行同一组命令，并运行行覆盖率门禁（≥90%，当前实测 92.68%）；Dependabot 每周检查 Cargo 与 GitHub Actions 升级。依赖与替代方案见根目录 `DEPENDENCIES.md`。
+
+## 只读约束
+
+全部检查器只读仓库，不修改任何文件；写入只发生在进程标准输出。`state/`、`script/`、`target/`、`_sources/` 不入库。

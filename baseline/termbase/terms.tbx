@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tbx xmlns="urn:iso:std:iso:30042:ed-2" style="dct" type="TBX-Core" xml:lang="en">
+  <tbxHeader>
+    <fileDesc><sourceDesc><p>《A History of Magic and Experimental Science》术语表（本书；ADR-0106／ADR-0127）</p></sourceDesc></fileDesc>
+    <encodingDesc><p>entries=0; keys_unique=0</p></encodingDesc>
+    <descrip type="profile">thorndike/term</descrip>
+    <descrip type="profileVersion">1</descrip>
+    <descrip type="sortProfile">v1</descrip>
+  </tbxHeader>
+  <text>
+    <body>
+    </body>
+  </text>
+</tbx>

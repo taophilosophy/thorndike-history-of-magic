@@ -186,3 +186,9 @@ script/
 .work/
 node_modules/
 target/
+
+# session-local runtime (ADR-0035; book project)
+.workbuddy/
+.workbuddy-ai/
+.zcode/
+.secrets/

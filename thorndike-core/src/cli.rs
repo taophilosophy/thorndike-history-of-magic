@@ -1,0 +1,290 @@
+//! 命令行接口与输出渲染（命令枚举集中于此，入口仅作薄壳）。
+
+use std::path::{Path, PathBuf};
+
+use clap::{Parser, Subcommand};
+use serde_json::Value;
+
+use crate::checks;
+use crate::outcome::{AppError, Outcome};
+
+/// 工具名（JSON 信封 `tool` 字段）。
+pub const TOOL: &str = "thorndike";
+
+/// `thorndike` 命令行参数。
+#[derive(Debug, Parser)]
+#[command(name = "thorndike", version, about = "《魔法与实验科学史》翻译项目检查与工具内核")]
+pub struct Cli {
+    /// 输出 JSON 信封
+    #[arg(long, global = true)]
+    pub json: bool,
+
+    /// 仓库根目录
+    #[arg(long, global = true, default_value = ".")]
+    pub root: PathBuf,
+
+    /// 子命令
+    #[command(subcommand)]
+    pub command: Command,
+}
+
+/// 顶层子命令。
+#[derive(Debug, Subcommand)]
+pub enum Command {
+    /// 判据检查
+    Check {
+        /// 要执行的检查项
+        #[command(subcommand)]
+        what: CheckWhat,
+    },
+    /// 术语／人名 TBX 机器载体
+    Termbase {
+        /// 要执行的子命令
+        #[command(subcommand)]
+        what: TermbaseWhat,
+    },
+}
+
+/// `termbase` 子命令。
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Subcommand)]
+pub enum TermbaseWhat {
+    /// 校验 TBX 与装配产物一致性
+    Check,
+    /// 由 TBX 渲染两份 Markdown 登记册
+    Render,
+}
+
+/// 判据检查项。
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Subcommand)]
+pub enum CheckWhat {
+    /// 核对底本 PDF 的 SHA-256 与字节数
+    Sources,
+    /// 核对 zh/SUMMARY.md 链接与 H1
+    Summary,
+    /// 检查 zh/ 中的引号体例
+    Quotes,
+    /// 检查叙事/规则/规格文件体积
+    DocSize,
+    /// 检查根目录白名单
+    Junk,
+    /// 检查页锚点与页码脚注配对
+    Pages,
+    /// 检查原文转写：页锚点、脚注配对、页级与版式台账
+    Transcription,
+    /// 运行全部检查（含底本 PDF 哈希，本地/打包环境用）
+    All,
+    /// 运行不含底本 PDF 哈希的全部仓库检查（CI 用）
+    Repo,
+}
+
+/// 一次 CLI 执行的完整输出。
+#[derive(Debug)]
+pub struct CliOutput {
+    /// 进程退出码。
+    pub exit_code: u8,
+    /// 标准输出文本。
+    pub stdout: String,
+    /// 标准错误文本。
+    pub stderr: String,
+}
+
+/// 按检查项分派；`All` 聚合七项检查。
+pub fn run(what: CheckWhat, root: &Path) -> Result<Outcome, AppError> {
+    match what {
+        CheckWhat::Sources => checks::sources::check(root),
+        CheckWhat::Summary => checks::summary::check(root),
+        CheckWhat::Quotes => checks::quotes::check(root),
+        CheckWhat::DocSize => checks::doc_size::check(root),
+        CheckWhat::Junk => checks::junk::check(root),
+        CheckWhat::Pages => checks::pages::check(root),
+        CheckWhat::Transcription => checks::transcription::check(root),
+        CheckWhat::All => aggregate(
+            root,
+            &[
+                ("sources", CheckWhat::Sources),
+                ("summary", CheckWhat::Summary),
+                ("quotes", CheckWhat::Quotes),
+                ("doc-size", CheckWhat::DocSize),
+                ("junk", CheckWhat::Junk),
+                ("pages", CheckWhat::Pages),
+                ("transcription", CheckWhat::Transcription),
+            ],
+        ),
+        CheckWhat::Repo => aggregate(
+            root,
+            &[
+                ("summary", CheckWhat::Summary),
+                ("quotes", CheckWhat::Quotes),
+                ("doc-size", CheckWhat::DocSize),
+                ("junk", CheckWhat::Junk),
+                ("pages", CheckWhat::Pages),
+                ("transcription", CheckWhat::Transcription),
+            ],
+        ),
+    }
+}
+
+fn aggregate(root: &Path, items: &[(&str, CheckWhat)]) -> Result<Outcome, AppError> {
+    let mut all = Outcome::new(Value::Object(serde_json::Map::new()));
+    let mut data = serde_json::Map::new();
+    for &(name, what) in items {
+        match run(what, root) {
+            Ok(outcome) => {
+                data.insert(name.to_string(), outcome.data.clone());
+                all.merge(outcome);
+            }
+            Err(err) => all.err("E_CHECK", format!("{name}: {}", err.message())),
+        }
+    }
+    all.data = Value::Object(data);
+    Ok(all)
+}
+
+fn render_text(outcome: &Outcome) -> String {
+    let mut lines = Vec::new();
+    lines.push(if outcome.is_ok() {
+        "ok".to_string()
+    } else {
+        "fail".to_string()
+    });
+    for finding in &outcome.errors {
+        lines.push(format!("error [{}]: {}", finding.code, finding.message));
+    }
+    for finding in &outcome.warnings {
+        lines.push(format!("warn  [{}]: {}", finding.code, finding.message));
+    }
+    lines.join("\n")
+}
+
+/// 执行 CLI 并渲染为可直接打印的文本。
+#[must_use]
+pub fn execute(cli: &Cli) -> CliOutput {
+    let result = match &cli.command {
+        Command::Check { what } => run(*what, &cli.root),
+        Command::Termbase { what } => crate::termbase::run(*what, &cli.root),
+    };
+    match result {
+        Ok(outcome) => {
+            let exit_code = outcome.exit_code();
+            if cli.json {
+                let envelope = outcome.envelope(TOOL);
+                CliOutput {
+                    exit_code,
+                    stdout: serde_json::to_string_pretty(&envelope).unwrap_or_else(|_| "{}".to_string()),
+                    stderr: String::new(),
+                }
+            } else {
+                CliOutput {
+                    exit_code,
+                    stdout: render_text(&outcome),
+                    stderr: String::new(),
+                }
+            }
+        }
+        Err(err) => {
+            let exit_code = err.exit_code();
+            if cli.json {
+                let envelope = Outcome::error_envelope(TOOL, &err);
+                CliOutput {
+                    exit_code,
+                    stdout: serde_json::to_string_pretty(&envelope).unwrap_or_else(|_| "{}".to_string()),
+                    stderr: String::new(),
+                }
+            } else {
+                CliOutput {
+                    exit_code,
+                    stdout: String::new(),
+                    stderr: format!("error: {}", err.message()),
+                }
+            }
+        }
+    }
+}
+
+impl Cli {
+    /// 若为 `check` 子命令，提取当前检查项。
+    #[must_use]
+    pub fn check_what(&self) -> Option<CheckWhat> {
+        match &self.command {
+            Command::Check { what } => Some(*what),
+            _ => None,
+        }
+    }
+
+    /// 若为 `termbase` 子命令，提取其子命令。
+    #[must_use]
+    pub fn termbase_what(&self) -> Option<TermbaseWhat> {
+        match &self.command {
+            Command::Termbase { what } => Some(*what),
+            _ => None,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parse_all_check_subcommands() {
+        for (arg, expected) in [
+            ("sources", CheckWhat::Sources),
+            ("summary", CheckWhat::Summary),
+            ("quotes", CheckWhat::Quotes),
+            ("doc-size", CheckWhat::DocSize),
+            ("junk", CheckWhat::Junk),
+            ("pages", CheckWhat::Pages),
+            ("transcription", CheckWhat::Transcription),
+            ("all", CheckWhat::All),
+            ("repo", CheckWhat::Repo),
+        ] {
+            let cli = Cli::try_parse_from(["thorndike", "check", arg]).unwrap();
+            assert_eq!(cli.check_what(), Some(expected));
+            assert!(!cli.json);
+        }
+    }
+
+    #[test]
+    fn parse_termbase_subcommands() {
+        let cli = Cli::try_parse_from(["thorndike", "termbase", "check"]).unwrap();
+        assert_eq!(cli.check_what(), None);
+        assert_eq!(cli.termbase_what(), Some(TermbaseWhat::Check));
+        let cli = Cli::try_parse_from(["thorndike", "termbase", "render"]).unwrap();
+        assert_eq!(cli.termbase_what(), Some(TermbaseWhat::Render));
+    }
+
+    #[test]
+    fn parse_global_flags() {
+        let cli = Cli::try_parse_from(["thorndike", "--json", "--root", "x", "check", "sources"]).unwrap();
+        assert!(cli.json);
+        assert_eq!(cli.root, PathBuf::from("x"));
+    }
+
+    #[test]
+    fn render_text_includes_fail_and_findings() {
+        let mut outcome = Outcome::new(serde_json::json!({}));
+        outcome.err("E_X", "boom");
+        outcome.warn("W_X", "careful");
+        let text = render_text(&outcome);
+        assert!(text.starts_with("fail"));
+        assert!(text.contains("error [E_X]: boom"));
+        assert!(text.contains("warn  [W_X]: careful"));
+    }
+    #[test]
+    fn execute_missing_root_renders_json_and_text_errors() {
+        let json_cli =
+            Cli::try_parse_from(["thorndike", "--json", "--root", "no-such-root", "check", "summary"]).unwrap();
+        let json_out = execute(&json_cli);
+        assert_eq!(json_out.exit_code, 2);
+        assert!(json_out.stderr.is_empty());
+        let value: Value = serde_json::from_str(&json_out.stdout).unwrap();
+        assert_eq!(value["exit_code"], 2);
+        assert_eq!(value["errors"][0]["code"], "E_INPUT");
+
+        let text_cli = Cli::try_parse_from(["thorndike", "--root", "no-such-root", "check", "summary"]).unwrap();
+        let text_out = execute(&text_cli);
+        assert_eq!(text_out.exit_code, 2);
+        assert!(text_out.stdout.is_empty());
+        assert!(text_out.stderr.starts_with("error: "));
+    }
+}

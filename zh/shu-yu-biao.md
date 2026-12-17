@@ -1,18 +1,8 @@
 # 术语表
 
-| 键 | 原文 | 译法 | 出处 | 依据 | 日期 |
+<!-- generated from baseline/termbase/terms.tbx; do not edit -->
+
+> 本文件为 TBX 渲染的装配产物（ADR-0106；ADR-0127）。事实源为 `baseline/termbase/terms.tbx`；经 `thorndike termbase render` 生成，禁手改。
+
+| 键 | 原文 | 译法 | 首现（章或书目） | 依据 | 裁定日期 |
 | --- | --- | --- | --- | --- | --- |
-| magic | — | 魔法 | 卷一第 1 章 p.1 | 通行译名；与书名《魔法与实验科学史》一致 | 2026-12-16 |
-| experimental science | — | 实验科学 | 卷一第 1 章 p.1 | 通行译名；与书名一致 | 2026-12-16 |
-| occult arts and sciences | — | 神秘技艺与科学 | 卷一第 1 章 p.2 | 依 occult（神秘、隐秘）与 arts and sciences 直译 | 2026-12-16 |
-| folk-lore | — | 民俗 | 卷一第 1 章 p.2 | 通行译名 | 2026-12-16 |
-| divination | — | 占卜 | 卷一第 1 章 p.5 | 通行译名 | 2026-12-16 |
-| astrology | — | 占星术 | 卷一第 1 章 p.1 | 通行译名 | 2026-12-16 |
-| alchemy | — | 炼金术 | 卷一第 1 章 p.1 | 通行译名 | 2026-12-16 |
-| witchcraft | — | 巫术 | 卷一第 1 章 p.2 | 通行译名（witchcraft delusion 译“巫术妄想”） | 2026-12-16 |
-| manuscript material | — | 手稿材料 | 卷一第 1 章 p.2 | 直译 | 2026-12-16 |
-| Hellenistic age | — | 希腊化时代 | 卷一第 1 章 p.1 | 通行译名 | 2026-12-16 |
-| incantation | — | 咒语 | 卷一第 1 章 p.1 | 通行译名 | 2026-12-16 |
-| geomancy | — | 地占术 | 卷一第 1 章 p.7 | 通行译名（占卜术，区别于风水） | 2026-12-16 |
-| plastic arts | — | 造型艺术 | 卷一第 1 章 p.6 | 通行译名 | 2026-12-16 |
-| æsthetic | — | 审美的 | 卷一第 1 章 p.6 | 通行译名 | 2026-12-16 |

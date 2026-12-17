@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use or cite this project, please use the following metadata."
+title: "A History of Magic and Experimental Science: Chinese Translation and Source-Governance Project"
+type: software
+version: 0.1.0
+authors:
+  - name: "thorndike-history-of-magic contributors"
+repository-code: "https://github.com/taophilosophy/thorndike-history-of-magic"
+license: BSD-2-Clause
