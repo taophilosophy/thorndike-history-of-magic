@@ -9,9 +9,10 @@
 1.2 文字底本：
 
 * 第 1、2 卷：1929 年 Macmillan “Second Printing with corrections”（第二版修订重印本）；以扫描本内容为准。
-* 第 3–8 卷：各卷初版（Columbia University Press，1934、1941、1958）。
+* 第 3–5 卷：第 3、4 卷底本扫描为 1934 年初版的 **1960 第三印**；第 5 卷为 1941 年初版的 **1959 第三印**。底本扫描为后印次，文字裁定仍以初版初印读法为准（`specs/001-critical-en-base-text/spec.md` D-03）；版权页证据见 `_sources/audit/baseline_verification-2026-12-16.md`。
+* 第 6–8 卷：各卷初版初印（Columbia University Press，1941、1958、1958）。
 
-1.3 所有底本 PDF 登记于 `baseline/sources.json`，包含卷次、版次、文件名、SHA-256、PDF 页数、印刷页数、来源 URL 与获取日期；原始 PDF 存 `_sources/`，不纳入 Git。
+1.3 所有底本 PDF 登记于 `baseline/sources.json`，包含卷次、版次、文件名、SHA-256、PDF 页数、印刷页数、来源 URL 与获取日期；对校本（35 本）登记于 `baseline/alt-sources.json`（43 本有效扫描本口径）；原始 PDF 存 `_sources/`，不纳入 Git。
 
 1.4 不得修改 `C:\Users\ykla\Documents\SEP-CN` 内任何文件。SEP-CN 的规则、ADR、模板与代码可只读引用或复制到本仓库，归属依 BSD-2-Clause 与 `NOTICE`。
 
@@ -73,7 +74,9 @@ en/
 
 3.4 `en/` 与 `zh/` 的卷文件夹、章文件名逐字镜像；`zh/SUMMARY.md` 是 GitBook 目录唯一数据源。中文标题显示在 `zh/SUMMARY.md` 链接文字中。
 
-3.5 页面 H1：
+3.5 登记册（ADR-0127，承 ADR-0106）：术语与人名的**唯一机器事实源**为 `baseline/termbase/terms.tbx` 与 `baseline/termbase/persons.tbx`（TBX-Core）；`zh/shu-yu-biao.md` 与 `zh/ren-ming-biao.md` 是 `thorndike termbase render` 生成的装配产物，**禁手改**；`thorndike termbase check` 验 TBX 与装配产物一致性。新增术语／人名须先入 TBX，再重渲染。
+
+3.6 页面 H1：
 
 * `zh/` 章文件：`# 第N章 中文题 English Title`；前置页：`# 第N卷 中文卷名 English Volume Title`。
 * `en/` 章文件：`# English Title`；前置页：`# English Volume Title`。
@@ -116,6 +119,8 @@ pending → cleared → ex-04_checked（源审计）→ tr-02_checked（初译�
 
 禁止跳步；每一步的 `actor`、`at`、`evidence` 写入任务记录。`sg-03` 仍需用户显式指定（SEP-CN `ADR-0054`），未指定时停在 `sg-02_checked`。
 
+六轴判据全文：`specs/060-six-axis-quality-gates/checklists/q1-cite.md`（`rv-03`）、`q2-logic.md`（`rv-04`）、`q3-grammar.md`（`rv-05`）、`q4-register.md`（`rv-06`）、`q5-measure.md`（`rv-07`）、`q6-punct.md`（`rv-08`）；规格、计划与任务见 `specs/060-six-axis-quality-gates/spec.md`、`plan.md`、`tasks.md`；试金石制度见 `specs/060-six-axis-quality-gates/trial.md`（当前翻译暂停、无中译文本，试金石尚不可执行）。
+
 5.3 源审计（`ex-04`）在转写前检查：底本 PDF 哈希匹配、页数与页序完整、缺页/重页/遮挡标记、版本与版权页核对。转写后复核页锚点与 `baseline/transcription` 记录。
 
 5.4 译文任务在 `tr-02` 前必须完成 `ex-04`；术语登记表在 `rv-01` 前更新；检查器与人工复核凭证入 `evidence`。
@@ -131,7 +136,11 @@ pending → cleared → ex-04_checked（源审计）→ tr-02_checked（初译�
 * `thorndike check quotes`：检查 `zh/` 中的直角引号、直引号与引号配对；
 * `thorndike check doc-size`：叙事/规则/规格文件超限检查；
 * `thorndike check junk`：根目录白名单与临时物检查；
-* `thorndike check pages`：`en/` 页锚点与 `zh/` 页脚注配对检查。
+* `thorndike check pages`：`en/` 页锚点与 `zh/` 页脚注配对检查；
+* `thorndike check transcription`：页级台账与版式台账检查；
+* `thorndike check repo`／`all`：仓库门禁聚合（`all` 含底本与 35 对校本哈希校验）；
+* `thorndike termbase check`／`render`：术语／人名 TBX 机器载体验证与 Markdown 装配（见 §3.6、§8）；
+* `thorndike check junk` 的白名单由 `rules/layout.json` 单源生成（见 §8）。
 
 6.3 所有机检仅为初筛；语义、学术与体例判断由人工复核，不以机检全绿代替审校。
 
@@ -142,3 +151,33 @@ pending → cleared → ex-04_checked（源审计）→ tr-02_checked（初译�
 7.2 `zh/SUMMARY.md` 保持首行 `# Table of contents`；GitBook 显示标题与 H1 同步。
 
 7.3 新卷或新章节首次公开前，确认 `baseline/sources.json` 已登记、`en/` 转写已完成 `ex-04`、检查器通过。
+
+## 8. 继承规则适配与豁免（ADR-0127，2026-12-17）
+
+8.1 规则再基线与层次：`rules/` 除本文件与 `layout.json` 外于 2026-12-17 升级至 SEP-CN HEAD `86517e62b68b7cd89c7188f86c5111c8e82ea467`（含继承 ADR-0126）；本文件是本书覆盖层，与继承规则冲突时以本文件为准；其余继承规则中的 SEP-CN 专有内容按本节读作对应或豁免。
+
+8.2 目录与对象映射：
+
+| 继承规则所称（SEP-CN） | 本书对应／处置 |
+| ---- | ---- |
+| `html/<slug>/index.html`（原文网页钉） | **不适用**：本书原文零信任来自 `_sources/` 扫描页图直读，`en/` 为转写底本 |
+| `yuanwen`（转换镜像） | **不适用**；对应 `en/` 转写 |
+| `zh/<letter>/<slug>.md` 词条字母目录、`en/<letter>/<slug>.md` | **不适用**；本书为 `zh/Volume_<卷>/<章>.md`、`en/Volume_<卷>/<章>.md` |
+| `zh/mu-lu-s.md`（分类目录）、`zh/qian-yan/`、`zh/guan-yu/`、`zh/fang-fa-lun/` | **不适用**（本书未建；如未来需要另立 ADR） |
+| `baseline/entries.json`、`baseline/en-errata/`、`baseline/en-patches/` | **不适用**；本书为 `baseline/sources.json`、`baseline/alt-sources.json`、`baseline/transcription/`、`baseline/witnesses/`、`baseline/errata/` |
+| `zh/shu-yu-biao.md`、`zh/ren-ming-biao.md` 作为手改事实源 | **覆盖**：TBX 机器源为 `baseline/termbase/terms.tbx`、`persons.tbx`；两 MD 为装配产物（§3.6） |
+| `baseline/termbase/` 外的 `baseline/term-concepts.md` 等 | 本书暂缺，按需另立 |
+| `tools/*.py`、`tools/data/*.json` | **不适用**：本仓为 Rust `thorndike-core`；数据表落点待六轴工具任务 |
+| `public/`、站点 `specs/072-zola-site/`、`pyproject.toml`、`uv.lock`、`.venv/`、`package.json`、`node_modules/` | **不适用**（未携入／未建） |
+| `sep-core/`、`sep` 命令 | 本书为 `thorndike-core/`、`thorndike` 命令（同口径 JSON 信封与退出码） |
+| `checks.yml`、`rust.yml` 等工作流（`rules/05/ci-workflows.md` 旧表） | 本书为 `.github/workflows/ci.yml` + `.github/dependabot.yml`（`rules/05/ci-workflows.md` 已重写） |
+
+8.3 命令映射与豁免：继承规则中 `sep check <项>` 的命令面，本书已实现者读作 `thorndike check <项>`（`sources`、`summary`、`quotes`、`doc-size`、`junk`、`pages`、`transcription`、`all`、`repo`）；`sep termbase …` 读作 `thorndike termbase check|render`；其余 `sep` 子命令（`golden`、`clean`、`fetch`、`assemble`、`campaign`、`sync`、`progress`、`task`、`check` 中未实现项等）**本书不适用／待建**，相关规划条文仅作语义参照，不构成已实现承诺。
+
+8.4 规则地图引用：`rules/README.md` 与继承规则指向 `specs/NNN-*` 的链接，除本仓实际存在的 `specs/000-book-project-bootstrap`、`specs/001-critical-en-base-text`、`specs/060-six-axis-quality-gates` 外，均属 SEP-CN 原项目规格，本仓未携入，不构成活引用。
+
+8.5 机器可读规则表：`rules/pipeline.json`、`rules/naming.json`、`rules/axioms.json`、`rules/standards.json` 为继承参照（文件内 `book_project_note` 已注明）；标准以 `standards.json` 引用，状态机以本文件 §5.2 为准。`rules/layout.json` 为本书版（`thorndike check junk` 唯一白名单源）；`rules/01` 的根级表以该文件为准。
+
+8.6 校验单一源：新增根级条目先登记 `rules/layout.json` 并走 ADR；`thorndike check junk` 直接读取之。任务记录协议见 `tasks/README.md`。
+
+8.7 试金石与六轴：本仓六轴判据表与试金石制度复刻自 SEP-CN `specs/060-six-axis-quality-gates/`（2026-12-17）；本书不沿用 SEP-CN 试金石条目，试金石名单待中文翻译恢复后自制。

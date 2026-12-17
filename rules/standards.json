@@ -1,5 +1,6 @@
 {
  "schema": "sep-cn-standards/2",
+ "book_project_note": "继承自 SEP-CN（ADR-0127）；标准登记与版本钉适用本书，落点中的 SEP-CN 工具名按 rules/00-book-project.md 适配表读作 thorndike／待建或豁免。",
  "date": "2026-12-03",
  "note": "双层登记：cited＝引用事实（标准号/版本状态/落点/来源/检索日）；adopted＝采纳三元组（承接规则与工具）；deviations＝合法偏离；not_adopted＝明确不采纳。README 标准表由 sep check standards-table --write 从 cited 生成（标记区间）。V5 校验 rules 正文引用可解析。2026-12-03 起增‘软件工程’‘供应链安全’两类，当前映射 cited 层（候选），adopted 待 T070 条款落地。",
  "categories": {
@@ -772,12 +773,12 @@
    "std_key": [
     "通用规范汉字表"
    ],
-   "title": "国务院批准的规范汉字表",
+   "title": "国务院关于公布《通用规范汉字表》的通知（国发〔2013〕第 23 号）；主表收字 8105 个（一级 3500／二级 3000／三级 1605）",
    "status": "现行",
    "domain": "用字",
    "owner": "rules/02",
-   "source": "README",
-   "checked": "2026-11-25"
+   "source": "www.gov.cn/zhengce/zhengceku/2013-08/19/content_1289.htm",
+   "checked": "2026-12-17"
   },
   {
    "id": "C57",

@@ -1,5 +1,6 @@
 {
  "schema": "sep-naming/v2",
+ "book_project_note": "继承自 SEP-CN（ADR-0127）；节点标识与状态名映射参照适用；本书实际状态链以 rules/00-book-project.md §5.2 为准。",
  "status": "accepted",
  "date": "2026-11-29",
  "revision": "2026-11-29 rev 2：增 stages 60（34 实项＋26 预留）、campaigns 6、marks 8、state_stage_map 19（063 §1.3–§1.8；阶段为派生视图，永不写入 tasks／steps／journal）",

@@ -1,5 +1,6 @@
 {
  "schema": "sep-axioms/v1",
+ "book_project_note": "继承自 SEP-CN（ADR-0127）；公理与谓词映射作继承参照，本书适用条款以 rules/00-book-project.md 为准。",
  "status": "accepted",
  "date": "2026-11-18",
  "revision": "整合三套编号：specs/041 的 A1–A14、specs/042 的 C1–C29、specs/043 的 A–J 谓词组。公理重编为 P1–P28（含整合时补入的 P28 单一事实源），C13／C14 降为定理（可由结构推出），谓词编号保持 A–J 不动。",

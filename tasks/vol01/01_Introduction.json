@@ -1,0 +1,20 @@
+{
+  "slug": "vol01/01_Introduction",
+  "kind": "retranslate",
+  "zh_doc": "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/01_Introduction.md",
+  "en_doc": "en/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/01_Introduction.md",
+  "state": "pending",
+  "steps": [],
+  "blockers": [
+    "中文翻译暂停（用户 2026-12-16 裁定）：zh/ 仅保留标题骨架，未进入 tr-02；本记录为任务档案初建。"
+  ],
+  "created_at": "2026-12-17T00:00:00Z",
+  "versioned": true,
+  "version_pin": {
+    "edition": "Second printing with corrections, Macmillan, 1929",
+    "sha256": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2",
+    "printed_pages": "xl + 835",
+    "source_json": "baseline/sources.json"
+  },
+  "direction": "方向声明：本任务为卷一第 1 章《导论》中译单元；底本以 1929 年 Macmillan 订正第二印扫描页为准；验收判据按 rules/00-book-project.md 与 specs/060-six-axis-quality-gates/ 状态链；非目标：不跳过 ex-04、不以既有 OCR 或转写作底稿、不增删命题。当前翻译暂停，不开工。"
+}

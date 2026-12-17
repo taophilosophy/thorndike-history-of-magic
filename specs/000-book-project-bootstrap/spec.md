@@ -1,6 +1,6 @@
 # 规格：书籍翻译工程立项与启动
 
-**Spec ID**: `000-book-project-bootstrap`｜**日期**: 2026-12-16｜**状态**: 执行中
+**Spec ID**: `000-book-project-bootstrap`｜**日期**: 2026-12-16｜**状态**: 执行中（翻译暂停；原文转写与原文治理阶段）
 
 ## 1. 目标
 
@@ -78,3 +78,15 @@ _sources/                    本地扫描底本（gitignore）
 3. `rules/00-book-project.md` 与继承规则库就位；`AGENTS.md` 指针可用。
 4. 第 1 卷前置页与第 1 章至少完成首批页的逐页转写与页码锚点记录。
 5. `C:\Users\ykla\Documents\SEP-CN` 未被修改。
+
+## 8. 阶段调整与复核（2026-12-16）
+
+用户裁定：**翻译流程暂停**，`zh/` 退出试点内容、仅保留骨架；全部精力转向 `en/` 原文逐页转写与原文治理。页面结构须逐页分析（页眉、边注折行与侧别、底部脚注分栏与跨页续接），不得以正文文字转写代替版式核对。
+
+本阶段落实：
+
+* `zh/` 试点回退：`zh/Volume_I_.../01_Introduction.md` 仅留 H1 骨架；`zh/shu-yu-biao.md`、`zh/ren-ming-biao.md` 清空试点条目，只留标题骨架。
+* 页级台账补齐印刷页 8–11（`baseline/transcription/vol1/pages.jsonl`，11 条），核对两处细节：`fn10-7` 自 p.10 右栏续至 p.11 左栏并跨入右栏、随后为 `fn11-1..3`；p.11 页末止于句中（“dominate all the”），两条边注分别锚定第 2、3 段。
+* 新增逐页版式台账 `baseline/transcription/vol1/layout.jsonl`（11 条）：页眉三段、边注侧别/原折行/段落锚点、脚注分栏与跨页续接；`en/` 脚注定义按页面次序整理。
+* 检查内核重构为 `lib.rs` 模块化 + 薄二进制入口；新增 `check repo`（CI 全仓门禁）与 `check transcription` 的版式台账判据；测试 45 项单元 + 5 项 CLI 集成，行覆盖率 92.68%；CI（Rust-only，含覆盖率 ≥90%、cargo-deny）、Dependabot、`DEPENDENCIES.md`、`CONTRIBUTING.md`、`SECURITY.md`、`CITATION.cff` 就位。
+* 详细复核见 `specs/000-book-project-bootstrap/results/2026-12-17-full-review.md`。

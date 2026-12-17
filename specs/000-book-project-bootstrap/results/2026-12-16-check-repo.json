@@ -1,0 +1,78 @@
+{
+  "data": {
+    "doc-size": {
+      "files": 232,
+      "issues": 0
+    },
+    "junk": {
+      "entries": 37,
+      "names": [
+        ".autocorrectrc",
+        ".editorconfig",
+        ".git",
+        ".gitattributes",
+        ".gitbook.yaml",
+        ".github",
+        ".gitignore",
+        ".markdownlint-cli2.jsonc",
+        ".mimosa",
+        ".specify",
+        "AGENTS.md",
+        "CITATION.cff",
+        "CONTRIBUTING.md",
+        "Cargo.lock",
+        "Cargo.toml",
+        "DEPENDENCIES.md",
+        "LICENSE",
+        "NOTICE",
+        "README.md",
+        "RIGHTS.md",
+        "SECURITY.md",
+        "_sources",
+        "baseline",
+        "clippy.toml",
+        "deny.toml",
+        "en",
+        "journal",
+        "rules",
+        "rust-toolchain.toml",
+        "rustfmt.toml",
+        "script",
+        "specs",
+        "state",
+        "target",
+        "tasks",
+        "thorndike-core",
+        "zh"
+      ],
+      "unknown": 0
+    },
+    "pages": {
+      "en_files": 9,
+      "markers": 11,
+      "translated_markers": 0
+    },
+    "quotes": {
+      "files": 12,
+      "issues": 0
+    },
+    "summary": {
+      "checked": 10,
+      "links": 10
+    },
+    "transcription": {
+      "en_files": 9,
+      "footnote_defs": 36,
+      "footnote_refs": 36,
+      "layout_entries": 11,
+      "ledger_entries": 11,
+      "margin_notes": 14,
+      "markers": 11
+    }
+  },
+  "errors": [],
+  "exit_code": 0,
+  "ok": true,
+  "tool": "thorndike",
+  "warnings": []
+}

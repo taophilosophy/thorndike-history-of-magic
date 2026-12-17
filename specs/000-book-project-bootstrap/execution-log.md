@@ -1,6 +1,6 @@
 # 执行记录：000-book-project-bootstrap
 
-**日期**：2026-12-16｜**状态**：阶段一完成，第 1 卷第 1 章转写进行中
+**日期**：2026-12-16｜**状态**：阶段一完成；翻译暂停、`zh/` 仅骨架；第 1 卷印刷页 1–11 转写与原文治理就绪
 
 ## 1. 底本获取与校验
 
@@ -52,3 +52,25 @@
 * 中文译文内容许可（是否采用 CC BY-SA 4.0）待定。
 * 尚未执行 `git commit` / `git push`（待用户指示）。
 * SEP-CN 目录保持只读；本次未对其执行任何写操作。
+
+## 6. 复核、回退试点与工程改进（2026-12-16）
+
+* **翻译暂停**：回退 `zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/01_Introduction.md` 为 H1 骨架；`zh/shu-yu-biao.md` 与 `zh/ren-ming-biao.md` 清空试点条目。`zh/SUMMARY.md` 与八卷前置页骨架保持可解析。
+* **页级台账补齐**：`baseline/transcription/vol1/pages.jsonl` 补入印刷页 8–11（共 11 条），p.10/p.11 条目记录 `fn10-7` 跨页续接与 p.11 页末断句；`source_sha256` 与 `sources.json` 卷一对账通过。
+* **两处细节核对**：
+  1. `fn10-7` 在 p.10 右栏底部起始，p.11 左栏继续、跨至右栏顶部后才是 `fn11-1..3`（逐页扫描图与裁切块核对）。
+  2. p.11 两条右边注 `Demons and disease.` 锚定第 2 段（“In ancient Egypt, however…”）、`Magic and science.` 锚定第 3 段（“In the case of medicine…”）；页末止于句中 “dominate all the”，须与 p.12 首句拼接后再记页锚点。
+* **版式台账**：新增 `baseline/transcription/vol1/layout.jsonl`（11 条），记录每页页眉、边注侧别/折行/锚点、脚注分栏与续接；`baseline/README.md` 补字段表与卷一实测结构说明。
+* **脚注定义整理**：`en/.../01_Introduction.md` 的 36 条脚注定义按页码/页内序号重排（内容未改，校验 36 refs = 36 defs）。
+* **工程改进**：`thorndike-core` 拆分为 `lib.rs` + `src/bin/thorndike.rs` 薄入口与 7 个检查模块；新增 `check repo` 与版式台账判据；`sha2` 升级 0.11.3、移除 `serde_json` 的 `preserve_order`（去 `indexmap`）；`deny.toml` 清理无效 skip 并全绿；新增 CI、Dependabot、`DEPENDENCIES.md`、`CONTRIBUTING.md`、`SECURITY.md`、`CITATION.cff`、`thorndike-core/README.md`。
+* **门禁实测**：`cargo fmt --check`、`cargo clippy --all-targets --locked -- -D warnings -D unsafe_code`、`cargo test --locked`（45 单元 + 5 集成）、`RUSTDOCFLAGS=-D warnings cargo doc --no-deps --locked`、`cargo deny check`、`cargo llvm-cov`（行 92.68% ≥ 90%）、`thorndike check repo`（0 error / 0 warning）、release 二进制 2.0 MB。
+* **未提交**：以上改动仍待用户指示提交/推送；详情与待决项见 `results/2026-12-17-full-review.md`。
+
+## 7. SEP-CN 适配复核与工程收口（2026-12-17）
+
+* **复核**：`results/2026-12-17-full-review.md`。规则再基线与本书适配决定见 `rules/adr/0127-规则再基线与本书适配.md`；六轴判据与试金石复刻见 `specs/060-six-axis-quality-gates/`。
+* **门禁修复**：`rules/layout.json` 本书化并作为 `thorndike check junk` 唯一白名单源；`.gitignore` 增运行态例外；`cargo test`、`check repo`、`check all` 复绿（52 单元＋5 CLI 集成全过）。
+* **数据与登记**：`baseline/sources.json` 卷 III–V 版次改用实际后印次并置 `edition_verified=true`；新增 `baseline/alt-sources.json`（35 对校本）；`check sources` 覆盖 43 本口径。术语／人名改为 TBX-Core 机器源（`baseline/termbase/`），`thorndike termbase check/render` 落地。
+* **CI 与 markdownlint**：CI 增 markdownlint 只读步骤（en 硬门，默认全仓告警级）；`en/` 修复 MD012 后 en 只读 0 issue；规则与 `ci-workflows` 表更新。
+* **覆盖率**：本地 `cargo llvm-cov` 行覆盖 91.93%（CI 阈值 90%）。
+* **未提交**：本批改动待本次提交/推送；001 任务书重写列为 B 组待办（用户 2026-12-17 指示）。
