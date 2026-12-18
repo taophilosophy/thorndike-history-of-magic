@@ -100,3 +100,9 @@
 * **机检**：`thorndike check doc-size` → `ok`；`thorndike check repo` → `ok`；`thorndike check sources` → `ok`；rev 2 六个新增／改写文档 markdownlint → 0 issue（`results/2026-12-18-rev2-checks.txt`，SHA-256 `00f5fdd9…`）。既有 `rules/00-book-project.md`、`rules/adr/README.md`、`specs/000-book-project-bootstrap/spec.md` 的 MD060／MD040 历史债务未在本批重构（按 ADR-0128 基线记录）。
 * **边界**：未写 `en/`、`zh/`、`baseline/transcription/` 既有台账；未调用本地 OCR／LLM；未改 SEP-CN；未下载任何 PDF。
 * **下一步**：等待用户对 A7 候选逐项批准；批准后按 `plan.md` 阶段 1.5 下载／借阅并登记初版初印转写本，再推进阶段 2 的卷 VI 与其余卷。
+
+## 2026-12-18（补记：逐页结构分析硬性化与外部链接）
+
+* 用户指示“必须逐页分析结构”：已在 `spec.md` §2.3 增第 0 条硬性要求、任务书 B 组第 2 步与 `plan.md` 阶段 2 出口门中明确“每页先完成版式结构分析并写入 `layout.jsonl`；结构分析未完成不得标 `ok`，不得以正文转写代替结构核对”。
+* 用户询问 IA 与 HathiTrust：已在候选清单补充 IA 条目链接规则（`https://archive.org/details/<identifier>`）与 HathiTrust 五条目录记录链接；解释 IA＝Internet Archive。未新增下载／借阅。
+* 机检：更新文档 markdownlint 0 issue；`thorndike check repo` → `ok`。

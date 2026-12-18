@@ -3,7 +3,7 @@
 * 性质：只读联网检索结果；按用户 2026-12-18 裁定“先出候选清单再批准”，**未下载、未借阅、未登记、未改动**任何 PDF 或 `baseline/` 文件。
 * 检索范围：Internet Archive（`advancedsearch` 题名检索，2026-12-18 返回 38 条相关记录，逐条取 `metadata` 核对页数／ppi／借阅限制）、既有 `_sources/acquisition-2026-12-16/` 报告、HathiTrust 目录记录、Biodiversity Heritage Library、Google Books。
 * 现行基数：`specs/001-critical-en-base-text/results/copy-registry.json` 登记的 43 本（8 底本＋35 对校本）；本清单只列**不在现行 43 本中的额外候选**或**同源高清升级候选**。A4 登记不重做、不覆盖。
-* 口径说明：`imagecount` 为 IA 图像页数；`ppi` 为 IA 元数据著录值，非逐页实测；`公开` 表示存在公开 PDF 文件，`受限` 表示 `printdisabled/inlibrary` 借阅限制。
+* 口径说明：`imagecount` 为 IA 图像页数；`ppi` 为 IA 元数据著录值，非逐页实测；`公开` 表示存在公开 PDF 文件，`受限` 表示 `printdisabled/inlibrary` 借阅限制。IA 即 Internet Archive（互联网档案馆），条目链接为 `https://archive.org/details/<identifier>`；HathiTrust 链接见 §3。
 
 ## 1 可直接获取的额外候选（公开 PDF）
 
@@ -50,15 +50,15 @@
 
 ## 3 HathiTrust 与其它来源
 
-| 来源 | 记录号／标识 | 目录显示 | 可得性 | 备注 |
-| ---- | ------------ | -------- | ------ | ---- |
-| HathiTrust | `001984843` | v.1（4 个馆藏）、v.2（3 个）、v.6 Full view；v.3–5 Limited | 仅美国 IP；Google 数字化件通常逐页 | 目录快照，须现场复核 |
-| HathiTrust | `001984851` | 快照显示 v.3、v.5、v.6、v.7、v.8 Full view | 同上 | 目录快照，须现场复核 |
-| HathiTrust | `1984851` | 快照显示 v.1、v.3、v.5、v.7、v.8 Full view | 同上 | 目录快照，须现场复核 |
-| HathiTrust | `101735537` | v.1、v.2 Full view（1941 年版记录） | 同上 | 与初版初印关系待核 |
-| HathiTrust | `001984869` | 全部 Limited（仅检索） | 不可全文 | 无新增全文价值 |
-| BHL | item `80263`；DOI `10.5962/bhl.title.35115` | v.1、v.2（Northeastern 藏本） | 可下载，但即现行 `historyofmagicex00thor`／`historyofmagicex02thor` 同源 | 不重复登记 |
-| Google Books | 卷 I `sOmZlBOa91wC`；卷 VI `cjtFzQEACAAJ`；卷 VII `0NSR2lWupUAC`；卷 VIII `lFcLAQAAIAAJ` | 无预览或仅片段 | 不能作为转写底本 | 仅书目参考 |
+| 来源 | 记录号／标识 | 链接 | 目录显示 | 可得性 | 备注 |
+| ---- | ------------ | ---- | -------- | ------ | ---- |
+| HathiTrust | `001984843` | <https://catalog.hathitrust.org/Record/001984843> | v.1（4 个馆藏）、v.2（3 个）、v.6 Full view；v.3–5 Limited | 仅美国 IP；Google 数字化件通常逐页 | 目录快照，须现场复核 |
+| HathiTrust | `001984851` | <https://catalog.hathitrust.org/Record/001984851> | 快照显示 v.3、v.5、v.6、v.7、v.8 Full view | 同上 | 目录快照，须现场复核 |
+| HathiTrust | `1984851` | <https://catalog.hathitrust.org/Record/1984851> | 快照显示 v.1、v.3、v.5、v.7、v.8 Full view | 同上 | 目录快照，须现场复核 |
+| HathiTrust | `101735537` | <https://catalog.hathitrust.org/Record/101735537> | v.1、v.2 Full view（1941 年版记录） | 同上 | 与初版初印关系待核 |
+| HathiTrust | `001984869` | <https://catalog.hathitrust.org/Record/001984869> | 全部 Limited（仅检索） | 不可全文 | 无新增全文价值 |
+| BHL | item `80263`；DOI `10.5962/bhl.title.35115` | <https://www.biodiversitylibrary.org/item/80263> | v.1、v.2（Northeastern 藏本） | 可下载，但即现行 `historyofmagicex00thor`／`historyofmagicex02thor` 同源 | 不重复登记 |
+| Google Books | 卷 I `sOmZlBOa91wC`；卷 VI `cjtFzQEACAAJ`；卷 VII `0NSR2lWupUAC`；卷 VIII `lFcLAQAAIAAJ` | <https://books.google.com/books?id=sOmZlBOa91wC> 等 | 无预览或仅片段 | 不能作为转写底本 | 仅书目参考 |
 
 ## 4 结论与 A7 待批事项
 
