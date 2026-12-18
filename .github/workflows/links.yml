@@ -1,0 +1,38 @@
+name: 链接检查（lychee）
+
+# 最小权限；只报告不阻断（ADR-0133）；范围由 .github/lychee.toml 单点决定。
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "00 18 15 * *"
+
+jobs:
+  linkChecker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run lychee
+        id: lychee
+        # fail: true 保留真实退出码；continue-on-error 让作业不阻断（报告在日志）。
+        continue-on-error: true
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
+        with:
+          output: ./lychee/out.md
+          args: --config ./.github/lychee.toml --verbose --no-progress './**/*.md'
+          fail: true
+
+      - name: Archive link report
+        if: steps.lychee.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: lychee-report
+          path: lychee/out.md
+          retention-days: 30

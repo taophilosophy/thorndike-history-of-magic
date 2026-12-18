@@ -1,0 +1,46 @@
+#############################  Display  #############################
+# 本书项目 lychee 配置（ADR-0133 基于 SEP-CN 配置裁剪适配）。
+# verbose 保持 warn：trace 会把每条已检链接写入日志，超过 GitHub 1 MB 上限。
+verbose = "warn"
+no_progress = true
+
+#############################  Runtime  #############################
+threads = 6
+max_redirects = 10
+max_retries = 3
+max_concurrency = 30
+
+#############################  Requests  ############################
+user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36"
+timeout = 30
+retry_wait_time = 3
+accept = ["200", "429", "403", "418", "402"]
+insecure = true
+method = "get"
+
+#############################  Exclusions  ##########################
+skip_missing = false
+include_verbatim = true
+glob_ignore_case = false
+
+# 排除本地/占位 URL
+exclude = ['.*ip:.*', '.*localhost.*', '.*\$.*', '.*0\.0\.0\.0.*']
+
+# 只查治理文档与规格文档；底本、原文、转写、草稿与产物不查。
+exclude_path = [
+  "^en/",
+  "^zh/",
+  "^_sources/",
+  "^script/",
+  "^state/",
+  "^target/",
+  "^thorndike-core/target/",
+  "^\\.zcode/",
+  "^\\.github/",
+  "^specs/.*/results/",
+]
+
+exclude_all_private = true
+exclude_private = true
+exclude_link_local = true
+exclude_loopback = true

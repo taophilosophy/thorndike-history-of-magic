@@ -1,0 +1,22 @@
+name: "Thorndike CodeQL configuration"
+
+# 分析范围：工作流、Rust 内核与规格文档；原文与抓取/运行态排除。
+paths:
+  - .github/workflows
+  - thorndike-core
+  - specs
+  - rules
+
+paths-ignore:
+  - _sources/**
+  - state/**
+  - script/**
+  - target/**
+  - thorndike-core/target/**
+  - specs/**/results/**
+  - .zcode/**
+  - en/**
+  - zh/**
+
+queries:
+  - uses: security-extended
