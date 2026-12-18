@@ -33,7 +33,7 @@
 
 2.4 **原书页码边界**：在页界处插入内联 HTML 注释 `<!-- p.N -->`（N 为原书印刷页码；罗马数字页码写作 `<!-- p.xii -->`；无印刷页码的页写作 `<!-- scan.N -->`，N 为 PDF 页序）。每章/每文件起始页的注释置于该页第一行文字之前；其余页界精确放在上一页最后文字与下一页第一字之间（必要时可置于词内）。
 
-2.5 每页转写完成后，在 `baseline/transcription/<volume>/pages.jsonl` 追加一行记录：`scan_page`、`printed_page`、`status`（`ok`/`unclear`/`missing`）、`notes`、`source_sha256`。模型身份与时间戳记录在批次日志中。
+2.5 每页转写完成后，在 `baseline/transcription/<volume>/pages.jsonl` 追加一行记录：`scan_page`、`printed_page`、`status`（`ok`/`unclear`/`missing`/`blank`；`blank` 为原书空白页或扫描封面等无原文文字页）、`notes`、`source_sha256`。模型身份与时间戳记录在批次日志中。
 
 2.6 表格转写为 Markdown 表；跨页表在页界处保留 `<!-- p.N -->` 注释。插图与图版按原位置登记占位与说明；需要裁图时存 `en/assets/<volume>/`，并记录来源页与裁切框。
 

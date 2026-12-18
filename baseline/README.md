@@ -30,7 +30,7 @@
 | `volume` | u64 | 是 | 卷号（1–8） |
 | `scan_page` | u64 | 是 | 扫描底本 PDF 页序（1 起） |
 | `printed_page` | string | 是 | 印刷页标签（阿拉伯数字如 `"8"`，罗马数字如 `"xii"`，无页码可用 `scan.N`） |
-| `status` | enum | 是 | `ok` / `unclear` / `missing`；非 `ok` 触发告警并须对照 `errata/` |
+| `status` | enum | 是 | `ok` / `unclear` / `missing` / `blank`；`unclear`／`missing` 触发告警并须对照 `errata/`；`blank` 为原书空白页（不告警） |
 | `notes` | string | 否 | 页级摘要：承接关系、边注、脚注范围、跨页续接、分栏提示 |
 | `source_sha256` | string | 是 | 该卷底本 PDF 的 SHA-256，须与 `sources.json` 一致 |
 
@@ -41,7 +41,7 @@
 | 字段 | 类型 | 说明 |
 | ---- | ---- | ---- |
 | `volume` / `scan_page` / `printed_page` | u64 / u64 / string | 与 `pages.jsonl` 同键对应 |
-| `running_head` | null 或 `{left,center,right}` | 页眉三段式结构（偶数页左页码、中书名、右 `CHAP.`；奇数页左章号 `I`、中 `INTRODUCTION`、右页码）；章首页为 `null` |
+| `running_head` | null 或 `{left,center,right}` | 页眉结构；`left/center/right` 三段可缺省为空串（至少一段非空，且须有一段含印刷页标签）：卷 I 三段式，卷 III／VI／VIII 常见两段式（左题名、右页码）；章首页为 `null` |
 | `margin_notes` | 数组 | 每条含 `side`（`left`/`right`）、`text`（还原后的边注短句）、`printed_lines`（原书逐行折行，行末连字符保留）、`paragraph_anchor`（所依附段落的原文起首，须在对应页 `en/` 正文中命中） |
 | `footnote_columns` | 0 / 1 / 2 | 页面底部脚注栏数（0 为无脚注；1 为通栏；2 为左右双栏） |
 | `footnotes` | 数组 | 每条含 `key`（`fn<页>-<序号>`）、`columns`（`["full"]` 或 `["left"]`/`["right"]`/`["left","right"]`）；跨页续接用 `continues_on_next_page: true` 与 `continued_from_previous_page: true` 成对标记 |

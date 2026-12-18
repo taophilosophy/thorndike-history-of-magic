@@ -17,7 +17,7 @@ use crate::outcome::{AppError, Outcome};
 use crate::util::{collect_files, json_str, json_u64, page_label_kind, rel};
 
 static MARKER_RE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"<!--\s*(?:p|scan)\.([A-Za-z0-9-]+)\s*-->").expect("valid marker regex"));
+    LazyLock::new(|| Regex::new(r"<!--\s*(p|scan)\.([A-Za-z0-9-]+)\s*-->").expect("valid marker regex"));
 static FN_REF_RE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"\[\^fn([A-Za-z0-9-]+)\]").expect("valid fn ref regex"));
 static FN_DEF_RE: LazyLock<Regex> =
@@ -193,12 +193,12 @@ fn parse_page_ledgers(
                     format!("{rel_ledger}:{} 重复 printed_page={printed}", idx + 1),
                 );
             }
-            if !matches!(status.as_str(), "ok" | "unclear" | "missing") {
+            if !matches!(status.as_str(), "ok" | "unclear" | "missing" | "blank") {
                 outcome.err(
                     "E_TR_LEDGER_STATUS",
                     format!("{rel_ledger}:{} 非法页面状态 {status}", idx + 1),
                 );
-            } else if status != "ok" {
+            } else if status != "ok" && status != "blank" {
                 outcome.warn(
                     "W_TR_LEDGER_STATUS",
                     format!("{rel_ledger}:{} 页面状态为 {status}", idx + 1),
@@ -236,8 +236,8 @@ fn parse_layout_entry(value: &Value) -> Result<LayoutPage, String> {
                 .unwrap_or_default()
                 .to_string();
             let right = obj.get("right").and_then(Value::as_str).unwrap_or_default().to_string();
-            if left.is_empty() || center.is_empty() || right.is_empty() {
-                return Err("running_head 需同时含非空 left/center/right".to_string());
+            if left.is_empty() && center.is_empty() && right.is_empty() {
+                return Err("running_head 需至少含一段非空（left/center/right 可缺）".to_string());
             }
             Some((left, center, right))
         }
@@ -435,14 +435,15 @@ fn parse_layout_ledgers(
                     ),
                 );
             }
-            if let Some((left, _, right)) = &page.running_head
-                && left != &page.printed_page
-                && right != &page.printed_page
-            {
-                outcome.err(
-                    "E_LAYOUT_RUNNING_HEAD",
-                    format!("{rel_layout}:{} 页眉左右均未含印刷页 {}", idx + 1, page.printed_page),
-                );
+            if let Some((left, center, right)) = &page.running_head {
+                let has_page =
+                    left == &page.printed_page || center == &page.printed_page || right == &page.printed_page;
+                if !has_page {
+                    outcome.err(
+                        "E_LAYOUT_RUNNING_HEAD",
+                        format!("{rel_layout}:{} 页眉各段均未含印刷页 {}", idx + 1, page.printed_page),
+                    );
+                }
             }
             for msg in validate_footnote_layout(&page) {
                 outcome.err("E_LAYOUT_FN", format!("{rel_layout}:{} {msg}", idx + 1));
@@ -618,7 +619,14 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
         let marker_matches: Vec<_> = MARKER_RE.captures_iter(body).collect();
         let mut labels = Vec::new();
         for cap in &marker_matches {
-            labels.push((cap.get(0).unwrap().start(), cap[1].to_string()));
+            let prefix = cap.get(1).map(|m| m.as_str()).unwrap_or("p");
+            let raw = cap.get(2).map(|m| m.as_str()).unwrap_or_default();
+            let label = if prefix == "scan" {
+                format!("scan.{raw}")
+            } else {
+                raw.to_string()
+            };
+            labels.push((cap.get(0).unwrap().start(), label));
         }
         let mut seen_labels = BTreeSet::new();
         let mut prev_kind: Option<bool> = None;
@@ -1012,6 +1020,28 @@ mod tests {
         let codes: Vec<_> = outcome.errors.iter().map(|f| f.code.as_str()).collect();
         assert!(codes.contains(&"E_TR_FN_KEY"));
         assert!(codes.contains(&"E_TR_FN_DUP"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn accepts_blank_status_and_two_segment_running_head() {
+        let root = temp_root("blanktwo");
+        write_fixture(&root);
+        let ledger = [
+            r#"{"volume":1,"scan_page":1,"printed_page":"1","status":"ok","notes":"","source_sha256":"abc"}"#,
+            r#"{"volume":1,"scan_page":2,"printed_page":"2","status":"blank","notes":"","source_sha256":"abc"}"#,
+        ]
+        .join("\n");
+        fs::write(root.join("baseline/transcription/vol1/pages.jsonl"), ledger + "\n").unwrap();
+        let layout = [
+            r#"{"volume":1,"scan_page":1,"printed_page":"1","running_head":null,"margin_notes":[{"side":"right","text":"Aim of this book.","printed_lines":["Aim of","this book."],"paragraph_anchor":"This book aims"}],"footnote_columns":1,"footnotes":[{"key":"fn1-1","columns":["full"]}]}"#,
+            r#"{"volume":1,"scan_page":2,"printed_page":"2","running_head":{"left":"NATURAL HISTORY","center":"","right":"2"},"margin_notes":[{"side":"left","text":"Period covered.","printed_lines":["Period","covered."],"paragraph_anchor":"At first"}],"footnote_columns":2,"footnotes":[{"key":"fn2-1","columns":["left","right"]}]}"#,
+        ]
+        .join("\n");
+        fs::write(root.join("baseline/transcription/vol1/layout.jsonl"), layout + "\n").unwrap();
+        let outcome = check(&root).unwrap();
+        assert!(outcome.is_ok(), "{:?}", outcome.errors);
+        assert_eq!(outcome.data["ledger_entries"], 2);
         let _ = fs::remove_dir_all(&root);
     }
 }

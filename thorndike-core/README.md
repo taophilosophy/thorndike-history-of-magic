@@ -79,7 +79,7 @@ thorndike [--json] [--root <DIR>] termbase render
 `baseline/transcription/<volume>/layout.jsonl` 逐页描述页面结构，字段与示例见 `baseline/README.md`。`check transcription` 强制校验：
 
 1. 每条记录的 `volume/scan_page/printed_page` 与 `pages.jsonl` 一一对应，无孤儿、无缺失、无重复。
-2. `running_head` 为 `null` 或含非空 `left/center/right`，且左右之一包含印刷页标签。
+2. `running_head` 为 `null` 或含至少一段非空 `left/center/right`（可缺省为空串），且至少一段包含印刷页标签（两段式页眉可记 `left` 空、`center` 题名、`right` 页码，或相应缺省）。
 3. `margin_notes`：`side ∈ {left,right}`；`printed_lines` 按行末连字符还原后必须等于 `text`；`paragraph_anchor` 必须出现在对应页 `en/` 正文中。
 4. 每页 `en/` 正文中以 `**…**` 开头的段落式边注集合必须与 `layout.jsonl` 完全一致。
 5. 每页脚注：单栏须 `["full"]`；双栏仅允许 `left`/`right`（可跨栏 `["left","right"]`）；键须符合 `fn<页>-<序号>` 且页号与印刷页一致（除非显式 `continued_from_previous_page`）。
