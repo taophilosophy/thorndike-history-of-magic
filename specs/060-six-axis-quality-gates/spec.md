@@ -46,12 +46,12 @@ pending → cleared → ex-04_checked → tr-02_checked → tr-03_checked → tr
 
 | 轴 | 判据全文 | 现行工具承载（本仓） | 状态 |
 | ---- | ---- | ---- | ---- |
-| q1 引文 | `checklists/q1-cite.md`（C-1…C-8） | 无专用工具；引文抽取、anchor 与 hash 守恒待建 | 判据已就位，工具待建 |
-| q2 逻辑 | `checklists/q2-logic.md`（L-1…L-12） | 无；骨架清单与算子初筛待建 | 同上 |
-| q3 语法 | `checklists/q3-grammar.md`（G-1…G-19） | 无；阈值表以人审判据先用 | 同上 |
-| q4 语域 | `checklists/q4-register.md`（R-a…R-g） | 无；词表与样章基准待建 | 同上 |
-| q5 计量 | `checklists/q5-measure.md`（M-1…M-10） | 无；单位表与量纲待建 | 同上 |
-| q6 标点 | `checklists/q6-punct.md`（P-1…P-21） | 部分：`thorndike check quotes` 的 zh 引号总检（`quotes.rs`，对应 P-8 一部分） | 同上 |
+| q1 引文 | `checklists/q1-cite.md`（C-1…C-8） | 可移植 SEP-CN Rust `checks/cite.rs`（适配本书 `en/` 输入）；本仓尚未移植 | 判据已就位，工具待移植 |
+| q2 逻辑 | `checklists/q2-logic.md`（L-1…L-12） | 可移植 SEP-CN Rust `checks/logic.rs`；本仓尚未移植 | 同上 |
+| q3 语法 | `checklists/q3-grammar.md`（G-1…G-19） | 可移植 SEP-CN Rust `checks/grammar.rs`＋`prose.rs`；本仓尚未移植 | 同上 |
+| q4 语域 | `checklists/q4-register.md`（R-a…R-g） | SEP-CN 亦无独立定档器；可移植 `qchain.rs` 编排，定档仍人审；本仓尚未移植 | 同上 |
+| q5 计量 | `checklists/q5-measure.md`（M-1…M-10） | 可移植 SEP-CN Rust `checks/measure.rs`；单位表随工具另立；本仓尚未移植 | 同上 |
+| q6 标点 | `checklists/q6-punct.md`（P-1…P-21） | 可移植 SEP-CN Rust `checks/punct.rs`；现行 `thorndike check quotes`（`quotes.rs`）承担 P-8 一部分并过渡 | 同上 |
 
 现行 `thorndike-core` 的 `sources`、`summary`、`doc-size`、`junk`、`pages`、`transcription`、`repo`、`all` 属结构门与转写门，**不属六轴**，仍按 `thorndike-core/README.md` 执行。六轴为译文质量工序，须在中文翻译恢复后执行。
 
@@ -103,19 +103,19 @@ pending → cleared → ex-04_checked → tr-02_checked → tr-03_checked → tr
 
 ## 8 数据、工具与承载体（本仓 Rust 路线）
 
-本仓用户全局要求与 `rules/05/rust-engineering.md`、ADR-0102 均要求 Rust 化并禁止 `unsafe`。SEP-CN 的六轴 Python 工具（`cite_audit.py`、`logic_audit.py` 等，本已迁为 SEP-CN 的 Rust `sep qchain`／`sep audit` 各轴子命令）**不复制**到本仓；六轴工具须在 `thorndike-core`（或独立 crate）以 Rust 重写：
+本仓用户全局要求与 `rules/05/rust-engineering.md`、ADR-0102 均要求 Rust 化并禁止 `unsafe`。SEP-CN 的六轴工具已全 Rust 化（`sep-core/src/axis.rs`、`qchain.rs`、`checks/{cite,logic,grammar,measure,punct,prose,style}.rs`；2026-12-19 评估确认；BSD-2-Clause，归属见 `NOTICE`）。路线（ADR-0132）：**复用并适配移植 SEP-CN 的 Rust 实现**至 `thorndike-core`（或独立 crate），不复制 SEP-CN 的 Python 历史工具。适配面为输入源（本书为 `zh/` 译文与 `en/` 转写／扫描页锚，无 `html/`／`yuanwen`）与命名映射（`rv-03_checked`…`rv-08_checked`）；移植须保留来源钉、差异记录与测试，并经 ≥3 件试金石（`rules/08-intent-first.md` §10）。
 
-| 待建件 | 内容 | 说明 |
+| 移植／适配件 | 内容 | 说明（SEP-CN 来源） |
 | ---- | ---- | ---- |
 | 共享库 | 保护域掩码（代码/公式/URL/引文/书目）、散句与段落块、直引抽取、语种判定（BCP 47）、目标枚举 | 对应 SEP-CN `axis.rs`；必须加单测 |
-| q1 引文 | 清单骨架生成、字段完整性、hash 守恒、anchor 校验 | `cite_manifest` |
-| q2 逻辑 | 骨架清单生成、算子词配对初筛、`gate` 覆盖率检查 | `logic-skeleton.jsonl` |
-| q3 语法 | 启发式三型＋反欧化阈值（见 q3 §3.1）＋日源词表 | 治理白名单防误判 |
-| q4 语域 | 逐节定档骨架、文言/口语/称谓候选 | 样章基准 |
-| q5 计量 | 单位白名单、空格、同量集合、数值范围 | 条款-正则映射 |
-| q6 标点 | 十七种标点机检子集、配对、邻接 | 与现行 `quotes.rs` 的关系：并入或薄壳 |
-| 编排器 | `qchain`：六器顺序汇总，不写状态、不裁判 | 与 `rules/04` 对齐 |
-| 数据表 | 单位表、日源词表、语域候选词表、标点条款表 | 落点与格式在工具规格中另定；变更走 ADR |
+| q1 引文 | 清单骨架生成、字段完整性、hash 守恒、anchor 校验 | 对应 `checks/cite.rs`；`cite_manifest` |
+| q2 逻辑 | 骨架清单生成、算子词配对初筛、`gate` 覆盖率检查 | 对应 `checks/logic.rs`；`logic-skeleton.jsonl` |
+| q3 语法 | 启发式三型＋反欧化阈值（见 q3 §3.1）＋日源词表 | 对应 `checks/grammar.rs`＋`checks/prose.rs`；治理白名单防误判 |
+| q4 语域 | 逐节定档骨架、文言/口语/称谓候选 | 定档仍人审；可复用 `qchain.rs` 编排；样章基准 |
+| q5 计量 | 单位白名单、空格、同量集合、数值范围 | 对应 `checks/measure.rs`；条款-正则映射 |
+| q6 标点 | 十七种标点机检子集、配对、邻接 | 对应 `checks/punct.rs`；与现行 `quotes.rs` 的关系：并入或薄壳 |
+| 编排器 | `qchain`：六器顺序汇总，不写状态、不裁判 | 对应 `qchain.rs`；与 `rules/04` 对齐 |
+| 数据表 | 单位表、日源词表、语域候选词表、标点条款表 | 落点与格式在工具规格中另定；变更走 ADR；不照搬 SEP-CN `tools/data/` |
 
 注：现行 `thorndike-core` 的 `quotes.rs` 已实现 zh 弯／直／直角引号与成对检查（q6 P-8 的一部分）；保留其作为结构门，q6 工具落地时按 q6 §3 的迁移原则收口，避免双判。
 
@@ -164,9 +164,9 @@ pending → cleared → ex-04_checked → tr-02_checked → tr-03_checked → tr
 
 | 阶段 | 内容 | 收口判据 | 当前状态 |
 | ---- | ---- | ---- | ---- |
-| 复刻 T 负一 | 判据表六件、规格、计划、任务清单、试金石制度、复刻记录 | 文件就位；`thorndike check doc-size` 0 error | **2026-12-17 完成** |
-| T0 摸底 | 工具 Rust 化落地（或先以人审）；六类全库扫描出数，不拦提交 | 六类各出命中数与误报样本；`check repo` 全绿 | 待翻译恢复后批准 |
-| T1 新件 | 新译章走完整 rv-03–rv-08；机检硬拦项按各判据档位 | 试金石 3 件走通；新件 q 链 pass 率可核 | 待定 |
+| 复刻 T 负一 | 判据表六件、规格、计划、任务清单、试金石制度、复刻记录 | 文件就位；`thorndike check doc-size` 0 error | **2026-12-17 完成；2026-12-19 同步上游 T1 修订** |
+| T0 摸底 | 移植 SEP-CN Rust 六轴工具（ADR-0132）落地（或先以人审）；六类全库扫描出数，不拦提交 | 六类各出命中数与误报样本；`check repo` 全绿 | 待翻译恢复后批准 |
+| T1 新件 | 新译章走完整 rv-03–rv-08；机检硬拦项按各判据档位 | 试金石 3 件走通；新件 q 链 pass 率可核 | 待定（SEP-CN 已于 2026-12-17 启用，本仓未启） |
 | T2 存量 | 按卷／章回炉；机检类清零后升硬 | 每类“残余 0 或全部登记豁免” | 待定 |
 | T3 固化 | 六轴工具进入 `thorndike check` 与 CI；规则定稿 | CI 全绿；规则、状态机与工具同步 | 待定 |
 
@@ -177,7 +177,7 @@ pending → cleared → ex-04_checked → tr-02_checked → tr-03_checked → tr
 3. **换算口径**：原书英制与历史单位是否一律加公制括注，或仅首次出现加注。
 4. **日源词清单规模**：先以《现代汉语词典》第 7 版收录为“定型”唯一判据，还是另建人工审定表。
 5. **q 链重入上限**：确认“同一轮 1 次”是否足够。
-6. **六轴工具 Rust 化**：排在翻译恢复之前还是之后；是否建立独立 crate 或并入 `thorndike-core`。
+6. **六轴工具移植**（ADR-0132 已定路线：复用 SEP-CN Rust 实现）：排在翻译恢复之前还是之后；并入 `thorndike-core` 或独立 crate（另立移植任务卡）。
 7. **原文补齐边界**：`verifiable` 是否只覆盖有通行定本的古典与经典著作，现代外文著作一律按 `unavailable`。
 8. **引文承载形态**：补入原文与英译是否统一方括号 `[…]`，原文是否入脚注。
 9. **术语级括注范围**：全部术语首现括注，还是只对“首现且可能歧义”的术语。
@@ -193,6 +193,7 @@ pending → cleared → ex-04_checked → tr-02_checked → tr-03_checked → tr
 5. **工具**：不复制 SEP-CN Python 工具；本仓 Rust 待建，不虚称已实现。
 6. **试金石**：不移植 SEP-CN 条目；本仓名单待翻译恢复后自制。
 7. **缺失基准**：`ja-loanwords.json`、`register-baseline.md`、`logic-baseline.jsonl`、`units.json`、`punct-rules.json` 等本仓未建，列入待办。
+8. **2026-12-19 同步上游 T1 修订**：q1 C-6 自动对齐候选、q5 误报排除、q6 ISBN／页码豁免、plan／tasks 的 T1 状态（SEP-CN 2026-12-17 启用）；上游实测数据不充本仓证据。上游 060 的 `verification.md`、`triple-proofreading.md`、`naming-best.md`、`naming-proposal.md` 未复制，仅作参照（R7）。
 
 ## 15 证据清单
 
