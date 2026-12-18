@@ -1,9 +1,9 @@
 # 001 任务书：多版本直读转写、逐段校勘与 `en/` 学术底本建立（rev 2）
 
-* 出单：2026-12-16（用户指令）；**rev 2 重写：2026-12-18（用户指令，适配 ADR-0127–0130 与规则再基线）**；编号：`specs/001-critical-en-base-text`
-* **状态**：A1–A6 已完成（A1 随 rev 2 更新）；A5 试金石已完成；B6 卷 VI 首批进行中；A7、B 其余、C–F 组待批准；G1 已随 000 复核完成，G2/G3 见任务表
+* 出单：2026-12-16（用户指令）；**rev 2 重写：2026-12-18（用户指令，适配 ADR-0127–0130 与规则再基线）**；2026-12-19 文本同步（ADR-0131／0132，不执行任务）；编号：`specs/001-critical-en-base-text`
+* **状态**：A1–A6 已完成（A1 随 rev 2 更新）；A5 试金石已完成；B6 卷 VI 首批进行中；A7、B 其余、C–F 组待批准；G1 已随 000 复核完成，G2/G3 见任务表（2026-12-19 状态不变）
 * 正本关系：本文件是任务正文与操作规则；`spec.md` 管方向、需求、标准基线与验收定义；`plan.md` 管阶段顺序与回退；`tasks.md` 是任务勾选摘要；`execution-log.md` 记执行证据（只追加）。冲突时以本文件任务定义与 `rules/00-book-project.md` 为准
-* 上位与依据：宪法、`rules/00-book-project.md`、`rules/01`、`02`、`04`、`05/rust-engineering.md`、`06`、`07`、`08`、`09`、`10`、`11`；`baseline/sources.json`、`baseline/alt-sources.json`；`_sources/audit/baseline_verification-2026-12-16.md`；ADR-0127、0128、0129、**ADR-0130**；2026-12-16 与 2026-12-18 用户裁定（`spec.md` §0.2）
+* 上位与依据：宪法（v1.1.0）、`rules/00-book-project.md`、`rules/01`、`02`、`04`、`05/rust-engineering.md`、`06`、`07`、`08`、`09`、`10`、`11`；`baseline/sources.json`、`baseline/alt-sources.json`；`_sources/audit/baseline_verification-2026-12-16.md`；ADR-0127、0128、0129、**ADR-0130**、ADR-0131、ADR-0132；2026-12-16、2026-12-18 与 2026-12-19 用户裁定（`spec.md` §0.2）
 * 承办：主会话（ADR-0034 主代理单干，不派子代理）
 
 ## 0 使用规则

@@ -113,3 +113,10 @@
 * **结构分析要求补强**：在既有 `spec.md` §2.3 第 0 条、任务书 B 组第 2 步与 `plan.md` 阶段 2 出口门基础上，补入任务书铁律 **R-15**、`spec.md` G-01 与整体验收“版本覆盖”条件、`tasks.md` B 组范围，明确每页须先完成版式结构分析并写入 `layout.jsonl`，未完成不得标 `ok`。
 * **外部来源口径**：IA＝Internet Archive（互联网档案馆），条目链接 `https://archive.org/details/<identifier>`；候选清单现有 15 个公开与 16 个受限 IA 候选（共 31 个 identifier），HathiTrust 目录链接 5 条（`001984843`、`001984851`、`1984851`、`101735537`、`001984869`）。联网复核确认 `001984843` 为 1923–41 六卷记录（v.1/v.2/v.6 Full view，v.3–v.5 Limited）、`101735537` 有 1941 年版记录；其余三条受 HathiTrust 服务器错误限制待现场复核，其中 `001984851` 与 `1984851` 是否同一记录的前导零变体须核。
 * **机检**：`thorndike check doc-size` → `ok`；`thorndike check repo` → `ok`；四个修订文件 markdownlint（只读）→ 0 issue；输出存 `results/2026-12-19-progress-and-structure-check.txt`。
+
+## 2026-12-19（规则三次再基线与 001 文本同步；不执行 001 任务）
+
+* **用户裁定（2026-12-19）**：批准评估报告 R1–R13；六轴工具路线改为移植 SEP-CN Rust 实现；001 四件套“不执行任务，但同步修订 001 文本”。
+* **规则同步**：`rules/` 三次再基线至 SEP-CN `46d855e93083781e8c52f83de1255623381377b8`（ADR-0131）；宪法 v1.1.0（TBX 唯一机器源、八卷初版初印文字基准）；`specs/060` 同步上游 T1 修订与六轴移植路线（ADR-0132）；新增 `specs/README.md`、`.specify/templates/` 中文模板、`rules/adr/0131`–`0133`。
+* **001 文本同步**：`spec.md` 增 2026-12-19 文本同步注、上位加入 ADR-0131／0132、基准钉明示为 2026-12-18 历史 pin 并引用 `rules/00-book-project.md` §9.4、§7 增第 5 条；`ren-wu-shu-001.md` 更新上位与依据（ADR-0131／0132）；`plan.md`、`tasks.md` 加同步注；本日志只追加。
+* **未执行**：未开展 A7、B 组后续、C–F 组任务；未写 `en/`、`zh/`、`baseline/transcription/` 既有台账；未改 `results/copy-registry.json`；未调用本地 OCR／LLM；未改 SEP-CN。

@@ -10,22 +10,26 @@
 
 ## 当前阶段
 
-翻译流程暂停，`zh/` 仅保留卷/章骨架与标题；全部精力投入 `en/` 原文逐页转写与原文治理：
+翻译流程暂停，`zh/` 仅保留卷/章骨架与标题；全部精力投入 `en/` 原文逐页转写与原文治理（进度见 [specs/001-critical-en-base-text](specs/001-critical-en-base-text/spec.md) 与 `specs/001-critical-en-base-text/results/`）：
 
-* 逐页转写：卷一第 1 章已完成印刷页 1–11（第 8–11 页已补齐页级与版式台账）。
+* 底本：8 个扫描底本＋35 个对校本共 43 本已登记哈希（`baseline/sources.json`、`baseline/alt-sources.json`）；八卷文字基准统一为初版初印（ADR-0130）。
+* 逐页转写：2026-12-19 进度为 B 组卷 VI 底本 `vol6_arlima` 扫描页 1–12 已转写（ok=5、blank=7），B 组覆盖率 12/36525；A5 三页试金石（卷 I p.12、卷 III p.5、卷 VIII p.5）与卷 I 第 1 章印刷页 1–11 试点另计。
 * 原文治理：`baseline/transcription/vol1/pages.jsonl`（页级台账）、`layout.jsonl`（页眉、边注折行与侧别、脚注分栏与跨页续接）、`baseline/errata/`、`baseline/witnesses/`。
 * 台账格式、页面结构实测与校验命令见 [baseline/README.md](baseline/README.md)。
 
 ## 工程与验证
 
-检查内核 `thorndike-core`（纯 Rust，无 Node.js / Python / Bun 运行时依赖）提供七项只读判据；开发、测试与门禁命令见 [thorndike-core/README.md](thorndike-core/README.md)。
+检查内核 `thorndike-core`（纯 Rust，无 Node.js / Python / Bun 运行时依赖）提供七项只读判据与 TBX 术语验证／渲染；开发、测试与门禁命令见 [thorndike-core/README.md](thorndike-core/README.md)。
 
 ```sh
 cargo test --locked
-cargo run --locked --release -- check repo   # CI 仓库门禁（不含底本 PDF 哈希；CI 另跑 termbase／lint）
-cargo run --locked --release -- check all    # 本地全量（需 _sources/ 底本在位）
+cargo run --locked --release -- check repo      # CI 仓库门禁（不含底本 PDF 哈希）
+cargo run --locked --release -- termbase check  # TBX 与两 Markdown 装配产物一致
+cargo run --locked --release -- check all       # 本地全量（需 _sources/ 底本与对校本在位）
 ```
 
-参与方式见 [CONTRIBUTING.md](CONTRIBUTING.md)，安全报告见 [SECURITY.md](SECURITY.md)，依赖清单见 [DEPENDENCIES.md](DEPENDENCIES.md)。
+CI 工作流：`ci.yml`（Rust 质量、测试、覆盖率、markdownlint、仓库门禁）与 `codeql.yml`、`scorecard.yml`、`links.yml`、`format.yml`、`dependabot.yml`（见 `rules/05/ci-workflows.md`）。
+
+参与方式见 [CONTRIBUTING.md](CONTRIBUTING.md)，安全报告见 [SECURITY.md](SECURITY.md)，治理与变更见 [GOVERNANCE.md](GOVERNANCE.md)、[CHANGELOG.md](CHANGELOG.md)，依赖清单见 [DEPENDENCIES.md](DEPENDENCIES.md)。
 
 中文翻译暂停期间，尚未完成的条目仅保留标题骨架；原文转写与治理进度见上文。

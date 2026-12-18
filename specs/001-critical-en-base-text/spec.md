@@ -1,9 +1,9 @@
 # 001 — 多版本直读转写、逐段校勘与 `en/` 学术底本建立
 
-* 编号：`specs/001-critical-en-base-text`；立项日期：2026-12-16；**rev 2 重写：2026-12-18**
-* **状态**：rev 2（适配 ADR-0127–0130 与 2026-12-18 用户裁定）；已完成 A1–A6、A5 试金石与 B6 首批；B 组进行中；C 组起待批准
+* 编号：`specs/001-critical-en-base-text`；立项日期：2026-12-16；**rev 2 重写：2026-12-18**；2026-12-19 文本同步（ADR-0131／0132，不执行任务，状态不变）
+* **状态**：rev 2（适配 ADR-0127–0130 与 2026-12-18 用户裁定；2026-12-19 同步规则三次再基线与六轴工具路线引用）；已完成 A1–A6、A5 试金石与 B6 首批；B 组进行中；C 组起待批准
 * 承办：主会话（`rules/06-governance.md` ADR-0034 主代理单干；不派子代理）
-* 上位：`.specify/memory/constitution.md`、`rules/00-book-project.md`（本书覆盖层）、`rules/01`、`04`、`05/rust-engineering.md`、`06`、`07`、`08`、`09`、`10`、`11`、`baseline/sources.json`、`baseline/alt-sources.json`、ADR-0130
+* 上位：`.specify/memory/constitution.md`（v1.1.0）、`rules/00-book-project.md`（本书覆盖层）、`rules/01`、`04`、`05/rust-engineering.md`、`06`、`07`、`08`、`09`、`10`、`11`、`baseline/sources.json`、`baseline/alt-sources.json`、ADR-0130、ADR-0131、ADR-0132
 * 文件关系：`ren-wu-shu-001.md` 为任务正文与操作规则；本文件管方向、需求、标准基线与验收定义；`plan.md` 管阶段顺序与回退；`tasks.md` 为任务勾选摘要；`execution-log.md` 为只追加执行记录。冲突时以本文件任务定义与 `rules/00-book-project.md` 为准；规则冲突时以覆盖层与 ADR 为准
 * 用语（GB/T 1.1-2020）：**应**＝要求，**宜**＝推荐，**可**＝允许
 
@@ -79,7 +79,7 @@
 
 有效副本现为 43 个：`baseline/sources.json` 的 8 个扫描底本＋`baseline/alt-sources.json` 的 35 个对校本；清单与 SHA-256 以登记为准。`results/copy-registry.json` 为 2026-12-18 A4 既有台账，不重做、不覆盖；经 A7 批准新增的副本另建登记文件（如 `copy-registry-addendum-<date>.json`）并同步 `baseline/sources.json`／`baseline/alt-sources.json` 与校验。
 
-**基准钉（2026-12-18 核对时刻）**：`HEAD`＝`da2e7c0b2c9e25d3f7ade4d4fd70266dce98e123`；`baseline/sources.json` SHA-256＝`9feb7d8479c8455a720e6b79ed0e0c4e2957f5f0f303ac87bd864f2cf34f0bed`；`baseline/alt-sources.json` SHA-256＝`ee672b91d9723a3349d24d761d0b1fc559f0a7a689dc2bfb008d9a1f56a88259`；`rules/00-book-project.md` SHA-256＝`3adfd73687604d2dccdc5a83b0e1ea6e02b1c8810428185928d6c784321817ca`。开工前须重新钉定。
+**基准钉（2026-12-18 核对时刻）**：`HEAD`＝`da2e7c0b2c9e25d3f7ade4d4fd70266dce98e123`；`baseline/sources.json` SHA-256＝`9feb7d8479c8455a720e6b79ed0e0c4e2957f5f0f303ac87bd864f2cf34f0bed`；`baseline/alt-sources.json` SHA-256＝`ee672b91d9723a3349d24d761d0b1fc559f0a7a689dc2bfb008d9a1f56a88259`；`rules/00-book-project.md` SHA-256＝`3adfd73687604d2dccdc5a83b0e1ea6e02b1c8810428185928d6c784321817ca`。上述为 2026-12-18 历史 pin，保留原貌；2026-12-19 规则三次再基线（ADR-0131）后，新批开工前须按 `rules/00-book-project.md` §9.4 重新钉定 `HEAD`、`rules/00-book-project.md` 与相关规则哈希。
 
 | 卷 | 扫描底本（页图来源，实际印次） | `alt/` 数 | 合计 | 文字基准（D-06／ADR-0130） | 初版初印见证现状 |
 | -- | ------------------------------ | --------: | ---: | -------------------------- | ---------------- |
@@ -272,3 +272,4 @@
 2. 后续 `rules/` 对 `en/` 体例、页锚、副本登记或标准基线作实质修订时，本规格按新裁定改版。
 3. Lean 工具链／核心库变更导致证明不再通过时，应重钉版本或暂停“已机器验证”宣称。
 4. 任何机器检查器或对比工具被放宽、绕过或输出与原始证据不符时，相关批次作废重做并记归因。
+5. 2026-12-19 规则三次再基线（ADR-0131）与六轴工具复用路线（ADR-0132）仅同步本规格文本引用，不改变本规格任务定义、权威序与验收；后续规则若改变 `en/` 体例或页锚口径，按第 2 条重评。
