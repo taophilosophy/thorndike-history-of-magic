@@ -106,3 +106,10 @@
 * 用户指示“必须逐页分析结构”：已在 `spec.md` §2.3 增第 0 条硬性要求、任务书 B 组第 2 步与 `plan.md` 阶段 2 出口门中明确“每页先完成版式结构分析并写入 `layout.jsonl`；结构分析未完成不得标 `ok`，不得以正文转写代替结构核对”。
 * 用户询问 IA 与 HathiTrust：已在候选清单补充 IA 条目链接规则（`https://archive.org/details/<identifier>`）与 HathiTrust 五条目录记录链接；解释 IA＝Internet Archive。未新增下载／借阅。
 * 机检：更新文档 markdownlint 0 issue；`thorndike check repo` → `ok`。
+
+## 2026-12-19（进度核算与逐页结构分析要求补强）
+
+* **进度核算口径**：汇总 `results/copy-registry.json` 43 本登记副本的 `pdf_pages`，总计 **36,525** PDF 页（卷 I 6,183／II 8,428／III 3,458／IV 3,180／V 2,910／VI 4,758／VII 4,314／VIII 3,294）；B 组 001 正式转写已完成卷 VI 底本 `vol6_arlima` 扫描页 1–12，共 **12 页**（`ok` 5、`blank` 7），占全部副本页数 **0.033%**、该副本 796 页的 **1.51%**；A5 三页试金石另计，既有 000 阶段卷 I 印刷页 1–11 试点另计，均未并入 B 组覆盖率。任务节点口径：A1–A6、G1、G3 完成共 8/50（16%），G2 部分完成，A7 待批准，B 组进行中，C–F 待批准；阶段 0、1 完成，阶段 1.5 待批准，阶段 2 进行中。
+* **结构分析要求补强**：在既有 `spec.md` §2.3 第 0 条、任务书 B 组第 2 步与 `plan.md` 阶段 2 出口门基础上，补入任务书铁律 **R-15**、`spec.md` G-01 与整体验收“版本覆盖”条件、`tasks.md` B 组范围，明确每页须先完成版式结构分析并写入 `layout.jsonl`，未完成不得标 `ok`。
+* **外部来源口径**：IA＝Internet Archive（互联网档案馆），条目链接 `https://archive.org/details/<identifier>`；候选清单现有 15 个公开与 16 个受限 IA 候选（共 31 个 identifier），HathiTrust 目录链接 5 条（`001984843`、`001984851`、`1984851`、`101735537`、`001984869`）。联网复核确认 `001984843` 为 1923–41 六卷记录（v.1/v.2/v.6 Full view，v.3–v.5 Limited）、`101735537` 有 1941 年版记录；其余三条受 HathiTrust 服务器错误限制待现场复核，其中 `001984851` 与 `1984851` 是否同一记录的前导零变体须核。
+* **机检**：`thorndike check doc-size` → `ok`；`thorndike check repo` → `ok`；四个修订文件 markdownlint（只读）→ 0 issue；输出存 `results/2026-12-19-progress-and-structure-check.txt`。

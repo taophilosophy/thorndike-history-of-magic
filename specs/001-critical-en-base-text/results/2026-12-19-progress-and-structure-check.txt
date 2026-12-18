@@ -1,0 +1,32 @@
+== 001 进度核算（2026-12-19） ==
+来源：specs/001-critical-en-base-text/results/copy-registry.json
+登记副本：43（8 底本 + 35 对校本）
+PDF 总页数：36525
+分卷页数：I=6183 II=8428 III=3458 IV=3180 V=2910 VI=4758 VII=4314 VIII=3294
+B 组正式转写：12 页（vol6_arlima 扫描页 1-12；ok=5，blank=7）
+B 组覆盖率：12/36525 = 0.0329%
+该副本覆盖率：12/796 = 1.5075%
+A5 试金石：3 页（另计）
+既有卷 I 印刷页 1-11 试点：11 页（000 阶段既有，另计，不并入 B 组）
+任务节点（严格完成）：8/50 = 16%（A1-A6、G1、G3）；G2 部分完成；B 组进行中；A7、C-F 待批准
+阶段：0 完成；1 完成；1.5 待批准；2 进行中；3-6 待批准
+
+== 逐页结构分析要求位置 ==
+spec.md §0.3 G-01、§0.5 版本覆盖、§2.3 第 0 条
+ren-wu-shu-001.md §1 R-15、§3 B 组第 2 步、B 组验收
+plan.md §1 阶段 2
+tasks.md B1-B8 范围
+
+== doc-size ==
+ok
+exit=0
+
+== check repo ==
+ok
+exit=0
+
+== markdownlint (四个修订文件，只读，--no-globs) ==
+markdownlint-cli2 v0.24.2 (markdownlint v0.42.2)
+Linting: 4 files
+Summary: 0 issues in 0 files
+exit=0
