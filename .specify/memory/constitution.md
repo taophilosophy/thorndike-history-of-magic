@@ -6,7 +6,7 @@
 
 ### I. 零信任（Zero Trust, NON-NEGOTIABLE）
 
-任何来源在使用前必须核验。八卷扫描底本登记 SHA-256、页数与来源；**既有 OCR、他人转录与机器输出一律不作为底稿或修改依据**；英文原文必须由当前模型直接读取扫描页图逐页转写；可疑处回到扫描页图核对。每件成品必须可回溯到具体底本（卷、版次、PDF 哈希、扫描页序、原书页码）。
+任何来源在使用前必须核验。八卷扫描底本登记 SHA-256、页数与来源；**既有 OCR、他人转录与机器输出一律不作为底稿或修改依据**；英文原文必须由当前模型直接读取扫描页图逐页转写；可疑处回到扫描页图核对。每件成品必须可回溯到具体底本（卷、版次、PDF 哈希、扫描页序、原书页码）。八卷文字基准统一为初版初印（ADR-0130）；扫描底本与文字基准分离，后印次与 1929 订正二印只作对校本／见证本，异文逐条裁定、不得自动取代初印读法。
 
 ### II. 可追溯与不可变原始物
 
@@ -14,7 +14,7 @@
 
 ### III. 单一事实源
 
-目录结构以 `zh/SUMMARY.md` 为唯一数据源；术语与人名以 `zh/shu-yu-biao.md`、`zh/ren-ming-biao.md` 登记册为准；底本与版本钉以 `baseline/sources.json` 为准；任务状态以 `tasks/` 下的任务记录为准。任何地方出现两个说法，以登记在案的单一源为准并修正另一处。
+目录结构以 `zh/SUMMARY.md` 为唯一数据源；术语与人名以 `baseline/termbase/terms.tbx`、`baseline/termbase/persons.tbx` 为唯一机器事实源（TBX-Core），`zh/shu-yu-biao.md`、`zh/ren-ming-biao.md` 为 `thorndike termbase render` 的装配产物、禁手改（ADR-0106／ADR-0127／ADR-0129）；底本与版本钉以 `baseline/sources.json`、`baseline/alt-sources.json` 为准；任务状态以 `tasks/` 下的任务记录为准；根级布局以 `rules/layout.json` 为准。任何地方出现两个说法，以登记在案的单一源为准并修正另一处。
 
 ### IV. 流程先行、高频小步提交
 
@@ -43,4 +43,6 @@
 
 宪法优先于其他一切实践规范；修订须在提交信息中注明“修订宪法 vX.Y”并说明理由。运行期开发指引见 `AGENTS.md`、`rules/00-book-project.md` 与各工程规格。
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-16 | **Last Amended**: 2026-12-16
+**Version**: 1.1.0 | **Ratified**: 2026-12-16 | **Last Amended**: 2026-12-19
+
+修订记录：v1.1.0（2026-12-19，ADR-0131）：第 I 条补八卷初版初印文字基准与扫描底本分离（ADR-0130）；第 III 条改为 TBX 唯一机器源、两 Markdown 登记册为渲染装配产物。
