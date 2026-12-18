@@ -60,7 +60,7 @@
 * `printing_year` 是**清单著录值，不是经过页图核验的印次结论**。卷四、卷五的 IGNCA 副本存在疑点：
   * `alt/vol4/vol4_1934_ignca38121.pdf`：`printing_year` 为 `"1934"`，但同条 `source_note` 记 “IGNCA/ASI 38121；版权页列 1934/1953/1960 印次”；该字段可能表示初版／版次年份而非实际印次年。
   * `alt/vol5/vol5_1941_ignca38122.pdf`：`printing_year` 为 `"1941"`，但同条 `source_note` 记 “IGNCA/ASI 38122；版权页列 1941/1951/1959 印次”；同上。
-* 在上述副本的版权页页图逐条核对前，**不得**据 `printing_year` 断言其为初印或第三印，也不得把底本卷四／卷五已核的 1960／1959 第三印结论移用于这两个 IGNCA 副本；副本印次只作见证属性记录，异文比较按 `specs/001` D-03 以初版初印读法为基准。
+* 在上述副本的版权页页图逐条核对前，**不得**据 `printing_year` 断言其为初印或第三印，也不得把底本卷四／卷五已核的 1960／1959 第三印结论移用于这两个 IGNCA 副本；副本印次只作见证属性记录。文字基准依 ADR-0130（2026-12-18）统一为八卷初版初印；各卷后印次与 1929 订正二印均作对校本／见证本，异文按 `specs/001` rev 2 逐条裁定。
 
 ## 校验
 
@@ -70,4 +70,4 @@ cargo run --locked --release -- check all       # 追加 8 底本与 35 对校�
 cargo run --locked --release -- termbase check  # TBX 与两 Markdown 装配产物一致
 ```
 
-`check transcription` 完整校验规则见 `thorndike-core/README.md`。底本 PDF 不纳入 Git。底本版次核验证据见 `_sources/audit/baseline_verification-2026-12-16.md`：底本卷 III–IV 为 1960 第三印、卷 V 为 1959 第三印（扫描底本为后印次，文字基准仍为初版初印）。对校本卷四／五 IGNCA 副本的 `printing_year` 疑点见上节；该结论不适用于对校本。
+`check transcription` 完整校验规则见 `thorndike-core/README.md`。底本 PDF 不纳入 Git。底本版次核验证据见 `_sources/audit/baseline_verification-2026-12-16.md`：底本卷 I–II 为 1929 订正二印、卷 III–IV 为 1960 第三印、卷 V 为 1959 第三印、卷 VI–VIII 为初版初印（扫描底本印次与文字基准分离；八卷文字基准均为初版初印，见 ADR-0130）。对校本卷四／五 IGNCA 副本的 `printing_year` 疑点见上节；该结论不适用于对校本。

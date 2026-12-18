@@ -11,7 +11,7 @@
 | 项 | 决定 |
 | ---- | ---- |
 | 范围与公开 | 全 8 卷公开；依据中国法公版基础发布（作者 1965 年逝世，保护期届满）。 |
-| 第 1–2 卷文字底本 | 1929 年 Macmillan “Second Printing with corrections”（第二版修订重印本）。 |
+| 第 1–2 卷文字底本 | 1929 年 Macmillan “Second Printing with corrections”（第二版修订重印本）。（注：此 2026-12-16 裁定已被 ADR-0130〔2026-12-18〕取代：八卷文字基准统一为初版初印；此处保留历史原貌。） |
 | 第 3–8 卷底本 | 各卷初版扫描本。 |
 | 页码表示 | 中文译本以**逐页界精确脚注**承载原书页码；不标译文页码。 |
 | 目录结构 | GitBook；一册一个文件夹，文件夹名用英语卷名；每卷内按章拆文件（`NN_English_Title.md`）；`en/` 与 `zh/` 镜像。 |
@@ -35,7 +35,7 @@
 | VII | Columbia University Press, 1958 | 714 | IGNCA ASI 38124（Wayback Machine） |
 | VIII | Columbia University Press, 1958 | 822 | IGNCA ASI 38125（Wayback Machine） |
 
-注：卷 III–V 的“1960 第三印／1959 第三印”指扫描底本的实际印次；文字基准仍为初版初印（`specs/001` D-03），版次核验证据见 `_sources/audit/baseline_verification-2026-12-16.md` 与 `baseline/sources.json` 的 `verification.notes`。
+注：卷 III–V 的“1960 第三印／1959 第三印”指扫描底本的实际印次；文字基准依 ADR-0130（2026-12-18）统一为八卷初版初印（此前 2026-12-16 的 `specs/001` D-03 对卷 I–II 采用 1929 订正二印的规定已被取代），版次核验证据见 `_sources/audit/baseline_verification-2026-12-16.md` 与 `baseline/sources.json` 的 `verification.notes`。
 
 ## 4. 工程结构
 

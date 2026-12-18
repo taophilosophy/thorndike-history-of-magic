@@ -90,3 +90,13 @@
 * **工程**：`transcription.rs` 扩展支持 `blank` 状态、可选段 `running_head`（两段式页眉）与 `<!-- scan.N -->` 页锚，并修正标记前缀捕获；`cargo test --locked` 103 单元＋6 CLI 集成全过；临时根 `check transcription` exit 0。
 * **证据**：`results/2026-12-18-b6-progress.md`；未改 `copy-registry.json`；未写 `en/`、`zh/`、`baseline/transcription/`。
 * **下一步**：续读卷 VI 目录页（页 13/vii 起）与缩写页，推进前置页；之后按序处理卷 VI 正文与其余 5 个对校本。
+
+## 2026-12-18（任务书 001 rev 2 重写、ADR-0130 与 PDF 候选清单）
+
+* **用户裁定（2026-12-18）**：D-05 维持会话模型直读铁律（禁止本机 OCR／文本层／本地模型）；D-06 八卷文字基准统一为初版初印（I–II 1923、III–IV 1934、V–VI 1941、VII–VIII 1958），1929 订正二印降为对校本；D-07 逐段比较（保留页级对齐）；D-08 TEI P5 第 13 章正本＋JSONL 投影与国标／国际标准矩阵；D-09 `en/` 页锚以初版初印印刷页为准；D-10 更多 PDF 先出候选清单，下载／借阅逐项批准；批准同步修订规则以消除与 `rules/00-book-project.md` §1.2 的冲突。
+* **规则同步**：新建 `rules/adr/0130-文字基准统一为初版初印.md`（SHA-256 `841f782e…`）并登记 `rules/adr/README.md`；更新 `rules/00-book-project.md` §1.2、`baseline/README.md`、`baseline/sources.json` 注记、`specs/000-book-project-bootstrap/spec.md` 历史注记。A4 `results/copy-registry.json` 未改动（仍为 `aea189ff…`）。
+* **001 rev 2 文档**：重写 `spec.md`、`ren-wu-shu-001.md`、`plan.md`、`tasks.md`（换用初版初印权威、逐段比较、TEI P5／JSONL、标准矩阵、页锚与 A6／A7 任务），本日志只追加。关键哈希（写入时）：`spec.md` `74053966…`、`ren-wu-shu-001.md` `8ac04f49…`、`plan.md` `c2a19a20…`、`tasks.md` `b056ff77…`、`baseline/sources.json` `9feb7d84…`、`rules/00-book-project.md` `3adfd736…`。
+* **PDF 候选清单**：生成 `results/2026-12-18-pdf-candidates.md`（SHA-256 `f1614cde…`）：检索 IA 38 条相关记录、HathiTrust 5 条目录记录、BHL 与 Google Books；列出 15 个公开额外候选、16 个受限 360 ppi 升级／新印次候选；**未下载、未借阅、未登记**。A7 待用户逐项批准。
+* **机检**：`thorndike check doc-size` → `ok`；`thorndike check repo` → `ok`；`thorndike check sources` → `ok`；rev 2 六个新增／改写文档 markdownlint → 0 issue（`results/2026-12-18-rev2-checks.txt`，SHA-256 `00f5fdd9…`）。既有 `rules/00-book-project.md`、`rules/adr/README.md`、`specs/000-book-project-bootstrap/spec.md` 的 MD060／MD040 历史债务未在本批重构（按 ADR-0128 基线记录）。
+* **边界**：未写 `en/`、`zh/`、`baseline/transcription/` 既有台账；未调用本地 OCR／LLM；未改 SEP-CN；未下载任何 PDF。
+* **下一步**：等待用户对 A7 候选逐项批准；批准后按 `plan.md` 阶段 1.5 下载／借阅并登记初版初印转写本，再推进阶段 2 的卷 VI 与其余卷。

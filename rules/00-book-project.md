@@ -6,11 +6,9 @@
 
 1.1 对象为 Lynn Thorndike, *A History of Magic and Experimental Science*（8 vols., 1923—1958）之简体中文全译。
 
-1.2 文字底本：
+1.2 文字基准（authority）：八卷一律以初版初印为文字基准（ADR-0130，2026-12-18 用户裁定）：第 1、2 卷为 1923 年 Macmillan 初版初印；第 3、4 卷为 1934 年 Columbia University Press 初版初印；第 5、6 卷为 1941 年初版初印；第 7、8 卷为 1958 年初版初印。1929 年 Macmillan “Second Printing with corrections” 与各卷后印次均作对校本／见证本，其订正与异文逐条登记、裁定，不自动取代初印读法（`specs/001-critical-en-base-text/spec.md` rev 2）。
 
-* 第 1、2 卷：1929 年 Macmillan “Second Printing with corrections”（第二版修订重印本）；以扫描本内容为准。
-* 第 3–5 卷：第 3、4 卷底本扫描为 1934 年初版的 **1960 第三印**；第 5 卷为 1941 年初版的 **1959 第三印**。底本扫描为后印次，文字裁定仍以初版初印读法为准（`specs/001-critical-en-base-text/spec.md` D-03）；版权页证据见 `_sources/audit/baseline_verification-2026-12-16.md`。
-* 第 6–8 卷：各卷初版初印（Columbia University Press，1941、1958、1958）。
+  扫描底本与文字基准分离：卷 I–II 底本扫描为 1929 订正二印，卷 III–IV 底本扫描为 1934 初版的 **1960 第三印**，卷 V 底本扫描为 1941 初版的 **1959 第三印**，卷 VI–VIII 底本扫描为初版初印；底本扫描仅作页图来源，版权页证据见 `_sources/audit/baseline_verification-2026-12-16.md` 与 `baseline/sources.json`。
 
 1.3 所有底本 PDF 登记于 `baseline/sources.json`，包含卷次、版次、文件名、SHA-256、PDF 页数、印刷页数、来源 URL 与获取日期；对校本（35 本）登记于 `baseline/alt-sources.json`（43 本有效扫描本口径）；原始 PDF 存 `_sources/`，不纳入 Git。
 

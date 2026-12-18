@@ -161,3 +161,4 @@
 | [0127](0127-规则再基线与本书适配.md) | 规则再基线与本书适配（首轮 HEAD `86517e6`；二次再基线见 [0128](0128-二次再基线与CI真实化.md)） | accepted |
 | [0128](0128-二次再基线与CI真实化.md) | 二次再基线至 `a1c9a40ac`；CI YAML／coverage／termbase 真实化；构建支持 action 白名单与 markdownlint 债务基线 | accepted |
 | [0129](0129-TBX-profile与空库纪律.md) | TBX profile 与空库纪律（本书 `tbx-profile.md`；命名空间感知解析；空库 `entries=0`；渲染原子写与确定性） | accepted |
+| [0130](0130-文字基准统一为初版初印.md) | 八卷文字基准统一为初版初印（I–II 1923、III–IV 1934、V–VI 1941、VII–VIII 1958；1929 订正二印降为对校本；扫描底本与文字基准分离） | accepted |

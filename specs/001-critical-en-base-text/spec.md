@@ -1,177 +1,241 @@
-# 001 — 多版本直读转写与 `en/` 学术底本建立
+# 001 — 多版本直读转写、逐段校勘与 `en/` 学术底本建立
 
-* 编号：`specs/001-critical-en-base-text`；立项日期：2026-12-16
-* **状态**：rev 1 立项（本轮只交付任务书、本规格与 `plan.md`／`tasks.md`／`execution-log.md` 四件套，及 Lean 4 形式化证明；**不执行**逐页转写与 `en/` 写入）
-* 承办：主会话（`rules/06-governance.md` ADR-0034 主代理单干）
-* 上位：`.specify/memory/constitution.md`、`rules/00-book-project.md`、`rules/02-style.md`、`rules/04-translation-workflow.md`、`rules/07-academic-norms.md`、`rules/08-intent-first.md`、`rules/09-process-standard.md`、`baseline/sources.json`
-* 任务正文：`ren-wu-shu-001.md`；执行顺序与回退：`plan.md`；任务清单：`tasks.md`；执行记录：`execution-log.md`
+* 编号：`specs/001-critical-en-base-text`；立项日期：2026-12-16；**rev 2 重写：2026-12-18**
+* **状态**：rev 2（适配 ADR-0127–0130 与 2026-12-18 用户裁定）；已完成 A1–A6、A5 试金石与 B6 首批；B 组进行中；C 组起待批准
+* 承办：主会话（`rules/06-governance.md` ADR-0034 主代理单干；不派子代理）
+* 上位：`.specify/memory/constitution.md`、`rules/00-book-project.md`（本书覆盖层）、`rules/01`、`04`、`05/rust-engineering.md`、`06`、`07`、`08`、`09`、`10`、`11`、`baseline/sources.json`、`baseline/alt-sources.json`、ADR-0130
+* 文件关系：`ren-wu-shu-001.md` 为任务正文与操作规则；本文件管方向、需求、标准基线与验收定义；`plan.md` 管阶段顺序与回退；`tasks.md` 为任务勾选摘要；`execution-log.md` 为只追加执行记录。冲突时以本文件任务定义与 `rules/00-book-project.md` 为准；规则冲突时以覆盖层与 ADR 为准
 * 用语（GB/T 1.1-2020）：**应**＝要求，**宜**＝推荐，**可**＝允许
 
 ## 0 方向声明（`rules/08-intent-first.md` §1）
 
-### 0.1 用户指令（2026-12-16）
+### 0.1 用户指令（原文要点）
+
+2026-12-16：
 
 > “我的要求是 OCR 所有版本，进行原文比较，先建立纯洁干净，符合学术要求的 en 底本 markdown（必须 markdownlint 通过，严格的逐条判断适配），中文翻译工作除非批准，一律禁止。不计成本代价。以上建立任务书 001 及其 specs 四件套，进行 lean 证明，但是不执行完全版本的具体任务。禁止任何本地大模型行为作为铁律，禁止使用本机资源进行 OCR，一律使用会话模型直通，禁止下载离线模型。适配 sep cn 项目既有所有有关任务书规则等等。”
 
-### 0.2 本轮逐项裁定（用户答复）
+2026-12-18：
 
-| 编号 | 问题 | 用户裁定 |
-| ---- | ---- | -------- |
-| D-01 | “lean 证明”所指 | **Lean 4 形式化证明**：把任务书流程不变量与裁定规则写成 Lean 4 定理并机器验证；不证明原书内容或史实 |
-| D-02 | “OCR 所有版本”范围 | **全部有效扫描本**：8 个登记底本＋`_sources/alt/` 35 个副本，共 **43 个 PDF**；ABBYY 5 个与 calibre 电子书不纳入 |
-| D-03 | 异文裁定准则 | **底本为准，逐条裁定**：卷 I–II 以 1929 订正二印、卷 III–VIII 以初版初印为文字基准；其他印次/扫描为异文见证；每处异文登记并依证据裁定，不得静默改字 |
-| D-04 | 本轮交付边界 | **只交立项包＋Lean 证明**：不做任何页面实际转写，不改 `en/`、`baseline/transcription/`、`baseline/sources.json` |
+> “更新，重写任务书001及其四件套，适配存储库规则变化。我的要求是OCR 所有版本逐段比较差异校对，不计成本，比具体比较格式采用国标和国际标准规范。最后 en markdown 要带页数注释（所有版本页数一样？学术上是初版初印？）联网查询更多pdf。有问题必须问我。”
 
-既有约束（`rules/00-book-project.md`）：中文翻译除非用户明确批准一律禁止；PDF 不入 Git；不得修改 `C:\Users\ykla\Documents\SEP-CN`；不得使用既有 OCR 或转录文本作底稿。
+**意图复述**：以会话模型直读全部已登记扫描本（现为 43 本，经批准可扩充），逐页转写并逐段比较所有版本的差异，逐条裁定后装配纯洁、学术可引、带印刷页锚注释的 `en/` Markdown 底本；全程零信任、全量、可复核，中文翻译继续冻结。
+
+### 0.2 裁定登记
+
+| 编号 | 日期 | 问题 | 用户裁定 | 状态 |
+| ---- | ---- | ---- | -------- | ---- |
+| D-01 | 2026-12-16 | “lean 证明”所指 | Lean 4 形式化证明（流程不变量与裁定规则，不证明原书内容） | 有效 |
+| D-02 | 2026-12-16 | “OCR 所有版本”范围 | 全部有效扫描本（8 底本＋35 对校本＝43 本）；ABBYY 5 个与 calibre 电子书不纳入 | 有效；经 A7 批准可扩充 |
+| D-03 | 2026-12-16 | 异文裁定准则 | 卷 I–II 以 1929 订正二印、卷 III–VIII 以初版初印为文字基准 | **已被 D-06／ADR-0130 取代** |
+| D-04 | 2026-12-16 | 本轮交付边界 | 只交立项包＋Lean 证明，不做页面转写，不改既有文件 | 历史有效；rev 2 重写按用户 2026-12-18 授权 |
+| D-05 | 2026-12-18 | “OCR”手段 | 维持会话模型直读铁律；禁止本机 OCR、PDF 文本层、本地模型 | 有效 |
+| D-06 | 2026-12-18 | 文字基准 | 八卷一律初版初印（I–II 1923、III–IV 1934、V–VI 1941、VII–VIII 1958）；1929 订正二印降为对校本（ADR-0130） | 有效 |
+| D-07 | 2026-12-18 | 比较单元 | 逐段比较差异校对；保留页级对齐与页锚 | 有效 |
+| D-08 | 2026-12-18 | 比较格式 | TEI P5 第 13 章校勘正本＋JSONL 投影；按国标／国际标准矩阵执行 | 有效 |
+| D-09 | 2026-12-18 | `en/` 页数注释 | 保留 `<!-- p.N -->`／`<!-- p.xii -->`／`<!-- scan.N -->` 页锚；以文字基准本印刷页为准 | 有效 |
+| D-10 | 2026-12-18 | 更多 PDF | 先出候选清单；下载、借阅、登记须逐项批准 | 有效；A6 已完成，A7 待批准 |
 
 ### 0.3 目标
 
 | 编号 | 目标 |
 | ---- | ---- |
-| G-01 | 对 43 个有效扫描本，全部由**会话模型直接读取扫描页图**逐页转写；每一步留有页级台账与证据 |
-| G-02 | 以印刷页为单元做跨版本原文比较，产出全量异文台账；每处差异逐条定性、逐条裁定，不得以多数票、抽样或批量替换代替 |
-| G-03 | 依裁定后的权威读法装配**纯洁、干净、学术可引**的 `en/` Markdown 底本，并使之通过既有 `markdownlint` 规则面与结构门禁 |
-| G-04 | 把任务书的流程不变量与裁定规则形式化为 Lean 4 模型并给出机器可验证明（本轮完成） |
-| G-05 | 全部产物可追溯到扫描页、副本哈希、裁定依据与会话批次；不掺入 `zh/` 中文翻译内容 |
+| G-01 | 对全部已登记有效扫描本，由**会话模型直接读取扫描页图**逐页转写；附页级台账、版式台账与段落切分记录，覆盖 100% |
+| G-02 | 以**段落**为比较单元、以印刷页为定位锚，建立跨版本逐段对齐与全量异文台账（TEI P5 正本＋JSONL 投影） |
+| G-03 | 依 ADR-0130 的初版初印权威序逐条裁定每处异文，不得多数票、抽样、批量套改；1929 订正二印与其他后印次差异逐条审查 |
+| G-04 | 装配纯洁、干净、学术可引的 `en/` Markdown 底本；每个印刷页界带规定页锚注释；通过 markdownlint 只读规则面与 `thorndike check repo` |
+| G-05 | 维持 Lean 4 形式化证明（A2），机器验证流程不变量；证明边界如实声明 |
+| G-06 | 全链可追溯：副本哈希、扫描页、印刷页、段落 id、TEI/JSONL 记录、会话批次、时间与证据路径 |
+| G-07 | 建立并落实标准基线矩阵：TEI P5、Unicode/ISO 10646、ISO 8601、ISO 690／GB/T 7714、GB/T 15834／15835、CY/T 266／158／124（参照）；如实区分适用、参照与不适用 |
+| G-08 | 持续联网检索新增 PDF 候选；候选清单留档；经批准后扩充版本集合并纳入全量流程 |
 
 ### 0.4 非目标
 
-* 不做中文翻译、不写 `zh/`（除非用户另行明确批准）。
-* 不下载或调用任何本地离线 LLM 模型；不用本机 OCR 引擎（Tesseract、PaddleOCR、ABBYY 等）、不以 PDF 内嵌文本层或任何既有 OCR/TXT 作底稿或裁定依据。
-* 不纳 `_sources/reference/abbyy/` 的 5 个 ABBYY PDF 与 calibre 电子书作转写或对照对象。
-* 不改 `baseline/sources.json`、`baseline/transcription/` 已有台账与 `en/` 既有文件（本轮；后续批次执行须另行批准）。
-* Lean 证明不涉及原书内容正确性、OCR 准确率统计或历史学命题；只是任务书流程规则的机器检查。
-
-**既有改动归属（2026-12-18 补注）**：提交 `7d9f52b`（2026-12-17 17:34 CST）同时收纳两类产物：①本任务书 A1–A3 的 `specs/001-critical-en-base-text/` 文件与 Lean 证明；②`baseline/README.md`、`baseline/sources.json`、`baseline/transcription/vol1/{pages,layout}.jsonl`、`en/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/01_Introduction.md`（印刷页 8–11 转写）与 `zh/.../01_Introduction.md`（回退为 H1 骨架）。后者属 000 启动工程的翻译暂停回退、页级／版式台账与底本版次修复（见 `specs/000-book-project-bootstrap/execution-log.md` §6–§7、`specs/000-book-project-bootstrap/results/2026-12-17-full-review.md` F-09，后由 ADR-0127 第 7 条确认），**不属**本任务书 D-04 的“本轮交付边界”。证据：`git show --stat 7d9f52b` 及上述日志。
+* 不做中文翻译、不写 `zh/`（除用户另行明确批准）；`zh/` 保持冻结。
+* 不部署、不调用、不下载任何本地大模型、离线模型或模型权重；不运行 Tesseract、PaddleOCR、ABBYY、EasyOCR、Kraken 等 OCR 引擎；不读取 PDF 文本层、IA `_djvu.txt`、Project Gutenberg 等既有 OCR/转录文本作底稿、候选或裁定依据。
+* 不纳 `_sources/reference/abbyy/` 5 个 ABBYY PDF 与 calibre 电子书；`_sources/witnesses/` 文本仅作事后第二见证，不进转写管线。
+* 不改 `baseline/sources.json` 的 PDF 哈希与扫描页图；不覆盖 `results/copy-registry.json`（A4 既成证据）；不改 `baseline/transcription/` 已有台账（后续新增另记）；本轮不向 `en/` 写入未裁定内容。
+* Lean 证明不涉及原书内容正确性、OCR 准确率或历史学命题。
+* 不宣称 TEI P5 或参照性 CY/T 标准为 ISO/GB 强制合规；不把 ISO/IEC 14651（字符串排序）冒充校勘标准；不伪造标准条款号。
+* 不擅自下载或借阅候选 PDF；不修改 `C:\Users\ykla\Documents\SEP-CN` 任何文件。
 
 ### 0.5 整体验收判据（任务书全量执行完成时）
 
 | 判据 | 二值条件 |
 | ---- | -------- |
-| 版本覆盖 | 43 个有效扫描本全部逐页转写，副本覆盖率 100%，每本每页有 `ok`/`unclear`/`missing` 状态记录；与副本清单可对账 |
-| 对照完备 | 每卷每印刷页均有跨副本读数矩阵；所有差异逐条定性，未定性差异为 0 |
-| 裁定完备 | 所有实质异文有裁定记录与证据；未裁定的 `unresolved` 为 0，或全部经用户逐条批准留档 |
-| en 纯洁 | `en/` 仅含原文转写与规定标记；无中文、无译注、无 OCR 噪声；markdownlint 只读通过；`thorndike check repo` 通过 |
-| 禁译守住 | `git diff -- zh/` 为空（除用户批准外） |
-| Lean | `specs/001-critical-en-base-text/bin/lean/Thorndike001.lean` 在钉定版本 Lean 4 上编译通过且无 `sorry`；记录在 `results/lean-check.txt` |
-| 证据链 | 阶段产物、计数、哈希、命令与会话批次可复核；独立复算一致 |
+| 版本覆盖 | 全部已登记有效扫描本逐页转写；每本每页有 `ok`／`unclear`／`missing`／`blank` 状态；覆盖率 100%；无跳页；新增批准副本同步纳入 |
+| 段落与比较 | 每卷每段均有跨副本读数矩阵（缺页有状态说明）；页级对齐与段落切分可复算；原始差异数＝已分类数（未分类 0）；逐段比较覆盖 100% |
+| 裁定完备 | 所有文字差异有 TEI P5／JSONL 裁定记录与证据；初版初印读法为默认权威；1929 订正与后印差异逐条审查；`unresolved` 为 0 或全部经用户逐条批准留档 |
+| `en/` 纯洁与页锚 | `en/` 仅原文与规定标记；无中文、无译注、无 OCR 噪声、无未裁定标记；每印刷页界页锚与台账、初版初印印刷页一致；markdownlint 只读 0 error；`thorndike check repo` 0 error |
+| 比较格式 | TEI P5 正本通过 XML 良构与 schema／一致性校验；JSONL 投影与 TEI 逐条守恒；字段与标准矩阵一致 |
+| 标准基线 | 标准矩阵留档于 `results/`；引用含标准号、版本与条款号；判定“参照／不适用”者均有理由；不出现虚假合规声明 |
+| 禁译守住 | `git diff -- zh/` 为空（除用户批准外）；`_sources/` 未入库；排除项未混入 |
+| Lean | `bin/lean/Thorndike001.lean` 在钉定 Lean 4 版本编译通过、无 `sorry`；记录在 `results/lean-check.txt` |
+| 证据链 | 阶段产物、计数、哈希、命令、会话批次与时间可复核；独立复算一致；A4 登记未被覆盖 |
 
-## 1 版本集合与权威基准
+## 1 版本集合、文字基准与页码口径
 
-### 1.1 有效扫描本清单（基准钉）
+### 1.1 有效扫描本与动态扩充
 
-有效副本共 43 个：`baseline/sources.json` 登记的 8 个底本，加上 `_sources/alt/manifest.json`（同目录 `manifest.csv` 为导出版）的 35 个副本；入库事实源为 `baseline/alt-sources.json`（由 `manifest.json` 机械转装，`check sources` 机检）。副本清单与 SHA-256 以该登记为准，本规格不复制全部哈希；执行前以 `git rev-parse HEAD` 与相关清单哈希钉定基线。
+有效副本现为 43 个：`baseline/sources.json` 的 8 个扫描底本＋`baseline/alt-sources.json` 的 35 个对校本；清单与 SHA-256 以登记为准。`results/copy-registry.json` 为 2026-12-18 A4 既有台账，不重做、不覆盖；经 A7 批准新增的副本另建登记文件（如 `copy-registry-addendum-<date>.json`）并同步 `baseline/sources.json`／`baseline/alt-sources.json` 与校验。
 
-**基准钉（2026-12-18 核对时刻）**：`HEAD`＝`7d9f52b91b2a1278e31e02c370dec00f345dfba4`；`baseline/sources.json` SHA-256＝`41ab08a82fec10f3b958c1b5ab8f1b211068ab6b56c6b4be900b7c185c23efbd`；`baseline/alt-sources.json` SHA-256＝`ee672b91d9723a3349d24d761d0b1fc559f0a7a689dc2bfb008d9a1f56a88259`；`_sources/alt/manifest.json` SHA-256＝`63ace34de87d9d31ddc3869f907564ce0a12f7ec471e5150fd46bd833aeb7795`；`_sources/alt/manifest.csv` SHA-256＝`8716b5f13e16b04261d7736f8affb4a78e8e2b737991df745d9936496d1dee30`。由于工作树含未提交的规则与文档改动，且 `baseline/alt-sources.json` 可能有并发编辑，**开工前必须重新钉定** HEAD 与上述清单哈希，并以重新钉定值为准；本钉只证明 2026-12-18 文档核对时的对应关系。
+**基准钉（2026-12-18 核对时刻）**：`HEAD`＝`da2e7c0b2c9e25d3f7ade4d4fd70266dce98e123`；`baseline/sources.json` SHA-256＝`9feb7d8479c8455a720e6b79ed0e0c4e2957f5f0f303ac87bd864f2cf34f0bed`；`baseline/alt-sources.json` SHA-256＝`ee672b91d9723a3349d24d761d0b1fc559f0a7a689dc2bfb008d9a1f56a88259`；`rules/00-book-project.md` SHA-256＝`3adfd73687604d2dccdc5a83b0e1ea6e02b1c8810428185928d6c784321817ca`。开工前须重新钉定。
 
-| 卷 | 底本 | `alt/` 副本数 | 有效合计 | 文字基准（D-03） |
-| -- | ---- | ------------: | -------: | ---------------- |
-| I | `_sources/vol1_1929_dli.pdf` | 6 | 7 | 1929 Macmillan 订正第二印 |
-| II | `_sources/vol2_1929_arlima.pdf` | 7 | 8 | 1929 Macmillan 订正第二印 |
-| III | `_sources/vol3_ignca_38120.pdf` | 3 | 4 | 1934 初版初印（底本扫描为 1960 第三印；须以初印读法为准） |
-| IV | `_sources/vol4_dli.pdf` | 3 | 4 | 1934 初版初印（底本扫描为 1960 第三印） |
-| V | `_sources/vol5_dli.pdf` | 3 | 4 | 1941 初版初印（底本扫描为 1959 第三印） |
-| VI | `_sources/vol6_arlima.pdf` | 5 | 6 | 1941 初版初印 |
-| VII | `_sources/vol7_ignca_38124.pdf` | 5 | 6 | 1958 初版初印 |
-| VIII | `_sources/vol8_ignca_38125.pdf` | 3 | 4 | 1958 初版初印 |
-| 合计 | 8 | 35 | **43** | — |
+| 卷 | 扫描底本（页图来源，实际印次） | `alt/` 数 | 合计 | 文字基准（D-06／ADR-0130） | 初版初印见证现状 |
+| -- | ------------------------------ | --------: | ---: | -------------------------- | ---------------- |
+| I | `_sources/vol1_1929_dli.pdf`（1929 订正二印） | 6 | 7 | 1923 Macmillan 初版初印 | alt 4 本 1923 扫描（bedrosian、duxiu、northeastern、princeton） |
+| II | `_sources/vol2_1929_arlima.pdf`（1929 订正二印） | 7 | 8 | 1923 Macmillan 初版初印 | alt 3 本 1923 扫描（bedrosian、northeastern、princeton） |
+| III | `_sources/vol3_ignca_38120.pdf`（1960 第三印） | 3 | 4 | 1934 Columbia UP 初版初印 | alt 2 本 1934（`zl-28b2561b`、`zl-804aec2b`），清晰度待核／待高清 |
+| IV | `_sources/vol4_dli.pdf`（1960 第三印） | 3 | 4 | 1934 Columbia UP 初版初印 | alt `zl-64265af4`（1934）、`ignca38121`（印次待核） |
+| V | `_sources/vol5_dli.pdf`（1959 第三印） | 3 | 4 | 1941 Columbia UP 初版初印 | alt 2 本 1941（`zl-0e7c0126`、`zl-2fe8da3e`）、`ignca38122`（印次待核） |
+| VI | `_sources/vol6_arlima.pdf`（1941 初版初印） | 5 | 6 | 1941 Columbia UP 初版初印 | 底本为 600 dpi 初印；alt 另有 1941 见证 |
+| VII | `_sources/vol7_ignca_38124.pdf`（1958 初版初印） | 5 | 6 | 1958 Columbia UP 初版初印 | 底本与 alt 多本 1958，分辨率偏低 |
+| VIII | `_sources/vol8_ignca_38125.pdf`（1958 初版初印） | 3 | 4 | 1958 Columbia UP 初版初印 | 底本与 alt 多本 1958，分辨率偏低 |
+| 合计 | 8 个扫描底本 | 35 | **43** | 八卷均为初版初印 | 需按 A7 补齐／升级高清初印本 |
 
-排除项：`_sources/reference/abbyy/` 5 个 PDF（仅参考，不转写、不参与异文裁定）；`_sources/witnesses/` 的 PG 文本、IA `_djvu.txt`、calibre 电子书（第二见证本，不作底稿；仅在正本完成后可作事后抽核线索）。
+排除项：`_sources/reference/abbyy/` 5 个 PDF（仅检索参考，不转写、不参与异文裁定）；`_sources/witnesses/` 的 PG 文本、IA `_djvu.txt`、calibre 电子书（第二见证本，不作底稿；正本完成后可作事后抽核线索）。
 
-### 1.2 权威序与读法
+**版本扩充**：A6 已生成候选清单 `results/2026-12-18-pdf-candidates.md`；A7 由用户逐项批准下载／借阅／登记。凡经批准登记的副本，自动纳入 B 组全量转写与 C 组逐段比较，不因重复或清晰度低而跳读（但可在登记时说明其证据角色）。
 
-1. **文字裁定权威**：卷 I–II 为 1929 订正第二印；卷 III–VIII 为初版初印。后印次的更动只有在具备明确证据（版权页/勘误页声明、明显更正误植且上下文可证）时才被采为裁定读法；否则一律以基准版读法入 `en/`，后印异说登记为被拒异文。
-2. **清晰度不改变权威**：当某卷初印扫描清晰度低而后印扫描较清时，可用较清副本辅助**辨字**，但文字须回溯初印见证确认；初印与辅助本冲突而无法判定时，记 `unresolved` 并提交用户逐条裁定。不得以“清晰”替换权威。
-3. **扫描伪影不是文字异文**：污损、透印、裁切、扫描扭曲、斑点、章印遮挡等只登记为扫描状况；不得据此改字。
-4. **不作多数票**：任何裁定不得以“超过半数副本作某读法”为理由；仅依版本权威与证据。
+### 1.2 文字基准与权威序（ADR-0130）
+
+1. **文字基准**：八卷统一为初版初印。卷 I–II 为 1923 年 Macmillan 初版初印；卷 III–IV 为 1934 年 Columbia University Press 初版初印；卷 V–VI 为 1941 年初版初印；卷 VII–VIII 为 1958 年初版初印。
+2. **见证序**：1929 年 Macmillan “Second Printing with corrections” 与各卷后印次（1953／1959／1960／1964／1966 等）均为对校本／见证本，不得自动取代初印读法。初版初印自身有明显排印错误、后印更正有确证（版权页／勘误页声明、上下文可证、作者校订证据）时，可按 D 组逐条裁定采纳更正读法，同时在 `baseline/witnesses/` 与 `baseline/errata/` 留原读法与依据。
+3. **清晰度不改变权威**：初印扫描清晰度低于后印本时，可用清晰后印本辅助**辨字**，但文字须回溯初印见证确认；冲突无法判定时记 `unresolved` 并提交用户，不得以更清晰后印本静默替换初印读法。
+4. **不作多数票**：裁定不得以副本数量多寡为理由；仅依初版初印权威、版本证据与文本证据。
+5. **扫描伪影不是文字异文**：污损、透印、裁切、扫描扭曲、章印遮挡、装订遮挡等只登记为扫描状况，不据此改字。
+
+### 1.3 印刷页、PDF 页与 `en/` 页数注释
+
+1. **印刷页码与 PDF 页数不是同一概念**。据书目记录，各卷初版与后印次的印刷页码为：I `xl + 835`、II `vi + 1036`、III `xxvi + 827`、IV `xviii + 767`、V `xxii + 695`、VI `xviii + 766`、VII `x + 695`、VIII `viii + 808`；1929 订正二印与初版同为 835／1036 页，1960 年代后印本亦沿用上述总页数。PDF 扫描页数则因封面、藏书票、空白叶、前置页与装订差异而不同（如卷 I 为 868／871／886／888／894 页），不得以 PDF 页序当作印刷页码。
+2. **每副本独立映射**：每本副本建立 `scan_page → printed_page` 对齐表（`align.json`）；未印页码的页按 `rules/00-book-project.md` §2.4 用 `scan.N`，罗马数字印刷页写作 `p.xii` 样式；推定标签只入 `notes`，不得冒充印刷页锚。
+3. **页锚以文字基准本为准**：`en/` 的 `<!-- p.N -->`／`<!-- p.xii -->`／`<!-- scan.N -->` 按初版初印文字基准本的印刷页标签放置；每章／每文件起始页页锚置于第一行文字之前；其余页界置于上一页最后文字与下一页第一字之间（必要时可置于词内）。
+4. **是否每页页界一致不先验假定**：书目总页数相同不等于页界、断词、行款完全一致；C 组须逐页对齐实测，发现页界或分页差异按 `structure`／`typesetting_only` 记录并逐条处理。
 
 ## 2 转写规则（会话模型直读）
 
 ### 2.1 铁律（详见任务书 §1）
 
-* **R-01**：一切辨读、转写、对照、裁定由当前会话模型（多模态直读页图）完成。禁止任何本地 LLM/离线模型/模型权重下载；禁止在本机运行 OCR 或调用既有 OCR 结果（含 PDF 文本层）作底稿、提示或裁定依据。
-* **R-02**：本机仅可做非 OCR 的机械操作：哈希、页数读取、PDF 页渲染为图像、字节/行级 diff 统计、清单生成；不得让本机算法对文字作识别或补全。
+* **R-01**：一切辨读、转写、对照、裁定由当前会话模型（多模态直读页图）完成。禁止本地／离线 LLM、模型权重下载；禁止运行 OCR 引擎或读取 PDF 文本层与既有 OCR 结果作底稿、提示或裁定依据。
+* **R-02**：本机仅可做非 OCR 的机械操作：哈希、页数读取、PDF 页渲染为图像、字节／行级 diff 统计、清单生成、XML/JSON 校验；不得让本机算法对文字作识别或补全。
 * **R-03**：`zh/` 冻结；除用户明确批准，禁止任何翻译行为。
-* **R-04**：所有副本一律转写，不得先筛“最清晰的一本”再跳过其他 42 本；不得以已有部分转写（卷 I 已有 11 页试点）替代全量。
+* **R-04**：所有已登记副本一律全量转写；不得先筛“最清晰的一本”跳过其他副本；不得以已有部分转写替代全量。
 * **R-05**：逐条裁定；原读法与裁定依据必须留痕；不得静默改字或机械批量替换。
 
 ### 2.2 副本标识与中间产物布局
 
-* 副本标识 `copy_id`＝PDF 文件名去扩展名（如 `vol1_1929_dli`、`vol2_1923_princeton`），在 43 本内应唯一。
-* 逐副本中间产物（**不入 Git**）：`_sources/critical/ocr/<copy_id>/pages.md`（或页级 JSONL）与 `pages.jsonl`、`align.json`、批次日志。文件格式须使每页可定位到扫描页序、印刷页标签（或 `scan.N`）与原文文本。
-* 逐副本转写以页为单位；页级记录字段沿用 `baseline/README.md` 的 `pages.jsonl` 约定，增加 `copy_id`。扫描页序从 1 起；印刷页标签按原书实际标签（阿拉伯数字、罗马数字；无标签页用 `scan.N`）。
-* 页图由 PDF 按原生分辨率渲染后直接交会话模型读取；**不得**开启或读取 PDF 文本层来辅助辨识。渲染参数（DPI/矩阵）与来源页索引记入批次日志。
+* 副本标识 `copy_id`＝PDF 文件名去扩展名（如 `vol1_1929_dli`），43 本内唯一；新增副本不得复用旧 `copy_id`。
+* 逐副本中间产物（**不入 Git**）位于 `_sources/critical/ocr/<copy_id>/`：
+  * `pages.md`：逐页转写文本（保留页界与结构）；
+  * `pages.jsonl`：页级记录，字段沿用 `baseline/README.md` 的 `pages.jsonl` 约定（`volume`、`scan_page`、`printed_page`、`status`、`notes`、`source_sha256`），另加 `copy_id`；
+  * `layout.jsonl`：版式记录，字段沿用 `baseline/README.md` 的 `layout.jsonl` 约定（`running_head` 支持可选段、`margin_notes`、`footnote_columns`、`footnotes`、`notes`），另加 `copy_id`；
+  * `paragraphs.jsonl`：段落切分记录（见 §3.1），每行含 `volume`、`copy_id`、`scan_page`、`printed_page`、`para_id`、`kind`、`order`、`text`、`page_span`、`continues_from_previous`、`continues_to_next`、`status`、`notes`、`source_sha256`。
+* 逐副本转写以页为单位，但段落记录跨页合并；页图由 PDF 按原生分辨率渲染后直接交会话模型读取；**不得**开启或读取 PDF 文本层辅助辨识。渲染参数（DPI／矩阵）与来源页索引记入批次日志。
 
 ### 2.3 逐页转写内容范围
 
-1. **全部书页**：从扫描第 1 页到末页逐页处理，包括前置页、章首、正文、脚注、边注、图表、图版说明、附录、书目、索引与排印空白页。空白页记 `status: blank` 或 `missing`（按实际区分），不得跳过不计。
+1. **全部书页**：从扫描第 1 页到末页逐页处理，包括封面、藏书票（注明非原文页）、前置页、章首、正文、脚注、边注、图表、图版说明、附录、书目、索引与排印空白页。空白页记 `status: blank`，缺失页记 `missing`，不得跳过不计。
 2. **原文存真**：保留原书拼写、大小写、标点（含弯引号、长 s、合字展开与否的原始字形判定）、连字符、变音符号、希腊文、拉丁文、希伯来文等；原书误植照录并登记，不得静默改正。
-3. **页边短注**：按 `rules/00-book-project.md` §2.3 转写为对应段首加粗短句；同时在逐副本页记录保留边注侧别与原折行，供 `layout.jsonl` 使用。
-4. **脚注**：保留编号、正文位置与脚注文本；键名沿用 `fn<印刷页>-<序号>`；跨栏/跨页按项目版式台账规则记录。
+3. **页边短注**：按 `rules/00-book-project.md` §2.3 转写为对应段首加粗短句；同时在逐副本版式记录保留边注侧别与原折行，供 `layout.jsonl` 使用。
+4. **脚注**：保留编号、正文位置与脚注文本；键名沿用 `fn<印刷页>-<序号>`；跨栏／跨页按版式台账规则记录；原书按章连续编号时保留原序号并满足页号前缀校验。
 5. **表格与图版**：表格转写为 Markdown 表（结构保真，不重排语义）；图版按原位置登记占位与图注，裁图另存 `en/assets/<volume>/` 时记录来源页与裁切框。
-6. **不可辨处**：记 `[unclear]`（完全不可辨）或 `[?]`（存疑读法），并在页级记录中注明位置与替代候选；不得猜补。这样的标记在最终 `en/` 中应为 0（除非用户批准逐条保留）。
+6. **不可辨处**：记 `[unclear]`（完全不可辨）或 `[?]`（存疑读法），并在页级记录中注明位置与替代候选；不得猜补。最终 `en/` 中应为 0（除非用户逐条批准保留）。
 7. **非原书页面元素**：图书馆藏书票、章印、铅笔批注、扫描批次条码等不进入原文正文；只在页级记录 `notes` 中说明其对文字的遮挡。
 
 ### 2.4 正本 `en/` 的“纯洁干净”定义
 
-1. 文件只含：英文原文转写（含标题、正文、脚注定义、表格、图注、必要图版链接）、规定标记（`<!-- p.N -->` / `<!-- p.xii -->` / `<!-- scan.N -->`、`[^fn…]` 标记与定义、星号强调/加粗边注），以及经裁定的原文读法。
-2. 不含：任何中文、译者注、解释性按语、OCR 输出残片、页码猜测、未登记的 `[unclear]`／`[?]`、HTML 标签（除页锚注释）、隐藏文本、未裁定的异文。
-3. 版式与命名遵守 `rules/00-book-project.md` §3：卷文件夹固定英文名；章文件 `NN_English_Title.md`；每文件仅一个 H1；英文 H1 为章题/卷题。
-4. 必须通过仓库既有 `.markdownlint-cli2.jsonc` 规则面（只读方式运行，不得对 `en/` 跑 `--fix`，不得为 `en/` 关闭或放宽规则）；同时通过 `thorndike check repo`（含 `pages`／`transcription` 与文档体积门禁）。
-5. 原书页界注释按 `rules/00-book-project.md` §2.4 精确放置；页级日志与 `baseline/transcription/<volume>/pages.jsonl`、`layout.jsonl` 对齐。
-6. 若某处在全部 43 本中均不可辨，必须先提交用户；获准后才可在正本保留标记并同步登记 `baseline/errata/`。
+1. 文件只含英文原文转写（含标题、正文、脚注定义、表格、图注、必要图版链接）、规定标记（`<!-- p.N -->`／`<!-- p.xii -->`／`<!-- scan.N -->`、`[^fn…]` 标记与定义、星号强调／加粗边注）以及经裁定的原文读法。
+2. 不含任何中文、译者注、解释性按语、OCR 输出残片、页码猜测、未登记的 `[unclear]`／`[?]`、HTML 标签（除页锚注释）、隐藏文本、未裁定异文。
+3. 版式与命名遵守 `rules/00-book-project.md` §3：卷文件夹固定英文名；章文件 `NN_English_Title.md`；每文件一个 H1；英文 H1 为章题／卷题。
+4. 应通过 `.markdownlint-cli2.jsonc` 只读规则面（不得对 `en/` 运行 `--fix`，不得为 `en/` 关闭或放宽规则）与 `thorndike check repo`（含 `pages`／`transcription` 与文档体积门禁）。
+5. 原书页界注释按 `rules/00-book-project.md` §2.4 与 §1.3 精确放置；页级日志与 `baseline/transcription/<volume>/pages.jsonl`、`layout.jsonl` 对齐。
+6. 若某处在全部已登记副本中均不可辨，须先提交用户；获准后才可在正本保留标记并同步登记 `baseline/errata/`。
 
-## 3 版本比较与逐条裁定
+## 3 逐段对齐、版本比较与裁定
 
-### 3.1 对照单元与对齐
+### 3.1 对齐单元、段落账本与位置编码
 
-* 以“卷＋印刷页标签”为对照单元；每副本建立 `scan_page → printed_page` 对齐表（`align.json`），覆盖全卷；前置页与插页按标签或缺省 `scan.N` 对齐。
-* 每页对照前先确认各副本该页存在且未重扫；缺页、重页、错装、倒页登记为版本状态异常，不参与文字多数计算。
-* 同一印刷页的 43 本相应页读数构成该页读数集合；副本属于不同印次的版式差异（行长、断字、换页位置、页眉、签名标记）归“版式差异”；字词、标点、数字、名称、注释文字的差异归“文字差异”。
+* **双层对齐**：保留“副本扫描页 → 印刷页”页级对齐表；比较主单元为**段落**（paragraph）。页级对齐只负责定位与页锚守恒，逐段比较负责语义与文字差异。
+* **段落定义**：正文以原书首行缩进／分段标记为界；标题、引文段、列表项、脚注、边注、表格（按行或单元格）、图题／图注各为独立结构单元，以 `kind` 区分（`body`／`heading`／`quote`／`list`／`footnote`／`margin`／`table`／`caption`）。跨页段落合并为一个段落对象，以 `page_span` 记录跨页位置（含页与字符偏移）。
+* **`para_id` 编码**：`v<卷>-p<印刷页标签>-<两位段序>`（如 `v1-12-03`）；前置无印刷页用 `v<卷>-scan<扫描页>-<两位段序>`；`para_id` 在同一卷内唯一且稳定。同一段落跨页时以起始页编码，后续页通过 `page_span` 引用。
+* **每副本段落账本**：`paragraphs.jsonl` 记录该副本的段落切分、文本、页跨度、状态；每卷另建权威段落骨架（由初版初印基准本先建），所有副本按内容／位置对齐到该骨架，缺段记 `missing`，多段记 `inserted` 或 `structure` 差异，不得静默删除。
+* **对齐顺序**：先同页内按 `order` 对齐；跨页段落按 `page_span` 续接；结构差异（段落合并／拆分）单独记录 `structure`，保留两侧原始切分，不得为对齐而改写文本。
 
-### 3.2 差异分类与裁定记录
+### 3.2 逐段比较与差异抽取
 
-每条差异（或每组同源差异）应有且仅有一条裁定记录，字段至少：
+1. **原始文本不改写**：存储文本保留原始字符（UTF-8，不做 Unicode 归一化覆盖）；用于对齐的比较键可采用 NFC（UAX #15）等无损映射，但原始串必须同时保留，任何归一化规则须列明并可逆，**不得以归一化抹除潜在异文**。
+2. **两层差异统计**：
+   * 原始层：逐副本逐段原始字符/词元比较；
+   * 对齐层：只忽略明列的版式／呈现差异（行末断词、换行空白、连字字形呈现等），每条规则登记在案；忽略项仍须保留原始层计数，不得吞掉未检查差异。
+3. **差异分类**：`wording`／`punctuation`／`numeral`／`name`／`footnote`／`table`／`structure`／`typesetting_only`／`scan_artifact`。版式层与扫描伪影单列计数；文字层差异逐条进入裁定。
+4. **逐段覆盖**：每卷每印刷页每段均有读数矩阵（缺页、缺段有状态说明）；每页／每段原始差异数＝各类已分类数之和，未分类为 0。
+5. **不得抽样**：`不计成本` 落实为全量逐段比较；不得用抽样、跳段或“全部采用某印次”的批量口径代替逐条判断。
 
-| 字段 | 说明 |
-| ---- | ---- |
-| `variant_id` | `v<卷>-p<印刷页>-<序号>` |
-| `volume` / `printed_page` | 卷与印刷页标签 |
-| `readings` | 各副本读数及 `copy_id` 列表（相同读数合并并列出全部来源副本） |
-| `kind` | `wording`／`punctuation`／`numeral`／`name`／`footnote`／`table`／`typesetting_only`／`scan_artifact` |
-| `verdict` | `author_revision`／`printing_correction`／`original_misprint`／`later_misprint`／`scan_artifact`／`unresolved` |
-| `authority_basis` | 依据的权威序与证据（页图位置、版权页/勘误页、上下文） |
-| `chosen_reading` | 入 `en/` 的读法（`unresolved` 时必须为空并挂起） |
-| `status` | `decided`／`escalated`／`withdrawn` |
-| `evidence` | 引用页图路径、会话批次号与时间、人工/会话判词摘要 |
+### 3.3 比较记录格式：TEI P5 正本＋JSONL 投影
 
-* 记录落点：`baseline/witnesses/<volume>/variants.jsonl`（机器可读）与 `baseline/witnesses/<volume>/summary.md`（人读摘要）；原书自身疑点另入 `baseline/errata/`。
-* `typesetting_only` 与 `scan_artifact` 必须给出判定规则与计数，不得吞掉未检查的差异；每页的原始差异总数与已分类数应可对账。
-* **逐条原则**：不得以“全部采用后印本”或“全部采用底本”的批量口径一次覆盖；每条记录须有独立证据；同一成因可成组登记，但组内逐页列出。
-* 若权威本自身有明显排印错误（如字母倒置、缺行），按 `original_misprint` 登记：可采纳有证据的他本更正读法入 `en/`，同时在 `baseline/errata/` 记录原底本读法与更正依据；无充分证据则 `unresolved` 提交用户。
+1. **TEI P5 正本**：每卷校勘记录以 TEI P5（Guidelines for Electronic Text Encoding and Interchange，Version 4.12.0，2026-07-28）第 13 章 Critical Apparatus 为正本，落 `baseline/witnesses/<volume>/variants.tei.xml`：
+   * 使用 `<listWit>` 与 `<witness xml:id="...">` 登记全部见证副本；
+   * 每条异文用 `<app xml:id="...">`，内含 `<lem wit="#...">` 与 `<rdg wit="#...">`（§13.1.1–13.1.2），以 `<rdgGrp>` 归并同读法；
+   * 以段落为同步片段采用 parallel segmentation（§13.2.3）；结构性缺段用 `<gap>` 或等价机制，具体以 TEI 合法元素表达并写入 `<encodingDesc><variantEncoding>`；
+   * `type`／`ana` 承载 `kind`，`resp`／`cert` 承载证据强度与责任者；多副本同读法合并列出全部 `wit`；
+   * 记录位置以 `para_id` 与印刷页坐标双重锚定（`loc` 或 `from`／`to`），确保段落重排时仍可追溯。
+2. **JSONL 投影**：`baseline/witnesses/<volume>/variants.jsonl` 由 TEI 正本机械投影生成，供 `thorndike` Rust 工具与统计使用；一行一个 `app`／差异条目，字段至少：`variant_id`、`volume`、`printed_page`、`para_id`、`kind`、`readings`（含 `copy_id` 列表）、`verdict`、`authority_basis`、`chosen_reading`、`status`、`evidence`、`tei_xpath`。
+3. **单一事实源**：TEI 是校勘记录唯一正本；JSONL 禁手改，生成脚本与校验器以 Rust 实现（`thorndike-core`，禁止 `unsafe`，不新增 Python 工具）；同一 TEI 两次投影须字节一致。
+4. **页码与副本状态**：`baseline/witnesses/<volume>/summary.md` 供人读摘要，统计各副本覆盖率、页界差异、差异分类计数与未裁定清单；与 JSONL、TEI 计数守恒。
 
-### 3.3 待用户逐条裁定事项
+### 3.4 裁定规则（D 组）
 
-* `unresolved` 条目：由会话按页列出候选读法、各副本证据与建议，逐条提交用户裁定；未裁定前不得写入正本 `en/`。
-* 卷 III、VII、VIII 低清扫描（约 100–150 dpi）若造成无法判读，应等待用户通过 IA 借阅/HathiTrust 取得高清页图后补读；不得以低清猜读充数。
-* 书末索引、书目是否作为正本 `en/` 的交付章节（逐副本转写与对照仍全量进行）待用户裁定；本任务书先按全页转写与对照设计。
+* **逐条裁定**：每条文字差异（或同源成组差异，组内逐页／逐段列出）建立裁定记录；`variant_id` 格式 `v<卷>-p<印刷页>-<序号>`，跨页／前置页同样唯一。
+* **默认权威**：初版初印读法为默认；`verdict` 取值：`author_revision`／`printing_correction`／`original_misprint`／`later_misprint`／`scan_artifact`／`unresolved`。
+* **后印更正**：须有明确证据（版权页／勘误页、作者校订、上下文可证、明显排印错误更正）方可采纳后印读法为 `chosen_reading`；否则保留初印读法并把后印异说记为被拒异文；无充分证据记 `unresolved` 并挂起。
+* **1929 订正二印**：其 corrections 逐条进入比较与裁定，可判 `author_revision` 或 `printing_correction`，但不得整体自动采纳；初印与 1929 订正均须在 TEI／JSONL 留读法与证据。
+* **原书误植**：初印自身误植记 `original_misprint`，可采纳有证据的他本更正入 `en/`，同时在 `baseline/errata/` 记原读法与依据；无证据则 `unresolved`。
+* **待裁升级**：`unresolved` 逐条整理候选读法、各副本证据与建议，交用户逐条裁定；未裁定前不得写入 `en/`。
+* **记录落点**：`baseline/witnesses/<volume>/variants.tei.xml`、`variants.jsonl`、`summary.md`；原书疑点另入 `baseline/errata/`。
+* **书末索引、书目、附录**是否作为正本 `en/` 交付章节待用户裁定；全量转写与对照仍按全页执行。
+
+### 3.5 适用标准与筛查结论（`rules/08-intent-first.md` §13，ADR-0042）
+
+已按 `rules/README.md` 规范性引用标准清单筛查并联网核验。**筛查结论**：不存在直接规定“跨版本异文比对格式”的单一 ISO/GB 标准；本任务采用 TEI P5 第 13 章作为校勘正本的学术事实标准，辅以下列国标／国际标准约束编码、元数据、日期、引用与误差分类；对不直接适用者如实标注“参照”或“不适用”，不宣称 ISO/GB 合规。
+
+| 领域 | 标准／规范（版本） | 条款／要点 | 本任务落地 | 适用判定 |
+| ---- | ------------------ | ---------- | ---------- | -------- |
+| 规则与规格起草 | GB/T 1.1-2020 | 文件结构与助动词分级 | 本任务书与规格的“应／宜／可” | 适用（参照） |
+| 字符编码与归一化 | ISO/IEC 10646:2020；Unicode UAX #15 | UCS 字符集；NFC／NFD 等价 | 正本 UTF-8；比较键用 NFC，原始串保留 | 适用（编码与比较键） |
+| 字符串排序 | ISO/IEC 14651:2025；UTS #10 | 国际串排序与比较方法 | 仅用于索引／清单排序；**不用于异文比对** | 部分适用 |
+| 校勘正本 | TEI P5 Guidelines v4.12.0 第 13 章 | §13.1 `<app>`／`<lem>`／`<rdg>`／`<witness>`；§13.2.3 parallel segmentation | `variants.tei.xml` 正本与 JSONL 投影 | 学术事实标准（非 ISO/GB） |
+| 学术编辑原则 | MLA Guidelines for Editors of Scholarly Editions | 文本选择、校勘、校对计划与准确性 | 版本说明、校勘记录与复算 | 参考（学术规范） |
+| 标点 | GB/T 15834-2011 | 标点符号用法 | 中文说明与报告；不规范化英文原书标点 | 适用（中文文档）；不用于英文转写 |
+| 数字 | GB/T 15835-2011 | 出版物上数字用法 | 报告、统计与候选清单数字体例 | 适用（报告） |
+| 编校差错分类 | CY/T 266-2023 | §5 表 1–3 差错判定与计错 | 差异分类与 `kind` 映射参照 | 参照（面向中文图书） |
+| 数字出版审校 | CY/T 158-2017 | §5.5.3 对校、本校、他校、理校 | 逐段对校方法说明 | 参照 |
+| 古籍整理 | CY/T 124-2015 | §5.1 底本；§5.2 校本；§5.3 校勘记 | “文字基准本／对校本／校勘记”术语参照 | 参照（对象不同） |
+| 参考文献与引证 | ISO 690:2021；GB/T 7714-2025 | 信息与文献引用规则 | 候选清单、证据与报告引用 | 适用（引用） |
+| 日期时间 | ISO 8601-1:2019；GB/T 7408.1-2023 | 日期时间表示 | `steps.at`、批次与清单时间 | 适用 |
+| 语言与文字代码 | ISO 639 系列；ISO 15924:2022 | 语言代码；文字名称代码 | TEI `xml:lang` 与脚本元数据 | 适用（元数据） |
+| 记录管理 | ISO 15489-1:2016；GB/T 26162-2021 | 文件管理与可追溯 | 证据留存、只追加日志 | 适用（过程） |
+| 规格与信息项 | ISO/IEC/IEEE 29148:2018；15289:2019 | 需求与生命周期信息项 | 本规格与证据五属性 | 适用（参照） |
+| 翻译评估 | ISO 5060:2024；ISO 17100:2015 | 笔译服务与评估 | 仅在后续翻译阶段适用 | 不适用（本阶段转写／校勘） |
+| OCR 质量 | 检索未发现直接适用的历史印刷品英文 OCR 准确率 ISO/GB 标准；ISO/IEC 30116 为 OCR-B 字符印刷质量，不适用 | — | 以 100% 会话直读、逐页／逐段复核与独立复算保证质量 | 无直接适用；留筛查结论 |
+
+**机检与工具**：TEI XML 良构／一致性与 JSONL 投影守恒校验由 Rust 实现并纳入 `thorndike check`（新增检查器须另立任务并遵守零信任；不得以机检全绿替代人审）。差异人工／会话判断记录须可复核。
 
 ## 4 `en/` 装配与门禁
 
-1. 装配输入仅为已裁定 `decided` 的页读法与结构记录；任何 `unresolved` 页不得进入交付正本。
-2. 按 `rules/00-book-project.md` §3 的卷文件夹与章文件切分；每章起始页锚点在该页首行之前，其余页锚点按原文词间断点放置。
-3. 脚注定义置于章末（沿用现有 `en/` 体例），脚注键与正文标记一一配对；边注加粗短句与 `layout.jsonl` 一致。
+1. 装配输入仅限已裁定 `decided` 的段落与页读法；任何 `unresolved` 段落不得进入交付正本。
+2. 按 `rules/00-book-project.md` §3 的卷文件夹与章文件切分；每章起始页页锚在该页首行之前；其余页锚按原文词间断点放置；页锚使用初版初印印刷页标签（D-09）。
+3. 脚注定义置于章末（沿用现有 `en/` 体例），脚注键与正文标记一一配对，保留原书编号；边注加粗短句与 `layout.jsonl` 一致；表格与图注按 §2.3 处理。
 4. 机检门（全部必须绿）：
-   * `bunx markdownlint-cli2 --config .markdownlint-cli2.jsonc --no-globs "en/**/*.md"` 只读通过（不得用 `--fix` 改写 `en/`）；
+   * `bunx markdownlint-cli2 --config .markdownlint-cli2.jsonc --no-globs "en/**/*.md"` 只读通过（不得 `--fix` 改写 `en/`）；
    * `cargo run --locked --release -- check repo`（`summary`／`quotes`／`doc-size`／`junk`／`pages`／`transcription`）；
-   * 自定义只读统计：页数守恒、锚点/脚注配对数、未裁定标记数为 0；统计脚本与输出入 `specs/001-critical-en-base-text/results/`（若需工具化，另行立任务，不在本轮写代码）。
-5. 本轮不改 `en/`；既有卷 I 试点 11 页与骨架文件在正式批次中按新底本流程重做或核对后替换（须批准）。
+   * 自定义只读统计：页数守恒、页锚与台账一致、段落覆盖率、TEI↔JSONL 计数守恒、未裁定标记为 0；统计工具以 Rust 实现在 `thorndike-core`（另行立任务），输出入 `specs/001-critical-en-base-text/results/`。
+5. 本轮 rev 2 不改 `en/`、`zh/`、`baseline/transcription/` 已有台账；既有卷 I 试点 11 页与骨架文件在正式批次中按新基准流程核对或重做／替换（须批准）。
 
-## 5 Lean 4 形式化证明（本轮交付）
+## 5 Lean 4 形式化证明
 
 ### 5.1 目的与边界
 
-* 证明对象是**任务书流程的抽象模型**，不是原书文本内容，不是 OCR 准确率，也不是历史学命题；模型无法证明原书史实。
+* 证明对象是**任务书流程的抽象模型**，不是原书文本内容、OCR 准确率、页数／段落准确性或历史学命题。
 * 模型以 Lean 4 核心库（`Init`）书写，不依赖 Mathlib；工具链钉为 Lean `v4.37.0`；证明不得含 `sorry`／`admit`。
 * 源码：`specs/001-critical-en-base-text/bin/lean/Thorndike001.lean`；编译记录：`specs/001-critical-en-base-text/results/lean-check.txt`。
 
@@ -181,23 +245,29 @@
 
 | 定理 | 含义（对应任务书规则） |
 | ---- | ---------------------- |
-| `existsUnique_of_length_one`／`baseline_unique` | 每卷筛出的底本列表恰为 1 项时，存在唯一底本（一卷一底本） |
+| `existsUnique_of_length_one`／`baseline_unique` | 每卷筛出的底本列表恰为 1 项时，存在唯一底本 |
 | `plan_covers` | 比较计划包含副本全集中的每个副本（不得漏本） |
 | `allPages_covers` | 全量转写计划覆盖每个副本的每一页（不得漏页） |
 | `distinct_len_two` | 若两个副本对同一页的读数不同，则异文表至少列 2 种读法（异文不得被合并抹平） |
 | `adjudicateWith_witnessed` | 裁定所采用的读数必来自该页至少一个副本的实际读数（不得臆造文字） |
 | `translate_requires_approval` | 未获翻译批准时 `translate` 动作不可放行（中文翻译冻结） |
 
-说明：定理以抽象谓词表达“应然规则”；它们不代替对实际 43 本 PDF 的页级人工核对，也不构成对原书文本的证明。
+说明：定理以抽象谓词表达“应然规则”；不替代对实际 PDF 的页／段核对。rev 2 的逐段比较以页级模型为抽象下界，段落覆盖率由 C/F 组机检与独立复算保证。
 
 ## 6 假设、依赖与风险
 
-* **假设**：`_sources/` 中 43 个 PDF 与既有清单哈希一致；本次不重复下载。分辨率不足的卷 III/VII/VIII 仍需用户提供高清页图；这是执行风险，不改变本规格的验收标准。
-* **依赖**：会话模型的多模态读图能力；Lean 4.37.0 工具链；`markdownlint-cli2` 与 `thorndike` CLI；无本地 OCR/LLM 依赖。
-* **风险与缓解**：低清页→用他本辅证/待高清；版本分歧→逐条裁定并升级用户；长任务漂移→页级台账与批次审计；工具或规则冲突→以 `rules/00-book-project.md` 与用户裁定为先。
+* **假设**：现有 43 个 PDF 与登记哈希一致；A7 新增候选经用户批准后下载／借阅并重算哈希；初版初印见证可通过现有 alt 与新增候选获得；各印次印刷总页数一致仅为书目线索，页界／分页须实测。
+* **依赖**：会话模型多模态读图能力；Lean `v4.37.0`；Rust `thorndike-core`（新增 TEI 解析／投影／校验器时须加依赖并过 `cargo deny`）；`markdownlint-cli2`；无本地 OCR／LLM 依赖。
+* **风险与缓解**：
+  * 低清初印（III、VII、VIII）→ A7 优先取得 360 ppi 初印图像；不能辨读处挂起请示，不猜读；
+  * 初印与 1929 订正二印差异量大 → 全量逐条记录与裁定，不以批量口径替代；
+  * 段落切分歧义 → 以原书排版标记为准，边界有疑义的记录 `notes` 并保持原始切分；跨页段落用 `page_span` 可核；
+  * 标准误用 → 标准矩阵明确“适用／参照／不适用”，机械校验引用格式，禁止虚假合规声明；
+  * 长任务漂移 → 页／段级台账、批次日志、独立复算；规则变化 → 重钉基准并登记。
 
 ## 7 作废与重评条件
 
-1. 用户裁定停止全量 43 本对照、或改为仅单本转写时，本规格相应缩范围或废止。
-2. 若后续规则（`rules/`）对 `en/` 体例或底本政策作实质修订，本规格应按新裁定改版。
-3. Lean 工具链/核心库变更导致证明不再通过时，应重钉版本或在重评前不宣称“已机器验证”。
+1. 用户裁定停止全量对照、缩小副本范围或撤回 ADR-0130 文字基准时，本规格相应改版或废止。
+2. 后续 `rules/` 对 `en/` 体例、页锚、副本登记或标准基线作实质修订时，本规格按新裁定改版。
+3. Lean 工具链／核心库变更导致证明不再通过时，应重钉版本或暂停“已机器验证”宣称。
+4. 任何机器检查器或对比工具被放宽、绕过或输出与原始证据不符时，相关批次作废重做并记归因。

@@ -1,0 +1,18 @@
+== doc-size ==
+    Finished `release` profile [optimized] target(s) in 0.66s
+     Running `target\release\thorndike.exe check doc-size`
+ok
+== check repo ==
+    Finished `release` profile [optimized] target(s) in 0.79s
+     Running `target\release\thorndike.exe check repo`
+ok
+== check sources ==
+    Finished `release` profile [optimized] target(s) in 0.81s
+     Running `target\release\thorndike.exe check sources`
+ok
+== markdownlint (rev2 files) ==
+markdownlint-cli2 v0.24.2 (markdownlint v0.42.2)
+Finding: specs/001-critical-en-base-text/spec.md specs/001-critical-en-base-text/ren-wu-shu-001.md specs/001-critical-en-base-text/plan.md specs/001-critical-en-base-text/tasks.md specs/001-critical-en-base-text/results/2026-12-18-pdf-candidates.md rules/adr/0130-文字基准统一为初版初印.md !zh/SUMMARY.md !en/SUMMARY.md !en/SUMMARY-en.md !zh/shu-yu-biao.md !zh/ren-ming-biao.md
+Linting: 6 files
+Summary: 0 issues in 0 files
+exit=0

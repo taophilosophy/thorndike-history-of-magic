@@ -34,7 +34,7 @@
         "sha256_verified": true,
         "page_count_verified": true,
         "status": "pending-ex04",
-        "notes": "书名页显示 Second Printing with corrections, Volume I, Macmillan, 1929。"
+        "notes": "书名页显示 Second Printing with corrections, Volume I, Macmillan, 1929。扫描底本为 1929 订正二印；文字基准为 1923 Macmillan 初版初印（ADR-0130）。"
       }
     },
     {
@@ -61,7 +61,7 @@
         "sha256_verified": true,
         "page_count_verified": true,
         "status": "pending-ex04",
-        "notes": "版权页已见：Copyright, 1923, By The Macmillan Company … Reprinted with corrections, August, 1929。核验见 _sources/audit/baseline_verification-2026-12-16.md。"
+        "notes": "版权页已见：Copyright, 1923, By The Macmillan Company … Reprinted with corrections, August, 1929。扫描底本为 1929 订正二印；文字基准为 1923 Macmillan 初版初印（ADR-0130）。核验见 _sources/audit/baseline_verification-2026-12-16.md。"
       }
     },
     {
@@ -88,7 +88,7 @@
         "sha256_verified": true,
         "page_count_verified": true,
         "status": "pending-ex04",
-        "notes": "版权页：Copyright © 1934, Columbia University Press — First printing 1934 / Second printing 1953 / Third printing 1960；底本扫描为 1960 第三印，文字裁定仍以初版初印读法为准（specs/001 D-03）。扫描件带 Government of India, Department of Archaeology, Central Archaeological Library 馆藏章。核验见 _sources/audit/baseline_verification-2026-12-16.md。"
+        "notes": "版权页：Copyright © 1934, Columbia University Press — First printing 1934 / Second printing 1953 / Third printing 1960；底本扫描为 1960 第三印，文字基准为初版初印（ADR-0130）。扫描件带 Government of India, Department of Archaeology, Central Archaeological Library 馆藏章。核验见 _sources/audit/baseline_verification-2026-12-16.md。"
       }
     },
     {
@@ -115,7 +115,7 @@
         "sha256_verified": true,
         "page_count_verified": true,
         "status": "pending-ex04",
-        "notes": "版权页同卷 III：First printing 1934 / Second printing 1953 / Third printing 1960；底本扫描为 1960 第三印，文字裁定仍以初版初印读法为准（specs/001 D-03）。扫描件带 Central Archaeological Library 馆藏章。核验见 _sources/audit/baseline_verification-2026-12-16.md。"
+        "notes": "版权页同卷 III：First printing 1934 / Second printing 1953 / Third printing 1960；底本扫描为 1960 第三印，文字基准为初版初印（ADR-0130）。扫描件带 Central Archaeological Library 馆藏章。核验见 _sources/audit/baseline_verification-2026-12-16.md。"
       }
     },
     {
@@ -142,7 +142,7 @@
         "sha256_verified": true,
         "page_count_verified": true,
         "status": "pending-ex04",
-        "notes": "版权页：Copyright © 1941, Columbia University Press — First printing 1941 / Second printing 1951 / Third printing 1959；底本扫描为 1959 第三印，文字裁定仍以初版初印读法为准（specs/001 D-03）。核验见 _sources/audit/baseline_verification-2026-12-16.md。"
+        "notes": "版权页：Copyright © 1941, Columbia University Press — First printing 1941 / Second printing 1951 / Third printing 1959；底本扫描为 1959 第三印，文字基准为初版初印（ADR-0130）。核验见 _sources/audit/baseline_verification-2026-12-16.md。"
       }
     },
     {
