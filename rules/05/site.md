@@ -1,5 +1,7 @@
 # 站点运行（本地预演）
 
+> 本书适配注（ADR-0131，2026-12-19）：本文件为 SEP-CN Zola 站点规则（`specs/072-zola-site`）；本书仅有 GitBook 静态骨架、无站点构建链，按 `rules/00-book-project.md` §8 整篇不适用，仅存档参照。
+
 阅读站已切到 Zola。构建入口在壳仓 `taophilosophy.github.io`（`docs/` 为指向本仓的子模块，ADR-0055）；本仓只提供内容、`public/` 静态源与主题所需数据，不持有站点构建依赖。
 
 * **构建链**：Rust 构建器 `docs → content/ + static/` → `zola build → public/` → Pagefind 索引。主题 `themes/zola-sep` 是壳仓子模块，钉提交，不在本仓复制。

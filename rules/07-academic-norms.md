@@ -1,5 +1,7 @@
 # 哲学学术规范
 
+> 本书适配注（ADR-0131，2026-12-19）：正文继承自 SEP-CN（HEAD `46d855e93`）；`sep check academic` 等待建或按 `rules/00-book-project.md` §8 读作不适用；学术规范条款继续适用，本书页码脚注与引文规则见 `rules/00-book-project.md` §4。
+
 本规则把“符合哲学学术规范”落为可执行、可机检的条文，约束全部词条译文（含集群子词条与补充材料）。它不替代 [02](02-style.md)、[03](03-terminology.md)、[04](04-translation-workflow.md)，是在其上的学术层要求；机器可判定部分由 `sep check academic`（specs/003）执行（宪法 VI），推送后 CI 复核。决策记录见 ADR-0006。
 
 学术任务是知难行易的典型：先确认词条的版本事实、节集合与文献范围（知），再动笔与校对（行）；验收判据是结构完整性与 `sep check academic --strict` 0 硬错误（[08](08-intent-first.md)）。

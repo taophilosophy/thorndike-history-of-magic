@@ -162,3 +162,13 @@
 | [0128](0128-二次再基线与CI真实化.md) | 二次再基线至 `a1c9a40ac`；CI YAML／coverage／termbase 真实化；构建支持 action 白名单与 markdownlint 债务基线 | accepted |
 | [0129](0129-TBX-profile与空库纪律.md) | TBX profile 与空库纪律（本书 `tbx-profile.md`；命名空间感知解析；空库 `entries=0`；渲染原子写与确定性） | accepted |
 | [0130](0130-文字基准统一为初版初印.md) | 八卷文字基准统一为初版初印（I–II 1923、III–IV 1934、V–VI 1941、VII–VIII 1958；1929 订正二印降为对校本；扫描底本与文字基准分离） | accepted |
+| [0131](0131-三次再基线与规则体系修订.md) | 三次再基线至 SEP-CN `46d855e93`；ADR 编号分界；宪法 v1.1.0；rules/README 与 00 §8–§9 补强；适配注；AGENTS／README 现状同步；CI 基线复测；001 文本同步（不执行） | accepted |
+| [0132](0132-六轴工具复用与规格索引.md) | 六轴工具路线改为移植 SEP-CN Rust 实现；`specs/060` 同步上游 T1 修订；新增 `specs/README.md` 与规格编号规则；引入 `.specify` 中文模板 | accepted |
+| [0133](0133-CI治理增强与标准联网复核.md) | 增补 CI 工作流（CodeQL／Scorecard／links／format）与治理文档（GOVERNANCE／CODE_OF_CONDUCT／CHANGELOG 等）；标准登记“待核”项联网复核 | accepted |
+
+## 编号分界与上游 ADR 处置（ADR-0131，2026-12-19）
+
+* `0001`–`0126`：继承 SEP-CN 的同号 ADR（内容按各文件本体与本书覆盖层读）。
+* `0127` 起：本书自有 ADR 号段；不得与 SEP-CN 上游同号文件混用。
+* SEP-CN 自 `0127` 起新增的 ADR 不按原号继承。若其内容与本书相关，须先做适配审查，再以本书新号登记并注明“承 SEP-CN ADR-xxxx”；否则仅在 `rules/00-book-project.md` §8 映射中作语义参照。
+* 上游 `0127-B3.1判官复刻写盘链与引块空行规范形`：B3.1 判官与引块空行规范属 SEP-CN `html/`→`en/` 转换链，不适用本书；其“判官复刻写盘链、同视图、禁以判官等值消音”的通用原则已随 `rules/05/judgment-rights.md` 同步继承。

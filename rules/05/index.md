@@ -1,5 +1,7 @@
 # CI 约定与本地工具（总览）
 
+> 本书适配注（ADR-0131，2026-12-19）：正文继承自 SEP-CN（HEAD `46d855e93`）。`sep`／`sep-core`／`tools/`／站点／`specs/072-zola-site` 等按 `rules/00-book-project.md` §8 读作不适用或待建；本书工具为 `thorndike-core`（`thorndike`），已实现命令面见 `thorndike-core/README.md`。
+
 本规则约定 CI 工作流的行为边界与本地工具的使用方式。**本地脚本只是 CI 的预演，结果以 CI 为准**（宪法 VI）。
 
 工具与工作流都是手段：新增或修改检查器前，先确认要拦哪类错误、以哪条门禁验收；不以工具数量、运行时长或 CI 次数衡量治理成效（[08](../08-intent-first.md)）。

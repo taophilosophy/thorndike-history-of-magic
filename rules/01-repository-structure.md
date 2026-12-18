@@ -19,9 +19,9 @@
 | `thorndike-core/` | Rust 检查与工具内核（二进制 `thorndike`，禁 `unsafe`） | 是 |
 | `Cargo.toml`、`Cargo.lock`、`rust-toolchain.toml`、`rustfmt.toml`、`clippy.toml`、`deny.toml` | workspace、锁、工具链与 lint 配置 | 是 |
 | `rules/layout.json` | 根级布局唯一事实源 | 是 |
-| `.github/` | CI（`ci.yml`）与 Dependabot | 是 |
-| `README.md`、`AGENTS.md`、`RIGHTS.md`、`CONTRIBUTING.md`、`SECURITY.md`、`NOTICE`、`LICENSE`、`CITATION.cff`、`DEPENDENCIES.md` | 叙事文档与许可／依赖登记 | 是 |
-| `.specify/` | 项目宪法 | 是 |
+| `.github/` | CI（`ci.yml`、`codeql.yml`、`scorecard.yml`、`links.yml`、`format.yml`）、`.github/codeql`、`.github/lychee.toml`、CODEOWNERS、PR 与 issue 模板、Dependabot | 是 |
+| `README.md`、`AGENTS.md`、`RIGHTS.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`CODE_OF_CONDUCT.md`、`CHANGELOG.md`、`SECURITY.md`、`NOTICE`、`LICENSE`、`CITATION.cff`、`DEPENDENCIES.md` | 叙事文档、治理与许可／依赖登记 | 是 |
+| `.specify/` | 项目宪法、spec-kit 记忆与中文规格模板 | 是 |
 | `.gitignore`、`.gitattributes`、`.gitbook.yaml`、`.editorconfig`、`.autocorrectrc`、`.markdownlint-cli2.jsonc` | 版本库、工具与 lint 配置 | 是 |
 | `_sources/`、`target/`、`state/`、`script/`、`.mimosa/`、`.zcode/`、`.secrets/`、`.workbuddy/`、`.workbuddy-ai/` | 本地底本、构建产物、运行态与例外目录（ADR-0035） | 否 |
 

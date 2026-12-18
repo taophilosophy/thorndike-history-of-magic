@@ -1,7 +1,7 @@
 {
  "schema": "sep-cn-standards/2",
- "book_project_note": "继承自 SEP-CN（ADR-0127）；标准登记与版本钉适用本书，落点中的 SEP-CN 工具名按 rules/00-book-project.md 适配表读作 thorndike／待建或豁免。",
- "date": "2026-12-03",
+ "book_project_note": "继承自 SEP-CN（ADR-0127；ADR-0131 三次再基线、ADR-0133 联网复核 2026-12-19）；标准登记与版本钉适用本书，落点中的 SEP-CN 工具名按 rules/00-book-project.md 适配表读作 thorndike／待建或豁免。",
+ "date": "2026-12-19",
  "note": "双层登记：cited＝引用事实（标准号/版本状态/落点/来源/检索日）；adopted＝采纳三元组（承接规则与工具）；deviations＝合法偏离；not_adopted＝明确不采纳。README 标准表由 sep check standards-table --write 从 cited 生成（标记区间）。V5 校验 rules 正文引用可解析。2026-12-03 起增‘软件工程’‘供应链安全’两类，当前映射 cited 层（候选），adopted 待 T070 条款落地。",
  "categories": {
   "翻译质量": [
@@ -192,11 +192,11 @@
     "ISO 860"
    ],
    "title": "术语工作——概念与术语的协调",
-   "status": "待核（本轮未取得官方页）",
+   "status": "现行（2021-11-16 确认，90.93；Edition 3）",
    "domain": "术语工作",
    "owner": "rules/03",
-   "source": "—",
-   "checked": "2026-11-25"
+   "source": "iso.org/standard/40130.html",
+   "checked": "2026-12-19"
   },
   {
    "id": "C11",
@@ -349,16 +349,17 @@
   },
   {
    "id": "C22",
-   "std": "GB 3102.1-13",
+   "std": "GB/T 3102.1-13-1993",
    "std_key": [
+    "GB/T 3102",
     "GB 3102"
    ],
    "title": "量和单位 各学科分册",
-   "status": "待核（本轮未逐册复核）",
+   "status": "现行（推荐性；2017-03-23 起由 GB 转为 GB/T）；GB/T 3102.2–6、8–10-2026 等 9 项新版 2026-09-28／10-30 发布，2028-01-01 实施并代替对应 1993 分册",
    "domain": "量和单位",
    "owner": "rules/02",
-   "source": "—",
-   "checked": "2026-11-25"
+   "source": "std.samr.gov.cn；samr.gov.cn 2026-11-13",
+   "checked": "2026-12-19"
   },
   {
    "id": "C23",
@@ -445,11 +446,11 @@
     "CY/T 154"
    ],
    "title": "中文出版物夹用英文的编辑规范",
-   "status": "现行（发布/实施日期两源口径不一，待核）",
+   "status": "现行（2017-04-17 发布并实施；NPPA 标准全文封面与全国标准信息公共服务平台一致；部分转载页列 2017-11-03／2018-02-01，以标准原文为准）",
    "domain": "中英混排",
    "owner": "rules/02",
-   "source": "nppa.gov.cn",
-   "checked": "2026-11-25"
+   "source": "std.samr.gov.cn；nppa.gov.cn 标准全文 PDF",
+   "checked": "2026-12-19"
   },
   {
    "id": "C30",
@@ -471,11 +472,11 @@
     "CY/T 123"
    ],
    "title": "学术出版规范 中文译著",
-   "status": "现行（发布日两源口径不一，待核）",
+   "status": "现行（2015-01-29 发布并实施）",
    "domain": "中文译著",
    "owner": "rules/04",
-   "source": "nppa.gov.cn",
-   "checked": "2026-11-25"
+   "source": "std.samr.gov.cn；nppa.gov.cn 标准全文 PDF",
+   "checked": "2026-12-19"
   },
   {
    "id": "C32",
@@ -562,11 +563,11 @@
     "图书质量管理规定"
    ],
    "title": "图书质量检查与处罚",
-   "status": "现行（待核原文）",
+   "status": "现行有效（2004-12-24 公布，2005-03-01 施行；1997 版停止执行）",
    "domain": "出版制度",
    "owner": "rules/04",
-   "source": "引用文献",
-   "checked": "2026-11-25"
+   "source": "gov.cn 国务院公报；nppa.gov.cn",
+   "checked": "2026-12-19"
   },
   {
    "id": "C39",
@@ -734,11 +735,11 @@
     "ISO 24617"
    ],
    "title": "语义标注框架（篇章关系／MQI／QuantML）",
-   "status": "待核",
+   "status": "现行：-8:2016 于 2022-05-08 确认（90.93）；-11:2021 发布（2026-07-15 进入系统复审 90.20）；-12:2025 发布（2025-01-08）",
    "domain": "语义标注",
    "owner": "rules/04",
-   "source": "README",
-   "checked": "2026-11-25"
+   "source": "iso.org/standard/60780.html；74578.html；84273.html",
+   "checked": "2026-12-19"
   },
   {
    "id": "C54",
@@ -747,11 +748,11 @@
     "GB/T 7408.1"
    ],
    "title": "日期和时间 表示法（IDT 采 ISO 8601-1）",
-   "status": "待核",
+   "status": "现行（2023-12-28 发布，2024-04-01 实施；全部代替 GB/T 7408-2005；IDT 采 ISO 8601-1:2019）",
    "domain": "日期时间",
    "owner": "tasks/",
-   "source": "README",
-   "checked": "2026-11-25"
+   "source": "std.samr.gov.cn；openstd.samr.gov.cn",
+   "checked": "2026-12-19"
   },
   {
    "id": "C55",
@@ -761,11 +762,11 @@
     "ISO 8601"
    ],
    "title": "日期和时间 信息交换表示法",
-   "status": "待核",
+   "status": "现行（2019-02 发布；2024-06-05 确认；现 90.92 修订中；含 Amd 1:2022；ISO/CD 8601-1 在研）",
    "domain": "日期时间",
    "owner": "tasks/",
-   "source": "README",
-   "checked": "2026-11-25"
+   "source": "iso.org/standard/70907.html",
+   "checked": "2026-12-19"
   },
   {
    "id": "C56",
@@ -825,25 +826,26 @@
    "std_key": [
     "GB/T 32424"
    ],
-   "title": "信息技术 用户文档（对应 ISO/IEC/IEEE 26514 采标）",
-   "status": "待核",
+   "title": "系统与软件工程 用户文档的设计者和开发者要求（MOD ISO/IEC 26514:2008）",
+   "status": "现行（2015-12-31 发布，2016-07-01 实施；2022-01-10 复审继续有效）",
    "domain": "工程过程",
    "owner": "rules/09",
-   "source": "README",
-   "checked": "2026-11-25"
+   "source": "openstd.samr.gov.cn；std.samr.gov.cn",
+   "checked": "2026-12-19"
   },
   {
    "id": "C61",
-   "std": "ISO/IEC 15939:2007",
+   "std": "ISO/IEC/IEEE 15939:2017",
    "std_key": [
+    "ISO/IEC/IEEE 15939",
     "ISO/IEC 15939"
    ],
    "title": "系统和软件工程 测量过程",
-   "status": "待核",
+   "status": "现行（2017-05 发布；2022-12-21 确认；2026-08-05 转 90.92 修订中；DIS 在研）；ISO/IEC 15939:2007 已废止（2017-05-18，95.99）",
    "domain": "工程过程",
    "owner": "rules/09",
-   "source": "README",
-   "checked": "2026-11-25"
+   "source": "iso.org/standard/71197.html",
+   "checked": "2026-12-19"
   },
   {
    "id": "C62",
@@ -1127,11 +1129,11 @@
     "GB/T 38674"
    ],
    "title": "信息安全技术——应用软件安全编程指南",
-   "status": "现行（2020；2025-12-08 复审，结论待核）",
+   "status": "现行（2020-04-28 发布，2020-11-01 实施；2025-12-08 复审结论：继续有效）",
    "domain": "软件工程",
    "owner": "rules/10-standards-clauses.md",
    "source": "std.samr.gov.cn/gb/search/gbDetailed?id=A47A713B764A14ABE05397BE0A0ABB25",
-   "checked": "2026-12-03"
+   "checked": "2026-12-19"
   },
   {
    "id": "C84",
@@ -1153,11 +1155,11 @@
     "NIST SP 800-218"
    ],
    "title": "Secure Software Development Framework (SSDF) v1.1",
-   "status": "行业框架（2022-02 终稿；v1.2 草案待核；非 ISO/GB 标准）",
+   "status": "行业框架（2022-02-03 SSDF v1.1 终稿；SP 800-218 Rev. 1／SSDF v1.2 初始公开草案 2025-12-17 发布，评论期 2026-01-30 截止，尚无终稿；非 ISO/GB 标准）",
    "domain": "供应链安全",
    "owner": ".github/SECURITY.md",
-   "source": "csrc.nist.gov/pubs/sp/800/218/final",
-   "checked": "2026-12-03"
+   "source": "csrc.nist.gov/Pubs/sp/800/218/Final；csrc.nist.gov/pubs/sp/800/218/r1/ipd",
+   "checked": "2026-12-19"
   },
   {
    "id": "C86",

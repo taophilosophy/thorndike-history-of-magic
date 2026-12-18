@@ -1,17 +1,21 @@
 # CI 工作流清单与运行时基线（本书版）
 
-> 本文件于 2026-12-17 按本书实际重写（ADR-0127），2026-12-18 按 CI 真实化复核更新（ADR-0128）；原 SEP-CN 版（`checks.yml` 等 12 个工作流、`sep` 25 门矩阵）仅存于 SEP-CN 仓库，本仓不适用。
+> 本文件于 2026-12-17 按本书实际重写（ADR-0127），2026-12-18 按 CI 真实化复核更新（ADR-0128），2026-12-19 按三次再基线与 CI 治理增强更新（ADR-0131／ADR-0133）；原 SEP-CN 版（`checks.yml` 等 12 个工作流、`sep` 25 门矩阵）仅存于 SEP-CN 仓库，本仓不适用。
 > 修改工作流须同步更新本表（`rules/06-governance.md` 变更管理）。
 
 ## CI 工作流清单（`.github/`）
 
 | 文件 | 行为 | 触发 |
 | ---- | ---- | ---- |
-| `.github/workflows/ci.yml` | 单工作流两作业。**quality**（30 分钟超时）：checkout（`persist-credentials: false`）→ 安装 Rust stable（rustfmt、clippy、llvm-tools-preview）→ Cargo 缓存（peeled commit；仅 main 保存）→ `cargo fmt --all -- --check` → `cargo clippy --all-targets --locked -- -D warnings -D unsafe_code` → `cargo build --release --locked` → `cargo test --locked` → Setup Bun 1.4.5 → `bunx markdownlint-cli2@0.24.2 --config .markdownlint-cli2.jsonc`（默认规则面，只读，**告警级**；2026-12-18 基线 712 issues／102 files，含本轮新增与历史债）→ 同命令加 `--no-globs "en/**/*.md"`（en 只读，**硬门**：2026-12-18 实测 9 文件 0 issue）→ `cargo doc --no-deps --locked`（`RUSTDOCFLAGS=-D warnings`）→ `cargo deny check` → `cargo llvm-cov --locked --workspace --lcov --output-path target/llvm-cov/lcov.info --fail-under-lines 90` → `./target/release/thorndike --json termbase check` → `./target/release/thorndike --json check repo`。**dependency-review**（10 分钟超时）：仅 pull request，使用 dependency-review-action（`fail-on-severity: moderate`）。 | push main / pull_request / schedule（周一）/ workflow_dispatch |
+| `.github/workflows/ci.yml` | 单工作流两作业。**quality**（30 分钟超时）：checkout（`persist-credentials: false`）→ 安装 Rust stable（rustfmt、clippy、llvm-tools-preview）→ Cargo 缓存（peeled commit；仅 main 保存）→ `cargo fmt --all -- --check` → `cargo clippy --all-targets --locked -- -D warnings -D unsafe_code` → `cargo build --release --locked` → `cargo test --locked` → Setup Bun 1.4.5 → `bunx markdownlint-cli2@0.24.2 --config .markdownlint-cli2.jsonc`（默认规则面，只读，**告警级**；2026-12-19 实测基线 **717 issues／103 files**，含历史债与新增文档）→ 同命令加 `--no-globs "en/**/*.md"`（en 只读，**硬门**：2026-12-19 实测 9 文件 0 issue）→ `cargo doc --no-deps --locked`（`RUSTDOCFLAGS=-D warnings`）→ `cargo deny check` → `cargo llvm-cov --locked --workspace --lcov --output-path target/llvm-cov/lcov.info --fail-under-lines 90` → `./target/release/thorndike --json termbase check` → `./target/release/thorndike --json check repo`。**dependency-review**（10 分钟超时）：仅 pull request，使用 dependency-review-action（`fail-on-severity: moderate`）。 | push main / pull_request / schedule（周一）/ workflow_dispatch |
+| `.github/workflows/codeql.yml`＋`.github/codeql/codeql-config.yml` | CodeQL SAST（ADR-0133）：语言矩阵 `actions`＋检测到 `*.rs` 时加 `rust`（`build-mode: none`）；范围限 `.github/workflows`、`thorndike-core`、`rules`、`specs`（排除 `results/`、`_sources/`、`en/`、`zh/` 等）；只产报告不阻断（分析类白名单）；第三方 action 钉 SHA。 | push main / pull_request / schedule（周一）/ workflow_dispatch |
+| `.github/workflows/scorecard.yml` | OpenSSF Scorecard 仓库安全基线（ADR-0133）：分析类、只产报告不阻断；SARIF artifact 保留 14 天；权限最小化。 | 周一定时 / main push / branch_protection_rule |
+| `.github/workflows/links.yml`＋`.github/lychee.toml` | lychee 链接检查（ADR-0133）：范围由 `.github/lychee.toml` 的 `exclude_path` 单点决定（排除 `en/`、`_sources/`、`script/`、`state/`、`target/`、`.zcode/`、`.github/`、`specs/**/results/` 等）；只报告不阻断（`fail: true`＋`continue-on-error: true`，保留真实退出码供日志查看）。 | 定时（每月 15 日 18:00 UTC）＋手动 |
+| `.github/workflows/format.yml` | markdownlint 只读作业（ADR-0133）：pull_request 只读检查改动 Markdown（排除 `en/` 与禁改区）；push main／workflow_dispatch 只读全量默认规则面；不提供 `--fix` 自动改写 PR（避免机械改写；修复由人工会话执行）。 | pull_request / push main / 手动 |
 | `.github/dependabot.yml` | Cargo 依赖与 GitHub Actions 每周一 04:00 UTC 自动升级 PR（每类最多 5 个未合 PR） | weekly |
 
-* `markdownlint` 自 2026-12-17 起纳入 CI（只读；不得对 `en/` 或 `zh/` 运行 `--fix`；配置以根 `.markdownlint-cli2.jsonc` 为准，ADR-0121）。`en/` 只读为硬门（实测 9 文件 0 issue）；默认规则面对全仓只读为告警级，**2026-12-18 基线为 712 issues／102 files**（含 `specs/060` 新文档、生成登记册与历史规则债），不得将其表述为“仅继承表格式告警”，也不得新增问题不计数。本地实跑入口：`bun run "$HOME/.bun/install/global/node_modules/markdownlint-cli2/markdownlint-cli2-bin.mjs" --config .markdownlint-cli2.jsonc`（本机 `bunx` 包装损坏，直接用 `bun run`，见 2026-12-18 复核）；联网环境可用 `bun x markdownlint-cli2@0.24.2`。
-* 第三方 action 白名单（`rules/05/rust-engineering.md` §7，ADR-0128）：格式类（markdownlint、autocorrect、md-padding）、分析类（dependabot、dependency-review；dependency-review 为 PR 阻断式例外）、构建支持类（actions/checkout、dtolnay/rust-toolchain、Swatinem/rust-cache、oven-sh/setup-bun）、PDF（weasyprint／mdconv，本书未用）。构建支持类的理由与替代：checkout／toolchain／cache 为 Rust 构建必需（替代为手工 `git`／`rustup`／`sccache`，维护成本更高），setup-bun 仅用于 markdownlint 运行时（替代为固定本地二进制或 `bun x` 联网下载，前者可复现更好）。新增 action 须钉 SHA；分析类不默认阻断。
+* `markdownlint` 自 2026-12-17 起纳入 CI（只读；不得对 `en/` 或 `zh/` 运行 `--fix`；配置以根 `.markdownlint-cli2.jsonc` 为准，ADR-0121）。`en/` 只读为硬门（2026-12-19 复测 9 文件 0 issue）；默认规则面对全仓只读为告警级，**2026-12-19 复测基线为 717 issues／103 files**（含历史规则债与本轮新增文档），不得将其表述为“仅继承表格式告警”，也不得新增问题不计数。本地实跑入口：`bun run "$HOME/.bun/install/global/node_modules/markdownlint-cli2/markdownlint-cli2-bin.mjs" --config .markdownlint-cli2.jsonc`（本机 `bunx` 包装损坏，直接用 `bun run`，见 2026-12-18 复核）；联网环境可用 `bun x markdownlint-cli2@0.24.2`。
+* 第三方 action 白名单（`rules/05/rust-engineering.md` §7，ADR-0128／ADR-0133）：格式类（markdownlint-cli2）、分析类（dependabot、dependency-review、lychee、CodeQL、Scorecard；`dependency-review` 为 PR 阻断式例外，其余只产报告）、构建支持类（actions/checkout、actions/upload-artifact、dtolnay/rust-toolchain、Swatinem/rust-cache、oven-sh/setup-bun、github/codeql-action）、PDF（weasyprint／mdconv，本书未用）。构建支持类的理由与替代：checkout／toolchain／cache 为 Rust 构建必需（替代为手工 `git`／`rustup`／`sccache`，维护成本更高），setup-bun 仅用于 markdownlint 运行时（替代为固定本地二进制或 `bun x` 联网下载，前者可复现更好），upload-artifact 用于 SARIF 归档（替代为仅日志，丢失结构化告警）。新增 action 须钉 SHA；分析类不默认阻断。
 * `check repo` 不含 `_sources/` 底本哈希（CI 无底本）；本地全量用 `thorndike check all`，`sources` 含 8 底本与 35 对校本（`baseline/alt-sources.json`）；`termbase check` 已入 CI 与本地门禁。
 
 ## 运行时基线
@@ -34,7 +38,7 @@
 | `cargo doc --no-deps --locked`（`RUSTDOCFLAGS=-D warnings`） | 文档 |
 | `cargo deny check` | 依赖 advisories / bans / licenses / sources |
 | `cargo llvm-cov --locked --workspace --summary-only --fail-under-lines 90` | 行覆盖率（≥90%） |
-| `bun run "$HOME/.bun/install/global/node_modules/markdownlint-cli2/markdownlint-cli2-bin.mjs" --config .markdownlint-cli2.jsonc` | 默认规则面只读（告警基线 712/102） |
+| `bun run "$HOME/.bun/install/global/node_modules/markdownlint-cli2/markdownlint-cli2-bin.mjs" --config .markdownlint-cli2.jsonc` | 默认规则面只读（告警基线 717/103，2026-12-19） |
 | `bun run "$HOME/.bun/install/global/node_modules/markdownlint-cli2/markdownlint-cli2-bin.mjs" --config .markdownlint-cli2.jsonc --no-globs "en/**/*.md"` | en 只读硬门（9/0） |
 | `cargo run --locked --release -- termbase check` | TBX 机器载体验证（两登记册为渲染产物；CI 同跑） |
 | `cargo run --locked --release -- check repo` | 仓库门禁（不含底本哈希） |

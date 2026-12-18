@@ -1,6 +1,10 @@
 # 判定权与规则所有权（ADR-0063，2026-11-16 用户批准）
 
+> 本书适配注（ADR-0131，2026-12-19）：正文继承自 SEP-CN（HEAD `46d855e93`）。表中 `sep check …` 判官、`html/`、`yuanwen` 与 `en-patches` 属 SEP-CN 语义参照，本书按 `rules/00-book-project.md` §8 读作不适用或待建；本书判官为 `thorndike check`。上游 ADR-0127 的 B3.1 专有序列不适用；其“判官与被判对象同视图、同后处理、禁以判官等值消音”的通用原则适用于本书全部判官。
+
 **判官只读**：判定“是否合规”的工具不应同时具备写回能力；能写的工具只当修理工。这是 ADR-0062 立“en 冻结”后的延伸口径——可写的判定器等于可改的尺子。
+
+**判官须复刻写盘链（ADR-0127，2026-12-18）**：判定“派生物与源是否一致”的判官必须与被判对象的写盘链**同视图、同后处理**，否则恒报假差。B3.1 往返判官（`sep assemble roundtrip`）的固定序列：①按词条设置上游 `local.js` 宏表（`html/<slug>/local.js`）；②取补丁后的 `html/<slug>/index.html` 与 `html/<slug>/notes.html`（**不在** `en/<slug>/`）；③`convert_from_parts` 期间开特殊表 HTML 与上下标 HTML（与 `convert entry --normalize` 同）；④`normalize_markdown`（ADR-0121）；⑤链接等值只比文字、不比本地化目标（ADR-0122）。此复刻属“同视图”，不是收窄判据；除已批准的表示层外仍逐字节比，禁以“判官等值”消音。引块空行规范形：列表邻接不插空行、引块尾部不落 `>`（`yuanwen::render` 尾部 `trim_end_matches('\n')`），`en` 语料按此单形刷新（ADR-0127）。
 
 | 判定对象 | 唯一判官 | 不应承担 |
 | ---- | ---- | ---- |

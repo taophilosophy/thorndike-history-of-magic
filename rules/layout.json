@@ -71,7 +71,7 @@
    "domain": "governance",
    "role": "constitution",
    "tracked": true,
-   "desc": "项目宪法与 spec-kit 记忆（.specify/memory/constitution.md）"
+   "desc": "项目宪法、spec-kit 记忆与中文规格模板（.specify/memory/constitution.md、.specify/templates/）"
   },
   {
    "path": ".mimosa",
@@ -86,7 +86,7 @@
    "domain": "governance",
    "role": "ci",
    "tracked": true,
-   "desc": "CI 工作流（workflows/ci.yml）与 Dependabot"
+   "desc": "CI 工作流（ci.yml、codeql.yml、scorecard.yml、links.yml、format.yml）、.github/codeql、.github/lychee.toml、CODEOWNERS、PR 与 issue 模板、Dependabot"
   },
   {
    "path": ".zcode",
@@ -147,6 +147,27 @@
    "role": "guide",
    "tracked": true,
    "desc": "参与贡献指南"
+  },
+  {
+   "path": "GOVERNANCE.md",
+   "domain": "narrative",
+   "role": "governance",
+   "tracked": true,
+   "desc": "决策、角色、变更、发布与安全治理说明（ADR-0133）"
+  },
+  {
+   "path": "CODE_OF_CONDUCT.md",
+   "domain": "narrative",
+   "role": "coc",
+   "tracked": true,
+   "desc": "行为准则（复用 Taophilosophy 社区文本）"
+  },
+  {
+   "path": "CHANGELOG.md",
+   "domain": "narrative",
+   "role": "changelog",
+   "tracked": true,
+   "desc": "工程与治理变更日志（Keep a Changelog 1.1.0；SemVer 2.0.0）"
   },
   {
    "path": "SECURITY.md",

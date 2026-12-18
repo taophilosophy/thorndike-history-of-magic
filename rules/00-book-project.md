@@ -152,7 +152,7 @@ pending → cleared → ex-04_checked（源审计）→ tr-02_checked（初译�
 
 ## 8. 继承规则适配与豁免（ADR-0127，2026-12-17）
 
-8.1 规则再基线与层次：`rules/` 除本文件与 `layout.json` 外先于 2026-12-17 升级至 SEP-CN `86517e62b68b7cd89c7188f86c5111c8e82ea467`（ADR-0127），再于 2026-12-18 二次升级至 `a1c9a40ac65a0fd3d07a2ecd478a4166c179ea7b`（ADR-0128）；本文件是本书覆盖层，与继承规则冲突时以本文件为准；其余继承规则中的 SEP-CN 专有内容按本节读作对应或豁免。
+8.1 规则再基线与层次：`rules/` 除本文件与 `layout.json` 外先于 2026-12-17 升级至 SEP-CN `86517e62b68b7cd89c7188f86c5111c8e82ea467`（ADR-0127），再于 2026-12-18 二次升级至 `a1c9a40ac65a0fd3d07a2ecd478a4166c179ea7b`（ADR-0128），于 2026-12-19 三次升级至 `46d855e93083781e8c52f83de1255623381377b8`（ADR-0131）；本文件是本书覆盖层，与继承规则冲突时以本文件为准；其余继承规则中的 SEP-CN 专有内容按本节读作对应或豁免。
 
 8.2 目录与对象映射：
 
@@ -168,14 +168,31 @@ pending → cleared → ex-04_checked（源审计）→ tr-02_checked（初译�
 | `tools/*.py`、`tools/data/*.json` | **不适用**：本仓为 Rust `thorndike-core`；数据表落点待六轴工具任务 |
 | `public/`、站点 `specs/072-zola-site/`、`pyproject.toml`、`uv.lock`、`.venv/`、`package.json`、`node_modules/` | **不适用**（未携入／未建） |
 | `sep-core/`、`sep` 命令 | 本书为 `thorndike-core/`、`thorndike` 命令（同口径 JSON 信封与退出码） |
-| `checks.yml`、`rust.yml` 等工作流（`rules/05/ci-workflows.md` 旧表） | 本书为 `.github/workflows/ci.yml` + `.github/dependabot.yml`（`rules/05/ci-workflows.md` 已重写） |
+| `public/`、站点 `specs/072-zola-site/`、`rules/05/site.md` | **不适用**：本书无站点构建链（GitBook 静态骨架） |
+| `tools/`、`tools/**/*.py` | **不适用**：本书无 `tools/`；本地草稿在 `script/`（不入库）；新增 Python 工具一律不允许 |
+| `rules/11`（ex-01–ex-05 源侧工序） | **不适用**：本书无 `html/` 与转换链；源侧规范见本文件 §2 与 `specs/001-critical-en-base-text/` |
+| `rules/standards.json` 落点中的 SEP-CN 路径与工具 | 标准号、版本与状态适用；落点按映射读作本书对应或待建 |
+| 继承 ADR 0001–0126 | 继承同号；SEP-CN 0127 及以后不按原号继承（见 §9.2） |
+| `checks.yml`、`rust.yml` 等工作流（`rules/05/ci-workflows.md` 旧表） | 本书为 `.github/workflows/ci.yml` 及安全/质量工作流（`codeql.yml`、`scorecard.yml`、`links.yml`、`format.yml`）＋`.github/dependabot.yml`（`rules/05/ci-workflows.md` 已重写） |
 
-8.3 命令映射与豁免：继承规则中 `sep check <项>` 的命令面，本书已实现者读作 `thorndike check <项>`（`sources`、`summary`、`quotes`、`doc-size`、`junk`、`pages`、`transcription`、`all`、`repo`）；`sep termbase …` 读作 `thorndike termbase check|render`（继承的 `check --kind terms|persons` 读作一次校验两库，本书不提供分库开关）；其余 `sep` 子命令（`golden`、`clean`、`fetch`、`assemble`、`campaign`、`sync`、`progress`、`task`、`check` 中未实现项等）**本书不适用／待建**，相关规划条文仅作语义参照，不构成已实现承诺。
+8.3 命令映射与豁免：继承规则中 `sep check <项>` 的命令面，本书已实现者读作 `thorndike check <项>`（`sources`、`summary`、`quotes`、`doc-size`、`junk`、`pages`、`transcription`、`all`、`repo`）；`sep termbase …` 读作 `thorndike termbase check|render`（继承的 `check --kind terms|persons` 读作一次校验两库，本书不提供分库开关）；其余 `sep` 子命令（`golden`、`clean`、`fetch`、`assemble`、`campaign`、`sync`、`progress`、`task`、`check` 中未实现项等）**本书不适用／待建**，相关规划条文仅作语义参照，不构成已实现承诺。六轴与学术／格式类检查器（`style`、`terms`、`academic`、`pairs`、`prose`、`math-zh`、`en-lint`、`stages`、`taskfile`、`layout`、`doc-shape` 等）属待移植／待建，路线见 ADR-0132；`sep assembly` 等 `html/` 转换链命令不适用。
 
-8.4 规则地图引用：`rules/README.md` 与继承规则指向 `specs/NNN-*` 的链接，除本仓实际存在的 `specs/000-book-project-bootstrap`、`specs/001-critical-en-base-text`、`specs/060-six-axis-quality-gates` 外，均属 SEP-CN 原项目规格，本仓未携入，不构成活引用。
+8.4 规则地图引用：`rules/README.md` 与继承规则指向 `specs/NNN-*` 的链接，除本仓实际存在的 `specs/000-book-project-bootstrap`、`specs/001-critical-en-base-text`、`specs/060-six-axis-quality-gates` 外，均属 SEP-CN 原项目规格，本仓未携入，不构成活引用。本仓规格索引见 `specs/README.md`；继承规则引用的 SEP-CN 规格号为 001–080，本书新建规格编号宜用 ≥081 或经 ADR 另定，避免与继承引用混淆。
 
 8.5 机器可读规则表：`rules/pipeline.json`、`rules/naming.json`、`rules/axioms.json`、`rules/standards.json` 为继承参照（文件内 `book_project_note` 已注明）；标准以 `standards.json` 引用，状态机以本文件 §5.2 为准。`pipeline.json` 中 rv-03–rv-08 的 `gate_owner=true`／六器 `level=hard` 是 SEP-CN T1 的参照值，不表示本书已启用六轴硬门（本书见 `specs/060-six-axis-quality-gates/trial.md` §5）。`rules/layout.json` 为本书版（`thorndike check junk` 唯一白名单源）；`rules/01` 的根级表以该文件为准。
 
 8.6 校验单一源：新增根级条目先登记 `rules/layout.json` 并走 ADR；`thorndike check junk` 直接读取之。任务记录协议见 `tasks/README.md`。
 
-8.7 试金石与六轴：本仓六轴判据表与试金石制度复刻自 SEP-CN `specs/060-six-axis-quality-gates/`（2026-12-17）；本书不沿用 SEP-CN 试金石条目，试金石名单待中文翻译恢复后自制。
+8.7 试金石与六轴：本仓六轴判据表与试金石制度复刻自 SEP-CN `specs/060-six-axis-quality-gates/`（2026-12-17，2026-12-19 同步上游 T1 修订）；本书不沿用 SEP-CN 试金石条目，试金石名单待中文翻译恢复后自制。六轴工具路线为移植 SEP-CN 的 Rust 实现（ADR-0132），当前未实施。
+
+## 9 再基线与适配纪律（ADR-0131，2026-12-19）
+
+9.1 **基线历史**：继承规则历经三次再基线——首轮 2026-12-17 → SEP-CN `86517e6`（ADR-0127）；二次 2026-12-18 → `a1c9a40ac`（ADR-0128）；三次 2026-12-19 → `46d855e93`（ADR-0131）。每次再基线须记录上游提交号、同步文件清单、保留的本书覆盖文件与合并口径。
+
+9.2 **ADR 编号分界**：`rules/adr/0001`–`0126` 为继承 SEP-CN 的同号 ADR；`0127` 起为本书自有 ADR，不得与上游同号文件混用。SEP-CN 自 `0127` 起新增的 ADR（如上游 `0127-B3.1判官复刻写盘链与引块空行规范形`）不按原号继承；若其内容与本书相关，须先做适配审查，再以本书新号登记并注明“承 SEP-CN ADR-xxxx”，否则仅在规则映射中作语义参照。
+
+9.3 **适配注**：凡继承规则含 SEP-CN 专有路径、命令、工具或规格链接者，应在文件顶部保留“本书适配注”块（格式见 `rules/05/judgment-rights.md` 顶部），指向本节与 §8。适配注不替代正文，也不改变正文含义；冲突时以本文件为准。
+
+9.4 **再基线流程**：①读 SEP-CN 相对上次基线的 `git log`／`git diff`（仅 `rules/`、`.specify/`、`.github/` 等规范面）；②逐文件分类为“直同步／合并（保留本书覆盖）／不适用／需新 ADR”；③合并后复跑 `thorndike check repo`、`thorndike termbase check`、markdownlint 只读与 `cargo test --locked`；④在 `rules/adr/` 新增 ADR 记录基线 commit、文件清单、未继承项与回退点；⑤回退以整批 `git revert` 为准。
+
+9.5 **规则修订**：新增或修改 `rules/` 须走 ADR（只追加，取代链完整）；修改宪法须在提交信息注明“修订宪法 vX.Y”；`rules/layout.json` 根级条目新增须同步 `rules/01` 根级表与 `thorndike check junk`；`specs/` 新规格按 §8.4 编号。
