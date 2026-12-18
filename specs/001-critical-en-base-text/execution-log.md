@@ -72,3 +72,13 @@
 * **对账结果**：43 行；`copy_id` 唯一 43；`sha256` 唯一 43；分卷 7／8／4／4／4／6／6／4；43 个路径全部存在；`thorndike check sources` 返回 `checked=8`、`verified=8`、`alt_files=35`、`alt_checked=35`、`total=43`；`pdf_pages_verified=false`（`pdf_pages` 字段只作登记，实际页树由 2026-12-16 外部审计另核）。
 * **证据**：`results/copy-registry.json` SHA-256＝`aea189ffb657abec0e6a5402a3a990b362b2b2879e1830852f6c1b0a2d2ed6c8`；核验记录 `results/2026-12-18-a4-check.txt`。
 * **边界**：本补遗未读页图、未 OCR、未改 `en/`、`zh/`、`baseline/transcription/`；3 页试金石仍待批准，阶段 1 未整段完成。
+
+## 2026-12-18（阶段 1 三页试金石：完成）
+
+* **刷新**：HEAD `3d72e4b2aed2abaa6b1d291441d4da945139074c`；`check repo` 与 `check sources` 均 exit 0（43 本口径）。
+* **试金石**：卷 I `vol1_1929_dli` 扫描页 58（印刷页 12；边注两条、双栏脚注 1–6）；卷 III `vol3_ignca_38120` 扫描页 34（印刷页 5；低清、单栏脚注原书编号 7）；卷 VIII `vol8_ignca_38125` 扫描页 16（印刷页 5；低清、双栏脚注原书编号 3–6）。页图由 PyMuPDF 渲染为 PNG（非 OCR），文字由当前会话模型直读转写。
+* **产物**：`_sources/critical/ocr/{vol1_1929_dli,vol3_ignca_38120,vol8_ignca_38125}/` 下 `pages.md`、`pages.jsonl`、`layout.jsonl`（不入 Git）；报告 `results/2026-12-18-trial-stones.md`（SHA-256 `4614357c58cf8940b1a1c46b13a4e3209cd7386dc68f8f914484549b1008d359`）。
+* **机检**：临时根 `cargo run --locked --release -- --root state/trial-root check transcription` → `ok`；三页预览 markdownlint → 0 issue。
+* **发现**：① 卷 III／VIII 页眉为两段式（左题名、右页码），现行 `running_head` 三段 schema 不能表达，暂记 null 并在 notes 写明；建议后续扩展 schema 并补单测（不阻塞）。② 卷 III／VIII 脚注按章连续编号，页 5 原书编号为 7／3–6，项目键采用 `fn5-7`、`fn5-3`…`fn5-6`，保留原编号。③ 三页均存在跨页断句/断词（卷 III 页末 `hu-`），已按原样记录。
+* **未做**：未写 `en/`、`zh/`、`baseline/transcription/`；未改动 A4 `copy-registry.json`；未调用本地 OCR/LLM；未改 SEP-CN。
+* **下一步**：B 组按 `plan.md` 顺序自卷 VI 起逐本全页转写；低清不可辨页与 `unresolved` 异文停并请示。
