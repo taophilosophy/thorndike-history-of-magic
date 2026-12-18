@@ -83,10 +83,10 @@
 * **未做**：未写 `en/`、`zh/`、`baseline/transcription/`；未改动 A4 `copy-registry.json`；未调用本地 OCR/LLM；未改 SEP-CN。
 * **下一步**：B 组按 `plan.md` 顺序自卷 VI 起逐本全页转写；低清不可辨页与 `unresolved` 异文停并请示。
 
-## 2026-12-18（B6 首批：卷 VI 底本扫描页 1–10）
+## 2026-12-18（B6 首批：卷 VI 底本扫描页 1–12）
 
-* **对象**：`vol6_arlima`（796 PDF 页；SHA-256 `eee87…`）；完成扫描页 1–10 的页图直读、页级台账与版式台账（`_sources/critical/ocr/vol6_arlima/`，不入 Git）。
-* **内容**：页 1–6、8 为封面/藏书票/空白叶（`blank`）；页 7 丛书页、页 9 书名页、页 10 版权页（`ok`，无印刷页码，按 `scan.N` 记账）。页 11–12（CONTENTS）留待下一批。
-* **工程**：`transcription.rs` 扩展支持 `blank` 状态、可选段 `running_head`（两段式页眉）与 `<!-- scan.N -->` 页锚；`cargo test --locked` 103 单元＋6 CLI 集成全过；临时根 `check transcription` exit 0。
+* **对象**：`vol6_arlima`（796 PDF 页；SHA-256 `eee87…`）；完成扫描页 1–12 的页图直读、页级台账与版式台账（`_sources/critical/ocr/vol6_arlima/`，不入 Git）。
+* **内容**：页 1–6、8 为封面/藏书票/空白叶（`blank`）；页 7 丛书页（i）、页 8 空白（ii）、页 9 书名页（iii）、页 10 版权页（iv）、页 11 CONTENTS（v）、页 12 CONTENTS 续页（vi）。页 7–10 原书未印页号，i–iv 按前置页序列推定；页 11–12 页眉直接可见 v/vi。
+* **工程**：`transcription.rs` 扩展支持 `blank` 状态、可选段 `running_head`（两段式页眉）与 `<!-- scan.N -->` 页锚，并修正标记前缀捕获；`cargo test --locked` 103 单元＋6 CLI 集成全过；临时根 `check transcription` exit 0。
 * **证据**：`results/2026-12-18-b6-progress.md`；未改 `copy-registry.json`；未写 `en/`、`zh/`、`baseline/transcription/`。
-* **下一步**：续读卷 VI 目录页并推进前置页与正文；之后按序处理卷 VI 其余 5 个对校本。
+* **下一步**：续读卷 VI 目录页（页 13/vii 起）与缩写页，推进前置页；之后按序处理卷 VI 正文与其余 5 个对校本。
