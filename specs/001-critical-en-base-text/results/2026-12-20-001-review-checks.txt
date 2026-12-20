@@ -123,3 +123,27 @@ exit=0
 Linting: 15 files
 Summary: 0 issues in 0 files
 exit=0
+== 第三轮复核（全部批准记录与标准补登；2026-12-20）
+HEAD: d44b47192650328168c00669483bafbf2d5d6f03
+-- thorndike check repo --
+ok
+exit=0
+-- thorndike --json check doc-size --
+    "files": 283,
+    "issues": 0
+-- sep --json check standards --
+  "ok": true,
+    "passed": 4,
+    "failed": 0,
+        "ok": true,
+        "ok": true,
+        "ok": true,
+        "ok": true,
+-- sep check standards-table --check --json --
+  "ok": true,
+    "matches": true,
+    "cited": 98
+-- markdownlint read-only (6 files) --
+Linting: 15 files
+Summary: 0 issues in 0 files
+exit=0

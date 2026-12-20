@@ -1,7 +1,7 @@
 # 001 — 多版本直读转写、逐段校勘与 `en/` 学术底本建立
 
 * 编号：`specs/001-critical-en-base-text`；立项日期：2026-12-16；**rev 2 重写：2026-12-18**；2026-12-19 文本同步（ADR-0131／0132）；**rev 3 全量复核补遗修订：2026-12-20（不执行任务）**
-* **状态**：rev 3（2026-12-20 全量复核补遗修订；同步宪法 v1.1.1、规则四次再基线 ADR-0134 与 ADR-0135／0136；不执行任务，节点计数与执行状态不变）；执行进度仍为：已完成 A1–A6、A5 试金石与 B6 首批（卷 VI 扫描页 1–12）；B 组进行中；A7、C 组起待批准
+* **状态**：rev 3（2026-12-20 全量复核补遗修订；同步宪法 v1.1.1、规则四次再基线 ADR-0134 与 ADR-0135／0136；不执行任务，节点计数与执行状态不变）；执行进度仍为：已完成 A1–A6、A5 试金石与 B6 首批（卷 VI 扫描页 1–12）；B 组进行中；A7、C 组起原待批准，**2026-12-20 经用户全部批准（D-12）转为“已批准（待执行）”**（含 C0、E0 补遗；ADR-0137 补登 001 参照标准）
 * 承办：主会话（`rules/06-governance.md` ADR-0034 主代理单干；不派子代理）
 * 上位：`.specify/memory/constitution.md`（v1.1.1）、`rules/00-book-project.md`（本书覆盖层）、`rules/01`、`04`、`05/rust-engineering.md`、`06`、`07`、`08`、`09`、`10`、`11`、`baseline/sources.json`、`baseline/alt-sources.json`、ADR-0130、ADR-0131、ADR-0132、ADR-0134、ADR-0135、ADR-0136；关联 `specs/081-sep-cn-full-reuse-and-flow-rehearsal/`
 * 文件关系：`ren-wu-shu-001.md` 为任务正文与操作规则；本文件管方向、需求、标准基线与验收定义；`plan.md` 管阶段顺序与回退；`tasks.md` 为任务勾选摘要；`execution-log.md` 为只追加执行记录。冲突时以本文件任务定义与 `rules/00-book-project.md` 为准；规则冲突时以覆盖层与 ADR 为准
@@ -40,6 +40,7 @@
 | D-09 | 2026-12-18 | `en/` 页数注释 | 保留 `<!-- p.N -->`／`<!-- p.xii -->`／`<!-- scan.N -->` 页锚；以文字基准本印刷页为准 | 有效 |
 | D-10 | 2026-12-18 | 更多 PDF | 先出候选清单；下载、借阅、登记须逐项批准 | 有效；A6 已完成，A7 待批准 |
 | D-11 | 2026-12-20 | 001 任务书复核 | 全量复核、补遗并修订 001 任务书四件套（rev 3），不执行任何 001 任务；补遗任务 C0、E0；同步宪法 v1.1.1、四次再基线与 ADR-0134–0136 | 有效 |
+| D-12 | 2026-12-20 | 待批事项与标准补登 | 用户“全部批准继续”：批准 A7 候选取用、B 组其余批次、C0、C1–C8、D1–D10、E0、E1–E9、F1–F5 推进（状态转“已批准（待执行）”），并批准将 001 参照标准补入 `rules/standards.json`（ADR-0137）；批准不等于完成，仍按任务书逐项执行与验收 | 有效 |
 
 ### 0.3 目标
 
@@ -230,7 +231,7 @@
 | 翻译评估 | ISO 5060:2024；ISO 17100:2015 | 笔译服务与评估 | 仅在后续翻译阶段适用 | 不适用（本阶段转写／校勘） |
 | OCR 质量 | 检索未发现直接适用的历史印刷品英文 OCR 准确率 ISO/GB 标准；ISO/IEC 30116 为 OCR-B 字符印刷质量，不适用 | — | 以 100% 会话直读、逐页／逐段复核与独立复算保证质量 | 无直接适用；留筛查结论 |
 
-> 登记核对注（rev 3，2026-12-20）：本表所列 ISO/IEC 10646、Unicode UAX #15、ISO/IEC 14651／UTS #10、MLA Guidelines、CY/T 158-2017、CY/T 124-2015 与 ISO 639 系列尚未收录于 `rules/standards.json`（标准登记唯一事实源），此处仅作任务内参照、不得作为合规声明；其余已登记条目与登记册一致（抽查）。补登记须按 `rules/` 修订程序另办（见 `results/2026-12-20-001-full-review.md` F-15）。
+> 登记核对注（rev 3，2026-12-20；第三轮补登）：本表所列 ISO/IEC 10646、Unicode UAX #15、ISO/IEC 14651／UTS #10、MLA Guidelines、CY/T 158-2017、CY/T 124-2015 与 ISO 639 系列已由 **ADR-0137** 补登至 `rules/standards.json`（C93–C100）；其中 UAX #15（Unicode 18.0.0，Revision 58，2026-08-12）与 UTS #10（Unicode 18.0.0，Revision 55，2026-08-31）已联网核到现行版本，其余（C93、C95、C97、C98、C99、C100）因官方页不可达／检索未得标“待核／未核”，不得作为合规声明。本表仍为任务内参照。见 `results/2026-12-20-001-full-review.md` F-15 与 `rules/adr/0137-001参照标准补登与标准表同步.md`。
 
 **机检与工具**：TEI XML 良构／一致性与 JSONL 投影守恒校验由 Rust 实现并纳入 `thorndike check`（新增检查器须另立任务并遵守零信任；不得以机检全绿替代人审）。差异人工／会话判断记录须可复核。
 
@@ -243,7 +244,7 @@
    * `bunx markdownlint-cli2 --config .markdownlint-cli2.jsonc --no-globs "en/**/*.md"` 只读通过（不得 `--fix` 改写 `en/`）；
    * `cargo run --locked --release -- check repo`（`summary`／`quotes`／`doc-size`／`junk`／`pages`／`transcription`）；
    * 自定义只读统计：页数守恒、页锚与台账一致、段落覆盖率、TEI↔JSONL 计数守恒、未裁定标记为 0；统计工具以 Rust 实现在 `thorndike-core`（另行立任务），输出入 `specs/001-critical-en-base-text/results/`。
-5. 本轮 rev 3（2026-12-20 复核补遗修订）不改 `en/`、`zh/`、`baseline/transcription/` 已有台账；既有卷 I 试点 11 页（`en/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/01_Introduction.md` 与 `baseline/transcription/vol1/`）与骨架文件的归并单列为补遗任务 **E0**，在正式批次中按新基准流程核对或重做／替换（须批准）。
+5. 本轮 rev 3（2026-12-20 复核补遗修订）不改 `en/`、`zh/`、`baseline/transcription/` 已有台账；既有卷 I 试点 11 页（`en/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/01_Introduction.md` 与 `baseline/transcription/vol1/`）与骨架文件的归并单列为补遗任务 **E0**，2026-12-20 经用户批准（D-12，待执行），在正式批次中按新基准流程核对或重做／替换并留证。
 
 ## 5 Lean 4 形式化证明
 
@@ -294,4 +295,4 @@
 | rev 1 | 2026-12-16 | 立项与 Lean 证明 | `execution-log.md` 2026-12-17 条 |
 | rev 2 | 2026-12-18 | 初版初印基准（ADR-0130）、逐段比较、TEI P5＋JSONL、标准矩阵、页锚、A6／A7 | `execution-log.md` 2026-12-18 条 |
 | rev 2 文本同步 | 2026-12-19 | 规则三次再基线（ADR-0131／0132）引用同步 | `execution-log.md` 2026-12-19 条 |
-| rev 3 | 2026-12-20 | 全量复核补遗（不执行）：同步宪法 v1.1.1 与四次再基线 ADR-0134–0136；补基准钉（2026-12-20）；修正任务书 R-01–R-14→R-01–R-15；新增补遗任务 C0（TEI 工具链）与 E0（000 试点归并）；补台账口径衔接、脚注键口径与边界声明；第二轮复核补标准登记缺口注（F-15）与 A1 状态（F-16） | `results/2026-12-20-001-full-review.md`、`execution-log.md` 2026-12-20 条 |
+| rev 3 | 2026-12-20 | 全量复核补遗（不执行）：同步宪法 v1.1.1 与四次再基线 ADR-0134–0136；补基准钉（2026-12-20）；修正任务书 R-01–R-14→R-01–R-15；新增补遗任务 C0（TEI 工具链）与 E0（000 试点归并）；补台账口径衔接、脚注键口径与边界声明；第二轮复核补标准登记缺口注（F-15）与 A1 状态（F-16）；第三轮记录用户 D-12 全部批准（待批任务转“已批准（待执行）”）与 ADR-0137 标准补登 C93–C100 | `results/2026-12-20-001-full-review.md`、`execution-log.md` 2026-12-20 条 |

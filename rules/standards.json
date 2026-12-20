@@ -1,7 +1,7 @@
 {
  "schema": "sep-cn-standards/2",
- "book_project_note": "继承自 SEP-CN（ADR-0127；ADR-0131 三次再基线、ADR-0133 联网复核 2026-12-19）；标准登记与版本钉适用本书，落点中的 SEP-CN 工具名按 rules/00-book-project.md 适配表读作 thorndike／待建或豁免。",
- "date": "2026-12-19",
+ "book_project_note": "继承自 SEP-CN（ADR-0127；ADR-0131 三次再基线、ADR-0133 联网复核 2026-12-19；ADR-0137 2026-12-20 补登 001 参照标准 C93–C100 并同步 README 表）；标准登记与版本钉适用本书，落点中的 SEP-CN 工具名按 rules/00-book-project.md 适配表读作 thorndike／待建或豁免。",
+ "date": "2026-12-20",
  "note": "双层登记：cited＝引用事实（标准号/版本状态/落点/来源/检索日）；adopted＝采纳三元组（承接规则与工具）；deviations＝合法偏离；not_adopted＝明确不采纳。README 标准表由 sep check standards-table --write 从 cited 生成（标记区间）。V5 校验 rules 正文引用可解析。2026-12-03 起增‘软件工程’‘供应链安全’两类，当前映射 cited 层（候选），adopted 待 T070 条款落地。",
  "categories": {
   "翻译质量": [
@@ -745,7 +745,8 @@
    "id": "C54",
    "std": "GB/T 7408.1-2023",
    "std_key": [
-    "GB/T 7408.1"
+    "GB/T 7408.1",
+    "GB/T 7408-2005"
    ],
    "title": "日期和时间 表示法（IDT 采 ISO 8601-1）",
    "status": "现行（2023-12-28 发布，2024-04-01 实施；全部代替 GB/T 7408-2005；IDT 采 ISO 8601-1:2019）",
@@ -1251,6 +1252,112 @@
    "owner": "rules/09-process-standard.md",
    "source": "iso.org/standard/81291.html",
    "checked": "2026-12-03"
+  },
+  {
+   "id": "C93",
+   "std": "ISO/IEC 10646:2020",
+   "std_key": [
+    "ISO/IEC 10646"
+   ],
+   "title": "信息技术——通用多八位编码字符集（UCS）",
+   "status": "待核（2026-12-20 ISO 官方页不可达 403；001 任务书引 2020 版，待复检）",
+   "domain": "字符编码与归一化",
+   "owner": "specs/001-critical-en-base-text/spec.md",
+   "source": "001 任务书 rev 2 §3.5；iso.org 2026-12-20 访问 403",
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "C94",
+   "std": "Unicode UAX #15（Unicode 18.0.0）",
+   "std_key": [
+    "Unicode UAX #15",
+    "UAX #15"
+   ],
+   "title": "Unicode Normalization Forms",
+   "status": "现行（Unicode 18.0.0，Revision 58，2026-08-12）",
+   "domain": "字符编码与归一化",
+   "owner": "specs/001-critical-en-base-text/spec.md",
+   "source": "unicode.org/reports/tr15/",
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "C95",
+   "std": "ISO/IEC 14651:2025",
+   "std_key": [
+    "ISO/IEC 14651"
+   ],
+   "title": "International string ordering and comparison — Method for comparing character strings and description of the common template tailorable ordering",
+   "status": "待核（2026-12-20 ISO 官方页不可达 403；001 任务书引 2025 版，待复检）",
+   "domain": "字符串排序",
+   "owner": "specs/001-critical-en-base-text/spec.md",
+   "source": "001 任务书 rev 2 §3.5；iso.org 2026-12-20 访问 403",
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "C96",
+   "std": "Unicode UTS #10（Unicode 18.0.0）",
+   "std_key": [
+    "Unicode UTS #10",
+    "UTS #10"
+   ],
+   "title": "Unicode Collation Algorithm",
+   "status": "现行（Unicode 18.0.0，Revision 55，2026-08-31）",
+   "domain": "字符串排序",
+   "owner": "specs/001-critical-en-base-text/spec.md",
+   "source": "unicode.org/reports/tr10/",
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "C97",
+   "std": "MLA Guidelines for Editors of Scholarly Editions",
+   "std_key": [
+    "MLA Guidelines for Editors of Scholarly Editions"
+   ],
+   "title": "Guidelines for Editors of Scholarly Editions",
+   "status": "未核（2026-12-20 官方页未达；学术规范参考，非 ISO/GB）",
+   "domain": "学术编辑",
+   "owner": "specs/001-critical-en-base-text/spec.md",
+   "source": "001 任务书 rev 2 §3.5；mla.org 2026-12-20 未达",
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "C98",
+   "std": "CY/T 158-2017",
+   "std_key": [
+    "CY/T 158"
+   ],
+   "title": "标准名称待核（001 任务书引为数字出版审校 §5.5.3）",
+   "status": "待核（2026-12-20 全国标准信息平台检索未得；001 任务书列为参照）",
+   "domain": "数字出版审校",
+   "owner": "specs/001-critical-en-base-text/spec.md",
+   "source": "001 任务书 rev 2 §3.5；std.samr.gov.cn 2026-12-20 检索未得",
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "C99",
+   "std": "CY/T 124-2015",
+   "std_key": [
+    "CY/T 124"
+   ],
+   "title": "标准名称待核（001 任务书引为古籍整理 §5.1–§5.3）",
+   "status": "待核（2026-12-20 全国标准信息平台检索未得；001 任务书列为参照）",
+   "domain": "古籍整理",
+   "owner": "specs/001-critical-en-base-text/spec.md",
+   "source": "001 任务书 rev 2 §3.5；std.samr.gov.cn 2026-12-20 检索未得",
+   "checked": "2026-12-20"
+  },
+  {
+   "id": "C100",
+   "std": "ISO 639 系列",
+   "std_key": [
+    "ISO 639"
+   ],
+   "title": "语言名称表示代码（多分册）",
+   "status": "待核（2026-12-20 ISO 官方页不可达 403；各分册状态待复检）",
+   "domain": "语言与文字代码",
+   "owner": "specs/001-critical-en-base-text/spec.md",
+   "source": "001 任务书 rev 2 §3.5；iso.org 2026-12-20 访问 403",
+   "checked": "2026-12-20"
   }
  ],
  "adopted": [

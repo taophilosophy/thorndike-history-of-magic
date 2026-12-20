@@ -139,3 +139,13 @@
 * **修订后哈希（写入时）**：`spec.md` `1bc04f07a0ae86bd7dfa0455b45617482735ecf4fd6c253218ea74932d576bd7`（297 行／39,739 B）；`ren-wu-shu-001.md` `e74beffc570e6745e627499e4bb03d0fec770add4723b0662abd634c666c45e3`（233 行／26,731 B）；`plan.md` 未改（`eebd048e…`）；`tasks.md` `b71c1222dcab6b990613aca69e59fd87a5cc7d4f3cc589f0d4d565a10a04a3c2`（70 行／7,387 B）。上条 2026-12-20（第一轮）所记哈希为第一轮写入时值，保留不改。
 * **机检**：`doc-size` 282 文件 0 issue；`check repo` ok（exit 0）；markdownlint 只读（五件套＋复核记录）0 issue；见 `results/2026-12-20-001-review-checks.txt` 第二轮追加输出。
 * **未执行**：未读页图、未转写、未写 `en/`／`zh/`／`baseline/transcription/`／`_sources/`；未改 `copy-registry.json`、`sep-core/`、`baseline/termbase/`、`tools/data/`；未推进任务状态；未调用本地 OCR／LLM；未改 SEP-CN。
+
+## 2026-12-20（第三轮：全部批准记录、标准补登与复核；不执行任务）
+
+* **触发**：用户“全部批准继续，复核，补遗”。
+* **D-12 全部批准（仅记状态）**：`spec.md` §0.2 增 D-12；`ren-wu-shu-001.md`、`plan.md`、`tasks.md` 将 A7、B 组其余、C0／C1–C8、D1–D10、E0／E1–E9、F1–F5 由“待批准／待裁”转“已批准（待执行）”；执行状态与节点完成数不变，未执行任何 001 任务。
+* **ADR-0137（标准补登与清表）**：`rules/standards.json` `cited` 90→98，新增 C93–C100（新增项除 UAX #15／UTS #10 经 unicode.org 核到 Unicode 18.0.0 外均如实标“待核／未核”）；`rules/README.md` 标准表经 `sep check standards-table --write` 重生成（`matches: true`，98 条）；C54 `std_key` 补 `GB/T 7408-2005` 修 V5 残项；`rules/adr/README.md` 增 0137 行；`spec.md` §3.5 登记核对注更新。
+* **复核发现**：F-17（标准表不同步＋V5 残项）已修；F-15 已补登（余项待核）；R-22 记入 `results/2026-12-20-001-full-review.md` §10。
+* **修订后文档哈希（写入时）**：`spec.md` `4e709d68…`（298 行／40,674 B）；`ren-wu-shu-001.md` `492a1da9…`（233 行／27,293 B）；`plan.md` `a2f8d7df…`（65 行／10,458 B）；`tasks.md` `248fb118…`（70 行／7,832 B）；`execution-log.md` 随本追加更新。前两轮哈希为各轮写入时值，保留不改。
+* **机检**：`thorndike check repo` → `ok`；`sep check standards` → 4/4 通过；`sep check standards-table --check` → `matches: true`（98）；markdownlint 只读 0 issue；输出见 `results/2026-12-20-001-review-checks.txt` 第三轮追加段。
+* **仍未执行**：未读页图、未转写、未写 `en/`／`zh/`／`baseline/transcription/`／`_sources/`；未改 `copy-registry.json`、`sep-core/`、`baseline/termbase/`、`tools/data/`；未推进任务状态；未调用本地 OCR／LLM；未改 SEP-CN。A7、B 其余、C0／C1–C8、D、E0／E1–E9、F 已批准但待执行。

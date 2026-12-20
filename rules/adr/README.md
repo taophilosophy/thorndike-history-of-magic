@@ -168,6 +168,7 @@
 | [0134](0134-四次再基线与sep-core全量独立复用.md) | 四次再基线至 SEP-CN `9c61660f9`；`sep-core/` 161 文件全量独立副本（二 crate 工具链、`Cargo.toml`／`deny.toml`／layout／rules 映射）；001 跳过 | accepted |
 | [0135](0135-术语人名库快照与termbase引擎复刻.md) | 术语／人名库整本快照（`sep-cn` 剖面保留；10,030／4,935 条）、termbase 引擎与流程复刻、指纹口径（承 SEP-CN ADR-0129）、两登记册引号豁免、I 组后续另计 | accepted |
 | [0136](0136-流程规格复刻与技能迁移及CI门禁适配.md) | 7 份 SEP-CN 流程规格核心文本按原号复刻（适配注）；11 技能迁 `.specify/skills/`；CI termbase 六项与覆盖率分 crate 口径 | accepted |
+| [0137](0137-001参照标准补登与标准表同步.md) | 补登 001 参照标准 C93–C100（待核项如实标注）；README 标准表以 `standards-table --write` 同步（98 条）；修 V5 残项（C54 增前身号） | accepted |
 
 ## 编号分界与上游 ADR 处置（ADR-0131，2026-12-19）
 
