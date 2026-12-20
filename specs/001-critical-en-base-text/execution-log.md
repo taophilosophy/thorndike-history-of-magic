@@ -120,3 +120,14 @@
 * **规则同步**：`rules/` 三次再基线至 SEP-CN `46d855e93083781e8c52f83de1255623381377b8`（ADR-0131）；宪法 v1.1.0（TBX 唯一机器源、八卷初版初印文字基准）；`specs/060` 同步上游 T1 修订与六轴移植路线（ADR-0132）；新增 `specs/README.md`、`.specify/templates/` 中文模板、`rules/adr/0131`–`0133`。
 * **001 文本同步**：`spec.md` 增 2026-12-19 文本同步注、上位加入 ADR-0131／0132、基准钉明示为 2026-12-18 历史 pin 并引用 `rules/00-book-project.md` §9.4、§7 增第 5 条；`ren-wu-shu-001.md` 更新上位与依据（ADR-0131／0132）；`plan.md`、`tasks.md` 加同步注；本日志只追加。
 * **未执行**：未开展 A7、B 组后续、C–F 组任务；未写 `en/`、`zh/`、`baseline/transcription/` 既有台账；未改 `results/copy-registry.json`；未调用本地 OCR／LLM；未改 SEP-CN。
+
+## 2026-12-20（001 全量复核补遗修订；不执行任务）
+
+* **用户指令（2026-12-20）**：“全量复核补遗修订001任务书，但不执行”。按 `rules/08-intent-first.md` §1 记为 D-11（`spec.md` §0.2）；复核对象为 001 五件套与既有证据（只读）。
+* **复核基准（2026-12-20）**：本仓 HEAD `f77a9e6795975dc9a6064d3698105c358d7bebd7`（提交 `f77a9e6`）；宪法 v1.1.1（ADR-0135）；规则四次再基线至 SEP-CN `9c61660f9`（ADR-0134）与 ADR-0135／0136、`specs/081`；`baseline/sources.json` `9feb7d84…`、`baseline/alt-sources.json` `ee672b91…`（均与 2026-12-18 同）；`rules/00-book-project.md` `125b2ab7…`；`.markdownlint-cli2.jsonc` `07ce45c2…`；`Cargo.lock` `43ce572d…`；`results/copy-registry.json` `aea189ff…`（未变）。
+* **实测状态（只读）**：43 副本（7/8/4/4/4/6/6/4）共 36,525 PDF 页；`_sources/critical/ocr/vol6_arlima/{pages,layout}.jsonl` 各 12 行（扫描页 1–12，ok=5、blank=7）；A5 三页中间产物三目录各 1 行；`baseline/transcription/vol1/{pages,layout}.jsonl` 各 11 行；`en/Volume_I.../01_Introduction.md` 115 行；复核前工作树自 `f77a9e6` 起无改动。
+* **复核发现（F-01…F-14）与修订**：详见 `results/2026-12-20-001-full-review.md`。要点：宪法版本 v1.1.0→v1.1.1（`spec.md`／任务书）；补 ADR-0134–0136 与 081 引用；补 2026-12-20 基准钉；修正任务书 B 组 `R-01–R-14`→`R-01–R-15` 并增脚注键第 6 条（A5 发现落文）；`spec.md` §2.1 增编号说明、§2.2 增与 `rules/00` §2.5 台账衔接；新增补遗任务 **C0**（TEI P5／JSONL 工具链与 ≥3 段试金石）与 **E0**（000 阶段卷 I 试点 11 页归并）；补双 crate 边界（新增工具只落 `thorndike-core/`、不改 `sep-core/`、`baseline/termbase/`、`tools/data/`）；更新交付顺序与 B 组现状；`tasks.md` 注明历史 50 节点／现行 52 节点口径；`baseline/README.md` 旧 `thorndike termbase check` 示例改为 `sep termbase` 命令。
+* **修订后文档哈希（写入时）**：`spec.md` `ac5cb2fdf99b2876e6540d1aed83f99c627a6c3d125c627332490f8f6634735a`（295 行／39,195 B）；`ren-wu-shu-001.md` `c0437c8d99f42e53fe2296ff7b78d7e6ee85d32010db3303c457075a6f3e3368`（233 行／26,472 B）；`plan.md` `eebd048e5a546b405a9d844d1aa35e7facff86e859cfb0e1bb97fdaef06a5160`（65 行／10,267 B）；`tasks.md` `510f42d319207b4df63e6dbe2ebc6f53fb465b8516c986795572ad2db0d1209f`（70 行／7,236 B）；`execution-log.md` 随本追加更新。
+* **机检**：`thorndike check doc-size` → `ok`（282 文件，0 issue）；`thorndike check repo` → `ok`（exit 0）；markdownlint 只读（五件套＋复核记录共 6 文件）0 issue；输出见 `results/2026-12-20-001-review-checks.txt`。
+* **未执行**：未读取任何扫描页图、未转写、未写 `en/`、`zh/`、`baseline/transcription/` 与 `_sources/`；未推进任何任务状态；未改 `results/copy-registry.json`、既有 `results/` 历史文件与 `bin/lean`；未调用本地 OCR／LLM；未改 SEP-CN；未修改 `sep-core/`、`baseline/termbase/`、`tools/data/`。
+* **未决**：A7 候选取用、B 组后续、C0／C1–C8、D、E0／E1–E9、F 仍待用户批准；本次不改变批准状态。

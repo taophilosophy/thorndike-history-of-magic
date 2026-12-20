@@ -1,9 +1,9 @@
 # 001 — 多版本直读转写、逐段校勘与 `en/` 学术底本建立
 
-* 编号：`specs/001-critical-en-base-text`；立项日期：2026-12-16；**rev 2 重写：2026-12-18**；2026-12-19 文本同步（ADR-0131／0132，不执行任务，状态不变）
-* **状态**：rev 2（适配 ADR-0127–0130 与 2026-12-18 用户裁定；2026-12-19 同步规则三次再基线与六轴工具路线引用）；已完成 A1–A6、A5 试金石与 B6 首批；B 组进行中；C 组起待批准
+* 编号：`specs/001-critical-en-base-text`；立项日期：2026-12-16；**rev 2 重写：2026-12-18**；2026-12-19 文本同步（ADR-0131／0132）；**rev 3 全量复核补遗修订：2026-12-20（不执行任务）**
+* **状态**：rev 3（2026-12-20 全量复核补遗修订；同步宪法 v1.1.1、规则四次再基线 ADR-0134 与 ADR-0135／0136；不执行任务，节点计数与执行状态不变）；执行进度仍为：已完成 A1–A6、A5 试金石与 B6 首批（卷 VI 扫描页 1–12）；B 组进行中；A7、C 组起待批准
 * 承办：主会话（`rules/06-governance.md` ADR-0034 主代理单干；不派子代理）
-* 上位：`.specify/memory/constitution.md`（v1.1.0）、`rules/00-book-project.md`（本书覆盖层）、`rules/01`、`04`、`05/rust-engineering.md`、`06`、`07`、`08`、`09`、`10`、`11`、`baseline/sources.json`、`baseline/alt-sources.json`、ADR-0130、ADR-0131、ADR-0132
+* 上位：`.specify/memory/constitution.md`（v1.1.1）、`rules/00-book-project.md`（本书覆盖层）、`rules/01`、`04`、`05/rust-engineering.md`、`06`、`07`、`08`、`09`、`10`、`11`、`baseline/sources.json`、`baseline/alt-sources.json`、ADR-0130、ADR-0131、ADR-0132、ADR-0134、ADR-0135、ADR-0136；关联 `specs/081-sep-cn-full-reuse-and-flow-rehearsal/`
 * 文件关系：`ren-wu-shu-001.md` 为任务正文与操作规则；本文件管方向、需求、标准基线与验收定义；`plan.md` 管阶段顺序与回退；`tasks.md` 为任务勾选摘要；`execution-log.md` 为只追加执行记录。冲突时以本文件任务定义与 `rules/00-book-project.md` 为准；规则冲突时以覆盖层与 ADR 为准
 * 用语（GB/T 1.1-2020）：**应**＝要求，**宜**＝推荐，**可**＝允许
 
@@ -19,7 +19,11 @@
 
 > “更新，重写任务书001及其四件套，适配存储库规则变化。我的要求是OCR 所有版本逐段比较差异校对，不计成本，比具体比较格式采用国标和国际标准规范。最后 en markdown 要带页数注释（所有版本页数一样？学术上是初版初印？）联网查询更多pdf。有问题必须问我。”
 
-**意图复述**：以会话模型直读全部已登记扫描本（现为 43 本，经批准可扩充），逐页转写并逐段比较所有版本的差异，逐条裁定后装配纯洁、学术可引、带印刷页锚注释的 `en/` Markdown 底本；全程零信任、全量、可复核，中文翻译继续冻结。
+2026-12-20：
+
+> “全量复核补遗修订001任务书，但不执行”
+
+**意图复述**：以会话模型直读全部已登记扫描本（现为 43 本，经批准可扩充），逐页转写并逐段比较所有版本的差异，逐条裁定后装配纯洁、学术可引、带印刷页锚注释的 `en/` Markdown 底本；全程零信任、全量、可复核，中文翻译继续冻结。2026-12-20 的 rev 3 仅对任务书四件套作全量复核、补遗与修订，不执行任何 001 任务。
 
 ### 0.2 裁定登记
 
@@ -35,6 +39,7 @@
 | D-08 | 2026-12-18 | 比较格式 | TEI P5 第 13 章校勘正本＋JSONL 投影；按国标／国际标准矩阵执行 | 有效 |
 | D-09 | 2026-12-18 | `en/` 页数注释 | 保留 `<!-- p.N -->`／`<!-- p.xii -->`／`<!-- scan.N -->` 页锚；以文字基准本印刷页为准 | 有效 |
 | D-10 | 2026-12-18 | 更多 PDF | 先出候选清单；下载、借阅、登记须逐项批准 | 有效；A6 已完成，A7 待批准 |
+| D-11 | 2026-12-20 | 001 任务书复核 | 全量复核、补遗并修订 001 任务书四件套（rev 3），不执行任何 001 任务；补遗任务 C0、E0；同步宪法 v1.1.1、四次再基线与 ADR-0134–0136 | 有效 |
 
 ### 0.3 目标
 
@@ -55,6 +60,7 @@
 * 不部署、不调用、不下载任何本地大模型、离线模型或模型权重；不运行 Tesseract、PaddleOCR、ABBYY、EasyOCR、Kraken 等 OCR 引擎；不读取 PDF 文本层、IA `_djvu.txt`、Project Gutenberg 等既有 OCR/转录文本作底稿、候选或裁定依据。
 * 不纳 `_sources/reference/abbyy/` 5 个 ABBYY PDF 与 calibre 电子书；`_sources/witnesses/` 文本仅作事后第二见证，不进转写管线。
 * 不改 `baseline/sources.json` 的 PDF 哈希与扫描页图；不覆盖 `results/copy-registry.json`（A4 既成证据）；不改 `baseline/transcription/` 已有台账（后续新增另记）；本轮不向 `en/` 写入未裁定内容。
+* 不改 `sep-core/`（SEP-CN 上游独立副本，ADR-0134）、`baseline/termbase/`（SEP-CN 快照，ADR-0135）与 `tools/data/`；不以 `sep`／`thorndike` 机检全绿代替会话直读与独立复算；如拟复用 `sep-core` 检查器须另立任务并遵守 `rules/08-intent-first.md` §10 试金石。
 * Lean 证明不涉及原书内容正确性、OCR 准确率或历史学命题。
 * 不宣称 TEI P5 或参照性 CY/T 标准为 ISO/GB 强制合规；不把 ISO/IEC 14651（字符串排序）冒充校勘标准；不伪造标准条款号。
 * 不擅自下载或借阅候选 PDF；不修改 `C:\Users\ykla\Documents\SEP-CN` 任何文件。
@@ -79,7 +85,9 @@
 
 有效副本现为 43 个：`baseline/sources.json` 的 8 个扫描底本＋`baseline/alt-sources.json` 的 35 个对校本；清单与 SHA-256 以登记为准。`results/copy-registry.json` 为 2026-12-18 A4 既有台账，不重做、不覆盖；经 A7 批准新增的副本另建登记文件（如 `copy-registry-addendum-<date>.json`）并同步 `baseline/sources.json`／`baseline/alt-sources.json` 与校验。
 
-**基准钉（2026-12-18 核对时刻）**：`HEAD`＝`da2e7c0b2c9e25d3f7ade4d4fd70266dce98e123`；`baseline/sources.json` SHA-256＝`9feb7d8479c8455a720e6b79ed0e0c4e2957f5f0f303ac87bd864f2cf34f0bed`；`baseline/alt-sources.json` SHA-256＝`ee672b91d9723a3349d24d761d0b1fc559f0a7a689dc2bfb008d9a1f56a88259`；`rules/00-book-project.md` SHA-256＝`3adfd73687604d2dccdc5a83b0e1ea6e02b1c8810428185928d6c784321817ca`。上述为 2026-12-18 历史 pin，保留原貌；2026-12-19 规则三次再基线（ADR-0131）后，新批开工前须按 `rules/00-book-project.md` §9.4 重新钉定 `HEAD`、`rules/00-book-project.md` 与相关规则哈希。
+**基准钉（2026-12-18 核对时刻）**：`HEAD`＝`da2e7c0b2c9e25d3f7ade4d4fd70266dce98e123`；`baseline/sources.json` SHA-256＝`9feb7d8479c8455a720e6b79ed0e0c4e2957f5f0f303ac87bd864f2cf34f0bed`；`baseline/alt-sources.json` SHA-256＝`ee672b91d9723a3349d24d761d0b1fc559f0a7a689dc2bfb008d9a1f56a88259`；`rules/00-book-project.md` SHA-256＝`3adfd73687604d2dccdc5a83b0e1ea6e02b1c8810428185928d6c784321817ca`。上述为 2026-12-18 历史 pin，保留原貌；2026-12-19 规则三次再基线（ADR-0131）与 2026-12-20 四次再基线（ADR-0134）后，新批开工前须按 `rules/00-book-project.md` §9.4 重新钉定 `HEAD`、`rules/00-book-project.md` 与相关规则哈希。
+
+**基准钉（2026-12-20 复核时刻；未开工、仅留痕）**：`HEAD`＝`f77a9e6795975dc9a6064d3698105c358d7bebd7`（提交 `f77a9e6`）；`baseline/sources.json` SHA-256＝`9feb7d8479c8455a720e6b79ed0e0c4e2957f5f0f303ac87bd864f2cf34f0bed`（同 2026-12-18）；`baseline/alt-sources.json` SHA-256＝`ee672b91d9723a3349d24d761d0b1fc559f0a7a689dc2bfb008d9a1f56a88259`（同 2026-12-18）；`rules/00-book-project.md` SHA-256＝`125b2ab7671a73f13e920925264292bc619f5f12ad831cf26f7ec9313e16e337`；`.markdownlint-cli2.jsonc` SHA-256＝`07ce45c21ffbe2b9b89204f0531e661a48979b3e0744895bf0df314b7690f6b6`；`Cargo.lock` SHA-256＝`43ce572d56323fe70e79a82e5e3f2cf5e652e9978bce5f3ef43a5443d2abe4e3`；`results/copy-registry.json` SHA-256＝`aea189ffb657abec0e6a5402a3a990b362b2b2879e1830852f6c1b0a2d2ed6c8`（未变）。上述为全量复核时刻快照；每批开工前仍须按 `rules/00-book-project.md` §9.4 重新钉定。
 
 | 卷 | 扫描底本（页图来源，实际印次） | `alt/` 数 | 合计 | 文字基准（D-06／ADR-0130） | 初版初印见证现状 |
 | -- | ------------------------------ | --------: | ---: | -------------------------- | ---------------- |
@@ -116,6 +124,8 @@
 
 ### 2.1 铁律（详见任务书 §1）
 
+> 编号说明：以下 R-01–R-05 为规格层转写要点缩写，与任务书 §1 铁律编号表（R-01–R-15）不是同一张表，约束以任务书 §1 为准（rev 3 复核注）。
+
 * **R-01**：一切辨读、转写、对照、裁定由当前会话模型（多模态直读页图）完成。禁止本地／离线 LLM、模型权重下载；禁止运行 OCR 引擎或读取 PDF 文本层与既有 OCR 结果作底稿、提示或裁定依据。
 * **R-02**：本机仅可做非 OCR 的机械操作：哈希、页数读取、PDF 页渲染为图像、字节／行级 diff 统计、清单生成、XML/JSON 校验；不得让本机算法对文字作识别或补全。
 * **R-03**：`zh/` 冻结；除用户明确批准，禁止任何翻译行为。
@@ -131,6 +141,7 @@
   * `layout.jsonl`：版式记录，字段沿用 `baseline/README.md` 的 `layout.jsonl` 约定（`running_head` 支持可选段、`margin_notes`、`footnote_columns`、`footnotes`、`notes`），另加 `copy_id`；
   * `paragraphs.jsonl`：段落切分记录（见 §3.1），每行含 `volume`、`copy_id`、`scan_page`、`printed_page`、`para_id`、`kind`、`order`、`text`、`page_span`、`continues_from_previous`、`continues_to_next`、`status`、`notes`、`source_sha256`。
 * 逐副本转写以页为单位，但段落记录跨页合并；页图由 PDF 按原生分辨率渲染后直接交会话模型读取；**不得**开启或读取 PDF 文本层辅助辨识。渲染参数（DPI／矩阵）与来源页索引记入批次日志。
+* **与 `rules/00-book-project.md` §2.5 的衔接**（rev 3 补）：B 组逐副本中间台账写在 `_sources/critical/ocr/<copy_id>/{pages,layout,paragraphs}.jsonl`（不入 Git，字段同 `baseline/README.md`）；`baseline/transcription/<volume>/{pages,layout}.jsonl` 是 E 组装时按文字基准本（初版初印）生成的最终台账，字段同构且与 `en/` 页锚一一对应；B／C／D 阶段不写 `baseline/transcription/`。
 
 ### 2.3 逐页转写内容范围
 
@@ -138,7 +149,7 @@
 1. **全部书页**：从扫描第 1 页到末页逐页处理，包括封面、藏书票（注明非原文页）、前置页、章首、正文、脚注、边注、图表、图版说明、附录、书目、索引与排印空白页。空白页记 `status: blank`，缺失页记 `missing`，不得跳过不计。
 2. **原文存真**：保留原书拼写、大小写、标点（含弯引号、长 s、合字展开与否的原始字形判定）、连字符、变音符号、希腊文、拉丁文、希伯来文等；原书误植照录并登记，不得静默改正。
 3. **页边短注**：按 `rules/00-book-project.md` §2.3 转写为对应段首加粗短句；同时在逐副本版式记录保留边注侧别与原折行，供 `layout.jsonl` 使用。
-4. **脚注**：保留编号、正文位置与脚注文本；键名沿用 `fn<印刷页>-<序号>`；跨栏／跨页按版式台账规则记录；原书按章连续编号时保留原序号并满足页号前缀校验。
+4. **脚注**：保留编号、正文位置与脚注文本；键名 `fn<印刷页>-<原书序号>`（原书按章连续编号时保留原序号：卷 III 印刷页 5 为 `fn5-7`，卷 VIII 印刷页 5 为 `fn5-3`…`fn5-6`），并满足页号前缀校验；跨栏／跨页按版式台账规则记录。
 5. **表格与图版**：表格转写为 Markdown 表（结构保真，不重排语义）；图版按原位置登记占位与图注，裁图另存 `en/assets/<volume>/` 时记录来源页与裁切框。
 6. **不可辨处**：记 `[unclear]`（完全不可辨）或 `[?]`（存疑读法），并在页级记录中注明位置与替代候选；不得猜补。最终 `en/` 中应为 0（除非用户逐条批准保留）。
 7. **非原书页面元素**：图书馆藏书票、章印、铅笔批注、扫描批次条码等不进入原文正文；只在页级记录 `notes` 中说明其对文字的遮挡。
@@ -181,7 +192,7 @@
    * `type`／`ana` 承载 `kind`，`resp`／`cert` 承载证据强度与责任者；多副本同读法合并列出全部 `wit`；
    * 记录位置以 `para_id` 与印刷页坐标双重锚定（`loc` 或 `from`／`to`），确保段落重排时仍可追溯。
 2. **JSONL 投影**：`baseline/witnesses/<volume>/variants.jsonl` 由 TEI 正本机械投影生成，供 `thorndike` Rust 工具与统计使用；一行一个 `app`／差异条目，字段至少：`variant_id`、`volume`、`printed_page`、`para_id`、`kind`、`readings`（含 `copy_id` 列表）、`verdict`、`authority_basis`、`chosen_reading`、`status`、`evidence`、`tei_xpath`。
-3. **单一事实源**：TEI 是校勘记录唯一正本；JSONL 禁手改，生成脚本与校验器以 Rust 实现（`thorndike-core`，禁止 `unsafe`，不新增 Python 工具）；同一 TEI 两次投影须字节一致。
+3. **单一事实源**：TEI 是校勘记录唯一正本；JSONL 禁手改，生成脚本与校验器以 Rust 实现（`thorndike-core/`，禁止 `unsafe`，不新增 Python，不改 `sep-core/` 上游副本）；同一 TEI 两次投影须字节一致。
 4. **页码与副本状态**：`baseline/witnesses/<volume>/summary.md` 供人读摘要，统计各副本覆盖率、页界差异、差异分类计数与未裁定清单；与 JSONL、TEI 计数守恒。
 
 ### 3.4 裁定规则（D 组）
@@ -230,7 +241,7 @@
    * `bunx markdownlint-cli2 --config .markdownlint-cli2.jsonc --no-globs "en/**/*.md"` 只读通过（不得 `--fix` 改写 `en/`）；
    * `cargo run --locked --release -- check repo`（`summary`／`quotes`／`doc-size`／`junk`／`pages`／`transcription`）；
    * 自定义只读统计：页数守恒、页锚与台账一致、段落覆盖率、TEI↔JSONL 计数守恒、未裁定标记为 0；统计工具以 Rust 实现在 `thorndike-core`（另行立任务），输出入 `specs/001-critical-en-base-text/results/`。
-5. 本轮 rev 2 不改 `en/`、`zh/`、`baseline/transcription/` 已有台账；既有卷 I 试点 11 页与骨架文件在正式批次中按新基准流程核对或重做／替换（须批准）。
+5. 本轮 rev 3（2026-12-20 复核补遗修订）不改 `en/`、`zh/`、`baseline/transcription/` 已有台账；既有卷 I 试点 11 页（`en/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/01_Introduction.md` 与 `baseline/transcription/vol1/`）与骨架文件的归并单列为补遗任务 **E0**，在正式批次中按新基准流程核对或重做／替换（须批准）。
 
 ## 5 Lean 4 形式化证明
 
@@ -258,7 +269,7 @@
 ## 6 假设、依赖与风险
 
 * **假设**：现有 43 个 PDF 与登记哈希一致；A7 新增候选经用户批准后下载／借阅并重算哈希；初版初印见证可通过现有 alt 与新增候选获得；各印次印刷总页数一致仅为书目线索，页界／分页须实测。
-* **依赖**：会话模型多模态读图能力；Lean `v4.37.0`；Rust `thorndike-core`（新增 TEI 解析／投影／校验器时须加依赖并过 `cargo deny`）；`markdownlint-cli2`；无本地 OCR／LLM 依赖。
+* **依赖**：会话模型多模态读图能力；Lean `v4.37.0`；Rust `thorndike-core`（新增 TEI 解析／投影／校验器时须加依赖并过 `cargo deny`；新增工具只落 `thorndike-core/`，不得修改 `sep-core/` 上游副本，ADR-0134）；`markdownlint-cli2`；无本地 OCR／LLM 依赖。
 * **风险与缓解**：
   * 低清初印（III、VII、VIII）→ A7 优先取得 360 ppi 初印图像；不能辨读处挂起请示，不猜读；
   * 初印与 1929 订正二印差异量大 → 全量逐条记录与裁定，不以批量口径替代；
@@ -272,4 +283,13 @@
 2. 后续 `rules/` 对 `en/` 体例、页锚、副本登记或标准基线作实质修订时，本规格按新裁定改版。
 3. Lean 工具链／核心库变更导致证明不再通过时，应重钉版本或暂停“已机器验证”宣称。
 4. 任何机器检查器或对比工具被放宽、绕过或输出与原始证据不符时，相关批次作废重做并记归因。
-5. 2026-12-19 规则三次再基线（ADR-0131）与六轴工具复用路线（ADR-0132）仅同步本规格文本引用，不改变本规格任务定义、权威序与验收；后续规则若改变 `en/` 体例或页锚口径，按第 2 条重评。
+5. 2026-12-19 规则三次再基线（ADR-0131）与六轴工具复用路线（ADR-0132）、2026-12-20 四次再基线至 SEP-CN `9c61660f9`（ADR-0134）与术语人名库快照（ADR-0135）／流程规格复刻（ADR-0136）及 rev 3 全量复核补遗，均仅同步本规格文本引用与补遗任务，不改变本规格任务定义、权威序与验收，不执行任务；后续规则若改变 `en/` 体例或页锚口径，按第 2 条重评。
+
+## 8 版本记录
+
+| 版本 | 日期 | 说明 | 证据 |
+| ---- | ---- | ---- | ---- |
+| rev 1 | 2026-12-16 | 立项与 Lean 证明 | `execution-log.md` 2026-12-17 条 |
+| rev 2 | 2026-12-18 | 初版初印基准（ADR-0130）、逐段比较、TEI P5＋JSONL、标准矩阵、页锚、A6／A7 | `execution-log.md` 2026-12-18 条 |
+| rev 2 文本同步 | 2026-12-19 | 规则三次再基线（ADR-0131／0132）引用同步 | `execution-log.md` 2026-12-19 条 |
+| rev 3 | 2026-12-20 | 全量复核补遗（不执行）：同步宪法 v1.1.1 与四次再基线 ADR-0134–0136；补基准钉（2026-12-20）；修正任务书 R-01–R-14→R-01–R-15；新增补遗任务 C0（TEI 工具链）与 E0（000 试点归并）；补台账口径衔接、脚注键口径与边界声明 | `results/2026-12-20-001-full-review.md`、`execution-log.md` 2026-12-20 条 |

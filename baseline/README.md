@@ -67,7 +67,9 @@
 ```sh
 cargo run --locked --release -- check repo      # 台账、页锚点、脚注与版式结构
 cargo run --locked --release -- check all       # 追加 8 底本与 35 对校本哈希（需本地 _sources/）
-cargo run --locked --release -- termbase check  # TBX 与两 Markdown 装配产物一致
+./target/release/sep --json termbase check --kind terms --idempotent
+./target/release/sep --json termbase check --kind persons --idempotent
+./target/release/sep --json termbase render --kind terms|persons --check
 ```
 
 `check transcription` 完整校验规则见 `thorndike-core/README.md`。底本 PDF 不纳入 Git。底本版次核验证据见 `_sources/audit/baseline_verification-2026-12-16.md`：底本卷 I–II 为 1929 订正二印、卷 III–IV 为 1960 第三印、卷 V 为 1959 第三印、卷 VI–VIII 为初版初印（扫描底本印次与文字基准分离；八卷文字基准均为初版初印，见 ADR-0130）。对校本卷四／五 IGNCA 副本的 `printing_year` 疑点见上节；该结论不适用于对校本。

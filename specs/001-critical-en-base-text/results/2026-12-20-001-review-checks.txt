@@ -1,0 +1,14 @@
+== 001 全量复核补遗修订机检（2026-12-20）
+HEAD: f77a9e6795975dc9a6064d3698105c358d7bebd7
+-- thorndike check doc-size --
+ok
+exit=0
+-- thorndike check repo --
+ok
+exit=0
+-- markdownlint (read-only; four revised 001 docs) --
+markdownlint-cli2 v0.24.2 (markdownlint v0.42.2)
+Finding: specs/001-critical-en-base-text/spec.md specs/001-critical-en-base-text/ren-wu-shu-001.md specs/001-critical-en-base-text/plan.md specs/001-critical-en-base-text/tasks.md en/**/*.md !zh/SUMMARY.md !en/SUMMARY.md !en/SUMMARY-en.md !zh/shu-yu-biao.md !zh/ren-ming-biao.md
+Linting: 13 files
+Summary: 0 issues in 0 files
+exit=0
