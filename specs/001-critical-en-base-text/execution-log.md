@@ -131,3 +131,11 @@
 * **机检**：`thorndike check doc-size` → `ok`（282 文件，0 issue）；`thorndike check repo` → `ok`（exit 0）；markdownlint 只读（五件套＋复核记录共 6 文件）0 issue；输出见 `results/2026-12-20-001-review-checks.txt`。
 * **未执行**：未读取任何扫描页图、未转写、未写 `en/`、`zh/`、`baseline/transcription/` 与 `_sources/`；未推进任何任务状态；未改 `results/copy-registry.json`、既有 `results/` 历史文件与 `bin/lean`；未调用本地 OCR／LLM；未改 SEP-CN；未修改 `sep-core/`、`baseline/termbase/`、`tools/data/`。
 * **未决**：A7 候选取用、B 组后续、C0／C1–C8、D、E0／E1–E9、F 仍待用户批准；本次不改变批准状态。
+
+## 2026-12-20（第二轮复核与补遗；不执行任务）
+
+* **触发**：用户“复核，补遗，推送”。复核起点 `46232dc`（工作树干净、与 `origin/main` 同步）。
+* **发现与修订**：**F-15** 标准矩阵中 7 类参照标准（ISO/IEC 10646、Unicode UAX #15、ISO/IEC 14651／UTS #10、MLA Guidelines、CY/T 158-2017、CY/T 124-2015、ISO 639 系列）未入 `rules/standards.json`；原复核记录 R-15 表述“一致”已改正，`spec.md` §3.5 增“登记核对注”（仅参照、不得合规声明；补登记按 `rules/` 修订程序另办）。**F-16** A1（任务书与四件套）状态与任务未记本轮 rev 3 复核补遗；已在 `ren-wu-shu-001.md` A1 与 `tasks.md` A1 行补记并引复核证据。
+* **修订后哈希（写入时）**：`spec.md` `1bc04f07a0ae86bd7dfa0455b45617482735ecf4fd6c253218ea74932d576bd7`（297 行／39,739 B）；`ren-wu-shu-001.md` `e74beffc570e6745e627499e4bb03d0fec770add4723b0662abd634c666c45e3`（233 行／26,731 B）；`plan.md` 未改（`eebd048e…`）；`tasks.md` `b71c1222dcab6b990613aca69e59fd87a5cc7d4f3cc589f0d4d565a10a04a3c2`（70 行／7,387 B）。上条 2026-12-20（第一轮）所记哈希为第一轮写入时值，保留不改。
+* **机检**：`doc-size` 282 文件 0 issue；`check repo` ok（exit 0）；markdownlint 只读（五件套＋复核记录）0 issue；见 `results/2026-12-20-001-review-checks.txt` 第二轮追加输出。
+* **未执行**：未读页图、未转写、未写 `en/`／`zh/`／`baseline/transcription/`／`_sources/`；未改 `copy-registry.json`、`sep-core/`、`baseline/termbase/`、`tools/data/`；未推进任务状态；未调用本地 OCR／LLM；未改 SEP-CN。

@@ -76,10 +76,10 @@
 
 #### 001-A1 任务书与四件套
 
-* **状态**：完成（rev 1 2026-12-16；**rev 2 重写 2026-12-18**）。
-* **任务**：建立并维护本任务书、`spec.md`、`plan.md`、`tasks.md`、`execution-log.md`；登记 user 裁定与既有约束；rev 2 适配 ADR-0127–0130、逐段比较、TEI P5、标准矩阵、页数注释与 PDF 检索要求。
+* **状态**：完成（rev 1 2026-12-16；**rev 2 重写 2026-12-18**；**rev 3 复核补遗修订 2026-12-20**）。
+* **任务**：建立并维护本任务书、`spec.md`、`plan.md`、`tasks.md`、`execution-log.md`；登记 user 裁定与既有约束；rev 2 适配 ADR-0127–0130、逐段比较、TEI P5、标准矩阵、页数注释与 PDF 检索要求；rev 3 复核补遗（2026-12-20）同步宪法 v1.1.1、四次再基线 ADR-0134–0136 与 C0／E0 补遗任务（不执行）。
 * **验收**：五件文档齐备且互不矛盾；与 `rules/`／任务书要素（状态词、证据规则、五要素）对齐；有效引用现行规则；`execution-log.md` 只追加。
-* **证据**：`specs/001-critical-en-base-text/` 文件列表、执行记录、hash 与门禁输出。
+* **证据**：`specs/001-critical-en-base-text/` 文件列表、执行记录、hash 与门禁输出；`results/2026-12-20-001-full-review.md`、`results/2026-12-20-001-review-checks.txt`。
 
 #### 001-A2 Lean 4 形式化证明
 

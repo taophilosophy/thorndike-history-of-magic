@@ -7,7 +7,7 @@
 
 | 任务 | 状态 | 验收要点 | 证据 |
 | ---- | ---- | -------- | ---- |
-| A1 任务书与四件套 | 完成（rev 1 2026-12-16；**rev 2 2026-12-18**） | 任务书＋spec/plan/tasks/execution-log 齐备；适配 ADR-0127–0130、逐段比较、TEI P5、标准矩阵、页数注释、PDF 检索 | `specs/001-critical-en-base-text/` |
+| A1 任务书与四件套 | 完成（rev 1 2026-12-16；**rev 2 2026-12-18**；**rev 3 复核补遗 2026-12-20**） | 任务书＋spec/plan/tasks/execution-log 齐备；适配 ADR-0127–0130、逐段比较、TEI P5、标准矩阵、页数注释、PDF 检索；rev 3 同步宪法 v1.1.1／ADR-0134–0136 与 C0／E0（不执行） | `specs/001-critical-en-base-text/`、`results/2026-12-20-001-full-review.md` |
 | A2 Lean 4 形式化证明 | 完成 | Lean 4.37.0 编译 exit 0、无 `sorryAx`、无 Mathlib | `bin/lean/Thorndike001.lean`、`results/lean-check.txt` |
 | A3 立项包机检 | 完成（2026-12-18 复核） | doc-size 通过；新增 md markdownlint 0 error；新增文件不产生 repo 错误 | `results/a3-checks.txt`、rev 2 门禁输出 |
 | A4 副本基线登记 | 完成（2026-12-18 补遗；**不得重做或覆盖**） | 43 行无缺无重、哈希对账 0 差 | `results/copy-registry.json`（`aea189ff…`）、`results/2026-12-18-a4-check.txt` |

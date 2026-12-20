@@ -109,3 +109,17 @@ Finding: specs/001-critical-en-base-text/spec.md specs/001-critical-en-base-text
 Linting: 15 files
 Summary: 0 issues in 0 files
 exit=0
+== 第二轮复核（2026-12-20）
+HEAD: 46232dc81beebca33a48ad0751540c84124d54b7
+-- thorndike --json check doc-size --
+  "ok": true,
+  "exit_code": 0,
+    "files": 282,
+    "issues": 0
+-- thorndike check repo --
+ok
+exit=0
+-- markdownlint read-only (6 files) --
+Linting: 15 files
+Summary: 0 issues in 0 files
+exit=0
