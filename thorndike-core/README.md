@@ -32,14 +32,14 @@ thorndike [--json] [--root <DIR>] check <WHAT>
 
 | `WHAT` | 作用 |
 | ------ | ---- |
-| `sources` | 核对 `baseline/sources.json`（8 底本）与 `baseline/alt-sources.json`（35 对校本，见 `check all`）的 SHA-256、字节数、必填字段 |
+| `sources` | 核对 `baseline/sources.json`（8 底本）与 `baseline/alt-sources.json`（52 对校本，60 本口径，2026-12-21 起；见 `check all`）的 SHA-256、字节数、必填字段 |
 | `summary` | 核对 `zh/SUMMARY.md` 首行 `# Table of contents`、链接存在与目标 H1 一致 |
 | `quotes` | 检查 `zh/` 中禁止的引号、直引号、成对性（跳过围栏代码块） |
 | `doc-size` | 单体文档体积预算（ADR 与参考方法论豁免） |
 | `junk` | 根目录白名单（ADR-0023） |
 | `pages` | 核对 `en/` 页锚点与 `zh/` 页码脚注；`zh/` 骨架态不产生待译告警 |
 | `transcription` | 页级/版式台账、页锚点顺序、脚注配对、边注与分栏/续接一致性 |
-| `all` | 聚合全部七项（含 8 底本与 35 对校本哈希；需本地 `_sources/`，缺失即 `E_SOURCE_MISSING`） |
+| `all` | 聚合全部七项（含 8 底本与 52 对校本哈希，60 本口径；需本地 `_sources/`，缺失即 `E_SOURCE_MISSING`） |
 | `repo` | 聚合除 `sources` 外的六项（CI 用，无需 PDF） |
 
 ```text
@@ -107,12 +107,17 @@ cargo clippy --all-targets --locked -- -D warnings -D unsafe_code
 cargo test --locked
 RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --locked
 cargo deny check
-cargo llvm-cov --locked --workspace --summary-only --fail-under-lines 90
-cargo run --locked --release -- termbase check
+cargo llvm-cov --locked --workspace --exclude sep-core --lcov --output-path target/llvm-cov/thorndike.info --fail-under-lines 90
+cargo llvm-cov --locked -p sep-core --lcov --output-path target/llvm-cov/sep.info --fail-under-lines 60
+./target/release/sep --json termbase check --kind terms --idempotent
+./target/release/sep --json termbase check --kind persons --idempotent
+./target/release/sep --json termbase render --kind terms|persons --check
+./target/release/sep --json termbase check-md --kind terms|persons
 cargo run --locked --release -- check repo
+cargo run --locked --release -- tei check <TEI>      # 001-C0；project 见上
 ```
 
-CI（`.github/workflows/ci.yml`）执行上述标准命令的 CI 可执行子集，并另跑 `termbase check`、覆盖率阈值（`--fail-under-lines 90`）与 markdownlint 两步；当前行覆盖率 93.17%（2026-12-18 定稿实测），数值以 CI 日志为准。本地 `check all` 额外校验 `_sources/` 的 8 底本＋35 对校本哈希。Dependabot 每周检查 Cargo 与 GitHub Actions 升级。依赖与替代方案见根目录 `DEPENDENCIES.md`。
+CI（`.github/workflows/ci.yml`）执行上述标准命令的 CI 可执行子集，另跑 `sep termbase` 六项、分 crate 覆盖率阈值（thorndike-core ≥90%／sep-core ≥60%）与 markdownlint 两步；thorndike-core 行覆盖率 93.71%（2026-12-21 本地实测，含 `tei` 模块 96.60%），数值以 CI 日志为准。本地 `check all` 额外校验 `_sources/` 的 8 底本＋52 对校本（60 本口径）哈希。Dependabot 每周检查 Cargo 与 GitHub Actions 升级。依赖与替代方案见根目录 `DEPENDENCIES.md`。
 
 ## 只读约束
 

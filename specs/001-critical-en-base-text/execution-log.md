@@ -160,3 +160,15 @@
 * **修订后哈希（写入时）**：`spec.md` `7ca9ec53…`（299 行／41,175 B）；`ren-wu-shu-001.md` `d910f5d4…`（233 行／27,588 B）；`plan.md` `2df7c35b…`（65 行／10,489 B）；`tasks.md` `be7ce23d…`（70 行／8,191 B）；`contracts/tei-jsonl.md` 与 `c0-trial/variants.jsonl` 以提交版本为准。
 * **边界**：未读页图、未转写、未写 `en/`／`zh/`／`baseline/transcription/`／`_sources/`；未改 `copy-registry.json`、`sep-core/`、`baseline/termbase/`、`tools/data/`；未调用本地 OCR／LLM；未改 SEP-CN。工具不承担辨字与裁定。**未执行** C1–C8、D、E0／E1–E9、F、A7、B 其余；这些仍为“已批准（待执行）”。
 * **并发备注**：本日并行会话同时推进了 D-13／ADR-0138（底本替换与 60 本口径）；其改动（`baseline/{sources,alt-sources}.json`、`rules/00`、`sources.rs` 等）由该会话提交，不属本 C0 批；C0 检核在提交 599f019 时点完成。
+
+## 2026-12-21（复核补遗：D-13 后 60 本口径同步；不执行任务）
+
+* **触发**：用户“全部批准继续，复核，补遗”。
+* **发现**：D-13／ADR-0138 底本替换（43→60 本口径）进行中，多处活跃文档仍留 35 对校本／43 本旧口径。
+* **本会话修订**（不触碰并行会话正在编辑的文件）：
+  * `rules/05/ci-workflows.md`：`sources` 改 8 底本＋52 对校本＝60；术语门禁表述为 `sep termbase` 六项。
+  * `thorndike-core/README.md`：`sources`／`all` 口径改 60 本；开发与门禁命令更新为分 crate 覆盖率（thorndike-core ≥90%／sep-core ≥60%）＋`sep termbase` 六项＋`tei` 命令；覆盖率实测改 93.71%（2026-12-21）；本地 `check all` 改 8 底本＋52 对校本。
+  * `specs/001-critical-en-base-text/plan.md`：阶段 1 历史口径注明 43 本（2026-12-21 起 60 本，见 D-13）。
+* **留待并行会话**（其正在编辑这些文件，本会话不改以免冲突）：`rules/00-book-project.md` §6.2 旧 35/43 表述、`spec.md` §2.2 `copy_id` 43 本表述、`ren-wu-shu-001.md` A4／A6 历史表述（可加 D-13 注）。
+* **机检**：上述修订 3 文件 markdownlint 0 issue；`thorndike check doc-size` 287 文件 0 issue。并行会话 D-13 未提交改动仍在工作树中，未纳入本批。
+* **未执行**：未读页图、未转写、未写 `en/`／`zh/`／`baseline/transcription/`／`_sources/`；未改 `copy-registry.json`、`sep-core/`、`baseline/termbase/`、`tools/data/`；未改 SEP-CN。

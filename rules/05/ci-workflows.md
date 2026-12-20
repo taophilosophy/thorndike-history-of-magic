@@ -16,7 +16,7 @@
 
 * `markdownlint` 自 2026-12-17 起纳入 CI（只读；不得对 `en/` 或 `zh/` 运行 `--fix`；配置以根 `.markdownlint-cli2.jsonc` 为准，ADR-0121）。`en/` 只读为硬门（2026-12-19 复测 9 文件 0 issue）；默认规则面对全仓只读为告警级，**2026-12-19 复测基线为 717 issues／103 files**（含历史规则债与本轮新增文档），不得将其表述为“仅继承表格式告警”，也不得新增问题不计数。本地实跑入口：`bun run "$HOME/.bun/install/global/node_modules/markdownlint-cli2/markdownlint-cli2-bin.mjs" --config .markdownlint-cli2.jsonc`（本机 `bunx` 包装损坏，直接用 `bun run`，见 2026-12-18 复核）；联网环境可用 `bun x markdownlint-cli2@0.24.2`。
 * 第三方 action 白名单（`rules/05/rust-engineering.md` §7，ADR-0128／ADR-0133）：格式类（markdownlint-cli2）、分析类（dependabot、dependency-review、lychee、CodeQL、Scorecard；`dependency-review` 为 PR 阻断式例外，其余只产报告）、构建支持类（actions/checkout、actions/upload-artifact、dtolnay/rust-toolchain、Swatinem/rust-cache、oven-sh/setup-bun、github/codeql-action）、PDF（weasyprint／mdconv，本书未用）。构建支持类的理由与替代：checkout／toolchain／cache 为 Rust 构建必需（替代为手工 `git`／`rustup`／`sccache`，维护成本更高），setup-bun 仅用于 markdownlint 运行时（替代为固定本地二进制或 `bun x` 联网下载，前者可复现更好），upload-artifact 用于 SARIF 归档（替代为仅日志，丢失结构化告警）。新增 action 须钉 SHA；分析类不默认阻断。
-* `check repo` 不含 `_sources/` 底本哈希（CI 无底本）；本地全量用 `thorndike check all`，`sources` 含 8 底本与 35 对校本（`baseline/alt-sources.json`）；`termbase check` 已入 CI 与本地门禁。
+* `check repo` 不含 `_sources/` 底本哈希（CI 无底本）；本地全量用 `thorndike check all`，`sources` 含 8 底本与 52 对校本（60 本口径；`baseline/alt-sources.json`；2026-12-21 经 D-13／ADR-0138 由 43 扩至 60）；术语／人名门禁为 `sep termbase` 六项。
 
 ## 运行时基线
 
@@ -28,7 +28,7 @@
 
 ## 门禁清单（本地复现与 CI 对照）
 
-> 本地与 CI 并非逐项同集：`termbase` 六项已同时纳入；`sources`（8 底本＋35 对校本）只在有 `_sources/` 的本地运行；`dependency-review` 只在 PR 运行；覆盖率分 crate 阈值（thorndike-core 90%／sep-core 60%）。
+> 本地与 CI 并非逐项同集：`termbase` 六项已同时纳入；`sources`（8 底本＋52 对校本＝60）只在有 `_sources/` 的本地运行；`dependency-review` 只在 PR 运行；覆盖率分 crate 阈值（thorndike-core 90%／sep-core 60%）。
 
 | 命令 | 说明 |
 | ---- | ---- |
