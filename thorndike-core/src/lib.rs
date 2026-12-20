@@ -15,6 +15,7 @@
 pub mod checks;
 pub mod cli;
 pub mod outcome;
+pub mod tei;
 pub mod termbase;
 pub mod util;
 

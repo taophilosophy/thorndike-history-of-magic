@@ -43,6 +43,12 @@ pub enum Command {
         #[command(subcommand)]
         what: TermbaseWhat,
     },
+    /// TEI P5 校勘正本的校验与 JSONL 投影（001-C0）
+    Tei {
+        /// 要执行的子命令
+        #[command(subcommand)]
+        what: crate::tei::TeiWhat,
+    },
 }
 
 /// `termbase` 子命令。
@@ -170,6 +176,7 @@ pub fn execute(cli: &Cli) -> CliOutput {
     let result = match &cli.command {
         Command::Check { what } => run(*what, &cli.root),
         Command::Termbase { what } => crate::termbase::run(*what, &cli.root),
+        Command::Tei { what } => crate::tei::run(what, &cli.root),
     };
     match result {
         Ok(outcome) => {
@@ -227,6 +234,15 @@ impl Cli {
             _ => None,
         }
     }
+
+    /// 若为 `tei` 子命令，提取其子命令。
+    #[must_use]
+    pub fn tei_what(&self) -> Option<&crate::tei::TeiWhat> {
+        match &self.command {
+            Command::Tei { what } => Some(what),
+            _ => None,
+        }
+    }
 }
 
 #[cfg(test)]
@@ -266,6 +282,26 @@ mod tests {
         let cli = Cli::try_parse_from(["thorndike", "--json", "--root", "x", "check", "sources"]).unwrap();
         assert!(cli.json);
         assert_eq!(cli.root, PathBuf::from("x"));
+    }
+
+    #[test]
+    fn parse_tei_subcommands() {
+        let cli = Cli::try_parse_from(["thorndike", "tei", "check", "a.xml"]).unwrap();
+        assert_eq!(cli.check_what(), None);
+        assert_eq!(
+            cli.tei_what(),
+            Some(&crate::tei::TeiWhat::Check {
+                file: PathBuf::from("a.xml")
+            })
+        );
+        let cli = Cli::try_parse_from(["thorndike", "tei", "project", "a.xml", "--out", "b.jsonl"]).unwrap();
+        assert_eq!(
+            cli.tei_what(),
+            Some(&crate::tei::TeiWhat::Project {
+                file: PathBuf::from("a.xml"),
+                out: PathBuf::from("b.jsonl")
+            })
+        );
     }
 
     #[test]

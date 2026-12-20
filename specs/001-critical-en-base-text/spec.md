@@ -1,7 +1,7 @@
 # 001 — 多版本直读转写、逐段校勘与 `en/` 学术底本建立
 
 * 编号：`specs/001-critical-en-base-text`；立项日期：2026-12-16；**rev 2 重写：2026-12-18**；2026-12-19 文本同步（ADR-0131／0132）；**rev 3 全量复核补遗修订：2026-12-20（不执行任务）**
-* **状态**：rev 3（2026-12-20 全量复核补遗修订；同步宪法 v1.1.1、规则四次再基线 ADR-0134 与 ADR-0135／0136；不执行任务，节点计数与执行状态不变）；执行进度仍为：已完成 A1–A6、A5 试金石与 B6 首批（卷 VI 扫描页 1–12）；B 组进行中；A7、C 组起原待批准，**2026-12-20 经用户全部批准（D-12）转为“已批准（待执行）”**（含 C0、E0 补遗；ADR-0137 补登 001 参照标准）
+* **状态**：rev 3（2026-12-20 全量复核补遗修订；同步宪法 v1.1.1、规则四次再基线 ADR-0134 与 ADR-0135／0136；不执行任务，节点计数与执行状态不变）；执行进度仍为：已完成 A1–A6、A5 试金石与 B6 首批（卷 VI 扫描页 1–12）；B 组进行中；A7、C 组起原待批准，**2026-12-20 经用户全部批准（D-12）转为“已批准（待执行）”**（含 C0、E0 补遗；ADR-0137 补登 001 参照标准）；**C0 已于 2026-12-21 完成（TEI P5→JSONL 工具链＋≥3 段试金石）**
 * 承办：主会话（`rules/06-governance.md` ADR-0034 主代理单干；不派子代理）
 * 上位：`.specify/memory/constitution.md`（v1.1.1）、`rules/00-book-project.md`（本书覆盖层）、`rules/01`、`04`、`05/rust-engineering.md`、`06`、`07`、`08`、`09`、`10`、`11`、`baseline/sources.json`、`baseline/alt-sources.json`、ADR-0130、ADR-0131、ADR-0132、ADR-0134、ADR-0135、ADR-0136；关联 `specs/081-sep-cn-full-reuse-and-flow-rehearsal/`
 * 文件关系：`ren-wu-shu-001.md` 为任务正文与操作规则；本文件管方向、需求、标准基线与验收定义；`plan.md` 管阶段顺序与回退；`tasks.md` 为任务勾选摘要；`execution-log.md` 为只追加执行记录。冲突时以本文件任务定义与 `rules/00-book-project.md` 为准；规则冲突时以覆盖层与 ADR 为准
@@ -195,6 +195,7 @@
 2. **JSONL 投影**：`baseline/witnesses/<volume>/variants.jsonl` 由 TEI 正本机械投影生成，供 `thorndike` Rust 工具与统计使用；一行一个 `app`／差异条目，字段至少：`variant_id`、`volume`、`printed_page`、`para_id`、`kind`、`readings`（含 `copy_id` 列表）、`verdict`、`authority_basis`、`chosen_reading`、`status`、`evidence`、`tei_xpath`。
 3. **单一事实源**：TEI 是校勘记录唯一正本；JSONL 禁手改，生成脚本与校验器以 Rust 实现（`thorndike-core/`，禁止 `unsafe`，不新增 Python，不改 `sep-core/` 上游副本）；同一 TEI 两次投影须字节一致。
 4. **页码与副本状态**：`baseline/witnesses/<volume>/summary.md` 供人读摘要，统计各副本覆盖率、页界差异、差异分类计数与未裁定清单；与 JSONL、TEI 计数守恒。
+5. **工具约定（001-C0，2026-12-21）**：TEI XML 与 JSONL 字段映射、错误码与命令面见 `contracts/tei-jsonl.md`。校验命令 `thorndike tei check <FILE>`；投影命令 `thorndike tei project <FILE> --out <JSONL>`（按 `(para_id, variant_id)` 排序，同一 TEI 两次投影字节一致；校验失败不写盘）。工具只做校勘记录的机械校验与投影，不承担辨字或裁定。
 
 ### 3.4 裁定规则（D 组）
 

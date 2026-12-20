@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc><titleStmt><title>C0 tool trial</title></titleStmt></fileDesc>
+    <encodingDesc><variantEncoding method="parallel-segmentation" location="internal"/></encodingDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <listWit>
+        <witness xml:id="vol1_1923_a">A</witness>
+        <witness xml:id="vol1_1923_b">B</witness>
+        <witness xml:id="vol1_1923_c">C</witness>
+      </listWit>
+      <p>
+        <pb n="12"/>
+        <app xml:id="v1-p12-01" loc="v1-12-01" type="wording" verdict="printing_correction" status="decided" authority_basis="初版初印权威" evidence="版权页与勘误页">
+          <lem wit="#vol1_1923_a #vol1_1923_b">magic</lem>
+          <rdg wit="#vol1_1923_c">magicke</rdg>
+        </app>
+      </p>
+      <p>
+        <app xml:id="v1-p12-02" loc="v1-12-02" type="structure" verdict="unresolved" status="escalated">
+          <lem wit="#vol1_1923_a #vol1_1923_c">the text survives</lem>
+          <rdg wit="#vol1_1923_b"><gap reason="omitted"/></rdg>
+        </app>
+      </p>
+      <p>
+        <app xml:id="v1-p12-03" loc="v1-12-03" from="p12" to="p13" type="punctuation" verdict="unresolved" status="escalated">
+          <lem wit="#vol1_1923_a #vol1_1923_b">cross</lem>
+          <rdg wit="#vol1_1923_c">cross,</rdg>
+        </app>
+        <pb n="13"/>
+        <app xml:id="v1-p13-01" loc="v1-12-03" from="p12" to="p13" type="punctuation" verdict="author_revision" status="decided">
+          <lem wit="#vol1_1923_a">page</lem>
+          <rdg wit="#vol1_1923_b #vol1_1923_c">page.</rdg>
+        </app>
+      </p>
+    </body>
+  </text>
+</TEI>

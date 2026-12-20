@@ -1,7 +1,7 @@
 # 001 任务书：多版本直读转写、逐段校勘与 `en/` 学术底本建立（rev 3）
 
 * 出单：2026-12-16（用户指令）；**rev 2 重写：2026-12-18**（适配 ADR-0127–0130 与规则再基线）；2026-12-19 文本同步（ADR-0131／0132，不执行任务）；**rev 3 全量复核补遗修订：2026-12-20（不执行任务）**；编号：`specs/001-critical-en-base-text`
-* **状态**：A1–A6 已完成（A1 随 rev 2、rev 3 更新）；A5 试金石已完成；B6 卷 VI 首批（扫描页 1–12）已完成，B 组其余批次进行中／已批准（待执行）；A7、C0／C1–C8、D1–D10、E0／E1–E9、F1–F5 于 2026-12-20 经用户全部批准（D-12），转**已批准（待执行）**；G1 已随 000 复核完成，G2 部分完成、G3 完成（执行状态以实际完成为准；rev 3 修订文本并新增补遗任务 C0／E0）
+* **状态**：A1–A6 已完成（A1 随 rev 2、rev 3 更新）；A5 试金石已完成；B6 卷 VI 首批（扫描页 1–12）已完成，B 组其余批次进行中／已批准（待执行）；A7、C1–C8、D1–D10、E0／E1–E9、F1–F5 于 2026-12-20 经用户全部批准（D-12），转**已批准（待执行）**；**C0 已于 2026-12-21 完成**；G1 已随 000 复核完成，G2 部分完成、G3 完成（执行状态以实际完成为准；rev 3 修订文本并新增补遗任务 C0／E0）
 * 正本关系：本文件是任务正文与操作规则；`spec.md` 管方向、需求、标准基线与验收定义；`plan.md` 管阶段顺序与回退；`tasks.md` 是任务勾选摘要；`execution-log.md` 记执行证据（只追加）。冲突时以本文件任务定义与 `rules/00-book-project.md` 为准
 * 上位与依据：宪法（v1.1.1）、`rules/00-book-project.md`、`rules/01`、`02`、`04`、`05/rust-engineering.md`、`06`、`07`、`08`、`09`、`10`、`11`；`baseline/sources.json`、`baseline/alt-sources.json`；`_sources/audit/baseline_verification-2026-12-16.md`；ADR-0127、0128、0129、**ADR-0130**、ADR-0131、ADR-0132、ADR-0134、ADR-0135、ADR-0136；`specs/081-sep-cn-full-reuse-and-flow-rehearsal/`；2026-12-16、2026-12-18、2026-12-19 与 2026-12-20 用户裁定（`spec.md` §0.2）
 * 承办：主会话（ADR-0034 主代理单干，不派子代理）
@@ -143,14 +143,14 @@
 * **验收**：该卷所有副本页覆盖率 100%；每页状态合法、无跳页；每页均有结构分析记录；每个段落有 `para_id` 与 `kind`；`[unclear]`／`[?]` 均挂记录；中间产物不入 Git。
 * **证据**：`_sources/critical/ocr/<copy_id>/pages.jsonl`、`pages.md`、`layout.jsonl`、`paragraphs.jsonl`、批次日志；`results/b*-coverage.json`。
 
-### C 组：逐段对齐与版本比较（已批准；待执行；本轮不执行）
+### C 组：逐段对齐与版本比较（已批准；C0 完成 2026-12-21，C1–C8 待执行；本轮不执行）
 
 #### 001-C0 比较工具链前置（补遗，2026-12-20）
 
-* **状态**：已批准（2026-12-20，D-12）；待执行（C 组前置）。
+* **状态**：**完成（2026-12-21）**。证据：`contracts/tei-jsonl.md`、`results/2026-12-21-c0-tool-trial.md`、`results/c0-trial/variants.tei.xml`、`results/c0-trial/variants.jsonl`、`thorndike-core/src/tei.rs`、`thorndike-core/src/cli.rs`。
 * **任务**：在 `thorndike-core/` 以 Rust 实现（禁 `unsafe`，不新增 Python，不改 `sep-core/` 上游副本）：TEI P5 正本解析与良构／一致性校验、`variants.tei.xml → variants.jsonl` 机械投影、计数守恒与 `para_id` 校验、`thorndike check` 入口（命令名另定）；先以 ≥3 段样本试金石（含一处结构差异、一处跨页段落、一处多副本同读）并留证；工具不承担辨字，不得替代会话模型直读（R-02／R-03）。
 * **验收**：≥3 段试金石通过；同一 TEI 两次投影字节一致；XML 良构与结构校验 0 error；TEI↔JSONL 记录数守恒；单测、`cargo test --locked`、`cargo clippy --all-targets --locked -- -D warnings -D unsafe_code`、`cargo deny check` 通过；新增依赖入 `deny.toml`／DEPENDENCIES.md；输出入 `results/`。
-* **证据**：`results/c0-tool-trial.md`、工具源码与提交、机检输出；不写 `en/`、`zh/`、`baseline/transcription/`。
+* **证据**：`results/2026-12-21-c0-tool-trial.md`、`contracts/tei-jsonl.md`、`results/c0-trial/`、工具源码与提交、机检输出；未写 `en/`、`zh/`、`baseline/transcription/`。
 
 各卷任务 `C1`–`C8` 对应卷 I–VIII；输出 TEI P5 校勘正本与 JSONL 投影。
 

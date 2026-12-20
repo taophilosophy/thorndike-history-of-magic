@@ -31,7 +31,7 @@ thorndike [--json] [--root <DIR>] check <WHAT>
 ```
 
 | `WHAT` | 作用 |
-| ---- | ---- |
+| ------ | ---- |
 | `sources` | 核对 `baseline/sources.json`（8 底本）与 `baseline/alt-sources.json`（35 对校本，见 `check all`）的 SHA-256、字节数、必填字段 |
 | `summary` | 核对 `zh/SUMMARY.md` 首行 `# Table of contents`、链接存在与目标 H1 一致 |
 | `quotes` | 检查 `zh/` 中禁止的引号、直引号、成对性（跳过围栏代码块） |
@@ -47,17 +47,27 @@ thorndike [--json] [--root <DIR>] termbase check
 thorndike [--json] [--root <DIR>] termbase render
 ```
 
+```text
+thorndike [--json] [--root <DIR>] tei check <FILE>
+thorndike [--json] [--root <DIR>] tei project <FILE> --out <JSONL>
+```
+
+| `tei` 子命令 | 作用 |
+| ------------ | ---- |
+| `check` | 校验 TEI P5 校勘正本（001-C0）：根与命名空间、`variantEncoding`、`listWit/witness`、`app` 必需属性（`xml:id`/`loc`/`type`）、`lem`/`rdg` 见证引用与不相交、`from`/`to` 页跨度、计数守恒与投影确定性；约定见 `specs/001-critical-en-base-text/contracts/tei-jsonl.md` |
+| `project` | `variants.tei.xml → variants.jsonl` 机械投影（按 `(para_id, variant_id)` 排序；校验失败不写盘；同一 TEI 两次投影字节一致） |
+
 > 过渡说明（ADR-0135，2026-12-20）：本书术语／人名库已切换为 SEP-CN `sep-cn` 剖面快照，机器门禁与渲染改由 `sep-core` 的 `sep termbase` 承担（见 `../sep-core/README.md` 与 `../rules/00-book-project.md` §6.2）；`thorndike termbase` 仅保留旧 `thorndike/term` 剖面的过渡实现与单测，不再入本书门禁。
 
 | `termbase` 子命令 | 作用 |
-| ---- | ---- |
+| ----------------- | ---- |
 | `check` | 验 `baseline/termbase/terms.tbx`、`persons.tbx` 的必填字段／状态／唯一性，并验 `zh/shu-yu-biao.md`、`zh/ren-ming-biao.md` 与 TBX 渲染产物一致（`E_TB_MD_DRIFT`） |
 | `render` | 由两 TBX 重渲染两份 Markdown 登记册（装配产物；禁手改） |
 
 ### 退出码与信封
 
 | 退出码 | 含义 |
-| ---- | ---- |
+| ------ | ---- |
 | 0 | 全部判据通过（可有告警） |
 | 1 | 判据违例（存在 error 级发现） |
 | 2 | 必要输入缺失（`E_INPUT` / `AppError::Missing`） |
