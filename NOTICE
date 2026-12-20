@@ -10,6 +10,7 @@
    - 来源：https://github.com/taophilosophy/SEP-CN
    - 许可：BSD-2-Clause
    - 本项目沿用其规则库、ADR、任务状态机、术语与审校流程、GitBook 组织方式与 Rust 工具链设计；`rules/` 目录为 SEP-CN 对应内容的复用副本，项目特定覆盖见 `rules/00-book-project.md`。
+   - `sep-core/` 为 SEP-CN `sep-core`（commit `9c61660f9`）的完全独立副本（只加 59 处 `#[ignore]` 与 `BOOK-ADAPTATION.md`）；`baseline/termbase/` 术语／人名库、`tools/data/` 六轴数据表与 `zh/shu-yu-biao.md`、`zh/ren-ming-biao.md` 取自同一提交快照；`specs/{005,030,039,063,069,070,073}/spec.md` 为核心文本复刻，均注明来源（ADR-0134／0135／0136）。
 
 3. 扫描底本
    - 各卷图像底本来自 Internet Archive 的 Digital Library of India 扫描件、ARLIMA 上传的 Google 扫描件，以及 IGNCA 中央考古图书馆（Central Archaeological Library, ASI）扫描件（经 Wayback Machine 存档获取）。

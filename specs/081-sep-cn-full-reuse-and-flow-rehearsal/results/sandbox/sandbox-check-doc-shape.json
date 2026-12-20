@@ -1,0 +1,12 @@
+{
+  "tool": "sep",
+  "command": "check.doc-shape",
+  "ok": true,
+  "exit_code": 0,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "root": ".",
+    "issues": []
+  }
+}

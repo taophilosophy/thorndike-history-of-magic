@@ -1,0 +1,43 @@
+{
+  "tool": "sep",
+  "command": "check.summary",
+  "ok": true,
+  "exit_code": 0,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "entries": 10,
+    "nav_groups": 0,
+    "paths_by_top_dir": {
+      "..": 1,
+      "Volume_III_Fourteenth_and_Fifteenth_Centuries": 1,
+      "Volume_II_The_First_Thirteen_Centuries_of_Our_Era": 1,
+      "Volume_IV_Fourteenth_and_Fifteenth_Centuries": 1,
+      "Volume_I_The_First_Thirteen_Centuries_of_Our_Era": 2,
+      "Volume_VIII_The_Seventeenth_Century": 1,
+      "Volume_VII_The_Seventeenth_Century": 1,
+      "Volume_VI_The_Sixteenth_Century": 1,
+      "Volume_V_The_Sixteenth_Century": 1
+    },
+    "indent_levels": {
+      "0": 9,
+      "2": 1
+    },
+    "missing": [],
+    "orphans": [
+      "SUMMARY.md",
+      "ren-ming-biao.md",
+      "shu-yu-biao.md"
+    ],
+    "bad_names": [],
+    "duplicates": [],
+    "frontmatter": [],
+    "near_empty": 9,
+    "h1_mismatch": [],
+    "alias_fragments": [],
+    "empty_nav_groups": [],
+    "unparsed": 0,
+    "hard": 0,
+    "ok": true
+  }
+}

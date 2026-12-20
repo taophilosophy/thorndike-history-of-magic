@@ -311,6 +311,20 @@
    "desc": "Rust 检查与工具内核（二进制 thorndike；ADR-0108/0099 本书版）"
   },
   {
+   "path": "tools",
+   "domain": "build",
+   "role": "axis-data",
+   "tracked": true,
+   "desc": "SEP-CN 六轴数据表（tools/data/*.json，只含数据，无 Python；ADR-0134 补记）"
+  },
+  {
+   "path": "sep-core",
+   "domain": "build",
+   "role": "rust-core",
+   "tracked": true,
+   "desc": "SEP-CN Rust 内核的完全独立副本（二进制 sep；全量复用，ADR-0134；六轴、termbase 与 50+ 检查模块）"
+  },
+  {
    "path": "target",
    "domain": "build",
    "role": "build-artifacts",

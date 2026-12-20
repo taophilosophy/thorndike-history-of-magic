@@ -1,0 +1,18 @@
+{
+  "tool": "sep",
+  "command": "check.doc-size",
+  "ok": true,
+  "exit_code": 0,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "scanned": 296,
+    "limits": {
+      "lines": 1000,
+      "bytes": 102400,
+      "rule_lines": 300,
+      "rule_bytes": 30720
+    },
+    "violations": []
+  }
+}

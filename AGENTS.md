@@ -39,12 +39,12 @@
 | 页码 | `en/` 在原书页界处内联 `<!-- p.N -->`／`<!-- p.xii -->`／`<!-- scan.N -->`；`zh/` 在对应位置用脚注 `[^pgN]`，脚注文本为“原书第 N 页。”；不标译文页码。 | 用户 2026-12-16；`rules/00-book-project.md` §2.4、§4.2 |
 | 目录结构 | GitBook；`zh/SUMMARY.md` 唯一目录源；一册一个文件夹，文件夹名为英语卷名；章文件 `NN_English_Title.md`；`en/` 与 `zh/` 路径逐字镜像。 | 用户 2026-12-16；`rules/00-book-project.md` §3 |
 | 体例 | 沿用 SEP-CN `rules/02`：中文弯引号，禁止直角引号；中英文间半角空格；译者注入文末 `## 译者注释` 节（有需才设）。 | `rules/02-style.md` |
-| 术语 | 先登记后使用；机器事实源 `baseline/termbase/terms.tbx`、`persons.tbx`（TBX-Core）；`zh/shu-yu-biao.md`、`zh/ren-ming-biao.md` 为 `thorndike termbase render` 装配产物，禁手改。 | `rules/03-terminology.md`；`rules/00-book-project.md` §3.5、§8 |
+| 术语 | 先登记后使用；机器事实源 `baseline/termbase/terms.tbx`、`persons.tbx`（TBX-Core；SEP-CN `sep-cn` 剖面与快照）；`zh/shu-yu-biao.md`、`zh/ren-ming-biao.md` 为 `sep termbase render` 装配产物，禁手改；后续 I 组增量待后续快照同步（ADR-0135）。 | `rules/03-terminology.md`；`rules/00-book-project.md` §3.5、§8；ADR-0135 |
 | 流程 | 任务按状态机推进，禁止跳步；每步留 `evidence`，任务记录在 `tasks/`；实况进度以 `specs/001-critical-en-base-text/results/` 与 `baseline/transcription/` 为准。 | `rules/04-translation-workflow.md`；`rules/00-book-project.md` §5 |
-| 六轴与试金石 | 六轴判据 `specs/060-six-axis-quality-gates/checklists/`；制度与试金石 `trial.md`；工具路线为移植 SEP-CN 的 Rust 实现（ADR-0132），当前未实施；试金石须待中译恢复后自制名单。 | `specs/060-six-axis-quality-gates/`；`rules/00-book-project.md` §5.2、§8.7 |
+| 六轴与试金石 | 六轴判据 `specs/060-six-axis-quality-gates/checklists/`；制度与试金石 `trial.md`；工具已随 `sep-core/`（全量独立复用，ADR-0134）就位，`sep audit {cite,logic,grammar,register,measure,punct}` 与 `sep qchain` 沙盘通过（`specs/081` results）；试金石须待中译恢复后自制名单、另批。 | `specs/060-six-axis-quality-gates/`；`specs/081-sep-cn-full-reuse-and-flow-rehearsal/`；`rules/00-book-project.md` §5.2、§8.7 |
 | 规范标准 | 标准登记唯一事实源 `rules/standards.json`；开工按 `rules/08-intent-first.md` §13 筛查；标准落点中 SEP-CN 路径按 §8 读作参照。 | `rules/README.md`；`rules/10-standards-clauses.md` |
-| Rust | 禁止 `unsafe`；crate 级 `#![forbid(unsafe_code)]`；能并发的并发；不新增 Python 工具。 | `rules/05/rust-engineering.md`；用户全局要求 |
-| CI 门禁 | `ci.yml`（fmt、clippy、build、test、doc、deny、coverage ≥90%、markdownlint 只读、termbase check、check repo）＋`codeql.yml`／`scorecard.yml`／`links.yml`／`format.yml`／`dependabot.yml`。 | `rules/05/ci-workflows.md`；ADR-0128／ADR-0133 |
+| Rust | 禁止 `unsafe`；crate 级 `#![forbid(unsafe_code)]`；能并发的并发；不新增 Python 工具。双 crate 工具链：`thorndike-core/`（`thorndike`）与 `sep-core/`（`sep`，SEP-CN `9c61660f9` 完全独立副本）。 | `rules/05/rust-engineering.md`；`rules/00-book-project.md` §6.1；ADR-0134 |
+| CI 门禁 | `ci.yml`（fmt、clippy、build、test、doc、deny、覆盖率分 crate：thorndike-core ≥90%／sep-core ≥60%、markdownlint 只读、`sep termbase` 六项、check repo）＋`codeql.yml`／`scorecard.yml`／`links.yml`／`format.yml`／`dependabot.yml`。 | `rules/05/ci-workflows.md`；ADR-0128／ADR-0133／ADR-0134 |
 | 提交 | 小步提交，中文一行信息，只提交相关文件；不提交 `_sources/`、`state/`、临时物。 | `rules/06-governance.md` |
 
 ## 当前阶段
@@ -54,5 +54,6 @@
   * A1–A6、G1、G3 已完成；A5 三页试金石（卷 I p.12、卷 III p.5、卷 VIII p.5）另计；
   * B 组正式转写 12 页：卷 VI 底本 `vol6_arlima` 扫描页 1–12（ok=5、blank=7），B 组覆盖率 12/36525＝0.0329%；卷 I 第 1 章印刷页 1–11 为 000 阶段既有试点（另计）；
   * 阶段 1.5（A7 候选取用）与 C–F 组待批准；无本地 OCR／本地 LLM 调用。
-* 规则经三次再基线至 SEP-CN `46d855e93`（ADR-0131）；新增 `specs/README.md`、评估记录与 `.specify/templates/` 中文模板（ADR-0132）。
-* 工程门禁：`cargo test --locked`、`cargo clippy --all-targets --locked -- -D warnings -D unsafe_code`、`cargo deny check`、`cargo run --locked --release -- termbase check`、`cargo run --locked --release -- check repo`（本地全量用 `check all`）；CI 另跑 markdownlint 与覆盖率阈值（≥90%）。
+* 规则经四次再基线至 SEP-CN `9c61660f9`（ADR-0134）；`sep-core/` 161 文件完全独立副本（二 crate：`thorndike`＋`sep`）；术语／人名库整本快照（terms 10,030 条／persons 4,935 条，`sep-cn` 剖面，ADR-0135）；`tools/data/` 8 件六轴数据表复用；7 份 SEP-CN 流程规格核心文本复刻（005／030／039／063／069／070／073，ADR-0136）；11 技能迁 `.specify/skills/`。
+* 迁移总案与只读沙盘：`specs/081-sep-cn-full-reuse-and-flow-rehearsal/`（六轴、qchain、termbase 与多项 `sep check` 沙盘通过；翻译试金石待你另批）。
+* 工程门禁：`cargo test --locked`、`cargo clippy --all-targets --locked -- -D warnings -D unsafe_code`、`cargo deny check`、`sep --json termbase check --kind terms|persons --idempotent`、`sep --json termbase render --kind terms|persons --check`、`sep --json termbase check-md --kind terms|persons`、`cargo run --locked --release -- check repo`（本地全量用 `check all`）；CI 另跑 markdownlint 与覆盖率阈值（thorndike-core ≥90%／sep-core ≥60%）。

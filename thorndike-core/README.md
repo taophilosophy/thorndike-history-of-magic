@@ -47,6 +47,8 @@ thorndike [--json] [--root <DIR>] termbase check
 thorndike [--json] [--root <DIR>] termbase render
 ```
 
+> 过渡说明（ADR-0135，2026-12-20）：本书术语／人名库已切换为 SEP-CN `sep-cn` 剖面快照，机器门禁与渲染改由 `sep-core` 的 `sep termbase` 承担（见 `../sep-core/README.md` 与 `../rules/00-book-project.md` §6.2）；`thorndike termbase` 仅保留旧 `thorndike/term` 剖面的过渡实现与单测，不再入本书门禁。
+
 | `termbase` 子命令 | 作用 |
 | ---- | ---- |
 | `check` | 验 `baseline/termbase/terms.tbx`、`persons.tbx` 的必填字段／状态／唯一性，并验 `zh/shu-yu-biao.md`、`zh/ren-ming-biao.md` 与 TBX 渲染产物一致（`E_TB_MD_DRIFT`） |

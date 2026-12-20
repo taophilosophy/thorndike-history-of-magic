@@ -1,0 +1,19 @@
+{
+  "tool": "sep",
+  "command": "check.academic",
+  "ok": true,
+  "exit_code": 0,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "stats": {
+      "entry": 0,
+      "stub": 1,
+      "nonentry": 0,
+      "inflight": 0
+    },
+    "tasks": null,
+    "hard": [],
+    "warnings": []
+  }
+}

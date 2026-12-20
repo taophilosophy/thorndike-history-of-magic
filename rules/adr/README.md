@@ -165,6 +165,9 @@
 | [0131](0131-三次再基线与规则体系修订.md) | 三次再基线至 SEP-CN `46d855e93`；ADR 编号分界；宪法 v1.1.0；rules/README 与 00 §8–§9 补强；适配注；AGENTS／README 现状同步；CI 基线复测；001 文本同步（不执行） | accepted |
 | [0132](0132-六轴工具复用与规格索引.md) | 六轴工具路线改为移植 SEP-CN Rust 实现；`specs/060` 同步上游 T1 修订；新增 `specs/README.md` 与规格编号规则；引入 `.specify` 中文模板 | accepted |
 | [0133](0133-CI治理增强与标准联网复核.md) | 增补 CI 工作流（CodeQL／Scorecard／links／format）与治理文档（GOVERNANCE／CODE_OF_CONDUCT／CHANGELOG 等）；标准登记“待核”项联网复核 | accepted |
+| [0134](0134-四次再基线与sep-core全量独立复用.md) | 四次再基线至 SEP-CN `9c61660f9`；`sep-core/` 161 文件全量独立副本（二 crate 工具链、`Cargo.toml`／`deny.toml`／layout／rules 映射）；001 跳过 | accepted |
+| [0135](0135-术语人名库快照与termbase引擎复刻.md) | 术语／人名库整本快照（`sep-cn` 剖面保留；10,030／4,935 条）、termbase 引擎与流程复刻、指纹口径（承 SEP-CN ADR-0129）、两登记册引号豁免、I 组后续另计 | accepted |
+| [0136](0136-流程规格复刻与技能迁移及CI门禁适配.md) | 7 份 SEP-CN 流程规格核心文本按原号复刻（适配注）；11 技能迁 `.specify/skills/`；CI termbase 六项与覆盖率分 crate 口径 | accepted |
 
 ## 编号分界与上游 ADR 处置（ADR-0131，2026-12-19）
 
@@ -172,3 +175,10 @@
 * `0127` 起：本书自有 ADR 号段；不得与 SEP-CN 上游同号文件混用。
 * SEP-CN 自 `0127` 起新增的 ADR 不按原号继承。若其内容与本书相关，须先做适配审查，再以本书新号登记并注明“承 SEP-CN ADR-xxxx”；否则仅在 `rules/00-book-project.md` §8 映射中作语义参照。
 * 上游 `0127-B3.1判官复刻写盘链与引块空行规范形`：B3.1 判官与引块空行规范属 SEP-CN `html/`→`en/` 转换链，不适用本书；其“判官复刻写盘链、同视图、禁以判官等值消音”的通用原则已随 `rules/05/judgment-rights.md` 同步继承。
+
+## 第四次再基线上游新增 ADR 处置（ADR-0134，2026-12-20）
+
+* 上游 0128（缺失本地条目链接按引用标题存否回退纯文字）：属 SEP-CN 词条链接与 `en/` 转换链，不适用本书；仅作参照。
+* 上游 0129（术语指纹算法与 profile 版本规则）：经适配审查后以本书 ADR-0135 登记（承 SEP-CN ADR-0129）。
+* 上游 0130（站点身份契约扩展与主题工具下沉）：属 SEP-CN 站点与主题仓，不适用本书（本书无站点构建链）。
+* 上游 0127-B3.1 的后续修订不继承（见上节）。

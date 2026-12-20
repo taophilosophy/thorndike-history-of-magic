@@ -1,0 +1,12 @@
+{
+  "tool": "sep",
+  "command": "check.prose",
+  "ok": true,
+  "exit_code": 0,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "files": 1,
+    "issues": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "tool": "sep",
+  "command": "audit.grammar",
+  "ok": true,
+  "exit_code": 0,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "schema": "grammar-audit/v1",
+    "files": [
+      {
+        "path": "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/01_Introduction.md",
+        "slug": "01_Introduction",
+        "issues": 0,
+        "by_rule": {},
+        "samples": []
+      }
+    ],
+    "problems": []
+  }
+}

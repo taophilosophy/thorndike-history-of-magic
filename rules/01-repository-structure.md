@@ -6,7 +6,7 @@
 
 ## 目录职责
 
-> 本书适配（ADR-0127，2026-12-17）：根级条目的唯一事实源为 `rules/layout.json`（`thorndike check junk` 直接读取之）；下表为本书根级条目摘要，与 layout.json 同源。随后“继承目录表”为 SEP-CN 原样，仅作语义参照；其中 SEP-CN 专有路径（`html/`、`zh/mu-lu-s.md`、`zh/qian-yan/`、`tools/`、`public/`、`sep-core/`、`pyproject.toml` 等）本书不适用，按 `rules/00-book-project.md` §8 阅读。
+> 本书适配（ADR-0127，2026-12-17；ADR-0134，2026-12-20）：根级条目的唯一事实源为 `rules/layout.json`（`thorndike check junk` 直接读取之）；下表为本书根级条目摘要，与 layout.json 同源。随后“继承目录表”为 SEP-CN 原样，仅作语义参照；其中 SEP-CN 专有路径（`html/`、`zh/mu-lu-s.md`、`zh/qian-yan/`、`tools/`、`public/`、`pyproject.toml` 等）本书不适用，按 `rules/00-book-project.md` §8 阅读；`sep-core/` 已于 ADR-0134 全量独立复用为本书第二个 crate，`tools/data/` 数据表亦已复用（见下表）。
 
 | 路径 | 职责 | 是否入库 |
 | ---- | ---- | -------- |
@@ -16,12 +16,14 @@
 | `specs/` | 工程规格（000、001、060 等） | 是 |
 | `baseline/` | 底本与对校本登记、转写台账、见证、勘误、TBX（`sources.json`、`alt-sources.json`、`transcription/`、`termbase/`） | 是 |
 | `tasks/`、`journal/` | 章级任务 JSON 与事件日志 | 是 |
-| `thorndike-core/` | Rust 检查与工具内核（二进制 `thorndike`，禁 `unsafe`） | 是 |
+| `thorndike-core/` | 本书 Rust 检查与工具内核（二进制 `thorndike`，禁 `unsafe`） | 是 |
+| `sep-core/` | SEP-CN Rust 内核完全独立副本（二进制 `sep`；六轴、termbase 引擎、50+ 检查模块；全量复用自 SEP-CN `9c61660f9`，ADR-0134） | 是 |
+| `tools/` | 仅 `tools/data/*.json` 六轴数据表（8 件，随 `sep-core` 复用；无 Python 工具；ADR-0134 补记） | 是 |
 | `Cargo.toml`、`Cargo.lock`、`rust-toolchain.toml`、`rustfmt.toml`、`clippy.toml`、`deny.toml` | workspace、锁、工具链与 lint 配置 | 是 |
 | `rules/layout.json` | 根级布局唯一事实源 | 是 |
 | `.github/` | CI（`ci.yml`、`codeql.yml`、`scorecard.yml`、`links.yml`、`format.yml`）、`.github/codeql`、`.github/lychee.toml`、CODEOWNERS、PR 与 issue 模板、Dependabot | 是 |
 | `README.md`、`AGENTS.md`、`RIGHTS.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`CODE_OF_CONDUCT.md`、`CHANGELOG.md`、`SECURITY.md`、`NOTICE`、`LICENSE`、`CITATION.cff`、`DEPENDENCIES.md` | 叙事文档、治理与许可／依赖登记 | 是 |
-| `.specify/` | 项目宪法、spec-kit 记忆与中文规格模板 | 是 |
+| `.specify/` | 项目宪法、spec-kit 记忆、中文规格模板与迁移技能（`.specify/skills/`，ADR-0136） | 是 |
 | `.gitignore`、`.gitattributes`、`.gitbook.yaml`、`.editorconfig`、`.autocorrectrc`、`.markdownlint-cli2.jsonc` | 版本库、工具与 lint 配置 | 是 |
 | `_sources/`、`target/`、`state/`、`script/`、`.mimosa/`、`.zcode/`、`.secrets/`、`.workbuddy/`、`.workbuddy-ai/` | 本地底本、构建产物、运行态与例外目录（ADR-0035） | 否 |
 

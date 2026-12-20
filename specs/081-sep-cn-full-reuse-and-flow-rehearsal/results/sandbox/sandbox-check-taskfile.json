@@ -1,0 +1,13 @@
+{
+  "tool": "sep",
+  "command": "check.taskfile",
+  "ok": true,
+  "exit_code": 0,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "total": 0,
+    "by_rule": {},
+    "violations": []
+  }
+}

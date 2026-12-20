@@ -26,7 +26,7 @@
 * 小步提交，中文一行提交信息；只提交相关文件（`rules/06-governance.md`）。
 * 原文转写与译文变更按 `specs/001-critical-en-base-text/`、`rules/04` 的状态与验收执行；工程变更按 `rules/05` 的门禁与 `rules/06` 的并发纪律执行。
 * 破坏性动作（结构重排、批量改写、改工作流、改数据格式）逐项前置确认；先干跑、后执行、再复算。
-* 评审以 `cargo test --locked`、`cargo clippy --all-targets --locked -- -D warnings -D unsafe_code`、`cargo deny check`、`thorndike check repo`、`thorndike termbase check`、markdownlint 只读与 CI 为机器判据；人审负责语义、体例与学术判断。
+* 评审以 `cargo test --locked`、`cargo clippy --all-targets --locked -- -D warnings -D unsafe_code`、`cargo deny check`、`thorndike check repo`、`sep termbase check --kind terms|persons --idempotent`／`render --check`／`check-md`、markdownlint 只读与 CI 为机器判据；人审负责语义、体例与学术判断。
 * 修改 CI 工作流须同步更新 `rules/05/ci-workflows.md`，并以 YAML 解析校验或等价方式验证语法。
 
 ## 发布

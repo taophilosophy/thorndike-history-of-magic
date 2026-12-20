@@ -19,16 +19,18 @@
 
 ## 工程与验证
 
-检查内核 `thorndike-core`（纯 Rust，无 Node.js / Python / Bun 运行时依赖）提供七项只读判据与 TBX 术语验证／渲染；开发、测试与门禁命令见 [thorndike-core/README.md](thorndike-core/README.md)。
+检查内核 `thorndike-core`（纯 Rust，无 Node.js / Python / Bun 运行时依赖）提供七项只读判据；`sep-core` 为 SEP-CN Rust 内核的完全独立副本（二进制 `sep`；六轴、termbase 引擎与 50+ 检查模块，ADR-0134）。术语／人名库为 SEP-CN `9c61660f9` 快照（`sep-cn` 剖面；ADR-0135）。开发、测试与门禁命令见 [thorndike-core/README.md](thorndike-core/README.md) 与 [sep-core/README.md](sep-core/README.md)；迁移总案与沙盘见 [specs/081-sep-cn-full-reuse-and-flow-rehearsal](specs/081-sep-cn-full-reuse-and-flow-rehearsal/spec.md)。
 
 ```sh
 cargo test --locked
-cargo run --locked --release -- check repo      # CI 仓库门禁（不含底本 PDF 哈希）
-cargo run --locked --release -- termbase check  # TBX 与两 Markdown 装配产物一致
-cargo run --locked --release -- check all       # 本地全量（需 _sources/ 底本与对校本在位）
+cargo run --locked --release -- check repo                         # CI 仓库门禁（不含底本 PDF 哈希）
+./target/release/sep --json termbase check --kind terms --idempotent   # TBX 幂等验
+./target/release/sep --json termbase render --kind terms --check       # 两登记册渲染一致
+./target/release/sep --json termbase check-md --kind terms           # 装配产物验（persons 同）
+cargo run --locked --release -- check all                          # 本地全量（需 _sources/ 底本与对校本在位）
 ```
 
-CI 工作流：`ci.yml`（Rust 质量、测试、覆盖率、markdownlint、仓库门禁）与 `codeql.yml`、`scorecard.yml`、`links.yml`、`format.yml`、`dependabot.yml`（见 `rules/05/ci-workflows.md`）。
+CI 工作流：`ci.yml`（Rust 质量、测试、覆盖率分 crate、markdownlint、`sep termbase` 六项、仓库门禁）与 `codeql.yml`、`scorecard.yml`、`links.yml`、`format.yml`、`dependabot.yml`（见 `rules/05/ci-workflows.md`）。
 
 参与方式见 [CONTRIBUTING.md](CONTRIBUTING.md)，安全报告见 [SECURITY.md](SECURITY.md)，治理与变更见 [GOVERNANCE.md](GOVERNANCE.md)、[CHANGELOG.md](CHANGELOG.md)，依赖清单见 [DEPENDENCIES.md](DEPENDENCIES.md)。
 

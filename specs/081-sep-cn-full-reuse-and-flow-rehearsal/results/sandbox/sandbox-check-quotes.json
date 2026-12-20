@@ -1,0 +1,15 @@
+{
+  "tool": "sep",
+  "command": "check.quotes",
+  "ok": true,
+  "exit_code": 0,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "files": 302,
+    "hits": [],
+    "violations": 0,
+    "allowed": 0,
+    "ok": true
+  }
+}

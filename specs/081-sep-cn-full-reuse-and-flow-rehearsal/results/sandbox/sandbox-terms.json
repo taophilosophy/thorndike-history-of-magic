@@ -1,0 +1,16 @@
+{
+  "tool": "sep",
+  "command": "check.terms.docs",
+  "ok": true,
+  "exit_code": 0,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "docs": 1,
+    "misses": 0,
+    "ripples": 0,
+    "note": "定点核销缺译法只告警；退出码由登记册自洽硬错误决定",
+    "ledger": null,
+    "hard": 0
+  }
+}

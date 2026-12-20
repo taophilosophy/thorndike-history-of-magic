@@ -165,8 +165,8 @@
 * 批量批次（波次/战役）开工 → 先立卡钉基准、列作废条件；新手段先小样本试金石；自报完成须独立复算；返工先按四元组归因登记（specs/004 §五）再返工，同一缺口二次发案必须升级防线（[08](08-intent-first.md) §9–12，ADR-0039）。
 * 想用子代理（`Agent`／`Task`／workflow 扇出）跑任务 → 不许：主代理单干，翻译/检索/核对/工具一律主会话亲自做；仅当用户本轮提示词显式批准才可派发（[06](06-governance.md) §子代理禁用，ADR-0034）。
 * 改标题 → 只改 `zh/SUMMARY.md` 的链接文字，并同步对应 `zh/` 文件的 H1，使目录文字与 H1 一致；`thorndike check summary` 只读校验（本书无 `--sync-headers` 入口；SEP-CN 的 `sep check summary --sync-headers` 按 §8 不适用），CI 不写回（[01](01-repository-structure.md)、ADR-0024）。
-* 新术语／新人名 → 先入 `baseline/termbase/terms.tbx`／`persons.tbx`（TBX 唯一机器源），再 `thorndike termbase render` 重渲染 `zh/shu-yu-biao.md`／`zh/ren-ming-biao.md`；两 MD 禁手改（[00](00-book-project.md) §3.5、[03](03-terminology.md)、ADR-0127／ADR-0129）。
-* 登记译法与正文不一致 / `sep check terms --docs` 告警 → 先按 D1–D5 定性再处置（修复／登记／豁免），**不得机械替换**；涉译法抉择或登记改动须联网查证留凭证（[03](03-terminology.md)、[ADR-0048](adr/0048-术语落地差异处置标准.md)）。本书术语检查器待建，当前以 `thorndike termbase check` 验 TBX 与装配产物一致。
+* 新术语／新人名 → 先入 `baseline/termbase/terms.tbx`／`persons.tbx`（TBX 唯一机器源；`sep-cn` 剖面快照，ADR-0135），再 `sep termbase render --kind terms|persons` 重渲染 `zh/shu-yu-biao.md`／`zh/ren-ming-biao.md`；两 MD 禁手改（[00](00-book-project.md) §3.5、[03](03-terminology.md)、ADR-0127／ADR-0129／ADR-0135）。
+* 登记译法与正文不一致 / `sep check terms --docs` 告警 → 先按 D1–D5 定性再处置（修复／登记／豁免），**不得机械替换**；涉译法抉择或登记改动须联网查证留凭证（[03](03-terminology.md)、[ADR-0048](adr/0048-术语落地差异处置标准.md)）。本书术语／人名门禁当前以 `sep termbase check --kind terms|persons --idempotent`、`sep termbase render --kind terms|persons --check`、`sep termbase check-md --kind terms|persons` 承担（ADR-0135）。
 * 动手翻译 → 先建/查任务 `tasks/`，按状态机推进，禁止跳步（[04](04-translation-workflow.md)）。
 * 发现 `html/` 文字缺陷（typo、年份、人名、条目重复、缺空格）→ **不改 html/**（绝对冻结，与原始钉逐字节一致）：文字层入全局勘误表（`baseline/en-errata/en-errata.md`）＋中文译注承载；格式层入 `baseline/en-patches/` 补丁池（一补丁一文件，转换层应用，命中计数硬校验）；`en/` 忠实于 HTML 文字（[ADR-0062](adr/0062-en原始物文字冻结与全局勘误表.md)、[ADR-0076](adr/0076-英文侧审计产物三类目制.md)）。
 * 想推进终审（sg-03）→ 仅用户显式指定的会话执行并记录凭证；未指定时任务停 `sg-02_checked`（[04](04-translation-workflow.md)、[ADR-0054](adr/0054-终审须用户显式指定会话.md)）。本书无 `thorndike task advance` 入口，状态推进按 `tasks/README.md` 人工受控记录。

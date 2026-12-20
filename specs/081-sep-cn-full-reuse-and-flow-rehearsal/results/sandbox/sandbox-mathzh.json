@@ -1,0 +1,14 @@
+{
+  "tool": "sep",
+  "command": "check.math-zh",
+  "ok": true,
+  "exit_code": 0,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "files": 0,
+    "total": 0,
+    "fails": 0,
+    "issues": []
+  }
+}

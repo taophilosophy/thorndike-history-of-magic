@@ -103,7 +103,13 @@ fn mask_code_blocks(text: &str) -> Vec<String> {
     masked
 }
 
-/// 执行引号体例检查（跳过围栏代码块与行内代码）。
+/// 登记册装配产物豁免：两册由 `sep termbase render` 自 TBX 生成，非译文正文，
+/// 其“依据”列可含照录原文的直引号／撇号（ADR-0135）。禁手改，故不由本检查判体例。
+fn is_generated_registry(relpath: &str) -> bool {
+    relpath == "zh/shu-yu-biao.md" || relpath == "zh/ren-ming-biao.md"
+}
+
+/// 执行引号体例检查（跳过围栏代码块、行内代码与两登记册装配产物）。
 pub fn check(root: &Path) -> Result<Outcome, AppError> {
     let zh_dir = root.join("zh");
     if !zh_dir.exists() {
@@ -114,9 +120,15 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
     files.sort();
     let mut outcome = Outcome::new(json!({"files": files.len(), "issues": 0}));
     let mut issues = 0usize;
+    let mut checked = 0usize;
     for file in &files {
+        let relpath = rel(root, file);
+        if is_generated_registry(&relpath) {
+            continue;
+        }
+        checked += 1;
         let Ok(text) = std::fs::read_to_string(file) else {
-            outcome.err("E_QUOTE_READ", format!("读取失败: {}", rel(root, file)));
+            outcome.err("E_QUOTE_READ", format!("读取失败: {relpath}"));
             continue;
         };
         let masked = mask_code_blocks(&text);
@@ -137,10 +149,7 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
                 };
                 if let Some(reason) = bad {
                     issues += 1;
-                    outcome.err(
-                        "E_QUOTE",
-                        format!("{}:{}: {reason} “{ch}”", rel(root, file), lineno + 1),
-                    );
+                    outcome.err("E_QUOTE", format!("{}:{}: {reason} “{ch}”", relpath, lineno + 1));
                 }
             }
         }
@@ -150,7 +159,7 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
             issues += 1;
             outcome.err(
                 "E_QUOTE_PAIR",
-                format!("{}: 双引号不成对（“={d_open}，”={d_close}）", rel(root, file)),
+                format!("{relpath}: 双引号不成对（“={d_open}，”={d_close}）"),
             );
         }
         let s_open = count_quote_marks(&scan_text, '‘');
@@ -159,10 +168,12 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
             issues += 1;
             outcome.err(
                 "E_QUOTE_PAIR",
-                format!("{}: 单引号不成对（‘={s_open}，’={s_close}）", rel(root, file)),
+                format!("{relpath}: 单引号不成对（‘={s_open}，’={s_close}）"),
             );
         }
     }
+    outcome.data["files"] = json!(files.len());
+    outcome.data["checked"] = json!(checked);
     outcome.data["issues"] = json!(issues);
     Ok(outcome)
 }
@@ -268,6 +279,22 @@ mod tests {
         fs::remove_dir_all(root.join("zh")).unwrap();
         let err = check(&root).unwrap_err();
         assert_eq!(err.exit_code(), 2);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn skips_generated_registries_but_checks_other_zh_files() {
+        let root = temp_zh("registry");
+        fs::write(root.join("zh/shu-yu-biao.md"), "| a | 'b' | \"c\" |\n").unwrap();
+        fs::write(root.join("zh/ren-ming-biao.md"), "| a | O'Connor | 「x」 |\n").unwrap();
+        fs::write(root.join("zh/page.md"), "正文“弯引号”。\n").unwrap();
+        let outcome = check(&root).unwrap();
+        assert!(outcome.is_ok(), "{:?}", outcome.errors);
+        assert_eq!(outcome.data["checked"], 1);
+        fs::write(root.join("zh/page.md"), "正文\"直引号\"。\n").unwrap();
+        let outcome = check(&root).unwrap();
+        assert_eq!(outcome.errors.len(), 2);
+        assert!(outcome.errors.iter().all(|f| f.code == "E_QUOTE"));
         let _ = fs::remove_dir_all(&root);
     }
 }

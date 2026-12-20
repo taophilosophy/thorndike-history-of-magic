@@ -1,0 +1,14 @@
+{
+  "tool": "sep",
+  "command": "check.junk",
+  "ok": true,
+  "exit_code": 0,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "tracked": 379,
+    "hits": [],
+    "root_hits": [],
+    "ok": true
+  }
+}

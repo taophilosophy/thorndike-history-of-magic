@@ -1,13 +1,13 @@
 # CI 工作流清单与运行时基线（本书版）
 
-> 本文件于 2026-12-17 按本书实际重写（ADR-0127），2026-12-18 按 CI 真实化复核更新（ADR-0128），2026-12-19 按三次再基线与 CI 治理增强更新（ADR-0131／ADR-0133）；原 SEP-CN 版（`checks.yml` 等 12 个工作流、`sep` 25 门矩阵）仅存于 SEP-CN 仓库，本仓不适用。
+> 本文件于 2026-12-17 按本书实际重写（ADR-0127），2026-12-18 按 CI 真实化复核更新（ADR-0128），2026-12-19 按三次再基线与 CI 治理增强更新（ADR-0131／ADR-0133），2026-12-20 按四次再基线、`sep-core/` 全量复用与 termbase 门禁迁移更新（ADR-0134／0135／0136）；原 SEP-CN 版（`checks.yml` 等 12 个工作流、`sep` 25 门矩阵）仅存于 SEP-CN 仓库，本仓不适用。
 > 修改工作流须同步更新本表（`rules/06-governance.md` 变更管理）。
 
 ## CI 工作流清单（`.github/`）
 
 | 文件 | 行为 | 触发 |
 | ---- | ---- | ---- |
-| `.github/workflows/ci.yml` | 单工作流两作业。**quality**（30 分钟超时）：checkout（`persist-credentials: false`）→ 安装 Rust stable（rustfmt、clippy、llvm-tools-preview）→ Cargo 缓存（peeled commit；仅 main 保存）→ `cargo fmt --all -- --check` → `cargo clippy --all-targets --locked -- -D warnings -D unsafe_code` → `cargo build --release --locked` → `cargo test --locked` → Setup Bun 1.4.5 → `bunx markdownlint-cli2@0.24.2 --config .markdownlint-cli2.jsonc`（默认规则面，只读，**告警级**；2026-12-19 实测基线 **717 issues／103 files**，含历史债与新增文档）→ 同命令加 `--no-globs "en/**/*.md"`（en 只读，**硬门**：2026-12-19 实测 9 文件 0 issue）→ `cargo doc --no-deps --locked`（`RUSTDOCFLAGS=-D warnings`）→ `cargo deny check` → `cargo llvm-cov --locked --workspace --lcov --output-path target/llvm-cov/lcov.info --fail-under-lines 90` → `./target/release/thorndike --json termbase check` → `./target/release/thorndike --json check repo`。**dependency-review**（10 分钟超时）：仅 pull request，使用 dependency-review-action（`fail-on-severity: moderate`）。 | push main / pull_request / schedule（周一）/ workflow_dispatch |
+| `.github/workflows/ci.yml` | 单工作流两作业。**quality**（30 分钟超时）：checkout（`persist-credentials: false`）→ 安装 Rust stable（rustfmt、clippy、llvm-tools-preview）→ Cargo 缓存（peeled commit；仅 main 保存）→ `cargo fmt --all -- --check` → `cargo clippy --all-targets --locked -- -D warnings -D unsafe_code` → `cargo build --release --locked` → `cargo test --locked`（两 crate；`sep-core` 59 项依赖 SEP-CN 语料之测试以 `#[ignore]` 标）→ Setup Bun 1.4.5 → `bunx markdownlint-cli2@0.24.2 --config .markdownlint-cli2.jsonc`（默认规则面，只读，**告警级**；2026-12-19 实测基线 **717 issues／103 files**，含历史债与新增文档；2026-12-20 新增文档后基线数以 CI 日志为准）→ 同命令加 `--no-globs "en/**/*.md"`（en 只读，**硬门**：2026-12-19 实测 9 文件 0 issue）→ `cargo doc --no-deps --locked`（`RUSTDOCFLAGS=-D warnings`）→ `cargo deny check` → 覆盖率分 crate 两步：`cargo llvm-cov --locked --workspace --exclude sep-core --lcov --output-path target/llvm-cov/thorndike.info --fail-under-lines 90`（thorndike-core ≥90%）与 `cargo llvm-cov --locked -p sep-core --lcov --output-path target/llvm-cov/sep.info --fail-under-lines 60`（sep-core 按上游口径 ≥60%）→ 术语／人名门禁六项（`sep --json termbase check --kind terms\|persons --idempotent`、`render --kind terms\|persons --check`、`check-md --kind terms\|persons`）→ `./target/release/thorndike --json check repo`。**dependency-review**（10 分钟超时）：仅 pull request，使用 dependency-review-action（`fail-on-severity: moderate`）。 | push main / pull_request / schedule（周一）/ workflow_dispatch |
 | `.github/workflows/codeql.yml`＋`.github/codeql/codeql-config.yml` | CodeQL SAST（ADR-0133）：语言矩阵 `actions`＋检测到 `*.rs` 时加 `rust`（`build-mode: none`）；范围限 `.github/workflows`、`thorndike-core`、`rules`、`specs`（排除 `results/`、`_sources/`、`en/`、`zh/` 等）；只产报告不阻断（分析类白名单）；第三方 action 钉 SHA。 | push main / pull_request / schedule（周一）/ workflow_dispatch |
 | `.github/workflows/scorecard.yml` | OpenSSF Scorecard 仓库安全基线（ADR-0133）：分析类、只产报告不阻断；SARIF artifact 保留 14 天；权限最小化。 | 周一定时 / main push / branch_protection_rule |
 | `.github/workflows/links.yml`＋`.github/lychee.toml` | lychee 链接检查（ADR-0133）：范围由 `.github/lychee.toml` 的 `exclude_path` 单点决定（排除 `en/`、`_sources/`、`script/`、`state/`、`target/`、`.zcode/`、`.github/`、`specs/**/results/` 等）；只报告不阻断（`fail: true`＋`continue-on-error: true`，保留真实退出码供日志查看）。 | 定时（每月 15 日 18:00 UTC）＋手动 |
@@ -23,24 +23,28 @@
 * **Rust**：stable（滚动；`rust-toolchain.toml`）；crate 级 `#![forbid(unsafe_code)]`，workspace `unsafe_code = "forbid"`，CI `-D unsafe_code`。
 * **Bun**：仅作 markdownlint 运行时（`markdownlint-cli2@0.24.2`）；不是应用运行时。
 * **无 Python / Node.js 应用运行时依赖**：`script/`、`state/` 为本地草稿与运行态（gitignore，不入库、不入 CI）。
-* **覆盖率**：CI 行覆盖率门禁 ≥90%（`cargo llvm-cov --fail-under-lines 90`）；输出 `target/llvm-cov/lcov.info`（不落根目录、不上传工件；实测数值以 CI 日志为准，不在本表复制）。
+* **覆盖率**：CI 行覆盖率门禁分 crate：`thorndike-core` ≥90%；`sep-core` 按其上游 `rust.yml` 口径 ≥60%（`cargo llvm-cov` 两步，见上表）；输出 `target/llvm-cov/{thorndike,sep}.info`（不落根目录、不上传工件；实测数值以 CI 日志为准，不在本表复制）。2026-12-20 起 `sep-core/` 为完全独立副本（ADR-0134）；首次真实 CI 运行后以日志确认命令形态。
+* **术语／人名门禁**：六项 `sep termbase`（`check --idempotent`、`render --check`、`check-md`，各 terms／persons）替代旧 `thorndike termbase check`（ADR-0135）；两登记册为渲染装配产物，引号检查豁免（`thorndike check quotes`）。
 
 ## 门禁清单（本地复现与 CI 对照）
 
-> 本地与 CI 并非逐项同集：`termbase check` 已同时纳入；`sources`（8 底本＋35 对校本）只在有 `_sources/` 的本地运行；`dependency-review` 只在 PR 运行；覆盖率本地与 CI 均带 90% 阈值。
+> 本地与 CI 并非逐项同集：`termbase` 六项已同时纳入；`sources`（8 底本＋35 对校本）只在有 `_sources/` 的本地运行；`dependency-review` 只在 PR 运行；覆盖率分 crate 阈值（thorndike-core 90%／sep-core 60%）。
 
 | 命令 | 说明 |
 | ---- | ---- |
 | `cargo fmt --all -- --check` | 格式 |
 | `cargo clippy --all-targets --locked -- -D warnings -D unsafe_code` | lint（禁 unsafe） |
-| `cargo build --release --locked` | release 构建 |
-| `cargo test --locked` | 单元测试与 CLI 集成测试（含真实仓库 `check repo`） |
+| `cargo build --release --locked` | release 构建（含 `thorndike` 与 `sep` 两二进制） |
+| `cargo test --locked` | 单元测试与 CLI 集成测试（thorndike-core 含真实仓库 `check repo`；sep-core 59 项 SEP-CN 语料测试 `#[ignore]`） |
 | `cargo doc --no-deps --locked`（`RUSTDOCFLAGS=-D warnings`） | 文档 |
 | `cargo deny check` | 依赖 advisories / bans / licenses / sources |
-| `cargo llvm-cov --locked --workspace --summary-only --fail-under-lines 90` | 行覆盖率（≥90%） |
+| `cargo llvm-cov --locked --workspace --exclude sep-core --lcov --output-path target/llvm-cov/thorndike.info --fail-under-lines 90` | 行覆盖率（thorndike-core ≥90%） |
+| `cargo llvm-cov --locked -p sep-core --lcov --output-path target/llvm-cov/sep.info --fail-under-lines 60` | 行覆盖率（sep-core ≥60%，上游口径） |
 | `bun run "$HOME/.bun/install/global/node_modules/markdownlint-cli2/markdownlint-cli2-bin.mjs" --config .markdownlint-cli2.jsonc` | 默认规则面只读（告警基线 717/103，2026-12-19） |
 | `bun run "$HOME/.bun/install/global/node_modules/markdownlint-cli2/markdownlint-cli2-bin.mjs" --config .markdownlint-cli2.jsonc --no-globs "en/**/*.md"` | en 只读硬门（9/0） |
-| `cargo run --locked --release -- termbase check` | TBX 机器载体验证（两登记册为渲染产物；CI 同跑） |
+| `./target/release/sep --json termbase check --kind terms\|persons --idempotent` | TBX 机器载体验证（幂等） |
+| `./target/release/sep --json termbase render --kind terms\|persons --check` | 两登记册渲染一致性 |
+| `./target/release/sep --json termbase check-md --kind terms\|persons` | 两登记册生成头与渲染一致性 |
 | `cargo run --locked --release -- check repo` | 仓库门禁（不含底本哈希） |
 | `cargo run --locked --release -- check all` | 本地全量（需 `_sources/` 底本与对校本在位） |
 

@@ -2,11 +2,24 @@
 
 本目录存放本书工程的规格（`specs/<NNN>-<slug>/`）。规格管方向、需求、标准基线与验收定义；任务正文、计划、判据表与证据存同目录相应文件。规则冲突时以 `rules/00-book-project.md` 与 `rules/` 为准（见 `rules/README.md` 规范层级）。
 
-## 当前规格（2026-12-19）
+## 本书规格（2026-12-20）
 
 * **000** — [000-book-project-bootstrap](000-book-project-bootstrap/spec.md)：书籍翻译工程立项与启动（SEP-CN 复用、出版本登记、目录骨架、规则继承、首批转写）。状态：执行中（翻译暂停；原文转写与原文治理阶段）。
 * **001** — [001-critical-en-base-text](001-critical-en-base-text/spec.md)：多版本直读转写、逐段校勘与 `en/` 学术底本建立（rev 2）。状态：B 组进行中；A7、C–F 待批准（不执行任务）。
-* **060** — [060-six-axis-quality-gates](060-six-axis-quality-gates/spec.md)：六轴独立质量工序（引文、逻辑、语法、语域、计量、标点）判据与试金石制度（本书版）。状态：判据与制度就位；工具待移植；执行待中译恢复。
+* **060** — [060-six-axis-quality-gates](060-six-axis-quality-gates/spec.md)：六轴独立质量工序（引文、逻辑、语法、语域、计量、标点）判据与试金石制度（本书版）。状态：判据与制度就位；工具已随 `sep-core/` 全量就位（ADR-0134），沙盘见 081；试金石待中译恢复后另批。
+* **081** — [081-sep-cn-full-reuse-and-flow-rehearsal](081-sep-cn-full-reuse-and-flow-rehearsal/spec.md)：SEP-CN 全量复用与翻译流程预备（迁移总案；ADR-0134／0135／0136）。状态：迁移主体完成、只读沙盘已出；翻译试金石另批。
+
+## SEP-CN 流程规格复刻（参照文本；ADR-0136）
+
+以下 7 份按 SEP-CN 原号复刻核心规格文本（`spec.md`；005 另含 `plan.md`），文首均有“本书适配注”；只作流程参照，不构成本书活任务或实测证据：
+
+* [005-translation-campaign](005-translation-campaign/spec.md) — 全流程翻译战役规划（参照）
+* [030-independent-review](030-independent-review/spec.md) — 独立形态审校流程（参照）
+* [039-md-standardization](039-md-standardization/spec.md) — 中文 Markdown 标准化（参照）
+* [063-stage-naming](063-stage-naming/spec.md) — 阶段轨命名与线级标记登记（参照）
+* [069-tbx-standardization](069-tbx-standardization/spec.md) — 登记表 TBX 标准化（TBX 规范来源）
+* [070-full-rust-migration](070-full-rust-migration/spec.md) — 全量 Rust 化与缓存治理（参照）
+* [073-residual-consolidation](073-residual-consolidation/spec.md) — 残余收口（含 I 组 AZ 遍历；I 组后续另计）
 
 ## 容器 schema（`rules/layout.json` 的 `specs_container`）
 
@@ -15,9 +28,10 @@
 * 常用子目录与文件：`plan.md`、`tasks.md`、`execution-log.md`（只追加）、`results/`（证据与报告）、`bin/`（一次性脚本或形式化证明）、`checklists/`（判据表）。
 * 禁止：`tmp/`、`__pycache__/`、`node_modules/`、`.ipynb_checkpoints/`；根目录不放散落 JSON 结果（`root_json_policy: deny`）。
 
-## 编号与新建规则
+## 编号与新建规则（ADR-0136 修订）
 
-* **编号避让**：继承规则引用 SEP-CN 原项目规格 `specs/001`–`specs/080`；本书已占 `000`、`001`（`001-critical-en-base-text`）与 `060`（沿用 SEP-CN 号以使 `rules/04` 的判据引用可解析）。新建规格编号宜用 ≥081，或经 ADR 另定；不得再用 061–080，以免与继承规则中的链接混淆（`rules/00-book-project.md` §8.4）。
+* **本书规格**：`000`、`001`、`060`、`081` 与后续新建规格；新建编号用 ≥081（`081` 已占）。`060` 沿用 SEP-CN 原号以使 `rules/04` 的判据引用可解析。
+* **复刻参照规格**：按 ADR-0136，与翻译流程直接相关的 SEP-CN 规格（005、030、039、063、069、070、073）沿用原号复刻核心文本，仅作参照；其余 SEP-CN 规格号未复刻，不构成活引用。
 * **新建规格**：先写方向声明（意图复述、目标／非目标、验收判据、作废条件、约束与代价、适用规范基线），再建目录与 `spec.md`；模板见 `.specify/templates/`。涉及新手段／新工具时按 `rules/08-intent-first.md` §10 列试金石。
 * **修订**：规格的实质修订（目标、范围、验收、标准基线）须记录版本与理由；执行证据只追加写入 `results/` 与 `execution-log.md`，不改写历史。
 * **证据与提交**：命令、输出摘要、哈希与复核记录放 `results/`；只提交跟踪文件，不提交 `_sources/`、`state/`、临时物。
@@ -28,3 +42,4 @@
 * 标准登记唯一事实源：`rules/standards.json`
 * ADR：`rules/adr/README.md`
 * 评估记录：`000-book-project-bootstrap/results/2026-12-19-sep-cn-reuse-and-rules-revision.md`
+* 迁移总案：`081-sep-cn-full-reuse-and-flow-rehearsal/spec.md`

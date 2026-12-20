@@ -1,0 +1,69 @@
+{
+  "tool": "sep",
+  "command": "check.layout",
+  "ok": false,
+  "exit_code": 1,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "declared": 46,
+    "L1_undeclared": [],
+    "L2_missing_in_table": [
+      ".git"
+    ],
+    "L2_extra_in_table": [],
+    "L3_no_index": [
+      [
+        ".specify",
+        "（未登记 index）"
+      ],
+      [
+        ".github",
+        "（未登记 index）"
+      ],
+      [
+        "rules",
+        "（未登记 index）"
+      ],
+      [
+        "specs",
+        "（未登记 index）"
+      ],
+      [
+        "baseline",
+        "（未登记 index）"
+      ],
+      [
+        "zh",
+        "（未登记 index）"
+      ],
+      [
+        "en",
+        "（未登记 index）"
+      ],
+      [
+        "tasks",
+        "（未登记 index）"
+      ],
+      [
+        "journal",
+        "（未登记 index）"
+      ],
+      [
+        "thorndike-core",
+        "（未登记 index）"
+      ],
+      [
+        "tools",
+        "（未登记 index）"
+      ],
+      [
+        "sep-core",
+        "（未登记 index）"
+      ]
+    ],
+    "L4_specs_violation": [],
+    "L4_specs_warning": [],
+    "ok": false
+  }
+}

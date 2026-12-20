@@ -2,7 +2,7 @@
 
 * `sources.json`：八卷底本登记（卷次、版次、PDF 路径、SHA-256、字节数、页数、来源 URL、获取日期、核验状态）；`verification` 字段口径见下节。
 * `alt-sources.json`：35 个对校本登记（卷次、文件、页数、字节数、SHA-256、印次年、页宽、文本层与来源注记）；与 8 个底本合计 43 本有效扫描本。文件路径相对 `_sources/`；`printing_year` 的已知疑点见“对校本登记”节。
-* `termbase/terms.tbx`、`termbase/persons.tbx`：术语与人名的 TBX-Core 唯一机器事实源（ADR-0106／ADR-0127）；`zh/shu-yu-biao.md`、`zh/ren-ming-biao.md` 是 `thorndike termbase render` 生成的装配产物，禁手改。
+* `termbase/terms.tbx`、`termbase/persons.tbx`：术语与人名的 TBX-Core 唯一机器事实源（ADR-0106／ADR-0127；当前为 SEP-CN `9c61660f9` 快照，`sep-cn` 剖面，ADR-0135）；同目录 `quotations.tbx`、`schema/`、`*.tpl.md`、`audit.jsonl`、`tbx-profile.md`、`tbx-person-profile.md` 随快照；`zh/shu-yu-biao.md`、`zh/ren-ming-biao.md` 是 `sep termbase render` 生成的装配产物，禁手改。
 * `witnesses/`：第二见证本（Project Gutenberg 等）与扫描底本的逐页差异记录；仅作辅助，不作底稿。
 * `transcription/<volume>/pages.jsonl`：逐页转写台账（页级）。
 * `transcription/<volume>/layout.jsonl`：逐页版式台账（页面结构分析）。

@@ -16,7 +16,7 @@
 - [ ] `cargo clippy --all-targets --locked -- -D warnings -D unsafe_code`
 - [ ] `cargo deny check`
 - [ ] `thorndike check repo`（本地全量用 `check all`）
-- [ ] `thorndike termbase check`（如涉及 TBX／登记册）
+- [ ] `sep termbase check --kind terms|persons --idempotent`、`sep termbase render --kind terms|persons --check`、`sep termbase check-md --kind terms|persons`（如涉及 TBX／登记册）
 - [ ] markdownlint 只读（`en/` 硬门 0 issue；默认面记录基线）
 - [ ] 如涉及标准：`rules/standards.json` 与 `rules/README.md` 是否同步
 

@@ -1,0 +1,78 @@
+{
+  "tool": "sep",
+  "command": "audit.logic",
+  "ok": true,
+  "exit_code": 0,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "schema": "logic-audit/v1",
+    "files": [
+      {
+        "path": "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/01_Introduction.md",
+        "slug": "01_Introduction",
+        "sentences": 0,
+        "candidates": 1,
+        "samples": [
+          {
+            "rule": "align",
+            "detail": "节数不对齐（en 0 / zh 0），跳过配对"
+          }
+        ]
+      }
+    ],
+    "problems": [],
+    "false_positive_list": {
+      "version": 3,
+      "updated": "2026-12-17",
+      "path": "tools/data/inspection-false-positives.json",
+      "entries": 6,
+      "rules": [
+        {
+          "detector": "logic",
+          "rule": "L-3/4/5/6",
+          "scope": "detail",
+          "date": "2026-12-05",
+          "reason": "each／all／some 作普通英文限定词而非逻辑算子（064 G31；t186-review §G2 的 28／30 误报）；按 op 字段精确匹配，不扫 en／zh 文本"
+        },
+        {
+          "detector": "register",
+          "rule": "R-d",
+          "scope": "detail",
+          "date": "2026-12-05",
+          "reason": "“是＋以……”为现代汉语常见结构，非文言判据命中（064 G31；t188-review I2）"
+        },
+        {
+          "detector": "measure",
+          "rule": "M-6",
+          "scope": "line",
+          "date": "2026-12-05",
+          "reason": "跨纪元／跨域数值范围连接号混用属正常语境（064 G31；t189-review M-6）"
+        },
+        {
+          "detector": "punct",
+          "rule": "P-13",
+          "scope": "line",
+          "date": "2026-12-05",
+          "reason": "页码范围用 en dash 属排版惯例，非数值范围（064 G31；t190-review P-13）"
+        },
+        {
+          "detector": "measure",
+          "rule": "M-2",
+          "scope": "line",
+          "date": "2026-12-17",
+          "reason": "古典文献 Stepanus／Bekker 页码引注（如 467c–8d）中的字母附号不是量单位（trial G5；action:369 判例）"
+        },
+        {
+          "detector": "punct",
+          "rule": "P-13",
+          "scope": "line",
+          "date": "2026-12-17",
+          "reason": "ISBN／书号内部连字符属编号分段，非数值范围连接号（trial G6）"
+        }
+      ],
+      "suppressed": 0,
+      "errors": []
+    }
+  }
+}

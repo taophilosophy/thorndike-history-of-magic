@@ -65,12 +65,22 @@ jobs:
         run: cargo deny check
       - name: Install cargo-llvm-cov
         run: cargo install cargo-llvm-cov --locked --version "$CARGO_LLVM_COV_VERSION"
-      - name: Coverage (lines >= 90%)
+      - name: Coverage thorndike-core (lines >= 90%)
         run: |
           mkdir -p target/llvm-cov
-          cargo llvm-cov --locked --workspace --lcov --output-path target/llvm-cov/lcov.info --fail-under-lines 90
-      - name: Termbase machine registers & rendered artifacts
-        run: ./target/release/thorndike --json termbase check
+          cargo llvm-cov --locked --workspace --exclude sep-core --lcov --output-path target/llvm-cov/thorndike.info --fail-under-lines 90
+      - name: Coverage sep-core (lines >= 60%, upstream baseline)
+        run: cargo llvm-cov --locked -p sep-core --lcov --output-path target/llvm-cov/sep.info --fail-under-lines 60
+      - name: Termbase machine registers & rendered artifacts (terms)
+        run: |
+          ./target/release/sep --json termbase check --kind terms --idempotent
+          ./target/release/sep --json termbase render --kind terms --check
+          ./target/release/sep --json termbase check-md --kind terms
+      - name: Termbase machine registers & rendered artifacts (persons)
+        run: |
+          ./target/release/sep --json termbase check --kind persons --idempotent
+          ./target/release/sep --json termbase render --kind persons --check
+          ./target/release/sep --json termbase check-md --kind persons
       - name: Repository governance checks
         run: ./target/release/thorndike --json check repo
 
