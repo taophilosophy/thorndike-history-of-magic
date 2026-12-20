@@ -27,13 +27,13 @@
 每行一个 JSON 对象（UTF-8；无 BOM；LF），按 `(para_id, variant_id)` 字典序稳定排序；同一 TEI 两次投影字节一致。
 
 | 字段 | 类型 | 来源／说明 |
-| ---- | ---- | ---- |
+| ---- | ---- | ---------- |
 | `variant_id` | string | `app@xml:id` |
 | `volume` | number | 从 `variant_id` 卷号解析（1–8） |
 | `printed_page` | string | `variant_id` 页标签（`p12`→`12`；`scan4`→`scan.4`） |
 | `para_id` | string | `app@loc` |
 | `kind` | string | `app@type` 或 `@ana` |
-| `readings` | array | 每项 `{"role":"lem"|"rdg","text":string,"witnesses":[copy_id…]}`；含 `<gap>` 时增 `"gap":true` |
+| `readings` | array | 每项含 `role`（`lem`／`rdg`）、`text`、`witnesses`（`copy_id` 列表）；含 `<gap>` 时增 `gap: true` |
 | `verdict` | string | `app@verdict`（缺省 `unresolved`） |
 | `authority_basis` | string | `app@authority_basis`（缺省空串） |
 | `chosen_reading` | string | `<lem>` 文本 |
@@ -47,7 +47,7 @@
 ## 4 校验与退出码
 
 | 情况 | 退出码 | 说明 |
-| ---- | ----: | ---- |
+| ---- | -----: | ---- |
 | 通过（可有告警） | 0 | `--json` 输出 `data`: `file`、`witnesses`、`apps`、`paragraphs`、`jsonl_records`（`project` 另含 `out`、`written`、`bytes`） |
 | 结构／引用／定位违例 | 1 | `E_TEI_ROOT`、`E_TEI_NS`、`E_TEI_ENCODING`、`E_TEI_WITNESS`、`E_TEI_WITNESS_ID`、`E_TEI_WITNESS_DUP`、`E_TEI_APP_NONE`、`E_TEI_VARIANT_ID`、`E_TEI_VARIANT_DUP`、`E_TEI_LOC`、`E_TEI_ANCHOR`、`E_TEI_KIND`、`E_TEI_VERDICT`、`E_TEI_STATUS`、`E_TEI_LEM`、`E_TEI_RDG`、`E_TEI_WIT`、`E_TEI_WIT_REF`、`E_TEI_WIT_DUP`、`E_TEI_COUNT`、`E_TEI_NONDET` |
 | 文件缺失 | 2 | `E_INPUT` |

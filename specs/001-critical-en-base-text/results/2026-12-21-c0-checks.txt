@@ -1,0 +1,38 @@
+== C0 执行机检记录（2026-12-21）
+
+HEAD（C0 提交）：599f019（添加 TEI 校验与 JSONL 投影工具）
+
+-- thorndike tei check（release 二进制）--
+$ ./target/release/thorndike --json tei check specs/001-critical-en-base-text/results/c0-trial/variants.tei.xml
+{"tool":"thorndike","ok":true,"exit_code":0,"warnings":[],"errors":[],"data":{"witnesses":["vol1_1923_a","vol1_1923_b","vol1_1923_c"],"apps":4,"paragraphs":3,"jsonl_records":4,"file":"specs/001-critical-en-base-text/results/c0-trial/variants.tei.xml"}}
+exit=0
+
+-- thorndike tei project（release 二进制）--
+$ ./target/release/thorndike --json tei project specs/001-critical-en-base-text/results/c0-trial/variants.tei.xml --out specs/001-critical-en-base-text/results/c0-trial/variants.jsonl
+ok=true; written=true; bytes=1662
+output: 4 行；SHA-256 a3cca32f388b7a107973ef56752159d0f2625ca6bc7e233bb821baa9a7d4ac6c
+连续两次投影 cmp 结果：IDENTICAL（字节一致）
+
+-- Rust 门禁（cargo，C0 提交时点）--
+cargo fmt --all -- --check           → 0
+cargo clippy --all-targets --locked -- -D warnings -D unsafe_code → 0
+cargo test --locked                  → 0（thorndike-core 121 通过、0 失败；sep-core 1,174 通过／59 ignored 不变）
+cargo build --release --locked       → 0（38.43 s）
+RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --locked → 0
+cargo deny check                     → 0（advisories ok, bans ok, licenses ok, sources ok）
+cargo llvm-cov --locked -p thorndike-core --summary-only --fail-under-lines 90
+  thorndike-core 行覆盖 93.71%；tei 模块 行覆盖 96.60%（跨 90% 阈值）
+
+-- 仓库门禁（C0 提交时点）--
+thorndike check repo                 → ok（exit 0）
+thorndike check doc-size             → files=285, issues=0
+markdownlint 只读（README、contracts/tei-jsonl.md、2026-12-21-c0-tool-trial.md、001 五件套与复核记录）→ 0 issues
+
+-- 并发备注（2026-12-21 后续）--
+并行会话正在执行 D-13／ADR-0138（卷 I/II/III/V/VII/VIII 底本替换与 60 本口径），
+其未提交改动（baseline/sources.json、baseline/alt-sources.json、rules/00-book-project.md、
+thorndike-core/src/checks/sources.rs、thorndike-core/tests/cli.rs、baseline/README.md、
+spec.md、copy-registry-addendum-2026-12-21.json）不属于本 C0 批；
+在该工作树快照上 `thorndike check repo` 因 baseline/transcription/vol1 台账源哈希与更新后的
+sources.json 不一致而暂红（E_TR_LEDGER_SHA 11 条），`checks::sources` 2 个单测因 35→52 期望值
+尚未同步而失败——均为该并行批在途状态，非 C0 工具或文档回归。

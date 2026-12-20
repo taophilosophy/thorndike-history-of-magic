@@ -149,3 +149,14 @@
 * **修订后文档哈希（写入时）**：`spec.md` `4e709d68…`（298 行／40,674 B）；`ren-wu-shu-001.md` `492a1da9…`（233 行／27,293 B）；`plan.md` `a2f8d7df…`（65 行／10,458 B）；`tasks.md` `248fb118…`（70 行／7,832 B）；`execution-log.md` 随本追加更新。前两轮哈希为各轮写入时值，保留不改。
 * **机检**：`thorndike check repo` → `ok`；`sep check standards` → 4/4 通过；`sep check standards-table --check` → `matches: true`（98）；markdownlint 只读 0 issue；输出见 `results/2026-12-20-001-review-checks.txt` 第三轮追加段。
 * **仍未执行**：未读页图、未转写、未写 `en/`／`zh/`／`baseline/transcription/`／`_sources/`；未改 `copy-registry.json`、`sep-core/`、`baseline/termbase/`、`tools/data/`；未推进任务状态；未调用本地 OCR／LLM；未改 SEP-CN。A7、B 其余、C0／C1–C8、D、E0／E1–E9、F 已批准但待执行。
+
+## 2026-12-21（C0 执行：TEI P5 校勘工具链与 ≥3 段试金石）
+
+* **触发**：用户“全部批准继续，复核，补遗”；C0 已获 2026-12-20 D-12 批准，本轮实际执行 C0（比较工具链前置）。
+* **实施**：`thorndike-core/src/tei.rs` 新增（TEI P5 校勘正本校驗、`variants.tei.xml → variants.jsonl` 机械投影、XML 结构／引用／定位／计数守恒校验、XPath 与确定性排序）；`lib.rs`／`cli.rs` 接入 `thorndike tei check <FILE>` 与 `thorndike tei project <FILE> --out <JSONL>`；无新增依赖、无 `unsafe`、无 Python、未改 `sep-core/`。
+* **契约与试金石**：`contracts/tei-jsonl.md`（2026-12-21 生效）；`results/c0-trial/variants.tei.xml`（3 见证、4 个 `<app>`、3 个 `para_id`：多副本同读、结构缺段 `gap`、跨页段落 `from="p12" to="p13"`、verdict/status 多态）；`results/c0-trial/variants.jsonl`（4 行、1,662 B、SHA-256 `a3cca32f388b7a107973ef56752159d0f2625ca6bc7e233bb821baa9a7d4ac6c`）；`results/2026-12-21-c0-tool-trial.md`。
+* **结果**：`thorndike tei check` → exit 0（witnesses 3、apps 4、paragraphs 3、jsonl_records 4）；`tei project` → exit 0、`written=true`、`bytes=1662`；同一 TEI 连续两次投影 `cmp` 字节一致；`cargo test --locked -p thorndike-core --lib` 121 通过（含 `tei::tests` 16 例）；`cargo test --locked`（提交 599f019 时点）全通过；fmt／clippy／deny／build／doc 通过；行覆盖率 thorndike-core **93.71%**（tei 模块 96.60%）；`thorndike check repo`（599f019 时点）`ok`；doc-size 285 文件 0 issue；markdownlint 0 issue（详见 `results/2026-12-21-c0-checks.txt`）。
+* **状态更新**：`spec.md`、`ren-wu-shu-001.md`、`plan.md`、`tasks.md` 记 **C0 完成（2026-12-21）**；`plan.md` 阶段 3 → 进行中（C0 完成；C1–C8 待执行）；`tasks.md` 现行 52 节点已完成 9（原 8＋C0）；`results/2026-12-20-001-full-review.md` 增 §11。
+* **修订后哈希（写入时）**：`spec.md` `7ca9ec53…`（299 行／41,175 B）；`ren-wu-shu-001.md` `d910f5d4…`（233 行／27,588 B）；`plan.md` `2df7c35b…`（65 行／10,489 B）；`tasks.md` `be7ce23d…`（70 行／8,191 B）；`contracts/tei-jsonl.md` 与 `c0-trial/variants.jsonl` 以提交版本为准。
+* **边界**：未读页图、未转写、未写 `en/`／`zh/`／`baseline/transcription/`／`_sources/`；未改 `copy-registry.json`、`sep-core/`、`baseline/termbase/`、`tools/data/`；未调用本地 OCR／LLM；未改 SEP-CN。工具不承担辨字与裁定。**未执行** C1–C8、D、E0／E1–E9、F、A7、B 其余；这些仍为“已批准（待执行）”。
+* **并发备注**：本日并行会话同时推进了 D-13／ADR-0138（底本替换与 60 本口径）；其改动（`baseline/{sources,alt-sources}.json`、`rules/00`、`sources.rs` 等）由该会话提交，不属本 C0 批；C0 检核在提交 599f019 时点完成。
