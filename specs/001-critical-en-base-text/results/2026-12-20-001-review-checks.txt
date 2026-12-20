@@ -1,14 +1,111 @@
 == 001 全量复核补遗修订机检（2026-12-20）
-HEAD: f77a9e6795975dc9a6064d3698105c358d7bebd7
--- thorndike check doc-size --
-ok
+HEAD: 86f6b46d7b7311712d783e998db4604ec07dab20
+-- thorndike --json check doc-size --
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "files": 282,
+    "issues": 0
+  }
+}
 exit=0
--- thorndike check repo --
-ok
+-- thorndike --json check repo --
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "summary": {
+      "links": 10,
+      "checked": 10
+    },
+    "quotes": {
+      "files": 12,
+      "issues": 0,
+      "checked": 10
+    },
+    "doc-size": {
+      "files": 282,
+      "issues": 0
+    },
+    "junk": {
+      "entries": 44,
+      "unknown": 0,
+      "layout_entries": 46,
+      "names": [
+        ".autocorrectrc",
+        ".editorconfig",
+        ".git",
+        ".gitattributes",
+        ".gitbook.yaml",
+        ".github",
+        ".gitignore",
+        ".markdownlint-cli2.jsonc",
+        ".mimosa",
+        ".specify",
+        ".workbuddy",
+        ".zcode",
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "CITATION.cff",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "Cargo.lock",
+        "Cargo.toml",
+        "DEPENDENCIES.md",
+        "GOVERNANCE.md",
+        "LICENSE",
+        "NOTICE",
+        "README.md",
+        "RIGHTS.md",
+        "SECURITY.md",
+        "_sources",
+        "baseline",
+        "clippy.toml",
+        "deny.toml",
+        "en",
+        "journal",
+        "rules",
+        "rust-toolchain.toml",
+        "rustfmt.toml",
+        "script",
+        "sep-core",
+        "specs",
+        "state",
+        "target",
+        "tasks",
+        "thorndike-core",
+        "tools",
+        "zh"
+      ]
+    },
+    "pages": {
+      "en_files": 9,
+      "markers": 11,
+      "translated_markers": 0
+    },
+    "transcription": {
+      "ledger_entries": 11,
+      "layout_entries": 11,
+      "en_files": 9,
+      "markers": 11,
+      "footnote_refs": 36,
+      "footnote_defs": 36,
+      "margin_notes": 14
+    }
+  }
+}
 exit=0
--- markdownlint (read-only; four revised 001 docs) --
-markdownlint-cli2 v0.24.2 (markdownlint v0.42.2)
-Finding: specs/001-critical-en-base-text/spec.md specs/001-critical-en-base-text/ren-wu-shu-001.md specs/001-critical-en-base-text/plan.md specs/001-critical-en-base-text/tasks.md en/**/*.md !zh/SUMMARY.md !en/SUMMARY.md !en/SUMMARY-en.md !zh/shu-yu-biao.md !zh/ren-ming-biao.md
-Linting: 13 files
+-- markdownlint read-only (6 files) --
+Finding: specs/001-critical-en-base-text/spec.md specs/001-critical-en-base-text/ren-wu-shu-001.md specs/001-critical-en-base-text/plan.md specs/001-critical-en-base-text/tasks.md specs/001-critical-en-base-text/execution-log.md specs/001-critical-en-base-text/results/2026-12-20-001-full-review.md en/**/*.md !zh/SUMMARY.md !en/SUMMARY.md !en/SUMMARY-en.md !zh/shu-yu-biao.md !zh/ren-ming-biao.md
+Linting: 15 files
 Summary: 0 issues in 0 files
 exit=0
