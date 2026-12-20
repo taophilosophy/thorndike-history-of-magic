@@ -12,6 +12,7 @@ thorndike-core/
   src/cli.rs           clap 命令枚举、检查分派与文本/JSON 渲染
   src/outcome.rs       结果模型：Finding / Outcome / AppError / JSON 信封
   src/termbase.rs      TBX 机器载体验证与两 Markdown 装配产物渲染
+  src/tei.rs           TEI P5 校勘正本校验与 JSONL 投影（001-C0）
   src/util.rs          文件遍历、SHA-256、罗马数字、引号与 JSON 辅助
   src/checks/          七项只读检查器
     sources.rs         底本与对校（alt）PDF SHA-256 / 字节数 / 登记完整性
@@ -22,6 +23,7 @@ thorndike-core/
     pages.rs           en 页锚点与 zh 页码脚注配对（骨架态零告警）
     transcription.rs   页级台账、页锚点、脚注配对与版式台账
   tests/cli.rs         二进制级集成测试（退出码/信封/真实仓库门禁）
+  tests/tei_cli.rs     tei 子命令二进制级集成测试（001-C0）
 ```
 
 ## 命令

@@ -28,6 +28,10 @@ thorndike check repo                 → ok（exit 0）
 thorndike check doc-size             → files=285, issues=0
 markdownlint 只读（README、contracts/tei-jsonl.md、2026-12-21-c0-tool-trial.md、001 五件套与复核记录）→ 0 issues
 
+-- 补充（2026-12-21 晚：二进制集成测试补遗）--
+tests/tei_cli.rs：2 例通过（`tei check` JSON/文本/缺失/坏 XML/结构违例；
+`tei project` 写盘、388 B、重跑字节一致、无效不写盘）；`cargo clippy --all-targets -p thorndike-core -- -D warnings -D unsafe_code` 通过。
+
 -- 并发备注（2026-12-21 后续）--
 并行会话正在执行 D-13／ADR-0138（卷 I/II/III/V/VII/VIII 底本替换与 60 本口径），
 其未提交改动（baseline/sources.json、baseline/alt-sources.json、rules/00-book-project.md、
