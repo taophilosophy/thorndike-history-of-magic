@@ -172,3 +172,41 @@
 * **留待并行会话**（其正在编辑这些文件，本会话不改以免冲突）：`rules/00-book-project.md` §6.2 旧 35/43 表述、`spec.md` §2.2 `copy_id` 43 本表述、`ren-wu-shu-001.md` A4／A6 历史表述（可加 D-13 注）。
 * **机检**：上述修订 3 文件 markdownlint 0 issue；`thorndike check doc-size` 287 文件 0 issue。并行会话 D-13 未提交改动仍在工作树中，未纳入本批。
 * **未执行**：未读页图、未转写、未写 `en/`／`zh/`／`baseline/transcription/`／`_sources/`；未改 `copy-registry.json`、`sep-core/`、`baseline/termbase/`、`tools/data/`；未改 SEP-CN。
+
+## 2026-12-21（rev 6：审计整改剩余任务编入 001 任务书；不执行新任务）
+
+* **触发**：用户 2026-12-21 指示“把你的剩余的全部任务编入001任务书”（记为 D-15）。
+* **编入范围**：依据 ADR-0141／0142 的全仓安全审计与质量审查，将尚未完成的收尾任务编为 **H 组 H1–H6**：H1 卷 I p.1–11 1923 底本溯源核订（R4）、H2 卷 VI 首批 12 页台账入库与机检（R5）、H3 `sep-core` 假绿与健壮性余项清点（R9 余项）、H4 全量门禁复验与覆盖率实测、H5 文档与治理收口、H6 审计改动集终审／提交／经指示推送。已完成审计项（R1–R3、R6–R8、R10、R11 立项及 R9 首批）不重复列任务。
+* **状态口径**：H1 记执行中（读图核订主体已做；正式报告、异文清单与 D 组移交待收尾；未改 `en/`）；H2–H6 待执行。节点数 53→59；已完成仍为 10（原 8＋C0＋B0）。不将 H1 的核订草稿或未入库的卷 VI 中间产物计为完成。
+* **同步文件**：`spec.md`（rev 6、D-15、ADR-0141／0142 引用、`sep-core` 例外口径、版本记录）；`ren-wu-shu-001.md`（rev 6、组表 H、H1–H6 详述、交付顺序、版本表、R-14 例外）；`plan.md`（rev 6、阶段 7 与 §7 收口计划）；`tasks.md`（rev 6、B0／H 组表、节点 59＝已完成 10）；本日志只追加。
+* **边界**：本次只编入任务，不执行 H1–H6 新任务；本轮编入不新增页图读取、不转写、不改 `en/`、`zh/`、`baseline/transcription/`、`_sources/`、`copy-registry.json`、A4 既成证据；未改 SEP-CN；H 组证据文件待执行时生成。
+* **后续**：从 H1／H2／H3 并行起步；H4 全量门禁复验后由 H5 更新文档口径、H6 经用户确认提交范围后终审与提交。
+
+## 2026-12-22（D-16／D-17／D-18 落地：全局勘误表 I1、俄语译本 J1–J3、卷 IV 收口 58、H2 与 B0 证据补齐）
+
+* **用户裁定**：D-16（全局勘误表与“重印／再版为默认正确文本”原则；修订 D-06／ADR-0130 文字基准）、D-17（俄语出版译本 `ru/` 对照转换）、D-18（卷 IV 收口 58、补齐 ADR-0143／B0 证据、H 组并行顺序、收口后小步提交并推送）。
+* **I 组（ADR-0145）**：新增 `baseline/errata/{errata.jsonl,errata.schema.json,errata.md,README.md}`；`thorndike-core/src/errata.rs` 实现 `thorndike errata check`／`render [--check]`（`note` 仅 `substantive`／`residual_error`、`direct_correct` 仅 `slip_*`、`record_only` 仅 `typesetting_only`／`other`、`unresolved` 与 `status` 成对）；契约 `contracts/errata-jsonl.md`；首录卷 IV E-0001–E-0004。实测：`errata check` `ok`、`render --check` `ok`、10 项单测通过；`errata.jsonl` 3,445 B SHA-256 `94bbedc7…786bb`，`errata.md` 4,442 B `73abd7a2…5bc3d`（报告 `results/2026-12-22-errata-i1.md`）。
+* **J 组（ADR-0146）**：`thorndike-core/src/fb2.rs` 实现 `thorndike fb2 check|render [--check]`；`baseline/ru-sources.json`（两本 FB2 哈希／书目／23 章映射）、`baseline/ru-paragraphs.jsonl`（1,372 条＝正文 1,235／脚注 127／题词 8／诗歌 2；边注 695）、`baseline/ru-en-alignment.schema.json` 与空骨架；`ru/` 27 个 Markdown＋`ru/SUMMARY.md`＋`ru/.gitbook.yaml`＋`RIGHTS.md` 权利说明＋`rules/layout.json`／`rules/01` 条目。实测：两本 `fb2 check` `ok`、`fb2 render --check` `ok`、5 项单测通过、33 文件 lint 0 issue（报告 `results/2026-12-22-ru-fb2-conversion.md`）。
+* **卷 IV 收口（ADR-0144）**：底本改 `_sources/vol4_1934_spread.pdf`（393 对开＝786 页图，SHA-256 `3bcf4631…779e3`；版权页无印次行；四条勘误反证），1960 三印移入 `alt/vol4/`；对校本 49→50、总数 8＋50＝**58**；`sources.rs` 常量与测试同步，活跃文档（AGENTS／README／baseline/README／rules/00／rules/05／thorndike-core/README／001 四件套）同步 58；新增 `results/copy-registry-addendum-2026-12-22.json`（A4 原台账未覆盖）与 `_sources/audit/baseline_verification-vol4-2026-12-22.md`（本地审计）。实测 `check sources` `ok`（58）、`check transcription` `ok`、`check repo` `ok`。
+* **H2 完成**：`baseline/transcription/vol6/{pages,layout}.jsonl`（各 12 条）与 `en/Volume_VI_The_Sixteenth_Century/00_Front_Matter.md` 入库；en 只读 lint 9 文件 0 issue（报告 `results/2026-12-21-vol6-ledger-migration.md`）。
+* **B0 证据补齐**：`results/b0-trial/rounds/`（29 个轮次 JSON）、`rounds-compare.jsonl`（3 行、10,685 B、`fc74b0a8…c297`，两次运行字节一致）、`alto/{p21,p27,p28}_r01.xml`；`rounds check` 29/29 有效（ok 18／unreadable 11）；**三页均 `consensus=false`、`needs_extra_round=true`**，依 R-17 属自动加轮，不标 `ok`；报告 `results/2026-12-21-b0-tool-trial.md`；6 项 rounds 单测通过。
+* **任务书 rev 7**：`spec.md`（D-16／D-17／D-18、D-06 修订注、G-09／G-10、§1.2 改写、§3.4 改写、rev 7 行）、`ren-wu-shu-001.md`（rev 7、I／J 两组详述、R-06／R-07／R-08 改写）、`plan.md`（阶段 8／9 与 §8）、`tasks.md`（I／J 表、65 节点／已完成 15、58 本）；四件套 markdownlint 0 issue。
+* **ADR**：0143（多轮独立直读与多语种结构存储）、0144（卷 IV 底本升级）、0145（全局勘误表与默认正确文本）、0146（俄语译本对照）；`rules/adr/README.md` 增四行并注 ADR-0130 部分被 0145 修订；`rules/00-book-project.md` §1.2／§1.3／§2.3 同步。
+* **边界**：未改 `en/` 正文、`zh/`、`baseline/transcription/` 既有台账内容、A4 `copy-registry.json`、SEP-CN；`_sources/`／`state/` 未入库；无本地 OCR／LLM 调用；无 `unsafe`、无新增 Python。
+
+## 2026-12-23（H1 溯源核订定稿、H3 sep-core 余项修补）
+
+* **H1 定稿**：`results/2026-12-21-vol1-p1-11-1923-provenance-review.md`。页映表 11 页、结构核对（页眉／边注／脚注分栏与跨栏跨页）全部与 `pages.jsonl`／`layout.jsonl` 一致；`en` 11 个页锚、36 个脚注键集合完全匹配、14 条边注一一对应。直读证据：OCR2 完成 p.1–6、p.7–11 与 p.7–11 独立复核，另三轮定点精核（p.4／p.7／p.8、p.9／p.10、p.11／p.2）；OCR1 两次因图像通道 `Access Denied`／`API Limit` 失败并留 `*.BLOCKED.md`，其 `ocr1_p1-6.md` 为明示未转写占位，不计证据。
+* **异文候选 9 条（移交 D 组，未改 `en/`）**：C-01 p.4 `umga`→`unga`；C-02 p.7 `Institut`→`institut`；C-05 p.8 `xxiii-xxiv`→`xiii-xiv`；C-08 p.9 `369-70`→`309-70`；C-09 p.10 冒号→分号；C-10 p.10 `1914,`→`1914.`；C-11 p.10 `Löring`→`Lüring`；C-12 p.11 `Kopferecept`→`Kyphirecept`；C-16 p.2 `Hexenprozess`→`Hexenprocess`。另 8 项核对一致、1 项系统性说明（行末断词连字符已正确合并）。
+* **H3 实测与修补**（`results/2026-12-23-r9-residual-review.md`）：
+  * 发现 5 处假绿／副作用：`math-zh` 显式缺输入与空目录、`pairs` 不存在路径与 `--all` 空扫、`style` 不存在路径、`progress` 缺 `baseline/entries.json` 静默按 0 且写 `zh/PROGRESS.md`。
+  * 修补 4 处：`math_zh.rs`／`pairs.rs`／`style.rs` 缺输入与空扫一律 `EXIT_INPUT_MISSING`（`E_INPUT`），`iter_targets` 增 `is_file()`；`progress.rs` `load_baseline` 改 fail-closed（`EXIT_DATA_ERROR`／`E_BASELINE`）。新增 3 组 fail-closed 单测。
+  * 测试：`math_zh` 14 通过 1 忽略、`pairs` 39 通过、`style` 25 通过 1 忽略、`progress` 13 通过。
+  * 登记不适用：`sep progress`（写 `zh/`，违反 R-05）、`stage`／`journal replay` 诊断器、`stages`／`catalog` 依赖 SEP-CN 语料；`BOOK-ADAPTATION.md` §3 增列，明确不得将 `sep check --all` 当本书门禁。
+* **边界**：未改 `en/` 正文（异文只登记待裁）、未改 `zh/`（已删除探针误写出的 `zh/PROGRESS.md`）、未改 SEP-CN、未改 A4 台账；无 `unsafe`、无新增 Python。
+
+## 2026-12-23（历史口径勘误（只追加，不改原条））
+
+* **勘误对象**：本日志 2026-12-21 若干条与 D-13 文本曾记“8 底本＋52 对校本＝60 本”“53 节点／已完成 10”等中间口径。
+* **现行口径（2026-12-23）**：有效扫描本 **8 底本＋50 对校本＝58**（2026-12-22 卷 IV 收口，ADR-0144；历史 43／57／60 均为当时口径，保留不改）；001 节点 **65**（原 50＋C0＋E0＋B0＋H1–H6＋I1–I2＋J1–J4），已完成 **18**（原 8＋C0＋B0＋H1＋H2＋H3＋H4＋I1＋J1–J3）。
+* **不改写**：上述历史条目按只追加原则保留原文；本条为唯一现行口径声明。`results/2026-12-19-progress-and-structure-check.txt` 的 8/50 亦为历史口径，不改写。

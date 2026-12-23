@@ -6,6 +6,12 @@
 
 ### Added
 
+* 全局勘误表（D-16／ADR-0145；001-I1）：`baseline/errata/{errata.jsonl,errata.schema.json,errata.md,README.md}`；`thorndike errata check`／`render [--check]`（`errata.rs`）；契约 `specs/001-critical-en-base-text/contracts/errata-jsonl.md`；确立“重印／再版为默认正确文本、手滑直改不出注、仅实质性差异或残留错误出注、所有差异均登记”原则，并修订 D-06／ADR-0130 的文字基准部分与 `rules/00` §1.2／§2.3。
+* 俄语出版译本对照（D-17／ADR-0146；001-J1–J3）：`thorndike fb2 check|render [--check]`（`fb2.rs`）；`baseline/ru-sources.json`、`baseline/ru-paragraphs.jsonl`（1,372 段 1:1 清单）、`baseline/ru-en-alignment.schema.json` 与空骨架；`ru/` GitBook 结构（27 Markdown＋独立 `ru/SUMMARY.md`＋`.gitbook.yaml`）；`RIGHTS.md` 权利说明；`rules/layout.json`／`rules/01` 增 `ru` 条目。
+* 多轮独立直读工具链（D-14／ADR-0143；001-B0）：`thorndike rounds check|compare|alto`（`rounds.rs`），ALTO XML 4.4 导出与确定性轮次比较；试金石证据 `results/b0-trial/`（29 轮次记录、`rounds-compare.jsonl`）。
+* 卷 IV 底本升级（D-18／ADR-0144）：底本改 1934 初版初印对开扫描 `_sources/vol4_1934_spread.pdf`，1960 三印降为对校；有效扫描本 8＋50＝58；`results/copy-registry-addendum-2026-12-22.json`。
+* 1219 批次筛查与底本升级（ADR-0138／0140）：卷 I/II/III/V/VII/VIII 底本换为初版初印高清扫描（`vol1_1923_umich.pdf`、`vol2_1923_dli.pdf`、`vol3_1934_osu.pdf`、`vol5_1941_osu.pdf`、`vol7_1958_osu.pdf`、`vol8_1958_osu.pdf`）；原 6 底本降为对校；删除 59 个重复／后印／截断／误命名文件与 2 个缺页底本；新增 `copy-registry-addendum-2026-12-21.json`。
+* 历史对校本 41 本逐页图 OCR 核验与印次更正（ADR-0139）：仅删缺陷本 `vol1_1923_duxiu.pdf`，其余 40 本全量保留作比较；有效扫描本 8 底本＋49 对校本＝57。
 * `sep-core/`：SEP-CN Rust 内核全量独立副本（161 文件，commit `9c61660f9`；六轴、termbase 引擎与 50+ 检查模块；二 crate 工具链、`Cargo.toml` 依赖并集、`deny.toml`）；59 项依赖 SEP-CN 语料之测试标 `#[ignore]`（`sep-core/BOOK-ADAPTATION.md`，ADR-0134）。
 * 术语／人名库与装配产物快照：`baseline/termbase/` 10 件（terms 10,030 条、persons 4,935 条、quotations、schema、tpl、audit、profile）与 `zh/shu-yu-biao.md`、`zh/ren-ming-biao.md`（`sep-cn` 剖面保留；ADR-0135）。
 * `tools/data/` 8 件六轴数据表（ADR-0134 补记）。
@@ -35,6 +41,9 @@
 
 ### Fixed
 
+* H3（2026-12-23）：`sep check math-zh`／`style`／`pairs` 在缺输入、目录无 `.md`、`--all` 空扫时返回 `EXIT_INPUT_MISSING`（原为 0 文件绿灯）；`sep progress` 的 `load_baseline` 缺 `baseline/entries.json` 或损坏时返回 `EXIT_DATA_ERROR`（原静默按 0）。
+* `thorndike rounds compare` 的相对 `--out` 未按 `--root` 解析（写到进程 CWD）；已修正并加端到端测试。
+* clippy `-D warnings` 清理：`sep-core` `qchain.rs`／`termbase/audit.rs` 可折叠 `if` 与未用导入；`thorndike-core` `errata.rs`／`fb2.rs`／`rounds.rs` 的可折叠分支、`push_str` 单字符、冗余借用、`question_mark`、`if_same_then_else`。
 * 宪法第 III 条与 TBX 单一源冲突；`rules/README.md` 快速判例引用不存在的 `sep` 同步命令、站点与 `html/` 的问题。
 * `rules/layout.json` 指向的 `specs/README.md` 悬空索引。
 

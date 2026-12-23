@@ -13,6 +13,9 @@ thorndike-core/
   src/outcome.rs       结果模型：Finding / Outcome / AppError / JSON 信封
   src/termbase.rs      TBX 机器载体验证与两 Markdown 装配产物渲染
   src/tei.rs           TEI P5 校勘正本校验与 JSONL 投影（001-C0）
+  src/errata.rs        全局勘误表校验与人读册渲染（001-I1，D-16／ADR-0145）
+  src/fb2.rs           俄语 FB2 → GitBook Markdown 转换与 1:1 段落清单（001-J1，D-17／ADR-0146）
+  src/rounds.rs        多轮独立直读记录校验、比较与 ALTO 4.4 导出（001-B0，D-14／ADR-0143）
   src/util.rs          文件遍历、SHA-256、罗马数字、引号与 JSON 辅助
   src/checks/          七项只读检查器
     sources.rs         底本与对校（alt）PDF SHA-256 / 字节数 / 登记完整性
@@ -34,14 +37,14 @@ thorndike [--json] [--root <DIR>] check <WHAT>
 
 | `WHAT` | 作用 |
 | ------ | ---- |
-| `sources` | 核对 `baseline/sources.json`（8 底本）与 `baseline/alt-sources.json`（52 对校本，60 本口径，2026-12-21 起；见 `check all`）的 SHA-256、字节数、必填字段 |
+| `sources` | 核对 `baseline/sources.json`（8 底本）与 `baseline/alt-sources.json`（50 对校本，58 本口径，2026-12-22 起；见 `check all`）的 SHA-256、字节数、必填字段 |
 | `summary` | 核对 `zh/SUMMARY.md` 首行 `# Table of contents`、链接存在与目标 H1 一致 |
 | `quotes` | 检查 `zh/` 中禁止的引号、直引号、成对性（跳过围栏代码块） |
 | `doc-size` | 单体文档体积预算（ADR 与参考方法论豁免） |
 | `junk` | 根目录白名单（ADR-0023） |
 | `pages` | 核对 `en/` 页锚点与 `zh/` 页码脚注；`zh/` 骨架态不产生待译告警 |
 | `transcription` | 页级/版式台账、页锚点顺序、脚注配对、边注与分栏/续接一致性 |
-| `all` | 聚合全部七项（含 8 底本与 52 对校本哈希，60 本口径；需本地 `_sources/`，缺失即 `E_SOURCE_MISSING`） |
+| `all` | 聚合全部七项（含 8 底本与 50 对校本哈希，58 本口径；需本地 `_sources/`，缺失即 `E_SOURCE_MISSING`） |
 | `repo` | 聚合除 `sources` 外的六项（CI 用，无需 PDF） |
 
 ```text
@@ -58,6 +61,26 @@ thorndike [--json] [--root <DIR>] tei project <FILE> --out <JSONL>
 | ------------ | ---- |
 | `check` | 校验 TEI P5 校勘正本（001-C0）：根与命名空间、`variantEncoding`、`listWit/witness`、`app` 必需属性（`xml:id`/`loc`/`type`）、`lem`/`rdg` 见证引用与不相交、`from`/`to` 页跨度、计数守恒与投影确定性；约定见 `specs/001-critical-en-base-text/contracts/tei-jsonl.md` |
 | `project` | `variants.tei.xml → variants.jsonl` 机械投影（按 `(para_id, variant_id)` 排序；校验失败不写盘；同一 TEI 两次投影字节一致） |
+
+```text
+thorndike [--json] [--root <DIR>] errata check
+thorndike [--json] [--root <DIR>] errata render [--out <FILE>] [--check]
+thorndike [--json] [--root <DIR>] fb2 check <FILE>
+thorndike [--json] [--root <DIR>] fb2 render [--check]
+thorndike [--json] [--root <DIR>] rounds check <PATHS>...
+thorndike [--json] [--root <DIR>] rounds compare --out <JSONL> <PATHS>...
+thorndike [--json] [--root <DIR>] rounds alto --out <XML> <FILE>
+```
+
+| 子命令 | 作用 |
+| ------ | ---- |
+| `errata check` | 校验 `baseline/errata/errata.jsonl`（JSONL／JSON Schema 2020-12 契约）：字段、枚举、`id` 唯一、日期 ISO 8601、`default_text` 等于默认来源读法、原则映射（`note` 仅 `substantive`／`residual_error`；`direct_correct` 仅 `slip_*`；`record_only` 仅 `typesetting_only`／`other`；`unresolved` 与 `status` 成对） |
+| `errata render` | 由机器源确定性生成人读 `baseline/errata/errata.md`（含原则、图例、汇总与明细）；`--check` 只校验不写盘，检出与生成物漂移（`E_ERRATA_OUT_DRIFT`） |
+| `fb2 check` | 单文件 FB2 2.0 结构校验（根／书名／章节／`<p>` 计数可比对） |
+| `fb2 render` | 依 `baseline/ru-sources.json` 渲染 `ru/`（镜像卷结构、独立 `ru/SUMMARY.md`），并核对源 `<p>` 与渲染段 1:1 守恒、脚注段数守恒；不守恒即 `E_FB2_DRIFT` |
+| `rounds check` | 校验多轮直读记录字段、状态、BCP 47 标签与 `block`／`text` 一致性（001-B0） |
+| `rounds compare` | 按页比较各轮并输出确定性 `rounds-compare.jsonl`（差异分类、共识、`needs_extra_round`） |
+| `rounds alto` | 由单轮记录导出 ALTO XML 4.4（`PHYSICAL_IMG_NR`／`PRINTED_IMG_NR`／`LANG`／`BASEDIRECTION`） |
 
 > 过渡说明（ADR-0135，2026-12-20）：本书术语／人名库已切换为 SEP-CN `sep-cn` 剖面快照，机器门禁与渲染改由 `sep-core` 的 `sep termbase` 承担（见 `../sep-core/README.md` 与 `../rules/00-book-project.md` §6.2）；`thorndike termbase` 仅保留旧 `thorndike/term` 剖面的过渡实现与单测，不再入本书门禁。
 
@@ -119,8 +142,8 @@ cargo run --locked --release -- check repo
 cargo run --locked --release -- tei check <TEI>      # 001-C0；project 见上
 ```
 
-CI（`.github/workflows/ci.yml`）执行上述标准命令的 CI 可执行子集，另跑 `sep termbase` 六项、分 crate 覆盖率阈值（thorndike-core ≥90%／sep-core ≥60%）与 markdownlint 两步；thorndike-core 行覆盖率 93.71%（2026-12-21 本地实测，含 `tei` 模块 96.60%），数值以 CI 日志为准。本地 `check all` 额外校验 `_sources/` 的 8 底本＋52 对校本（60 本口径）哈希。Dependabot 每周检查 Cargo 与 GitHub Actions 升级。依赖与替代方案见根目录 `DEPENDENCIES.md`。
+CI（`.github/workflows/ci.yml`）执行上述标准命令的 CI 可执行子集，另跑 `sep termbase` 六项、分 crate 覆盖率阈值（thorndike-core ≥90%／sep-core ≥60%）与 markdownlint 两步；thorndike-core 行覆盖率 90.63%（2026-12-23 本地实测，`--fail-under-lines 90` 通过；新增 `errata`／`fb2`／`rounds` 模块后已补测达标），数值以 CI 日志为准。本地 `check all` 额外校验 `_sources/` 的 8 底本＋50 对校本（58 本口径）哈希。Dependabot 每周检查 Cargo 与 GitHub Actions 升级。依赖与替代方案见根目录 `DEPENDENCIES.md`。
 
 ## 只读约束
 
-全部检查器只读仓库，不修改任何文件；写入只发生在进程标准输出。`state/`、`script/`、`target/`、`_sources/` 不入库。
+`thorndike check *` 与 `thorndike tei check` 只读仓库，不修改任何文件；写入只发生在进程标准输出或显式输出目标。`tei project --out <FILE>` 与过渡期的 `thorndike termbase render` 会写指定文件（采用同目录临时文件、`create_new`、读回校验与原子替换；校验失败不写盘）。`state/`、`script/`、`target/`、`_sources/` 不入库。

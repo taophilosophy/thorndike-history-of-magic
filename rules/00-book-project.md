@@ -6,11 +6,11 @@
 
 1.1 对象为 Lynn Thorndike, *A History of Magic and Experimental Science*（8 vols., 1923—1958）之简体中文全译。
 
-1.2 文字基准（authority）：八卷一律以初版初印为文字基准（ADR-0130，2026-12-18 用户裁定）：第 1、2 卷为 1923 年 Macmillan 初版初印；第 3、4 卷为 1934 年 Columbia University Press 初版初印；第 5、6 卷为 1941 年初版初印；第 7、8 卷为 1958 年初版初印。1929 年 Macmillan “Second Printing with corrections” 与各卷后印次均作对校本／见证本，其订正与异文逐条登记、裁定，不自动取代初印读法（`specs/001-critical-en-base-text/spec.md` rev 2）。
+1.2 文字基准与默认正确文本（D-16／ADR-0145，2026-12-22 修订 ADR-0130 文字基准部分）：以重印或再版读法为默认正确文本（各卷取已核验的最新订正重印／再版；重印彼此互异时全部登记于 `baseline/errata/errata.jsonl` 并逐条裁定）。第 1、2 卷涉 1929 年 Macmillan “Second Printing with corrections”等，第 3–8 卷涉各卷后印次（1953／1959／1960／1964／1966 等）；初版初印（第 1–2 卷 1923 年 Macmillan，第 3–4 卷 1934 年 Columbia University Press，第 5–6 卷 1941 年初版初印，第 7–8 卷 1958 年初版初印）作为底本扫描记录与页锚基准，其读法逐条保存在 `baseline/errata/` 与 `baseline/witnesses/`。手滑类错误（语法疏忽、重复、漏字、拼写／排印）在译文中直接改正、通常不出注；仅对影响学术理解的实质性差异或残留错误出注；所有差异均须登记（ADR-0145；原 ADR-0130 初印权威序由本款修订）。
 
-  扫描底本与文字基准分离：卷 I–II 底本扫描为 1929 订正二印，卷 III–IV 底本扫描为 1934 初版的 **1960 第三印**，卷 V 底本扫描为 1941 初版的 **1959 第三印**，卷 VI–VIII 底本扫描为初版初印；底本扫描仅作页图来源，版权页证据见 `_sources/audit/baseline_verification-2026-12-16.md` 与 `baseline/sources.json`。
+  扫描底本与文字基准：2026-12-21 经用户批准升级后，卷 I–III、V–VIII 底本扫描均为初版初印（I 1923 UMich、II 1923 DLI，III 1934 OSU，V 1941 OSU，VII–VIII 1958 OSU）；卷 VI 底本为 1941 初版初印（arlima）。2026-12-22 经 ADR-0144 收口，卷 IV 底本改为 1934 初版初印对开扫描 `_sources/vol4_1934_spread.pdf`，原 1960 第三印移入 `_sources/alt/vol4/vol4_1960_dli.pdf` 作对校。原 1929 订正二印与各后印底本均移入 `_sources/alt/` 作对校。版权页证据见 `_sources/audit/baseline_verification-2026-12-16.md`、`_sources/audit/baseline_replacement-2026-12-21.md`、`_sources/audit/baseline_verification-vol4-2026-12-22.md` 与 `baseline/sources.json`（ADR-0138、ADR-0144）。
 
-1.3 所有底本 PDF 登记于 `baseline/sources.json`，包含卷次、版次、文件名、SHA-256、PDF 页数、印刷页数、来源 URL 与获取日期；对校本（35 本）登记于 `baseline/alt-sources.json`（43 本有效扫描本口径）；原始 PDF 存 `_sources/`，不纳入 Git。
+1.3 所有底本 PDF 登记于 `baseline/sources.json`，包含卷次、版次、文件名、SHA-256、PDF 页数、印刷页数、来源 URL 与获取日期；对校本（50 本）登记于 `baseline/alt-sources.json`（58 本有效扫描本口径）；原始 PDF 存 `_sources/`，不纳入 Git。
 
 1.4 不得修改 `C:\Users\ykla\Documents\SEP-CN` 内任何文件。SEP-CN 的规则、ADR、模板与代码可只读引用或复制到本仓库，归属依 BSD-2-Clause 与 `NOTICE`。
 
@@ -26,7 +26,7 @@
 * 章节标题与层级、段落边界、引文、列表、表格、图题；
 * 原有脚注及其编号与位置；原书脚注键用 `fn<印刷页码>-<页内编号>`（如 `[^fn1-1]`、`[^fn5-3]`），译文沿用同一键；
 * 页边短注（margin notes）按其原书段落归属，转写为对应段落开头的加粗短句（如 `**Aim of this book.**`），不另立标题层级；
-* 原书错字照录，不静默改正；疑点登记于勘误表或页级见证记录；
+* 初版初印读法与默认正确文本：初版初印底本读法逐条登记于 `baseline/errata/errata.jsonl` 与页级见证记录；默认正确文本按重印／再版读法（D-16／ADR-0145），手滑类直接改正不出注，仅实质性差异或残留错误出注；与初印的任何差异必须先登记，不得静默改写；
 * 无法辨识处以 `[unclear]` 表示；存疑读法以 `[?]` 标注。
 
 2.4 **原书页码边界**：在页界处插入内联 HTML 注释 `<!-- p.N -->`（N 为原书印刷页码；罗马数字页码写作 `<!-- p.xii -->`；无印刷页码的页写作 `<!-- scan.N -->`，N 为 PDF 页序）。每章/每文件起始页的注释置于该页第一行文字之前；其余页界精确放在上一页最后文字与下一页第一字之间（必要时可置于词内）。
@@ -129,14 +129,16 @@ pending → cleared → ex-04_checked（源审计）→ tr-02_checked（初译�
 
 6.2 首批检查项：
 
-* `thorndike check sources`：核对 `baseline/sources.json` 8 底本与 `baseline/alt-sources.json` 35 对校本的 SHA-256、字节数、必填字段与数量（43 本口径）；`pdf_pages` 只校验字段，实际 PDF 页数由 2026-12-16 审计（`_sources/audit/`）另核；
+* `thorndike check sources`：核对 `baseline/sources.json` 8 底本与 `baseline/alt-sources.json` 50 对校本的 SHA-256、字节数、必填字段与数量（58 本口径）；`pdf_pages` 只校验字段，实际 PDF 页数由 2026-12-16／2026-12-21 审计（`_sources/audit/`）另核；
 * `thorndike check summary`：核对 `zh/SUMMARY.md` 链接文件存在、H1 与目录文字一致；
 * `thorndike check quotes`：检查 `zh/` 中的直角引号、直引号与引号配对；
 * `thorndike check doc-size`：叙事/规则/规格文件超限检查；
 * `thorndike check junk`：根目录白名单与临时物检查；
 * `thorndike check pages`：`en/` 页锚点与 `zh/` 页脚注配对检查；
 * `thorndike check transcription`：页级台账与版式台账检查；
-* `thorndike check repo`／`all`：仓库门禁聚合（`all` 含底本与 35 对校本哈希校验）；
+* `thorndike errata check|render [--check]`：全局勘误表校验与生成（I 组，D-16／ADR-0145）；机器源 `baseline/errata/errata.jsonl`，人读册 `baseline/errata/errata.md` 由工具生成、禁手改；
+* `thorndike fb2 check|render [--check]`：俄语 FB2 → `ru/` GitBook 转换与 1:1 段落守恒（J 组，D-17／ADR-0146）；`rounds check|compare|alto`：多轮独立直读记录与 ALTO 4.4 导出（B0，D-14／ADR-0143）；
+* `thorndike check repo`／`all`：仓库门禁聚合（`all` 含 8 底本与 50 对校本哈希校验，58 本口径）；
 * `sep termbase check|render|check-md`（及 `sep termbase` 其余子命令）：术语／人名 TBX 机器载体验证与 Markdown 装配（`sep-cn/term`／`sep-cn/person` 剖面；见 §3.6、§8；ADR-0135）；旧 `thorndike termbase` 仅留作旧 `thorndike/term` 剖面的过渡，不入本书门禁；
 * `sep-core/` 移植的其余检查与六轴工具（`axis`、`qchain`、`checks/*`）按本书数据适配与沙盘验证进度启用，清单与迁移矩阵见 `specs/081-sep-cn-full-reuse-and-flow-rehearsal/`（ADR-0134）；
 * `thorndike check junk` 的白名单由 `rules/layout.json` 单源生成（见 §8）。

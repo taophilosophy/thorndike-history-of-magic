@@ -15,7 +15,7 @@
 ## 按任务类型的必读
 
 | 要做什么 | 先读 |
-| ---- | ---- |
+| -------- | ---- |
 | 任何任务开始 | `rules/00-book-project.md`、`rules/08-intent-first.md`；开工前标准筛查按 `rules/08-intent-first.md` §13 |
 | 转写底本 | `rules/00-book-project.md` §2；`baseline/sources.json`、`baseline/alt-sources.json`；`specs/001-critical-en-base-text/spec.md` |
 | 翻译、校对章节 | `rules/04-translation-workflow.md`、`rules/02-style.md`、`rules/03-terminology.md`、`rules/07-academic-norms.md`；六轴判据 `specs/060-six-axis-quality-gates/checklists/q1-cite.md` … `q6-punct.md`；试金石 `specs/060-six-axis-quality-gates/trial.md` |
@@ -34,7 +34,7 @@
 | ---- | ---- | ---- |
 | SEP-CN 只读 | 不得修改 `C:\Users\ykla\Documents\SEP-CN` 内任何文件；只读或复制到本仓库。 | 用户 2026-12-16 |
 | 零信任 | 不信任既有 OCR 或他人转录；不以 PG、IA/DLI 文本、既有译文作底稿。必须由当前模型直接读取扫描页图逐页转写。PG 文本仅作辅助见证本，差异登记 `baseline/witnesses/`。 | 用户 2026-12-16；`rules/00-book-project.md` §2 |
-| 底本图像 | 八卷扫描底本登记 `baseline/sources.json`；对校本登记 `baseline/alt-sources.json`（现 8＋35＝43 本）；文件存 `_sources/`（gitignore，不入库）。 | `rules/00-book-project.md` §1.3、§2 |
+| 底本图像 | 八卷扫描底本登记 `baseline/sources.json`；对校本登记 `baseline/alt-sources.json`（现 8＋50＝58 本；2026-12-22 卷 IV 收口，ADR-0144）；文件存 `_sources/`（gitignore，不入库）。 | `rules/00-book-project.md` §1.3、§2 |
 | 文字基准 | 八卷均为初版初印（I–II 1923、III–IV 1934、V–VI 1941、VII–VIII 1958）；1929 订正二印与后印次只作对校本／见证本，异文逐条裁定（ADR-0130）。 | `rules/00-book-project.md` §1.2；ADR-0130 |
 | 页码 | `en/` 在原书页界处内联 `<!-- p.N -->`／`<!-- p.xii -->`／`<!-- scan.N -->`；`zh/` 在对应位置用脚注 `[^pgN]`，脚注文本为“原书第 N 页。”；不标译文页码。 | 用户 2026-12-16；`rules/00-book-project.md` §2.4、§4.2 |
 | 目录结构 | GitBook；`zh/SUMMARY.md` 唯一目录源；一册一个文件夹，文件夹名为英语卷名；章文件 `NN_English_Title.md`；`en/` 与 `zh/` 路径逐字镜像。 | 用户 2026-12-16；`rules/00-book-project.md` §3 |
@@ -49,11 +49,12 @@
 
 ## 当前阶段
 
-* 八卷扫描底本（8）与对校本（35）共 43 本已登记哈希（`baseline/sources.json`、`baseline/alt-sources.json`）；翻译流程暂停，`zh/` 仅保留骨架。
-* `en/` 原文逐页转写与原文治理进行中（`specs/001-critical-en-base-text/`，2026-12-19 进度）：
-  * A1–A6、G1、G3 已完成；A5 三页试金石（卷 I p.12、卷 III p.5、卷 VIII p.5）另计；
-  * B 组正式转写 12 页：卷 VI 底本 `vol6_arlima` 扫描页 1–12（ok=5、blank=7），B 组覆盖率 12/36525＝0.0329%；卷 I 第 1 章印刷页 1–11 为 000 阶段既有试点（另计）；
-  * 阶段 1.5（A7 候选取用）与 C–F 组待批准；无本地 OCR／本地 LLM 调用。
+* 八卷扫描底本（8）与对校本（50）共 58 本已登记哈希（`baseline/sources.json`、`baseline/alt-sources.json`）；翻译流程暂停，`zh/` 仅保留骨架；`ru/` 为俄语出版译本对照（J 组，D-17／ADR-0146），全局勘误表在 `baseline/errata/`（I 组，D-16／ADR-0145）。
+* `en/` 原文逐页转写与原文治理进行中（`specs/001-critical-en-base-text/`，rev 7，2026-12-23 进度；65 节点已完成 18）：
+  * A1–A6、C0、B0、G1、G3 已完成；A5 三页试金石（卷 I p.12、卷 III p.5、卷 VIII p.5）另计；
+  * B 组正式转写 12 页：卷 VI 底本 `vol6_arlima` 扫描页 1–12（ok=5、blank=7；H2 台账已入库 2026-12-22），B 组覆盖率 12/36525＝0.0329%；卷 I 第 1 章印刷页 1–11 为 000 阶段既有试点，H1 已完成溯源核订（9 条异文候选移交 D 组，`en/` 未改）；
+  * H 组：H1–H4 完成（2026-12-22／12-23；H4 全量门禁与覆盖率实测见 `results/2026-12-23-audit-gates.txt`），H5–H6 进行中；I 组 I1 完成、I2 随 B／C／D；J 组 J1–J3 完成、J4 随翻译阶段；
+  * 阶段 1.5（A7 候选取用）与 C–F 组为“已批准（待执行）”；无本地 OCR／本地 LLM 调用。
 * 规则经四次再基线至 SEP-CN `9c61660f9`（ADR-0134）；`sep-core/` 161 文件完全独立副本（二 crate：`thorndike`＋`sep`）；术语／人名库整本快照（terms 10,030 条／persons 4,935 条，`sep-cn` 剖面，ADR-0135）；`tools/data/` 8 件六轴数据表复用；7 份 SEP-CN 流程规格核心文本复刻（005／030／039／063／069／070／073，ADR-0136）；11 技能迁 `.specify/skills/`。
 * 迁移总案与只读沙盘：`specs/081-sep-cn-full-reuse-and-flow-rehearsal/`（六轴、qchain、termbase 与多项 `sep check` 沙盘通过；翻译试金石待你另批）。
 * 工程门禁：`cargo test --locked`、`cargo clippy --all-targets --locked -- -D warnings -D unsafe_code`、`cargo deny check`、`sep --json termbase check --kind terms|persons --idempotent`、`sep --json termbase render --kind terms|persons --check`、`sep --json termbase check-md --kind terms|persons`、`cargo run --locked --release -- check repo`（本地全量用 `check all`）；CI 另跑 markdownlint 与覆盖率阈值（thorndike-core ≥90%／sep-core ≥60%）。
