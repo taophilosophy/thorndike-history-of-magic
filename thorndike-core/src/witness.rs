@@ -9,7 +9,9 @@
 //!   文字绘制算子，保留图像、页框与页数；写盘后重新载入核对页数、页框与图像字节。
 //! * `witness project`：把 pages.jsonl 机械投影为流式段落（去行末连字符、合并跨页段落），
 //!   确定性输出。
-//! * `witness check`：校验登记册与文件一一对应、页序连续、文本无控制字符／私用区字符。
+//! * `witness check`：校验登记册与文件一一对应、页序连续、文本无控制字符／私用区字符；
+//!   `--textfree` 另做剥离后残留审计（重抽文字、页面注释、嵌入附件、`/ActualText` 标记内容，
+//!   `--original` 逐页比对页框）。
 //!
 //! 工具只读 PDF 与登记文件；不承担 OCR 辨字（001 R-02／R-03）。
 
@@ -70,9 +72,13 @@ pub enum WitnessWhat {
     Check {
         /// registry.json
         registry: PathBuf,
-        /// 抽检已登记的剥离副本：仍能抽出非空文字即报 `E_WIT_RESIDUAL_TEXT`
+        /// 抽检已登记的剥离副本：仍能抽出非空文字即报 `E_WIT_RESIDUAL_TEXT`；
+        /// 另查注记、嵌入附件与 `/ActualText` 标记内容
         #[arg(long)]
         textfree: Option<PathBuf>,
+        /// 对照原件：与抽检副本逐页比对页框（MediaBox／CropBox 等）；缺省跳过页框比对
+        #[arg(long, requires = "textfree")]
+        original: Option<PathBuf>,
     },
 }
 
@@ -84,10 +90,15 @@ pub fn run(what: &WitnessWhat, root: &Path) -> Result<Outcome, AppError> {
         }
         WitnessWhat::Strip { pdf, out } => strip_cmd(&resolve(root, pdf), &resolve(root, out), root),
         WitnessWhat::Project { pages, out } => project_cmd(&resolve(root, pages), &resolve(root, out), root),
-        WitnessWhat::Check { registry, textfree } => check_cmd(
+        WitnessWhat::Check {
+            registry,
+            textfree,
+            original,
+        } => check_cmd(
             &resolve(root, registry),
             root,
             textfree.as_ref().map(|path| resolve(root, path)).as_deref(),
+            original.as_ref().map(|path| resolve(root, path)).as_deref(),
         ),
     }
 }
@@ -1803,7 +1814,12 @@ fn directory_files(dir: &Path, extension: &str, root: &Path, outcome: &mut Outco
     files
 }
 
-fn check_cmd(registry_path: &Path, root: &Path, textfree_audit: Option<&Path>) -> Result<Outcome, AppError> {
+fn check_cmd(
+    registry_path: &Path,
+    root: &Path,
+    textfree_audit: Option<&Path>,
+    original: Option<&Path>,
+) -> Result<Outcome, AppError> {
     if !registry_path.is_file() {
         return Err(AppError::Missing(format!("登记册不存在：{}", rel(root, registry_path))));
     }
@@ -1811,6 +1827,14 @@ fn check_cmd(registry_path: &Path, root: &Path, textfree_audit: Option<&Path>) -
         && !path.is_file()
     {
         return Err(AppError::Missing(format!("抽检副本不存在：{}", rel(root, path))));
+    }
+    if let Some(path) = original
+        && !path.is_file()
+    {
+        return Err(AppError::Missing(format!("对照原件不存在：{}", rel(root, path))));
+    }
+    if original.is_some() && textfree_audit.is_none() {
+        return Err(data_error("--original 须与 --textfree 同用：页框比对以抽检副本为对象"));
     }
     let content = fs::read_to_string(registry_path).map_err(|err| data_error(format!("读取登记册失败：{err}")))?;
     let value: Value = serde_json::from_str(&content).map_err(|err| data_error(format!("登记册非法 JSON：{err}")))?;
@@ -2081,7 +2105,7 @@ fn check_cmd(registry_path: &Path, root: &Path, textfree_audit: Option<&Path>) -
     insert_data(&mut outcome, "pages_files", json!(pages_files.len()));
     insert_data(&mut outcome, "pages", json!(pages_total));
     insert_data(&mut outcome, "statuses", json!(statuses));
-    let audit = textfree_audit.map(|path| audit_textfree(path, root, &registered, &mut outcome));
+    let audit = textfree_audit.map(|path| audit_textfree(path, original, root, &registered, &mut outcome));
     if let Some(audit) = audit {
         insert_data(&mut outcome, "textfree_audit", audit);
     }
@@ -2096,15 +2120,251 @@ fn same_path(left: &Path, right: &Path) -> bool {
     }
 }
 
-/// `check --textfree`：对已登记的剥离副本逐页重抽，仍出现非空文字即判残留。
+/// 解一层间接引用（解析失败时保留原对象）。
+fn resolve_indirect<'a>(doc: &'a Document, object: &'a Object) -> &'a Object {
+    match object {
+        Object::Reference(id) => doc.get_object(*id).unwrap_or(object),
+        _ => object,
+    }
+}
+
+/// 逐页统计 `/Annots` 条目数；注释外观流 `/AP` 可藏文字而 `strip` 不清除。
+fn annot_counts(doc: &Document, pages: &BTreeMap<u32, ObjectId>) -> Vec<(u32, usize)> {
+    let mut counts = Vec::new();
+    for (page, page_id) in pages {
+        let count = doc
+            .get_dictionary(*page_id)
+            .ok()
+            .and_then(|dict| dict.get(b"Annots").ok())
+            .map(|object| resolve_indirect(doc, object))
+            .and_then(|object| object.as_array().ok())
+            .map_or(0, Vec::len);
+        if count > 0 {
+            counts.push((*page, count));
+        }
+    }
+    counts
+}
+
+/// 名称树条目数：`/Names` 为「键／值」成对数组，取半；`/Kids` 递归。
+fn name_tree_entries(doc: &Document, node: &Dictionary, depth: u32) -> usize {
+    if depth > MAX_FORM_DEPTH {
+        return 0;
+    }
+    let mut count = node
+        .get(b"Names")
+        .ok()
+        .map(|object| resolve_indirect(doc, object))
+        .and_then(|object| object.as_array().ok())
+        .map_or(0, |names| names.len() / 2);
+    if let Some(kids) = node
+        .get(b"Kids")
+        .ok()
+        .map(|object| resolve_indirect(doc, object))
+        .and_then(|object| object.as_array().ok())
+    {
+        for kid in kids {
+            if let Ok(dict) = resolve_indirect(doc, kid).as_dict() {
+                count += name_tree_entries(doc, dict, depth + 1);
+            }
+        }
+    }
+    count
+}
+
+/// 文档级嵌入附件数（`/Root /Names /EmbeddedFiles` 名称树条目）；OCR 结果可作附件嵌入。
+fn embedded_file_count(doc: &Document) -> usize {
+    doc.catalog()
+        .ok()
+        .and_then(|catalog| dict_entry(doc, catalog, b"Names"))
+        .and_then(|names| dict_entry(doc, names, b"EmbeddedFiles"))
+        .map_or(0, |tree| name_tree_entries(doc, tree, 0))
+}
+
+fn property_dict_has_actualtext(doc: &Document, object: &Object) -> bool {
+    resolve_indirect(doc, object)
+        .as_dict()
+        .is_ok_and(|dict| dict.get(b"ActualText").is_ok())
+}
+
+fn named_property_object<'a>(doc: &'a Document, resources: Option<&'a Dictionary>, name: &[u8]) -> Option<&'a Object> {
+    let properties = dict_entry(doc, resources?, b"Properties")?;
+    properties.get(name).ok()
+}
+
+/// 统计一段内容流里带 `/ActualText` 的标记内容（`BDC`／`DP`；属性可内联，或经 `/Properties` 命名）。
+fn count_actualtext(doc: &Document, resources: Option<&Dictionary>, data: &[u8]) -> usize {
+    let Ok(content) = Content::decode(data) else {
+        // 解不开时退回字节探测：宁可误报，不可漏报。
+        return data
+            .windows(b"/ActualText".len())
+            .filter(|window| *window == b"/ActualText")
+            .count();
+    };
+    let mut count = 0;
+    for operation in &content.operations {
+        if !matches!(operation.operator.as_str(), "BDC" | "DP") {
+            continue;
+        }
+        let Some(property) = operation.operands.get(1) else {
+            continue;
+        };
+        let hit = match property {
+            Object::Name(name) => named_property_object(doc, resources, name)
+                .is_some_and(|object| property_dict_has_actualtext(doc, object)),
+            _ => property_dict_has_actualtext(doc, property),
+        };
+        if hit {
+            count += 1;
+        }
+    }
+    count
+}
+
+#[derive(Debug, Default)]
+struct ActualTextFindings {
+    total: usize,
+    pages: Vec<(u32, usize)>,
+    forms: usize,
+    unscanned: Vec<String>,
+}
+
+/// 按页递归收集可达 Form XObject 及其生效资源字典（Form 无 `/Resources` 时沿用引用方）。
+fn collect_forms_with_resources<'a>(
+    doc: &'a Document,
+    resources: Option<&'a Dictionary>,
+    visited: &mut HashSet<ObjectId>,
+    forms: &mut Vec<(ObjectId, Option<&'a Dictionary>)>,
+) {
+    let Some(resources) = resources else {
+        return;
+    };
+    let Some(xobjects) = dict_entry(doc, resources, b"XObject") else {
+        return;
+    };
+    for (_name, entry) in xobjects.iter() {
+        let Ok(id) = entry.as_reference() else {
+            continue;
+        };
+        if !visited.insert(id) {
+            continue;
+        }
+        let Ok(object) = doc.get_object(id) else {
+            continue;
+        };
+        let Ok(stream) = object.as_stream() else {
+            continue;
+        };
+        let subtype = stream
+            .dict
+            .get(b"Subtype")
+            .ok()
+            .and_then(|object| object.as_name().ok())
+            .unwrap_or_default();
+        if subtype == b"Form" {
+            let own = dict_entry(doc, &stream.dict, b"Resources").or(Some(resources));
+            forms.push((id, own));
+            collect_forms_with_resources(doc, own, visited, forms);
+        }
+    }
+}
+
+fn actualtext_findings(doc: &Document, pages: &BTreeMap<u32, ObjectId>) -> ActualTextFindings {
+    let mut findings = ActualTextFindings::default();
+    for (page, page_id) in pages {
+        let resources = page_resources(doc, *page_id);
+        match doc.get_page_content_with_limit(*page_id, MAX_DECOMPRESSED) {
+            Ok(content) => {
+                let count = count_actualtext(doc, resources, &content);
+                if count > 0 {
+                    findings.pages.push((*page, count));
+                    findings.total += count;
+                }
+            }
+            Err(err) => findings.unscanned.push(format!("页 {page}：{err}")),
+        }
+    }
+    let mut visited = HashSet::new();
+    let mut forms: Vec<(ObjectId, Option<&Dictionary>)> = Vec::new();
+    for page_id in pages.values() {
+        collect_forms_with_resources(doc, page_resources(doc, *page_id), &mut visited, &mut forms);
+    }
+    for (form_id, form_resources) in forms {
+        let Ok(object) = doc.get_object(form_id) else {
+            continue;
+        };
+        let Ok(stream) = object.as_stream() else {
+            continue;
+        };
+        match stream.decompressed_content() {
+            Ok(data) => {
+                let count = count_actualtext(doc, form_resources, &data);
+                if count > 0 {
+                    findings.forms += count;
+                    findings.total += count;
+                }
+            }
+            Err(err) => findings.unscanned.push(format!("Form {form_id:?}：{err}")),
+        }
+    }
+    findings
+}
+
+/// 逐页比对两份文档的页框直接值（MediaBox／CropBox／BleedBox／TrimBox／ArtBox）。
+fn box_differences(original: &[PageBoxes], copy: &[PageBoxes]) -> Vec<String> {
+    if original.len() != copy.len() {
+        return vec![format!("页数不一致：原件 {}，副本 {}", original.len(), copy.len())];
+    }
+    let mut diffs = Vec::new();
+    for (left, right) in original.iter().zip(copy) {
+        if left.values == right.values {
+            continue;
+        }
+        for key in ["MediaBox", "CropBox", "BleedBox", "TrimBox", "ArtBox"] {
+            match (left.values.get(key), right.values.get(key)) {
+                (None, None) => {}
+                (Some(value), Some(other)) if value == other => {}
+                (Some(value), None) => diffs.push(format!("页 {} {key}：原件 {value:?}／副本缺省", left.page)),
+                (None, Some(other)) => diffs.push(format!("页 {} {key}：原件缺省／副本 {other:?}", left.page)),
+                (Some(value), Some(other)) => {
+                    diffs.push(format!("页 {} {key}：原件 {value:?}／副本 {other:?}", left.page));
+                }
+            }
+        }
+    }
+    diffs
+}
+
+/// `check --textfree`：对已登记的剥离副本做残留审计（契约条 35、条 48–51）。
 ///
-/// 只判「抽得出非空文字」；`garbage` 页（解码失败、文本为空）无法证明无文字，记告警不判违例。
-fn audit_textfree(path: &Path, root: &Path, registered: &RegisteredFiles, outcome: &mut Outcome) -> Value {
+/// 五类谓词：重抽后仍有非空文字 `E_WIT_RESIDUAL_TEXT`；页面注释 > 0 `E_WIT_TEXTFREE_ANNOT`；
+/// `/Names/EmbeddedFiles` 非空 `E_WIT_TEXTFREE_EMBED`；内容流（含 Form）出现 `/ActualText`
+/// `E_WIT_TEXTFREE_ACTUALTEXT`；给 `--original` 时逐页页框不一致 `E_WIT_TEXTFREE_BOX`。
+/// 后四类载体均可能藏文字而 `strip` 不清除，故须在副本上单独查。`garbage` 页（解码失败、
+/// 文本为空）无法证明无文字，记告警不判违例。
+fn audit_textfree(
+    path: &Path,
+    original: Option<&Path>,
+    root: &Path,
+    registered: &RegisteredFiles,
+    outcome: &mut Outcome,
+) -> Value {
     let label = rel(root, path);
     if !registered.textfree_paths.iter().any(|known| same_path(known, path)) {
         outcome.err("E_WIT_UNREGISTERED", format!("{label}: 抽检对象未登记为剥离副本"));
         return json!({"path": label, "registered": false, "audited": false});
     }
+    // 页框只取原件的直接值、算完即放，避免同时持有两份整本 PDF。
+    let original_boxes = original.and_then(|path| match Document::load(path) {
+        Ok(doc) => Some(page_boxes(&doc, &doc.get_pages())),
+        Err(err) => {
+            outcome.err(
+                "E_WIT_PDF_LOAD",
+                format!("{}: 对照原件读取失败：{err}", rel(root, path)),
+            );
+            None
+        }
+    });
     let doc = match Document::load(path) {
         Ok(doc) => doc,
         Err(err) => {
@@ -2113,6 +2373,81 @@ fn audit_textfree(path: &Path, root: &Path, registered: &RegisteredFiles, outcom
         }
     };
     let pages = doc.get_pages();
+
+    let (boxes_match, box_check) = if original.is_none() {
+        (Value::Null, "skipped")
+    } else if let Some(before) = &original_boxes {
+        let diffs = box_differences(before, &page_boxes(&doc, &pages));
+        if diffs.is_empty() {
+            (json!(true), "ok")
+        } else {
+            let shown = diffs.iter().take(10).cloned().collect::<Vec<_>>().join("；");
+            let tail = if diffs.len() > 10 {
+                format!("……另有 {} 处", diffs.len() - 10)
+            } else {
+                String::new()
+            };
+            outcome.err(
+                "E_WIT_TEXTFREE_BOX",
+                format!("{label}: 页框与原件不一致：{shown}{tail}"),
+            );
+            (json!(false), "mismatch")
+        }
+    } else {
+        (Value::Null, "error")
+    };
+
+    let annots = annot_counts(&doc, &pages);
+    let annot_total: usize = annots.iter().map(|(_page, count)| count).sum();
+    if annot_total > 0 {
+        let shown = annots
+            .iter()
+            .take(10)
+            .map(|(page, count)| format!("第 {page} 页 {count} 个"))
+            .collect::<Vec<_>>()
+            .join("、");
+        outcome.err(
+            "E_WIT_TEXTFREE_ANNOT",
+            format!("{label}: 剥离副本仍有 {annot_total} 个页面注释（{shown}），注释外观流可藏文本"),
+        );
+    }
+
+    let embedded_files = embedded_file_count(&doc);
+    if embedded_files > 0 {
+        outcome.err(
+            "E_WIT_TEXTFREE_EMBED",
+            format!("{label}: 剥离副本 /Names/EmbeddedFiles 非空（{embedded_files} 项），OCR 结果可作附件嵌入"),
+        );
+    }
+
+    let marked = actualtext_findings(&doc, &pages);
+    if marked.total > 0 {
+        let mut shown = marked
+            .pages
+            .iter()
+            .take(10)
+            .map(|(page, count)| format!("第 {page} 页 {count} 处"))
+            .collect::<Vec<_>>();
+        if marked.forms > 0 {
+            shown.push(format!("Form 内 {} 处", marked.forms));
+        }
+        outcome.err(
+            "E_WIT_TEXTFREE_ACTUALTEXT",
+            format!(
+                "{label}: 内容流含 /ActualText 标记内容共 {} 处（{}）",
+                marked.total,
+                shown.join("、")
+            ),
+        );
+    }
+    if !marked.unscanned.is_empty() {
+        let shown = marked.unscanned.iter().take(10).cloned().collect::<Vec<_>>().join("；");
+        outcome.warn(
+            "W_WIT_TEXTFREE_SCAN",
+            format!("{label}: 部分内容流无法扫描 /ActualText：{shown}"),
+        );
+    }
+
     let mut residual: Vec<(u32, usize)> = Vec::new();
     let mut undecoded: Vec<u32> = Vec::new();
     let mut residual_chars = 0usize;
@@ -2160,7 +2495,14 @@ fn audit_textfree(path: &Path, root: &Path, registered: &RegisteredFiles, outcom
         "path": label,
         "registered": true,
         "audited": true,
+        "original": original.map(|path| rel(root, path)),
         "pdf_pages": pages.len(),
+        "pages": pages.len(),
+        "annots": annot_total,
+        "embedded_files": embedded_files,
+        "actualtext": marked.total,
+        "boxes_match": boxes_match,
+        "box_check": box_check,
         "residual_pages": residual.len(),
         "residual_chars": residual_chars,
         "undecoded_pages": undecoded.len(),
@@ -2711,6 +3053,7 @@ mod tests {
             &WitnessWhat::Check {
                 registry: registry.clone(),
                 textfree: None,
+                original: None,
             },
             &root,
         )
@@ -2724,6 +3067,7 @@ mod tests {
             &WitnessWhat::Check {
                 registry: registry.clone(),
                 textfree: None,
+                original: None,
             },
             &root,
         )
@@ -2735,6 +3079,7 @@ mod tests {
             &WitnessWhat::Check {
                 registry: registry.clone(),
                 textfree: None,
+                original: None,
             },
             &root,
         )
@@ -2747,6 +3092,7 @@ mod tests {
             &WitnessWhat::Check {
                 registry: registry.clone(),
                 textfree: None,
+                original: None,
             },
             &root,
         )
@@ -2778,6 +3124,7 @@ mod tests {
             &WitnessWhat::Check {
                 registry,
                 textfree: None,
+                original: None,
             },
             &root,
         )
@@ -2798,6 +3145,7 @@ mod tests {
             &WitnessWhat::Check {
                 registry,
                 textfree: None,
+                original: None,
             },
             &root,
         )
@@ -2844,6 +3192,7 @@ mod tests {
             &WitnessWhat::Check {
                 registry,
                 textfree: None,
+                original: None,
             },
             &root,
         )
@@ -2880,6 +3229,7 @@ mod tests {
             &WitnessWhat::Check {
                 registry: registry.clone(),
                 textfree: Some(stripped),
+                original: None,
             },
             &root,
         )
@@ -2887,6 +3237,11 @@ mod tests {
         assert!(clean.is_ok(), "{:?}", clean.errors);
         assert_eq!(clean.data["textfree_audit"]["audited"], true);
         assert_eq!(clean.data["textfree_audit"]["residual_pages"], 0);
+        assert_eq!(clean.data["textfree_audit"]["annots"], 0);
+        assert_eq!(clean.data["textfree_audit"]["embedded_files"], 0);
+        assert_eq!(clean.data["textfree_audit"]["actualtext"], 0);
+        assert_eq!(clean.data["textfree_audit"]["box_check"], "skipped");
+        assert!(clean.data["textfree_audit"]["boxes_match"].is_null());
 
         // 负控：含文字的副本登记为剥离副本，抽检须报残留。
         let with_text = root.join("textfree/with_text.pdf");
@@ -2896,6 +3251,7 @@ mod tests {
             &WitnessWhat::Check {
                 registry,
                 textfree: Some(with_text),
+                original: None,
             },
             &root,
         )
@@ -2933,6 +3289,7 @@ mod tests {
             &WitnessWhat::Check {
                 registry: registry.clone(),
                 textfree: None,
+                original: None,
             },
             &root,
         )
@@ -2946,6 +3303,7 @@ mod tests {
             &WitnessWhat::Check {
                 registry: registry.clone(),
                 textfree: Some(stray),
+                original: None,
             },
             &root,
         )
@@ -2965,11 +3323,286 @@ mod tests {
             &WitnessWhat::Check {
                 registry,
                 textfree: Some(root.join("nope.pdf")),
+                original: None,
             },
             &root,
         )
         .unwrap_err();
         assert_eq!(missing.exit_code(), 2);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    /// 残留审计用例的根目录：建好 `textfree/` 与 `pages/` 两个登记目录。
+    fn audit_root(tag: &str) -> PathBuf {
+        let root = temp_dir(tag);
+        fs::create_dir_all(root.join("textfree")).unwrap();
+        fs::create_dir_all(root.join("pages")).unwrap();
+        root
+    }
+
+    /// 把 `source` 剥离到 `root/textfree/copy.pdf`，返回副本与 pages.jsonl 路径。
+    fn audit_strip(root: &Path, source: &Path) -> (PathBuf, PathBuf) {
+        let textfree = root.join("textfree/copy.pdf");
+        let pages = root.join("pages/copy.jsonl");
+        write_pages_jsonl(&pages, "Hello witness");
+        let outcome = run(
+            &WitnessWhat::Strip {
+                pdf: source.to_path_buf(),
+                out: textfree.clone(),
+            },
+            root,
+        )
+        .unwrap();
+        assert!(outcome.is_ok(), "{:?}", outcome.errors);
+        (textfree, pages)
+    }
+
+    /// 在首页挂一个注释（模拟剥离后仍留、外观流可藏文字的注记）。
+    fn add_page_annotation(path: &Path) {
+        let mut doc = Document::load(path).unwrap();
+        let page_id = *doc.get_pages().get(&1).unwrap();
+        let annot_id = doc.add_object(dictionary! {
+            "Type" => "Annot",
+            "Subtype" => "Text",
+            "Rect" => Object::Array(vec![
+                Object::Integer(72),
+                Object::Integer(700),
+                Object::Integer(120),
+                Object::Integer(740),
+            ]),
+            "Contents" => Object::string_literal("sticky note"),
+            "NM" => Object::string_literal("unit-annot"),
+        });
+        let page = doc.get_object_mut(page_id).unwrap().as_dict_mut().unwrap();
+        page.set("Annots", Object::Array(vec![Object::Reference(annot_id)]));
+        doc.save(path).unwrap();
+    }
+
+    /// 在文档级 `/Root /Names /EmbeddedFiles` 挂一个附件（模拟 OCR 结果藏于附件）。
+    fn add_embedded_file(path: &Path) {
+        let mut doc = Document::load(path).unwrap();
+        let catalog_id = doc.trailer.get(b"Root").unwrap().as_reference().unwrap();
+        let payload_id = doc.add_object(Stream::new(
+            dictionary! { "Type" => "EmbeddedFile", "Subtype" => "text/plain" },
+            b"OCR text hidden in an attachment".to_vec(),
+        ));
+        let filespec_id = doc.add_object(dictionary! {
+            "Type" => "Filespec",
+            "F" => Object::string_literal("ocr.txt"),
+            "EF" => dictionary! { "F" => payload_id },
+        });
+        let names_id = doc.add_object(dictionary! {
+            "EmbeddedFiles" => dictionary! {
+                "Names" => Object::Array(vec![
+                    Object::string_literal("ocr.txt"),
+                    Object::Reference(filespec_id),
+                ]),
+            },
+        });
+        let catalog = doc.get_object_mut(catalog_id).unwrap().as_dict_mut().unwrap();
+        catalog.set("Names", Object::Reference(names_id));
+        doc.save(path).unwrap();
+    }
+
+    /// 改写首页 `MediaBox`（构造页框不一致的副本）。
+    fn set_media_box(path: &Path, values: [i64; 4]) {
+        let mut doc = Document::load(path).unwrap();
+        let page_id = *doc.get_pages().get(&1).unwrap();
+        let page = doc.get_object_mut(page_id).unwrap().as_dict_mut().unwrap();
+        page.set(
+            "MediaBox",
+            Object::Array(values.iter().map(|value| Object::Integer(*value)).collect()),
+        );
+        doc.save(path).unwrap();
+    }
+
+    /// 把首页文字包进带 `/ActualText` 的标记内容：`strip` 只删 `Tj`，标记内容与属性会留下。
+    fn set_actualtext_content(path: &Path) {
+        let mut doc = Document::load(path).unwrap();
+        let page_id = *doc.get_pages().get(&1).unwrap();
+        let content = b"q 100 0 0 100 10 10 cm /Im1 Do Q /Span << /ActualText (hidden ocr text) >> BDC \
+                        BT /F1 12 Tf 72 720 Td (visible text) Tj ET EMC";
+        doc.change_page_content(page_id, content.to_vec()).unwrap();
+        doc.save(path).unwrap();
+    }
+
+    #[test]
+    fn check_textfree_audit_flags_page_annotations() {
+        let root = audit_root("check-annot");
+        let source = root.join("source.pdf");
+        build_pdf(&source, true, false);
+        let (textfree, pages) = audit_strip(&root, &source);
+        add_page_annotation(&textfree);
+        let registry = write_registry(&root, &source, &textfree, &pages, 1);
+        let outcome = run(
+            &WitnessWhat::Check {
+                registry,
+                textfree: Some(textfree.clone()),
+                original: None,
+            },
+            &root,
+        )
+        .unwrap();
+        assert_eq!(outcome.exit_code(), 1);
+        assert!(
+            outcome
+                .errors
+                .iter()
+                .any(|finding| finding.code == "E_WIT_TEXTFREE_ANNOT"),
+            "{:?}",
+            outcome.errors
+        );
+        assert_eq!(outcome.data["textfree_audit"]["annots"], 1);
+        assert_eq!(outcome.data["textfree_audit"]["pages"], 1);
+        assert_eq!(outcome.data["textfree_audit"]["embedded_files"], 0);
+        assert_eq!(outcome.data["textfree_audit"]["actualtext"], 0);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn check_textfree_audit_flags_embedded_files() {
+        let root = audit_root("check-embed");
+        let source = root.join("source.pdf");
+        build_pdf(&source, true, false);
+        let (textfree, pages) = audit_strip(&root, &source);
+        add_embedded_file(&textfree);
+        let registry = write_registry(&root, &source, &textfree, &pages, 1);
+        let outcome = run(
+            &WitnessWhat::Check {
+                registry,
+                textfree: Some(textfree.clone()),
+                original: None,
+            },
+            &root,
+        )
+        .unwrap();
+        assert_eq!(outcome.exit_code(), 1);
+        assert!(
+            outcome
+                .errors
+                .iter()
+                .any(|finding| finding.code == "E_WIT_TEXTFREE_EMBED"),
+            "{:?}",
+            outcome.errors
+        );
+        assert_eq!(outcome.data["textfree_audit"]["embedded_files"], 1);
+        assert_eq!(outcome.data["textfree_audit"]["annots"], 0);
+        assert_eq!(outcome.data["textfree_audit"]["actualtext"], 0);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn check_textfree_audit_flags_actualtext_marked_content() {
+        let root = audit_root("check-actualtext");
+        let source = root.join("source.pdf");
+        build_pdf(&source, true, false);
+        set_actualtext_content(&source);
+        let (textfree, pages) = audit_strip(&root, &source);
+        // 剥离只删 Tj：副本仍保留 BDC／EMC 与 /ActualText 属性，文字内容以「不可见却可复制」形式留下。
+        let copy_content = read_page_content(&textfree);
+        assert!(
+            copy_content
+                .windows(b"/ActualText".len())
+                .any(|window| window == b"/ActualText"),
+            "副本应保留标记内容"
+        );
+        assert!(!copy_content.windows(2).any(|window| window == b"Tj"));
+        let registry = write_registry(&root, &source, &textfree, &pages, 1);
+        let outcome = run(
+            &WitnessWhat::Check {
+                registry,
+                textfree: Some(textfree.clone()),
+                original: None,
+            },
+            &root,
+        )
+        .unwrap();
+        assert_eq!(outcome.exit_code(), 1);
+        assert!(
+            outcome
+                .errors
+                .iter()
+                .any(|finding| finding.code == "E_WIT_TEXTFREE_ACTUALTEXT"),
+            "{:?}",
+            outcome.errors
+        );
+        assert_eq!(outcome.data["textfree_audit"]["actualtext"], 1);
+        assert_eq!(outcome.data["textfree_audit"]["residual_pages"], 0);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn check_textfree_audit_compares_boxes_with_original() {
+        let root = audit_root("check-boxes");
+        let source = root.join("source.pdf");
+        build_pdf(&source, true, false);
+        let (textfree, pages) = audit_strip(&root, &source);
+        let registry = write_registry(&root, &source, &textfree, &pages, 1);
+
+        // 缺原件：跳过页框比对，字段记为 skipped／null（不判违例）。
+        let skipped = run(
+            &WitnessWhat::Check {
+                registry: registry.clone(),
+                textfree: Some(textfree.clone()),
+                original: None,
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(skipped.is_ok(), "{:?}", skipped.errors);
+        assert_eq!(skipped.data["textfree_audit"]["box_check"], "skipped");
+        assert!(skipped.data["textfree_audit"]["boxes_match"].is_null());
+
+        // 原件与副本同框：通过。
+        let matching = run(
+            &WitnessWhat::Check {
+                registry: registry.clone(),
+                textfree: Some(textfree.clone()),
+                original: Some(source.clone()),
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(matching.is_ok(), "{:?}", matching.errors);
+        assert_eq!(matching.data["textfree_audit"]["box_check"], "ok");
+        assert_eq!(matching.data["textfree_audit"]["boxes_match"], true);
+        assert_eq!(matching.data["textfree_audit"]["original"], "source.pdf");
+
+        // 副本 MediaBox 被改后重新登记：逐页比对必须报。
+        set_media_box(&textfree, [0, 0, 600, 800]);
+        let registry = write_registry(&root, &source, &textfree, &pages, 1);
+        let mismatched = run(
+            &WitnessWhat::Check {
+                registry: registry.clone(),
+                textfree: Some(textfree.clone()),
+                original: Some(source.clone()),
+            },
+            &root,
+        )
+        .unwrap();
+        assert_eq!(mismatched.exit_code(), 1);
+        assert!(
+            mismatched
+                .errors
+                .iter()
+                .any(|finding| finding.code == "E_WIT_TEXTFREE_BOX"),
+            "{:?}",
+            mismatched.errors
+        );
+        assert_eq!(mismatched.data["textfree_audit"]["box_check"], "mismatch");
+        assert_eq!(mismatched.data["textfree_audit"]["boxes_match"], false);
+
+        // 只给 --original 不给 --textfree 属参数误用（E_DATA，退出 3）。
+        let misuse = run(
+            &WitnessWhat::Check {
+                registry,
+                textfree: None,
+                original: Some(source),
+            },
+            &root,
+        )
+        .unwrap_err();
+        assert_eq!(misuse.exit_code(), 3);
         let _ = fs::remove_dir_all(&root);
     }
 
@@ -2996,13 +3629,27 @@ mod tests {
             "registry.json",
             "--textfree",
             "textfree/copy.pdf",
+            "--original",
+            "sources/original.pdf",
         ])
         .unwrap();
         match cli.command {
             crate::cli::Command::Witness {
-                what: WitnessWhat::Check { textfree, .. },
-            } => assert_eq!(textfree, Some(PathBuf::from("textfree/copy.pdf"))),
+                what: WitnessWhat::Check { textfree, original, .. },
+            } => {
+                assert_eq!(textfree, Some(PathBuf::from("textfree/copy.pdf")));
+                assert_eq!(original, Some(PathBuf::from("sources/original.pdf")));
+            }
             _ => panic!("witness check 未注册"),
         }
+        let missing = crate::cli::Cli::try_parse_from([
+            "thorndike",
+            "witness",
+            "check",
+            "registry.json",
+            "--original",
+            "sources/original.pdf",
+        ]);
+        assert!(missing.is_err(), "--original 须与 --textfree 同用");
     }
 }

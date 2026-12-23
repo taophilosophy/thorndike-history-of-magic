@@ -1,7 +1,7 @@
 # 文本层见证工具契约（`thorndike witness`，001-K1）
 
 * 状态：生效（2026-12-24，001-K1）。**按实现实际行为落文**，非按设想；本文替代 ADR-0150 条 2.1 中「`contracts/textlayer-witness.md` 待建」的占位。
-* 上位：`specs/001-critical-en-base-text/spec.md` §1.4、§3.4；`ren-wu-shu-001.md` K 组 K1；ADR-0150（草案）条 4.1、4.4、6、7、8.3、9。
+* 上位：`specs/001-critical-en-base-text/spec.md` §1.4、§3.4；`ren-wu-shu-001.md` K 组 K1；ADR-0150（**已批 2026-12-24**；条 4.1／4.7 的实施状态见 ADR-0151）条 4.1、4.4、6、7、8.3、9。
 * 实现：`thorndike-core/src/witness.rs`；CLI 注册见 `thorndike-core/src/cli.rs`（`Command::Witness`）。依赖 `lopdf 0.48.0`（`default-features = false`）、`sha2`、`unicode-normalization`；禁 `unsafe`。
 * 证据：`results/001-k1-tool/2026-12-23-k1-tool-trial.md`（两本试金石验收）。
 * 范围：只约束 A 轨（纯 Rust）四子命令。B 轨（Xpdf 4.06）、对拍分层（L1／L2／L5）、覆盖率门槛与体积预算属 ADR-0150 条 4、条 7，不在本契约。
@@ -25,7 +25,7 @@
 | `witness extract` | `<pdf>` | `--out <jsonl>`（必填）、`--pages <spec>`（选填） | `pdf`、`out`、`pdf_pages`、`pages`、`statuses`、`written`、`bytes` |
 | `witness strip` | `<pdf>` | `--out <pdf>`（必填） | `pdf`、`out`、`pdf_pages`、`text_ops_removed`、`images`、`boxes_preserved`、`objects_pruned`、`residual_text_ops`、`sha256`、`bytes` |
 | `witness project` | `<pages.jsonl>` | `--out <jsonl>`（必填） | `pages`、`records`、`out`、`written`、`bytes` |
-| `witness check` | `<registry.json>` | `--textfree <pdf>`（选填） | `registry`、`copies`、`textfree_files`、`pages_files`、`pages`、`statuses`、`textfree_audit`（仅给 `--textfree` 时） |
+| `witness check` | `<registry.json>` | `--textfree <pdf>`（选填）、`--original <pdf>`（选填，须与 `--textfree` 同用） | `registry`、`copies`、`textfree_files`、`pages_files`、`pages`、`statuses`、`textfree_audit`（仅给 `--textfree` 时：`path`、`registered`、`audited`、`original`、`pdf_pages`、`pages`、`annots`、`embedded_files`、`actualtext`、`boxes_match`、`box_check`、`residual_pages`、`residual_chars`、`undecoded_pages`） |
 
 **条 6** 退出码四级（`outcome.rs`）：
 
@@ -33,7 +33,7 @@
 | ---: | --- | --- |
 | 0 | 通过（可有告警，告警不改码） | 全部子命令；`check` 无 error、`project` 无断页、抽检无残留 |
 | 1 | 判据违例 | 仅 `check` 的 `E_WIT_*` 发现、`check --textfree` 的抽检发现、`project` 的 `E_WIT_PAGE_SEQ` |
-| 2 | 输入缺失（`E_INPUT`） | `extract`／`strip` 的 `<pdf>` 不存在；`project` 的 pages.jsonl 不存在；`check` 的 registry.json 不存在；`--textfree` 指定文件不存在 |
+| 2 | 输入缺失（`E_INPUT`） | `extract`／`strip` 的 `<pdf>` 不存在；`project` 的 pages.jsonl 不存在；`check` 的 registry.json 不存在；`--textfree` 或 `--original` 指定文件不存在 |
 | 3 | 数据／实现错误（`E_DATA`） | PDF 载入失败、内容流解析／解压失败、页范围非法、`strip` 守恒违例、写盘失败、`project` 行级错误或重复页号、登记册顶层 JSON／schema／必填目录错误 |
 
 `extract` 不因页状态为 `garbage` 判违例：全部页 `garbage` 仍退出 0 并写文件（`statuses` 反映事实，是否放行由调用方按 ADR-0150 判）。
@@ -45,7 +45,7 @@
 | --- | --- |
 | `E_WIT_FILE` | 文件不存在／不可读／登记但磁盘缺件／哈希计算 IO 失败／目录不可读（`check_cmd`、`directory_files`） |
 | `E_WIT_PATH` | `textfree` 或 `pages` 的 `path` 不在登记目录内、无文件名、扩展名不是 `.pdf`／`.jsonl`（`registry_file_path`） |
-| `E_WIT_PDF_LOAD` | 登记 PDF 无法 `Document::load`（`load_pdf_pages`）；`--textfree` 抽检对象同理 |
+| `E_WIT_PDF_LOAD` | 登记 PDF 无法 `Document::load`（`load_pdf_pages`）；`--textfree` 抽检对象与 `--original` 对照原件同理 |
 | `E_WIT_SHA` | `source.sha256` 或 `textfree.sha256` 与实测不符 |
 | `E_WIT_HASH` | 哈希串不是 64 位小写十六进制；`nfc_sha256` 与 `text` 重算不符 |
 | `E_WIT_PAGES_COUNT` | `source.pdf_pages`／`textfree.pdf_pages` 与实测页数不符；两处页数不守恒；`pages.jsonl` 非空行数≠登记 `records`；`from=1` 时页跨度与 `records` 不符 |
@@ -67,7 +67,12 @@
 | `E_WIT_REG_FIELD` | `source`／`textfree`／`pages` 对象或其必填字段缺失 |
 | `E_WIT_UNREGISTERED` | 目录内存在未登记文件；`--textfree` 指向未登记的剥离副本 |
 | `E_WIT_RESIDUAL_TEXT` | **`check --textfree`**：抽检副本仍抽出非空文字（新，本契约 2026-12-24 增） |
+| `E_WIT_TEXTFREE_ANNOT` | **`check --textfree`**：副本页面 `/Annots` 条目总数 > 0（注释外观流 `/AP` 可藏文字）（新，本契约 2026-12-24 增） |
+| `E_WIT_TEXTFREE_EMBED` | **`check --textfree`**：副本 `/Root /Names /EmbeddedFiles` 名称树条目 > 0（OCR 结果可作附件嵌入）（新，本契约 2026-12-24 增） |
+| `E_WIT_TEXTFREE_ACTUALTEXT` | **`check --textfree`**：副本内容流（含 Form XObject）出现带 `/ActualText` 的标记内容（`BDC`／`DP`）（新，本契约 2026-12-24 增） |
+| `E_WIT_TEXTFREE_BOX` | **`check --textfree --original`**：副本与原件逐页页框（`MediaBox`／`CropBox`／`BleedBox`／`TrimBox`／`ArtBox` 直接值）不一致，或页数不等（新，本契约 2026-12-24 增） |
 | `W_WIT_TEXTFREE_UNDECODED`（告警） | **`check --textfree`**：抽检页状态 `garbage`、文本为空，无法证明无文字；只告警，不改退出码 |
+| `W_WIT_TEXTFREE_SCAN`（告警） | **`check --textfree`**：某页或 Form 内容流解压／解析失败，无法扫描 `/ActualText`；只告警，不改退出码（新，本契约 2026-12-24 增） |
 
 **条 8** `extract` 入参：`--pages` 为 1 起页号，接受 `1-12`、`3,5-7` 及二者逗号组合；空段、倒置区间、含 0、超界、重复页号均报 `E_DATA`（退出 3）；缺省为 `1..=pdf_pages`。`pdf_pages` 恒为 PDF 总页数，与 `--pages` 无关。
 
@@ -77,7 +82,7 @@
 
 **条 11** `project` 入参：文件须存在（否则退出 2）；逐非空行解析，缺 `scan_page`／`status`／`text`、`scan_page=0`、状态越界、非法 JSON、整文件无记录 → `E_DATA`（退出 3）；重复 `scan_page` 亦为 `E_DATA`（**不是** `E_WIT_PAGE_SEQ`）。`pages`＝输入记录数，`records`＝输出流条数。
 
-**条 12** `check` 入参：`registry.json` 顶层须为 JSON 对象且 `schema`＝`thorndike-textlayer-registry/v1`、`textfree_dir`／`pages_dir` 为字符串、`copies` 非空数组；否则 `E_DATA`（退出 3）。`--textfree` 可选，语义见条 35。
+**条 12** `check` 入参：`registry.json` 顶层须为 JSON 对象且 `schema`＝`thorndike-textlayer-registry/v1`、`textfree_dir`／`pages_dir` 为字符串、`copies` 非空数组；否则 `E_DATA`（退出 3）。`--textfree` 可选，语义见条 35；`--original` 亦可选，但**必须**与 `--textfree` 同用（只给 `--original` 报 `E_DATA`、退出 3）。
 
 **条 13** 写盘：`extract`／`project` 用 `write_atomic`——临时文件 `.<名>.tmp-<pid>-<纳秒>` 以 `create_new` 打开、写完 `sync_all`、**回读比对字节**、再 `rename`；失败即删临时文件并报 `E_DATA`。二者不创建父目录（父目录缺失即失败）；`strip` 另走 `.<名>.tmp-<pid>`，先建父目录、`save` 后重载校验，通过才 `rename`。
 
@@ -156,15 +161,27 @@
 
 **条 34** 目录互查：`textfree_dir`／`pages_dir` 必须存在可读；目录内每个 `.pdf`／`.jsonl` 都必须登记（否则 `E_WIT_UNREGISTERED`），每个登记项都必须在磁盘（否则 `E_WIT_FILE`）。非 `.pdf`／`.jsonl` 文件不参与互查。
 
-**条 35** `--textfree <pdf>` 抽检（本契约 2026-12-24 新增）：目标须存在（否则退出 2）且必须是登记册中**任一** `textfree` 条目（以规范化路径比较）；未登记即 `E_WIT_UNREGISTERED`、退出 1、不做抽取。已登记者整本逐页重抽（与 `extract` 同一解码器与 128 MiB 单流上限），任一页 `text` 去空白非空即 `E_WIT_RESIDUAL_TEXT`、退出 1；累计 10 页残留即停止扫描（消息注「已达上限」）；`garbage` 且文本为空的页只报 `W_WIT_TEXTFREE_UNDECODED` 告警。`data.textfree_audit`＝`{path,registered,audited,pdf_pages,residual_pages,residual_chars,undecoded_pages}`。
+**条 35** `--textfree <pdf>` 剥离后残留审计（本契约 2026-12-24 新增，同日扩为五类谓词）：目标须存在（否则退出 2）且必须是登记册中**任一** `textfree` 条目（以规范化路径比较）；未登记即 `E_WIT_UNREGISTERED`、退出 1、不跑任何谓词。已登记者对**副本本身**判五类，逐类独立报错、不短路：
 
-**条 36** 明示**不**校验（调用方不得据此推定）：① 不重抽 `textfree` 内容（除非给 `--textfree`），故「含文字的 PDF 连同其哈希登记」可蒙过不带抽检的 `check`；② 不核对页框、图像、字体、页内容的任何结构；③ 不校验登记册是否覆盖某卷或全部应有副本（无期望清单，`copies` 可为任意子集）；④ 不校验 ADR-0150 条 2.2 的 `strip` 状态、词级覆盖率、标定状态、`cross_witness`、producer 族（v1 无这些字段）；⑤ `raw_sha256` 只验格式；⑥ `notes` 只要求 `garbage` 非空，不验内容；⑦ `copy_id` 只要求非空唯一；⑧ 不校验产物由哪一版工具生成（无工具版本字段）；⑨ 不探原件字体数以核对 `text_layer=yes/no` 的登记真伪；⑩ `from>1` 时不比对「`to-from+1` 与 `records`」（只比非空行数＝`records`），故 5–9 只写 5 行也能通过；⑪ 不查 `_sources/` 原件 mtime、是否入库（W7 属 K3）；⑫ 不查加密标记、不查 PDF 线性化或对象流形式。
+| # | 谓词（实现） | 违例码 |
+| --- | --- | --- |
+| 1 | 整本逐页重抽（与 `extract` 同一解码器与 128 MiB 单流上限），任一页 `text` 去空白非空 | `E_WIT_RESIDUAL_TEXT`（累计 10 页残留即停，消息注「已达上限」） |
+| 2 | 页面 `/Annots` 条目总数 > 0（注释外观流 `/AP` 可藏文字） | `E_WIT_TEXTFREE_ANNOT` |
+| 3 | `/Root /Names /EmbeddedFiles` 名称树条目 > 0（`/Names` 成对数组取半，`/Kids` 递归；深度上限 8） | `E_WIT_TEXTFREE_EMBED` |
+| 4 | 页面与可达 Form XObject 内容流出现带 `/ActualText` 的标记内容（`BDC`／`DP`，属性可内联或经 `/Resources /Properties` 命名；解不开的流退回字节探测） | `E_WIT_TEXTFREE_ACTUALTEXT` |
+| 5 | `--original` 给定时，副本与原件逐页比对 `MediaBox`／`CropBox`／`BleedBox`／`TrimBox`／`ArtBox` 直接值（`f64` 精确相等，同条 22 口径）；页数不等亦判违例 | `E_WIT_TEXTFREE_BOX` |
+
+`--original` 缺省时第 5 类跳过：`box_check="skipped"`、`boxes_match=null`；给定时 `box_check` 为 `ok`／`mismatch`／`error`（原件载入失败，另报 `E_WIT_PDF_LOAD`）。页框先算原件、算完即放，再载副本，避免同时持有两份整本 PDF。`garbage` 且文本为空的页只报 `W_WIT_TEXTFREE_UNDECODED` 告警；某页或 Form 内容流解压／解析失败致 `/ActualText` 无法扫描时报 `W_WIT_TEXTFREE_SCAN` 告警。五类只判「副本上是否可疑」，**不证明文字已被清除**：`strip` 只删 `Tj`／`TJ`／`'`／`"`，注记、附件、`/ActualText` 与页框原样保留，故带这些载体的副本必被判违例（条 38）。
+
+`data.textfree_audit`＝`{path,registered,audited,original,pdf_pages,pages,annots,embedded_files,actualtext,boxes_match,box_check,residual_pages,residual_chars,undecoded_pages}`：`pages`＝`pdf_pages`＝副本页数，`annots`／`embedded_files`／`actualtext` 为计数，`boxes_match` 为 `true`／`false`／`null`，`residual_pages`／`residual_chars` 为残留文本页数与字符数，`undecoded_pages` 为 `garbage` 空文本页数，`original` 为对照原件路径（相对 `--root`，缺省 `null`）。未登记或副本载入失败时只回 `{path,registered,audited:false}`，其余字段不出现。
+
+**条 36** 明示**不**校验（调用方不得据此推定）：① 不重抽 `textfree` 内容（除非给 `--textfree`），故「含文字的 PDF 连同其哈希登记」可蒙过不带抽检的 `check`；② 不核对图像、字体、页内容的任何结构（唯一例外：`check --textfree --original` 逐页比对页框直接值）；③ 不校验登记册是否覆盖某卷或全部应有副本（无期望清单，`copies` 可为任意子集）；④ 不校验 ADR-0150 条 2.2 的 `strip` 状态、词级覆盖率、标定状态、`cross_witness`、producer 族（v1 无这些字段）；⑤ `raw_sha256` 只验格式；⑥ `notes` 只要求 `garbage` 非空，不验内容；⑦ `copy_id` 只要求非空唯一；⑧ 不校验产物由哪一版工具生成（无工具版本字段）；⑨ 不探原件字体数以核对 `text_layer=yes/no` 的登记真伪；⑩ `from>1` 时不比对「`to-from+1` 与 `records`」（只比非空行数＝`records`），故 5–9 只写 5 行也能通过；⑪ 不查 `_sources/` 原件 mtime、是否入库（W7 属 K3）；⑫ 不查加密标记、不查 PDF 线性化或对象流形式；⑬ `--original` 只比页框，不比注记、附件、`/ActualText`、图像或字体（要判这些须对副本本身跑第 2–4 类谓词，见条 35）。
 
 ## 8 已知边界（照实列，均为未覆盖项）
 
 **条 37** `/ToUnicode` 整段损坏：lopdf 会静默回退 `/Encoding` 或 `StandardEncoding`，工具**无法区分**；已拦的只有「Type0 + Identity-H/V 且完全无 `/ToUnicode`」（判 `garbage`，回归测试 `extract_marks_identity_font_without_cmap_as_garbage_not_guessed`）与部分 CMap 缺口产生的 U+FFFD（记 notes）。
 
-**条 38** 未覆盖载体：注记外观流 `/AP`、AcroForm 字段与表单外观、Type3 字体 `CharProcs`、`/ActualText` 标记内容、Pattern 内容流、加密 PDF（带口令／AES；`Document::load` 预计直接 `E_DATA` 或 `E_WIT_PDF_LOAD`，未实证）。上述载体中的文字可能漏抽；`strip` 也不会清除这些位置的文字。
+**条 38** 未覆盖载体：注记外观流 `/AP`、AcroForm 字段与表单外观、Type3 字体 `CharProcs`、`/ActualText` 标记内容、Pattern 内容流、加密 PDF（带口令／AES；`Document::load` 预计直接 `E_DATA` 或 `E_WIT_PDF_LOAD`，未实证）。上述载体中的文字可能漏抽；`strip` 也不会清除这些位置的文字。**2026-12-24 起**：`check --textfree` 已能对副本的注记总数、嵌入附件、`/ActualText`（页与 Form 内容流）报违例（条 35 第 2–4 类），`--original` 另可比对页框；但 `strip` 仍不清除这些载体，AcroForm／Type3 `CharProcs`／Pattern／加密 PDF 仍无谓词。
 
 **条 39** 页框继承式未覆盖：`page_boxes` 只读页面字典直接值，不解析 `/Pages` 节点继承；对继承式页面，条 22 的守恒检查可能空转（比较双方均缺项即相等）。本轮两卷 886／796 页 `MediaBox` 均显式、`CropBox` 均缺省，PyMuPDF 全量比对 0 差异。
 
@@ -180,7 +197,7 @@
 
 **条 45** `check` 的登记完整性：不校验卷覆盖完整性、不校验 `from>1` 的页跨度与 `records` 一致（条 36⑩），故登记册自身写窄也能全绿；ADR-0150 条 8.3 的 W1／W4／W5／W9 目前只有 W1（部分）、W2、W3 落地。
 
-**条 46** 抽检成本与上限：`check --textfree` 逐页重抽整本（886 页量级需分钟级），只设「10 页残留即停」的上限；不提供页范围抽样（需要抽样时改用 `extract --pages` 后人工判读）。
+**条 46** 抽检成本与上限：`check --textfree` 逐页重抽整本（886 页量级需分钟级），只设「10 页残留即停」的上限；不提供页范围抽样（需要抽样时改用 `extract --pages` 后人工判读）。注记／附件为字典级计数（近零成本）；`/ActualText` 需再解压一遍页面与可达 Form 内容流，与重抽同量级；`--original` 另整本载入原件一次算页框（算完即放，不与副本同时驻留内存）。
 
 ## 9 回退
 
@@ -195,3 +212,4 @@
 ## 变更记录
 
 * 2026-12-24：首版。按 `witness.rs` 实际行为落文（含 `notes` 字段、`garbage` 可带文本、`strip` 违例走退出 3、`project` 重复页号走退出 3）。新增两条加固并入本文：`check --textfree` 抽检（条 35、`E_WIT_RESIDUAL_TEXT`）、`project` 断页报 `E_WIT_PAGE_SEQ`（条 28）。已知边界 37–46 按实测照录，未修项不写成承诺。
+* 2026-12-24（二次）：`check --textfree` 扩为**五类谓词**——新增 4 个错误码（`E_WIT_TEXTFREE_ANNOT`／`_EMBED`／`_ACTUALTEXT`／`_BOX`）与 1 个告警（`W_WIT_TEXTFREE_SCAN`）、`--original` 参数（须与 `--textfree` 同用）；条 5、6、7、12、35、36（②→并入例外、新增⑬）、38、46 相应改写。条数仍 47（不新增条，避免连带改号；新增内容并入条 35）。原条 35 的「只判抽得出非空文字」不再是完整口径。
