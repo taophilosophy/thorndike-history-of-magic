@@ -1,7 +1,7 @@
 //! `check sources`：核对底本 PDF 的 SHA-256、字节数与登记完整性。
 //!
-//! 口径为 8 本底本（`baseline/sources.json`）加 35 本对校本（`baseline/alt-sources.json`），
-//! 合计 43 本。底本与对校本均须位于 `_sources/` 下；本检查不解析 PDF 页树，
+//! 口径为 8 本底本（`baseline/sources.json`）加 50 本对校本（`baseline/alt-sources.json`），
+//! 合计 58 本。底本与对校本均须位于 `_sources/` 下；本检查不解析 PDF 页树，
 //! 仅校验 `pdf_pages` 字段为正整数，不宣称已核对实际页数。
 
 use std::collections::{BTreeMap, BTreeSet};
@@ -15,9 +15,9 @@ use crate::util::{json_str, json_u64, rel, sha256_file};
 /// 全书卷数。
 const EXPECTED_VOLUMES: usize = 8;
 /// 对校本期望册数。
-const EXPECTED_COPIES: u64 = 35;
+const EXPECTED_COPIES: u64 = 50;
 /// 底本加对校本期望总册数。
-const EXPECTED_TOTAL: usize = 43;
+const EXPECTED_TOTAL: usize = 58;
 
 /// 校验路径为合法 POSIX 相对路径（拒绝绝对路径、反斜杠、空段、`.` 与 `..`）。
 fn validate_relative(path: &str) -> Result<(), String> {
@@ -32,6 +32,9 @@ fn validate_relative(path: &str) -> Result<(), String> {
     }
     if path.contains(':') {
         return Err("路径含盘符或冒号".to_string());
+    }
+    if path.chars().any(char::is_control) {
+        return Err("路径含控制字符".to_string());
     }
     for segment in path.split('/') {
         if segment.is_empty() {
@@ -77,11 +80,11 @@ fn valid_text_layer(value: &Value) -> bool {
         .is_some_and(|layer| matches!(layer, "yes" | "no"))
 }
 
-/// 校验真实路径未逃逸出 `_sources/`（防符号链接绕过字符串校验）。
+/// 校验真实路径未逃逸出 `_sources/`（防符号链接绕过字符串校验；解析失败一律拒绝）。
 fn stays_under(base: &Path, full: &Path) -> bool {
     match (base.canonicalize(), full.canonicalize()) {
         (Ok(base), Ok(full)) => full.starts_with(base),
-        _ => true,
+        _ => false,
     }
 }
 
@@ -179,7 +182,8 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
             details.push(detail);
             continue;
         }
-        if let Some(previous) = seen_files.insert(file.clone(), volume)
+        let logical = file.strip_prefix("_sources/").unwrap_or(&file);
+        if let Some(previous) = seen_files.insert(logical.to_string(), volume)
             && previous != volume
         {
             outcome.err(
@@ -252,7 +256,7 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
     outcome.data["verified"] = json!(verified);
     outcome.data["volumes"] = json!(details);
 
-    // 对校本（alt）登记：baseline/alt-sources.json 必须存在，按 43 本口径核对。
+    // 对校本（alt）登记：baseline/alt-sources.json 必须存在，按 58 本口径核对。
     let alt_path = root.join("baseline/alt-sources.json");
     let mut alt_files = 0usize;
     let mut alt_checked = 0usize;
@@ -329,6 +333,12 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
             }
             if !seen_alt.insert(file.clone()) {
                 outcome.err("E_ALT_DUP", format!("对校本文件重复登记: {file}"));
+            }
+            if let Some(previous) = seen_files.get(&file) {
+                outcome.err(
+                    "E_ALT_DUP",
+                    format!("对校本文件与第 {previous} 卷底本共用: _sources/{file}"),
+                );
             }
             let full = root.join("_sources").join(&file);
             if !full.exists() {
@@ -470,7 +480,7 @@ mod tests {
     }
 
     #[test]
-    fn verifies_eight_volumes_and_thirty_five_alt_copies() {
+    fn verifies_eight_volumes_and_alt_copies() {
         let root = valid_root("ok");
         let outcome = check(&root).unwrap();
         assert!(outcome.is_ok(), "{:?}", outcome.errors);
@@ -551,6 +561,7 @@ mod tests {
             "../escape.pdf",
             "plain.pdf",
             "_sources\\x.pdf",
+            "_sources/bad\u{0001}.pdf",
         ] {
             volumes[0] = json!({
                 "volume": 1,
@@ -600,6 +611,25 @@ mod tests {
     }
 
     #[test]
+    fn flags_alt_reusing_baseline_file() {
+        let root = valid_root("cross");
+        let mut alt = alt_manifest(&root, EXPECTED_COPIES as usize, EXPECTED_COPIES);
+        alt["copies"][0]["file"] = json!("vol-1.pdf");
+        write_json(&root, "baseline/alt-sources.json", &alt);
+        let outcome = check(&root).unwrap();
+        let found = error_codes(&outcome);
+        assert!(found.contains(&"E_ALT_DUP"), "{found:?}");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn stays_under_fails_closed_when_canonicalize_fails() {
+        let root = temp_root("under");
+        assert!(!stays_under(&root.join("_sources"), &root.join("_sources/missing.pdf")));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
     fn flags_alt_count_and_metadata_violations() {
         let root = valid_root("altcount");
         let mut alt = alt_manifest(&root, EXPECTED_COPIES as usize, EXPECTED_COPIES - 1);
@@ -612,7 +642,7 @@ mod tests {
         let found = error_codes(&outcome);
         assert!(found.contains(&"E_ALT_COUNT"), "{found:?}");
         assert!(found.contains(&"E_ALT_FIELD"), "{found:?}");
-        assert_eq!(outcome.data["alt_checked"], 34);
+        assert_eq!(outcome.data["alt_checked"], EXPECTED_COPIES - 1);
         let _ = fs::remove_dir_all(&root);
     }
 
@@ -627,7 +657,7 @@ mod tests {
         let found = error_codes(&bad);
         assert!(found.contains(&"E_ALT_SHA256"), "{found:?}");
         assert!(found.contains(&"E_ALT_BYTES"), "{found:?}");
-        assert_eq!(bad.data["alt_checked"], 34);
+        assert_eq!(bad.data["alt_checked"], EXPECTED_COPIES - 1);
         let _ = fs::remove_dir_all(&root);
     }
 

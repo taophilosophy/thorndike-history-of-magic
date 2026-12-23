@@ -1,0 +1,37 @@
+{
+  "schema": "thorndike-copy-registry-addendum/v1",
+  "generated_at": "2026-12-22",
+  "base_registry": "specs/001-critical-en-base-text/results/copy-registry.json",
+  "note": "2026-12-22 卷 IV 底本收口（D-18／ADR-0144；A4 原台账 43 本保持原貌，不覆盖）。卷 IV 底本换为 1934 初版初印对开扫描 vol4_1934_spread.pdf，原 1960 第三印底本 vol4_dli.pdf 移入 alt 作对校本；有效扫描本 8 底本＋50 对校本＝58。",
+  "total_baselines": 8,
+  "total_alt": 50,
+  "total_copies": 58,
+  "entries": [
+    {
+      "volume": 4,
+      "copy_id": "vol4_1934_spread",
+      "path": "_sources/vol4_1934_spread.pdf",
+      "sha256": "3bcf4631bd6d2932d72e2c4a095f59f8ba8325f3500f2ec6a2419a85bed779e3",
+      "bytes": 64189960,
+      "pdf_pages": 393,
+      "image_px_width": null,
+      "printing": "1934",
+      "edition_verified": true,
+      "role": "baseline",
+      "source_note": "1934 初版初印对开扫描（本地接收，原文件名 4-1934.pdf；393 对开＝786 页图；版权页无印次行；勘误反证为勘误前读法；缺首叶系列半书名页；2026-12-22 页图核验）"
+    },
+    {
+      "volume": 4,
+      "copy_id": "vol4_1960_dli",
+      "path": "_sources/alt/vol4/vol4_1960_dli.pdf",
+      "sha256": "566e6c6d5dcb72b45ad0ecb6b02d6d5a8ab5d2ab346df39ba0eee4214c398015",
+      "bytes": 32647854,
+      "pdf_pages": 794,
+      "image_px_width": 1444,
+      "printing": "1960",
+      "edition_verified": true,
+      "role": "alt",
+      "source_note": "1960 第三印（原 2026-12-16 卷 IV 底本，2026-12-22 降为对校本；DLI/IGNCA in.ernet.dli.2015.530350；版权页：First printing 1934 / Second printing 1953 / Third printing 1960；单页扫描 794 页，1444px；2026-12-22 页图复核）"
+    }
+  ]
+}
