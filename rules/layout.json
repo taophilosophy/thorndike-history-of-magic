@@ -67,6 +67,13 @@
    "desc": "拼写与格式自动修复配置"
   },
   {
+   "path": ".sonarcloud.properties",
+   "domain": "build",
+   "role": "config",
+   "tracked": true,
+   "desc": "SonarCloud 自动分析排除面（SHA-1 内容指纹三文件与 fancy-regex 误报文件，同 SEP-CN sonar.yml 口径）"
+  },
+  {
    "path": ".specify",
    "domain": "governance",
    "role": "constitution",
