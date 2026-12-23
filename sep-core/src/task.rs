@@ -404,7 +404,7 @@ fn sha256_file(path: &Path) -> Result<String, String> {
         }
         h.update(&buf[..n]);
     }
-    Ok(format!("{:x}", h.finalize()))
+    Ok(crate::hex_lower(h.finalize()))
 }
 
 // ---------- 命令 ----------
