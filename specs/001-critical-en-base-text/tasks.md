@@ -72,7 +72,7 @@
 | H3 sep-core 假绿与健壮性余项清点处置（R9 余项） | **完成（2026-12-23）** | 核查 `math_zh`／`style`（pairs）／`terms` 缺输入与旧报告、五轴 gate 旧报告、`progress`／`stage_of`／`replay_state`、`catalog`／`stages` 排序；可修则修并补测，否则登记 `BOOK-ADAPTATION.md` §3／`specs/082`；无空跑绿；不以 `sep check --all` 作本书门禁 | `results/2026-12-21-r9-residual-review.md`、`BOOK-ADAPTATION.md`、`specs/082` |
 | H4 全量门禁复验与覆盖率实测 | **完成（2026-12-23）** | 跑齐 fmt／clippy／test／doc／deny／分 crate 覆盖率（thorndike ≥90%、sep ≥60%）／`sep termbase` 六项／`check repo`／`check all`（58）／en 只读 markdownlint 与默认面基线；核对 `zh/` 未改、无 `_sources/`／`state/` 入库、无 unsafe／新增 Python；输出 `results/2026-12-21-audit-gates.txt` | 命令输出、测试与覆盖率数字 |
 | H5 文档与治理收口 | **完成（2026-12-23）** | `CHANGELOG.md` 审计条目；ADR-0141 追加验证结果；清理 `60`／`52`／`35`／`43` 活跃漂移（历史注记不改写）；更新 `BOOK-ADAPTATION.md` 测试计数、`thorndike-core/README.md` 覆盖率、`execution-log.md` 历史 60 口径勘误；核对 082／ADR-0142 与各安全文档一致 | 文档 diff、H4 输出、日志追加 |
-| H6 审计改动集终审、提交与（经指示的）推送 | 待执行（依赖 H1–H5；提交／推送范围须用户确认） | 核对 diff 与未跟踪文件归属，区分 D-13／D-14 并行改动；不纳入 `_sources/`、`state/`、临时物、`zh/`；小步中文提交；用户明确要求时再推送并核对 `origin/main`；记录 commit hash | `git status`／`git log --stat`、提交与推送输出 |
+| H6 审计改动集终审、提交与（经指示的）推送 | **完成（2026-12-23）** | 核对 diff 与未跟踪文件归属，区分 D-13／D-14 并行改动；不纳入 `_sources/`、`state/`、临时物、`zh/`；小步中文提交；用户明确要求时再推送并核对 `origin/main`；记录 commit hash | `git status`／`git log --stat`、提交与推送输出 |
 
 ## I 组 全局勘误表（rev 7，D-16／ADR-0145）
 
@@ -95,4 +95,4 @@
 * 有效扫描本：8（底本）＋50（`alt`）＝**58**（2026-12-22 卷 IV 收口，ADR-0144；A4 原台账 43 本保持原貌，变更见 `results/copy-registry-addendum-2026-12-21.json` 与 `results/copy-registry-addendum-2026-12-22.json`）；批准新增后以新登记为准；任务书与 `spec.md` 同口径。
 * 排除：ABBYY 5 个、calibre 电子书、`witnesses/` 文本与 OCR。
 * 轮次：A1–A6 已完成（A4 为 2026-12-18 补遗，不覆盖）；A5/B0 试金石已完成；B 组进行中；A7、C、D、E 各卷各批；F／G 收口批；H1（2026-12-23）、H2（2026-12-22）、H3（2026-12-23）、H4、H5（2026-12-23）完成，H6 执行中；I1、J1–J3 完成（2026-12-22），I2、J4 待执行。
-* 节点计数：原 50 节点（A1–A7、B1–B8、C1–C8、D1–D10、E1–E9、F1–F5、G1–G3）；rev 3 补遗新增 **C0、E0**；rev 5 新增 **B0**；rev 6 新增 **H1–H6**；rev 7 新增 **I1–I2、J1–J4**；现行 **65** 节点；已完成 **19**（原 8 项＋C0＋B0＋H1＋H2＋H3＋H4＋H5＋I1＋J1–J3；H6 执行中，I2、J4 待执行）；历史进度 `results/2026-12-19-progress-and-structure-check.txt` 的 8/50 为历史口径，不改写。
+* 节点计数：原 50 节点（A1–A7、B1–B8、C1–C8、D1–D10、E1–E9、F1–F5、G1–G3）；rev 3 补遗新增 **C0、E0**；rev 5 新增 **B0**；rev 6 新增 **H1–H6**；rev 7 新增 **I1–I2、J1–J4**；现行 **65** 节点；已完成 **20**（原 8 项＋C0＋B0＋H1＋H2＋H3＋H4＋H5＋H6＋I1＋J1–J3；I2、J4 待执行）；历史进度 `results/2026-12-19-progress-and-structure-check.txt` 的 8/50 为历史口径，不改写。

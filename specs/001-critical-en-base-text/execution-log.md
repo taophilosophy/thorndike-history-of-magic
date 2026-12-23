@@ -210,3 +210,11 @@
 * **勘误对象**：本日志 2026-12-21 若干条与 D-13 文本曾记“8 底本＋52 对校本＝60 本”“53 节点／已完成 10”等中间口径。
 * **现行口径（2026-12-23）**：有效扫描本 **8 底本＋50 对校本＝58**（2026-12-22 卷 IV 收口，ADR-0144；历史 43／57／60 均为当时口径，保留不改）；001 节点 **65**（原 50＋C0＋E0＋B0＋H1–H6＋I1–I2＋J1–J4），已完成 **18**（原 8＋C0＋B0＋H1＋H2＋H3＋H4＋I1＋J1–J3）。
 * **不改写**：上述历史条目按只追加原则保留原文；本条为唯一现行口径声明。`results/2026-12-19-progress-and-structure-check.txt` 的 8/50 亦为历史口径，不改写。
+
+## 2026-12-23（H4／H5 收口与 H6 提交推送）
+
+* **H4 全量门禁**：`results/2026-12-23-audit-gates.txt`。fmt／clippy（修前 9 项失败已修）／test（1,366 通过／0 失败／59 忽略）／doc／deny 全绿；thorndike-core 行覆盖 **90.63%**（`--fail-under-lines 90` exit 0）、sep-core **73.54%**（≥60%）；`sep termbase` 六项 ok；`check repo`／`check all`（58 本）ok；en 硬门 9 文件 0 issue；默认面基线 44,068／120（告警级）。
+* **H5 文档收口**：`CHANGELOG.md` 增 Added（errata／fb2／rounds／卷 IV）与 Fixed（sep 假绿、`rounds compare` 相对 `--out` 未按 `--root` 解析、clippy 清理）；ADR-0141 追加「验证结果」段（不改历史决策）；`thorndike-core/README.md` 补 `errata`／`fb2`／`rounds` 命令表与覆盖率 90.63%；`sep-core/BOOK-ADAPTATION.md` §2 更新 1,182 通过／48 忽略、§3 增 `progress`／`math-zh`／`style`／`pairs` 不适用与 fail-closed 说明；`rules/00` §6 登记新命令；`rules/05` 与 `specs/082` 基线 44,068／120；`README.md`／`AGENTS.md` 阶段口径（58 本／65 节点／已完成 19）；本日志追加历史口径勘误条（不改原条）。
+* **H6 提交与推送**（用户 2026-12-22 D-18 授权“收口后小步提交并推送”）：按主题 7 个中文一行提交——
+  `8570200` 安全审计整改与 `sep-core` 本地补丁；`3e5667a` 底本升级与卷 IV 收口 58；`a6df0f2` 全局勘误表与多轮直读工具链；`6dce66d` 俄语译本对照 `ru/`；`20f6ebf` H 组收尾证据（H1–H4）；`94397e8` 路径控制字符校验与标准登记同步；`38d8ec9` 001 rev 7 与治理文档收口。推送 `origin/main`：`18c155d..38d8ec9`，`HEAD` 与 `origin/main` 同为 `38d8ec9`，工作树干净。
+* **边界**：未提交 `_sources/`／`state/`／构建产物；`zh/` 未改（探针误写的 `zh/PROGRESS.md` 已删）；未改 SEP-CN。
