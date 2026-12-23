@@ -1,0 +1,4184 @@
+{
+ "schema": "thorndike-k1-textlayer-probe/v1",
+ "task": "specs/001-critical-en-base-text 001-k1",
+ "generated_at": "2026-12-23",
+ "generator": "PyMuPDF 2.2 (MuPDF 1.28.6) / Python 3.15.3，只读打开；另有 pdftotext（poppler, /ucrt64/bin）对 5 个抽样页做交叉复核",
+ "method": {
+  "open": "pymupdf.open(path) 只读，不保存、不重写、不复制",
+  "sample": "每本 11 页（0、1、6 个分位点、倒数 2 页）取 get_text() 非空白字符数与 get_images()；底本另做全文逐页扫描",
+  "sample24": "每本另抽 24 页（0、1 + 5 组各 4 连续页 + 末 2 页）统计‘有字页’占比，专用于发现逐页 OCR 缺口",
+  "text_layer_rule": "抽样非空白字符>0 且英文可读（ASCII 字母占比 0.60–0.78、停用词 180–380/千词）判 yes；全 0 判 no；私用区/替换字符占多数判 garbage（本次 0 例）",
+  "page_label_start": "0-based，与 PyMuPDF page-label 的 startpage 同义：承载印页 1 的 PDF 页序号；1-based 页码 = 该值 + 1；不能推定为 null",
+  "page_label_source": "先取 PDF page label（style=D：startpage-(firstpagenum-1)），否则用正文首页/末行独立数字与 PDF 页码的偏移众数（≥3/8 页一致）",
+  "chars_sampled": "上述 11 页抽样的非空白字符合计",
+  "image_px_width": "抽样页嵌入图像的最大宽度（像素），非全页最大值，故可能大于登记值"
+ },
+ "crosscheck": {
+  "pdftotext": "5 页抽验与 PyMuPDF 判定一致：vol1_1923_umich p80 空、vol8_1958_osu p210 空、vol2_1923_dli p2 空、vol4_1934_spread p20 有字(4831 字节)、vol1_1923_umich-39015019194565 p313 空",
+  "gap_page_image": "缺字页仍含整页扫描图像（如 vol3 p800 有字 2064 而 p769–787 奇数页空；vol8 p700 空但 imgs=1），故缺字为 OCR 缺口而非空白页"
+ },
+ "timing_s": {
+  "pass1_11p": 21.5,
+  "pass2_24p": 22.4,
+  "base_full_scan": 73.8,
+  "labels_quality_plus4_full": 37.7,
+  "total": 155.4
+ },
+ "counts": {
+  "total": 58,
+  "base": 8,
+  "alt": 50,
+  "yes": 46,
+  "no": 12,
+  "garbage": 0,
+  "error": 0,
+  "alt_registered_mismatch": 0,
+  "alt_registered_mismatch_ids": [],
+  "alt_registered_pages_mismatch": 0,
+  "alt_registered_pages_mismatch_detail": [],
+  "base_with_text_layer": 6,
+  "base_without": 2
+ },
+ "copies": [
+  {
+   "copy_id": "vol1_1923_umich",
+   "volume": 1,
+   "role": "base",
+   "file": "_sources/vol1_1923_umich.pdf",
+   "pdf_pages": 886,
+   "text_layer": "yes",
+   "chars_sampled": 12000,
+   "producer": "PDFKit",
+   "page_label_start": 46,
+   "creator": "PDFKit",
+   "image_px_width": 3358,
+   "page_label_source": "ocr(6/8)",
+   "sample_pages": [
+    1,
+    2,
+    54,
+    178,
+    311,
+    444,
+    576,
+    709,
+    833,
+    885,
+    886
+   ],
+   "text_quality": {
+    "pages": [
+     54,
+     178,
+     311
+    ],
+    "letter_ratio": 0.752,
+    "stop_per_1k": 329.2
+   },
+   "coverage_basis": "full-scan",
+   "pages_with_text": 738,
+   "page_coverage": 0.833,
+   "textless_pages": 148,
+   "textless_ranges": [
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     45,
+     46
+    ],
+    [
+     71,
+     91
+    ],
+    [
+     96,
+     98
+    ],
+    [
+     138,
+     148
+    ],
+    [
+     222,
+     236
+    ],
+    [
+     292,
+     299
+    ],
+    [
+     337,
+     341
+    ],
+    [
+     375,
+     380
+    ],
+    [
+     382,
+     382
+    ],
+    [
+     417,
+     422
+    ],
+    [
+     455,
+     458
+    ],
+    [
+     504,
+     512
+    ],
+    [
+     568,
+     585
+    ],
+    [
+     594,
+     594
+    ],
+    [
+     596,
+     596
+    ],
+    [
+     684,
+     700
+    ],
+    [
+     775,
+     781
+    ],
+    [
+     844,
+     846
+    ],
+    [
+     882,
+     886
+    ]
+   ],
+   "textless_ranges_major": [
+    [
+     71,
+     91
+    ],
+    [
+     138,
+     148
+    ],
+    [
+     222,
+     236
+    ],
+    [
+     292,
+     299
+    ],
+    [
+     337,
+     341
+    ],
+    [
+     375,
+     380
+    ],
+    [
+     417,
+     422
+    ],
+    [
+     504,
+     512
+    ],
+    [
+     568,
+     585
+    ],
+    [
+     684,
+     700
+    ],
+    [
+     775,
+     781
+    ],
+    [
+     882,
+     886
+    ]
+   ],
+   "label_evidence": [
+    [
+     133,
+     87,
+     46
+    ],
+    [
+     311,
+     265,
+     46
+    ],
+    [
+     399,
+     353,
+     46
+    ],
+    [
+     488,
+     442,
+     46
+    ],
+    [
+     665,
+     619,
+     46
+    ],
+    [
+     754,
+     708,
+     46
+    ]
+   ],
+   "notes": "底本；PyMuPDF 全文逐页扫描：738/886 页可抽字（83.3%），缺字 148 页；连续缺字段(>=5页)：71–91、138–148、222–236、292–299、337–341、375–380、417–422、504–512、568–585、684–700、775–781、882–886。"
+  },
+  {
+   "copy_id": "vol2_1923_dli",
+   "volume": 2,
+   "role": "base",
+   "file": "_sources/vol2_1923_dli.pdf",
+   "pdf_pages": 1054,
+   "text_layer": "no",
+   "chars_sampled": 0,
+   "producer": "libtiff / tiff2pdf - 20100615",
+   "page_label_start": null,
+   "creator": "ScanFix(TM) Enhanced Oi/GFS, writer v00.06.02",
+   "image_px_width": 3359,
+   "page_label_source": "none",
+   "sample_pages": [
+    1,
+    2,
+    64,
+    211,
+    369,
+    528,
+    686,
+    844,
+    991,
+    1053,
+    1054
+   ],
+   "coverage_basis": "full-scan",
+   "pages_with_text": 0,
+   "page_coverage": 0.0,
+   "textless_pages": 1054,
+   "textless_ranges": [
+    [
+     1,
+     1054
+    ]
+   ],
+   "textless_ranges_major": [
+    [
+     1,
+     1054
+    ]
+   ],
+   "label_evidence": [],
+   "notes": "底本；11 页抽样、24 页抽样均为空，pdftotext 复核亦空 → 纯图像扫描，无文本层；无文本层，页标签无法由文字推定。"
+  },
+  {
+   "copy_id": "vol3_1934_osu",
+   "volume": 3,
+   "role": "base",
+   "file": "_sources/vol3_1934_osu.pdf",
+   "pdf_pages": 870,
+   "text_layer": "yes",
+   "chars_sampled": 15390,
+   "producer": "PDFKit",
+   "page_label_start": 32,
+   "creator": "PDFKit",
+   "image_px_width": 3312,
+   "page_label_source": "ocr(4/8)",
+   "sample_pages": [
+    1,
+    2,
+    53,
+    175,
+    305,
+    436,
+    566,
+    697,
+    818,
+    869,
+    870
+   ],
+   "text_quality": {
+    "pages": [
+     53,
+     175,
+     305
+    ],
+    "letter_ratio": 0.735,
+    "stop_per_1k": 255.3
+   },
+   "coverage_basis": "full-scan",
+   "pages_with_text": 698,
+   "page_coverage": 0.802,
+   "textless_pages": 172,
+   "textless_ranges": [
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     12,
+     12
+    ],
+    [
+     16,
+     16
+    ],
+    [
+     28,
+     28
+    ],
+    [
+     33,
+     34
+    ],
+    [
+     91,
+     109
+    ],
+    [
+     135,
+     135
+    ],
+    [
+     177,
+     187
+    ],
+    [
+     221,
+     221
+    ],
+    [
+     238,
+     243
+    ],
+    [
+     299,
+     302
+    ],
+    [
+     323,
+     323
+    ],
+    [
+     352,
+     357
+    ],
+    [
+     408,
+     413
+    ],
+    [
+     415,
+     415
+    ],
+    [
+     417,
+     417
+    ],
+    [
+     429,
+     429
+    ],
+    [
+     437,
+     437
+    ],
+    [
+     469,
+     469
+    ],
+    [
+     475,
+     475
+    ],
+    [
+     477,
+     477
+    ],
+    [
+     479,
+     479
+    ],
+    [
+     483,
+     483
+    ],
+    [
+     485,
+     485
+    ],
+    [
+     489,
+     509
+    ],
+    [
+     558,
+     563
+    ],
+    [
+     565,
+     565
+    ],
+    [
+     585,
+     585
+    ],
+    [
+     604,
+     609
+    ],
+    [
+     655,
+     655
+    ],
+    [
+     657,
+     657
+    ],
+    [
+     659,
+     660
+    ],
+    [
+     665,
+     665
+    ],
+    [
+     677,
+     678
+    ],
+    [
+     703,
+     703
+    ],
+    [
+     711,
+     711
+    ],
+    [
+     713,
+     713
+    ],
+    [
+     715,
+     715
+    ],
+    [
+     717,
+     717
+    ],
+    [
+     719,
+     719
+    ],
+    [
+     721,
+     721
+    ],
+    [
+     723,
+     723
+    ],
+    [
+     725,
+     725
+    ],
+    [
+     727,
+     727
+    ],
+    [
+     729,
+     729
+    ],
+    [
+     731,
+     731
+    ],
+    [
+     733,
+     733
+    ],
+    [
+     735,
+     735
+    ],
+    [
+     737,
+     737
+    ],
+    [
+     739,
+     739
+    ],
+    [
+     741,
+     741
+    ],
+    [
+     743,
+     743
+    ],
+    [
+     745,
+     745
+    ],
+    [
+     747,
+     747
+    ],
+    [
+     749,
+     749
+    ],
+    [
+     751,
+     751
+    ],
+    [
+     753,
+     753
+    ],
+    [
+     755,
+     755
+    ],
+    [
+     757,
+     757
+    ],
+    [
+     759,
+     759
+    ],
+    [
+     761,
+     761
+    ],
+    [
+     763,
+     763
+    ],
+    [
+     765,
+     765
+    ],
+    [
+     767,
+     767
+    ],
+    [
+     769,
+     769
+    ],
+    [
+     771,
+     771
+    ],
+    [
+     773,
+     773
+    ],
+    [
+     775,
+     775
+    ],
+    [
+     777,
+     777
+    ],
+    [
+     779,
+     779
+    ],
+    [
+     781,
+     781
+    ],
+    [
+     783,
+     783
+    ],
+    [
+     785,
+     785
+    ],
+    [
+     787,
+     787
+    ],
+    [
+     793,
+     793
+    ],
+    [
+     799,
+     799
+    ],
+    [
+     804,
+     806
+    ],
+    [
+     853,
+     853
+    ],
+    [
+     860,
+     860
+    ],
+    [
+     862,
+     862
+    ],
+    [
+     864,
+     869
+    ]
+   ],
+   "textless_ranges_major": [
+    [
+     91,
+     109
+    ],
+    [
+     177,
+     187
+    ],
+    [
+     238,
+     243
+    ],
+    [
+     352,
+     357
+    ],
+    [
+     408,
+     413
+    ],
+    [
+     489,
+     509
+    ],
+    [
+     558,
+     563
+    ],
+    [
+     604,
+     609
+    ],
+    [
+     864,
+     869
+    ]
+   ],
+   "label_evidence": [
+    [
+     218,
+     186,
+     32
+    ],
+    [
+     392,
+     360,
+     32
+    ],
+    [
+     566,
+     534,
+     32
+    ],
+    [
+     740,
+     708,
+     32
+    ]
+   ],
+   "notes": "底本；PyMuPDF 全文逐页扫描：698/870 页可抽字（80.2%），缺字 172 页；连续缺字段(>=5页)：91–109、177–187、238–243、352–357、408–413、489–509、558–563、604–609、864–869。"
+  },
+  {
+   "copy_id": "vol4_1934_spread",
+   "volume": 4,
+   "role": "base",
+   "file": "_sources/vol4_1934_spread.pdf",
+   "pdf_pages": 393,
+   "text_layer": "yes",
+   "chars_sampled": 33849,
+   "producer": "ABBYY FineReader 8.0 Professional Edition",
+   "page_label_start": null,
+   "creator": "",
+   "image_px_width": 3281,
+   "page_label_source": "none",
+   "sample_pages": [
+    1,
+    2,
+    24,
+    79,
+    138,
+    197,
+    256,
+    315,
+    370,
+    392,
+    393
+   ],
+   "text_quality": {
+    "pages": [
+     2,
+     24,
+     79
+    ],
+    "letter_ratio": 0.756,
+    "stop_per_1k": 297.7
+   },
+   "coverage_basis": "full-scan",
+   "pages_with_text": 391,
+   "page_coverage": 0.995,
+   "textless_pages": 2,
+   "textless_ranges": [
+    [
+     317,
+     317
+    ],
+    [
+     363,
+     363
+    ]
+   ],
+   "textless_ranges_major": [],
+   "label_evidence": [
+    [
+     99,
+     180,
+     -81
+    ],
+    [
+     138,
+     258,
+     -120
+    ],
+    [
+     177,
+     336,
+     -159
+    ],
+    [
+     256,
+     494,
+     -238
+    ],
+    [
+     295,
+     572,
+     -277
+    ],
+    [
+     335,
+     652,
+     -317
+    ]
+   ],
+   "pages_per_pdf_page_hint": 2,
+   "notes": "底本；PyMuPDF 全文逐页扫描：391/393 页可抽字（99.5%），缺字 2 页；无 >=5 页连续缺字段；对开扫描：1 PDF 页=2 印页（抽样页图像 100% 为横版，width/height>1.15）；文字层源自 ABBYY OCR，按对开整页混排；印页 1 不在此扫描内，page_label_start 留空。"
+  },
+  {
+   "copy_id": "vol5_1941_osu",
+   "volume": 5,
+   "role": "base",
+   "file": "_sources/vol5_1941_osu.pdf",
+   "pdf_pages": 728,
+   "text_layer": "yes",
+   "chars_sampled": 9693,
+   "producer": "PDFKit",
+   "page_label_start": 28,
+   "creator": "PDFKit",
+   "image_px_width": 3328,
+   "page_label_source": "ocr(3/8)",
+   "sample_pages": [
+    1,
+    2,
+    44,
+    146,
+    255,
+    365,
+    474,
+    583,
+    685,
+    727,
+    728
+   ],
+   "text_quality": {
+    "pages": [
+     44,
+     146,
+     255
+    ],
+    "letter_ratio": 0.78,
+    "stop_per_1k": 335.1
+   },
+   "coverage_basis": "full-scan",
+   "pages_with_text": 643,
+   "page_coverage": 0.883,
+   "textless_pages": 85,
+   "textless_ranges": [
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     29,
+     29
+    ],
+    [
+     68,
+     68
+    ],
+    [
+     229,
+     250
+    ],
+    [
+     441,
+     441
+    ],
+    [
+     575,
+     575
+    ],
+    [
+     581,
+     585
+    ],
+    [
+     587,
+     587
+    ],
+    [
+     593,
+     593
+    ],
+    [
+     595,
+     595
+    ],
+    [
+     597,
+     597
+    ],
+    [
+     603,
+     603
+    ],
+    [
+     605,
+     605
+    ],
+    [
+     611,
+     611
+    ],
+    [
+     613,
+     613
+    ],
+    [
+     615,
+     615
+    ],
+    [
+     617,
+     617
+    ],
+    [
+     619,
+     619
+    ],
+    [
+     621,
+     621
+    ],
+    [
+     625,
+     625
+    ],
+    [
+     627,
+     627
+    ],
+    [
+     631,
+     631
+    ],
+    [
+     633,
+     633
+    ],
+    [
+     635,
+     635
+    ],
+    [
+     637,
+     637
+    ],
+    [
+     639,
+     639
+    ],
+    [
+     653,
+     653
+    ],
+    [
+     657,
+     657
+    ],
+    [
+     659,
+     659
+    ],
+    [
+     671,
+     671
+    ],
+    [
+     673,
+     673
+    ],
+    [
+     675,
+     675
+    ],
+    [
+     677,
+     677
+    ],
+    [
+     679,
+     679
+    ],
+    [
+     683,
+     683
+    ],
+    [
+     685,
+     685
+    ],
+    [
+     687,
+     687
+    ],
+    [
+     695,
+     698
+    ],
+    [
+     701,
+     701
+    ],
+    [
+     705,
+     705
+    ],
+    [
+     713,
+     713
+    ],
+    [
+     716,
+     722
+    ],
+    [
+     724,
+     727
+    ]
+   ],
+   "textless_ranges_major": [
+    [
+     229,
+     250
+    ],
+    [
+     581,
+     585
+    ],
+    [
+     716,
+     722
+    ]
+   ],
+   "label_evidence": [
+    [
+     110,
+     82,
+     28
+    ],
+    [
+     328,
+     300,
+     28
+    ],
+    [
+     474,
+     446,
+     28
+    ]
+   ],
+   "notes": "底本；PyMuPDF 全文逐页扫描：643/728 页可抽字（88.3%），缺字 85 页；连续缺字段(>=5页)：229–250、581–585、716–722。"
+  },
+  {
+   "copy_id": "vol6_arlima",
+   "volume": 6,
+   "role": "base",
+   "file": "_sources/vol6_arlima.pdf",
+   "pdf_pages": 796,
+   "text_layer": "no",
+   "chars_sampled": 0,
+   "producer": "macOS Version 10.16 (Build 20F71) Quartz PDFContext",
+   "page_label_start": null,
+   "creator": "",
+   "image_px_width": 3258,
+   "page_label_source": "none",
+   "sample_pages": [
+    1,
+    2,
+    48,
+    160,
+    279,
+    399,
+    518,
+    637,
+    749,
+    795,
+    796
+   ],
+   "coverage_basis": "full-scan",
+   "pages_with_text": 0,
+   "page_coverage": 0.0,
+   "textless_pages": 796,
+   "textless_ranges": [
+    [
+     1,
+     796
+    ]
+   ],
+   "textless_ranges_major": [
+    [
+     1,
+     796
+    ]
+   ],
+   "label_evidence": [],
+   "notes": "底本；11 页抽样、24 页抽样均为空，pdftotext 复核亦空 → 纯图像扫描，无文本层；无文本层，页标签无法由文字推定。"
+  },
+  {
+   "copy_id": "vol7_1958_osu",
+   "volume": 7,
+   "role": "base",
+   "file": "_sources/vol7_1958_osu.pdf",
+   "pdf_pages": 720,
+   "text_layer": "yes",
+   "chars_sampled": 13915,
+   "producer": "PDFKit",
+   "page_label_start": 16,
+   "creator": "PDFKit",
+   "image_px_width": 3264,
+   "page_label_source": "ocr 2/8；另与 alt vol7_1958_zl-31471eed 的 page label start=18/first=3 交叉一致",
+   "sample_pages": [
+    1,
+    2,
+    44,
+    145,
+    252,
+    361,
+    469,
+    577,
+    677,
+    719,
+    720
+   ],
+   "text_quality": {
+    "pages": [
+     44,
+     145,
+     252
+    ],
+    "letter_ratio": 0.744,
+    "stop_per_1k": 299.5
+   },
+   "coverage_basis": "full-scan",
+   "pages_with_text": 628,
+   "page_coverage": 0.872,
+   "textless_pages": 92,
+   "textless_ranges": [
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     14,
+     14
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     24,
+     37
+    ],
+    [
+     129,
+     129
+    ],
+    [
+     208,
+     208
+    ],
+    [
+     210,
+     221
+    ],
+    [
+     388,
+     390
+    ],
+    [
+     449,
+     449
+    ],
+    [
+     457,
+     457
+    ],
+    [
+     483,
+     483
+    ],
+    [
+     487,
+     487
+    ],
+    [
+     493,
+     493
+    ],
+    [
+     495,
+     495
+    ],
+    [
+     497,
+     497
+    ],
+    [
+     505,
+     505
+    ],
+    [
+     507,
+     507
+    ],
+    [
+     511,
+     511
+    ],
+    [
+     513,
+     513
+    ],
+    [
+     515,
+     515
+    ],
+    [
+     519,
+     519
+    ],
+    [
+     523,
+     523
+    ],
+    [
+     603,
+     603
+    ],
+    [
+     609,
+     609
+    ],
+    [
+     611,
+     611
+    ],
+    [
+     613,
+     613
+    ],
+    [
+     621,
+     621
+    ],
+    [
+     627,
+     627
+    ],
+    [
+     629,
+     629
+    ],
+    [
+     637,
+     637
+    ],
+    [
+     639,
+     639
+    ],
+    [
+     643,
+     643
+    ],
+    [
+     645,
+     645
+    ],
+    [
+     649,
+     649
+    ],
+    [
+     651,
+     651
+    ],
+    [
+     653,
+     653
+    ],
+    [
+     657,
+     657
+    ],
+    [
+     665,
+     665
+    ],
+    [
+     671,
+     671
+    ],
+    [
+     675,
+     675
+    ],
+    [
+     679,
+     679
+    ],
+    [
+     681,
+     681
+    ],
+    [
+     683,
+     683
+    ],
+    [
+     685,
+     685
+    ],
+    [
+     689,
+     689
+    ],
+    [
+     691,
+     691
+    ],
+    [
+     693,
+     693
+    ],
+    [
+     695,
+     695
+    ],
+    [
+     697,
+     697
+    ],
+    [
+     699,
+     699
+    ],
+    [
+     701,
+     701
+    ],
+    [
+     712,
+     719
+    ]
+   ],
+   "textless_ranges_major": [
+    [
+     3,
+     8
+    ],
+    [
+     24,
+     37
+    ],
+    [
+     210,
+     221
+    ],
+    [
+     712,
+     719
+    ]
+   ],
+   "label_evidence": [
+    [
+     252,
+     236,
+     16
+    ],
+    [
+     541,
+     525,
+     16
+    ]
+   ],
+   "notes": "底本；PyMuPDF 全文逐页扫描：628/720 页可抽字（87.2%），缺字 92 页；连续缺字段(>=5页)：3–8、24–37、210–221、712–719。"
+  },
+  {
+   "copy_id": "vol8_1958_osu",
+   "volume": 8,
+   "role": "base",
+   "file": "_sources/vol8_1958_osu.pdf",
+   "pdf_pages": 824,
+   "text_layer": "yes",
+   "chars_sampled": 11202,
+   "producer": "PDFKit",
+   "page_label_start": 12,
+   "creator": "PDFKit",
+   "image_px_width": 3312,
+   "page_label_source": "ocr(3/8)",
+   "sample_pages": [
+    1,
+    2,
+    50,
+    165,
+    289,
+    413,
+    536,
+    660,
+    775,
+    823,
+    824
+   ],
+   "text_quality": {
+    "pages": [
+     50,
+     165,
+     289
+    ],
+    "letter_ratio": 0.741,
+    "stop_per_1k": 285.5
+   },
+   "coverage_basis": "full-scan",
+   "pages_with_text": 608,
+   "page_coverage": 0.738,
+   "textless_pages": 216,
+   "textless_ranges": [
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     10,
+     10
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     53,
+     53
+    ],
+    [
+     55,
+     55
+    ],
+    [
+     57,
+     57
+    ],
+    [
+     59,
+     59
+    ],
+    [
+     75,
+     75
+    ],
+    [
+     86,
+     105
+    ],
+    [
+     107,
+     107
+    ],
+    [
+     162,
+     163
+    ],
+    [
+     202,
+     217
+    ],
+    [
+     272,
+     276
+    ],
+    [
+     301,
+     318
+    ],
+    [
+     333,
+     333
+    ],
+    [
+     369,
+     374
+    ],
+    [
+     413,
+     418
+    ],
+    [
+     457,
+     457
+    ],
+    [
+     465,
+     469
+    ],
+    [
+     491,
+     491
+    ],
+    [
+     508,
+     512
+    ],
+    [
+     537,
+     537
+    ],
+    [
+     551,
+     551
+    ],
+    [
+     562,
+     566
+    ],
+    [
+     568,
+     568
+    ],
+    [
+     585,
+     585
+    ],
+    [
+     587,
+     587
+    ],
+    [
+     589,
+     589
+    ],
+    [
+     591,
+     591
+    ],
+    [
+     597,
+     597
+    ],
+    [
+     599,
+     599
+    ],
+    [
+     601,
+     601
+    ],
+    [
+     603,
+     603
+    ],
+    [
+     605,
+     605
+    ],
+    [
+     607,
+     607
+    ],
+    [
+     611,
+     611
+    ],
+    [
+     613,
+     613
+    ],
+    [
+     615,
+     615
+    ],
+    [
+     617,
+     623
+    ],
+    [
+     625,
+     625
+    ],
+    [
+     627,
+     627
+    ],
+    [
+     629,
+     629
+    ],
+    [
+     631,
+     631
+    ],
+    [
+     633,
+     633
+    ],
+    [
+     635,
+     635
+    ],
+    [
+     637,
+     637
+    ],
+    [
+     639,
+     639
+    ],
+    [
+     641,
+     641
+    ],
+    [
+     643,
+     643
+    ],
+    [
+     645,
+     645
+    ],
+    [
+     647,
+     647
+    ],
+    [
+     649,
+     650
+    ],
+    [
+     653,
+     653
+    ],
+    [
+     655,
+     655
+    ],
+    [
+     657,
+     657
+    ],
+    [
+     659,
+     659
+    ],
+    [
+     661,
+     661
+    ],
+    [
+     663,
+     663
+    ],
+    [
+     665,
+     665
+    ],
+    [
+     667,
+     667
+    ],
+    [
+     669,
+     669
+    ],
+    [
+     671,
+     671
+    ],
+    [
+     673,
+     673
+    ],
+    [
+     675,
+     675
+    ],
+    [
+     677,
+     677
+    ],
+    [
+     679,
+     679
+    ],
+    [
+     681,
+     681
+    ],
+    [
+     683,
+     683
+    ],
+    [
+     685,
+     685
+    ],
+    [
+     687,
+     687
+    ],
+    [
+     689,
+     689
+    ],
+    [
+     691,
+     691
+    ],
+    [
+     693,
+     711
+    ],
+    [
+     713,
+     713
+    ],
+    [
+     715,
+     715
+    ],
+    [
+     717,
+     717
+    ],
+    [
+     719,
+     719
+    ],
+    [
+     721,
+     721
+    ],
+    [
+     727,
+     727
+    ],
+    [
+     729,
+     729
+    ],
+    [
+     731,
+     731
+    ],
+    [
+     737,
+     737
+    ],
+    [
+     743,
+     743
+    ],
+    [
+     745,
+     745
+    ],
+    [
+     747,
+     747
+    ],
+    [
+     759,
+     759
+    ],
+    [
+     761,
+     761
+    ],
+    [
+     763,
+     763
+    ],
+    [
+     767,
+     767
+    ],
+    [
+     769,
+     769
+    ],
+    [
+     771,
+     771
+    ],
+    [
+     775,
+     775
+    ],
+    [
+     777,
+     777
+    ],
+    [
+     779,
+     779
+    ],
+    [
+     781,
+     781
+    ],
+    [
+     783,
+     783
+    ],
+    [
+     785,
+     785
+    ],
+    [
+     787,
+     787
+    ],
+    [
+     789,
+     789
+    ],
+    [
+     791,
+     791
+    ],
+    [
+     793,
+     793
+    ],
+    [
+     795,
+     795
+    ],
+    [
+     803,
+     803
+    ],
+    [
+     809,
+     809
+    ],
+    [
+     813,
+     813
+    ],
+    [
+     821,
+     823
+    ]
+   ],
+   "textless_ranges_major": [
+    [
+     86,
+     105
+    ],
+    [
+     202,
+     217
+    ],
+    [
+     272,
+     276
+    ],
+    [
+     301,
+     318
+    ],
+    [
+     369,
+     374
+    ],
+    [
+     413,
+     418
+    ],
+    [
+     465,
+     469
+    ],
+    [
+     508,
+     512
+    ],
+    [
+     562,
+     566
+    ],
+    [
+     617,
+     623
+    ],
+    [
+     693,
+     711
+    ]
+   ],
+   "label_evidence": [
+    [
+     124,
+     112,
+     12
+    ],
+    [
+     454,
+     442,
+     12
+    ],
+    [
+     536,
+     524,
+     12
+    ]
+   ],
+   "notes": "底本；PyMuPDF 全文逐页扫描：608/824 页可抽字（73.8%），缺字 216 页；连续缺字段(>=5页)：86–105、202–217、272–276、301–318、369–374、413–418、465–469、508–512、562–566、617–623、693–711。"
+  },
+  {
+   "copy_id": "vol1_1923_bedrosian",
+   "volume": 1,
+   "role": "alt",
+   "file": "_sources/alt/vol1/vol1_1923_bedrosian.pdf",
+   "pdf_pages": 868,
+   "text_layer": "yes",
+   "chars_sampled": 16625,
+   "producer": "Google Books PDF Converter (rel 3 12/12/14)",
+   "page_label_start": 35,
+   "creator": "",
+   "image_px_width": 3280,
+   "page_label_source": "ocr(6/8)",
+   "sample_pages": [
+    1,
+    2,
+    53,
+    174,
+    304,
+    435,
+    565,
+    695,
+    816,
+    867,
+    868
+   ],
+   "text_quality": {
+    "pages": [
+     53,
+     174,
+     304
+    ],
+    "letter_ratio": 0.774,
+    "stop_per_1k": 319.5
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 868,
+   "registered_image_px_width": 3272,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.96,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 23 页有字。"
+  },
+  {
+   "copy_id": "vol1_1923_bwb-c0abp560",
+   "volume": 1,
+   "role": "alt",
+   "file": "_sources/alt/vol1/vol1_1923_bwb-c0abp560.pdf",
+   "pdf_pages": 888,
+   "text_layer": "yes",
+   "chars_sampled": 14338,
+   "producer": "Internet Archive PDF 1.4.25; including mupdf and pymupdf/skimage",
+   "page_label_start": 46,
+   "creator": "Internet Archive (Scribe Version 6.11-initial-46-g3bd69d53)",
+   "image_px_width": 1908,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    54,
+    178,
+    311,
+    445,
+    578,
+    711,
+    835,
+    887,
+    888
+   ],
+   "text_quality": {
+    "pages": [
+     54,
+     178,
+     311
+    ],
+    "letter_ratio": 0.743,
+    "stop_per_1k": 371.3
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 888,
+   "registered_image_px_width": 1875,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.83,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 20 页有字。"
+  },
+  {
+   "copy_id": "vol1_1923_northeastern",
+   "volume": 1,
+   "role": "alt",
+   "file": "_sources/alt/vol1/vol1_1923_northeastern.pdf",
+   "pdf_pages": 888,
+   "text_layer": "yes",
+   "chars_sampled": 13667,
+   "producer": "Internet Archive PDF 1.4.25; including mupdf and pymupdf/skimage",
+   "page_label_start": 48,
+   "creator": "Internet Archive",
+   "image_px_width": 2037,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    54,
+    178,
+    311,
+    445,
+    578,
+    711,
+    835,
+    887,
+    888
+   ],
+   "text_quality": {
+    "pages": [
+     54,
+     178,
+     311
+    ],
+    "letter_ratio": 0.639,
+    "stop_per_1k": 342.2
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 888,
+   "registered_image_px_width": 645,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.88,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 21 页有字。"
+  },
+  {
+   "copy_id": "vol1_1923_princeton",
+   "volume": 1,
+   "role": "alt",
+   "file": "_sources/alt/vol1/vol1_1923_princeton.pdf",
+   "pdf_pages": 886,
+   "text_layer": "yes",
+   "chars_sampled": 13820,
+   "producer": "Internet Archive PDF 1.4.25; including mupdf and pymupdf/skimage",
+   "page_label_start": 46,
+   "creator": "Internet Archive (Scribe Version 2.1-final-2-gcbbe5f4)",
+   "image_px_width": 2882,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    54,
+    178,
+    311,
+    444,
+    576,
+    709,
+    833,
+    885,
+    886
+   ],
+   "text_quality": {
+    "pages": [
+     54,
+     178,
+     311
+    ],
+    "letter_ratio": 0.65,
+    "stop_per_1k": 370.6
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 886,
+   "registered_image_px_width": 866,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.83,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 20 页有字。"
+  },
+  {
+   "copy_id": "vol1_1923_umich-39015004052919",
+   "volume": 1,
+   "role": "alt",
+   "file": "_sources/alt/vol1/vol1_1923_umich-39015004052919.pdf",
+   "pdf_pages": 882,
+   "text_layer": "yes",
+   "chars_sampled": 5542,
+   "producer": "PDFKit",
+   "page_label_start": 44,
+   "creator": "PDFKit",
+   "image_px_width": 3426,
+   "page_label_source": "ocr(4/8)",
+   "sample_pages": [
+    1,
+    2,
+    53,
+    177,
+    309,
+    442,
+    574,
+    706,
+    830,
+    881,
+    882
+   ],
+   "text_quality": {
+    "pages": [
+     53,
+     309,
+     442
+    ],
+    "letter_ratio": 0.756,
+    "stop_per_1k": 317.2
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 882,
+   "registered_image_px_width": 3105,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.67,
+   "coverage_basis": "full-scan",
+   "pages_with_text": 697,
+   "page_coverage": 0.79,
+   "textless_pages": 185,
+   "textless_ranges_major": [
+    [
+     162,
+     180
+    ],
+    [
+     217,
+     222
+    ],
+    [
+     258,
+     265
+    ],
+    [
+     295,
+     301
+    ],
+    [
+     336,
+     341
+    ],
+    [
+     443,
+     448
+    ],
+    [
+     481,
+     486
+    ],
+    [
+     516,
+     520
+    ],
+    [
+     549,
+     574
+    ],
+    [
+     636,
+     660
+    ],
+    [
+     702,
+     706
+    ],
+    [
+     762,
+     782
+    ],
+    [
+     818,
+     833
+    ],
+    [
+     878,
+     882
+    ]
+   ],
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 16 页有字；但全文扫描仅 697/882 页有字（79.0%），缺字段需注意。"
+  },
+  {
+   "copy_id": "vol1_1923_umich-39015019194565",
+   "volume": 1,
+   "role": "alt",
+   "file": "_sources/alt/vol1/vol1_1923_umich-39015019194565.pdf",
+   "pdf_pages": 894,
+   "text_layer": "yes",
+   "chars_sampled": 6048,
+   "producer": "PDFKit",
+   "page_label_start": 54,
+   "creator": "PDFKit",
+   "image_px_width": 3222,
+   "page_label_source": "ocr(5/8)",
+   "sample_pages": [
+    1,
+    2,
+    54,
+    179,
+    313,
+    448,
+    582,
+    716,
+    841,
+    893,
+    894
+   ],
+   "text_quality": {
+    "pages": [
+     179,
+     448,
+     841
+    ],
+    "letter_ratio": 0.616,
+    "stop_per_1k": 181.3
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 894,
+   "registered_image_px_width": 3152,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.83,
+   "coverage_basis": "full-scan",
+   "pages_with_text": 733,
+   "page_coverage": 0.82,
+   "textless_pages": 161,
+   "textless_ranges_major": [
+    [
+     1,
+     13
+    ],
+    [
+     206,
+     225
+    ],
+    [
+     258,
+     263
+    ],
+    [
+     303,
+     315
+    ],
+    [
+     359,
+     366
+    ],
+    [
+     579,
+     586
+    ],
+    [
+     626,
+     636
+    ],
+    [
+     677,
+     681
+    ],
+    [
+     709,
+     735
+    ],
+    [
+     853,
+     876
+    ],
+    [
+     890,
+     894
+    ]
+   ],
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 20 页有字；但全文扫描仅 733/894 页有字（82.0%），缺字段需注意。"
+  },
+  {
+   "copy_id": "vol1_1923_zl-71cc84ad",
+   "volume": 1,
+   "role": "alt",
+   "file": "_sources/alt/vol1/vol1_1923_zl-71cc84ad.pdf",
+   "pdf_pages": 888,
+   "text_layer": "yes",
+   "chars_sampled": 13627,
+   "producer": "Internet Archive PDF 1.4.24; including mupdf and pymupdf/skimage",
+   "page_label_start": 48,
+   "creator": "Internet Archive (Scribe Version 6.4-initial-4-gb86cf2ec)",
+   "image_px_width": 1806,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    54,
+    178,
+    311,
+    445,
+    578,
+    711,
+    835,
+    887,
+    888
+   ],
+   "text_quality": {
+    "pages": [
+     54,
+     178,
+     311
+    ],
+    "letter_ratio": 0.745,
+    "stop_per_1k": 344.4
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 888,
+   "registered_image_px_width": 569,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.83,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 20 页有字。"
+  },
+  {
+   "copy_id": "vol1_1929_dli",
+   "volume": 1,
+   "role": "alt",
+   "file": "_sources/alt/vol1/vol1_1929_dli.pdf",
+   "pdf_pages": 894,
+   "text_layer": "no",
+   "chars_sampled": 0,
+   "producer": "libtiff / tiff2pdf - 20100615",
+   "page_label_start": null,
+   "creator": "ScanFix(TM) Enhanced Oi/GFS, writer v00.06.02",
+   "image_px_width": 3299,
+   "page_label_source": "none",
+   "sample_pages": [
+    1,
+    2,
+    54,
+    179,
+    313,
+    448,
+    582,
+    716,
+    841,
+    893,
+    894
+   ],
+   "registered_text_layer": "no",
+   "registered_pages": 894,
+   "registered_image_px_width": 3299,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.0,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=no 一致；抽样全空。"
+  },
+  {
+   "copy_id": "vol1_1929_zl-a67d0506",
+   "volume": 1,
+   "role": "alt",
+   "file": "_sources/alt/vol1/vol1_1929_zl-a67d0506.pdf",
+   "pdf_pages": 888,
+   "text_layer": "yes",
+   "chars_sampled": 14549,
+   "producer": "Internet Archive PDF 1.4.12; including mupdf and pymupdf/skimage",
+   "page_label_start": 46,
+   "creator": "Internet Archive (Scribe Version 5.0-Initial-105-g3744c097)",
+   "image_px_width": 1839,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    54,
+    178,
+    311,
+    445,
+    578,
+    711,
+    835,
+    887,
+    888
+   ],
+   "text_quality": {
+    "pages": [
+     54,
+     178,
+     311
+    ],
+    "letter_ratio": 0.743,
+    "stop_per_1k": 371.3
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 888,
+   "registered_image_px_width": 597,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.88,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 21 页有字。"
+  },
+  {
+   "copy_id": "vol2_1923_bedrosian",
+   "volume": 2,
+   "role": "alt",
+   "file": "_sources/alt/vol2/vol2_1923_bedrosian.pdf",
+   "pdf_pages": 1044,
+   "text_layer": "yes",
+   "chars_sampled": 11964,
+   "producer": "Google Books PDF Converter (rel 3 12/12/14)",
+   "page_label_start": 5,
+   "creator": "",
+   "image_px_width": 3276,
+   "page_label_source": "ocr(8/8)",
+   "sample_pages": [
+    1,
+    2,
+    63,
+    209,
+    366,
+    523,
+    679,
+    836,
+    982,
+    1043,
+    1044
+   ],
+   "text_quality": {
+    "pages": [
+     63,
+     209,
+     366
+    ],
+    "letter_ratio": 0.754,
+    "stop_per_1k": 311.0
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 1044,
+   "registered_image_px_width": 3130,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.92,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 22 页有字。"
+  },
+  {
+   "copy_id": "vol2_1923_bwb-c0abp563",
+   "volume": 2,
+   "role": "alt",
+   "file": "_sources/alt/vol2/vol2_1923_bwb-c0abp563.pdf",
+   "pdf_pages": 1052,
+   "text_layer": "yes",
+   "chars_sampled": 12633,
+   "producer": "Internet Archive PDF 1.4.25; including mupdf and pymupdf/skimage",
+   "page_label_start": 12,
+   "creator": "Internet Archive (Scribe Version 6.12-initial-122-g47065605)",
+   "image_px_width": 1948,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    64,
+    211,
+    369,
+    527,
+    684,
+    842,
+    989,
+    1051,
+    1052
+   ],
+   "text_quality": {
+    "pages": [
+     64,
+     211,
+     369
+    ],
+    "letter_ratio": 0.747,
+    "stop_per_1k": 327.9
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 1052,
+   "registered_image_px_width": 1901,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.83,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 20 页有字。"
+  },
+  {
+   "copy_id": "vol2_1923_bwb-s0bfn076",
+   "volume": 2,
+   "role": "alt",
+   "file": "_sources/alt/vol2/vol2_1923_bwb-s0bfn076.pdf",
+   "pdf_pages": 1052,
+   "text_layer": "yes",
+   "chars_sampled": 12605,
+   "producer": "Internet Archive PDF 1.4.25; including mupdf and pymupdf/skimage",
+   "page_label_start": 12,
+   "creator": "Internet Archive (Scribe Version 7.1-initial-80-gde0bfa46)",
+   "image_px_width": 1909,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    64,
+    211,
+    369,
+    527,
+    684,
+    842,
+    989,
+    1051,
+    1052
+   ],
+   "text_quality": {
+    "pages": [
+     64,
+     211,
+     369
+    ],
+    "letter_ratio": 0.745,
+    "stop_per_1k": 330.6
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 1052,
+   "registered_image_px_width": 1856,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.83,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 20 页有字。"
+  },
+  {
+   "copy_id": "vol2_1923_bwb-y0eby618",
+   "volume": 2,
+   "role": "alt",
+   "file": "_sources/alt/vol2/vol2_1923_bwb-y0eby618.pdf",
+   "pdf_pages": 1054,
+   "text_layer": "yes",
+   "chars_sampled": 12984,
+   "producer": "Internet Archive PDF 1.4.25; including mupdf and pymupdf/skimage",
+   "page_label_start": 14,
+   "creator": "Internet Archive (Scribe Version 7.1-initial-82-g0ff79b9d)",
+   "image_px_width": 1770,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    64,
+    211,
+    369,
+    528,
+    686,
+    844,
+    991,
+    1053,
+    1054
+   ],
+   "text_quality": {
+    "pages": [
+     64,
+     211,
+     369
+    ],
+    "letter_ratio": 0.722,
+    "stop_per_1k": 330.4
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 1054,
+   "registered_image_px_width": 1742,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.88,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 21 页有字。"
+  },
+  {
+   "copy_id": "vol2_1923_ia-historyofmagicex0002unse",
+   "volume": 2,
+   "role": "alt",
+   "file": "_sources/alt/vol2/vol2_1923_ia-historyofmagicex0002unse.pdf",
+   "pdf_pages": 1056,
+   "text_layer": "yes",
+   "chars_sampled": 14383,
+   "producer": "Internet Archive PDF creator and recoder 0.0.1; https://git.archive.org/merlijn/archive-pdf-tools; written by Merlijn B. W. Wajer. Powered by Tesseract, mupdf and Python (pymupdf/skimage).",
+   "page_label_start": 14,
+   "creator": "Internet Archive (Scribe Version 3.5-initial-88-gad68d72)",
+   "image_px_width": 1845,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    64,
+    212,
+    370,
+    529,
+    687,
+    845,
+    993,
+    1055,
+    1056
+   ],
+   "text_quality": {
+    "pages": [
+     1,
+     64,
+     212
+    ],
+    "letter_ratio": 0.708,
+    "stop_per_1k": 257.5
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 1056,
+   "registered_image_px_width": 1754,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.96,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 23 页有字。"
+  },
+  {
+   "copy_id": "vol2_1923_northeastern",
+   "volume": 2,
+   "role": "alt",
+   "file": "_sources/alt/vol2/vol2_1923_northeastern.pdf",
+   "pdf_pages": 1054,
+   "text_layer": "yes",
+   "chars_sampled": 12767,
+   "producer": "Internet Archive PDF 1.4.25; including mupdf and pymupdf/skimage",
+   "page_label_start": 14,
+   "creator": "Internet Archive",
+   "image_px_width": 1980,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    64,
+    211,
+    369,
+    528,
+    686,
+    844,
+    991,
+    1053,
+    1054
+   ],
+   "text_quality": {
+    "pages": [
+     64,
+     211,
+     369
+    ],
+    "letter_ratio": 0.624,
+    "stop_per_1k": 314.8
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 1054,
+   "registered_image_px_width": 660,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.88,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 21 页有字。"
+  },
+  {
+   "copy_id": "vol2_1923_princeton",
+   "volume": 2,
+   "role": "alt",
+   "file": "_sources/alt/vol2/vol2_1923_princeton.pdf",
+   "pdf_pages": 1054,
+   "text_layer": "yes",
+   "chars_sampled": 12661,
+   "producer": "Recoded by LuraDocument PDF v2.68",
+   "page_label_start": 14,
+   "creator": "Internet Archive",
+   "image_px_width": 2771,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    64,
+    211,
+    369,
+    528,
+    686,
+    844,
+    991,
+    1053,
+    1054
+   ],
+   "text_quality": {
+    "pages": [
+     64,
+     211,
+     369
+    ],
+    "letter_ratio": 0.731,
+    "stop_per_1k": 328.1
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 1054,
+   "registered_image_px_width": 880,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.83,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 20 页有字。"
+  },
+  {
+   "copy_id": "vol2_1923_umich-39015019175507",
+   "volume": 2,
+   "role": "alt",
+   "file": "_sources/alt/vol2/vol2_1923_umich-39015019175507.pdf",
+   "pdf_pages": 1056,
+   "text_layer": "yes",
+   "chars_sampled": 9816,
+   "producer": "PDFKit",
+   "page_label_start": 16,
+   "creator": "PDFKit",
+   "image_px_width": 3254,
+   "page_label_source": "ocr(7/8)",
+   "sample_pages": [
+    1,
+    2,
+    64,
+    212,
+    370,
+    529,
+    687,
+    845,
+    993,
+    1055,
+    1056
+   ],
+   "text_quality": {
+    "pages": [
+     64,
+     212,
+     370
+    ],
+    "letter_ratio": 0.752,
+    "stop_per_1k": 289.4
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 1056,
+   "registered_image_px_width": 3112,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.88,
+   "coverage_basis": "full-scan",
+   "pages_with_text": 849,
+   "page_coverage": 0.804,
+   "textless_pages": 207,
+   "textless_ranges_major": [
+    [
+     1,
+     9
+    ],
+    [
+     174,
+     187
+    ],
+    [
+     254,
+     271
+    ],
+    [
+     315,
+     335
+    ],
+    [
+     520,
+     545
+    ],
+    [
+     640,
+     648
+    ],
+    [
+     735,
+     748
+    ],
+    [
+     830,
+     864
+    ],
+    [
+     937,
+     990
+    ]
+   ],
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 21 页有字；但全文扫描仅 849/1056 页有字（80.4%），缺字段需注意。"
+  },
+  {
+   "copy_id": "vol2_1923_zl-41d3531f",
+   "volume": 2,
+   "role": "alt",
+   "file": "_sources/alt/vol2/vol2_1923_zl-41d3531f.pdf",
+   "pdf_pages": 1056,
+   "text_layer": "yes",
+   "chars_sampled": 12931,
+   "producer": "Internet Archive PDF 1.4.18; including mupdf and pymupdf/skimage",
+   "page_label_start": 14,
+   "creator": "Internet Archive (Scribe Version 5.5-initial-237-gc5cdb0bc)",
+   "image_px_width": 1871,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    64,
+    212,
+    370,
+    529,
+    687,
+    845,
+    993,
+    1055,
+    1056
+   ],
+   "text_quality": {
+    "pages": [
+     64,
+     212,
+     370
+    ],
+    "letter_ratio": 0.741,
+    "stop_per_1k": 337.4
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 1056,
+   "registered_image_px_width": 585,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.83,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 20 页有字。"
+  },
+  {
+   "copy_id": "vol2_1923_zl-8630a075",
+   "volume": 2,
+   "role": "alt",
+   "file": "_sources/alt/vol2/vol2_1923_zl-8630a075.pdf",
+   "pdf_pages": 1056,
+   "text_layer": "yes",
+   "chars_sampled": 12935,
+   "producer": "Internet Archive PDF 1.4.22; including mupdf and pymupdf/skimage",
+   "page_label_start": 14,
+   "creator": "Internet Archive (Scribe Version 5.7-initial-24-gde4a12cb)",
+   "image_px_width": 1876,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    64,
+    212,
+    370,
+    529,
+    687,
+    845,
+    993,
+    1055,
+    1056
+   ],
+   "text_quality": {
+    "pages": [
+     64,
+     212,
+     370
+    ],
+    "letter_ratio": 0.74,
+    "stop_per_1k": 334.5
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 1056,
+   "registered_image_px_width": 574,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.83,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 20 页有字。"
+  },
+  {
+   "copy_id": "vol2_1923_zl-c28b08ae",
+   "volume": 2,
+   "role": "alt",
+   "file": "_sources/alt/vol2/vol2_1923_zl-c28b08ae.pdf",
+   "pdf_pages": 1056,
+   "text_layer": "yes",
+   "chars_sampled": 13086,
+   "producer": "Internet Archive PDF 1.2.2; including mupdf and pymupdf/skimage",
+   "page_label_start": 14,
+   "creator": "Internet Archive (Scribe Version 4.5-initial-80-gce32ee1e)",
+   "image_px_width": 1862,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    64,
+    212,
+    370,
+    529,
+    687,
+    845,
+    993,
+    1055,
+    1056
+   ],
+   "text_quality": {
+    "pages": [
+     64,
+     212,
+     370
+    ],
+    "letter_ratio": 0.742,
+    "stop_per_1k": 336.0
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 1056,
+   "registered_image_px_width": 582,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.83,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 20 页有字。"
+  },
+  {
+   "copy_id": "vol2_1923_zl-f79b2d45",
+   "volume": 2,
+   "role": "alt",
+   "file": "_sources/alt/vol2/vol2_1923_zl-f79b2d45.pdf",
+   "pdf_pages": 1054,
+   "text_layer": "yes",
+   "chars_sampled": 12766,
+   "producer": "Recoded by LuraDocument PDF v2.28",
+   "page_label_start": 14,
+   "creator": "Digitized by the Internet Archive",
+   "image_px_width": 1980,
+   "page_label_source": "ocr(5/8)",
+   "sample_pages": [
+    1,
+    2,
+    64,
+    211,
+    369,
+    528,
+    686,
+    844,
+    991,
+    1053,
+    1054
+   ],
+   "text_quality": {
+    "pages": [
+     64,
+     211,
+     369
+    ],
+    "letter_ratio": 0.747,
+    "stop_per_1k": 323.2
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 1054,
+   "registered_image_px_width": 660,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.88,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 21 页有字。"
+  },
+  {
+   "copy_id": "vol2_1929_arlima",
+   "volume": 2,
+   "role": "alt",
+   "file": "_sources/alt/vol2/vol2_1929_arlima.pdf",
+   "pdf_pages": 1054,
+   "text_layer": "no",
+   "chars_sampled": 0,
+   "producer": "macOS Version 10.16 (Build 20F71) Quartz PDFContext",
+   "page_label_start": null,
+   "creator": "",
+   "image_px_width": 3410,
+   "page_label_source": "none",
+   "sample_pages": [
+    1,
+    2,
+    64,
+    211,
+    369,
+    528,
+    686,
+    844,
+    991,
+    1053,
+    1054
+   ],
+   "registered_text_layer": "no",
+   "registered_pages": 1054,
+   "registered_image_px_width": 3392,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.0,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=no 一致；抽样全空。"
+  },
+  {
+   "copy_id": "vol3_1934_zl-28b2561b",
+   "volume": 3,
+   "role": "alt",
+   "file": "_sources/alt/vol3/vol3_1934_zl-28b2561b.pdf",
+   "pdf_pages": 864,
+   "text_layer": "yes",
+   "chars_sampled": 15130,
+   "producer": "Internet Archive PDF 1.4.22; including mupdf and pymupdf/skimage",
+   "page_label_start": 30,
+   "creator": "Internet Archive (Scribe Version 5.7-initial-24-gde4a12cb)",
+   "image_px_width": 1848,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    52,
+    173,
+    303,
+    433,
+    562,
+    692,
+    813,
+    863,
+    864
+   ],
+   "text_quality": {
+    "pages": [
+     52,
+     173,
+     303
+    ],
+    "letter_ratio": 0.731,
+    "stop_per_1k": 280.1
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 864,
+   "registered_image_px_width": 564,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.83,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 20 页有字。"
+  },
+  {
+   "copy_id": "vol3_1934_zl-5c157f2b",
+   "volume": 3,
+   "role": "alt",
+   "file": "_sources/alt/vol3/vol3_1934_zl-5c157f2b.pdf",
+   "pdf_pages": 864,
+   "text_layer": "yes",
+   "chars_sampled": 15109,
+   "producer": "Internet Archive PDF 1.2.2; including mupdf and pymupdf/skimage",
+   "page_label_start": 30,
+   "creator": "Internet Archive (Scribe Version 4.5-initial-80-gce32ee1e)",
+   "image_px_width": 1735,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    52,
+    173,
+    303,
+    433,
+    562,
+    692,
+    813,
+    863,
+    864
+   ],
+   "text_quality": {
+    "pages": [
+     52,
+     173,
+     303
+    ],
+    "letter_ratio": 0.735,
+    "stop_per_1k": 280.3
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 864,
+   "registered_image_px_width": 578,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.83,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 20 页有字。"
+  },
+  {
+   "copy_id": "vol3_1934_zl-804aec2b",
+   "volume": 3,
+   "role": "alt",
+   "file": "_sources/alt/vol3/vol3_1934_zl-804aec2b.pdf",
+   "pdf_pages": 870,
+   "text_layer": "yes",
+   "chars_sampled": 14984,
+   "producer": "Recoded by LuraDocument PDF v2.68",
+   "page_label_start": 32,
+   "creator": "Internet Archive",
+   "image_px_width": 1818,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    53,
+    175,
+    305,
+    436,
+    566,
+    697,
+    818,
+    869,
+    870
+   ],
+   "text_quality": {
+    "pages": [
+     53,
+     175,
+     305
+    ],
+    "letter_ratio": 0.736,
+    "stop_per_1k": 288.2
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 870,
+   "registered_image_px_width": 571,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.83,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 20 页有字。"
+  },
+  {
+   "copy_id": "vol3_1960_ignca38120",
+   "volume": 3,
+   "role": "alt",
+   "file": "_sources/alt/vol3/vol3_1960_ignca38120.pdf",
+   "pdf_pages": 860,
+   "text_layer": "no",
+   "chars_sampled": 0,
+   "producer": "Adobe Acrobat 9.0 Image Conversion Plug-in",
+   "page_label_start": null,
+   "creator": "Adobe Acrobat 9.0",
+   "image_px_width": 743,
+   "page_label_source": "none",
+   "sample_pages": [
+    1,
+    2,
+    52,
+    173,
+    302,
+    431,
+    560,
+    689,
+    809,
+    859,
+    860
+   ],
+   "registered_text_layer": "no",
+   "registered_pages": 860,
+   "registered_image_px_width": 494,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.0,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=no 一致；抽样全空。"
+  },
+  {
+   "copy_id": "vol4_1934_ignca38121",
+   "volume": 4,
+   "role": "alt",
+   "file": "_sources/alt/vol4/vol4_1934_ignca38121.pdf",
+   "pdf_pages": 794,
+   "text_layer": "no",
+   "chars_sampled": 0,
+   "producer": "Adobe Acrobat 9.0 Image Conversion Plug-in",
+   "page_label_start": null,
+   "creator": "Adobe Acrobat 9.0",
+   "image_px_width": 765,
+   "page_label_source": "none",
+   "sample_pages": [
+    1,
+    2,
+    48,
+    159,
+    278,
+    398,
+    517,
+    636,
+    747,
+    793,
+    794
+   ],
+   "registered_text_layer": "no",
+   "registered_pages": 794,
+   "registered_image_px_width": 731,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.0,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=no 一致；抽样全空。"
+  },
+  {
+   "copy_id": "vol4_1934_zl-64265af4",
+   "volume": 4,
+   "role": "alt",
+   "file": "_sources/alt/vol4/vol4_1934_zl-64265af4.pdf",
+   "pdf_pages": 796,
+   "text_layer": "yes",
+   "chars_sampled": 13555,
+   "producer": "Internet Archive PDF 1.4.22; including mupdf and pymupdf/skimage",
+   "page_label_start": 22,
+   "creator": "Internet Archive (Scribe Version 5.7-initial-24-gde4a12cb)",
+   "image_px_width": 1833,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    48,
+    160,
+    279,
+    399,
+    518,
+    637,
+    749,
+    795,
+    796
+   ],
+   "text_quality": {
+    "pages": [
+     48,
+     160,
+     279
+    ],
+    "letter_ratio": 0.76,
+    "stop_per_1k": 375.8
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 796,
+   "registered_image_px_width": 566,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.83,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 20 页有字。"
+  },
+  {
+   "copy_id": "vol4_1934_zl-6770f786",
+   "volume": 4,
+   "role": "alt",
+   "file": "_sources/alt/vol4/vol4_1934_zl-6770f786.pdf",
+   "pdf_pages": 796,
+   "text_layer": "yes",
+   "chars_sampled": 13682,
+   "producer": "Internet Archive PDF 1.4.13; including mupdf and pymupdf/skimage",
+   "page_label_start": 22,
+   "creator": "Internet Archive (Scribe Version 5.2-initial-90-g3e70aadf)",
+   "image_px_width": 1773,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    48,
+    160,
+    279,
+    399,
+    518,
+    637,
+    749,
+    795,
+    796
+   ],
+   "text_quality": {
+    "pages": [
+     48,
+     160,
+     279
+    ],
+    "letter_ratio": 0.76,
+    "stop_per_1k": 377.6
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 796,
+   "registered_image_px_width": 586,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.88,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 21 页有字。"
+  },
+  {
+   "copy_id": "vol4_1960_dli",
+   "volume": 4,
+   "role": "alt",
+   "file": "_sources/alt/vol4/vol4_1960_dli.pdf",
+   "pdf_pages": 794,
+   "text_layer": "no",
+   "chars_sampled": 0,
+   "producer": "libtiff / tiff2pdf - 20100615",
+   "page_label_start": null,
+   "creator": "ScanFix(TM) Enhanced",
+   "image_px_width": 1603,
+   "page_label_source": "none",
+   "sample_pages": [
+    1,
+    2,
+    48,
+    159,
+    278,
+    398,
+    517,
+    636,
+    747,
+    793,
+    794
+   ],
+   "registered_text_layer": "no",
+   "registered_pages": 794,
+   "registered_image_px_width": 1444,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.0,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=no 一致；抽样全空。"
+  },
+  {
+   "copy_id": "vol5_1941_ignca38122",
+   "volume": 5,
+   "role": "alt",
+   "file": "_sources/alt/vol5/vol5_1941_ignca38122.pdf",
+   "pdf_pages": 726,
+   "text_layer": "no",
+   "chars_sampled": 0,
+   "producer": "Adobe Acrobat 9.0 Image Conversion Plug-in",
+   "page_label_start": null,
+   "creator": "Adobe Acrobat 9.0",
+   "image_px_width": 765,
+   "page_label_source": "none",
+   "sample_pages": [
+    1,
+    2,
+    44,
+    146,
+    255,
+    364,
+    472,
+    581,
+    683,
+    725,
+    726
+   ],
+   "registered_text_layer": "no",
+   "registered_pages": 726,
+   "registered_image_px_width": 455,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.0,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=no 一致；抽样全空。"
+  },
+  {
+   "copy_id": "vol5_1941_zl-0e7c0126",
+   "volume": 5,
+   "role": "alt",
+   "file": "_sources/alt/vol5/vol5_1941_zl-0e7c0126.pdf",
+   "pdf_pages": 728,
+   "text_layer": "yes",
+   "chars_sampled": 13094,
+   "producer": "Internet Archive PDF 1.4.24; including mupdf and pymupdf/skimage",
+   "page_label_start": 28,
+   "creator": "Internet Archive (Scribe Version 6.4-initial-4-gb86cf2ec)",
+   "image_px_width": 1781,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    44,
+    146,
+    255,
+    365,
+    474,
+    583,
+    685,
+    727,
+    728
+   ],
+   "text_quality": {
+    "pages": [
+     44,
+     146,
+     255
+    ],
+    "letter_ratio": 0.77,
+    "stop_per_1k": 354.6
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 728,
+   "registered_image_px_width": 565,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.83,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 20 页有字。"
+  },
+  {
+   "copy_id": "vol5_1941_zl-2fe8da3e",
+   "volume": 5,
+   "role": "alt",
+   "file": "_sources/alt/vol5/vol5_1941_zl-2fe8da3e.pdf",
+   "pdf_pages": 730,
+   "text_layer": "yes",
+   "chars_sampled": 14051,
+   "producer": "Internet Archive PDF 1.4.24; including mupdf and pymupdf/skimage",
+   "page_label_start": 28,
+   "creator": "Internet Archive (Scribe Version 6.4-initial-3-g9590e5ec)",
+   "image_px_width": 1798,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    44,
+    147,
+    256,
+    366,
+    475,
+    585,
+    687,
+    729,
+    730
+   ],
+   "text_quality": {
+    "pages": [
+     44,
+     147,
+     256
+    ],
+    "letter_ratio": 0.748,
+    "stop_per_1k": 329.6
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 730,
+   "registered_image_px_width": 593,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.92,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 22 页有字。"
+  },
+  {
+   "copy_id": "vol5_1959_dli",
+   "volume": 5,
+   "role": "alt",
+   "file": "_sources/alt/vol5/vol5_1959_dli.pdf",
+   "pdf_pages": 726,
+   "text_layer": "no",
+   "chars_sampled": 0,
+   "producer": "libtiff / tiff2pdf - 20100615",
+   "page_label_start": null,
+   "creator": "ScanFix(TM) Enhanced",
+   "image_px_width": 1562,
+   "page_label_source": "none",
+   "sample_pages": [
+    1,
+    2,
+    44,
+    146,
+    255,
+    364,
+    472,
+    581,
+    683,
+    725,
+    726
+   ],
+   "registered_text_layer": "no",
+   "registered_pages": 726,
+   "registered_image_px_width": 1456,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.0,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=no 一致；抽样全空。"
+  },
+  {
+   "copy_id": "vol6_1941_ignca38123",
+   "volume": 6,
+   "role": "alt",
+   "file": "_sources/alt/vol6/vol6_1941_ignca38123.pdf",
+   "pdf_pages": 788,
+   "text_layer": "no",
+   "chars_sampled": 0,
+   "producer": "Adobe Acrobat 9.0 Image Conversion Plug-in",
+   "page_label_start": null,
+   "creator": "Adobe Acrobat 9.0",
+   "image_px_width": 727,
+   "page_label_source": "none",
+   "sample_pages": [
+    1,
+    2,
+    48,
+    158,
+    276,
+    395,
+    513,
+    631,
+    741,
+    787,
+    788
+   ],
+   "registered_text_layer": "no",
+   "registered_pages": 788,
+   "registered_image_px_width": 712,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.0,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=no 一致；抽样全空。"
+  },
+  {
+   "copy_id": "vol6_1941_osu-32435027039791",
+   "volume": 6,
+   "role": "alt",
+   "file": "_sources/alt/vol6/vol6_1941_osu-32435027039791.pdf",
+   "pdf_pages": 796,
+   "text_layer": "yes",
+   "chars_sampled": 8614,
+   "producer": "PDFKit",
+   "page_label_start": 24,
+   "creator": "PDFKit",
+   "image_px_width": 3264,
+   "page_label_source": "ocr(4/8)",
+   "sample_pages": [
+    1,
+    2,
+    48,
+    160,
+    279,
+    399,
+    518,
+    637,
+    749,
+    795,
+    796
+   ],
+   "text_quality": {
+    "pages": [
+     48,
+     160,
+     279
+    ],
+    "letter_ratio": 0.757,
+    "stop_per_1k": 315.9
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 796,
+   "registered_image_px_width": 3168,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.71,
+   "coverage_basis": "full-scan",
+   "pages_with_text": 577,
+   "page_coverage": 0.725,
+   "textless_pages": 219,
+   "textless_ranges_major": [
+    [
+     294,
+     330
+    ],
+    [
+     391,
+     405
+    ],
+    [
+     472,
+     476
+    ],
+    [
+     605,
+     613
+    ],
+    [
+     682,
+     688
+    ],
+    [
+     769,
+     781
+    ],
+    [
+     791,
+     795
+    ]
+   ],
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 17 页有字；但全文扫描仅 577/796 页有字（72.5%），缺字段需注意。"
+  },
+  {
+   "copy_id": "vol6_1941_zl-3b0ba1ff",
+   "volume": 6,
+   "role": "alt",
+   "file": "_sources/alt/vol6/vol6_1941_zl-3b0ba1ff.pdf",
+   "pdf_pages": 798,
+   "text_layer": "yes",
+   "chars_sampled": 13712,
+   "producer": "Internet Archive PDF 1.4.24; including mupdf and pymupdf/skimage",
+   "page_label_start": 26,
+   "creator": "Internet Archive (Scribe Version 6.4-initial-3-g9590e5ec)",
+   "image_px_width": 1820,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    48,
+    160,
+    280,
+    400,
+    519,
+    639,
+    751,
+    797,
+    798
+   ],
+   "text_quality": {
+    "pages": [
+     48,
+     160,
+     280
+    ],
+    "letter_ratio": 0.754,
+    "stop_per_1k": 246.6
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 798,
+   "registered_image_px_width": 583,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.92,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 22 页有字。"
+  },
+  {
+   "copy_id": "vol6_1941_zl-effb2b4e",
+   "volume": 6,
+   "role": "alt",
+   "file": "_sources/alt/vol6/vol6_1941_zl-effb2b4e.pdf",
+   "pdf_pages": 792,
+   "text_layer": "yes",
+   "chars_sampled": 14523,
+   "producer": "Internet Archive PDF 1.4.16; including mupdf and pymupdf/skimage",
+   "page_label_start": 22,
+   "creator": "Internet Archive (Scribe Version 5.2-initial-111-gdcfdf5db)",
+   "image_px_width": 1752,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    48,
+    159,
+    278,
+    397,
+    515,
+    634,
+    745,
+    791,
+    792
+   ],
+   "text_quality": {
+    "pages": [
+     48,
+     159,
+     278
+    ],
+    "letter_ratio": 0.748,
+    "stop_per_1k": 280.0
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 792,
+   "registered_image_px_width": 570,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.88,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 21 页有字。"
+  },
+  {
+   "copy_id": "vol6_1941_zl-f53c1ccb",
+   "volume": 6,
+   "role": "alt",
+   "file": "_sources/alt/vol6/vol6_1941_zl-f53c1ccb.pdf",
+   "pdf_pages": 790,
+   "text_layer": "yes",
+   "chars_sampled": 14492,
+   "producer": "Internet Archive PDF 1.2.2; including mupdf and pymupdf/skimage",
+   "page_label_start": 22,
+   "creator": "Internet Archive (Scribe Version 4.5-initial-80-gce32ee1e)",
+   "image_px_width": 1852,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    48,
+    159,
+    277,
+    396,
+    514,
+    633,
+    743,
+    789,
+    790
+   ],
+   "text_quality": {
+    "pages": [
+     48,
+     159,
+     277
+    ],
+    "letter_ratio": 0.737,
+    "stop_per_1k": 297.4
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 790,
+   "registered_image_px_width": 605,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.83,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 20 页有字。"
+  },
+  {
+   "copy_id": "vol6_1941_zl-fda0694d",
+   "volume": 6,
+   "role": "alt",
+   "file": "_sources/alt/vol6/vol6_1941_zl-fda0694d.pdf",
+   "pdf_pages": 794,
+   "text_layer": "yes",
+   "chars_sampled": 13573,
+   "producer": "Internet Archive PDF 1.4.16; including mupdf and pymupdf/skimage",
+   "page_label_start": 22,
+   "creator": "Internet Archive (Scribe Version 5.3-initial-105-g7f8af5d6)",
+   "image_px_width": 1849,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    48,
+    159,
+    278,
+    398,
+    517,
+    636,
+    747,
+    793,
+    794
+   ],
+   "text_quality": {
+    "pages": [
+     48,
+     159,
+     278
+    ],
+    "letter_ratio": 0.748,
+    "stop_per_1k": 278.2
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 794,
+   "registered_image_px_width": 572,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.83,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 20 页有字。"
+  },
+  {
+   "copy_id": "vol7_1958_ignca38124",
+   "volume": 7,
+   "role": "alt",
+   "file": "_sources/alt/vol7/vol7_1958_ignca38124.pdf",
+   "pdf_pages": 714,
+   "text_layer": "no",
+   "chars_sampled": 0,
+   "producer": "Adobe Acrobat 9.0 Image Conversion Plug-in",
+   "page_label_start": null,
+   "creator": "Adobe Acrobat 9.0",
+   "image_px_width": 776,
+   "page_label_source": "none",
+   "sample_pages": [
+    1,
+    2,
+    43,
+    143,
+    250,
+    358,
+    465,
+    572,
+    672,
+    713,
+    714
+   ],
+   "registered_text_layer": "no",
+   "registered_pages": 714,
+   "registered_image_px_width": 725,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.0,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=no 一致；抽样全空。"
+  },
+  {
+   "copy_id": "vol7_1958_zl-31471eed",
+   "volume": 7,
+   "role": "alt",
+   "file": "_sources/alt/vol7/vol7_1958_zl-31471eed.pdf",
+   "pdf_pages": 720,
+   "text_layer": "yes",
+   "chars_sampled": 13641,
+   "producer": "Recoded by LuraDocument PDF v2.68",
+   "page_label_start": 16,
+   "creator": "Internet Archive",
+   "image_px_width": 1827,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    44,
+    145,
+    252,
+    361,
+    469,
+    577,
+    677,
+    719,
+    720
+   ],
+   "text_quality": {
+    "pages": [
+     44,
+     145,
+     252
+    ],
+    "letter_ratio": 0.735,
+    "stop_per_1k": 325.0
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 720,
+   "registered_image_px_width": 569,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.88,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 21 页有字。"
+  },
+  {
+   "copy_id": "vol7_1958_zl-4839cbdb",
+   "volume": 7,
+   "role": "alt",
+   "file": "_sources/alt/vol7/vol7_1958_zl-4839cbdb.pdf",
+   "pdf_pages": 720,
+   "text_layer": "yes",
+   "chars_sampled": 13536,
+   "producer": "Internet Archive PDF 1.4.12; including mupdf and pymupdf/skimage",
+   "page_label_start": 16,
+   "creator": "Internet Archive (Scribe Version 5.1-refactored-13-g7cfc5094)",
+   "image_px_width": 1803,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    44,
+    145,
+    252,
+    361,
+    469,
+    577,
+    677,
+    719,
+    720
+   ],
+   "text_quality": {
+    "pages": [
+     44,
+     145,
+     252
+    ],
+    "letter_ratio": 0.736,
+    "stop_per_1k": 325.0
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 720,
+   "registered_image_px_width": 574,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.83,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 20 页有字。"
+  },
+  {
+   "copy_id": "vol7_1958_zl-59e7c4ca",
+   "volume": 7,
+   "role": "alt",
+   "file": "_sources/alt/vol7/vol7_1958_zl-59e7c4ca.pdf",
+   "pdf_pages": 720,
+   "text_layer": "yes",
+   "chars_sampled": 13502,
+   "producer": "Internet Archive PDF 1.4.24; including mupdf and pymupdf/skimage",
+   "page_label_start": 16,
+   "creator": "Internet Archive (Scribe Version 6.4-initial-4-gb86cf2ec)",
+   "image_px_width": 1756,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    44,
+    145,
+    252,
+    361,
+    469,
+    577,
+    677,
+    719,
+    720
+   ],
+   "text_quality": {
+    "pages": [
+     44,
+     145,
+     252
+    ],
+    "letter_ratio": 0.736,
+    "stop_per_1k": 325.0
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 720,
+   "registered_image_px_width": 578,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.83,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 20 页有字。"
+  },
+  {
+   "copy_id": "vol7_1958_zl-74cf406c",
+   "volume": 7,
+   "role": "alt",
+   "file": "_sources/alt/vol7/vol7_1958_zl-74cf406c.pdf",
+   "pdf_pages": 720,
+   "text_layer": "yes",
+   "chars_sampled": 13783,
+   "producer": "Internet Archive PDF 1.4.22; including mupdf and pymupdf/skimage",
+   "page_label_start": 16,
+   "creator": "Internet Archive (Scribe Version 5.7-initial-24-gde4a12cb)",
+   "image_px_width": 1889,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    44,
+    145,
+    252,
+    361,
+    469,
+    577,
+    677,
+    719,
+    720
+   ],
+   "text_quality": {
+    "pages": [
+     44,
+     145,
+     252
+    ],
+    "letter_ratio": 0.736,
+    "stop_per_1k": 325.3
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 720,
+   "registered_image_px_width": 576,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.92,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 22 页有字。"
+  },
+  {
+   "copy_id": "vol7_1958_zl-b6d05d67",
+   "volume": 7,
+   "role": "alt",
+   "file": "_sources/alt/vol7/vol7_1958_zl-b6d05d67.pdf",
+   "pdf_pages": 720,
+   "text_layer": "yes",
+   "chars_sampled": 13556,
+   "producer": "Internet Archive PDF 1.2.2; including mupdf and pymupdf/skimage",
+   "page_label_start": 16,
+   "creator": "Internet Archive (Scribe Version 4.5-initial-80-gce32ee1e)",
+   "image_px_width": 1813,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    44,
+    145,
+    252,
+    361,
+    469,
+    577,
+    677,
+    719,
+    720
+   ],
+   "text_quality": {
+    "pages": [
+     44,
+     145,
+     252
+    ],
+    "letter_ratio": 0.736,
+    "stop_per_1k": 324.7
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 720,
+   "registered_image_px_width": 588,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.83,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 20 页有字。"
+  },
+  {
+   "copy_id": "vol8_1958_ignca38125",
+   "volume": 8,
+   "role": "alt",
+   "file": "_sources/alt/vol8/vol8_1958_ignca38125.pdf",
+   "pdf_pages": 822,
+   "text_layer": "no",
+   "chars_sampled": 0,
+   "producer": "Adobe Acrobat 9.0 Image Conversion Plug-in",
+   "page_label_start": null,
+   "creator": "Adobe Acrobat 9.0",
+   "image_px_width": 706,
+   "page_label_source": "none",
+   "sample_pages": [
+    1,
+    2,
+    50,
+    165,
+    288,
+    412,
+    535,
+    658,
+    773,
+    821,
+    822
+   ],
+   "registered_text_layer": "no",
+   "registered_pages": 822,
+   "registered_image_px_width": 485,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.0,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=no 一致；抽样全空。"
+  },
+  {
+   "copy_id": "vol8_1958_zl-50e12d2c",
+   "volume": 8,
+   "role": "alt",
+   "file": "_sources/alt/vol8/vol8_1958_zl-50e12d2c.pdf",
+   "pdf_pages": 824,
+   "text_layer": "yes",
+   "chars_sampled": 15962,
+   "producer": "Internet Archive PDF 1.2.2; including mupdf and pymupdf/skimage",
+   "page_label_start": 12,
+   "creator": "Internet Archive (Scribe Version 4.5-initial-80-gce32ee1e)",
+   "image_px_width": 1850,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    50,
+    165,
+    289,
+    413,
+    536,
+    660,
+    775,
+    823,
+    824
+   ],
+   "text_quality": {
+    "pages": [
+     50,
+     165,
+     289
+    ],
+    "letter_ratio": 0.731,
+    "stop_per_1k": 315.8
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 824,
+   "registered_image_px_width": 577,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.88,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 21 页有字。"
+  },
+  {
+   "copy_id": "vol8_1958_zl-611995c7",
+   "volume": 8,
+   "role": "alt",
+   "file": "_sources/alt/vol8/vol8_1958_zl-611995c7.pdf",
+   "pdf_pages": 824,
+   "text_layer": "yes",
+   "chars_sampled": 15657,
+   "producer": "Recoded by LuraDocument PDF v2.68",
+   "page_label_start": 12,
+   "creator": "Internet Archive",
+   "image_px_width": 1821,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    50,
+    165,
+    289,
+    413,
+    536,
+    660,
+    775,
+    823,
+    824
+   ],
+   "text_quality": {
+    "pages": [
+     50,
+     165,
+     289
+    ],
+    "letter_ratio": 0.738,
+    "stop_per_1k": 318.8
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 824,
+   "registered_image_px_width": 580,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.88,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 21 页有字。"
+  },
+  {
+   "copy_id": "vol8_1958_zl-b3ff962c",
+   "volume": 8,
+   "role": "alt",
+   "file": "_sources/alt/vol8/vol8_1958_zl-b3ff962c.pdf",
+   "pdf_pages": 824,
+   "text_layer": "yes",
+   "chars_sampled": 15777,
+   "producer": "Internet Archive PDF 1.4.24; including mupdf and pymupdf/skimage",
+   "page_label_start": 12,
+   "creator": "Internet Archive (Scribe Version 6.4-initial-4-gb86cf2ec)",
+   "image_px_width": 1781,
+   "page_label_source": "label",
+   "sample_pages": [
+    1,
+    2,
+    50,
+    165,
+    289,
+    413,
+    536,
+    660,
+    775,
+    823,
+    824
+   ],
+   "text_quality": {
+    "pages": [
+     50,
+     165,
+     289
+    ],
+    "letter_ratio": 0.732,
+    "stop_per_1k": 315.3
+   },
+   "registered_text_layer": "yes",
+   "registered_pages": 824,
+   "registered_image_px_width": 587,
+   "registered_agrees": true,
+   "sampled_coverage_24p": 0.83,
+   "coverage_basis": "24-page-sample",
+   "notes": "对校；与登记 text_layer=yes 一致；24 页抽样 20 页有字。"
+  }
+ ]
+}
