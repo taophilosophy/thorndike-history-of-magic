@@ -1,0 +1,21 @@
+{
+  "volume": 6,
+  "copy_id": "vol6_arlima",
+  "scan_page": 28,
+  "printed_page": "4",
+  "round": 1,
+  "status": "unreadable",
+  "languages": [],
+  "scripts": [],
+  "layout": {
+    "running_head": {"left": "", "center": "", "right": ""},
+    "page_number": "",
+    "page_number_position": "",
+    "columns": 0,
+    "margin_notes": [],
+    "footnote_columns": 0,
+    "notes": "Image file confirmed present and valid (JPEG 1800x2876, 958372 bytes, sha256 7c1c4ef885228a6cbb1119d0b5d420bc6ffef0470885f99f114d50d637f0ec67). Read tool returned the image but the harness OCR/media-to-text service repeatedly failed with 'Access Denied' on every attempt across multiple turns, so no visual content could be perceived. No OCR engine, PDF text layer, or other-round result used (zero-trust). No faithful transcription is possible this round without perceiving the page; blocks and text left empty rather than guessed."
+  },
+  "blocks": [],
+  "text": ""
+}

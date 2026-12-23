@@ -1,0 +1,22 @@
+{
+  "volume": 6,
+  "copy_id": "vol6_arlima",
+  "scan_page": 28,
+  "printed_page": "4",
+  "round": 7,
+  "image_sha256": "7c1c4ef885228a6cbb1119d0b5d420bc6ffef0470885f99f114d50d637f0ec67",
+  "status": "unreadable",
+  "languages": [],
+  "scripts": [],
+  "layout": {
+    "running_head": {"left": "", "center": "", "right": ""},
+    "page_number": "",
+    "page_number_position": "",
+    "columns": 1,
+    "margin_notes": [],
+    "footnote_columns": 0,
+    "notes": "本轮未能读取图像内容。两次 Read 调用（scan_0028_top.jpg、scan_0028_bottom.jpg）均仅返回图像占位符，未向本模型呈现任何可辨识的像素内容；伴随的 OCR 通道两次报错（第一次为 Access Denied，第二次为 OCR Has Reached API Limit）。文件本身存在且为有效 JPEG（progressive，1100x967 与 1100x968，约 206 KB 与 180 KB），故非文件缺失或损坏。无页眉、页码、首行、末行等任何可确认信息，故 blocks 与 text 置空，未作任何猜测。"
+  },
+  "blocks": [],
+  "text": ""
+}

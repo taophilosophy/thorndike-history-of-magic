@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" SCHEMAVERSION="4.4">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>specs/001-critical-en-base-text/results/b0-trial/rounds/p27_r01.json</fileName>
+    </sourceImageInformation>
+  </Description>
+  <Tags>
+    <OtherTag ID="kind_body" LABEL="body"/>
+    <OtherTag ID="kind_footnote" LABEL="footnote"/>
+    <OtherTag ID="kind_heading" LABEL="heading"/>
+    <OtherTag ID="kind_quote" LABEL="quote"/>
+  </Tags>
+  <Layout>
+    <Page ID="page_1" PHYSICAL_IMG_NR="27" PRINTED_IMG_NR="3" LANG="en" OTHERLANGS="la">
+      <PrintSpace>
+        <TextBlock ID="block_1" LANG="en" BASEDIRECTION="ltr" TAGREFS="kind_heading">
+          <TextLine ID="block_1_line_1" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_1_line_1_str_1" CONTENT="CHAPTER XXXI" LANG="en"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="block_2" LANG="en" BASEDIRECTION="ltr" TAGREFS="kind_heading">
+          <TextLine ID="block_2_line_1" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_2_line_1_str_1" CONTENT="POST-COPERNICAN ASTRONOMY" LANG="en"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="block_3" LANG="la" BASEDIRECTION="ltr" TAGREFS="kind_quote">
+          <TextLine ID="block_3_line_1" LANG="la" BASEDIRECTION="ltr">
+            <String ID="block_3_line_1_str_1" CONTENT="Copernicus . . . omnia in re astronomica invertit" LANG="la"/>
+          </TextLine>
+          <TextLine ID="block_3_line_2" LANG="la" BASEDIRECTION="ltr">
+            <String ID="block_3_line_2_str_1" CONTENT="—SCHRECKENFUCHS" LANG="la"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="block_4" LANG="en" BASEDIRECTION="ltr" TAGREFS="kind_body">
+          <TextLine ID="block_4_line_1" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_1_str_1" CONTENT="Erasmus Reinhold, whom we saw looking forward in 1542 to" LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_2" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_2_str_1" CONTENT="the publication of De revolutionibus, as a result of the appear-" LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_3" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_3_str_1" CONTENT="ance of that work composed new astronomical tables, which" LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_4" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_4_str_1" CONTENT="were first printed at Tübingen in 1551. They were called Pru-" LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_5" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_5_str_1" CONTENT="tenic Tables in honor of Albert, duke of Prussia and margrave of" LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_6" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_6_str_1" CONTENT="Brandenburg, to whom they were dedicated.¹ In the preface" LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_7" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_7_str_1" CONTENT="Reinhold states that observations, made for many years past" LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_8" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_8_str_1" CONTENT="by leading astronomers, have shown that the old tables can no" LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_9" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_9_str_1" CONTENT="longer be used as a basis for calculating the positions of the" LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_10" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_10_str_1" CONTENT="heavenly bodies. We therefore, Reinhold continues, owe much" LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_11" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_11_str_1" CONTENT="thanks to that great man, Nicolaus Copernicus, for having freely" LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_12" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_12_str_1" CONTENT="communicated to the studious his observations, won by the" LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_13" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_13_str_1" CONTENT="vigils of many years and by assiduous labor, and for having by" LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_14" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_14_str_1" CONTENT="the publication of De revolutionibus restored the theory of move-" LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_15" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_15_str_1" CONTENT="ments, which was in a state of almost total collapse. In geome-" LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_16" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_16_str_1" CONTENT="try Copernicus was supreme, but in numerical reckoning he" LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_17" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_17_str_1" CONTENT="sometimes made slips. Reinhold has compared the observations" LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_18" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_18_str_1" CONTENT="of Copernicus with those of Ptolemy and others very accurately," LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_19" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_19_str_1" CONTENT="and, except for the bare observations and demonstrations, has" LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_20" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_20_str_1" CONTENT="“taken nothing else” from Copernicus but has worked out the" LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_21" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_21_str_1" CONTENT="canons anew and in some cases in a totally different way. Rein-" LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_22" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_22_str_1" CONTENT="hold presently reiterates that that very learned man, Copernicus," LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_23" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_23_str_1" CONTENT="who was a second Atlas or Ptolemy, although he most eruditely" LANG="en"/>
+          </TextLine>
+          <TextLine ID="block_4_line_24" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_4_line_24_str_1" CONTENT="set forth demonstrations and the causes of movements on the" LANG="en"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="block_5" LANG="la" BASEDIRECTION="ltr" TAGREFS="kind_footnote">
+          <TextLine ID="block_5_line_1" LANG="la" BASEDIRECTION="ltr">
+            <String ID="block_5_line_1_str_1" CONTENT="¹ Prutenicae Tabulae Coelestium mo-" LANG="la"/>
+          </TextLine>
+          <TextLine ID="block_5_line_2" LANG="la" BASEDIRECTION="ltr">
+            <String ID="block_5_line_2_str_1" CONTENT="tuum autore Erasmo Reinholdo Sal-" LANG="la"/>
+          </TextLine>
+          <TextLine ID="block_5_line_3" LANG="la" BASEDIRECTION="ltr">
+            <String ID="block_5_line_3_str_1" CONTENT="veldensi, cum gratia et privilegio" LANG="la"/>
+          </TextLine>
+          <TextLine ID="block_5_line_4" LANG="la" BASEDIRECTION="ltr">
+            <String ID="block_5_line_4_str_1" CONTENT="Caesareae et Regiae Maiestatis, Tu-" LANG="la"/>
+          </TextLine>
+          <TextLine ID="block_5_line_5" LANG="la" BASEDIRECTION="ltr">
+            <String ID="block_5_line_5_str_1" CONTENT="bingae per Ulricum Morhardum anno" LANG="la"/>
+          </TextLine>
+          <TextLine ID="block_5_line_6" LANG="la" BASEDIRECTION="ltr">
+            <String ID="block_5_line_6_str_1" CONTENT="MDLI Copy used: BM 8560.cc.6.(1)." LANG="la"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

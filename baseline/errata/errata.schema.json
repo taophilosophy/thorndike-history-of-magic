@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:thorndike-history-of-magic:errata-record:v1",
+  "title": "Thorndike 全局勘误记录（errata.jsonl 单行）",
+  "description": "机器事实源 baseline/errata/errata.jsonl 的逐行记录契约（001-I1，D-16，2026-12-22）。契约说明见 specs/001-critical-en-base-text/contracts/errata-jsonl.md。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "volume",
+    "chapter",
+    "printed_page",
+    "locator",
+    "first_printing",
+    "reprint",
+    "default_text",
+    "default_source",
+    "classification",
+    "annotation_required",
+    "disposition",
+    "status",
+    "evidence",
+    "recorded_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^E-[0-9]{4,}$",
+      "description": "稳定编号，E- 加至少 4 位数字"
+    },
+    "volume": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8
+    },
+    "chapter": {
+      "type": "string",
+      "minLength": 1
+    },
+    "printed_page": {
+      "type": "string",
+      "minLength": 1
+    },
+    "locator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "first_printing": {
+      "$ref": "#/$defs/reading"
+    },
+    "reprint": {
+      "$ref": "#/$defs/reading"
+    },
+    "default_text": {
+      "type": "string"
+    },
+    "default_source": {
+      "type": "string",
+      "enum": ["reprint", "first_printing"]
+    },
+    "classification": {
+      "type": "string",
+      "enum": [
+        "slip_grammar",
+        "slip_duplication",
+        "slip_omission",
+        "slip_typo",
+        "substantive",
+        "residual_error",
+        "typesetting_only",
+        "other"
+      ]
+    },
+    "annotation_required": {
+      "type": "boolean"
+    },
+    "disposition": {
+      "type": "string",
+      "enum": ["direct_correct", "note", "record_only", "unresolved"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["recorded", "verified", "unresolved"]
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "recorded_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "$defs": {
+    "reading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["edition", "witness", "text"],
+      "properties": {
+        "edition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "witness": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "disposition": { "const": "note" } },
+        "required": ["disposition"]
+      },
+      "then": {
+        "properties": {
+          "annotation_required": { "const": true },
+          "classification": { "enum": ["substantive", "residual_error"] }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "disposition": { "const": "direct_correct" } },
+        "required": ["disposition"]
+      },
+      "then": {
+        "properties": {
+          "annotation_required": { "const": false },
+          "classification": {
+            "enum": ["slip_grammar", "slip_duplication", "slip_omission", "slip_typo"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "disposition": { "const": "record_only" } },
+        "required": ["disposition"]
+      },
+      "then": {
+        "properties": {
+          "annotation_required": { "const": false },
+          "classification": { "enum": ["typesetting_only", "other"] }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "disposition": { "const": "unresolved" } },
+        "required": ["disposition"]
+      },
+      "then": {
+        "properties": {
+          "annotation_required": { "const": false }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "const": "unresolved" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": { "disposition": { "const": "unresolved" } }
+      }
+    },
+    {
+      "if": {
+        "properties": { "disposition": { "const": "unresolved" } },
+        "required": ["disposition"]
+      },
+      "then": {
+        "properties": { "status": { "const": "unresolved" } }
+      }
+    },
+    {
+      "if": {
+        "properties": { "classification": { "const": "other" } },
+        "required": ["classification"]
+      },
+      "then": {
+        "properties": { "notes": { "minLength": 1 } },
+        "required": ["notes"]
+      }
+    }
+  ]
+}

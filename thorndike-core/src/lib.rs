@@ -14,7 +14,10 @@
 
 pub mod checks;
 pub mod cli;
+pub mod errata;
+pub mod fb2;
 pub mod outcome;
+pub mod rounds;
 pub mod tei;
 pub mod termbase;
 pub mod util;

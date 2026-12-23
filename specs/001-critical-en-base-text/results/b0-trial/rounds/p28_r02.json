@@ -1,0 +1,54 @@
+{
+  "volume": 6,
+  "copy_id": "vol6_arlima",
+  "scan_page": 28,
+  "printed_page": "4",
+  "round": 2,
+  "status": "ok",
+  "languages": ["en", "la"],
+  "scripts": ["Latn"],
+  "layout": {
+    "running_head": {"left": "The Conduct of the Individual", "center": "", "right": "4"},
+    "page_number": "4",
+    "page_number_position": "top-right",
+    "columns": 1,
+    "margin_notes": [],
+    "footnote_columns": 0,
+    "notes": "Single column of body text; printed page number 4 at top-right; running head 'The Conduct of the Individual' at top-left. No footnotes, margin notes, figures, tables, or non-book elements present."
+  },
+  "blocks": [
+    {
+      "order": 1,
+      "kind": "body",
+      "lang": "en",
+      "lines": [
+        "it is a matter of common remark that men of science",
+        "very commonly possess to a high degree the power of contin-",
+        "uing their attention to a particular subject for an ex-",
+        "tremely long time. When we call a man 'absorbed,' 'con-",
+        "centrated,' or 'absent-minded,' we imply that he is thus",
+        "continuously occupied. ... But it is clear that even when",
+        "we are occupied in the sense of being mentally busy",
+        "with certain matters, we may not be engaged on any one",
+        "of them; and that, therefore, this kind of occupation is",
+        "compatible with a state of mental vacuity, which is not",
+        "compatible with the absorption in a particular subject. It",
+        "is true that, in the sense in which the man of science",
+        "is absorbed, he is absent-minded; for he is not observant",
+        "of all that is going on around him. But the fact that he",
+        "is thus absorbed is the result of a certain habit of mind;",
+        "he has acquired the power of concentrating his attention",
+        "upon certain subjects, and of excluding from it other",
+        "things. The mental strength is to him a means to an end;",
+        "the end being the acquisition of certain kinds of knowl-",
+        "edge and the attainment of certain types of mental dis-",
+        "cipline. It is the possession of this habit of mind which",
+        "makes the man of science what he is; and when we find",
+        "him unable to attend to other things, this is not a",
+        "proof of a defect, but rather of a certain kind of"
+      ],
+      "text": "it is a matter of common remark that men of science\nvery commonly possess to a high degree the power of contin-\nuing their attention to a particular subject for an ex-\ntremely long time. When we call a man 'absorbed,' 'con-\ncentrated,' or 'absent-minded,' we imply that he is thus\ncontinuously occupied. ... But it is clear that even when\nwe are occupied in the sense of being mentally busy\nwith certain matters, we may not be engaged on any one\nof them; and that, therefore, this kind of occupation is\ncompatible with a state of mental vacuity, which is not\ncompatible with the absorption in a particular subject. It\nis true that, in the sense in which the man of science\nis absorbed, he is absent-minded; for he is not observant\nof all that is going on around him. But the fact that he\nis thus absorbed is the result of a certain habit of mind;\nhe has acquired the power of concentrating his attention\nupon certain subjects, and of excluding from it other\nthings. The mental strength is to him a means to an end;\nthe end being the acquisition of certain kinds of knowl-\nedge and the attainment of certain types of mental dis-\ncipline. It is the possession of this habit of mind which\nmakes the man of science what he is; and when we find\nhim unable to attend to other things, this is not a\nproof of a defect, but rather of a certain kind of"
+    }
+  ],
+  "text": "it is a matter of common remark that men of science\nvery commonly possess to a high degree the power of contin-\nuing their attention to a particular subject for an ex-\ntremely long time. When we call a man 'absorbed,' 'con-\ncentrated,' or 'absent-minded,' we imply that he is thus\ncontinuously occupied. ... But it is clear that even when\nwe are occupied in the sense of being mentally busy\nwith certain matters, we may not be engaged on any one\nof them; and that, therefore, this kind of occupation is\ncompatible with a state of mental vacuity, which is not\ncompatible with the absorption in a particular subject. It\nis true that, in the sense in which the man of science\nis absorbed, he is absent-minded; for he is not observant\nof all that is going on around him. But the fact that he\nis thus absorbed is the result of a certain habit of mind;\nhe has acquired the power of concentrating his attention\nupon certain subjects, and of excluding from it other\nthings. The mental strength is to him a means to an end;\nthe end being the acquisition of certain kinds of knowl-\nedge and the attainment of certain types of mental dis-\ncipline. It is the possession of this habit of mind which\nmakes the man of science what he is; and when we find\nhim unable to attend to other things, this is not a\nproof of a defect, but rather of a certain kind of"
+}

@@ -1,0 +1,22 @@
+{
+  "volume": 6,
+  "copy_id": "vol6_arlima",
+  "scan_page": 28,
+  "printed_page": "4",
+  "round": 5,
+  "image_sha256": "7c1c4ef885228a6cbb1119d0b5d420bc6ffef0470885f99f114d50d637f0ec67",
+  "status": "unreadable",
+  "languages": ["en", "la"],
+  "scripts": ["Latn"],
+  "layout": {
+    "running_head": {"left": "", "center": "", "right": ""},
+    "page_number": "",
+    "page_number_position": "",
+    "columns": 1,
+    "margin_notes": [],
+    "footnote_columns": 0,
+    "notes": "图片文件存在且 SHA-256 与登记值一致（958372 字节），但本轮图像读取未能获得可视内容：Read 返回的图像被替换为 OCR 插件回执，先后报“Access Denied: Access Denied”与“OCR Has Reached API Limit, Please Try Later”。本轮禁止使用任何 OCR 引擎，故未据任何推断填写正文；status 记为 unreadable，blocks 与 text 留空，版式字段亦留空，待图像可正常目视后重跑。"
+  },
+  "blocks": [],
+  "text": ""
+}
