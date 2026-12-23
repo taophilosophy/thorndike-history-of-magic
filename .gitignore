@@ -195,3 +195,7 @@ target/
 
 # coverage artifacts (local/CI)
 lcov.info
+
+# 001 K1 试金石：剥离副本体量大（实测 820 MB），不入库；报告与 pages／flow／logs 照常入库
+specs/001-critical-en-base-text/results/001-k1-tool/textfree/
+specs/001-critical-en-base-text/results/001-k1-tool/_probe_*.png
