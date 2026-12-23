@@ -6,6 +6,7 @@
 
 ### Added
 
+* 001 内容形态适配（D-19；rev 9，不执行）：新增 `specs/001-critical-en-base-text/content-forms.md`（表格／图像与媒体／数学公式／化学式／特殊字符／其他特别内容九节细则）；任务书 R-20–R-26 与 L 组 L1–L4（L1 契约、Schema、`content check` 与 ≥4 页试金石为 lane 前置）；`content.jsonl`／`characters.jsonl`／`en/assets/<volume>/manifest.json` 台账口径；`en/` 表格 Markdown 保真、图版只裁原图、公式按印本、特殊字符逐码位。
 * 全局勘误表（D-16／ADR-0145；001-I1）：`baseline/errata/{errata.jsonl,errata.schema.json,errata.md,README.md}`；`thorndike errata check`／`render [--check]`（`errata.rs`）；契约 `specs/001-critical-en-base-text/contracts/errata-jsonl.md`；确立“重印／再版为默认正确文本、手滑直改不出注、仅实质性差异或残留错误出注、所有差异均登记”原则，并修订 D-06／ADR-0130 的文字基准部分与 `rules/00` §1.2／§2.3。
 * 俄语出版译本对照（D-17／ADR-0146；001-J1–J3）：`thorndike fb2 check|render [--check]`（`fb2.rs`）；`baseline/ru-sources.json`、`baseline/ru-paragraphs.jsonl`（1,372 段 1:1 清单）、`baseline/ru-en-alignment.schema.json` 与空骨架；`ru/` GitBook 结构（27 Markdown＋独立 `ru/SUMMARY.md`＋`.gitbook.yaml`）；`RIGHTS.md` 权利说明；`rules/layout.json`／`rules/01` 增 `ru` 条目。
 * 多轮独立直读工具链（D-14／ADR-0143；001-B0）：`thorndike rounds check|compare|alto`（`rounds.rs`），ALTO XML 4.4 导出与确定性轮次比较；试金石证据 `results/b0-trial/`（29 轮次记录、`rounds-compare.jsonl`）。
