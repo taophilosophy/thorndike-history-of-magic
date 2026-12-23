@@ -1,7 +1,7 @@
 # 001 任务勾选摘要（`tasks.md`，rev 7）
 
 * 正本：`ren-wu-shu-001.md`；验收：`spec.md` §0.5；顺序：`plan.md`；记录：`execution-log.md`
-* 状态词见任务书 §0.1。**A1–A6 已完成（A1 随 rev 2、rev 3、rev 5、rev 6、rev 7 更新；A4 不重做、不覆盖）；A5 三页试金石已完成；B6 卷 VI 首批 12 页已完成（单轮旧流程；rev 5 起须补足结构＋≥3 轮独立直读）；B 其余批次已批准（待执行）；C0 已完成（2026-12-21）；B0 多轮工具链与 ≥3 页试金石已完成（2026-12-21，证据补齐 2026-12-22）；C1–C8、D、E、F、A7 于 2026-12-20 经用户全部批准（D-12），为“已批准（待执行）”；G1 已随 000 复核完成，G2 部分完成、G3 完成。** 2026-12-21 **rev 6（D-15）** 编入 H 组（H1–H6）；**rev 7（D-16／D-17／D-18，2026-12-22）** 新增 I 组（全局勘误表 I1–I2）与 J 组（俄语译本对照 J1–J4），修订 D-06 为 D-16 默认正确文本原则，卷 IV 收口 8＋50＝58；**H2、I1、J1–J3 完成**，H1 执行中，H3–H6、I2、J4 待执行。历史 50 节点计数（8/50 完成）见 `results/2026-12-19-progress-and-structure-check.txt`；现行定义共 **65** 节点（原 50＋C0＋E0＋B0＋H1–H6＋I1–I2＋J1–J4），已完成 **15**（原 8＋C0＋B0＋H2＋I1＋J1–J3）。
+* 状态词见任务书 §0.1。**A1–A6 已完成（A1 随 rev 2／3／5／6／7／8 更新；A4 不重做、不覆盖）；A5 三页试金石完成；B0、C0 完成；H1–H6 全部完成（2026-12-22／12-23）；I1、J1–J3 完成；G1、G3 完成、G2 部分完成；B6 卷 VI 首批 12 页为单轮旧流程，rev 5 合规为零、待重做；B1–B8 转八路 lane（V1–V8）执行；A7、C1–C8、D1–D10、E0／E1–E9、F1–F5 已批准待执行；K1–K3、I2、J4 待执行。** 现行定义共 **68** 节点（原 65＋K1–K3），已完成 **20**；历史 15／17／18／19 为中间口径，以本条为准。历史 50 节点计数（8/50）见 `results/2026-12-19-progress-and-structure-check.txt`。
 
 ## A 组 立项、基准、证明与 PDF 检索
 
@@ -90,9 +90,18 @@
 | J3 卷 II 第 13–23 章转换与段落守恒（Книга II） | **完成（2026-12-22）** | `ru/Volume_I.../` 前言＋第 13–23 章；`ru/SUMMARY.md`；507 块（449 正文／2 题词／1 诗歌／55 脚注；边注 264）；1:1 守恒；lint 0 issue | `ru/`、`baseline/ru-paragraphs.jsonl`、`results/2026-12-22-ru-fb2-conversion.md` |
 | J4 翻译阶段交叉比较与英俄对齐账 | 待执行（随翻译阶段） | 按章对照 `ru/`；补录 `baseline/ru-en-alignment.jsonl`；俄译本仅作参考，不作文字基准或异文裁定依据；不得据以静默改写 `en/`；对齐覆盖已译章节 | `baseline/ru-en-alignment.schema.json`、`baseline/ru-en-alignment.jsonl`、翻译批次记录 |
 
+## K 组 PDF 文本层剥离与见证本（rev 8，ADR-0150）
+
+| 任务 | 状态 | 范围／验收要点 | 证据 |
+| ---- | ---- | -------------- | ---- |
+| K1 工具、契约与探测 | 待执行（八路开工前置） | `witness extract｜strip｜project｜check`；契约 `contracts/textlayer-witness.md`；双轨（纯 Rust 与 poppler）实现；探测 58 本文本层与 producer | 2 本试金石两轨跑通、对拍账出齐；58 本探测表 |
+| K2 全量剥离、抽取、对拍、清洗、归一化 | 待执行（按卷流水） | textfree 副本作唯一渲染源；`pages.jsonl` 明文入库；页数守恒与页图同哈希；双轨一致率 ≥97%；`disputed` 由主会话回判 | `baseline/witnesses/textlayer/`、`results/001-k2/` |
+| K3 登记与门禁 | 待执行（随 K2） | 补登两份 sources 的 `text_layer`；`witness check` 并入 F4 边界核验 | `check repo`／F4 输出 |
+
 ## 计数口径
 
 * 有效扫描本：8（底本）＋50（`alt`）＝**58**（2026-12-22 卷 IV 收口，ADR-0144；A4 原台账 43 本保持原貌，变更见 `results/copy-registry-addendum-2026-12-21.json` 与 `results/copy-registry-addendum-2026-12-22.json`）；批准新增后以新登记为准；任务书与 `spec.md` 同口径。
 * 排除：ABBYY 5 个、calibre 电子书、`witnesses/` 文本与 OCR。
 * 轮次：A1–A6 已完成（A4 为 2026-12-18 补遗，不覆盖）；A5/B0 试金石已完成；B 组进行中；A7、C、D、E 各卷各批；F／G 收口批；H1（2026-12-23）、H2（2026-12-22）、H3（2026-12-23）、H4、H5（2026-12-23）完成，H6 执行中；I1、J1–J3 完成（2026-12-22），I2、J4 待执行。
-* 节点计数：原 50 节点（A1–A7、B1–B8、C1–C8、D1–D10、E1–E9、F1–F5、G1–G3）；rev 3 补遗新增 **C0、E0**；rev 5 新增 **B0**；rev 6 新增 **H1–H6**；rev 7 新增 **I1–I2、J1–J4**；现行 **65** 节点；已完成 **20**（原 8 项＋C0＋B0＋H1＋H2＋H3＋H4＋H5＋H6＋I1＋J1–J3；I2、J4 待执行）；历史进度 `results/2026-12-19-progress-and-structure-check.txt` 的 8/50 为历史口径，不改写。
+* 节点计数：原 50 节点（A1–A7、B1–B8、C1–C8、D1–D10、E1–E9、F1–F5、G1–G3）；rev 3 补遗新增 **C0、E0**；rev 5 新增 **B0**；rev 6 新增 **H1–H6**；rev 7 新增 **I1–I2、J1–J4**；rev 8 新增 **K1–K3**；现行 **68** 节点；已完成 **20**（原 8 项＋C0＋B0＋H1–H6＋I1＋J1–J3）；I2、J4、K1–K3 待执行；历史进度 `results/2026-12-19-progress-and-structure-check.txt` 的 8/50 为历史口径，不改写。
+* B 组执行主体：rev 8 起改由八路 lane `V1`–`V8`（卷 I–VIII）承接；lane 不改节点定义，卷内 C／D／E 责任唯一落该 lane；放行门为该卷 K2 全绿（见 §K 组）。

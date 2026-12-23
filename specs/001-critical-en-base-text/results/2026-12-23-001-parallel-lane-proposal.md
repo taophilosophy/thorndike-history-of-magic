@@ -119,7 +119,7 @@
 2. **旧 23 页按 rev 5 重做**：卷 VI 扫描页 1–12、卷 I 印刷页 1–11，排入 V6／V1.1。
 3. **001 rev 8（先写结构）**：lane 划分、K 组 K1–K3、四条 ADR 引用、节点 65→68；K1 探测结果另立 rev 9 补登 `text_layer` 与分母修正。
 4. **四条 ADR**：0147（并行 lane 与写域）、0148（errata 分片）、0149（裁定授权）、0150（文本层见证与唯一渲染源）。
-5. **lane 落点**：`lanes/` 不在 `known_subdirs`；开工卡与证据落 `results/001-lane-V<n>/`，规则写 `plan.md` §10。
+5. **lane 落点**：`lanes/` 不在 `known_subdirs`；开工卡与证据落 `results/001-lane-V<n>/`，规则写 `plan.md` §9。
 6. **配额表**：OCR 配对不设上限，按周结算；消耗记入 lane 批次日志。
 
 ## 8 串行尾巴
@@ -150,7 +150,7 @@ A7 候选取用与登记（增量补抽，不重开 lane）→ E0 试点归并 �
 | ---- | ---- |
 | 单 lane | 作废该批次，删对应 `_sources/critical/` 产物与未合并分片，记归因 |
 | 分片改造 | 删 `shards/` 与 merge 逻辑，恢复单文件 |
-| 并行编排 | 撤 `plan.md` §10 与 lane 卡，回落 rev 7 串行顺序 |
+| 并行编排 | 撤 `plan.md` §9 与 lane 卡，回落 rev 7 串行顺序 |
 | ADR | 按 `rules/adr/README.md` 整批 `git revert` |
 
 ## 12 待批准
