@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/vol6_arlima.pdf",
+    "out": "specs/001-critical-en-base-text/results/001-k1-tool/textfree/vol6_arlima.pdf",
+    "pdf_pages": 796,
+    "text_ops_removed": 0,
+    "images": 796,
+    "boxes_preserved": true,
+    "objects_pruned": 0,
+    "residual_text_ops": 0,
+    "sha256": "60a502741b1f95089aa05323028d39253a8e1990f2ded8c447c9c07e9afa8ebe",
+    "bytes": 461123524
+  }
+}

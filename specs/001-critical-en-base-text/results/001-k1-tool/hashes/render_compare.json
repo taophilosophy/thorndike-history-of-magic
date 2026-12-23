@@ -1,0 +1,76 @@
+{
+  "vol1_1923_umich": {
+    "source": "_sources/vol1_1923_umich.pdf",
+    "textfree": "specs/001-critical-en-base-text/results/001-k1-tool/textfree/vol1_1923_umich.pdf",
+    "source_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477",
+    "textfree_sha256": "b9084c6f54fd50c9ddc54ca1644fd3721e529ea0f3b7561b0964d2e3d0a13084",
+    "source_pages": 886,
+    "textfree_pages": 886,
+    "page_boxes_differ": 0,
+    "renders": [
+      {
+        "page": 1,
+        "width": 3923,
+        "height": 5709,
+        "orig_sha256": "218646a18e21915c65afa3ae647cf4e570027f3675389855fe05e458d9c020d1",
+        "textfree_sha256": "218646a18e21915c65afa3ae647cf4e570027f3675389855fe05e458d9c020d1",
+        "equal": true
+      },
+      {
+        "page": 6,
+        "width": 6775,
+        "height": 10692,
+        "orig_sha256": "e1a66d6f275a5e771869b039a15b7d1d1d49c7df8f652604576b14d727bd1df2",
+        "textfree_sha256": "e1a66d6f275a5e771869b039a15b7d1d1d49c7df8f652604576b14d727bd1df2",
+        "equal": true
+      },
+      {
+        "page": 12,
+        "width": 6784,
+        "height": 10684,
+        "orig_sha256": "1cc813815e2309c6363822e00b496250348497c6e8321b384b5de763ef87dc3c",
+        "textfree_sha256": "1cc813815e2309c6363822e00b496250348497c6e8321b384b5de763ef87dc3c",
+        "equal": true
+      }
+    ],
+    "orig_text_p6": "'THE\\nMACMILLAN\\nCOMPANY\\nNEW YORK'",
+    "textfree_text_p6": "''"
+  },
+  "vol6_arlima": {
+    "source": "_sources/vol6_arlima.pdf",
+    "textfree": "specs/001-critical-en-base-text/results/001-k1-tool/textfree/vol6_arlima.pdf",
+    "source_sha256": "eee87ee90fb0479c0c04ba7996ea710886aeceea9185322c022a90f29e0b3e2e",
+    "textfree_sha256": "60a502741b1f95089aa05323028d39253a8e1990f2ded8c447c9c07e9afa8ebe",
+    "source_pages": 796,
+    "textfree_pages": 796,
+    "page_boxes_differ": 0,
+    "renders": [
+      {
+        "page": 1,
+        "width": 791,
+        "height": 1264,
+        "orig_sha256": "26d295a8d47d4551135a294250ea1f7f248d29be4c2ed2133ef16199266d1881",
+        "textfree_sha256": "26d295a8d47d4551135a294250ea1f7f248d29be4c2ed2133ef16199266d1881",
+        "equal": true
+      },
+      {
+        "page": 6,
+        "width": 6592,
+        "height": 10530,
+        "orig_sha256": "90457c9d88a584cdae03fd11c73efaec745fe431249b1f4ac1d89c0802fd11a0",
+        "textfree_sha256": "90457c9d88a584cdae03fd11c73efaec745fe431249b1f4ac1d89c0802fd11a0",
+        "equal": true
+      },
+      {
+        "page": 12,
+        "width": 6592,
+        "height": 10530,
+        "orig_sha256": "3242f5f0dc8a8ee6057d769bff3619ed76483b52b8f04978f24a7378a1778233",
+        "textfree_sha256": "3242f5f0dc8a8ee6057d769bff3619ed76483b52b8f04978f24a7378a1778233",
+        "equal": true
+      }
+    ],
+    "orig_text_p6": "''",
+    "textfree_text_p6": "''"
+  }
+}

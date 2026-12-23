@@ -1,0 +1,15 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pages": 12,
+    "records": 7,
+    "out": "specs/001-critical-en-base-text/results/001-k1-tool/flow/vol1_1923_umich_run2.jsonl",
+    "written": true,
+    "bytes": 5759
+  }
+}

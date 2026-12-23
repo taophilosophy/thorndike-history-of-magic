@@ -1,0 +1,55 @@
+{
+  "schema": "thorndike-textlayer-registry/v1",
+  "textfree_dir": "specs/001-critical-en-base-text/results/001-k1-tool/textfree",
+  "pages_dir": "specs/001-critical-en-base-text/results/001-k1-tool/pages",
+  "copies": [
+    {
+      "copy_id": "vol1_1923_umich",
+      "volume": 1,
+      "scope": "sample",
+      "source": {
+        "path": "_sources/vol1_1923_umich.pdf",
+        "sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477",
+        "pdf_pages": 886
+      },
+      "textfree": {
+        "path": "specs/001-critical-en-base-text/results/001-k1-tool/textfree/vol1_1923_umich.pdf",
+        "sha256": "b9084c6f54fd50c9ddc54ca1644fd3721e529ea0f3b7561b0964d2e3d0a13084",
+        "pdf_pages": 886
+      },
+      "pages": {
+        "path": "specs/001-critical-en-base-text/results/001-k1-tool/pages/vol1_1923_umich.jsonl",
+        "records": 12,
+        "from_scan_page": 1,
+        "to_scan_page": 12
+      },
+      "text_layer": "yes",
+      "producer": "PDFKit",
+      "tool": "thorndike witness 0.1.0 trial 2026-12-23"
+    },
+    {
+      "copy_id": "vol6_arlima",
+      "volume": 6,
+      "scope": "sample",
+      "source": {
+        "path": "_sources/vol6_arlima.pdf",
+        "sha256": "eee87ee90fb0479c0c04ba7996ea710886aeceea9185322c022a90f29e0b3e2e",
+        "pdf_pages": 796
+      },
+      "textfree": {
+        "path": "specs/001-critical-en-base-text/results/001-k1-tool/textfree/vol6_arlima.pdf",
+        "sha256": "60a502741b1f95089aa05323028d39253a8e1990f2ded8c447c9c07e9afa8ebe",
+        "pdf_pages": 796
+      },
+      "pages": {
+        "path": "specs/001-critical-en-base-text/results/001-k1-tool/pages/vol6_arlima.jsonl",
+        "records": 12,
+        "from_scan_page": 1,
+        "to_scan_page": 12
+      },
+      "text_layer": "no",
+      "producer": "macOS Version 10.16 (Build 20F71) Quartz PDFContext",
+      "tool": "thorndike witness 0.1.0 trial 2026-12-23"
+    }
+  ]
+}

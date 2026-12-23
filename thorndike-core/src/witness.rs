@@ -1,0 +1,3008 @@
+//! `witness`：PDF 文本层见证本的抽取、剥离、投影与登记校验（001-K1）。
+//!
+//! 约定见 `specs/001-critical-en-base-text/contracts/textlayer-witness.md`：
+//!
+//! * `witness extract`：用 `lopdf` 逐页读文本层，输出 `scan_page`／`chars`／`lines`／
+//!   `text`／`raw_sha256`／`nfc_sha256`／`status`／`notes` 的 JSONL；仅做 NFC 归一化，
+//!   保留行末连字符，不解码的页标 `garbage` 并记原因，不猜字。
+//! * `witness strip`：重写页面内容流与 Form XObject 内容流，去掉 `Tj`／`TJ`／`'`／`"`
+//!   文字绘制算子，保留图像、页框与页数；写盘后重新载入核对页数、页框与图像字节。
+//! * `witness project`：把 pages.jsonl 机械投影为流式段落（去行末连字符、合并跨页段落），
+//!   确定性输出。
+//! * `witness check`：校验登记册与文件一一对应、页序连续、文本无控制字符／私用区字符。
+//!
+//! 工具只读 PDF 与登记文件；不承担 OCR 辨字（001 R-02／R-03）。
+
+use std::collections::{BTreeMap, HashMap, HashSet};
+use std::fs;
+use std::io::Write;
+use std::path::{Path, PathBuf};
+
+use clap::Subcommand;
+use lopdf::content::{Content, Operation};
+use lopdf::{Dictionary, Document, Encoding, Object, ObjectId};
+use serde_json::{Map, Value, json};
+use unicode_normalization::UnicodeNormalization;
+
+use crate::outcome::{AppError, Outcome};
+use crate::util::{rel, sha256_file};
+
+/// pages.jsonl 允许的页状态（`disputed` 仅存在于对拍账，见契约 §4）。
+pub const PAGE_STATUSES: &[&str] = &["ok", "empty", "garbage"];
+/// 登记册 schema 标识。
+pub const REGISTRY_SCHEMA: &str = "thorndike-textlayer-registry/v1";
+/// 抽取页内容流与字体流的单流解压上限（防解压炸弹）。
+const MAX_DECOMPRESSED: usize = 128 * 1024 * 1024;
+/// Form XObject 递归深度上限。
+const MAX_FORM_DEPTH: u32 = 8;
+
+/// `thorndike witness` 子命令。
+#[derive(Debug, Clone, PartialEq, Eq, Subcommand)]
+pub enum WitnessWhat {
+    /// 按页抽取 PDF 文本层，输出 pages.jsonl
+    Extract {
+        /// 源 PDF
+        pdf: PathBuf,
+        /// 输出 JSONL（相对 `--root` 或绝对路径）
+        #[arg(long)]
+        out: PathBuf,
+        /// 扫描页范围（1 起；`1-12` 或 `3,5-7`；缺省为全部页）
+        #[arg(long)]
+        pages: Option<String>,
+    },
+    /// 生成去掉文字绘制算子的剥离副本（页数与页框守恒）
+    Strip {
+        /// 源 PDF
+        pdf: PathBuf,
+        /// 输出 PDF（不得指向 `_sources/` 原件）
+        #[arg(long)]
+        out: PathBuf,
+    },
+    /// 由 pages.jsonl 生成确定性流式投影
+    Project {
+        /// 输入 pages.jsonl
+        pages: PathBuf,
+        /// 输出 JSONL
+        #[arg(long)]
+        out: PathBuf,
+    },
+    /// 校验登记册、剥离副本与 pages.jsonl
+    Check {
+        /// registry.json
+        registry: PathBuf,
+        /// 抽检已登记的剥离副本：仍能抽出非空文字即报 `E_WIT_RESIDUAL_TEXT`
+        #[arg(long)]
+        textfree: Option<PathBuf>,
+    },
+}
+
+/// 按子命令分派。
+pub fn run(what: &WitnessWhat, root: &Path) -> Result<Outcome, AppError> {
+    match what {
+        WitnessWhat::Extract { pdf, out, pages } => {
+            extract_cmd(&resolve(root, pdf), &resolve(root, out), pages.as_deref(), root)
+        }
+        WitnessWhat::Strip { pdf, out } => strip_cmd(&resolve(root, pdf), &resolve(root, out), root),
+        WitnessWhat::Project { pages, out } => project_cmd(&resolve(root, pages), &resolve(root, out), root),
+        WitnessWhat::Check { registry, textfree } => check_cmd(
+            &resolve(root, registry),
+            root,
+            textfree.as_ref().map(|path| resolve(root, path)).as_deref(),
+        ),
+    }
+}
+
+fn resolve(root: &Path, path: &Path) -> PathBuf {
+    if path.is_absolute() {
+        path.to_path_buf()
+    } else {
+        root.join(path)
+    }
+}
+
+fn insert_data(outcome: &mut Outcome, key: &str, value: Value) {
+    if let Some(map) = outcome.data.as_object_mut() {
+        map.insert(key.to_string(), value);
+    }
+}
+
+fn data_error(message: impl Into<String>) -> AppError {
+    AppError::Data(message.into())
+}
+
+fn sha256_hex(bytes: &[u8]) -> String {
+    use sha2::{Digest, Sha256};
+    let mut hasher = Sha256::new();
+    hasher.update(bytes);
+    let digest = hasher.finalize();
+    digest.iter().map(|byte| format!("{byte:02x}")).collect()
+}
+
+fn sha256_text(text: &str) -> String {
+    sha256_hex(text.as_bytes())
+}
+
+fn write_atomic(out: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    let file_name = out.file_name().and_then(|name| name.to_str()).unwrap_or("witness-out");
+    let stamp = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |duration| duration.as_nanos());
+    let tmp = out.with_file_name(format!(".{file_name}.tmp-{}-{stamp}", std::process::id()));
+    let mut file = fs::OpenOptions::new().write(true).create_new(true).open(&tmp)?;
+    let mut fail: Option<std::io::Error> = None;
+    if let Err(err) = file.write_all(bytes) {
+        fail = Some(err);
+    }
+    if fail.is_none()
+        && let Err(err) = file.sync_all()
+    {
+        fail = Some(err);
+    }
+    drop(file);
+    if fail.is_none() {
+        match fs::read(&tmp) {
+            Ok(back) if back == bytes => {}
+            Ok(_) => fail = Some(std::io::Error::other("写入自校验失败：临时文件内容不符")),
+            Err(err) => fail = Some(err),
+        }
+    }
+    if let Some(err) = fail {
+        let _ = fs::remove_file(&tmp);
+        return Err(err);
+    }
+    if let Some(parent) = out.parent()
+        && !parent.as_os_str().is_empty()
+        && let Err(err) = fs::create_dir_all(parent)
+    {
+        let _ = fs::remove_file(&tmp);
+        return Err(err);
+    }
+    if let Err(err) = fs::rename(&tmp, out) {
+        let _ = fs::remove_file(&tmp);
+        return Err(err);
+    }
+    Ok(())
+}
+
+// ---------------------------------------------------------------------------
+// 抽取
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone)]
+struct PageRecord {
+    scan_page: u32,
+    chars: usize,
+    lines: usize,
+    text: String,
+    raw_sha256: String,
+    nfc_sha256: String,
+    status: String,
+    notes: String,
+}
+
+impl PageRecord {
+    fn to_json(&self) -> Value {
+        json!({
+            "scan_page": self.scan_page,
+            "chars": self.chars,
+            "lines": self.lines,
+            "text": self.text,
+            "raw_sha256": self.raw_sha256,
+            "nfc_sha256": self.nfc_sha256,
+            "status": self.status,
+            "notes": self.notes,
+        })
+    }
+}
+
+/// f64 仿射矩阵 `[a b c d e f]`（行向量约定：`p' = p × M`）。
+type Mat = [f64; 6];
+
+const MAT_IDENTITY: Mat = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0];
+
+fn mat_translate(tx: f64, ty: f64) -> Mat {
+    [1.0, 0.0, 0.0, 1.0, tx, ty]
+}
+
+fn mat_concat(left: Mat, right: Mat) -> Mat {
+    [
+        left[0] * right[0] + left[1] * right[2],
+        left[0] * right[1] + left[1] * right[3],
+        left[2] * right[0] + left[3] * right[2],
+        left[2] * right[1] + left[3] * right[3],
+        left[4] * right[0] + left[5] * right[2] + right[4],
+        left[4] * right[1] + left[5] * right[3] + right[5],
+    ]
+}
+
+fn mat_apply(matrix: Mat, x: f64, y: f64) -> (f64, f64) {
+    (
+        x * matrix[0] + y * matrix[2] + matrix[4],
+        x * matrix[1] + y * matrix[3] + matrix[5],
+    )
+}
+
+fn mat_scale(matrix: Mat) -> f64 {
+    let sum = matrix[0] * matrix[0] + matrix[1] * matrix[1] + matrix[2] * matrix[2] + matrix[3] * matrix[3];
+    (sum / 2.0).sqrt().max(1.0e-6)
+}
+
+#[derive(Debug, Clone)]
+struct TextState {
+    ctm: Mat,
+    tm: Mat,
+    tlm: Mat,
+    size: f64,
+    leading: f64,
+}
+
+impl TextState {
+    fn new() -> Self {
+        Self {
+            ctm: MAT_IDENTITY,
+            tm: MAT_IDENTITY,
+            tlm: MAT_IDENTITY,
+            size: 12.0,
+            leading: 0.0,
+        }
+    }
+}
+
+#[derive(Debug, Clone)]
+struct Span {
+    x: f64,
+    y: f64,
+    size: f64,
+    text: String,
+    order: usize,
+}
+
+#[derive(Debug, Default)]
+struct WalkCommon {
+    spans: Vec<Span>,
+    errors: Vec<String>,
+    text_ops: usize,
+}
+
+struct Walker<'a> {
+    doc: &'a Document,
+    font_dicts: BTreeMap<Vec<u8>, &'a Dictionary>,
+    encodings: HashMap<Vec<u8>, Encoding<'a>>,
+    font_errors: BTreeMap<Vec<u8>, String>,
+    visited_forms: HashSet<ObjectId>,
+    depth_guard: u32,
+    active_font: Option<Vec<u8>>,
+}
+
+impl<'a> Walker<'a> {
+    fn new(doc: &'a Document, font_dicts: BTreeMap<Vec<u8>, &'a Dictionary>) -> Self {
+        let (encodings, font_errors) = build_encodings(doc, &font_dicts);
+        Self {
+            doc,
+            font_dicts,
+            encodings,
+            font_errors,
+            visited_forms: HashSet::new(),
+            depth_guard: 0,
+            active_font: None,
+        }
+    }
+
+    fn walk_content(
+        &mut self,
+        data: &[u8],
+        resources: Option<&'a Dictionary>,
+        mut state: TextState,
+        common: &mut WalkCommon,
+    ) -> Result<(), String> {
+        let content = Content::decode(data).map_err(|err| format!("内容流解析失败：{err}"))?;
+        let mut stack: Vec<TextState> = Vec::new();
+        for operation in &content.operations {
+            match operation.operator.as_str() {
+                "q" => stack.push(state.clone()),
+                "Q" => {
+                    if let Some(previous) = stack.pop() {
+                        state = previous;
+                    }
+                }
+                "cm" => {
+                    if let Some(matrix) = numbers_to_matrix(&operation.operands) {
+                        state.ctm = mat_concat(matrix, state.ctm);
+                    }
+                }
+                "BT" => {
+                    state.tm = MAT_IDENTITY;
+                    state.tlm = MAT_IDENTITY;
+                }
+                "ET" => {}
+                "Tm" => {
+                    if let Some(matrix) = numbers_to_matrix(&operation.operands) {
+                        state.tm = matrix;
+                        state.tlm = matrix;
+                    }
+                }
+                "Td" | "TD" => {
+                    let tx = operation
+                        .operands
+                        .first()
+                        .and_then(|object| object.as_float_f64().ok())
+                        .unwrap_or(0.0);
+                    let ty = operation
+                        .operands
+                        .get(1)
+                        .and_then(|object| object.as_float_f64().ok())
+                        .unwrap_or(0.0);
+                    state.tlm = mat_concat(mat_translate(tx, ty), state.tlm);
+                    state.tm = state.tlm;
+                    if operation.operator == "TD" {
+                        state.leading = -ty;
+                    }
+                }
+                "T*" => {
+                    state.tlm = mat_concat(mat_translate(0.0, -state.leading), state.tlm);
+                    state.tm = state.tlm;
+                }
+                "TL" => {
+                    if let Some(leading) = operation.operands.first().and_then(|object| object.as_float_f64().ok()) {
+                        state.leading = leading;
+                    }
+                }
+                "Tf" => {
+                    let name = operation.operands.first().and_then(|object| object.as_name().ok());
+                    let size = operation.operands.get(1).and_then(|object| object.as_float_f64().ok());
+                    self.active_font = name.map(<[u8]>::to_vec);
+                    if let Some(size) = size
+                        && size > 0.0
+                    {
+                        state.size = size;
+                    }
+                }
+                "Tj" | "TJ" | "'" | "\"" => {
+                    common.text_ops += 1;
+                    if operation.operator == "'" || operation.operator == "\"" {
+                        state.tlm = mat_concat(mat_translate(0.0, -state.leading), state.tlm);
+                        state.tm = state.tlm;
+                    }
+                    let decoded = self.decode_into(operation, common);
+                    let trimmed = decoded.trim_matches(|c: char| c == ' ' || c == '\t');
+                    if !trimmed.is_empty() {
+                        let (x, y) = mat_apply(state.ctm, state.tm[4], state.tm[5]);
+                        let size = state.size * mat_scale(state.ctm);
+                        let advance = estimate_width(trimmed, size);
+                        common.spans.push(Span {
+                            x,
+                            y,
+                            size,
+                            text: trimmed.to_string(),
+                            order: common.spans.len(),
+                        });
+                        state.tm[4] += advance.max(0.0) / mat_scale(state.ctm).max(1.0e-6);
+                        state.tlm = state.tm;
+                    }
+                }
+                "Do" => {
+                    if let Some(name) = operation.operands.first().and_then(|object| object.as_name().ok()) {
+                        self.draw_xobject(name, resources, &state, common)?;
+                    }
+                }
+                _ => {}
+            }
+        }
+        Ok(())
+    }
+
+    fn decode_into(&self, operation: &Operation, common: &mut WalkCommon) -> String {
+        let Some(name) = self.active_font.as_ref() else {
+            common.errors.push("文字算子前缺少 Tf 字体选择".to_string());
+            return String::new();
+        };
+        let Some(encoding) = self.encodings.get(name) else {
+            let reason = self
+                .font_errors
+                .get(name)
+                .cloned()
+                .unwrap_or_else(|| "字体不可解码".to_string());
+            common
+                .errors
+                .push(format!("字体 {} 无法解码：{reason}", String::from_utf8_lossy(name)));
+            return String::new();
+        };
+        let mut text = String::new();
+        let operands: Vec<&Object> = match operation.operator.as_str() {
+            "TJ" => match operation.operands.first().and_then(|object| object.as_array().ok()) {
+                Some(array) => array.iter().collect(),
+                None => {
+                    common.errors.push("TJ 操作数不是数组".to_string());
+                    return String::new();
+                }
+            },
+            "\"" => operation.operands.get(2).into_iter().collect(),
+            _ => operation.operands.first().into_iter().collect(),
+        };
+        for operand in operands {
+            match operand {
+                Object::String(bytes, _) => match encoding.bytes_to_string(bytes) {
+                    Ok(decoded) => {
+                        if decoded.contains('\u{FFFD}') {
+                            common.errors.push("字体映射含 U+FFFD（CMap 覆盖缺口）".to_string());
+                        }
+                        text.push_str(&decoded);
+                    }
+                    Err(err) => common.errors.push(format!("字符串解码失败：{err}")),
+                },
+                Object::Integer(number) if *number < -120 => push_space(&mut text),
+                Object::Real(number) if *number < -120.0 => push_space(&mut text),
+                _ => {}
+            }
+        }
+        text
+    }
+
+    fn draw_xobject(
+        &mut self,
+        name: &[u8],
+        resources: Option<&'a Dictionary>,
+        state: &TextState,
+        common: &mut WalkCommon,
+    ) -> Result<(), String> {
+        if self.depth_guard >= MAX_FORM_DEPTH {
+            return Err("Form XObject 递归超限".to_string());
+        }
+        let Some(resources) = resources else {
+            return Ok(());
+        };
+        let Some(xobjects) = dict_entry(self.doc, resources, b"XObject") else {
+            return Ok(());
+        };
+        let Some(entry) = xobjects.get(name).ok() else {
+            return Ok(());
+        };
+        let Some(id) = entry.as_reference().ok() else {
+            return Ok(());
+        };
+        let Ok(object) = self.doc.get_object(id) else {
+            return Ok(());
+        };
+        let Ok(stream) = object.as_stream() else {
+            return Ok(());
+        };
+        let is_form = stream
+            .dict
+            .get(b"Subtype")
+            .ok()
+            .and_then(|object| object.as_name().ok())
+            .is_some_and(|subtype| subtype == b"Form");
+        if !is_form || !self.visited_forms.insert(id) {
+            return Ok(());
+        }
+        let data = stream
+            .decompressed_content()
+            .map_err(|err| format!("Form XObject 解压失败：{err}"))?;
+        let matrix = stream
+            .dict
+            .get(b"Matrix")
+            .ok()
+            .and_then(|object| object.as_array().ok())
+            .and_then(|array| array_numbers(array))
+            .unwrap_or(MAT_IDENTITY);
+        let mut nested_fonts = self.font_dicts.clone();
+        let form_resources = dict_entry(self.doc, &stream.dict, b"Resources").or(Some(resources));
+        collect_font_dicts(self.doc, form_resources, &mut nested_fonts);
+        let (nested_encodings, nested_errors) = build_encodings(self.doc, &nested_fonts);
+        let mut nested = Walker {
+            doc: self.doc,
+            font_dicts: nested_fonts,
+            encodings: nested_encodings,
+            font_errors: nested_errors,
+            visited_forms: std::mem::take(&mut self.visited_forms),
+            depth_guard: self.depth_guard + 1,
+            active_font: self.active_font.clone(),
+        };
+        let nested_ctm = mat_concat(matrix, state.ctm);
+        let nested_state = TextState {
+            ctm: nested_ctm,
+            tm: MAT_IDENTITY,
+            tlm: MAT_IDENTITY,
+            size: state.size,
+            leading: state.leading,
+        };
+        let result = nested.walk_content(&data, form_resources, nested_state, common);
+        self.visited_forms = std::mem::take(&mut nested.visited_forms);
+        result?;
+        Ok(())
+    }
+}
+
+fn page_resources(doc: &Document, page_id: ObjectId) -> Option<&Dictionary> {
+    let (dict, ids) = doc.get_page_resources(page_id).ok()?;
+    dict.or_else(|| ids.first().and_then(|id| doc.get_dictionary(*id).ok()))
+}
+
+fn dict_entry<'a>(doc: &'a Document, dict: &'a Dictionary, key: &[u8]) -> Option<&'a Dictionary> {
+    match dict.get(key).ok()? {
+        Object::Dictionary(nested) => Some(nested),
+        Object::Reference(id) => doc.get_dictionary(*id).ok(),
+        _ => None,
+    }
+}
+
+fn numbers_to_matrix(operands: &[Object]) -> Option<Mat> {
+    if operands.len() < 6 {
+        return None;
+    }
+    let mut matrix = MAT_IDENTITY;
+    for (index, operand) in operands.iter().take(6).enumerate() {
+        matrix[index] = operand.as_float_f64().ok()?;
+    }
+    Some(matrix)
+}
+
+fn array_numbers(array: &[Object]) -> Option<Mat> {
+    if array.len() < 6 {
+        return None;
+    }
+    let mut matrix = MAT_IDENTITY;
+    for (index, operand) in array.iter().take(6).enumerate() {
+        matrix[index] = operand.as_float_f64().ok()?;
+    }
+    Some(matrix)
+}
+
+fn collect_font_dicts<'a>(
+    doc: &'a Document,
+    resources: Option<&'a Dictionary>,
+    fonts: &mut BTreeMap<Vec<u8>, &'a Dictionary>,
+) {
+    let Some(resources) = resources else {
+        return;
+    };
+    let Some(font_object) = resources.get(b"Font").ok() else {
+        return;
+    };
+    let font_dict = match font_object {
+        Object::Dictionary(dict) => Some(dict),
+        Object::Reference(id) => doc.get_dictionary(*id).ok(),
+        _ => None,
+    };
+    let Some(font_dict) = font_dict else {
+        return;
+    };
+    for (name, value) in font_dict.iter() {
+        let font = match value {
+            Object::Dictionary(dict) => Some(dict),
+            Object::Reference(id) => doc.get_dictionary(*id).ok(),
+            _ => None,
+        };
+        if let Some(font) = font {
+            fonts.insert(name.clone(), font);
+        }
+    }
+}
+
+/// 复合字体声明 Identity-H/V 却没有 ToUnicode CMap 时，lopdf 会静默回退到单字节
+/// StandardEncoding，把双字节 CID 解成看似合法的乱码。此情形必须显式判为不可解码。
+fn identity_font_without_cmap(font: &Dictionary) -> bool {
+    let is_type0 = font.get(b"Subtype").and_then(Object::as_name).ok() == Some(b"Type0".as_slice());
+    if !is_type0 {
+        return false;
+    }
+    let identity = matches!(
+        font.get(b"Encoding").and_then(Object::as_name),
+        Ok(b"Identity-H" | b"Identity-V")
+    );
+    identity && font.get(b"ToUnicode").is_err()
+}
+
+fn build_encodings<'a>(
+    doc: &'a Document,
+    fonts: &BTreeMap<Vec<u8>, &'a Dictionary>,
+) -> (HashMap<Vec<u8>, Encoding<'a>>, BTreeMap<Vec<u8>, String>) {
+    let mut encodings = HashMap::new();
+    let mut errors = BTreeMap::new();
+    for (name, font) in fonts {
+        if identity_font_without_cmap(font) {
+            errors.insert(name.clone(), "Identity-H/V 复合字体缺 ToUnicode CMap".to_string());
+            continue;
+        }
+        match font.get_font_encoding_with_limit(doc, MAX_DECOMPRESSED) {
+            Ok(encoding) => {
+                encodings.insert(name.clone(), encoding);
+            }
+            Err(err) => {
+                errors.insert(name.clone(), err.to_string());
+            }
+        }
+    }
+    (encodings, errors)
+}
+
+fn push_space(text: &mut String) {
+    if !text.ends_with(' ') {
+        text.push(' ');
+    }
+}
+
+fn estimate_width(text: &str, size: f64) -> f64 {
+    let em: f64 = text
+        .chars()
+        .map(|character| {
+            if character == ' ' || character == '\t' {
+                0.25
+            } else if character.is_uppercase() {
+                0.68
+            } else if character.is_lowercase() || character.is_ascii_digit() {
+                0.5
+            } else if character.is_ascii_punctuation() {
+                0.35
+            } else if (character as u32) >= 0x2E80 {
+                1.0
+            } else {
+                0.55
+            }
+        })
+        .sum();
+    em * size
+}
+
+fn is_private_use(character: char) -> bool {
+    matches!(character as u32,
+        0xE000..=0xF8FF | 0xF0000..=0xFFFFD | 0x100000..=0x10FFFD)
+}
+
+fn is_terminal(character: char) -> bool {
+    matches!(character, '.' | '!' | '?' | ':' | ';' | '。' | '！' | '？')
+}
+
+fn is_dash(text: &str) -> bool {
+    matches!(text, "-" | "—" | "–" | "‐" | "‑")
+}
+
+fn starts_with_attach(text: &str) -> bool {
+    matches!(
+        text.chars().next(),
+        Some(
+            ',' | '.'
+                | ';'
+                | ':'
+                | '!'
+                | '?'
+                | ')'
+                | ']'
+                | '}'
+                | '”'
+                | '’'
+                | '…'
+                | '。'
+                | '，'
+                | '；'
+                | '：'
+                | '！'
+                | '？'
+        )
+    )
+}
+
+fn assemble_lines(spans: &[Span]) -> Vec<String> {
+    if spans.is_empty() {
+        return Vec::new();
+    }
+    let mut sorted: Vec<&Span> = spans.iter().collect();
+    sorted.sort_by(|left, right| {
+        right
+            .y
+            .total_cmp(&left.y)
+            .then(left.x.total_cmp(&right.x))
+            .then(left.order.cmp(&right.order))
+    });
+    let mut raw_lines: Vec<Vec<&Span>> = Vec::new();
+    let mut current: Vec<&Span> = vec![sorted[0]];
+    let mut line_y = sorted[0].y;
+    for span in sorted.into_iter().skip(1) {
+        let tolerance = (0.3 * current.iter().map(|item| item.size).fold(0.0, f64::max)).max(2.0);
+        if (span.y - line_y).abs() <= tolerance {
+            current.push(span);
+        } else {
+            raw_lines.push(std::mem::take(&mut current));
+            current.push(span);
+            line_y = span.y;
+        }
+    }
+    raw_lines.push(current);
+    let mut lines = Vec::new();
+    for group in raw_lines {
+        let mut ordered = group;
+        ordered.sort_by(|left, right| left.x.total_cmp(&right.x).then(left.order.cmp(&right.order)));
+        let mut line = String::new();
+        let mut previous = String::new();
+        for span in ordered {
+            if !line.is_empty() {
+                let ends_open = matches!(previous.chars().last(), Some('(' | '[' | '{' | '“' | '‘'));
+                let prev_is_dash = is_dash(&previous);
+                let compound = !prev_is_dash
+                    && previous
+                        .chars()
+                        .last()
+                        .is_some_and(|c| matches!(c, '-' | '\u{00AD}' | '\u{2010}' | '\u{2011}'));
+                let attach = starts_with_attach(&span.text) || ends_open;
+                if !attach && !compound {
+                    line.push(' ');
+                }
+                if prev_is_dash && !line.ends_with(' ') {
+                    line.push(' ');
+                }
+            }
+            line.push_str(&span.text);
+            previous = span.text.clone();
+        }
+        let cleaned = clean_line(&line);
+        if !cleaned.is_empty() {
+            lines.push(cleaned);
+        }
+    }
+    lines
+}
+
+fn clean_line(line: &str) -> String {
+    let mut out = String::with_capacity(line.len());
+    let mut last_space = false;
+    for character in line.chars() {
+        if character == '\u{FFFD}' || character.is_control() || is_private_use(character) {
+            continue;
+        }
+        if character == ' ' || character == '\t' {
+            if last_space {
+                continue;
+            }
+            out.push(' ');
+            last_space = true;
+        } else {
+            out.push(character);
+            last_space = false;
+        }
+    }
+    out.trim().to_string()
+}
+
+fn extract_page(doc: &Document, page_id: ObjectId, scan_page: u32) -> PageRecord {
+    let mut common = WalkCommon::default();
+    let mut fatal: Vec<String> = Vec::new();
+    let fonts = match doc.get_page_fonts(page_id) {
+        Ok(fonts) => fonts,
+        Err(err) => {
+            fatal.push(format!("字体资源解析失败：{err}"));
+            BTreeMap::new()
+        }
+    };
+    let resources = match doc.get_page_resources(page_id) {
+        Ok((dict, ids)) => dict.or_else(|| ids.first().and_then(|id| doc.get_dictionary(*id).ok())),
+        Err(err) => {
+            fatal.push(format!("页面资源解析失败：{err}"));
+            None
+        }
+    };
+    let mut walker = Walker::new(doc, fonts);
+    let content = match doc.get_page_content_with_limit(page_id, MAX_DECOMPRESSED) {
+        Ok(content) => content,
+        Err(err) => {
+            fatal.push(format!("页面内容流解压失败：{err}"));
+            Vec::new()
+        }
+    };
+    if !content.is_empty()
+        && let Err(err) = walker.walk_content(&content, resources, TextState::new(), &mut common)
+    {
+        fatal.push(err);
+    }
+    let mut assemble_errors = std::mem::take(&mut common.errors);
+    let lines = assemble_lines(&common.spans);
+    let raw_text = lines.join("\n");
+    let nfc_text: String = raw_text.nfc().collect();
+    let mut notes: Vec<String> = fatal.into_iter().chain(assemble_errors.drain(..)).collect();
+    if common.text_ops == 0 {
+        notes.push("无文字绘制算子（无文本层）".to_string());
+    }
+    let status = if !notes.is_empty()
+        && (common.text_ops > 0
+            || notes
+                .iter()
+                .any(|note| note.contains("解析失败") || note.contains("解压失败")))
+    {
+        "garbage"
+    } else if nfc_text.trim().is_empty() {
+        if common.text_ops > 0 {
+            notes.push("文字算子存在但无可解码字符".to_string());
+        }
+        "empty"
+    } else {
+        "ok"
+    };
+    let chars = nfc_text.chars().count();
+    let lines_count = if nfc_text.is_empty() {
+        0
+    } else {
+        nfc_text.lines().count()
+    };
+    let raw_hash = sha256_text(&raw_text);
+    let nfc_hash = sha256_text(&nfc_text);
+    PageRecord {
+        scan_page,
+        chars,
+        lines: lines_count,
+        text: nfc_text,
+        raw_sha256: raw_hash,
+        nfc_sha256: nfc_hash,
+        status: status.to_string(),
+        notes: notes.join("；"),
+    }
+}
+
+fn parse_page_spec(spec: Option<&str>, total: u32) -> Result<Vec<u32>, AppError> {
+    if total == 0 {
+        return Err(data_error("PDF 无页面"));
+    }
+    let Some(spec) = spec else {
+        return Ok((1..=total).collect());
+    };
+    let mut pages = Vec::new();
+    for part in spec.split(',') {
+        let part = part.trim();
+        if part.is_empty() {
+            return Err(data_error(format!("非法页范围：{spec}")));
+        }
+        if let Some((start, end)) = part.split_once('-') {
+            let start = parse_page_number(start)?;
+            let end = parse_page_number(end)?;
+            if start > end {
+                return Err(data_error(format!("页范围倒置：{part}")));
+            }
+            for page in start..=end {
+                pages.push(page);
+            }
+        } else {
+            pages.push(parse_page_number(part)?);
+        }
+    }
+    if pages.is_empty() {
+        return Err(data_error(format!("空页范围：{spec}")));
+    }
+    let mut sorted = pages.clone();
+    sorted.sort_unstable();
+    sorted.dedup();
+    if sorted.len() != pages.len() {
+        return Err(data_error(format!("页范围有重复：{spec}")));
+    }
+    for page in &pages {
+        if *page == 0 || *page > total {
+            return Err(data_error(format!("页号 {page} 超出 1–{total}")));
+        }
+    }
+    Ok(pages)
+}
+
+fn parse_page_number(text: &str) -> Result<u32, AppError> {
+    let trimmed = text.trim();
+    let value = trimmed
+        .parse::<u32>()
+        .map_err(|_| data_error(format!("非法页号 {trimmed:?}")))?;
+    if value == 0 {
+        return Err(data_error("页号从 1 起，不接受 0"));
+    }
+    Ok(value)
+}
+
+fn extract_cmd(pdf: &Path, out: &Path, pages: Option<&str>, root: &Path) -> Result<Outcome, AppError> {
+    if !pdf.is_file() {
+        return Err(AppError::Missing(format!("PDF 不存在：{}", rel(root, pdf))));
+    }
+    let doc = Document::load(pdf).map_err(|err| data_error(format!("PDF 读取失败 {}：{err}", rel(root, pdf))))?;
+    let pages_map = doc.get_pages();
+    let total = u32::try_from(pages_map.len()).map_err(|_| data_error("页数溢出"))?;
+    let selected = parse_page_spec(pages, total)?;
+    let mut records = Vec::with_capacity(selected.len());
+    let mut statuses: BTreeMap<String, usize> = BTreeMap::new();
+    for scan_page in selected {
+        let Some(page_id) = pages_map.get(&scan_page).copied() else {
+            return Err(data_error(format!("页号 {scan_page} 不存在")));
+        };
+        let record = extract_page(&doc, page_id, scan_page);
+        *statuses.entry(record.status.clone()).or_default() += 1;
+        records.push(record);
+    }
+    let mut content = String::new();
+    for record in &records {
+        content.push_str(&serde_json::to_string(&record.to_json()).map_err(|err| data_error(err.to_string()))?);
+        content.push('\n');
+    }
+    let mut outcome = Outcome::new(json!({}));
+    insert_data(&mut outcome, "pdf", json!(rel(root, pdf)));
+    insert_data(&mut outcome, "out", json!(rel(root, out)));
+    insert_data(&mut outcome, "pdf_pages", json!(total));
+    insert_data(&mut outcome, "pages", json!(records.len()));
+    insert_data(&mut outcome, "statuses", json!(statuses));
+    if !outcome.is_ok() {
+        insert_data(&mut outcome, "written", json!(false));
+        return Ok(outcome);
+    }
+    write_atomic(out, content.as_bytes()).map_err(|err| data_error(format!("写 {} 失败：{err}", rel(root, out))))?;
+    insert_data(&mut outcome, "written", json!(true));
+    insert_data(&mut outcome, "bytes", json!(content.len()));
+    Ok(outcome)
+}
+
+// ---------------------------------------------------------------------------
+// 剥离
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
+struct ImageFingerprint {
+    page: u32,
+    width: i64,
+    height: i64,
+    bits: i64,
+    color_space: String,
+    sha256: String,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+struct PageBoxes {
+    page: u32,
+    values: BTreeMap<String, Vec<f64>>,
+}
+
+fn page_boxes(doc: &Document, pages: &BTreeMap<u32, ObjectId>) -> Vec<PageBoxes> {
+    let mut result = Vec::new();
+    for (page, page_id) in pages {
+        let mut values = BTreeMap::new();
+        if let Ok(dict) = doc.get_dictionary(*page_id) {
+            for key in ["MediaBox", "CropBox", "BleedBox", "TrimBox", "ArtBox"] {
+                let Ok(object) = dict.get(key.as_bytes()) else {
+                    continue;
+                };
+                let resolved = match object {
+                    Object::Reference(id) => doc.get_object(*id).unwrap_or(object),
+                    _ => object,
+                };
+                let Ok(array) = resolved.as_array() else {
+                    continue;
+                };
+                let mut numbers = Vec::new();
+                let mut valid = true;
+                for item in array {
+                    match item {
+                        Object::Integer(value) => numbers.push(*value as f64),
+                        Object::Real(value) => numbers.push(*value),
+                        _ => {
+                            valid = false;
+                            break;
+                        }
+                    }
+                }
+                if valid {
+                    values.insert(key.to_string(), numbers);
+                }
+            }
+        }
+        result.push(PageBoxes { page: *page, values });
+    }
+    result
+}
+
+fn collect_images_from_resources(
+    doc: &Document,
+    resources: Option<&Dictionary>,
+    page: u32,
+    visited: &mut HashSet<ObjectId>,
+    images: &mut Vec<ImageFingerprint>,
+) {
+    let Some(resources) = resources else {
+        return;
+    };
+    let Some(xobjects) = dict_entry(doc, resources, b"XObject") else {
+        return;
+    };
+    for (_name, entry) in xobjects.iter() {
+        let Ok(id) = entry.as_reference() else {
+            continue;
+        };
+        if !visited.insert(id) {
+            continue;
+        }
+        let Ok(object) = doc.get_object(id) else {
+            continue;
+        };
+        let Ok(stream) = object.as_stream() else {
+            continue;
+        };
+        let subtype = stream
+            .dict
+            .get(b"Subtype")
+            .ok()
+            .and_then(|object| object.as_name().ok())
+            .unwrap_or_default();
+        if subtype == b"Image" {
+            let width = stream
+                .dict
+                .get(b"Width")
+                .ok()
+                .and_then(|object| object.as_i64().ok())
+                .unwrap_or(0);
+            let height = stream
+                .dict
+                .get(b"Height")
+                .ok()
+                .and_then(|object| object.as_i64().ok())
+                .unwrap_or(0);
+            let bits = stream
+                .dict
+                .get(b"BitsPerComponent")
+                .ok()
+                .and_then(|object| object.as_i64().ok())
+                .unwrap_or(0);
+            let color_space = stream
+                .dict
+                .get(b"ColorSpace")
+                .ok()
+                .and_then(|object| match object {
+                    Object::Name(name) => Some(String::from_utf8_lossy(name).to_string()),
+                    Object::Array(array) => array
+                        .first()
+                        .and_then(|first| first.as_name().ok())
+                        .map(|name| String::from_utf8_lossy(name).to_string()),
+                    _ => None,
+                })
+                .unwrap_or_default();
+            images.push(ImageFingerprint {
+                page,
+                width,
+                height,
+                bits,
+                color_space,
+                sha256: sha256_hex(&stream.content),
+            });
+        } else if subtype == b"Form" {
+            let form_resources = dict_entry(doc, &stream.dict, b"Resources").or(Some(resources));
+            collect_images_from_resources(doc, form_resources, page, visited, images);
+        }
+    }
+}
+
+fn image_fingerprints(doc: &Document, pages: &BTreeMap<u32, ObjectId>) -> Vec<ImageFingerprint> {
+    let mut images = Vec::new();
+    let mut visited = HashSet::new();
+    for (page, page_id) in pages {
+        let resources = page_resources(doc, *page_id);
+        collect_images_from_resources(doc, resources, *page, &mut visited, &mut images);
+    }
+    images.sort();
+    images
+}
+
+fn collect_form_ids(
+    doc: &Document,
+    resources: Option<&Dictionary>,
+    visited: &mut HashSet<ObjectId>,
+    forms: &mut Vec<ObjectId>,
+) {
+    let Some(resources) = resources else {
+        return;
+    };
+    let Some(xobjects) = dict_entry(doc, resources, b"XObject") else {
+        return;
+    };
+    for (_name, entry) in xobjects.iter() {
+        let Ok(id) = entry.as_reference() else {
+            continue;
+        };
+        if !visited.insert(id) {
+            continue;
+        }
+        let Ok(object) = doc.get_object(id) else {
+            continue;
+        };
+        let Ok(stream) = object.as_stream() else {
+            continue;
+        };
+        let subtype = stream
+            .dict
+            .get(b"Subtype")
+            .ok()
+            .and_then(|object| object.as_name().ok())
+            .unwrap_or_default();
+        if subtype == b"Form" {
+            forms.push(id);
+            if let Some(nested) = dict_entry(doc, &stream.dict, b"Resources") {
+                collect_form_ids(doc, Some(nested), visited, forms);
+            } else {
+                collect_form_ids(doc, Some(resources), visited, forms);
+            }
+        }
+    }
+}
+
+fn is_text_show(operator: &str) -> bool {
+    matches!(operator, "Tj" | "TJ" | "'" | "\"")
+}
+
+/// 剥离后复检：页面内容流与 Form XObject 中不得再残留文字绘制算子。
+fn residual_text_ops(doc: &Document, pages: &BTreeMap<u32, ObjectId>) -> Result<Vec<String>, String> {
+    let mut residual = Vec::new();
+    for (page, page_id) in pages {
+        let content = doc
+            .get_page_content_with_limit(*page_id, MAX_DECOMPRESSED)
+            .map_err(|err| format!("页 {page} 内容流解压失败：{err}"))?;
+        if content.is_empty() {
+            continue;
+        }
+        let decoded = Content::decode(&content).map_err(|err| format!("页 {page} 内容流解析失败：{err}"))?;
+        if decoded
+            .operations
+            .iter()
+            .any(|operation| is_text_show(&operation.operator))
+        {
+            residual.push(format!("页 {page}"));
+        }
+    }
+    let mut visited = HashSet::new();
+    let mut forms = Vec::new();
+    for page_id in pages.values() {
+        collect_form_ids(doc, page_resources(doc, *page_id), &mut visited, &mut forms);
+    }
+    for form_id in forms {
+        let Ok(object) = doc.get_object(form_id) else {
+            continue;
+        };
+        let Ok(stream) = object.as_stream() else {
+            continue;
+        };
+        let data = stream
+            .decompressed_content()
+            .map_err(|err| format!("Form {form_id:?} 内容流解压失败：{err}"))?;
+        let decoded = Content::decode(&data).map_err(|err| format!("Form {form_id:?} 内容流解析失败：{err}"))?;
+        if decoded
+            .operations
+            .iter()
+            .any(|operation| is_text_show(&operation.operator))
+        {
+            residual.push(format!("Form {form_id:?}"));
+        }
+    }
+    Ok(residual)
+}
+
+fn strip_cmd(pdf: &Path, out: &Path, root: &Path) -> Result<Outcome, AppError> {
+    if !pdf.is_file() {
+        return Err(AppError::Missing(format!("PDF 不存在：{}", rel(root, pdf))));
+    }
+    if out == pdf {
+        return Err(data_error("strip 输出不得覆盖源 PDF"));
+    }
+    let mut doc = Document::load(pdf).map_err(|err| data_error(format!("PDF 读取失败 {}：{err}", rel(root, pdf))))?;
+    let pages = doc.get_pages();
+    let page_count = pages.len();
+    let boxes_before = page_boxes(&doc, &pages);
+    let images_before = image_fingerprints(&doc, &pages);
+    let mut removed = 0usize;
+    for page_id in pages.values() {
+        let content = doc
+            .get_page_content_with_limit(*page_id, MAX_DECOMPRESSED)
+            .map_err(|err| data_error(format!("页面内容流解压失败：{err}")))?;
+        if content.is_empty() {
+            continue;
+        }
+        let mut decoded = Content::decode(&content).map_err(|err| data_error(format!("内容流解析失败：{err}")))?;
+        let before = decoded.operations.len();
+        decoded
+            .operations
+            .retain(|operation: &Operation| !is_text_show(&operation.operator));
+        let after = decoded.operations.len();
+        removed += before - after;
+        if after < before {
+            let bytes = decoded
+                .encode()
+                .map_err(|err| data_error(format!("内容流重编码失败：{err}")))?;
+            doc.change_page_content(*page_id, bytes)
+                .map_err(|err| data_error(format!("替换页面内容流失败：{err}")))?;
+        }
+    }
+    let mut visited = HashSet::new();
+    let mut forms = Vec::new();
+    for page_id in pages.values() {
+        let resources = page_resources(&doc, *page_id);
+        collect_form_ids(&doc, resources, &mut visited, &mut forms);
+    }
+    for form_id in forms {
+        let data = {
+            let Ok(object) = doc.get_object(form_id) else {
+                continue;
+            };
+            let Ok(stream) = object.as_stream() else {
+                continue;
+            };
+            stream
+                .decompressed_content()
+                .map_err(|err| data_error(format!("Form XObject 解压失败：{err}")))?
+        };
+        let mut decoded = Content::decode(&data).map_err(|err| data_error(format!("Form 内容流解析失败：{err}")))?;
+        let before = decoded.operations.len();
+        decoded
+            .operations
+            .retain(|operation: &Operation| !is_text_show(&operation.operator));
+        let after = decoded.operations.len();
+        removed += before - after;
+        if after < before {
+            let bytes = decoded
+                .encode()
+                .map_err(|err| data_error(format!("Form 内容流重编码失败：{err}")))?;
+            let Ok(object) = doc.get_object_mut(form_id) else {
+                continue;
+            };
+            let Ok(stream) = object.as_stream_mut() else {
+                continue;
+            };
+            stream.set_plain_content(bytes);
+        }
+    }
+
+    // 多内容流页面的旧流会因换入新流而成为不可达对象；剪除它们，避免文字层字节残留在副本中。
+    let pruned = doc.prune_objects().len();
+
+    let tmp = out.with_file_name(format!(
+        ".{}.tmp-{}",
+        out.file_name()
+            .and_then(|name| name.to_str())
+            .unwrap_or("witness-strip"),
+        std::process::id()
+    ));
+    let _ = fs::remove_file(&tmp);
+    if let Some(parent) = tmp.parent()
+        && !parent.as_os_str().is_empty()
+    {
+        fs::create_dir_all(parent).map_err(|err| data_error(format!("创建输出目录失败：{err}")))?;
+    }
+    doc.save(&tmp)
+        .map_err(|err| data_error(format!("写出 PDF 失败：{err}")))?;
+    drop(doc);
+
+    let stripped = Document::load(&tmp).map_err(|err| data_error(format!("剥离副本无法重新载入：{err}")))?;
+
+    let pages_after = stripped.get_pages();
+    let boxes_after = page_boxes(&stripped, &pages_after);
+    let images_after = image_fingerprints(&stripped, &pages_after);
+    let residual = residual_text_ops(&stripped, &pages_after).map_err(data_error)?;
+    let mut problems = Vec::new();
+    if !residual.is_empty() {
+        problems.push(format!("仍有文字绘制算子残留：{}", residual.join("、")));
+    }
+    if pages_after.len() != page_count {
+        problems.push(format!("页数不守恒：{} → {}", page_count, pages_after.len()));
+    }
+    if boxes_after != boxes_before {
+        problems.push("页框不守恒".to_string());
+    }
+    if images_after != images_before {
+        problems.push(format!(
+            "图像对象不守恒：{} → {}",
+            images_before.len(),
+            images_after.len()
+        ));
+    }
+    if !problems.is_empty() {
+        let _ = fs::remove_file(&tmp);
+        return Err(data_error(problems.join("；")));
+    }
+    drop(stripped);
+    let (sha256, bytes) = sha256_file(&tmp).map_err(|err| data_error(format!("剥离副本哈希失败：{err}")))?;
+    fs::rename(&tmp, out).map_err(|err| data_error(format!("落盘失败 {}：{err}", rel(root, out))))?;
+    let mut outcome = Outcome::new(json!({}));
+    insert_data(&mut outcome, "pdf", json!(rel(root, pdf)));
+    insert_data(&mut outcome, "out", json!(rel(root, out)));
+    insert_data(&mut outcome, "pdf_pages", json!(page_count));
+    insert_data(&mut outcome, "text_ops_removed", json!(removed));
+    insert_data(&mut outcome, "images", json!(images_before.len()));
+    insert_data(&mut outcome, "boxes_preserved", json!(true));
+    insert_data(&mut outcome, "objects_pruned", json!(pruned));
+    insert_data(&mut outcome, "residual_text_ops", json!(0));
+    insert_data(&mut outcome, "sha256", json!(sha256));
+    insert_data(&mut outcome, "bytes", json!(bytes));
+    Ok(outcome)
+}
+
+// ---------------------------------------------------------------------------
+// 投影
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone)]
+struct FlowRecord {
+    from_scan_page: u32,
+    to_scan_page: u32,
+    text: String,
+}
+
+impl FlowRecord {
+    fn to_json(&self) -> Value {
+        json!({
+            "from_scan_page": self.from_scan_page,
+            "to_scan_page": self.to_scan_page,
+            "text": self.text,
+        })
+    }
+}
+
+fn strip_line_hyphen(line: &str) -> Option<String> {
+    let trimmed = line.trim_end();
+    let mut chars = trimmed.chars();
+    let last = chars.next_back()?;
+    let hyphen = matches!(last, '-' | '\u{00AD}' | '\u{2010}' | '\u{2011}');
+    if !hyphen {
+        return None;
+    }
+    let rest = trimmed[..trimmed.len() - last.len_utf8()].to_string();
+    Some(rest)
+}
+
+fn join_lines_dehyphenated(lines: &[&str]) -> String {
+    let mut text = String::new();
+    let mut pending_hyphen: Option<String> = None;
+    for line in lines {
+        let line = line.trim();
+        if line.is_empty() {
+            continue;
+        }
+        if let Some(prefix) = pending_hyphen.take() {
+            let first = line.chars().next().unwrap_or(' ');
+            if first.is_lowercase() && first.is_alphabetic() {
+                text.push_str(prefix.trim_end_matches(['-', '\u{00AD}', '\u{2010}', '\u{2011}']));
+            } else {
+                text.push_str(&prefix);
+            }
+            text.push_str(line);
+            continue;
+        }
+        if let Some(prefix) = strip_line_hyphen(line) {
+            if !text.is_empty() {
+                text.push(' ');
+            }
+            pending_hyphen = Some(prefix);
+            continue;
+        }
+        if text.is_empty() {
+            text.push_str(line);
+        } else {
+            text.push(' ');
+            text.push_str(line);
+        }
+    }
+    if let Some(prefix) = pending_hyphen {
+        if !text.is_empty() {
+            text.push(' ');
+        }
+        text.push_str(&prefix);
+    }
+    text
+}
+
+fn parse_page_record(value: &Value, path: &str, index: usize) -> Result<(u32, String, String), AppError> {
+    let Some(object) = value.as_object() else {
+        return Err(data_error(format!("{path}:{index}: 行不是 JSON 对象")));
+    };
+    let scan_page = object
+        .get("scan_page")
+        .and_then(Value::as_u64)
+        .ok_or_else(|| data_error(format!("{path}:{index}: 缺 scan_page")))?;
+    let status = object
+        .get("status")
+        .and_then(Value::as_str)
+        .ok_or_else(|| data_error(format!("{path}:{index}: 缺 status")))?;
+    let text = object
+        .get("text")
+        .and_then(Value::as_str)
+        .ok_or_else(|| data_error(format!("{path}:{index}: 缺 text")))?;
+    let scan_page = u32::try_from(scan_page).map_err(|_| data_error(format!("{path}:{index}: scan_page 溢出")))?;
+    if scan_page == 0 {
+        return Err(data_error(format!("{path}:{index}: scan_page 须从 1 起")));
+    }
+    if !PAGE_STATUSES.contains(&status) {
+        return Err(data_error(format!("{path}:{index}: 未知 status {status}")));
+    }
+    Ok((scan_page, status.to_string(), text.to_string()))
+}
+
+fn project_cmd(pages_path: &Path, out: &Path, root: &Path) -> Result<Outcome, AppError> {
+    if !pages_path.is_file() {
+        return Err(AppError::Missing(format!(
+            "pages.jsonl 不存在：{}",
+            rel(root, pages_path)
+        )));
+    }
+    let content = fs::read_to_string(pages_path)
+        .map_err(|err| data_error(format!("读取 {} 失败：{err}", rel(root, pages_path))))?;
+    let relpath = rel(root, pages_path);
+    let mut records = Vec::new();
+    for (index, line) in content.lines().enumerate() {
+        let line = line.trim();
+        if line.is_empty() {
+            continue;
+        }
+        let value: Value = serde_json::from_str(line)
+            .map_err(|err| data_error(format!("{relpath}:{}: 非法 JSON：{err}", index + 1)))?;
+        records.push(parse_page_record(&value, &relpath, index + 1)?);
+    }
+    if records.is_empty() {
+        return Err(data_error(format!("{relpath}: 无页面记录")));
+    }
+    records.sort_by_key(|record| record.0);
+    let mut gaps: Vec<String> = Vec::new();
+    for pair in records.windows(2) {
+        if pair[0].0 == pair[1].0 {
+            return Err(data_error(format!("{relpath}: 重复 scan_page {}", pair[0].0)));
+        }
+        if pair[0].0.saturating_add(1) != pair[1].0 {
+            gaps.push(format!("{}→{}", pair[0].0, pair[1].0));
+        }
+    }
+    if !gaps.is_empty() {
+        // 页序不连续即拒绝投影：投影以「上一段末页 + 1」为跨页合并条件，缺页会静默分段。
+        let mut outcome = Outcome::new(json!({}));
+        let shown = gaps.iter().take(10).cloned().collect::<Vec<_>>().join("、");
+        let tail = if gaps.len() > 10 {
+            format!("……另有 {} 处断点", gaps.len() - 10)
+        } else {
+            String::new()
+        };
+        outcome.err(
+            "E_WIT_PAGE_SEQ",
+            format!("{relpath}: scan_page 不连续（{shown}{tail}），须逐页连续后再投影"),
+        );
+        insert_data(&mut outcome, "pages", json!(records.len()));
+        insert_data(&mut outcome, "records", json!(0));
+        insert_data(&mut outcome, "out", json!(rel(root, out)));
+        insert_data(&mut outcome, "written", json!(false));
+        return Ok(outcome);
+    }
+    let mut flows: Vec<FlowRecord> = Vec::new();
+    for (scan_page, status, page_text) in &records {
+        let lines: Vec<&str> = page_text.lines().collect();
+        let joined = join_lines_dehyphenated(&lines);
+        if status != "ok" || joined.is_empty() {
+            continue;
+        }
+        match flows.last_mut() {
+            Some(flow) if flow.to_scan_page + 1 == *scan_page => {
+                let first = joined.chars().next().unwrap_or(' ');
+                let last = flow.text.chars().last().unwrap_or(' ');
+                let terminal = is_terminal(last) || matches!(last, '"' | '\'' | '”' | '’' | ')' | ']' | '}');
+                if !terminal && first.is_lowercase() {
+                    if let Some(prefix) = strip_line_hyphen(&flow.text) {
+                        if first.is_alphabetic() {
+                            flow.text = prefix;
+                        } else {
+                            flow.text.push(' ');
+                        }
+                    } else {
+                        flow.text.push(' ');
+                    }
+                    flow.text.push_str(&joined);
+                    flow.to_scan_page = *scan_page;
+                } else {
+                    flows.push(FlowRecord {
+                        from_scan_page: *scan_page,
+                        to_scan_page: *scan_page,
+                        text: joined,
+                    });
+                }
+            }
+            _ => flows.push(FlowRecord {
+                from_scan_page: *scan_page,
+                to_scan_page: *scan_page,
+                text: joined,
+            }),
+        }
+    }
+    let mut output = String::new();
+    for flow in &flows {
+        output.push_str(&serde_json::to_string(&flow.to_json()).map_err(|err| data_error(err.to_string()))?);
+        output.push('\n');
+    }
+    let mut outcome = Outcome::new(json!({}));
+    insert_data(&mut outcome, "pages", json!(records.len()));
+    insert_data(&mut outcome, "records", json!(flows.len()));
+    insert_data(&mut outcome, "out", json!(rel(root, out)));
+    if !outcome.is_ok() {
+        insert_data(&mut outcome, "written", json!(false));
+        return Ok(outcome);
+    }
+    write_atomic(out, output.as_bytes()).map_err(|err| data_error(format!("写 {} 失败：{err}", rel(root, out))))?;
+    insert_data(&mut outcome, "written", json!(true));
+    insert_data(&mut outcome, "bytes", json!(output.len()));
+    Ok(outcome)
+}
+
+// ---------------------------------------------------------------------------
+// 登记校验
+// ---------------------------------------------------------------------------
+
+struct RegistryContext<'a> {
+    root: &'a Path,
+}
+
+struct RegisteredFiles {
+    textfree: BTreeMap<String, String>,
+    pages: BTreeMap<String, String>,
+    /// 已登记剥离副本的绝对路径，供 `--textfree` 抽检核对归属。
+    textfree_paths: Vec<PathBuf>,
+}
+
+fn is_sha256_hex(text: &str) -> bool {
+    text.len() == 64
+        && text.bytes().all(|byte| byte.is_ascii_hexdigit())
+        && text.bytes().all(|byte| !byte.is_ascii_uppercase())
+}
+
+fn check_text_characters(text: &str, label: &str, outcome: &mut Outcome) -> bool {
+    let before = outcome.errors.len();
+    for (index, character) in text.chars().enumerate() {
+        if character == '\n' {
+            continue;
+        }
+        if character.is_control() {
+            outcome.err(
+                "E_WIT_CONTROL",
+                format!("{label}: 第 {index} 个字符为控制字符 U+{:04X}", character as u32),
+            );
+        } else if is_private_use(character) {
+            outcome.err(
+                "E_WIT_PUA",
+                format!("{label}: 第 {index} 个字符为私用区字符 U+{:04X}", character as u32),
+            );
+        } else if character == '\u{FFFD}' {
+            outcome.err(
+                "E_WIT_REPLACEMENT",
+                format!("{label}: 第 {index} 个字符为替换符 U+FFFD"),
+            );
+        }
+    }
+    outcome.errors.len() == before
+}
+
+fn require_object<'a>(
+    object: &'a Map<String, Value>,
+    key: &str,
+    label: &str,
+) -> Result<&'a Map<String, Value>, AppError> {
+    object
+        .get(key)
+        .and_then(Value::as_object)
+        .ok_or_else(|| data_error(format!("{label}: 缺对象字段 {key}")))
+}
+
+fn require_string<'a>(object: &'a Map<String, Value>, key: &str, label: &str) -> Result<&'a str, AppError> {
+    object
+        .get(key)
+        .and_then(Value::as_str)
+        .ok_or_else(|| data_error(format!("{label}: 缺字符串字段 {key}")))
+}
+
+fn require_u64(object: &Map<String, Value>, key: &str, label: &str) -> Result<u64, AppError> {
+    object
+        .get(key)
+        .and_then(Value::as_u64)
+        .ok_or_else(|| data_error(format!("{label}: 缺非负整数字段 {key}")))
+}
+
+fn registry_file_path(
+    context: &RegistryContext,
+    object: &Map<String, Value>,
+    dir: &str,
+    label: &str,
+    extension: &str,
+) -> Result<(PathBuf, String), AppError> {
+    let path_text = require_string(object, "path", label)?;
+    let path = context.root.join(path_text);
+    let file_name = path
+        .file_name()
+        .and_then(|name| name.to_str())
+        .ok_or_else(|| data_error(format!("{label}: path 无文件名")))?
+        .to_string();
+    let parent_ok = path.parent().is_some_and(|parent| parent.ends_with(dir));
+    if !parent_ok {
+        return Err(data_error(format!("{label}: path 须位于 {dir} 内")));
+    }
+    if !file_name.ends_with(extension) {
+        return Err(data_error(format!("{label}: path 扩展名须为 {extension}")));
+    }
+    Ok((path, file_name))
+}
+
+fn load_pdf_pages(path: &Path, root: &Path, outcome: &mut Outcome, label: &str) -> Option<u32> {
+    match Document::load(path) {
+        Ok(doc) => {
+            let count = doc.get_pages().len();
+            u32::try_from(count).ok()
+        }
+        Err(err) => {
+            outcome.err(
+                "E_WIT_PDF_LOAD",
+                format!("{label}: 读取 PDF 失败（{}）：{err}", rel(root, path)),
+            );
+            None
+        }
+    }
+}
+
+fn check_pages_file(
+    path: &Path,
+    context: &RegistryContext,
+    from: u32,
+    to: u32,
+    expected_records: u64,
+    text_layer: &str,
+    outcome: &mut Outcome,
+) -> usize {
+    let label = rel(context.root, path);
+    let content = match fs::read_to_string(path) {
+        Ok(content) => content,
+        Err(err) => {
+            outcome.err("E_WIT_FILE", format!("{label}: 读取失败：{err}"));
+            return 0;
+        }
+    };
+    let mut count = 0usize;
+    let mut expected_page = from;
+    for (line_index, line) in content.lines().enumerate() {
+        let line = line.trim();
+        if line.is_empty() {
+            continue;
+        }
+        count += 1;
+        let value: Value = match serde_json::from_str(line) {
+            Ok(value) => value,
+            Err(err) => {
+                outcome.err(
+                    "E_WIT_PAGE_JSON",
+                    format!("{label}:{}: 非法 JSON：{err}", line_index + 1),
+                );
+                continue;
+            }
+        };
+        let Some(object) = value.as_object() else {
+            outcome.err(
+                "E_WIT_PAGE_JSON",
+                format!("{label}:{}: 行不是 JSON 对象", line_index + 1),
+            );
+            continue;
+        };
+        let page = match require_u64(object, "scan_page", &label) {
+            Ok(page) if page >= 1 => page as u32,
+            _ => {
+                outcome.err(
+                    "E_WIT_PAGE_FIELD",
+                    format!("{label}:{}: scan_page 缺失或为 0", line_index + 1),
+                );
+                continue;
+            }
+        };
+        if page != expected_page {
+            outcome.err(
+                "E_WIT_PAGE_SEQ",
+                format!("{label}: 页序不连续：期望 {expected_page}，实际 {page}"),
+            );
+        }
+        expected_page = page.saturating_add(1);
+        if page > to {
+            outcome.err("E_WIT_PAGE_SEQ", format!("{label}: 页号 {page} 超出上界 {to}"));
+        }
+        let status = object.get("status").and_then(Value::as_str).unwrap_or("");
+        if !PAGE_STATUSES.contains(&status) {
+            outcome.err("E_WIT_STATUS", format!("{label}:{page}: 未知 status {status:?}"));
+        }
+        let text = object.get("text").and_then(Value::as_str).unwrap_or("");
+        check_text_characters(text, &format!("{label}:{page}"), outcome);
+        let chars = require_u64(object, "chars", &label).unwrap_or(u64::MAX);
+        let lines_count = require_u64(object, "lines", &label).unwrap_or(u64::MAX);
+        let raw_sha = object.get("raw_sha256").and_then(Value::as_str).unwrap_or("");
+        let nfc_sha = object.get("nfc_sha256").and_then(Value::as_str).unwrap_or("");
+        let notes = object.get("notes").and_then(Value::as_str).unwrap_or("");
+        if !is_sha256_hex(raw_sha) {
+            outcome.err(
+                "E_WIT_HASH",
+                format!("{label}:{page}: raw_sha256 须为 64 位小写十六进制"),
+            );
+        }
+        if !is_sha256_hex(nfc_sha) {
+            outcome.err(
+                "E_WIT_HASH",
+                format!("{label}:{page}: nfc_sha256 须为 64 位小写十六进制"),
+            );
+        }
+        let actual_chars = text.chars().count() as u64;
+        if chars != actual_chars {
+            outcome.err(
+                "E_WIT_CHARS",
+                format!("{label}:{page}: chars 声明 {chars}，实测 {actual_chars}"),
+            );
+        }
+        let actual_lines = if text.is_empty() {
+            0
+        } else {
+            text.lines().count() as u64
+        };
+        if lines_count != actual_lines {
+            outcome.err(
+                "E_WIT_LINES",
+                format!("{label}:{page}: lines 声明 {lines_count}，实测 {actual_lines}"),
+            );
+        }
+        if text.ends_with('\n') {
+            outcome.err("E_WIT_LINES", format!("{label}:{page}: text 不得以换行结尾"));
+        }
+        let normalized: String = text.nfc().collect();
+        if normalized != text {
+            outcome.err("E_WIT_NFC", format!("{label}:{page}: text 不是 NFC 归一化形式"));
+        }
+        if sha256_text(text) != nfc_sha {
+            outcome.err("E_WIT_HASH", format!("{label}:{page}: nfc_sha256 与 text 不符"));
+        }
+        match status {
+            "ok" if text.trim().is_empty() => {
+                outcome.err("E_WIT_STATUS", format!("{label}:{page}: status=ok 但 text 为空"));
+            }
+            "empty" if !text.is_empty() => {
+                outcome.err("E_WIT_STATUS", format!("{label}:{page}: status=empty 但 text 非空"));
+            }
+            "garbage" if notes.trim().is_empty() => {
+                outcome.err(
+                    "E_WIT_STATUS",
+                    format!("{label}:{page}: status=garbage 须在 notes 记原因"),
+                );
+            }
+            _ => {}
+        }
+        if text_layer == "no" && status != "empty" {
+            outcome.err(
+                "E_WIT_TEXTLAYER",
+                format!("{label}:{page}: text_layer=no 但页状态为 {status}"),
+            );
+        }
+    }
+    if expected_page != to.saturating_add(1) {
+        outcome.err(
+            "E_WIT_PAGE_SEQ",
+            format!(
+                "{label}: 页序未覆盖 {from}–{to}（最后为 {}）",
+                expected_page.saturating_sub(1)
+            ),
+        );
+    }
+    if count as u64 != expected_records {
+        outcome.err(
+            "E_WIT_PAGES_COUNT",
+            format!("{label}: 记录数 {count} 与登记 {expected_records} 不符"),
+        );
+    }
+    count
+}
+
+fn directory_files(dir: &Path, extension: &str, root: &Path, outcome: &mut Outcome) -> BTreeMap<String, ()> {
+    let mut files = BTreeMap::new();
+    let read = match fs::read_dir(dir) {
+        Ok(read) => read,
+        Err(err) => {
+            outcome.err("E_WIT_FILE", format!("目录 {} 不可读：{err}", rel(root, dir)));
+            return files;
+        }
+    };
+    for entry in read.flatten() {
+        let path = entry.path();
+        if path.is_file()
+            && path.extension().and_then(|ext| ext.to_str()) == Some(extension)
+            && let Some(name) = path.file_name().and_then(|name| name.to_str())
+        {
+            files.insert(name.to_string(), ());
+        }
+    }
+    files
+}
+
+fn check_cmd(registry_path: &Path, root: &Path, textfree_audit: Option<&Path>) -> Result<Outcome, AppError> {
+    if !registry_path.is_file() {
+        return Err(AppError::Missing(format!("登记册不存在：{}", rel(root, registry_path))));
+    }
+    if let Some(path) = textfree_audit
+        && !path.is_file()
+    {
+        return Err(AppError::Missing(format!("抽检副本不存在：{}", rel(root, path))));
+    }
+    let content = fs::read_to_string(registry_path).map_err(|err| data_error(format!("读取登记册失败：{err}")))?;
+    let value: Value = serde_json::from_str(&content).map_err(|err| data_error(format!("登记册非法 JSON：{err}")))?;
+    let relpath = rel(root, registry_path);
+    let Some(registry) = value.as_object() else {
+        return Err(data_error("登记册顶层须为 JSON 对象"));
+    };
+    let schema = registry.get("schema").and_then(Value::as_str).unwrap_or("");
+    if schema != REGISTRY_SCHEMA {
+        return Err(data_error(format!(
+            "登记册 schema 须为 {REGISTRY_SCHEMA}，实际 {schema:?}"
+        )));
+    }
+    let textfree_dir = require_string(registry, "textfree_dir", &relpath)?.to_string();
+    let pages_dir = require_string(registry, "pages_dir", &relpath)?.to_string();
+    let Some(copies) = registry.get("copies").and_then(Value::as_array) else {
+        return Err(data_error("登记册缺 copies 数组"));
+    };
+    if copies.is_empty() {
+        return Err(data_error("登记册 copies 为空"));
+    }
+    let context = RegistryContext { root };
+    let mut outcome = Outcome::new(json!({}));
+    let mut registered = RegisteredFiles {
+        textfree: BTreeMap::new(),
+        pages: BTreeMap::new(),
+        textfree_paths: Vec::new(),
+    };
+    let mut copy_ids = HashSet::new();
+    let mut statuses: BTreeMap<String, usize> = BTreeMap::new();
+    let mut pages_total = 0usize;
+    for (index, copy) in copies.iter().enumerate() {
+        let label = format!("{relpath}#{index}");
+        let Some(object) = copy.as_object() else {
+            outcome.err("E_WIT_REG_OBJECT", format!("{label}: copy 须为对象"));
+            continue;
+        };
+        let copy_id = object.get("copy_id").and_then(Value::as_str).unwrap_or("");
+        if copy_id.trim().is_empty() {
+            outcome.err("E_WIT_REG_COPY", format!("{label}: 缺 copy_id"));
+            continue;
+        }
+        if !copy_ids.insert(copy_id.to_string()) {
+            outcome.err("E_WIT_REG_DUP", format!("{label}: copy_id 重复 {copy_id}"));
+        }
+        let volume = require_u64(object, "volume", &label).unwrap_or(0);
+        if !(1..=8).contains(&volume) {
+            outcome.err("E_WIT_REG_COPY", format!("{label}: volume 须在 1–8，实际 {volume}"));
+        }
+        let scope = object.get("scope").and_then(Value::as_str).unwrap_or("");
+        if scope != "full" && scope != "sample" {
+            outcome.err(
+                "E_WIT_SCOPE",
+                format!("{label}: scope 须为 full/sample，实际 {scope:?}"),
+            );
+        }
+        let text_layer = object.get("text_layer").and_then(Value::as_str).unwrap_or("");
+        if text_layer != "yes" && text_layer != "no" {
+            outcome.err("E_WIT_TEXTLAYER", format!("{label}: text_layer 须为 yes/no"));
+        }
+        let source = match require_object(object, "source", &label) {
+            Ok(source) => source,
+            Err(err) => {
+                outcome.err("E_WIT_REG_FIELD", err.message().to_string());
+                continue;
+            }
+        };
+        let textfree = match require_object(object, "textfree", &label) {
+            Ok(textfree) => textfree,
+            Err(err) => {
+                outcome.err("E_WIT_REG_FIELD", err.message().to_string());
+                continue;
+            }
+        };
+        let pages_object = match require_object(object, "pages", &label) {
+            Ok(pages_object) => pages_object,
+            Err(err) => {
+                outcome.err("E_WIT_REG_FIELD", err.message().to_string());
+                continue;
+            }
+        };
+        let source_path_text = require_string(source, "path", &label).unwrap_or("");
+        let source_path = root.join(source_path_text);
+        if !source_path.is_file() {
+            outcome.err("E_WIT_FILE", format!("{label}: 源 PDF 不存在：{source_path_text}"));
+        }
+        let source_sha = require_string(source, "sha256", &label).unwrap_or("");
+        let textfree_path = match require_string(textfree, "path", &label) {
+            Ok(path) => path,
+            Err(_) => {
+                outcome.err("E_WIT_REG_FIELD", format!("{label}: textfree 缺 path"));
+                continue;
+            }
+        };
+        let textfree_file = root.join(textfree_path);
+        let file_name = match registry_file_path(&context, textfree, &textfree_dir, &label, ".pdf") {
+            Ok((_path, name)) => name,
+            Err(err) => {
+                outcome.err("E_WIT_PATH", err.message().to_string());
+                continue;
+            }
+        };
+        if !textfree_file.is_file() {
+            outcome.err("E_WIT_FILE", format!("{label}: 剥离副本不存在：{textfree_path}"));
+        }
+        let textfree_sha = require_string(textfree, "sha256", &label).unwrap_or("");
+        let pages_path_text = require_string(pages_object, "path", &label).unwrap_or("");
+        let pages_file = root.join(pages_path_text);
+        let pages_name = match registry_file_path(&context, pages_object, &pages_dir, &label, ".jsonl") {
+            Ok((_path, name)) => name,
+            Err(err) => {
+                outcome.err("E_WIT_PATH", err.message().to_string());
+                continue;
+            }
+        };
+        if !pages_file.is_file() {
+            outcome.err("E_WIT_FILE", format!("{label}: pages.jsonl 不存在：{pages_path_text}"));
+        }
+        if registered
+            .textfree
+            .insert(file_name.clone(), copy_id.to_string())
+            .is_some()
+        {
+            outcome.err("E_WIT_REG_DUP", format!("{label}: 重复登记剥离副本 {file_name}"));
+        }
+        registered.textfree_paths.push(textfree_file.clone());
+        if registered
+            .pages
+            .insert(pages_name.clone(), copy_id.to_string())
+            .is_some()
+        {
+            outcome.err("E_WIT_REG_DUP", format!("{label}: 重复登记 pages {pages_name}"));
+        }
+        if !is_sha256_hex(source_sha) || !is_sha256_hex(textfree_sha) {
+            outcome.err("E_WIT_HASH", format!("{label}: sha256 须为 64 位小写十六进制"));
+        }
+        if source_path.is_file() {
+            match sha256_file(&source_path) {
+                Ok((actual, _)) if actual != source_sha => {
+                    outcome.err("E_WIT_SHA", format!("{label}: source.sha256 与实测不符"));
+                }
+                Ok(_) => {}
+                Err(err) => outcome.err("E_WIT_FILE", format!("{label}: 源 PDF 哈希失败：{err}")),
+            }
+        }
+        if textfree_file.is_file() {
+            match sha256_file(&textfree_file) {
+                Ok((actual, _)) if actual != textfree_sha => {
+                    outcome.err("E_WIT_SHA", format!("{label}: textfree.sha256 与实测不符"));
+                }
+                Ok(_) => {}
+                Err(err) => outcome.err("E_WIT_FILE", format!("{label}: 剥离副本哈希失败：{err}")),
+            }
+        }
+        let source_pages = source.get("pdf_pages").and_then(Value::as_u64).unwrap_or(0);
+        let textfree_pages = textfree.get("pdf_pages").and_then(Value::as_u64).unwrap_or(0);
+        let actual_source = if source_path.is_file() {
+            load_pdf_pages(&source_path, root, &mut outcome, &format!("{label}: source"))
+        } else {
+            None
+        };
+        let actual_textfree = if textfree_file.is_file() {
+            load_pdf_pages(&textfree_file, root, &mut outcome, &format!("{label}: textfree"))
+        } else {
+            None
+        };
+        if let Some(actual) = actual_source
+            && source_pages != u64::from(actual)
+        {
+            outcome.err(
+                "E_WIT_PAGES_COUNT",
+                format!("{label}: source.pdf_pages 登记 {source_pages}，实测 {actual}"),
+            );
+        }
+        if let Some(actual) = actual_textfree
+            && textfree_pages != u64::from(actual)
+        {
+            outcome.err(
+                "E_WIT_PAGES_COUNT",
+                format!("{label}: textfree.pdf_pages 登记 {textfree_pages}，实测 {actual}"),
+            );
+        }
+        if source_pages != 0 && textfree_pages != 0 && source_pages != textfree_pages {
+            outcome.err(
+                "E_WIT_PAGES_COUNT",
+                format!("{label}: 页数不守恒（{source_pages} → {textfree_pages}）"),
+            );
+        }
+        let from = require_u64(pages_object, "from_scan_page", &label).unwrap_or(0) as u32;
+        let to = require_u64(pages_object, "to_scan_page", &label).unwrap_or(0) as u32;
+        let records = require_u64(pages_object, "records", &label).unwrap_or(u64::MAX);
+        if from == 0 || to == 0 || from > to {
+            outcome.err("E_WIT_PAGE_SEQ", format!("{label}: pages 页范围非法（{from}–{to}）"));
+        }
+        if let Some(actual) = actual_textfree {
+            if scope == "full" && (from != 1 || to != actual || records != u64::from(actual)) {
+                outcome.err(
+                    "E_WIT_SCOPE",
+                    format!("{label}: scope=full 须覆盖 1–{actual} 共 {actual} 页（登记 {from}–{to}/{records}）"),
+                );
+            }
+            if to > actual {
+                outcome.err(
+                    "E_WIT_PAGE_SEQ",
+                    format!("{label}: 页范围上界 {to} 超出 PDF 页数 {actual}"),
+                );
+            }
+        }
+        if from == 1 && to.saturating_sub(from).saturating_add(1) as u64 != records {
+            outcome.err(
+                "E_WIT_PAGES_COUNT",
+                format!("{label}: 页跨度 {from}–{to} 与记录数 {records} 不符"),
+            );
+        }
+        let counted = if pages_file.is_file() {
+            check_pages_file(&pages_file, &context, from, to, records, text_layer, &mut outcome)
+        } else {
+            0
+        };
+        pages_total += counted;
+        if let Ok(pages_content) = fs::read_to_string(&pages_file) {
+            for line in pages_content.lines() {
+                if let Ok(Value::Object(object)) = serde_json::from_str::<Value>(line)
+                    && let Some(status) = object.get("status").and_then(Value::as_str)
+                {
+                    *statuses.entry(status.to_string()).or_default() += 1;
+                }
+            }
+        }
+    }
+    let textfree_dir_path = root.join(&textfree_dir);
+    let pages_dir_path = root.join(&pages_dir);
+    let textfree_files = if textfree_dir_path.is_dir() {
+        directory_files(&textfree_dir_path, "pdf", root, &mut outcome)
+    } else {
+        outcome.err("E_WIT_FILE", format!("textfree_dir 不存在：{textfree_dir}"));
+        BTreeMap::new()
+    };
+    let pages_files = if pages_dir_path.is_dir() {
+        directory_files(&pages_dir_path, "jsonl", root, &mut outcome)
+    } else {
+        outcome.err("E_WIT_FILE", format!("pages_dir 不存在：{pages_dir}"));
+        BTreeMap::new()
+    };
+    for name in textfree_files.keys() {
+        if !registered.textfree.contains_key(name) {
+            outcome.err("E_WIT_UNREGISTERED", format!("{textfree_dir}/{name}: 未登记"));
+        }
+    }
+    for name in registered.textfree.keys() {
+        if !textfree_files.contains_key(name) {
+            outcome.err("E_WIT_FILE", format!("{textfree_dir}/{name}: 登记但不存在"));
+        }
+    }
+    for name in pages_files.keys() {
+        if !registered.pages.contains_key(name) {
+            outcome.err("E_WIT_UNREGISTERED", format!("{pages_dir}/{name}: 未登记"));
+        }
+    }
+    for name in registered.pages.keys() {
+        if !pages_files.contains_key(name) {
+            outcome.err("E_WIT_FILE", format!("{pages_dir}/{name}: 登记但不存在"));
+        }
+    }
+    insert_data(&mut outcome, "registry", json!(relpath));
+    insert_data(&mut outcome, "copies", json!(copies.len()));
+    insert_data(&mut outcome, "textfree_files", json!(textfree_files.len()));
+    insert_data(&mut outcome, "pages_files", json!(pages_files.len()));
+    insert_data(&mut outcome, "pages", json!(pages_total));
+    insert_data(&mut outcome, "statuses", json!(statuses));
+    let audit = textfree_audit.map(|path| audit_textfree(path, root, &registered, &mut outcome));
+    if let Some(audit) = audit {
+        insert_data(&mut outcome, "textfree_audit", audit);
+    }
+    Ok(outcome)
+}
+
+/// 两路径是否指向同一文件（规范化失败时退回字面比较）。
+fn same_path(left: &Path, right: &Path) -> bool {
+    match (fs::canonicalize(left), fs::canonicalize(right)) {
+        (Ok(left), Ok(right)) => left == right,
+        _ => left == right,
+    }
+}
+
+/// `check --textfree`：对已登记的剥离副本逐页重抽，仍出现非空文字即判残留。
+///
+/// 只判「抽得出非空文字」；`garbage` 页（解码失败、文本为空）无法证明无文字，记告警不判违例。
+fn audit_textfree(path: &Path, root: &Path, registered: &RegisteredFiles, outcome: &mut Outcome) -> Value {
+    let label = rel(root, path);
+    if !registered.textfree_paths.iter().any(|known| same_path(known, path)) {
+        outcome.err("E_WIT_UNREGISTERED", format!("{label}: 抽检对象未登记为剥离副本"));
+        return json!({"path": label, "registered": false, "audited": false});
+    }
+    let doc = match Document::load(path) {
+        Ok(doc) => doc,
+        Err(err) => {
+            outcome.err("E_WIT_PDF_LOAD", format!("{label}: 读取 PDF 失败：{err}"));
+            return json!({"path": label, "registered": true, "audited": false});
+        }
+    };
+    let pages = doc.get_pages();
+    let mut residual: Vec<(u32, usize)> = Vec::new();
+    let mut undecoded: Vec<u32> = Vec::new();
+    let mut residual_chars = 0usize;
+    for (scan_page, page_id) in &pages {
+        let record = extract_page(&doc, *page_id, *scan_page);
+        if !record.text.trim().is_empty() {
+            residual_chars += record.chars;
+            residual.push((*scan_page, record.chars));
+            if residual.len() >= 10 {
+                break;
+            }
+        } else if record.status == "garbage" {
+            undecoded.push(*scan_page);
+        }
+    }
+    if !residual.is_empty() {
+        let shown = residual
+            .iter()
+            .map(|(page, chars)| format!("第 {page} 页 {chars} 字符"))
+            .collect::<Vec<_>>()
+            .join("、");
+        let capped = if residual.len() >= 10 {
+            "（已达 10 页上限，其余未列）"
+        } else {
+            ""
+        };
+        outcome.err(
+            "E_WIT_RESIDUAL_TEXT",
+            format!("{label}: 剥离副本仍抽出非空文字：{shown}{capped}"),
+        );
+    }
+    if !undecoded.is_empty() {
+        let shown = undecoded
+            .iter()
+            .take(10)
+            .map(u32::to_string)
+            .collect::<Vec<_>>()
+            .join("、");
+        outcome.warn(
+            "W_WIT_TEXTFREE_UNDECODED",
+            format!("{label}: 页 {shown} 状态 garbage（不可解码），无法确认无文字"),
+        );
+    }
+    json!({
+        "path": label,
+        "registered": true,
+        "audited": true,
+        "pdf_pages": pages.len(),
+        "residual_pages": residual.len(),
+        "residual_chars": residual_chars,
+        "undecoded_pages": undecoded.len(),
+    })
+}
+
+// ---------------------------------------------------------------------------
+// 测试
+// ---------------------------------------------------------------------------
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use lopdf::Stream;
+    use lopdf::dictionary;
+
+    fn temp_dir(tag: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!("thorndike-witness-{tag}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    fn build_pdf(path: &Path, with_text: bool, with_form_text: bool) {
+        let mut doc = Document::new();
+        let pages_id = doc.new_object_id();
+        let font_id = doc.add_object(dictionary! {
+            "Type" => "Font",
+            "Subtype" => "Type1",
+            "BaseFont" => "Helvetica",
+            "Encoding" => "WinAnsiEncoding",
+        });
+        let image_id = doc.add_object(Stream::new(
+            dictionary! {
+                "Type" => "XObject",
+                "Subtype" => "Image",
+                "Width" => 2,
+                "Height" => 2,
+                "ColorSpace" => "DeviceGray",
+                "BitsPerComponent" => 8,
+            },
+            vec![0u8, 64, 128, 255],
+        ));
+        let form_id = if with_form_text {
+            let content =
+                b"q 1 0 0 1 10 10 cm 100 0 0 100 0 0 cm /Im1 Do Q BT /F1 12 Tf 20 20 Td (Form) Tj ET".to_vec();
+            Some(doc.add_object(Stream::new(
+                dictionary! {
+                    "Type" => "XObject",
+                    "Subtype" => "Form",
+                    "FormType" => 1,
+                    "BBox" => Object::Array(vec![Object::Integer(0), Object::Integer(0), Object::Integer(200), Object::Integer(200)]),
+                    "Resources" => dictionary! { "Font" => dictionary! { "F1" => font_id }, "XObject" => dictionary! { "Im1" => image_id } },
+                },
+                content,
+            )))
+        } else {
+            None
+        };
+        let mut xobjects = dictionary! { "Im1" => image_id };
+        if let Some(form_id) = form_id {
+            xobjects.set("Fm1", form_id);
+        }
+        let resources_id = doc.add_object(dictionary! {
+            "Font" => dictionary! { "F1" => font_id },
+            "XObject" => xobjects,
+        });
+        let content_text = if with_form_text {
+            "q 1 0 0 1 0 0 cm /Fm1 Do Q"
+        } else if with_text {
+            "BT /F1 12 Tf 72 720 Td (Hello witness) Tj ET q 100 0 0 100 10 10 cm /Im1 Do Q"
+        } else {
+            "q 100 0 0 100 10 10 cm /Im1 Do Q"
+        };
+        let content_id = doc.add_object(Stream::new(dictionary! {}, content_text.as_bytes().to_vec()));
+        let page_id = doc.add_object(dictionary! {
+            "Type" => "Page",
+            "Parent" => pages_id,
+            "MediaBox" => Object::Array(vec![Object::Integer(0), Object::Integer(0), Object::Integer(612), Object::Integer(792)]),
+            "CropBox" => Object::Array(vec![Object::Integer(10), Object::Integer(10), Object::Integer(600), Object::Integer(780)]),
+            "Contents" => content_id,
+            "Resources" => resources_id,
+        });
+        doc.objects.insert(
+            pages_id,
+            Object::Dictionary(dictionary! {
+                "Type" => "Pages",
+                "Kids" => Object::Array(vec![Object::Reference(page_id)]),
+                "Count" => 1,
+            }),
+        );
+        let catalog_id = doc.add_object(dictionary! {
+            "Type" => "Catalog",
+            "Pages" => pages_id,
+        });
+        doc.trailer.set("Root", catalog_id);
+        doc.save(path).unwrap();
+    }
+
+    /// 单页、Type0／Identity-H 字体但故意不带 ToUnicode CMap。
+    fn build_type0_no_cmap_pdf(path: &Path) {
+        let mut doc = Document::new();
+        let pages_id = doc.new_object_id();
+        let cid_font_id = doc.add_object(dictionary! {
+            "Type" => "Font",
+            "Subtype" => "CIDFontType2",
+            "BaseFont" => "FakeCID",
+            "CIDSystemInfo" => dictionary! {
+                "Registry" => Object::string_literal("Adobe"),
+                "Ordering" => Object::string_literal("Identity"),
+                "Supplement" => 0,
+            },
+        });
+        let font_id = doc.add_object(dictionary! {
+            "Type" => "Font",
+            "Subtype" => "Type0",
+            "BaseFont" => "FakeCID",
+            "Encoding" => "Identity-H",
+            "DescendantFonts" => Object::Array(vec![Object::Reference(cid_font_id)]),
+        });
+        let resources_id = doc.add_object(dictionary! {
+            "Font" => dictionary! { "F1" => font_id },
+        });
+        let content_id = doc.add_object(Stream::new(
+            dictionary! {},
+            b"BT /F1 12 Tf 72 720 Td <00410042> Tj ET".to_vec(),
+        ));
+        let page_id = doc.add_object(dictionary! {
+            "Type" => "Page",
+            "Parent" => pages_id,
+            "MediaBox" => Object::Array(vec![Object::Integer(0), Object::Integer(0), Object::Integer(612), Object::Integer(792)]),
+            "Contents" => content_id,
+            "Resources" => resources_id,
+        });
+        doc.objects.insert(
+            pages_id,
+            Object::Dictionary(dictionary! {
+                "Type" => "Pages",
+                "Kids" => Object::Array(vec![Object::Reference(page_id)]),
+                "Count" => 1,
+            }),
+        );
+        let catalog_id = doc.add_object(dictionary! {
+            "Type" => "Catalog",
+            "Pages" => pages_id,
+        });
+        doc.trailer.set("Root", catalog_id);
+        doc.save(path).unwrap();
+    }
+
+    #[test]
+    fn extract_marks_identity_font_without_cmap_as_garbage_not_guessed() {
+        let root = temp_dir("extract-nocmap");
+        let pdf = root.join("nocmap.pdf");
+        build_type0_no_cmap_pdf(&pdf);
+        let out = root.join("pages.jsonl");
+        let outcome = run(
+            &WitnessWhat::Extract {
+                pdf,
+                out: out.clone(),
+                pages: Some("1".to_string()),
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(outcome.is_ok());
+        assert_eq!(outcome.data["statuses"]["garbage"], 1);
+        let value: Value = serde_json::from_str(fs::read_to_string(&out).unwrap().trim()).unwrap();
+        assert_eq!(value["status"], "garbage");
+        assert_eq!(value["text"], "");
+        assert!(value["notes"].as_str().unwrap().contains("CMap"), "{}", value["notes"]);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    fn read_page_content(path: &Path) -> Vec<u8> {
+        let doc = Document::load(path).unwrap();
+        let pages = doc.get_pages();
+        let page_id = *pages.get(&1).unwrap();
+        doc.get_page_content(page_id)
+    }
+
+    /// 单页、`/Contents` 为两个流的数组：文字在一个流，图像在另一个流。
+    fn build_multi_stream_pdf(path: &Path) {
+        let mut doc = Document::new();
+        let pages_id = doc.new_object_id();
+        let font_id = doc.add_object(dictionary! {
+            "Type" => "Font",
+            "Subtype" => "Type1",
+            "BaseFont" => "Helvetica",
+            "Encoding" => "WinAnsiEncoding",
+        });
+        let image_id = doc.add_object(Stream::new(
+            dictionary! {
+                "Type" => "XObject",
+                "Subtype" => "Image",
+                "Width" => 2,
+                "Height" => 2,
+                "ColorSpace" => "DeviceGray",
+                "BitsPerComponent" => 8,
+            },
+            vec![0u8, 64, 128, 255],
+        ));
+        let resources_id = doc.add_object(dictionary! {
+            "Font" => dictionary! { "F1" => font_id },
+            "XObject" => dictionary! { "Im1" => image_id },
+        });
+        let text_id = doc.add_object(Stream::new(
+            dictionary! {},
+            b"BT /F1 12 Tf 72 720 Td (Secret text) Tj ET".to_vec(),
+        ));
+        let image_content_id = doc.add_object(Stream::new(
+            dictionary! {},
+            b"q 100 0 0 100 10 10 cm /Im1 Do Q".to_vec(),
+        ));
+        let page_id = doc.add_object(dictionary! {
+            "Type" => "Page",
+            "Parent" => pages_id,
+            "MediaBox" => Object::Array(vec![Object::Integer(0), Object::Integer(0), Object::Integer(612), Object::Integer(792)]),
+            "CropBox" => Object::Array(vec![Object::Integer(10), Object::Integer(10), Object::Integer(600), Object::Integer(780)]),
+            "Contents" => Object::Array(vec![Object::Reference(text_id), Object::Reference(image_content_id)]),
+            "Resources" => resources_id,
+        });
+        doc.objects.insert(
+            pages_id,
+            Object::Dictionary(dictionary! {
+                "Type" => "Pages",
+                "Kids" => Object::Array(vec![Object::Reference(page_id)]),
+                "Count" => 1,
+            }),
+        );
+        let catalog_id = doc.add_object(dictionary! {
+            "Type" => "Catalog",
+            "Pages" => pages_id,
+        });
+        doc.trailer.set("Root", catalog_id);
+        doc.save(path).unwrap();
+    }
+
+    #[test]
+    fn strip_prunes_orphaned_text_stream_without_breaking_other_content() {
+        let root = temp_dir("strip-multi");
+        let pdf = root.join("scan.pdf");
+        build_multi_stream_pdf(&pdf);
+        let out = root.join("textfree.pdf");
+        let outcome = run(
+            &WitnessWhat::Strip {
+                pdf: pdf.clone(),
+                out: out.clone(),
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(outcome.is_ok(), "{:?}", outcome.errors);
+        assert_eq!(outcome.data["pdf_pages"], 1);
+        assert_eq!(outcome.data["boxes_preserved"], true);
+        assert_eq!(outcome.data["images"], 1);
+        assert!(outcome.data["objects_pruned"].as_u64().unwrap() >= 1);
+        // 旧文字流被剪除：输出中任何可解压流都不再含 Tj。
+        let doc = Document::load(&out).unwrap();
+        for object in doc.objects.values() {
+            if let Ok(stream) = object.as_stream()
+                && let Ok(data) = stream.decompressed_content()
+            {
+                assert!(!data.windows(2).any(|window| window == b"Tj"), "残留文字流：{data:?}");
+            }
+        }
+        // 另一条流（图像绘制）仍在，且页数、页框、图像保持。
+        let content = read_page_content(&out);
+        assert!(content.windows(2).any(|window| window == b"Do"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn extract_reports_text_and_absence_of_text_layer() {
+        let root = temp_dir("extract");
+        let pdf = root.join("scan.pdf");
+        build_pdf(&pdf, true, false);
+        let out = root.join("pages.jsonl");
+        let outcome = run(
+            &WitnessWhat::Extract {
+                pdf: pdf.clone(),
+                out: out.clone(),
+                pages: Some("1".to_string()),
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(outcome.is_ok());
+        assert_eq!(outcome.data["pages"], 1);
+        let line = fs::read_to_string(&out).unwrap();
+        let value: Value = serde_json::from_str(line.trim()).unwrap();
+        assert_eq!(value["scan_page"], 1);
+        assert_eq!(value["status"], "ok");
+        assert!(value["text"].as_str().unwrap().contains("Hello witness"));
+        assert_eq!(value["chars"], value["text"].as_str().unwrap().chars().count());
+        assert_eq!(value["lines"], 1);
+
+        let blank = root.join("blank.pdf");
+        build_pdf(&blank, false, false);
+        let out_blank = root.join("blank.jsonl");
+        let outcome = run(
+            &WitnessWhat::Extract {
+                pdf: blank,
+                out: out_blank.clone(),
+                pages: Some("1".to_string()),
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(outcome.is_ok());
+        let value: Value = serde_json::from_str(fs::read_to_string(&out_blank).unwrap().trim()).unwrap();
+        assert_eq!(value["status"], "empty");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn strip_preserves_pages_boxes_and_images_and_removes_text_ops() {
+        let root = temp_dir("strip");
+        let pdf = root.join("scan.pdf");
+        build_pdf(&pdf, true, false);
+        let out = root.join("textfree.pdf");
+        let outcome = run(
+            &WitnessWhat::Strip {
+                pdf: pdf.clone(),
+                out: out.clone(),
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(outcome.is_ok(), "{:?}", outcome.errors);
+        assert_eq!(outcome.data["pdf_pages"], 1);
+        assert_eq!(outcome.data["boxes_preserved"], true);
+        assert_eq!(outcome.data["images"], 1);
+        let original = read_page_content(&pdf);
+        let stripped = read_page_content(&out);
+        assert!(original.windows(2).any(|window| window == b"Tj"));
+        assert!(!stripped.windows(2).any(|window| window == b"Tj"));
+        assert!(!stripped.windows(2).any(|window| window == b"TJ"));
+        let doc = Document::load(&out).unwrap();
+        let pages = doc.get_pages();
+        let page_id = *pages.get(&1).unwrap();
+        let images = doc.get_page_images(page_id).unwrap();
+        assert_eq!(images.len(), 1);
+        assert_eq!(images[0].width, 2);
+        assert_eq!(images[0].height, 2);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn strip_recurses_into_form_xobjects() {
+        let root = temp_dir("strip-form");
+        let pdf = root.join("scan.pdf");
+        build_pdf(&pdf, false, true);
+        let out = root.join("textfree.pdf");
+        let outcome = run(
+            &WitnessWhat::Strip {
+                pdf: pdf.clone(),
+                out: out.clone(),
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(outcome.is_ok(), "{:?}", outcome.errors);
+        assert!(outcome.data["text_ops_removed"].as_u64().unwrap() >= 1);
+        let doc = Document::load(&out).unwrap();
+        let pages = doc.get_pages();
+        let page_id = *pages.get(&1).unwrap();
+        let resources = page_resources(&doc, page_id).unwrap();
+        let xobjects = dict_entry(&doc, resources, b"XObject").unwrap();
+        let form_id = xobjects.get(b"Fm1").unwrap().as_reference().unwrap();
+        let form = doc.get_object(form_id).unwrap().as_stream().unwrap();
+        let form_content = form.decompressed_content().unwrap();
+        assert!(!form_content.windows(2).any(|window| window == b"Tj"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn project_is_deterministic_and_dehyphenates_across_pages() {
+        let root = temp_dir("project");
+        let pages = root.join("pages.jsonl");
+        let mut content = String::new();
+        for (page, text, status) in [
+            (1u32, "experi-\nmental magic continues", "ok"),
+            (2, "on the next page.", "ok"),
+            (3, "fresh paragraph", "ok"),
+            (4, "", "empty"),
+        ] {
+            content.push_str(
+                &json!({
+                    "scan_page": page,
+                    "chars": text.chars().count(),
+                    "lines": if text.is_empty() { 0 } else { text.lines().count() },
+                    "text": text,
+                    "raw_sha256": sha256_text(text),
+                    "nfc_sha256": sha256_text(text),
+                    "status": status,
+                    "notes": "",
+                })
+                .to_string(),
+            );
+            content.push('\n');
+        }
+        fs::write(&pages, content).unwrap();
+        let out1 = root.join("flow1.jsonl");
+        let out2 = root.join("flow2.jsonl");
+        let outcome = run(
+            &WitnessWhat::Project {
+                pages: pages.clone(),
+                out: out1.clone(),
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(outcome.is_ok());
+        run(
+            &WitnessWhat::Project {
+                pages,
+                out: out2.clone(),
+            },
+            &root,
+        )
+        .unwrap();
+        let first = fs::read_to_string(&out1).unwrap();
+        let second = fs::read_to_string(&out2).unwrap();
+        assert_eq!(first, second, "project 必须幂等");
+        let value: Value = serde_json::from_str(first.lines().next().unwrap()).unwrap();
+        assert_eq!(value["from_scan_page"], 1);
+        assert_eq!(value["to_scan_page"], 2, "跨页段落合并");
+        assert_eq!(value["text"], "experimental magic continues on the next page.");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn project_rejects_non_contiguous_scan_pages() {
+        let root = temp_dir("project-gap");
+        let pages = root.join("pages.jsonl");
+        let mut content = String::new();
+        for (page, text) in [
+            (1u32, "first page ends"),
+            (2, "second page ends"),
+            (4, "fourth page after a gap"),
+        ] {
+            content.push_str(
+                &json!({
+                    "scan_page": page,
+                    "chars": text.chars().count(),
+                    "lines": 1,
+                    "text": text,
+                    "raw_sha256": sha256_text(text),
+                    "nfc_sha256": sha256_text(text),
+                    "status": "ok",
+                    "notes": "",
+                })
+                .to_string(),
+            );
+            content.push('\n');
+        }
+        fs::write(&pages, content).unwrap();
+        let out = root.join("flow.jsonl");
+        let outcome = run(
+            &WitnessWhat::Project {
+                pages,
+                out: out.clone(),
+            },
+            &root,
+        )
+        .unwrap();
+        assert_eq!(outcome.exit_code(), 1);
+        assert!(
+            outcome.errors.iter().any(|finding| finding.code == "E_WIT_PAGE_SEQ"),
+            "{:?}",
+            outcome.errors
+        );
+        assert_eq!(outcome.data["written"], false);
+        assert!(!out.exists(), "页序不连续时不得产出投影");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn page_spec_parses_ranges_and_rejects_bad_ones() {
+        assert_eq!(parse_page_spec(None, 3).unwrap(), vec![1, 2, 3]);
+        assert_eq!(parse_page_spec(Some("2-3"), 3).unwrap(), vec![2, 3]);
+        assert_eq!(parse_page_spec(Some("1,3"), 3).unwrap(), vec![1, 3]);
+        assert!(parse_page_spec(Some("0-2"), 3).is_err());
+        assert!(parse_page_spec(Some("3-1"), 3).is_err());
+        assert!(parse_page_spec(Some("1-1,1"), 3).is_err());
+        assert!(parse_page_spec(Some("4"), 3).is_err());
+    }
+
+    fn write_registry(root: &Path, source: &Path, textfree: &Path, pages: &Path, records: u64) -> PathBuf {
+        let (source_sha, _) = sha256_file(source).unwrap();
+        let (textfree_sha, _) = sha256_file(textfree).unwrap();
+        let value = json!({
+            "schema": REGISTRY_SCHEMA,
+            "textfree_dir": "textfree",
+            "pages_dir": "pages",
+            "copies": [{
+                "copy_id": "unit_test",
+                "volume": 1,
+                "scope": "full",
+                "source": {"path": source.strip_prefix(root).unwrap().to_string_lossy().to_string(), "sha256": source_sha, "pdf_pages": 1},
+                "textfree": {"path": textfree.strip_prefix(root).unwrap().to_string_lossy().to_string(), "sha256": textfree_sha, "pdf_pages": 1},
+                "pages": {"path": pages.strip_prefix(root).unwrap().to_string_lossy().to_string(), "records": records, "from_scan_page": 1, "to_scan_page": 1},
+                "text_layer": "yes",
+                "producer": "unit-test",
+                "tool": "thorndike witness",
+            }],
+        });
+        let path = root.join("registry.json");
+        fs::write(&path, serde_json::to_string_pretty(&value).unwrap()).unwrap();
+        path
+    }
+
+    fn write_pages_jsonl(path: &Path, text: &str) {
+        let value = json!({
+            "scan_page": 1,
+            "chars": text.chars().count(),
+            "lines": if text.is_empty() { 0 } else { text.lines().count() },
+            "text": text,
+            "raw_sha256": sha256_text(text),
+            "nfc_sha256": sha256_text(text),
+            "status": "ok",
+            "notes": "",
+        });
+        fs::write(path, format!("{value}\n")).unwrap();
+    }
+
+    #[test]
+    fn check_accepts_registry_and_rejects_broken_ones() {
+        let root = temp_dir("check");
+        fs::create_dir_all(root.join("textfree")).unwrap();
+        fs::create_dir_all(root.join("pages")).unwrap();
+        let source = root.join("source.pdf");
+        build_pdf(&source, true, false);
+        let textfree = root.join("textfree/copy.pdf");
+        run(
+            &WitnessWhat::Strip {
+                pdf: source.clone(),
+                out: textfree.clone(),
+            },
+            &root,
+        )
+        .unwrap();
+        let pages = root.join("pages/copy.jsonl");
+        write_pages_jsonl(&pages, "Hello witness");
+        let registry = write_registry(&root, &source, &textfree, &pages, 1);
+        let ok = run(
+            &WitnessWhat::Check {
+                registry: registry.clone(),
+                textfree: None,
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(ok.is_ok(), "{:?}", ok.errors);
+        assert_eq!(ok.data["copies"], 1);
+        assert_eq!(ok.data["pages"], 1);
+
+        write_pages_jsonl(&pages, "Hello\u{7} witness");
+        let bad_control = run(
+            &WitnessWhat::Check {
+                registry: registry.clone(),
+                textfree: None,
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(bad_control.errors.iter().any(|finding| finding.code == "E_WIT_CONTROL"));
+
+        write_pages_jsonl(&pages, "Hello \u{E000} witness");
+        let bad_pua = run(
+            &WitnessWhat::Check {
+                registry: registry.clone(),
+                textfree: None,
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(bad_pua.errors.iter().any(|finding| finding.code == "E_WIT_PUA"));
+
+        write_pages_jsonl(&pages, "Hello witness");
+        fs::write(root.join("textfree/extra.pdf"), b"not a pdf").unwrap();
+        let extra = run(
+            &WitnessWhat::Check {
+                registry: registry.clone(),
+                textfree: None,
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(extra.errors.iter().any(|finding| finding.code == "E_WIT_UNREGISTERED"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn check_reports_page_gaps_and_sha_mismatch() {
+        let root = temp_dir("check-gaps");
+        fs::create_dir_all(root.join("textfree")).unwrap();
+        fs::create_dir_all(root.join("pages")).unwrap();
+        let source = root.join("source.pdf");
+        build_pdf(&source, true, false);
+        let textfree = root.join("textfree/copy.pdf");
+        run(
+            &WitnessWhat::Strip {
+                pdf: source.clone(),
+                out: textfree.clone(),
+            },
+            &root,
+        )
+        .unwrap();
+        let pages = root.join("pages/copy.jsonl");
+        write_pages_jsonl(&pages, "Hello witness");
+        let registry = write_registry(&root, &source, &textfree, &pages, 2);
+        let outcome = run(
+            &WitnessWhat::Check {
+                registry,
+                textfree: None,
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(
+            outcome
+                .errors
+                .iter()
+                .any(|finding| finding.code == "E_WIT_PAGE_SEQ" || finding.code == "E_WIT_PAGES_COUNT"),
+            "{:?}",
+            outcome.errors
+        );
+        let mut bad = fs::read(&textfree).unwrap();
+        bad.extend_from_slice(b"\n%tamper");
+        fs::write(&textfree, bad).unwrap();
+        let registry = root.join("registry.json");
+        let outcome = run(
+            &WitnessWhat::Check {
+                registry,
+                textfree: None,
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(
+            outcome.errors.iter().any(|finding| finding.code == "E_WIT_SHA"),
+            "{:?}",
+            outcome.errors
+        );
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn check_rejects_non_nfc_and_bad_hashes() {
+        let root = temp_dir("check-nfc");
+        fs::create_dir_all(root.join("textfree")).unwrap();
+        fs::create_dir_all(root.join("pages")).unwrap();
+        let source = root.join("source.pdf");
+        build_pdf(&source, true, false);
+        let textfree = root.join("textfree/copy.pdf");
+        run(
+            &WitnessWhat::Strip {
+                pdf: source.clone(),
+                out: textfree.clone(),
+            },
+            &root,
+        )
+        .unwrap();
+        let pages = root.join("pages/copy.jsonl");
+        let decomposed = "Cafe\u{301}";
+        let value = json!({
+            "scan_page": 1,
+            "chars": decomposed.chars().count(),
+            "lines": 1,
+            "text": decomposed,
+            "raw_sha256": sha256_text(decomposed),
+            "nfc_sha256": sha256_text(decomposed),
+            "status": "ok",
+            "notes": "",
+        });
+        fs::write(&pages, format!("{value}\n")).unwrap();
+        let registry = write_registry(&root, &source, &textfree, &pages, 1);
+        let outcome = run(
+            &WitnessWhat::Check {
+                registry,
+                textfree: None,
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(
+            outcome.errors.iter().any(|finding| finding.code == "E_WIT_NFC"),
+            "{:?}",
+            outcome.errors
+        );
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn check_textfree_audit_flags_residual_text_and_accepts_stripped_copy() {
+        let root = temp_dir("check-textfree");
+        fs::create_dir_all(root.join("textfree")).unwrap();
+        fs::create_dir_all(root.join("pages")).unwrap();
+        let source = root.join("source.pdf");
+        build_pdf(&source, true, false);
+        let pages = root.join("pages/copy.jsonl");
+        write_pages_jsonl(&pages, "Hello witness");
+
+        let stripped = root.join("textfree/copy.pdf");
+        run(
+            &WitnessWhat::Strip {
+                pdf: source.clone(),
+                out: stripped.clone(),
+            },
+            &root,
+        )
+        .unwrap();
+        let registry = write_registry(&root, &source, &stripped, &pages, 1);
+        let clean = run(
+            &WitnessWhat::Check {
+                registry: registry.clone(),
+                textfree: Some(stripped),
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(clean.is_ok(), "{:?}", clean.errors);
+        assert_eq!(clean.data["textfree_audit"]["audited"], true);
+        assert_eq!(clean.data["textfree_audit"]["residual_pages"], 0);
+
+        // 负控：含文字的副本登记为剥离副本，抽检须报残留。
+        let with_text = root.join("textfree/with_text.pdf");
+        fs::copy(&source, &with_text).unwrap();
+        let registry = write_registry(&root, &source, &with_text, &pages, 1);
+        let dirty = run(
+            &WitnessWhat::Check {
+                registry,
+                textfree: Some(with_text),
+            },
+            &root,
+        )
+        .unwrap();
+        assert_eq!(dirty.exit_code(), 1);
+        assert!(
+            dirty.errors.iter().any(|finding| finding.code == "E_WIT_RESIDUAL_TEXT"),
+            "{:?}",
+            dirty.errors
+        );
+        assert_eq!(dirty.data["textfree_audit"]["residual_pages"], 1);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn check_textfree_audit_rejects_unregistered_and_missing_copies() {
+        let root = temp_dir("check-textfree-bad");
+        fs::create_dir_all(root.join("textfree")).unwrap();
+        fs::create_dir_all(root.join("pages")).unwrap();
+        let source = root.join("source.pdf");
+        build_pdf(&source, true, false);
+        let textfree = root.join("textfree/copy.pdf");
+        run(
+            &WitnessWhat::Strip {
+                pdf: source.clone(),
+                out: textfree.clone(),
+            },
+            &root,
+        )
+        .unwrap();
+        let pages = root.join("pages/copy.jsonl");
+        write_pages_jsonl(&pages, "Hello witness");
+        let registry = write_registry(&root, &source, &textfree, &pages, 1);
+        let plain = run(
+            &WitnessWhat::Check {
+                registry: registry.clone(),
+                textfree: None,
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(plain.is_ok(), "{:?}", plain.errors);
+
+        // 未登记的 PDF（放在 textfree_dir 之外，避开目录互查）不得作为抽检对象。
+        let stray = root.join("stray.pdf");
+        fs::copy(&textfree, &stray).unwrap();
+        let unregistered = run(
+            &WitnessWhat::Check {
+                registry: registry.clone(),
+                textfree: Some(stray),
+            },
+            &root,
+        )
+        .unwrap();
+        assert_eq!(unregistered.exit_code(), 1);
+        assert!(
+            unregistered
+                .errors
+                .iter()
+                .any(|finding| finding.code == "E_WIT_UNREGISTERED"),
+            "{:?}",
+            unregistered.errors
+        );
+        assert_eq!(unregistered.data["textfree_audit"]["audited"], false);
+
+        let missing = run(
+            &WitnessWhat::Check {
+                registry,
+                textfree: Some(root.join("nope.pdf")),
+            },
+            &root,
+        )
+        .unwrap_err();
+        assert_eq!(missing.exit_code(), 2);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn cli_registers_witness_subcommands() {
+        use clap::Parser;
+        let cli = crate::cli::Cli::try_parse_from([
+            "thorndike",
+            "witness",
+            "extract",
+            "a.pdf",
+            "--out",
+            "b.jsonl",
+            "--pages",
+            "1-2",
+        ])
+        .unwrap();
+        assert!(matches!(cli.command, crate::cli::Command::Witness { .. }));
+
+        let cli = crate::cli::Cli::try_parse_from([
+            "thorndike",
+            "witness",
+            "check",
+            "registry.json",
+            "--textfree",
+            "textfree/copy.pdf",
+        ])
+        .unwrap();
+        match cli.command {
+            crate::cli::Command::Witness {
+                what: WitnessWhat::Check { textfree, .. },
+            } => assert_eq!(textfree, Some(PathBuf::from("textfree/copy.pdf"))),
+            _ => panic!("witness check 未注册"),
+        }
+    }
+}

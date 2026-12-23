@@ -1,0 +1,15 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pages": 12,
+    "records": 0,
+    "out": "specs/001-critical-en-base-text/results/001-k1-tool/flow/vol6_arlima_run1.jsonl",
+    "written": true,
+    "bytes": 0
+  }
+}

@@ -6,6 +6,7 @@
 //!   页码脚注配对与原文转写/版式台账检查。
 //! * [`outcome`]：统一的结果、发现与 JSON 信封模型。
 //! * [`cli`]：`clap` 命令面与文本渲染；二进制入口仅作薄壳。
+//! * [`witness`]：PDF 文本层的抽取、剥离、流式投影与登记校验（001-K1）。
 //!
 //! 约束：crate 级 `#![forbid(unsafe_code)]`；检查器只读，不写入仓库。
 
@@ -21,6 +22,7 @@ pub mod rounds;
 pub mod tei;
 pub mod termbase;
 pub mod util;
+pub mod witness;
 
 use std::path::Path;
 

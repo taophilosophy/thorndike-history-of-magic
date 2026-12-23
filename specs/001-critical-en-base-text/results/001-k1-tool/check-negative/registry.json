@@ -1,0 +1,31 @@
+{
+  "schema": "thorndike-textlayer-registry/v1",
+  "textfree_dir": "specs/001-critical-en-base-text/results/001-k1-tool/check-negative/textfree",
+  "pages_dir": "specs/001-critical-en-base-text/results/001-k1-tool/check-negative/pages",
+  "copies": [
+    {
+      "copy_id": "negative_probe",
+      "volume": 1,
+      "scope": "sample",
+      "source": {
+        "path": "specs/001-critical-en-base-text/results/001-k1-tool/check-negative/source.pdf",
+        "sha256": "6bb04f52dba18ed0dc1327363ba980eb581f65f0edcdf3f7afefe75ccd7f141f",
+        "pdf_pages": 3
+      },
+      "textfree": {
+        "path": "specs/001-critical-en-base-text/results/001-k1-tool/check-negative/textfree/copy.pdf",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "pdf_pages": 3
+      },
+      "pages": {
+        "path": "specs/001-critical-en-base-text/results/001-k1-tool/check-negative/pages/copy.jsonl",
+        "records": 4,
+        "from_scan_page": 1,
+        "to_scan_page": 4
+      },
+      "text_layer": "no",
+      "producer": "pymupdf",
+      "tool": "negative control"
+    }
+  ]
+}

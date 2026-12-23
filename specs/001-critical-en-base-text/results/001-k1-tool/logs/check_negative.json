@@ -1,0 +1,39 @@
+{
+  "tool": "thorndike",
+  "ok": false,
+  "exit_code": 1,
+  "failure": null,
+  "warnings": [],
+  "errors": [
+    {
+      "level": "error",
+      "code": "E_WIT_SHA",
+      "message": "specs/001-critical-en-base-text/results/001-k1-tool/check-negative/registry.json#0: textfree.sha256 与实测不符"
+    },
+    {
+      "level": "error",
+      "code": "E_WIT_PAGE_SEQ",
+      "message": "specs/001-critical-en-base-text/results/001-k1-tool/check-negative/registry.json#0: 页范围上界 4 超出 PDF 页数 3"
+    },
+    {
+      "level": "error",
+      "code": "E_WIT_PAGE_SEQ",
+      "message": "specs/001-critical-en-base-text/results/001-k1-tool/check-negative/pages/copy.jsonl: 页序不连续：期望 3，实际 4"
+    },
+    {
+      "level": "error",
+      "code": "E_WIT_PAGES_COUNT",
+      "message": "specs/001-critical-en-base-text/results/001-k1-tool/check-negative/pages/copy.jsonl: 记录数 3 与登记 4 不符"
+    }
+  ],
+  "data": {
+    "registry": "specs/001-critical-en-base-text/results/001-k1-tool/check-negative/registry.json",
+    "copies": 1,
+    "textfree_files": 1,
+    "pages_files": 1,
+    "pages": 3,
+    "statuses": {
+      "empty": 3
+    }
+  }
+}

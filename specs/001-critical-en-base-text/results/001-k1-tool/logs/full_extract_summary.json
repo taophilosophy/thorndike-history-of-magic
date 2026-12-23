@@ -1,0 +1,31 @@
+{
+  "vol1_source": {
+    "pages": 886,
+    "statuses": {
+      "empty": 146,
+      "ok": 740
+    },
+    "chars_total": 1655089
+  },
+  "vol1_textfree": {
+    "pages": 886,
+    "statuses": {
+      "empty": 886
+    },
+    "chars_total": 0
+  },
+  "vol6_source": {
+    "pages": 796,
+    "statuses": {
+      "empty": 796
+    },
+    "chars_total": 0
+  },
+  "vol6_textfree": {
+    "pages": 796,
+    "statuses": {
+      "empty": 796
+    },
+    "chars_total": 0
+  }
+}

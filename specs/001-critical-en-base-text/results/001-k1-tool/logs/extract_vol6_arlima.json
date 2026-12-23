@@ -1,0 +1,19 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/vol6_arlima.pdf",
+    "out": "specs/001-critical-en-base-text/results/001-k1-tool/pages/vol6_arlima.jsonl",
+    "pdf_pages": 796,
+    "pages": 12,
+    "statuses": {
+      "empty": 12
+    },
+    "written": true,
+    "bytes": 3279
+  }
+}

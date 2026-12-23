@@ -67,6 +67,12 @@ pub enum Command {
         #[command(subcommand)]
         what: crate::fb2::Fb2What,
     },
+    /// PDF 文本层见证本的抽取、剥离、投影与登记校验（001-K1）
+    Witness {
+        /// 要执行的子命令
+        #[command(subcommand)]
+        what: crate::witness::WitnessWhat,
+    },
 }
 
 /// `termbase` 子命令。
@@ -198,6 +204,7 @@ pub fn execute(cli: &Cli) -> CliOutput {
         Command::Rounds { what } => crate::rounds::run(what, &cli.root),
         Command::Errata { what } => crate::errata::run(what, &cli.root),
         Command::Fb2 { what } => crate::fb2::run(what, &cli.root),
+        Command::Witness { what } => crate::witness::run(what, &cli.root),
     };
     match result {
         Ok(outcome) => {
