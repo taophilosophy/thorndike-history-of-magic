@@ -33,7 +33,7 @@
         "sha256_verified": true,
         "page_count_verified": true,
         "status": "pending-ex04",
-        "notes": "版权页（扫描页 7）：PRINTED IN THE UNITED STATES OF AMERICA / COPYRIGHT, 1923, BY THE MACMILLAN COMPANY / Set up and printed. Published January, 1923 / Press of J. J. Little & Ives. 完整：扫描页 47＝印刷页 1（章题/提要页），48＝印刷页 2，57＝印刷页 11，881＝印刷页 835，页序偏移恒定 46。2026-12-21 替换：原选 DLI `2015.42956`（vol1_1923_dli.pdf）经复核缺印刷页 1（扫描页 42 仅为半书名页，43 已是印刷页 2），已删除并改以本 UMich 本为底本。"
+        "notes": "版权页（扫描页 7）：PRINTED IN THE UNITED STATES OF AMERICA / COPYRIGHT, 1923, BY THE MACMILLAN COMPANY / Set up and printed. Published January, 1923 / Press of J. J. Little & Ives. 完整：扫描页 47＝印刷页 1（章题/提要页），48＝印刷页 2，57＝印刷页 11，881＝印刷页 835，页序偏移恒定 46。2026-12-21 替换：原选 DLI `2015.42956`（vol1_1923_dli.pdf）经复核缺印刷页 1（扫描页 42 仅为半书名页，43 已是印刷页 2），已删除并改以本 UMich 本为底本。 2026-12-23 文本层探测：本文件为本地重包件（producer PDFKit，CreationDate 2026-12-19T17:56:50Z），sha256 记的是派生字节而非上游原始下载字节；上游复现须回原始件，本条为如实登记，不改哈希。"
       }
     },
     {
@@ -86,7 +86,7 @@
         "sha256_verified": true,
         "page_count_verified": true,
         "status": "pending-ex04",
-        "notes": "版权页（扫描页 10）：COPYRIGHT 1934 / COLUMBIA UNIVERSITY PRESS / PUBLISHED 1934 / PRINTED IN THE UNITED STATES OF AMERICA / GEORGE BANTA PUBLISHING COMPANY, MENASHA, WISCONSIN（无后印记录，初版初印）。2026-12-21 替换原 1960 第三印底本（原 vol3_ignca_38120.pdf 移入 alt/vol3/vol3_1960_ignca38120.pdf）。"
+        "notes": "版权页（扫描页 10）：COPYRIGHT 1934 / COLUMBIA UNIVERSITY PRESS / PUBLISHED 1934 / PRINTED IN THE UNITED STATES OF AMERICA / GEORGE BANTA PUBLISHING COMPANY, MENASHA, WISCONSIN（无后印记录，初版初印）。2026-12-21 替换原 1960 第三印底本（原 vol3_ignca_38120.pdf 移入 alt/vol3/vol3_1960_ignca38120.pdf）。 2026-12-23 文本层探测：本文件为本地重包件（producer PDFKit，CreationDate 2026-12-19T14:40:26Z），sha256 记的是派生字节而非上游原始下载字节；上游复现须回原始件，本条为如实登记，不改哈希。"
       }
     },
     {
@@ -144,7 +144,7 @@
         "sha256_verified": true,
         "page_count_verified": true,
         "status": "pending-ex04",
-        "notes": "版权页（扫描页 10）：COPYRIGHT 1941 BY COLUMBIA UNIVERSITY PRESS, NEW YORK（无后印记录，初版初印）。2026-12-21 替换原 1959 第三印底本（原 vol5_dli.pdf 移入 alt/vol5/vol5_1959_dli.pdf）。"
+        "notes": "版权页（扫描页 10）：COPYRIGHT 1941 BY COLUMBIA UNIVERSITY PRESS, NEW YORK（无后印记录，初版初印）。2026-12-21 替换原 1959 第三印底本（原 vol5_dli.pdf 移入 alt/vol5/vol5_1959_dli.pdf）。 2026-12-23 文本层探测：本文件为本地重包件（producer PDFKit，CreationDate 2026-12-18T20:55:04Z），sha256 记的是派生字节而非上游原始下载字节；上游复现须回原始件，本条为如实登记，不改哈希。"
       }
     },
     {
@@ -197,7 +197,7 @@
         "sha256_verified": true,
         "page_count_verified": true,
         "status": "pending-ex04",
-        "notes": "版权页（扫描页 10）：PUBLISHED 1958, COLUMBIA UNIVERSITY PRESS, NEW YORK（无后印记录，初版初印）。2026-12-21 替换原低清底本（原 vol7_ignca_38124.pdf 移入 alt/vol7/vol7_1958_ignca38124.pdf）。"
+        "notes": "版权页（扫描页 10）：PUBLISHED 1958, COLUMBIA UNIVERSITY PRESS, NEW YORK（无后印记录，初版初印）。2026-12-21 替换原低清底本（原 vol7_ignca_38124.pdf 移入 alt/vol7/vol7_1958_ignca38124.pdf）。 2026-12-23 文本层探测：本文件为本地重包件（producer PDFKit，CreationDate 2026-12-18T21:18:42Z），sha256 记的是派生字节而非上游原始下载字节；上游复现须回原始件，本条为如实登记，不改哈希。"
       }
     },
     {
@@ -223,7 +223,7 @@
         "sha256_verified": true,
         "page_count_verified": true,
         "status": "pending-ex04",
-        "notes": "版权页（扫描页 8）：PUBLISHED 1958, COLUMBIA UNIVERSITY PRESS, NEW YORK（无后印记录，初版初印）。2026-12-21 替换原低清底本（原 vol8_ignca_38125.pdf 移入 alt/vol8/vol8_1958_ignca38125.pdf）。"
+        "notes": "版权页（扫描页 8）：PUBLISHED 1958, COLUMBIA UNIVERSITY PRESS, NEW YORK（无后印记录，初版初印）。2026-12-21 替换原低清底本（原 vol8_ignca_38125.pdf 移入 alt/vol8/vol8_1958_ignca38125.pdf）。 2026-12-23 文本层探测：本文件为本地重包件（producer PDFKit，CreationDate 2026-12-19T17:56:53Z），sha256 记的是派生字节而非上游原始下载字节；上游复现须回原始件，本条为如实登记，不改哈希。"
       }
     }
   ],
