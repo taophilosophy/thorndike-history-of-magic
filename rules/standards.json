@@ -1,7 +1,7 @@
 {
  "schema": "sep-cn-standards/2",
- "book_project_note": "继承自 SEP-CN（ADR-0127；ADR-0131 三次再基线、ADR-0133 联网复核 2026-12-19；ADR-0137 2026-12-20 补登 001 参照标准 C93–C100 并同步 README 表）；标准登记与版本钉适用本书，落点中的 SEP-CN 工具名按 rules/00-book-project.md 适配表读作 thorndike／待建或豁免。",
- "date": "2026-12-20",
+ "book_project_note": "继承自 SEP-CN（ADR-0127；ADR-0131 三次再基线、ADR-0133 联网复核 2026-12-19；ADR-0137 2026-12-20 补登 001 参照标准 C93–C100 并同步 README 表；ADR-0143 2026-12-21 补登 ALTO 4.4、BCP 47、UAX #9／#29、ISO/IEC 21778 为 C101–C105，并更新 C100 为 ISO 639:2023）；标准登记与版本钉适用本书，落点中的 SEP-CN 工具名按 rules/00-book-project.md 适配表读作 thorndike／待建或豁免。",
+ "date": "2026-12-21",
  "note": "双层登记：cited＝引用事实（标准号/版本状态/落点/来源/检索日）；adopted＝采纳三元组（承接规则与工具）；deviations＝合法偏离；not_adopted＝明确不采纳。README 标准表由 sep check standards-table --write 从 cited 生成（标记区间）。V5 校验 rules 正文引用可解析。2026-12-03 起增‘软件工程’‘供应链安全’两类，当前映射 cited 层（候选），adopted 待 T070 条款落地。",
  "categories": {
   "翻译质量": [
@@ -1348,16 +1348,87 @@
   },
   {
    "id": "C100",
-   "std": "ISO 639 系列",
+   "std": "ISO 639:2023（含 ISO 639-3 代码）",
    "std_key": [
-    "ISO 639"
+    "ISO 639",
+    "ISO 639-3"
    ],
-   "title": "语言名称表示代码（多分册）",
-   "status": "待核（2026-12-20 ISO 官方页不可达 403；各分册状态待复检）",
+   "title": "Code for individual languages and language groups（第 2 版；代替 ISO 639-1/-2/-3/-4/-5）",
+   "status": "现行（2023-11 发布，60.60；ISO 639-1:2002／639-2:1998／639-3:2007／639-4:2010／639-5:2008 均已撤销）",
    "domain": "语言与文字代码",
    "owner": "specs/001-critical-en-base-text/spec.md",
-   "source": "001 任务书 rev 2 §3.5；iso.org 2026-12-20 访问 403",
-   "checked": "2026-12-20"
+   "source": "iso.org/standard/74575.html；iso.org/standard/39534.html",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "C101",
+   "std": "ALTO XML 4.4",
+   "std_key": [
+    "ALTO XML",
+    "ALTO 4.4"
+   ],
+   "title": "Analyzed Layout and Text Objects（Library of Congress，schema alto-4-4.xsd，命名空间 http://www.loc.gov/standards/alto/ns-v4#）",
+   "status": "现行（4.4，2023-04-07 发布；新增 Page LANG／OTHERLANGS／ROTATION；4.3 起 BASEDIRECTION 与 ReadingOrder）",
+   "domain": "版面结构与转写",
+   "owner": "specs/001-critical-en-base-text/spec.md",
+   "source": "loc.gov/standards/alto/；github.com/altoxml/schema v4/alto-4-4.xsd",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "C102",
+   "std": "BCP 47（RFC 5646／RFC 4647）",
+   "std_key": [
+    "BCP 47",
+    "RFC 5646",
+    "RFC 4647"
+   ],
+   "title": "Tags for Identifying Languages；Matching of Language Tags（IETF Best Current Practice）",
+   "status": "现行（RFC 5646，2009-09；RFC 4647，2006-09；BCP 47 现行）",
+   "domain": "语言与文字代码",
+   "owner": "specs/001-critical-en-base-text/spec.md",
+   "source": "rfc-editor.org/info/bcp47/；rfc-editor.org/info/rfc5646/",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "C103",
+   "std": "Unicode UAX #29（Unicode 18.0.0）",
+   "std_key": [
+    "Unicode UAX #29",
+    "UAX #29"
+   ],
+   "title": "Unicode Text Segmentation",
+   "status": "现行（Unicode 18.0.0，Revision 49，2026-09-01）",
+   "domain": "多文字处理",
+   "owner": "specs/001-critical-en-base-text/spec.md",
+   "source": "unicode.org/reports/tr29/tr29-49.html",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "C104",
+   "std": "Unicode UAX #9（Unicode 18.0.0）",
+   "std_key": [
+    "Unicode UAX #9",
+    "UAX #9"
+   ],
+   "title": "Unicode Bidirectional Algorithm",
+   "status": "现行（Unicode 18.0.0，Revision 52，2026-09-01）",
+   "domain": "多文字处理",
+   "owner": "specs/001-critical-en-base-text/spec.md",
+   "source": "unicode.org/reports/tr9/tr9-52.html",
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "C105",
+   "std": "ISO/IEC 21778:2017",
+   "std_key": [
+    "ISO/IEC 21778"
+   ],
+   "title": "Information technology — The JSON data interchange syntax",
+   "status": "现行（Edition 1，2017-11；2023-03-06 系统性复审确认 90.93）",
+   "domain": "机器可读存储",
+   "owner": "specs/001-critical-en-base-text/spec.md",
+   "source": "iso.org/standard/71616.html",
+   "checked": "2026-12-21"
   }
  ],
  "adopted": [

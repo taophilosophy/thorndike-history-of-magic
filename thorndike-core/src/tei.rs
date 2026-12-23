@@ -10,6 +10,7 @@
 
 use std::collections::{BTreeSet, HashSet};
 use std::fs;
+use std::io::Write;
 use std::path::PathBuf;
 
 use clap::Subcommand;
@@ -140,10 +141,50 @@ fn project_file(source: &std::path::Path, out: &std::path::Path, root: &std::pat
         fs::create_dir_all(parent)
             .map_err(|err| AppError::Data(format!("创建输出目录失败 {}: {err}", rel(root, parent))))?;
     }
-    fs::write(out, content.as_bytes()).map_err(|err| AppError::Data(format!("写 {} 失败: {err}", rel(root, out))))?;
+    write_atomic(out, content.as_bytes())
+        .map_err(|err| AppError::Data(format!("写 {} 失败: {err}", rel(root, out))))?;
     insert_data(&mut analysis.outcome, "written", json!(true));
     insert_data(&mut analysis.outcome, "bytes", json!(content.len()));
     Ok(analysis.outcome)
+}
+
+/// 原子写：同目录唯一临时文件 `create_new` → 写入并 fsync → 读回比对 → rename 替换。
+fn write_atomic(out: &std::path::Path, bytes: &[u8]) -> std::io::Result<()> {
+    let file_name = out.file_name().and_then(|n| n.to_str()).unwrap_or("tei-out");
+    let stamp = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_nanos());
+    let tmp = out.with_file_name(format!(".{file_name}.tmp-{}-{stamp}", std::process::id()));
+    let mut file = fs::OpenOptions::new().write(true).create_new(true).open(&tmp)?;
+    let mut fail: Option<std::io::Error> = None;
+    if let Err(err) = file.write_all(bytes) {
+        fail = Some(err);
+    }
+    if fail.is_none()
+        && let Err(err) = file.sync_all()
+    {
+        fail = Some(err);
+    }
+    drop(file);
+    if fail.is_none() {
+        match fs::read(&tmp) {
+            Ok(back) if back == bytes => {}
+            Ok(_) => {
+                fail = Some(std::io::Error::other("写入自校验失败：临时文件内容不符"));
+            }
+            Err(err) => fail = Some(err),
+        }
+    }
+    if fail.is_none()
+        && let Err(err) = fs::rename(&tmp, out)
+    {
+        fail = Some(err);
+    }
+    if let Some(err) = fail {
+        let _ = fs::remove_file(&tmp);
+        return Err(err);
+    }
+    Ok(())
 }
 
 fn insert_data(outcome: &mut Outcome, key: &str, value: Value) {

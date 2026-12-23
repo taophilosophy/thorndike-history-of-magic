@@ -28,6 +28,9 @@ fn validate_path(path: &str) -> Result<(), String> {
     if path.contains(':') {
         return Err("路径含盘符或冒号".to_string());
     }
+    if path.chars().any(char::is_control) {
+        return Err("路径含控制字符".to_string());
+    }
     for segment in path.split('/') {
         if segment.is_empty() {
             return Err("路径含空段".to_string());
