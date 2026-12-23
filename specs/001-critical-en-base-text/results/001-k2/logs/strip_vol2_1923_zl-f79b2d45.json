@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol2/vol2_1923_zl-f79b2d45.pdf",
+    "out": "_sources/critical/textfree/vol2_1923_zl-f79b2d45.pdf",
+    "pdf_pages": 1054,
+    "text_ops_removed": 401245,
+    "images": 2100,
+    "boxes_preserved": true,
+    "objects_pruned": 2,
+    "residual_text_ops": 0,
+    "sha256": "8fc226c1eaea7097076716483530cf12c59d7e8de01d4d7283fd332ec97e6337",
+    "bytes": 42521223
+  }
+}

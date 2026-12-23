@@ -1,0 +1,19 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/critical/textfree/vol1_1929_zl-a67d0506.pdf",
+    "out": "_sources/critical/textlayer_a/_textfree_audit/vol1_1929_zl-a67d0506.jsonl",
+    "pdf_pages": 888,
+    "pages": 888,
+    "statuses": {
+      "empty": 888
+    },
+    "written": true,
+    "bytes": 244092
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol2/vol2_1923_ia-historyofmagicex0002unse.pdf",
+    "out": "_sources/critical/textlayer_a/vol2_1923_ia-historyofmagicex0002unse/pages.jsonl",
+    "pdf_pages": 1056,
+    "pages": 1056,
+    "statuses": {
+      "empty": 9,
+      "ok": 1047
+    },
+    "written": true,
+    "bytes": 2672217
+  }
+}

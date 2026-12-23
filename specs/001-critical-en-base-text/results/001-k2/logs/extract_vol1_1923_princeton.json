@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol1/vol1_1923_princeton.pdf",
+    "out": "_sources/critical/textlayer_a/vol1_1923_princeton/pages.jsonl",
+    "pdf_pages": 886,
+    "pages": 886,
+    "statuses": {
+      "empty": 9,
+      "ok": 877
+    },
+    "written": true,
+    "bytes": 2214785
+  }
+}

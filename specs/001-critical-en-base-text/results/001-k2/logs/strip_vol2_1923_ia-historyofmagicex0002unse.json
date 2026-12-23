@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol2/vol2_1923_ia-historyofmagicex0002unse.pdf",
+    "out": "_sources/critical/textfree/vol2_1923_ia-historyofmagicex0002unse.pdf",
+    "pdf_pages": 1056,
+    "text_ops_removed": 396683,
+    "images": 2112,
+    "boxes_preserved": true,
+    "objects_pruned": 3141,
+    "residual_text_ops": 0,
+    "sha256": "7cda796ade5e01f6cd096f1f5ce7a6dceb12aca9669ffa89442a5e748bc2c378",
+    "bytes": 62589234
+  }
+}

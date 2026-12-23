@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol6/vol6_1941_zl-f53c1ccb.pdf",
+    "out": "_sources/critical/textlayer_a/vol6_1941_zl-f53c1ccb/pages.jsonl",
+    "pdf_pages": 790,
+    "pages": 790,
+    "statuses": {
+      "empty": 6,
+      "ok": 784
+    },
+    "written": true,
+    "bytes": 2152635
+  }
+}

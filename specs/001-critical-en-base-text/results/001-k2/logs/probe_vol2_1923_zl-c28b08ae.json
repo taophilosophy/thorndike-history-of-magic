@@ -1,0 +1,19 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/critical/textfree/vol2_1923_zl-c28b08ae.pdf",
+    "out": "_sources/critical/textlayer_a/_textfree_audit/vol2_1923_zl-c28b08ae.jsonl",
+    "pdf_pages": 1056,
+    "pages": 1056,
+    "statuses": {
+      "empty": 1056
+    },
+    "written": true,
+    "bytes": 290349
+  }
+}

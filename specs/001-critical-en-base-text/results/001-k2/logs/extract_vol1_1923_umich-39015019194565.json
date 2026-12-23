@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol1/vol1_1923_umich-39015019194565.pdf",
+    "out": "_sources/critical/textlayer_a/vol1_1923_umich-39015019194565/pages.jsonl",
+    "pdf_pages": 894,
+    "pages": 894,
+    "statuses": {
+      "empty": 147,
+      "ok": 747
+    },
+    "written": true,
+    "bytes": 1883244
+  }
+}

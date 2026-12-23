@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol6/vol6_1941_ignca38123.pdf",
+    "out": "_sources/critical/textfree/vol6_1941_ignca38123.pdf",
+    "pdf_pages": 788,
+    "text_ops_removed": 0,
+    "images": 788,
+    "boxes_preserved": true,
+    "objects_pruned": 55,
+    "residual_text_ops": 0,
+    "sha256": "f78a2e2d1515aed16ce11b281500e228601cdf7770ffb8bfc0ccd448a921c38a",
+    "bytes": 90098919
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol1/vol1_1923_bedrosian.pdf",
+    "out": "_sources/critical/textfree/vol1_1923_bedrosian.pdf",
+    "pdf_pages": 868,
+    "text_ops_removed": 399414,
+    "images": 869,
+    "boxes_preserved": true,
+    "objects_pruned": 1943,
+    "residual_text_ops": 0,
+    "sha256": "eae78749c68e002f86a38a9331a1682a37708de8a340d9f95da98d7850fcf6ea",
+    "bytes": 34651546
+  }
+}

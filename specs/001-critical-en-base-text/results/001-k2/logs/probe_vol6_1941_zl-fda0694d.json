@@ -1,0 +1,19 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/critical/textfree/vol6_1941_zl-fda0694d.pdf",
+    "out": "_sources/critical/textlayer_a/_textfree_audit/vol6_1941_zl-fda0694d.jsonl",
+    "pdf_pages": 794,
+    "pages": 794,
+    "statuses": {
+      "empty": 794
+    },
+    "written": true,
+    "bytes": 218242
+  }
+}

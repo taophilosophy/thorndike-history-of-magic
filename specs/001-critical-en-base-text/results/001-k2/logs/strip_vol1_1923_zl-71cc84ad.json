@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol1/vol1_1923_zl-71cc84ad.pdf",
+    "out": "_sources/critical/textfree/vol1_1923_zl-71cc84ad.pdf",
+    "pdf_pages": 888,
+    "text_ops_removed": 330695,
+    "images": 1776,
+    "boxes_preserved": true,
+    "objects_pruned": 2650,
+    "residual_text_ops": 0,
+    "sha256": "ebd7bcc1d09b0f1b7d30cda5d932d390128d3cb8af9897b8293e89b83ae6f998",
+    "bytes": 49849286
+  }
+}

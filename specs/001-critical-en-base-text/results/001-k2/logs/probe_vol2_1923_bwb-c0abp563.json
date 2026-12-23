@@ -1,0 +1,19 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/critical/textfree/vol2_1923_bwb-c0abp563.pdf",
+    "out": "_sources/critical/textlayer_a/_textfree_audit/vol2_1923_bwb-c0abp563.jsonl",
+    "pdf_pages": 1052,
+    "pages": 1052,
+    "statuses": {
+      "empty": 1052
+    },
+    "written": true,
+    "bytes": 289245
+  }
+}

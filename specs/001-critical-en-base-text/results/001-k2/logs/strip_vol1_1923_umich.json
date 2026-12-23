@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/vol1_1923_umich.pdf",
+    "out": "_sources/critical/textfree/vol1_1923_umich.pdf",
+    "pdf_pages": 886,
+    "text_ops_removed": 341350,
+    "images": 886,
+    "boxes_preserved": true,
+    "objects_pruned": 0,
+    "residual_text_ops": 0,
+    "sha256": "b9084c6f54fd50c9ddc54ca1644fd3721e529ea0f3b7561b0964d2e3d0a13084",
+    "bytes": 397962370
+  }
+}

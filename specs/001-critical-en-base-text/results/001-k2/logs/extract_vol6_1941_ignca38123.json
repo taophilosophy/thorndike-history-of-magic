@@ -1,0 +1,19 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol6/vol6_1941_ignca38123.pdf",
+    "out": "_sources/critical/textlayer_a/vol6_1941_ignca38123/pages.jsonl",
+    "pdf_pages": 788,
+    "pages": 788,
+    "statuses": {
+      "empty": 788
+    },
+    "written": true,
+    "bytes": 216592
+  }
+}

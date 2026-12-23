@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol6/vol6_1941_zl-effb2b4e.pdf",
+    "out": "_sources/critical/textfree/vol6_1941_zl-effb2b4e.pdf",
+    "pdf_pages": 792,
+    "text_ops_removed": 324421,
+    "images": 1584,
+    "boxes_preserved": true,
+    "objects_pruned": 2681,
+    "residual_text_ops": 0,
+    "sha256": "118c1dac73564bb6a9beb4fd85322eb7781cb56dce4f83f4592333398fb5a79b",
+    "bytes": 45384197
+  }
+}

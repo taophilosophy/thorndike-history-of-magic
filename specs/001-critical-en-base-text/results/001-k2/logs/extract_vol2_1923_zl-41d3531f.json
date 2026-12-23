@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol2/vol2_1923_zl-41d3531f.pdf",
+    "out": "_sources/critical/textlayer_a/vol2_1923_zl-41d3531f/pages.jsonl",
+    "pdf_pages": 1056,
+    "pages": 1056,
+    "statuses": {
+      "empty": 10,
+      "ok": 1046
+    },
+    "written": true,
+    "bytes": 2667243
+  }
+}

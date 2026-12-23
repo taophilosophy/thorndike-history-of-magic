@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol2/vol2_1923_princeton.pdf",
+    "out": "_sources/critical/textfree/vol2_1923_princeton.pdf",
+    "pdf_pages": 1054,
+    "text_ops_removed": 802555,
+    "images": 2103,
+    "boxes_preserved": true,
+    "objects_pruned": 2092,
+    "residual_text_ops": 0,
+    "sha256": "45195d9d9be68cef8b73e490944a3114d122392ac82998edf0ae5ea188267e81",
+    "bytes": 81158270
+  }
+}

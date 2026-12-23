@@ -1,0 +1,18 @@
+{
+  "copy_id": "vol6_arlima",
+  "volume": 6,
+  "role": "base",
+  "source": "_sources/vol6_arlima.pdf",
+  "pdf_pages_registered": 796,
+  "pages_source": 796,
+  "annots_source": 0,
+  "fileattach_source": 0,
+  "annots_kinds_source": {},
+  "embedded_source": [],
+  "names_embedded_source": false,
+  "actualtext_source_pages": [],
+  "actualtext_source_forms": [],
+  "strip": "no-op",
+  "textfree": null,
+  "box_audit": "not_applicable (original is render source, ADR-0150 条 3.6)"
+}

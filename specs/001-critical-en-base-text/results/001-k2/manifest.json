@@ -1,0 +1,311 @@
+{
+  "schema": "thorndike-k2-manifest/v1",
+  "generated": "2026-12-24",
+  "count": 31,
+  "copies": [
+    {
+      "volume": 1,
+      "role": "base",
+      "copy_id": "vol1_1923_umich",
+      "file": "_sources/vol1_1923_umich.pdf",
+      "pdf_pages": 886,
+      "registered_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477"
+    },
+    {
+      "volume": 1,
+      "role": "alt",
+      "copy_id": "vol1_1923_bedrosian",
+      "file": "_sources/alt/vol1/vol1_1923_bedrosian.pdf",
+      "pdf_pages": 868,
+      "registered_sha256": "9786418c082ad0ec1f0e3d293a9ec8c582cf3d9a18f2c32e8b7f7b6f1d4ba708",
+      "text_layer_registered": "yes",
+      "printing_year": "1923"
+    },
+    {
+      "volume": 1,
+      "role": "alt",
+      "copy_id": "vol1_1923_bwb-c0abp560",
+      "file": "_sources/alt/vol1/vol1_1923_bwb-c0abp560.pdf",
+      "pdf_pages": 888,
+      "registered_sha256": "a4a0b67d5364444858937c02f65fec89ef6ed871f0c3e3a0939928f7d66bfaff",
+      "text_layer_registered": "yes",
+      "printing_year": "1923"
+    },
+    {
+      "volume": 1,
+      "role": "alt",
+      "copy_id": "vol1_1923_northeastern",
+      "file": "_sources/alt/vol1/vol1_1923_northeastern.pdf",
+      "pdf_pages": 888,
+      "registered_sha256": "130a7206ff4870737652486178e65bba9df1fade2d3f315de5610270d135e209",
+      "text_layer_registered": "yes",
+      "printing_year": "later"
+    },
+    {
+      "volume": 1,
+      "role": "alt",
+      "copy_id": "vol1_1923_princeton",
+      "file": "_sources/alt/vol1/vol1_1923_princeton.pdf",
+      "pdf_pages": 886,
+      "registered_sha256": "a473950937f672b3f0a8cdcf8c310f190f8aeba033a47b51d118c6ed400b3f6e",
+      "text_layer_registered": "yes",
+      "printing_year": "1923"
+    },
+    {
+      "volume": 1,
+      "role": "alt",
+      "copy_id": "vol1_1923_umich-39015004052919",
+      "file": "_sources/alt/vol1/vol1_1923_umich-39015004052919.pdf",
+      "pdf_pages": 882,
+      "registered_sha256": "fb3b7a05221f5dd9b218a936882415e027584d80b5d9b5402d4da648a6717791",
+      "text_layer_registered": "yes",
+      "printing_year": "1923"
+    },
+    {
+      "volume": 1,
+      "role": "alt",
+      "copy_id": "vol1_1923_umich-39015019194565",
+      "file": "_sources/alt/vol1/vol1_1923_umich-39015019194565.pdf",
+      "pdf_pages": 894,
+      "registered_sha256": "a0d5e2db664a9cfebfe48f69d130a0bbc1d2e7085fe021be3ae5bdb9c4bc8fe0",
+      "text_layer_registered": "yes",
+      "printing_year": "1923"
+    },
+    {
+      "volume": 1,
+      "role": "alt",
+      "copy_id": "vol1_1923_zl-71cc84ad",
+      "file": "_sources/alt/vol1/vol1_1923_zl-71cc84ad.pdf",
+      "pdf_pages": 888,
+      "registered_sha256": "71cc84adc5498e39b90228811c1be8de6a593cddee083a19e7c6d478ebc7ef6f",
+      "text_layer_registered": "yes",
+      "printing_year": "1947"
+    },
+    {
+      "volume": 1,
+      "role": "alt",
+      "copy_id": "vol1_1929_dli",
+      "file": "_sources/alt/vol1/vol1_1929_dli.pdf",
+      "pdf_pages": 894,
+      "registered_sha256": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2",
+      "text_layer_registered": "no",
+      "printing_year": "1929"
+    },
+    {
+      "volume": 1,
+      "role": "alt",
+      "copy_id": "vol1_1929_zl-a67d0506",
+      "file": "_sources/alt/vol1/vol1_1929_zl-a67d0506.pdf",
+      "pdf_pages": 888,
+      "registered_sha256": "a67d05064443969e13ec8804b72b6a75dd1d07d05d5125725b931df5e498b2d6",
+      "text_layer_registered": "yes",
+      "printing_year": "1929"
+    },
+    {
+      "volume": 2,
+      "role": "base",
+      "copy_id": "vol2_1923_dli",
+      "file": "_sources/vol2_1923_dli.pdf",
+      "pdf_pages": 1054,
+      "registered_sha256": "558c7dea499f5d1518b0453196b2d08feeeaa79ec76011ed284baa0bbad4a204"
+    },
+    {
+      "volume": 2,
+      "role": "alt",
+      "copy_id": "vol2_1923_bedrosian",
+      "file": "_sources/alt/vol2/vol2_1923_bedrosian.pdf",
+      "pdf_pages": 1044,
+      "registered_sha256": "e550ddbc875a0520965140974849a6d509c77098c848d69878d6328990b53996",
+      "text_layer_registered": "yes",
+      "printing_year": "1923"
+    },
+    {
+      "volume": 2,
+      "role": "alt",
+      "copy_id": "vol2_1923_bwb-c0abp563",
+      "file": "_sources/alt/vol2/vol2_1923_bwb-c0abp563.pdf",
+      "pdf_pages": 1052,
+      "registered_sha256": "1d32fb7082f4d4ca0486d49d4bdf63fc23d753d8ca0c672262e4d315e6b418c7",
+      "text_layer_registered": "yes",
+      "printing_year": "1923"
+    },
+    {
+      "volume": 2,
+      "role": "alt",
+      "copy_id": "vol2_1923_bwb-s0bfn076",
+      "file": "_sources/alt/vol2/vol2_1923_bwb-s0bfn076.pdf",
+      "pdf_pages": 1052,
+      "registered_sha256": "757e71fa009e348070526627e13e7e96da3a0fcc38481e0d15b94e43f8653102",
+      "text_layer_registered": "yes",
+      "printing_year": "1923"
+    },
+    {
+      "volume": 2,
+      "role": "alt",
+      "copy_id": "vol2_1923_bwb-y0eby618",
+      "file": "_sources/alt/vol2/vol2_1923_bwb-y0eby618.pdf",
+      "pdf_pages": 1054,
+      "registered_sha256": "af146ae9732244f815cd8698e34c79f597b0d0c83d6d0e9376736f4dd4c48c58",
+      "text_layer_registered": "yes",
+      "printing_year": "1923"
+    },
+    {
+      "volume": 2,
+      "role": "alt",
+      "copy_id": "vol2_1923_ia-historyofmagicex0002unse",
+      "file": "_sources/alt/vol2/vol2_1923_ia-historyofmagicex0002unse.pdf",
+      "pdf_pages": 1056,
+      "registered_sha256": "8b007d16fdb85a42279961e495845a9bfcacb7229573a4b5cef514e902c063a7",
+      "text_layer_registered": "yes",
+      "printing_year": "1923"
+    },
+    {
+      "volume": 2,
+      "role": "alt",
+      "copy_id": "vol2_1923_northeastern",
+      "file": "_sources/alt/vol2/vol2_1923_northeastern.pdf",
+      "pdf_pages": 1054,
+      "registered_sha256": "6da42e8482b654f79dbb66669380f379faf9f9aa97c2240ed1e3802add47d57b",
+      "text_layer_registered": "yes",
+      "printing_year": "later"
+    },
+    {
+      "volume": 2,
+      "role": "alt",
+      "copy_id": "vol2_1923_princeton",
+      "file": "_sources/alt/vol2/vol2_1923_princeton.pdf",
+      "pdf_pages": 1054,
+      "registered_sha256": "5a3262809b98ce5b63bd502e72778eba97c0e8128f416248249a936086cca588",
+      "text_layer_registered": "yes",
+      "printing_year": "1923"
+    },
+    {
+      "volume": 2,
+      "role": "alt",
+      "copy_id": "vol2_1923_umich-39015019175507",
+      "file": "_sources/alt/vol2/vol2_1923_umich-39015019175507.pdf",
+      "pdf_pages": 1056,
+      "registered_sha256": "87833f4d830a12fbb5a1ae552ecb3c11c030711c1e213e9d6d67cdcf0999e3fb",
+      "text_layer_registered": "yes",
+      "printing_year": "1923"
+    },
+    {
+      "volume": 2,
+      "role": "alt",
+      "copy_id": "vol2_1923_zl-41d3531f",
+      "file": "_sources/alt/vol2/vol2_1923_zl-41d3531f.pdf",
+      "pdf_pages": 1056,
+      "registered_sha256": "41d3531fd4ffb6e002be845a1c4181909e44068b415b06042dab8675edbe2db9",
+      "text_layer_registered": "yes",
+      "printing_year": "later"
+    },
+    {
+      "volume": 2,
+      "role": "alt",
+      "copy_id": "vol2_1923_zl-8630a075",
+      "file": "_sources/alt/vol2/vol2_1923_zl-8630a075.pdf",
+      "pdf_pages": 1056,
+      "registered_sha256": "8630a075915d7d29ad099f842e3ba513f15922383ac1dc6ddf463bcf2aa78daf",
+      "text_layer_registered": "yes",
+      "printing_year": "later"
+    },
+    {
+      "volume": 2,
+      "role": "alt",
+      "copy_id": "vol2_1923_zl-c28b08ae",
+      "file": "_sources/alt/vol2/vol2_1923_zl-c28b08ae.pdf",
+      "pdf_pages": 1056,
+      "registered_sha256": "c28b08aee426649fff15b5aa6a668b2ed6cfb5f1f3e8388cfb647280ecce2f7e",
+      "text_layer_registered": "yes",
+      "printing_year": "1964"
+    },
+    {
+      "volume": 2,
+      "role": "alt",
+      "copy_id": "vol2_1923_zl-f79b2d45",
+      "file": "_sources/alt/vol2/vol2_1923_zl-f79b2d45.pdf",
+      "pdf_pages": 1054,
+      "registered_sha256": "f79b2d457e3a7c55165fa12042914d804b8046d536a00a480d9331bf38937b0b",
+      "text_layer_registered": "yes",
+      "printing_year": "later"
+    },
+    {
+      "volume": 2,
+      "role": "alt",
+      "copy_id": "vol2_1929_arlima",
+      "file": "_sources/alt/vol2/vol2_1929_arlima.pdf",
+      "pdf_pages": 1054,
+      "registered_sha256": "ab28dfb788c737f2fc3619bdd065cdc83d69191471a9f200c62f3b4364ec0d06",
+      "text_layer_registered": "no",
+      "printing_year": "1929"
+    },
+    {
+      "volume": 6,
+      "role": "base",
+      "copy_id": "vol6_arlima",
+      "file": "_sources/vol6_arlima.pdf",
+      "pdf_pages": 796,
+      "registered_sha256": "eee87ee90fb0479c0c04ba7996ea710886aeceea9185322c022a90f29e0b3e2e"
+    },
+    {
+      "volume": 6,
+      "role": "alt",
+      "copy_id": "vol6_1941_ignca38123",
+      "file": "_sources/alt/vol6/vol6_1941_ignca38123.pdf",
+      "pdf_pages": 788,
+      "registered_sha256": "d700145a3d7b1f16750e2d877e2c2471d6fb858bfd4401109bb26cd92585e552",
+      "text_layer_registered": "no",
+      "printing_year": "later"
+    },
+    {
+      "volume": 6,
+      "role": "alt",
+      "copy_id": "vol6_1941_osu-32435027039791",
+      "file": "_sources/alt/vol6/vol6_1941_osu-32435027039791.pdf",
+      "pdf_pages": 796,
+      "registered_sha256": "961a14ed4d00208283b98ee0b498e4f1f2bc868fbb0b57dc5ae50b02734d02a2",
+      "text_layer_registered": "yes",
+      "printing_year": "1941"
+    },
+    {
+      "volume": 6,
+      "role": "alt",
+      "copy_id": "vol6_1941_zl-3b0ba1ff",
+      "file": "_sources/alt/vol6/vol6_1941_zl-3b0ba1ff.pdf",
+      "pdf_pages": 798,
+      "registered_sha256": "3b0ba1fff5ed8599ee1acf865d0b96b721c3d9b175a9b3dd9bf2d77346c11e10",
+      "text_layer_registered": "yes",
+      "printing_year": "1941"
+    },
+    {
+      "volume": 6,
+      "role": "alt",
+      "copy_id": "vol6_1941_zl-effb2b4e",
+      "file": "_sources/alt/vol6/vol6_1941_zl-effb2b4e.pdf",
+      "pdf_pages": 792,
+      "registered_sha256": "effb2b4e7fc688d3a303dfce93906329cf8d57fba1e5fde75c4fd7a48ecce14f",
+      "text_layer_registered": "yes",
+      "printing_year": "later"
+    },
+    {
+      "volume": 6,
+      "role": "alt",
+      "copy_id": "vol6_1941_zl-f53c1ccb",
+      "file": "_sources/alt/vol6/vol6_1941_zl-f53c1ccb.pdf",
+      "pdf_pages": 790,
+      "registered_sha256": "f53c1ccb3c834d2a99d23d7949b4b57075ebafa00facb6aa242fd645589e683c",
+      "text_layer_registered": "yes",
+      "printing_year": "later"
+    },
+    {
+      "volume": 6,
+      "role": "alt",
+      "copy_id": "vol6_1941_zl-fda0694d",
+      "file": "_sources/alt/vol6/vol6_1941_zl-fda0694d.pdf",
+      "pdf_pages": 794,
+      "registered_sha256": "fda0694da2e38d3f28fce65f44ad2c61bd3f7495fc05d5986c7bf4bcb71a738d",
+      "text_layer_registered": "yes",
+      "printing_year": "1966"
+    }
+  ]
+}

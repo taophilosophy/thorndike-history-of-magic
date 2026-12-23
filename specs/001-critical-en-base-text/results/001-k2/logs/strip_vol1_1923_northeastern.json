@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol1/vol1_1923_northeastern.pdf",
+    "out": "_sources/critical/textfree/vol1_1923_northeastern.pdf",
+    "pdf_pages": 888,
+    "text_ops_removed": 329690,
+    "images": 1776,
+    "boxes_preserved": true,
+    "objects_pruned": 3014,
+    "residual_text_ops": 0,
+    "sha256": "3e168e929c1ab55f5262ffea58fd06c739fe45269a5920c6c328ec972b64de56",
+    "bytes": 65099931
+  }
+}

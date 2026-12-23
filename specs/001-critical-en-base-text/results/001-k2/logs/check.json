@@ -1,0 +1,19 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "registry": "specs/001-critical-en-base-text/results/001-k2/registry.json",
+    "copies": 29,
+    "textfree_files": 29,
+    "pages_files": 29,
+    "pages": 27318,
+    "statuses": {
+      "empty": 3785,
+      "ok": 23533
+    }
+  }
+}

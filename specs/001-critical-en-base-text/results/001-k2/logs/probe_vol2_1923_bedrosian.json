@@ -1,0 +1,19 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/critical/textfree/vol2_1923_bedrosian.pdf",
+    "out": "_sources/critical/textlayer_a/_textfree_audit/vol2_1923_bedrosian.jsonl",
+    "pdf_pages": 1044,
+    "pages": 1044,
+    "statuses": {
+      "empty": 1044
+    },
+    "written": true,
+    "bytes": 287037
+  }
+}

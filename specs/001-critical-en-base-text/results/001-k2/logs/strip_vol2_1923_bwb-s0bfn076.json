@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol2/vol2_1923_bwb-s0bfn076.pdf",
+    "out": "_sources/critical/textfree/vol2_1923_bwb-s0bfn076.pdf",
+    "pdf_pages": 1052,
+    "text_ops_removed": 395501,
+    "images": 2104,
+    "boxes_preserved": true,
+    "objects_pruned": 3697,
+    "residual_text_ops": 0,
+    "sha256": "53da63a06e982e4d6c302799abee0fabe58485fe6dba7af22b46cf8b09cee0d4",
+    "bytes": 60451535
+  }
+}

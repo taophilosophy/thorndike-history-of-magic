@@ -1,0 +1,18 @@
+{
+  "copy_id": "vol2_1923_dli",
+  "volume": 2,
+  "role": "base",
+  "source": "_sources/vol2_1923_dli.pdf",
+  "pdf_pages_registered": 1054,
+  "pages_source": 1054,
+  "annots_source": 0,
+  "fileattach_source": 0,
+  "annots_kinds_source": {},
+  "embedded_source": [],
+  "names_embedded_source": false,
+  "actualtext_source_pages": [],
+  "actualtext_source_forms": [],
+  "strip": "no-op",
+  "textfree": null,
+  "box_audit": "not_applicable (original is render source, ADR-0150 条 3.6)"
+}

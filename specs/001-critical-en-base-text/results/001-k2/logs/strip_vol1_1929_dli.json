@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol1/vol1_1929_dli.pdf",
+    "out": "_sources/critical/textfree/vol1_1929_dli.pdf",
+    "pdf_pages": 894,
+    "text_ops_removed": 0,
+    "images": 894,
+    "boxes_preserved": true,
+    "objects_pruned": 0,
+    "residual_text_ops": 0,
+    "sha256": "856f8a4fe5b5c876efb2c023ca4f09b986e70c9c57a8dc9c8577bd43e26c84b5",
+    "bytes": 80002371
+  }
+}

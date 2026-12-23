@@ -1,0 +1,19 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/vol2_1923_dli.pdf",
+    "out": "_sources/critical/textlayer_a/vol2_1923_dli/pages.jsonl",
+    "pdf_pages": 1054,
+    "pages": 1054,
+    "statuses": {
+      "empty": 1054
+    },
+    "written": true,
+    "bytes": 289797
+  }
+}

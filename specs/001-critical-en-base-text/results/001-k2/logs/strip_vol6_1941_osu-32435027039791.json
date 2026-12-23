@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol6/vol6_1941_osu-32435027039791.pdf",
+    "out": "_sources/critical/textfree/vol6_1941_osu-32435027039791.pdf",
+    "pdf_pages": 796,
+    "text_ops_removed": 308839,
+    "images": 796,
+    "boxes_preserved": true,
+    "objects_pruned": 0,
+    "residual_text_ops": 0,
+    "sha256": "b39371354f08c91b831323cc24d2fcd4d9abe8a1b9aab00f155d939115cde866",
+    "bytes": 374013758
+  }
+}
