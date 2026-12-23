@@ -18,7 +18,7 @@
 
 2.1 **禁止以任何既有 OCR 或转录文本作底稿**，包括 Project Gutenberg、Internet Archive、Digital Library of India、Google Books 的文本层或既有中文译文。所有 `en/` 文本由当前模型直接读取扫描页图逐页转写。
 
-2.2 Project Gutenberg 等文本仅作第二见证本使用；与扫描页逐页比对的差异登记在 `baseline/witnesses/`，不得据以静默改写原文。
+2.2 第二见证本的范围为 Project Gutenberg 等外部文本，以及**凡有文本层的扫描副本（含底本自身 PDF 文本层与全部对校）**（ADR-0150 条 1.1，2026-12-24）。见证本仅作第二见证使用；与扫描页逐页比对的差异登记在 `baseline/witnesses/`，不得据以静默改写原文。文本层仍不得作底稿（§2.1 维持）；无文本层的副本按 ADR-0150 条 1.5 取对校多本交叉。本仓原件可能已是本地重包件（底本 PDF 的 `sha256` 为派生字节，见 `baseline/sources.json` 各卷 `verification.notes`），上游复现须回原始件（ADR-0150 条 3.5）。
 
 2.3 转写以印刷页为单位，保留：
 
@@ -58,7 +58,7 @@ en/
 3.2 卷文件夹固定英文名：
 
 | 卷 | 文件夹名 |
-| ---- | ---- |
+| -- | -------- |
 | I | `Volume_I_The_First_Thirteen_Centuries_of_Our_Era` |
 | II | `Volume_II_The_First_Thirteen_Centuries_of_Our_Era` |
 | III | `Volume_III_Fourteenth_and_Fifteenth_Centuries` |
@@ -160,7 +160,7 @@ pending → cleared → ex-04_checked（源审计）→ tr-02_checked（初译�
 8.2 目录与对象映射：
 
 | 继承规则所称（SEP-CN） | 本书对应／处置 |
-| ---- | ---- |
+| ---------------------- | -------------- |
 | `html/<slug>/index.html`（原文网页钉） | **不适用**：本书原文零信任来自 `_sources/` 扫描页图直读，`en/` 为转写底本 |
 | `yuanwen`（转换镜像） | **不适用**；对应 `en/` 转写 |
 | `zh/<letter>/<slug>.md` 词条字母目录、`en/<letter>/<slug>.md` | **不适用**；本书为 `zh/Volume_<卷>/<章>.md`、`en/Volume_<卷>/<章>.md` |
