@@ -12,6 +12,7 @@
 | ---- | ---- | -------- |
 | `zh/` | 中文译本（GitBook 正文，当前仅骨架）；`SUMMARY.md` 为目录唯一源；`shu-yu-biao.md`／`ren-ming-biao.md` 为 TBX 装配产物 | 是 |
 | `en/` | 英文原文逐页转写，与 `zh/` 镜像 | 是 |
+| `ru/` | 俄语出版译本对照（GitBook 结构；独立 `ru/SUMMARY.md`；D-17／ADR-0146；非文字基准） | 是 |
 | `rules/` | 继承规则与 ADR（`00-book-project.md` 为本书覆盖层） | 是 |
 | `specs/` | 工程规格（000、001、060 等） | 是 |
 | `baseline/` | 底本与对校本登记、转写台账、见证、勘误、TBX（`sources.json`、`alt-sources.json`、`transcription/`、`termbase/`） | 是 |
