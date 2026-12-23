@@ -1,0 +1,62 @@
+= H4 全量门禁复验与覆盖率实测（2026-12-23）
+  001-H4；环境：Windows 10 x64，Git Bash；仓库 C:\Users\ykla\Documents\GitHub\thorndike-history-of-magic
+  HEAD（复验时点）：18c155d（工作树含本批未提交改动）
+
+[1] cargo fmt --all -- --check
+    exit 0
+
+[2] cargo clippy --all-targets --locked -- -D warnings -D unsafe_code
+    exit 0
+    修前失败 9 项（thorndike-core 6、sep-core 3）；修后全绿。明细见 CHANGELOG「Fixed」。
+
+[3] cargo test --locked
+    exit 0
+    通过 1,366；失败 0；忽略 59（sep-core 依赖 SEP-CN 语料之测试，BOOK-ADAPTATION §2）
+    （分套件：sep-core lib 1,182 通过／48 忽略；thorndike-core lib 147 通过；
+      cli 集成 6 通过；tei_cli 4 通过；sep 集成 6 套件通过）
+
+[4] RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --locked
+    exit 0
+
+[5] cargo deny check
+    exit 0
+    advisories ok, bans ok, licenses ok, sources ok
+
+[6] 覆盖率（CI 同口径）
+    cargo llvm-cov --locked -p thorndike-core --lcov --fail-under-lines 90  → exit 0
+      thorndike-core 行覆盖 90.63%（9,102 行命中／10,656 行）
+    cargo llvm-cov --locked -p sep-core --summary-only
+      sep-core 行覆盖 73.54%（≥60% 阈值）→ 通过
+    本轮新增测试：errata 15 项、fb2 9 项、rounds 9 项；另加 3 组 sep fail-closed 单测。
+
+[7] sep termbase 六项
+    sep --json termbase check --kind terms --idempotent      exit 0  ok=true
+    sep --json termbase check --kind persons --idempotent    exit 0  ok=true
+    sep --json termbase render --kind terms --check          exit 0  ok=true
+    sep --json termbase render --kind persons --check        exit 0  ok=true
+    sep --json termbase check-md --kind terms                exit 0  ok=true
+    sep --json termbase check-md --kind persons              exit 0  ok=true
+
+[8] thorndike check repo
+    exit 0  ok
+
+[9] thorndike check all（本地全量，含 58 本哈希）
+    exit 0  ok（sources：8 底本 verified=8；alt_files=50、alt_checked=50；total=58）
+
+[10] markdownlint
+     en 硬门（--no-globs "en/**/*.md"）：9 文件 0 issue
+     默认规则面基线：44,068 issues／120 files（2026-12-23 实测；ADR-0121 告警级，不作硬门）
+
+[11] 边界核验
+     git status --porcelain zh/ → 空（zh/ 未改；探针误写出的 zh/PROGRESS.md 已删除）
+     _sources/、state/ 未入版控（.gitignore 覆盖）
+     无新增 Python 文件；两 crate 均 #![forbid(unsafe_code)]，clippy 以 -D unsafe_code 复验
+     未改 C:\Users\ykla\Documents\SEP-CN
+
+[12] H3 后的实机行为抽验
+     sep check math-zh nofile.md  → ok=false, exit 2, E_INPUT
+     sep check style  nofile.md  → ok=false, exit 2, E_INPUT
+     sep check pairs  nosuch     → ok=false, exit 2, E_INPUT
+     sep progress                → ok=false, exit 3, E_BASELINE（不再静默按 0、不再写 zh/）
+
+结论：H4 全部项目通过；无放水、无降级门禁。失败项均在修前记录并已修复复验。

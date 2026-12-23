@@ -1,0 +1,163 @@
+{
+ "schema": "thorndike-ru-sources/v1",
+ "generated_at": "2026-12-22",
+ "note": "俄语出版译本（Елена Ламанова 译，Клуб Касталия，莫斯科，2018）作翻译阶段交叉对照参考（D-17／ADR-0146）；非文字基准；FB2 源文件存 _sources/（不入 Git）；生成物 ru/ 入库并附段落清单 baseline/ru-paragraphs.jsonl。俄译本仅覆盖原书卷 I 的 Book I（第 1–12 章）与 Book II（第 13–23 章）。",
+ "output_dir": "ru",
+ "volume_dir": "ru/Volume_I_The_First_Thirteen_Centuries_of_Our_Era",
+ "front_matter_file": "00_Front_Matter.md",
+ "summary_file": "ru/SUMMARY.md",
+ "manifest_file": "baseline/ru-paragraphs.jsonl",
+ "books": [
+  {
+   "book": 1,
+   "volume": 1,
+   "source": "_sources/1.fb2",
+   "sha256": "a7bc00b893a7d11bf46dad217a7a020831699c07e0fd4e2f245638a89c64ce79",
+   "bytes": 1846603,
+   "author": "Линн Торндайк",
+   "book_title": "История магии и экспериментальной науки. Римская империя",
+   "translator": "Елена Ламанова",
+   "publisher": "Клуб Касталия",
+   "place": "Москва",
+   "year": "2018",
+   "isbn": "",
+   "foreword_file": "Book_I_Foreword.md",
+   "foreword_label": "ПРЕДИСЛОВИЕ",
+   "chapters": [
+    {
+     "chapter": 1,
+     "file": "01_Introduction.md",
+     "title_en": "Introduction"
+    },
+    {
+     "chapter": 2,
+     "file": "02_Plinys_Natural_History.md",
+     "title_en": "Pliny's Natural History"
+    },
+    {
+     "chapter": 3,
+     "file": "03_Seneca_and_Ptolemy_Natural_Divination_and_Astrology.md",
+     "title_en": "Seneca and Ptolemy: Natural Divination and Astrology"
+    },
+    {
+     "chapter": 4,
+     "file": "04_Galen.md",
+     "title_en": "Galen"
+    },
+    {
+     "chapter": 5,
+     "file": "05_Ancient_Applied_Science_and_Magic.md",
+     "title_en": "Ancient Applied Science and Magic: Vitruvius, Hero, and the Greek Alchemists"
+    },
+    {
+     "chapter": 6,
+     "file": "06_Plutarchs_Essays.md",
+     "title_en": "Plutarch's Essays"
+    },
+    {
+     "chapter": 7,
+     "file": "07_Apuleius_of_Madaura.md",
+     "title_en": "Apuleius of Madaura"
+    },
+    {
+     "chapter": 8,
+     "file": "08_Philostratus_Life_of_Apollonius_of_Tyana.md",
+     "title_en": "Philostratus's Life of Apollonius of Tyana"
+    },
+    {
+     "chapter": 9,
+     "file": "09_Attacks_upon_Superstition.md",
+     "title_en": "Literary and Philosophical Attacks upon Superstition: Cicero, Favorinus, Sextus Empiricus, Lucian"
+    },
+    {
+     "chapter": 10,
+     "file": "10_Spurious_Mystic_Writings.md",
+     "title_en": "Spurious Mystic Writings of Hermes, Orpheus, and Zoroaster"
+    },
+    {
+     "chapter": 11,
+     "file": "11_Neo_Platonism.md",
+     "title_en": "Neo-Platonism and Its Relations to Astrology and Theurgy"
+    },
+    {
+     "chapter": 12,
+     "file": "12_Aelian_Solinus_and_Horapollo.md",
+     "title_en": "Aelian, Solinus, and Horapollo"
+    }
+   ]
+  },
+  {
+   "book": 2,
+   "volume": 1,
+   "source": "_sources/2.fb2",
+   "sha256": "7bd588ea3f6b0855d649e9b928f9f78aae133520aefe562968e25ade1027d352",
+   "bytes": 1462118,
+   "author": "Линн Торндайк",
+   "book_title": "История магии и экспериментальной науки. Ранняя христианская мысль",
+   "translator": "Елена Ламанова",
+   "publisher": "Клуб Касталия",
+   "place": "Москва",
+   "year": "2018",
+   "isbn": "978-5-519-60640-0",
+   "foreword_file": "Book_II_Foreword.md",
+   "foreword_label": "ПРЕДИСЛОВИЕ",
+   "chapters": [
+    {
+     "chapter": 13,
+     "file": "13_The_Book_of_Enoch.md",
+     "title_en": "The Book of Enoch"
+    },
+    {
+     "chapter": 14,
+     "file": "14_Philo_Judaeus.md",
+     "title_en": "Philo Judaeus"
+    },
+    {
+     "chapter": 15,
+     "file": "15_The_Gnostics.md",
+     "title_en": "The Gnostics"
+    },
+    {
+     "chapter": 16,
+     "file": "16_The_Christian_Apocrypha.md",
+     "title_en": "The Christian Apocrypha"
+    },
+    {
+     "chapter": 17,
+     "file": "17_Recognitions_of_Clement_and_Simon_Magus.md",
+     "title_en": "The Recognitions of Clement and Simon Magus"
+    },
+    {
+     "chapter": 18,
+     "file": "18_The_Confession_of_Cyprian.md",
+     "title_en": "The Confession of Cyprian and Some Similar Stories"
+    },
+    {
+     "chapter": 19,
+     "file": "19_Origen_and_Celsus.md",
+     "title_en": "Origen and Celsus"
+    },
+    {
+     "chapter": 20,
+     "file": "20_Other_Christian_Discussion_Before_Augustine.md",
+     "title_en": "Other Christian Discussion of Magic Before Augustine"
+    },
+    {
+     "chapter": 21,
+     "file": "21_Christianity_and_Natural_Science.md",
+     "title_en": "Christianity and Natural Science: Basil, Epiphanius, and the Physiologus"
+    },
+    {
+     "chapter": 22,
+     "file": "22_Augustine_on_Magic_and_Astrology.md",
+     "title_en": "Augustine on Magic and Astrology"
+    },
+    {
+     "chapter": 23,
+     "file": "23_Fusion_of_Pagan_and_Christian_Thought.md",
+     "title_en": "The Fusion of Pagan and Christian Thought in the Fourth and Fifth Centuries"
+    }
+   ]
+  }
+ ]
+}

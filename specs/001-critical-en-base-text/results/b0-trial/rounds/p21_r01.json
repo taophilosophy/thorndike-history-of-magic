@@ -1,0 +1,193 @@
+{
+  "volume": 6,
+  "copy_id": "vol6_arlima",
+  "scan_page": 21,
+  "printed_page": "xv",
+  "round": 1,
+  "status": "ok",
+  "languages": ["en", "fr", "de", "la", "it"],
+  "scripts": ["Latn"],
+  "layout": {
+    "running_head": {"left": "", "center": "ABBREVIATIONS", "right": ""},
+    "page_number": "XV",
+    "page_number_position": "页眉右端",
+    "columns": 1,
+    "margin_notes": [],
+    "footnote_columns": 0,
+    "notes": "单栏缩略语表页：左侧为缩略语标签栏（悬挂缩进，标签与释文之间留宽空档），右侧为释文栏。页眉居中“ABBREVIATIONS”，右端页码“XV”。页脚为 Google 数字化非原书元素，左：“Digitized by Google”，右：“Original from / UNIVERSITY OF MICHIGAN”，不计入正文 block。"
+  },
+  "blocks": [
+    {
+      "order": 1,
+      "kind": "list",
+      "lang": "en",
+      "lines": ["FN\tFlorence, Biblioteca Nazionale."],
+      "text": "FN\tFlorence, Biblioteca Nazionale."
+    },
+    {
+      "order": 2,
+      "kind": "list",
+      "lang": "en",
+      "lines": ["FR\tFlorence, Riccardian Library."],
+      "text": "FR\tFlorence, Riccardian Library."
+    },
+    {
+      "order": 3,
+      "kind": "list",
+      "lang": "en",
+      "lines": ["fr.\tfrançais or French."],
+      "text": "fr.\tfrançais or French."
+    },
+    {
+      "order": 4,
+      "kind": "list",
+      "lang": "la",
+      "lines": [
+        "Gaurico (1552)\tLucas Gauricus, Tractatus astrologicus in quo agitvr",
+        "de praeteritis multorum hominum accidentibus per",
+        "proprias eorum genituras . . . , Venetiis, 1552."
+      ],
+      "text": "Gaurico (1552)\tLucas Gauricus, Tractatus astrologicus in quo agitvr\nde praeteritis multorum hominum accidentibus per\nproprias eorum genituras . . . , Venetiis, 1552."
+    },
+    {
+      "order": 5,
+      "kind": "list",
+      "lang": "la",
+      "lines": ["Gesner (1545)\tConrad Gesner, Bibliotheca universalis, Tiguri, 1545."],
+      "text": "Gesner (1545)\tConrad Gesner, Bibliotheca universalis, Tiguri, 1545."
+    },
+    {
+      "order": 6,
+      "kind": "list",
+      "lang": "de",
+      "lines": [
+        "Grabmann II (1936)\tMartin Grabmann, Mittelalterliches Geistesleben:",
+        "Abhandlungen zur Geschichte der Scholastik und",
+        "Mystik, Band II, Munich, 1936."
+      ],
+      "text": "Grabmann II (1936)\tMartin Grabmann, Mittelalterliches Geistesleben:\nAbhandlungen zur Geschichte der Scholastik und\nMystik, Band II, Munich, 1936."
+    },
+    {
+      "order": 7,
+      "kind": "list",
+      "lang": "fr",
+      "lines": [
+        "Graesse\tJean George Théodore Graesse, Trésor de livres",
+        "rares et précieux, ou, Nouveau dictionnaire biblio-",
+        "graphique, Dresden, 1859-1869, 7 vols."
+      ],
+      "text": "Graesse\tJean George Théodore Graesse, Trésor de livres\nrares et précieux, ou, Nouveau dictionnaire biblio-\ngraphique, Dresden, 1859-1869, 7 vols."
+    },
+    {
+      "order": 8,
+      "kind": "list",
+      "lang": "de",
+      "lines": [
+        "GW\tGesamtkatalog der Wiegendrucke, Leipzig, 1925- .",
+        "In process."
+      ],
+      "text": "GW\tGesamtkatalog der Wiegendrucke, Leipzig, 1925- .\nIn process."
+    },
+    {
+      "order": 9,
+      "kind": "list",
+      "lang": "la",
+      "lines": [
+        "Hain\tLudwig Hain, Repertorium bibliographicum in quo",
+        "libri omnes ab arte typographica inventa usque ad",
+        "annum MD typis expressi ordine alphabetico vel",
+        "simpliciter enumerantur vel adcuratius recensentur,",
+        "Stuttgart, 1826-1838, 4 vols."
+      ],
+      "text": "Hain\tLudwig Hain, Repertorium bibliographicum in quo\nlibri omnes ab arte typographica inventa usque ad\nannum MD typis expressi ordine alphabetico vel\nsimpliciter enumerantur vel adcuratius recensentur,\nStuttgart, 1826-1838, 4 vols."
+    },
+    {
+      "order": 10,
+      "kind": "list",
+      "lang": "de",
+      "lines": [
+        "Hansen (1900)\tJoseph Hansen, Zauberwahn Inquisition und Hexen-",
+        "prozess im Mittelalter, Munich and Leipzig, 1900."
+      ],
+      "text": "Hansen (1900)\tJoseph Hansen, Zauberwahn Inquisition und Hexen-\nprozess im Mittelalter, Munich and Leipzig, 1900."
+    },
+    {
+      "order": 11,
+      "kind": "list",
+      "lang": "de",
+      "lines": [
+        "Hansen, Quellen\tJoseph Hansen, Quellen und Untersuchungen zur",
+        "Geschichte des Hexenwahns und der Hexenverfolgung",
+        "im Mittelalter, Bonn, 1901."
+      ],
+      "text": "Hansen, Quellen\tJoseph Hansen, Quellen und Untersuchungen zur\nGeschichte des Hexenwahns und der Hexenverfolgung\nim Mittelalter, Bonn, 1901."
+    },
+    {
+      "order": 12,
+      "kind": "list",
+      "lang": "de",
+      "lines": [
+        "Hellmann (1914)\tG. Hellmann, Beiträge zur Geschichte der Meteorol-",
+        "ogie, Berlin, 1914."
+      ],
+      "text": "Hellmann (1914)\tG. Hellmann, Beiträge zur Geschichte der Meteorol-\nogie, Berlin, 1914."
+    },
+    {
+      "order": 13,
+      "kind": "list",
+      "lang": "de",
+      "lines": [
+        "Hellmann (1917)\tG. Hellmann, “Die Wettervorhersage im ausgehenden",
+        "Mittelalter,” Beiträge z. Gesch. d. Meteorologie, II,",
+        "169-229, Berlin, 1917."
+      ],
+      "text": "Hellmann (1917)\tG. Hellmann, “Die Wettervorhersage im ausgehenden\nMittelalter,” Beiträge z. Gesch. d. Meteorologie, II,\n169-229, Berlin, 1917."
+    },
+    {
+      "order": 14,
+      "kind": "list",
+      "lang": "de",
+      "lines": [
+        "Hellmann (1924)\tG. Hellmann, “Versuch einer Geschichte der Wet-",
+        "tervorhersage im XVI Jahrhundert,” 54 pp. Abhand-",
+        "lungen d. preussischen Akademie d. Wissenschaften,",
+        "Jahrgang 1924, Physikalisch-Mathematische Klasse,",
+        "Berlin, 1924."
+      ],
+      "text": "Hellmann (1924)\tG. Hellmann, “Versuch einer Geschichte der Wet-\ntervorhersage im XVI Jahrhundert,” 54 pp. Abhand-\nlungen d. preussischen Akademie d. Wissenschaften,\nJahrgang 1924, Physikalisch-Mathematische Klasse,\nBerlin, 1924."
+    },
+    {
+      "order": 15,
+      "kind": "list",
+      "lang": "fr",
+      "lines": [
+        "HL\tHistoire littéraire de la France, Paris, 1733- . In",
+        "process."
+      ],
+      "text": "HL\tHistoire littéraire de la France, Paris, 1733- . In\nprocess."
+    },
+    {
+      "order": 16,
+      "kind": "list",
+      "lang": "fr",
+      "lines": [
+        "Hoefer\tJ. C. F. Hoefer, Nouvelle biographie générale depuis",
+        "les temps reculés jusqu'à nos jours, 1853-1870, 46",
+        "vols."
+      ],
+      "text": "Hoefer\tJ. C. F. Hoefer, Nouvelle biographie générale depuis\nles temps reculés jusqu'à nos jours, 1853-1870, 46\nvols."
+    },
+    {
+      "order": 17,
+      "kind": "list",
+      "lang": "fr",
+      "lines": [
+        "Houzeau et Lancaster\tJ. C. Houzeau et A. Lancaster, Bibliographie générale",
+        "de l'astronomie, Bruxelles, 1882-1889, 2 parts in 3",
+        "vols."
+      ],
+      "text": "Houzeau et Lancaster\tJ. C. Houzeau et A. Lancaster, Bibliographie générale\nde l'astronomie, Bruxelles, 1882-1889, 2 parts in 3\nvols."
+    }
+  ],
+  "text": "FN\tFlorence, Biblioteca Nazionale.\n\nFR\tFlorence, Riccardian Library.\n\nfr.\tfrançais or French.\n\nGaurico (1552)\tLucas Gauricus, Tractatus astrologicus in quo agitvr\nde praeteritis multorum hominum accidentibus per\nproprias eorum genituras . . . , Venetiis, 1552.\n\nGesner (1545)\tConrad Gesner, Bibliotheca universalis, Tiguri, 1545.\n\nGrabmann II (1936)\tMartin Grabmann, Mittelalterliches Geistesleben:\nAbhandlungen zur Geschichte der Scholastik und\nMystik, Band II, Munich, 1936.\n\nGraesse\tJean George Théodore Graesse, Trésor de livres\nrares et précieux, ou, Nouveau dictionnaire biblio-\ngraphique, Dresden, 1859-1869, 7 vols.\n\nGW\tGesamtkatalog der Wiegendrucke, Leipzig, 1925- .\nIn process.\n\nHain\tLudwig Hain, Repertorium bibliographicum in quo\nlibri omnes ab arte typographica inventa usque ad\nannum MD typis expressi ordine alphabetico vel\nsimpliciter enumerantur vel adcuratius recensentur,\nStuttgart, 1826-1838, 4 vols.\n\nHansen (1900)\tJoseph Hansen, Zauberwahn Inquisition und Hexen-\nprozess im Mittelalter, Munich and Leipzig, 1900.\n\nHansen, Quellen\tJoseph Hansen, Quellen und Untersuchungen zur\nGeschichte des Hexenwahns und der Hexenverfolgung\nim Mittelalter, Bonn, 1901.\n\nHellmann (1914)\tG. Hellmann, Beiträge zur Geschichte der Meteorol-\nogie, Berlin, 1914.\n\nHellmann (1917)\tG. Hellmann, “Die Wettervorhersage im ausgehenden\nMittelalter,” Beiträge z. Gesch. d. Meteorologie, II,\n169-229, Berlin, 1917.\n\nHellmann (1924)\tG. Hellmann, “Versuch einer Geschichte der Wet-\ntervorhersage im XVI Jahrhundert,” 54 pp. Abhand-\nlungen d. preussischen Akademie d. Wissenschaften,\nJahrgang 1924, Physikalisch-Mathematische Klasse,\nBerlin, 1924.\n\nHL\tHistoire littéraire de la France, Paris, 1733- . In\nprocess.\n\nHoefer\tJ. C. F. Hoefer, Nouvelle biographie générale depuis\nles temps reculés jusqu'à nos jours, 1853-1870, 46\nvols.\n\nHouzeau et Lancaster\tJ. C. Houzeau et A. Lancaster, Bibliographie générale\nde l'astronomie, Bruxelles, 1882-1889, 2 parts in 3\nvols."
+}

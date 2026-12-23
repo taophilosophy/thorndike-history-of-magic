@@ -21,7 +21,7 @@ fn write_hashed(root: &Path, rel: &str, content: &str) -> (String, u64) {
 }
 
 fn populate_sources(root: &Path) {
-    let distribution = [6, 7, 3, 3, 3, 5, 5, 3];
+    let distribution = [9, 13, 4, 4, 4, 6, 6, 4];
     let mut volumes = Vec::new();
     let mut copies = Vec::new();
     for volume in 1..=8u64 {
@@ -53,7 +53,7 @@ fn populate_sources(root: &Path) {
     .unwrap();
     fs::write(
         root.join("baseline/alt-sources.json"),
-        json!({"copies_expected": 35, "copies": copies}).to_string(),
+        json!({"copies_expected": 50, "copies": copies}).to_string(),
     )
     .unwrap();
 }
@@ -112,9 +112,9 @@ fn all_checks_pass_on_minimal_fixture_in_json_mode() {
     assert!(value["data"]["transcription"].is_object());
     assert_eq!(value["data"]["sources"]["checked"], 8);
     assert_eq!(value["data"]["sources"]["verified"], 8);
-    assert_eq!(value["data"]["sources"]["alt_files"], 35);
-    assert_eq!(value["data"]["sources"]["alt_checked"], 35);
-    assert_eq!(value["data"]["sources"]["total"], 43);
+    assert_eq!(value["data"]["sources"]["alt_files"], 50);
+    assert_eq!(value["data"]["sources"]["alt_checked"], 50);
+    assert_eq!(value["data"]["sources"]["total"], 58);
     assert!(out.stderr.is_empty());
     let _ = fs::remove_dir_all(&root);
 }
@@ -216,7 +216,7 @@ fn real_repository_governance_checks_pass() {
     );
     let value = parse_json(&out);
     assert_eq!(value["ok"], true);
-    assert_eq!(value["data"]["transcription"]["ledger_entries"], 11);
-    assert_eq!(value["data"]["transcription"]["layout_entries"], 11);
+    assert_eq!(value["data"]["transcription"]["ledger_entries"], 23);
+    assert_eq!(value["data"]["transcription"]["layout_entries"], 23);
     assert_eq!(value["data"]["pages"]["translated_markers"], 0);
 }

@@ -1,0 +1,23 @@
+{
+  "volume": 6,
+  "copy_id": "vol6_arlima",
+  "scan_page": 21,
+  "printed_page": "xv",
+  "round": 6,
+  "image_sha256": "4486c410c31c0580777cda8a32049bd23f3097d769bb4357d3d31cd82d652943",
+  "status": "unreadable",
+  "languages": [],
+  "scripts": [],
+  "layout": {
+    "running_head": {"left": "", "center": "", "right": ""},
+    "page_number": "",
+    "page_number_position": "",
+    "columns": 0,
+    "margin_notes": [],
+    "footnote_columns": 0,
+    "notes": ""
+  },
+  "blocks": [],
+  "text": "",
+  "notes": "Read 未返回真实页面图像，仅返回占位符错误：OCR 插件返回 'OCR Has Reached API Limit, Please Try Later.'（API 限额）。按零信任与试金石纪律，不猜测、不编造页面内容，故 status 置为 unreadable，blocks 与 text 留空。需待图像读取恢复后重跑本转写轮次。"
+}

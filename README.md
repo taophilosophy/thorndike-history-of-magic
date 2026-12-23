@@ -12,14 +12,15 @@
 
 翻译流程暂停，`zh/` 仅保留卷/章骨架与标题；全部精力投入 `en/` 原文逐页转写与原文治理（进度见 [specs/001-critical-en-base-text](specs/001-critical-en-base-text/spec.md) 与 `specs/001-critical-en-base-text/results/`）：
 
-* 底本：8 个扫描底本＋35 个对校本共 43 本已登记哈希（`baseline/sources.json`、`baseline/alt-sources.json`）；八卷文字基准统一为初版初印（ADR-0130）。
-* 逐页转写：2026-12-19 进度为 B 组卷 VI 底本 `vol6_arlima` 扫描页 1–12 已转写（ok=5、blank=7），B 组覆盖率 12/36525；A5 三页试金石（卷 I p.12、卷 III p.5、卷 VIII p.5）与卷 I 第 1 章印刷页 1–11 试点另计。
-* 原文治理：`baseline/transcription/vol1/pages.jsonl`（页级台账）、`layout.jsonl`（页眉、边注折行与侧别、脚注分栏与跨页续接）、`baseline/errata/`、`baseline/witnesses/`。
+* 底本：8 个扫描底本＋50 个对校本共 58 本已登记哈希（`baseline/sources.json`、`baseline/alt-sources.json`）；八卷文字基准统一为初版初印（ADR-0130）。
+* 逐页转写：B 组卷 VI 底本 `vol6_arlima` 扫描页 1–12 已转写（ok=5、blank=7），B 组覆盖率 12/36525；A5 三页试金石（卷 I p.12、卷 III p.5、卷 VIII p.5）与卷 I 第 1 章印刷页 1–11 试点另计（H1 已完成 1923 底本溯源核订，9 条异文候选移交 D 组；H 组 H1–H6 收口完成，2026-12-23）。
+* 原文治理：`baseline/transcription/vol1/pages.jsonl`（页级台账）、`layout.jsonl`（页眉、边注折行与侧别、脚注分栏与跨页续接）、`baseline/errata/`（全局勘误表：JSONL 机器源＋生成人读册，`thorndike errata`）、`baseline/witnesses/`。
+* 译前对照：`ru/` 为俄语出版译本（Елена Ламанова 译，2018）的 GitBook 结构转换，覆盖原书卷 I 第 1–23 章，供翻译阶段交叉比较（`baseline/ru-paragraphs.jsonl` 1:1 段落清单；非文字基准，ADR-0146）。
 * 台账格式、页面结构实测与校验命令见 [baseline/README.md](baseline/README.md)。
 
 ## 工程与验证
 
-检查内核 `thorndike-core`（纯 Rust，无 Node.js / Python / Bun 运行时依赖）提供七项只读判据；`sep-core` 为 SEP-CN Rust 内核的完全独立副本（二进制 `sep`；六轴、termbase 引擎与 50+ 检查模块，ADR-0134）。术语／人名库为 SEP-CN `9c61660f9` 快照（`sep-cn` 剖面；ADR-0135）。开发、测试与门禁命令见 [thorndike-core/README.md](thorndike-core/README.md) 与 [sep-core/README.md](sep-core/README.md)；迁移总案与沙盘见 [specs/081-sep-cn-full-reuse-and-flow-rehearsal](specs/081-sep-cn-full-reuse-and-flow-rehearsal/spec.md)。
+检查内核 `thorndike-core`（纯 Rust，无 Node.js / Python / Bun 运行时依赖）提供七项只读判据与 `tei`／`errata`／`fb2`／`rounds` 子命令；`sep-core` 为 SEP-CN Rust 内核的完全独立副本（二进制 `sep`；六轴、termbase 引擎与 50+ 检查模块，ADR-0134）。术语／人名库为 SEP-CN `9c61660f9` 快照（`sep-cn` 剖面；ADR-0135）。开发、测试与门禁命令见 [thorndike-core/README.md](thorndike-core/README.md) 与 [sep-core/README.md](sep-core/README.md)；迁移总案与沙盘见 [specs/081-sep-cn-full-reuse-and-flow-rehearsal](specs/081-sep-cn-full-reuse-and-flow-rehearsal/spec.md)。
 
 ```sh
 cargo test --locked

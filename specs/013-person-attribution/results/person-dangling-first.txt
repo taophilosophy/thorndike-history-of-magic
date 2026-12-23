@@ -1,0 +1,4511 @@
+A.J. Ayer	religious-experience	14	
+Aas, Sean	disability	15	
+Abel, Theodor	dilthey	17	
+Abizadeh, Arash	immigration	20	
+Ablondi, Fred	cordemoy	21	
+Abner of Burgos	crescas	22	
+Abraham Bar Hiyya	gersonides	24	
+Abraham ibn Daud	crescas	25	
+Abrams, Marshall	fitness	27	
+Abramsky, Samson	logic-linear	28	
+Abravanel, Isaac	albo-joseph	29	
+Abrusci, V. Michele	logic-linear	30	
+Abū al-Barakāt al-Baghdādī	arabic-islamic-phil-math	31	
+Abū Bakr al-Rāzī / al-Rāzī / Rhazes / Razi	arabic-islamic-natural	32	
+Abū Bishr Mattā	al-farabi-logic	33	
+Abū Hāshim Jubā'ī	umar-khayyam	34	
+Abū Mūsā ʿĪsā ibn Usayyid	arabic-islamic-phil-math	35	
+Abū Sulaymān al-Sijistānī	theology-aristotle	36	
+Abu'l-Ḥasan Baṣrī	umar-khayyam	37	
+Abuʼl-Khayr, Abū Saʿīd	arabic-islamic-mysticism	38	
+Acar, Erman	belief-merging	39	
+Achillini, Alessandro	natphil-ren	42	
+Achinstein, Peter	scientific-explanation-20th	43	
+Ackermann, Wilhelm	logic-substructural	44	
+Aczel, Peter	quine-nf	45	
+Adam Loughnane	japanese-aesthetics	47	
+Adam Mickiewicz	luxemburg	48	
+Adam Wodeham	richard-sophister	49	
+Adams, John Quincy	fuller-margaret	50	
+Adams, Marilyn McCord	evil-kinds-origins	51	
+Adams, Robert Merrihew	evil-kinds-origins	52	
+Adamson, Peter	epicurus	53	
+Addison, Joseph	aesthetics-18th-british	55	
+Adickes, Erich	vaihinger	56	
+Adolf Grünbaum	spacetime-convensimul	57	
+Adolf von Harnack	scholz	59	
+Adolph Friedrich Hoffmann	18thGerman-preKant	60	
+Adret, Solomon ibn	falaquera	61	
+Aelius Aristides	olympiodorus	63	
+Aenesidemus	heraclitus	64	
+Aëtius	xenophanes	65	
+Aëtius	xenocrates	65	
+Agathe Calvelli-Adorno	adorno	66	
+Agathon	diodorus-cronus	67	
+Agné, Hans	global-democracy	68	
+Agnon, Shai Y.	scholem	69	
+Agren, G.	fitness	70	
+Agricola, Georgius	natphil-ren	71	
+Agricola, Rudolph	vives	72	
+Agrippa von Nettesheim, Heinrich Cornelius	agrippa-nettesheim	73	
+Aḥmad ibn al-Muʿtaṣim	theology-aristotle	75	
+Ahmad, Adil Mustafa	erotic-art	76	
+Ahmad, Aijaz	colonialism	77	
+Aiken, Howard	computing-history	78	
+Ailly, Peter of	buridan	79	
+Aizawa Seishisai	kokugaku-school	80	
+Ajdukiewicz, Kazimierz	lvov-warsaw	81	
+Akalaṅka Bhaṭṭa	jayaraasi	82	
+Akenside, Mark	aesthetics-18th-british	83	
+Akṣapāda	early-modern-india	84	
+al-Abharī / Athīr al-Dīn al-Abharī	arabic-islamic-phil-math	85	
+al-Ash‘ari	occasionalism	86	
+al-Bīrūnī	arabic-islamic-phil-math	87	
+al-Bukhārī, Shams al-Dīn Muḥammad	arabic-islamic-phil-math	88	
+al-Ghazālī	al-ghazali	90	
+al-Ḥillī / al-Ḥasan ibn Yūsuf al-Ḥillī	arabic-islamic-phil-math	91	
+al-Ījī / ʿAḍūd al-Dīn al-Ījī	arabic-islamic-phil-math	92	
+al-Jahiz	israeli	93	
+al-Karajī, Abū Bakr	umar-khayyam	94	
+al-Khāzin	umar-khayyam	95	
+al-Khwārizmī	arabic-islamic-phil-math	96	
+al-Kindī	al-kindi	97	
+al-Kindī	israeli	97	
+al-Layth	umar-khayyam	98	
+al-Māhānī	umar-khayyam	99	
+al-Nayrīzī	arabic-islamic-phil-math	101	
+al-Nayrīzī	theology-aristotle	101	
+al-Qūhī / Abū Sahl al-Qūhī	arabic-islamic-phil-math	102	
+al-Samawʾal	arabic-islamic-phil-math	103	
+al-Shahrastānī	arabic-islamic-phil-math	104	
+al-Sijzī	arabic-islamic-phil-math	105	
+al-Tabari	israeli	106	
+al-ʿĀmirī	theology-aristotle	107	
+Alain Enthoven	justice-healthcareaccess	109	
+Alain LeRoy Locke / Alain Locke	alexander-crummell	110	
+Alama, Jesse	necessary-sufficient	111	
+Alan Macdonald	spacetime-convensimul	112	
+Alan of Lille	analogy-medieval	113	
+Alban Berg	adorno	116	
+Albert of Saxony	richard-sophister	118	
+Albert the Great	lambert-auxerre	119	
+Alberti, Leandro	gianfrancesco-pico	120	
+Albo, Joseph	albo-joseph	121	
+Albrecht Becker-Freyseng	scholz	122	
+Albrecht Wellmer	adorno	123	
+Alchourrón, Carlos	epistemology-latin-america	124	
+Alcinous	bessarion	125	
+Alcmaeon	alcmaeon	126	
+Alcott, Bronson	fuller-margaret	127	
+Alcuin	boethius	128	
+Aldrich	william-jevons	129	
+Aldrovandi, Ulisse	natphil-ren	130	
+Alexander Crummell	alexander-crummell	131	
+Alexander Gottlieb Baumgarten	18thGerman-preKant	132	
+Alexander of Aphrodisias	delmedigo	133	
+Alexander of Hales	analogy-medieval	134	
+Alexander the Great	cosmopolitanism	135	
+Alexander V	gregory-rimini	136	
+Alexander, Larry	ethics-deontological	138	
+Alexander, Samuel	alexander	139	
+Alexinus	dialectical-school	140	
+Alexios I Komnenos	john-italos	141	
+Alexius Meinong	landmann-kalischer	142	
+Alexy, Robert	habermas	143	
+Alfakhar, Judah	falaquera	144	
+Alfonso of Aragon	lorenzo-valla	145	
+Alice	qt-entangle	149	
+Alison, Archibald	aesthetics-18th-british	153	
+Allen, Colin	it-moral-values	158	
+Allwein, Gerard	logic-linear	159	
+Alois Riehl	scholz	160	
+Aloni, Maria	dynamic-semantics	161	
+Alphonsus Vargas of Toledo	gregory-rimini	162	
+Alston, William	closure-epistemic	163	
+Alter, Robert	scholem	164	
+Altmann, Alexander	israeli	165	
+Alvarado, José Tomás	epistemology-latin-america	166	
+Alyngton, Robert / Robert Alyngton	alyngton	167	
+Alyngton, Robert / Robert Alyngton	sophismata	167	
+Ames, Roger T.	confucius	169	
+Ammonio, Andrea	erasmus	171	
+Ammonius Hermeiou	david	172	
+Ammonius Saccas	neoplatonism	173	
+Amundson, Ron	biology-philosophy	174	
+Amyraut, Moïse	la-forge	176	
+An Hyang	korean-confucianism	177	
+Anantavīrya	jayaraasi	179	
+Anaxagoras	democritus	180	
+Anaximander	alcmaeon	181	
+Anaximenes	alcmaeon	182	
+AnderBois, Scott	dynamic-semantics	183	
+Andersen, Mikkel Birkegaard	social-procedures	184	
+Anderson, A.R.	logic-relevance	185	
+Anderson, Alan Ross	logic-linear	186	
+Anderson, Elizabeth	economic-democracy	187	
+Anderson, Guy	langer	188	
+Anderson, Michael	it-moral-values	189	
+Anderson, Susan	it-moral-values	190	
+André of Neufchâteau	autrecourt	191	
+Andreas Capellanus	condemnation	193	
+Andreas Rüdiger	18thGerman-preKant	194	
+Andreoli, Jean-Marc	logic-linear	196	
+Andronikos Doukas	john-italos	199	
+Anebo	porphyry	201	
+Angelo Poliziano	lorenzo-valla	205	
+Angulimāla	buddhism-chan	206	
+Anna Julia Cooper	alexander-crummell	209	
+Annambhaṭṭa	early-modern-india	211	
+Annan, Kofi	sovereignty	212	
+Annas, Julia	democritus	213	
+Anne Fadiman	justice-healthcareaccess	214	
+Anne-Thésèse, Marquise de Lambert	18thGerman-preKant	215	
+Anscombe, Elizabeth	ethics-deontological	216	
+Anselm of Canterbury	descartes-ontological	217	
+Anthony Wood	legrand	218	
+Anthony, Susan B.	fuller-margaret	219	
+Antiochus of Ascalon	xenocrates	220	
+Antisthenes	diodorus-cronus	221	
+Antoine Le Grand	legrand	222	
+Antoine-Laurent Lavoisier	kant-science	223	
+Anton Deusing	locke-on-medicine	224	
+Anton Ulrich	18thGerman-preKant	226	
+Anton Wilhelm Amo	18thGerman-preKant	227	
+Antoniazzo Romano	bessarion	228	
+Antonio Beccadelli (Il Panormita)	lorenzo-valla	229	
+Antonio Loschi	lorenzo-valla	230	
+Antonio Persio	telesio	231	
+Antonio Telesio	telesio	232	
+Anzaldúa, Gloria	existentialism-mexican	233	
+Apel, Karl-Otto	habermas	234	
+Apianus, Petrus	copernicus	235	
+Apollonius Cronus	diodorus-cronus	236	
+Appiah, Anthony / Anthony Appiah	vaihinger	237	
+Apt, Krzysztof R.	logic-dynamic	238	
+Apuleius	illumination	239	
+Aquinas, Thomas / Thomas Aquinas	albert-great	240	
+Aquino, Frederick D.	religion-epistemology	241	
+Arago, Dominique François	duhem	242	
+Araki, Nobuyoshi	erotic-art	243	
+Arama, Isaac	albo-joseph	244	
+Aratus of Soli	grotius	245	
+Arcesilaus	timon-phlius	246	
+Archibugi, Daniele	global-democracy	247	
+Archilochus	heraclitus	248	
+Archytas	boethius	250	
+Ardabīlī, Ṣafī al-Dīn	arabic-islamic-mysticism	251	
+Arendt, Hannah	oakeshott	252	
+Argeia	dialectical-school	253	
+Argenterio, Giovanni	telesio	254	
+Ariew, André	fitness	255	
+Aristarchus of Samos	copernicus	256	
+Aristides	dialectical-school	257	
+Aristocles	timon-phlius	259	
+Aristophanes	diodorus-cronus	260	
+Aristoteles	dialectical-school	261	
+Aristotle	alcmaeon	262	
+Arló-Costa, Horacio	epistemology-latin-america	264	
+Armellini, Girolamo	gianfrancesco-pico	265	
+Armogathe, Jean-Robert	descartes-works	266	
+Armstrong, David / David Armstrong	closure-epistemic	267	
+Arnauld, Antoine / Antoine Arnauld	leibniz-mind	268	
+Arnauld, Antoine / Antoine Arnauld	descartes-works	268	
+Arnheim, Rudolf	ehrenfels	270	
+Arnold Ruge	bauer	271	
+Arnold, Matthew / Matthew Arnold	george-eliot	272	
+Arnold, Matthew / Matthew Arnold	alexander-crummell	272	
+Arrhenius, Gustaf	repugnant-conclusion	274	
+Arriaga, Rodrigo de	johann-sturm	275	
+Arrighetti, Graziano	epicurus	276	
+Arrow, Kenneth / Kenneth Arrow	ramsey-economics	277	
+Arrow, Kenneth / Kenneth Arrow	justice-healthcareaccess	277	
+Artemidorus	dialectical-school	278	
+Artemisia	dialectical-school	279	
+Arthur Eddington	spacetime-convensimul	281	
+Arthur Schopenhauer	landmann-kalischer	283	
+Artiga, Marc	information-biological	284	
+Artin, Emil	axiom-choice	285	
+Āryadeva	gorampa	287	
+Asaṅga	yogacara	288	
+Asch, Adrienne	disability-care-rationing	289	
+Ash, Michael	colonialism	290	
+Ashikaga Takauji	kokugaku-school	291	
+Ashkenazi, Shaul	delmedigo	292	
+Ashton, Michael	justice-moral-psych	293	
+Aspect, Alain	qt-entangle	294	
+Asperti, Andrea	logic-linear	295	
+Ast, Friedrich	gadamer	296	
+Astell, Mary / Mary Astell	john-norris	297	
+Asztalos, M.	boethius	298	
+Atanasoff, John	computing-history	299	
+Athenaeus	timon-phlius	300	
+Atten, Mark van	intuitionism	302	
+Audrey	necessary-sufficient	304	
+August Bebel	luxemburg	305	
+August Hermann Francke	18thGerman-preKant	306	
+Augustine	landmann-kalischer	307	
+Augustus De Morgan	leibniz-logic-influence	308	
+Auriol, Peter	auriol	310	
+Ausonius, Decimus Magnus	descartes-ethics	311	
+Austen, Jane	truth-coherence	312	
+Austin, J. L.	stebbing	313	
+Austin, John / John Austin	law-ideology	314	
+Avalokitavrata	srigupta	315	
+Avery, Oswald	genetics	316	
+Avron, Arnon	logic-relevance	317	
+Axelrod, Robert	altruism-biological	318	
+Axiothea	dialectical-school	319	
+Ayala, F. J.	biology-philosophy	320	
+Azarenka, Victoria	cloning	321	
+ʿAbd al-Laṭīf al-Baghdādī	theology-aristotle	323	
+ʿAyn al-Quḍāt	al-qudat	324	
+Baars, Bernard J.	frame-problem	330	
+Baba Deep Singh	sikh-philosophy	331	
+Babbage, Charles	william-jevons	332	
+Baceski, Tina	hume-aesthetics	333	
+Bachman, James	necessary-sufficient	334	
+Bächtold, Manuel	quantum-bayesian	335	
+Bäckstrand, Karin	global-democracy	336	
+Bacon, Francis / Francis Bacon	ethics-deontological	337	
+Bacon, Francis / Francis Bacon	leibniz-logic-influence	337	
+Baelde, David	logic-linear	339	
+Baetu, Tudor	genetics	340	
+Bahmanyār	umar-khayyam	341	
+Bahya ibn Paquda	abraham-daud	342	
+Bai Juyi	buddhism-chan	343	
+Baier, Annette / Annette Baier	reflective-equilibrium	344	
+Baillargeon, Renée	innateness-cognition	346	
+Baillet, Adrien	descartes-works	347	
+Baizhang Huaihai	buddhism-chan	349	
+Balbiani, Philippe	logic-dynamic	350	
+Baldwin, Stanley	stebbing	351	
+Bale, Alan	logic-massexpress	352	
+Ball, Hugo	scholem	353	
+Balme, David	democritus	354	
+Balog, Katalin	zombies	355	
+Baltag, Alexandru	dynamic-semantics	356	
+Baltimore, Joseph A.	epiphenomenalism	357	
+Baltzer-Jaray, Kimberly	reinach	358	
+Bambach, Charles	yorck	359	
+Ban Gu	han-dynasty	360	
+Ban Jieyu	han-dynasty	361	
+Ban Kōkei	kokugaku-school	362	
+Ban Zhao	han-dynasty	363	
+Banach, Stefan	axiom-choice	364	
+Baral, Chitta	belief-merging	365	
+Barbaro, Ermolao	natphil-ren	366	
+Barber, Alex	idiolects	367	
+Barclay, Roger	john-norris	369	
+Bardi, Andrea	copernicus	370	
+Barker, Chris	dynamic-semantics	371	
+Barker, Ernest	oakeshott	372	
+Barlaam the Calabrian	john-italos	373	
+Barnabas Smith	newton	374	
+Barner, David	logic-massexpress	375	
+Barnes, Elizabeth	disability	376	
+Barnes, Jonathan	zeno-elea	377	
+Baron-Cohen, Simon	innateness-cognition	378	
+Barr, Michael	logic-linear	379	
+Barrett, Justin L.	religion-epistemology	380	
+Barrio, Eduardo	logic-substructural	381	
+Barrow, Isaac	newton	382	
+Bartel, Christopher	it-moral-values	384	
+Barth, Karl / Karl Barth	scholem	385	
+Barth, Karl / Karl Barth	scholz	385	
+Bartholdi, John J., III	belief-merging	386	
+Bartholomew of Bruges	autrecourt	387	
+Bartoli, Matteo	gramsci	388	
+Bartolus of Sassoferrato	lorenzo-valla	389	
+Bartra, Roger	existentialism-mexican	390	
+Baruch Spinoza	leibniz-modal	391	
+Barwise, Jon	logic-relevance	392	
+Bas van Fraassen	reasoning-analogy	393	
+Basil	neoplatonism	394	
+Başkent, Can	social-procedures	396	
+Basson, Sebastian	natphil-ren	397	
+Bataille, Georges	erotic-art	398	
+Bateson, William	genetics	399	
+Batson, C. Daniel	justice-moral-psych	400	
+Battail, Jean-François	cordemoy	401	
+Batterman, Robert	bohr-correspondence	402	
+Batteux, Charles	hume-aesthetics	403	
+Baudius, Dominicus	grotius	404	
+Baumgartner, Michael	epiphenomenalism	406	
+Baxter, Donald L. M.	hume-aesthetics	407	
+Bayes, Thomas	bayes-theorem	408	
+Beall, Jc	logic-relevance	411	
+Beardsley, Monroe	langer	412	
+Beatty, John	fitness	414	
+Beauchamp, Tom	informed-consent	415	
+Beaudry, Jonas-Sébastien	disability	416	
+Beauvais, Vincent of	israeli	417	
+Beck, Jakob Sigismund	dilthey	419	
+Beck, Maximilian	reinach	420	
+Becker, Kelly	closure-epistemic	421	
+Becker, Oskar	intuitionism	422	
+Beckner, Morton	biology-philosophy	423	
+Beda, Noël	erasmus	424	
+Bedau, Mark	it-moral-values	425	
+Begon, Jessica	disability	427	
+Behmann, Heinrich	hilbert-program	428	
+Běhounek, Libor	logic-fuzzy	429	
+Behrman, Jere R.	ramsey-economics	430	
+Beitz, Charles	cosmopolitanism	431	
+Belgioioso, Giulia	descartes-works	432	
+Belinfante, Maurits	brouwer	433	
+Bell, Clive	erotic-art	435	
+Bell, John	qt-entangle	436	
+Bell, John L.	logic-infinitary	437	
+Bellah, Robert N.	confucius	438	
+Bellamy, Edward	dewey-political	439	
+Bellantoni, Stephen	logic-linear	440	
+Bellin, Gianluigi	logic-substructural	441	
+Belnap, Nuel	logic-relevance	442	
+Bělohlávek, Radim	logic-fuzzy	443	
+Belon, Pierre	natphil-ren	444	
+Bembo, Pietro	gianfrancesco-pico	445	
+Ben-Ner, Avner	justice-moral-psych	446	
+Benacerraf, Paul	arabic-islamic-phil-math	447	
+Benatar, David	repugnant-conclusion	448	
+Benedict XII	autrecourt	449	
+Benedict XVI	sovereignty	450	
+Beneke, Friedrich	vaihinger	451	
+Benhabib, Seyla	habermas	452	
+Benjamin, Walter / Walter Benjamin	bloch	454	
+Benjamin, Walter / Walter Benjamin	schlegel	454	
+Bennet, John	conway	455	
+Bennett, Charles	qt-entangle	456	
+Benovsky, Jiri	erotic-art	457	
+Bentham, Jeremy	oakeshott	458	
+Bentley, Richard	newton-philosophy	459	
+Benussi, Vittorio	ehrenfels	460	
+Benveniste, Emile	ricoeur	461	
+Bérault, Nicolas	vives	462	
+Bergen, Hendrik of	erasmus	464	
+Berleant, Arnold	environmental-aesthetics	467	
+Berman, Piotr	logic-dynamic	469	
+Bernard Matege	crescas	470	
+Bernard of Arezzo	autrecourt	471	
+Bernardino Telesio	lorenzo-valla	473	
+Berners-Lee, Tim	it-moral-values	474	
+Bernier of Nivelles	condemnation	475	
+Berry, Clifford	computing-history	477	
+Berthelot, Marcellin	duhem	478	
+Berthold of Moosburg	albert-great	479	
+Bertoloni Meli, Domenico	newton-principia	480	
+Bessarion	neoplatonism	482	
+Betegh, Gábor	democritus	483	
+Beth, Evert Willem	intuitionism	484	
+Betti, Emilio	gadamer	485	
+Bettina Brentano-von Arnim	bauer	486	
+Beurer, Johann Jakob	johann-sturm	487	
+Bexell, Magdalena	global-democracy	488	
+Bezos, Jeff	immigration	489	
+Bhai Gurdas	sikh-philosophy	490	
+Bhai Mani Singh	sikh-philosophy	491	
+Bhai Vir Singh	sikh-philosophy	492	
+Bhāsarvajña	jayaraasi	494	
+Bhāviveka	gorampa	495	
+Biale, David	scholem	496	
+Bialik, Chaim Nachman	scholem	497	
+Bianchi, Luca	condemnation	498	
+Biard, Joël	buridan	499	
+Bias of Priene	heraclitus	500	
+Bibago, Abraham	albo-joseph	501	
+Bieberbach, Ludwig	brouwer	502	
+Bierstadt, Albert	environmental-aesthetics	504	
+Bigelow, Julian	computing-history	505	
+Biggar, Nigel	euthanasia-voluntary	506	
+Bilkova, Marta	logic-relevance	507	
+Bimbó, Katalin	logic-linear	509	
+Birch, Thomas	cockburn	510	
+Biringuccio, Vannoccio	natphil-ren	511	
+Bishop, Elizabeth	langer	512	
+Bishop, Errett	axiom-choice	513	
+Bishop, John	faith	514	
+Bittner, Maria	dynamic-semantics	515	
+Bizard, Renée	la-forge	516	
+Black, Duncan	belief-merging	517	
+Black, Max	closure-epistemic	518	
+Black, R. D. C.	william-jevons	519	
+Blackett, Patrick	computing-history	521	
+Blake, Michael	immigration	522	
+Blanchot, Maurice / Maurice Blanchot	novalis	523	
+Blanchot, Maurice / Maurice Blanchot	schlegel	523	
+Blanshard, Brand	truth-coherence	524	
+Blåsjö, Viktor	copernicus	525	
+Blass, Andreas	logic-linear	526	
+Bloch, Ernst	bloch	527	
+Bloch, Karola	bloch	528	
+Bloch-von Stritzki, Else	bloch	529	
+Block, Ned	zombies	530	
+Blondel, Maurice	duhem	531	
+Bloom, Paul	innateness-cognition	532	
+Bloomfield, Leonard	idiolects	533	
+Blount, William (Lord Mountjoy)	erasmus	534	
+Blumberg, Albert E.	necessary-sufficient	535	
+Blumenberg, Hans	copernicus	536	
+Blumenthal, Otto	brouwer	537	
+Blund, John	binarium	538	
+Boas, Marie	newton-philosophy	539	
+Bob	qt-entangle	540	
+Bob Hale	hare	541	
+Bobbio, Norberto	gramsci	542	
+Boccadiferro, Ludovico	natphil-ren	543	
+Bochenski, I. M.	william-sherwood	544	
+Bocheński, Józef M.	lvov-warsaw	545	
+Bochner, Salomon	axiom-choice	546	
+Bock, Gertraud	johann-sturm	547	
+Bock, Konrad	johann-sturm	548	
+Bodde, Derk	chinese-phil-science	549	
+Bodhidharma	buddhism-chan	550	
+Bodichon, Barbara	george-eliot	551	
+Bodin, Jean	oakeshott	552	
+Boeckh, August	dilthey	553	
+Boehm, Rudolf	jaspers	554	
+Boehner, Philotheus	william-sherwood	555	
+Boethius of Dacia	obligationes	556	
+Boethius, Anicius	evil-kinds-origins	557	
+Boethus of Sidon	porphyry	559	
+Boffa, Maurice	quine-nf	560	
+Bognar, Greg	disability-care-rationing	562	
+Bohm, David	bohr-correspondence	563	
+Böhm-Bawerk, Eugen von	ehrenfels	564	
+Bohman, James	cosmopolitanism	565	
+Bolander, Thomas	social-procedures	567	
+Bolde, Samuel	lady-masham	568	
+Boldero, Edmund	newton-philosophy	569	
+Boles, Terry	justice-moral-psych	570	
+Boltzmann, Ludwig	ehrenfels	571	
+Bolyai, János	geometry-19th	572	
+Bolzano, Bernard	bolzano	573	
+Bondi, Hermann	cosmology-30s	575	
+Boniface VIII	giles	577	
+BonJour, Laurence	closure-epistemic	578	
+Bonnay, Denis	logical-consequence	579	
+Booker T. Washington	alexander-crummell	580	
+Boorse, Christopher	disability	581	
+Booth, Andrew	computing-history	582	
+Bordiga, Amadeo	gramsci	583	
+Bordin	descartes-works	584	
+Borel, Émile	intuitionism	585	
+Borer, Hagit	logic-massexpress	586	
+Born, Max	bohr-correspondence	587	
+Bornius, Henricus	johann-sturm	588	
+Borrows, John	colonialism	589	
+Borthwick, Richard	necessary-sufficient	590	
+Bos, E. P.	william-sherwood	591	
+Bosanquet, Bernard	oakeshott	592	
+Boscovich, Roger Joseph	change	593	
+Bossuet, Jacques-Bénigne	lady-masham	594	
+Bostock, David	deductivism-mathematics	595	
+Boston Crummell	alexander-crummell	596	
+Bostrom, Nick	it-moral-values	597	
+Bötrül	gelukpa	598	
+Bouchard, Frédéric	fitness	600	
+Boulliau, Ismaël	newton-principia	601	
+Bourbaki	axiom-choice	602	
+Bourguet	leibniz-modal	603	
+Bourrat, Pierrick	fitness	604	
+Bousset, Wilhelm	scholem	605	
+Bouty, Edmond	duhem	606	
+Boxer, Laurence	social-procedures	607	
+Boyd, Robert	innateness-cognition	608	
+Boyer, Carl	descartes-works	609	
+Boyle, Robert	emilie-du-chatelet	610	
+Boyle, Robert	descartes-works	610	
+Bradley, A.C.	bradley	612	
+Bradley, Charles	bradley	613	
+Bradley, F. H.	hegel-social-political	614	
+Bradley, George Granville	bradley	616	
+Bradley, James	newton-principia	617	
+Bradwardine, Thomas / Thomas Bradwardine	buridan	618	
+Bradwardine, Thomas / Thomas Bradwardine	sophismata	618	
+Brady, Emily	environmental-aesthetics	619	
+Brady, Ross	logic-relevance	620	
+Bramhall, John	hobbes-moral	621	
+Brams, Steven J.	social-procedures	622	
+Brand, Stewart	it-moral-values	623	
+Brandes, Ernst	august-rehberg	624	
+Brandon, Robert / Robert Brandom	biology-philosophy	625	
+Brands, Hartmut	william-sherwood	626	
+Brandt, Richard B.	reflective-equilibrium	627	
+Brasoveanu, Adrian	dynamic-semantics	628	
+Bratman, Michael	intention	629	
+Bräuer	aesthetic-testimony	630	
+Bregy	descartes-works	631	
+Breheny, Richard	logic-massexpress	632	
+Brentano, Franz	intentionality-ancient	633	
+Breteuil, Louis Nicholas le Tonnelier de	emilie-du-chatelet	634	
+Breuer, Josef	bergson	635	
+Bṛhaspati	jayaraasi	636	
+Brian Ellis	spacetime-convensimul	637	
+Bricot, Thomas	natphil-ren	638	
+Brito, Radulphus	buridan	639	
+Broad, C. D.	stebbing	640	
+Brock, Dan	disability-care-rationing	641	
+Brock, Gillian	immigration	642	
+Brod, Max	ehrenfels	643	
+Brom, Luco Johan van den	omnipresence	644	
+Bromberger, Sylvan	scientific-explanation-20th	645	
+Brook Ziporyn	zhu-xi	646	
+Brooke, Lord (Robert Greville)	cambridge-platonists	647	
+Brooks, E. Bruce	confucius	648	
+Brooks, Rodney	bodily-awareness	649	
+Broome, John	ethics-deontological	650	
+Brouwer, Lize	intuitionism	651	
+Brown, Dan	experimental-aesthetics	653	
+Brown, Stuart Gerry	hume-aesthetics	654	
+Bruce Bridgeman	action-perception	656	
+Brucioli, Antonio	natphil-ren	657	
+Bruckner, Anton	ehrenfels	659	
+Brueckner, Anthony	closure-epistemic	660	
+Bruegel, Pieter	ingarden	661	
+Bruguière, Jane de	bayle	662	
+Brukner, Časlav	quantum-bayesian	663	
+Brumberg-Chaumont, Julie	william-sherwood	664	
+Bruno, Giordano / Giordano Bruno	copernicus	666	
+Bruno, Giordano / Giordano Bruno	18thGerman-preKant	666	
+Brutus, Marcus Junius	godwin	667	
+Buber, Martin	scholem	668	
+Buchak, Lara	faith	669	
+Buchanan, Allen / Allen Buchanan	global-democracy	670	
+Buchanan, James M.	contractarianism	671	
+Büchner, Georg	novalis	672	
+Buckareff, Andrei	faith	673	
+Buckland, William	origin-descent	674	
+Bucoldianus, Gerardus	natphil-ren	675	
+Buddhaghosa	modesty-humility	677	
+Buddhapālita	gelukpa	678	
+Budé, Guillaume	bessarion	679	
+Bueno, Otávio	epistemology-latin-america	681	
+Bukharin, Nikolai / Nikolai Bukharin	gramsci	684	
+Bukharin, Nikolai / Nikolai Bukharin	luxemburg	684	
+Bulatov, Andrei	computability	685	
+Bullough, Edward	erotic-art	686	
+Bultmann, Rudolf	yorck	687	
+Bumford, Dylan	dynamic-semantics	688	
+Bunge, Mario	it-moral-values	689	
+Bunt, Harry	logic-massexpress	690	
+Burali-Forti, Cesare	quine-nf	691	
+Búrca, Gráinne de	global-democracy	692	
+Burckhardt, Jakob	scholem	693	
+Burge, Tyler	logic-massexpress	694	
+Burgess, John P.	deductivism-mathematics	695	
+Buridan, John [Jean] / John Buridan	duhem	696	
+Burke, Edmund	aesthetics-18th-british	697	
+Burks, Arthur	computing-history	698	
+Burley, Walter / Burleigh / Walter Burley	buridan	699	
+Burley, Walter / Burleigh / Walter Burley	richard-sophister	699	
+Burman, Frans	descartes-ethics	700	
+Burnet, Thomas	cockburn	701	
+Burstall, Rod M.	logic-dynamic	702	
+Burton, Robert	vives	703	
+Burtt, E. A.	cassirer	704	
+Bush, Vannevar	computing-history	705	
+Busia, K. A.	african-ethics	706	
+Butler, Joseph / Joseph Butler	bradley-moral	707	
+Butler, Joseph / Joseph Butler	leibniz-ethics	707	
+Butterfield, Herbert	oakeshott	708	
+Byron, Lord	environmental-aesthetics	709	
+C. G. Ludovici (Carl Günther Ludovici)	18thGerman-preKant	715	
+Cabrera, Luis	cosmopolitanism	716	
+Caesalpino, Andrea	johann-sturm	717	
+Cahill, Ann	erotic-art	718	
+Cai Yong	han-dynasty	719	
+Cain, Mark	innateness-cognition	720	
+Caird, Edward	bradley	721	
+Cajetan, Thomas de Vio	analogy-medieval	722	
+Calcott, Brett	information-biological	723	
+Caligula	godwin	724	
+Calkins, Mary	langer	725	
+Callias	zeno-elea	726	
+Callimachus	diodorus-cronus	728	
+Callus, Daniel	binarium	729	
+Cam, Phil	children	730	
+Camerarius, Joachim	copernicus	731	
+Camp, Elizabeth	imaginative-resistance	732	
+Campanella, Tommaso	bloch	733	
+Campbell	zombies	734	
+Campbell, Dugald	african-ethics	735	
+Campbell, N. R.	cosmology-30s	736	
+Candrakīrti	gelukpa	737	
+Caney, Simon	global-democracy	738	
+Cangrande della Scala	marsilius-padua	739	
+Canguilhem, Georges	george-eliot	740	
+Cao Cao	han-dynasty	742	
+Capper, Charles	fuller-margaret	743	
+Capreolus, John	auriol	744	
+Carafa, Alfonso III	telesio	745	
+Carafa, Ferrante	telesio	746	
+Carafa, Giovanna	gianfrancesco-pico	747	
+Carathéodory, Constantin	brouwer	748	
+Cardano, Girolamo	telesio	749	
+Cardoso, Isaac	gomez-pereira	750	
+Carens, Joseph	immigration	751	
+Carey, Susan	innateness-cognition	752	
+Carington, Whately	epiphenomenalism	753	
+Carl Immanuel Diez	schlegel	754	
+Carl Spitteler	landmann-kalischer	755	
+Carl Stumpf	landmann-kalischer	756	
+Carlos, Don	gomez-pereira	757	
+Carlson, Allen	environmental-aesthetics	758	
+Carlson, Greg	logic-massexpress	759	
+Carlyle, Thomas / Thomas Carlyle	fuller-margaret	760	
+Carnap, Rudolf	logical-consequence	761	
+Carnap, Rudolf	necessary-sufficient	761	
+Carnap, Rudolf	leibniz-modal	761	
+Carneades	carneades	762	
+Carol Gilligan	justice-virtue	763	
+Caroline Böhmer	schlegel	765	
+Caroline of Ansbach	newton-philosophy	766	
+Carroll, Noël	hume-aesthetics	768	
+Carruthers, Peter	innateness-cognition	769	
+Carson, Scott	fitness	770	
+Carsun Chang	zhu-xi	771	
+Cartwright, Helen Morris	logic-massexpress	772	
+Cartwright, Nancy / Nancy Cartwright	davidson	773	
+Carugo, Adriano	duhem	774	
+Carvalho, Daniel Campos de	global-democracy	775	
+Casaubon, Méric	xenophanes	776	
+Case, John	johann-sturm	777	
+Caso, Antonio	existentialism-mexican	778	
+Cassam, Quassim	bodily-awareness	780	
+Cassini, Giovanni Domenico	newton-principia	781	
+Cassirer, Bruno	cassirer	783	
+Cassirer, Ernst / Ernst Cassirer	leibniz-logic-influence	784	
+Castañeda, Héctor-Neri	omniscience	785	
+Castellanos, Rosario	existentialism-mexican	786	
+Castle	behaviorism	787	
+Cataldo, Peter J.	double-effect	788	
+Catena, Pietro	zabarella	789	
+Caterus	descartes-works	790	
+Cather, Willa	bergson	792	
+Catherine of Aragon	vives	794	
+Catilinet, Jean	agrippa-nettesheim	795	
+Catone Sacco	lorenzo-valla	796	
+Cavalli, Francesco	natphil-ren	798	
+Cavendish, Margaret Lucas	rationalism-early-modern	799	
+Cayley, Arthur	geometry-19th	800	
+Celestine V	giles	801	
+Certeau, Michel de	ricoeur	802	
+Cervesato, Iliano	logic-linear	803	
+Césaire, Aimé	colonialism	804	
+Cesare Beccaria	kant-social-political	805	
+Chaerephon	wisdom-analytic	807	
+Chaerestrata	epicurus	808	
+Chakrabarty, Dipesh	colonialism	809	
+Chakravarty, Sukhamoy	ramsey-economics	810	
+Chalmers, David	langer	811	
+Chambers, Robert	origin-descent	812	
+Chamfort	schlegel	813	
+Champaignac, Jean de	natphil-ren	814	
+Champier, Symphorien	bessarion	815	
+Champollion, Lucas	logic-massexpress	816	
+Chan Wing-tsit	zhu-xi	817	
+Chandler, Jake	necessary-sufficient	819	
+Chang, Chen Chung	logic-infinitary	821	
+Changkya Rolpé Dorjé	gelukpa	822	
+Channing, William Ellery	fuller-margaret	823	
+Chanut, Pierre / Chanut, Pierre Chanut	descartes-works	824	
+Chanut, Pierre / Chanut, Pierre Chanut	descartes-ethics	824	
+Chapa Chökyi Senggé	epistemology-language-tibetan	825	
+Chapman, John	george-eliot	826	
+Charity Hicks	alexander-crummell	827	
+Charles Baudelaire	japanese-aesthetics	828	
+Charles Darwin	reasoning-analogy	829	
+Charles Fourier	bauer	830	
+Charles Fried	justice-healthcareaccess	831	
+Charles I	newton	832	
+Charles II	newton	833	
+Charles Sanders Peirce	schema	838	
+Charles V	erasmus	839	
+Charlow, Simon	dynamic-semantics	841	
+Chase, Martha	genetics	842	
+Châtelet, Émilie du / Du Châtelet	emilie-du-chatelet	843	
+Chater, Nick	innateness-cognition	844	
+Chatton, Walter	crathorn	845	
+Chaucer, Geoffrey	godwin	846	
+Chaudhuri, Kaustuv	logic-linear	847	
+Chāvoshī, J.A.	umar-khayyam	848	
+Chayet, Adèle	duhem	849	
+Chazelles, Marie de	cordemoy	850	
+Chemla, Emmanuel	dynamic-semantics	851	
+Chen Liang	zhu-xi	853	
+Cheng brothers	dai-zhen	854	
+Cheng Chung-ying	zhu-xi	855	
+Cheng Yi	zhu-xi	858	
+Chengguan	korean-buddhism	859	
+Chernyshevsky, Nikolay	godwin	860	
+Chevalley, Claude	axiom-choice	862	
+Chibber, Vivek	colonialism	863	
+Chierchia, Gennaro	logic-massexpress	864	
+Chignell, Andrew	evil-kinds-origins	865	
+Child, Lydia Maria	fuller-margaret	866	
+Childress, James	informed-consent	867	
+Chinhŭng	korean-buddhism	868	
+Chinul	korean-buddhism	869	
+Chislenko, Eugene	intention	871	
+Chladenius, Johann Martin	gadamer	872	
+Chomsky, Noam	early-modern-india	873	
+Chŏng Chedu	korean-philosophy	874	
+Chŏng Mongju	korean-confucianism	875	
+Chŏng Tojŏn	korean-buddhism	876	
+Chŏng Yagyong, Tasan	korean-philosophy	877	
+Chŏng Yakchŏn	korean-confucianism	878	
+Chŏng Yakchong	korean-confucianism	879	
+Chopin, Frédéric	fuller-margaret	880	
+Chouet, Robert	la-forge	881	
+Christian August Crusius	18thGerman-preKant	882	
+Christian Hermann Weisse	bauer	883	
+Christian Wildberg	olympiodorus	885	
+Christiansen, Morten	innateness-cognition	886	
+Christina, Queen of Sweden	descartes-works	887	
+Christine de Pizan	boethius	888	
+Christo	environmental-aesthetics	890	
+Chrysippus	dialectical-school	892	
+Chrysostom, John	erasmus	893	
+Chumikpa Senggépel	epistemology-language-tibetan	894	
+Church, Alonzo / Alonzo Church	schema	895	
+Church, Alonzo / Alonzo Church	deductivism-mathematics	895	
+Churchland, Paul	behaviorism	897	
+Chwe, Michael Suk-Young	social-procedures	898	
+Ch’egwan	korean-buddhism	899	
+Ch’oe Che-u	korean-philosophy	900	
+Ch’oe Hangi	korean-philosophy	901	
+Ch’oe Namsŏn	korean-buddhism	902	
+Ch’ungsŏn	korean-confucianism	903	
+Cicero, Marcus Tullius	dialectical-school	904	
+Cinque (Joseph Cinqué)	alexander-crummell	905	
+Cintula, Petr	logic-fuzzy	906	
+Cittadini da Faenza, Antonio	gianfrancesco-pico	907	
+Clairaut, Alexis	newton	908	
+Clara Zetkin	luxemburg	909	
+Clark, Kelly James	religion-epistemology	910	
+Clark, Kenneth	erotic-art	911	
+Clarke, Edward	lady-masham	912	
+Clarke, James Freeman	fuller-margaret	913	
+Clarke, Samuel / Samuel Clarke	emilie-du-chatelet	914	
+Clarke, Samuel / Samuel Clarke	legrand	914	
+Clauberg, Johannes	occasionalism	915	
+Clauser, John	qt-entangle	916	
+Clavel-Vazquez, Adriana	imaginative-resistance	917	
+Clavius, Christopher	natphil-ren	918	
+Clay, Diskin	epicurus	919	
+Clayman, D.	timon-phlius	920	
+Cleanthes	intentionality-ancient	921	
+Clement of Alexandria	xenophanes	922	
+Clement of Alexandria	intentionality-ancient	922	
+Clement V	giles	923	
+Clement VI	autrecourt	924	
+Clement VII	copernicus	925	
+Cleomenes	mandeville	926	
+Cleopatra	aesthetic-testimony	927	
+Clerc, Nicolas-Gabriel	confucius	928	
+Clerselier	descartes-works	929	
+Clifford, William Kingdon	faith	930	
+Cline, William R.	ramsey-economics	931	
+Clinomachus of Thurii	dialectical-school	932	
+Clitomachus	carneades	933	
+Cloots, Anacharsis	cosmopolitanism	934	
+Coady, C. A. J.	anscombe	935	
+Coase, Ronald	economic-democracy	936	
+Cobham, Alan	computability	937	
+Cobreros, Pablo	logical-consequence	938	
+Cocchiarella, Nino	logic-massexpress	939	
+Coeckelbergh, Mark	it-moral-values	941	
+Cohen, Felix S.	langer	942	
+Cohen, Hermann	scholem	943	
+Cohen, I. Bernard	newton-principia	944	
+Cohen, Joshua	global-democracy	945	
+Cohen, L. Jonathan	faith	946	
+Cohen, Paul J.	axiom-choice	947	
+Cohen, Ronnie	it-moral-values	948	
+Cohen, Stewart	closure-epistemic	949	
+Cole, G.D.H.	dewey-political	950	
+Cole, Phillip	immigration	951	
+Cole, Phyllis	fuller-margaret	952	
+Colet, John	erasmus	954	
+Collier, Arthur	john-norris	955	
+Collingwood, R.G.	oakeshott	956	
+Collins, Anthony	lady-masham	957	
+Collins, John	newton	958	
+Collins, John (philosophy of language)	idiolects	959	
+Colonna, Landolfo	marsilius-padua	960	
+Colonna, Sciarra	marsilius-padua	961	
+Comenius, John Amos	natphil-ren	963	
+Comesaña, Juan	epistemology-latin-america	964	
+Comfort, Nathaniel	genetics	965	
+Comte, Auguste	origin-descent	966	
+Condorcet, Marie Jean Antoine Nicolas de Caritat, Marquis de	jury-theorems	968	
+Conn, Christopher	omnipresence	970	
+Connolly, Niall	imaginative-resistance	971	
+Connor, Margaret	cockburn	972	
+Conrad, Theodor	reinach	973	
+Conrad-Martius, Hedwig	reinach	974	
+Constant, Benjamin	oakeshott	975	
+Constantine Africanus	israeli	976	
+Cook Ding	zhu-xi	979	
+Cook, Stephen	logic-linear	981	
+Cooper, Anthony Ashley (3rd Earl of Shaftesbury) / Anthony Ashley Cooper	cambridge-platonists	982	
+Cooper, John	democritus	983	
+Cooper, John M.	epicurus	984	
+Copeland, B. Jack	computing-history	985	
+Corbin, Henri	ibn-kammuna	987	
+Corblin, Francis	logic-massexpress	988	
+Cordelia	paradox-of-tragedy	989	
+Cordemoy, Géraud de / Géraud de Cordemoy	leibniz-mind	990	
+Cordemoy, Géraud de / Géraud de Cordemoy	descartes-works	990	
+Cordemoy, Louis-Géraud de	cordemoy	991	
+Coriolis, Gaspard-Gustave	newton-principia	992	
+Coronel, Antony	demonstration-medieval	994	
+Cortasmenos, John	bessarion	995	
+Corvinus, Laurentius	copernicus	996	
+Cosimo de' Medici	natphil-ren	997	
+Cosmides, Leda	innateness-cognition	998	
+Costa, Paul	justice-moral-psych	1000	
+Costelloe, Timothy M.	hume-aesthetics	1001	
+Cotnoir, Aaron	logic-massexpress	1003	
+Cotta, Gaius Aurelius	carneades	1004	
+Coulthard, Glen	colonialism	1005	
+Cournot, Antoine Augustin	langer	1006	
+Cousin, Victor	antonio-rosmini	1007	
+Cowell, Edward Byles	umar-khayyam	1008	
+Cowie, Fiona	innateness-cognition	1009	
+Cowling, Maurice	oakeshott	1010	
+Cowling, Sam	omnipresence	1011	
+Crabbé, Marcel	quine-nf	1012	
+Cradock, Elizabeth	conway	1013	
+Craig, William Lane	omniscience	1014	
+Crantor of Soli	xenocrates	1015	
+Crates	timon-phlius	1016	
+Cratylus	intentionality-ancient	1018	
+Crawford, Donald	environmental-aesthetics	1019	
+Cray, Wesley D.	omnipresence	1020	
+Cremona, Gerard of	israeli	1021	
+Cremonini, Cesare	duhem	1022	
+Crescas, Hasdai	albo-joseph	1023	
+Cresto, Eleonora	epistemology-latin-america	1024	
+Crick, Francis	genetics	1025	
+Crisp, Roger	anscombe	1026	
+Critias	intentionality-ancient	1028	
+Critolaus	carneades	1029	
+Crivellati, Cesare	natphil-ren	1030	
+Croce, Benedetto	oakeshott	1031	
+Crombie, A. C.	duhem	1032	
+Cromwell, Oliver	newton	1033	
+Cromwell, Richard	newton	1034	
+Cross, John	george-eliot	1035	
+Crossley, James	mandeville	1036	
+Crowe, Michael	copernicus	1037	
+Croy, William de	vives	1038	
+Crupi, Vincenzo	necessary-sufficient	1039	
+Csikszentmihalyi, Mark	chinese-phil-science	1040	
+Cudworth, Ralph / Ralph Cudworth	lady-masham	1041	
+Cullen, Christopher	chinese-phil-science	1042	
+Culverwell, Nathaniel	cambridge-platonists	1043	
+Cumming, John	george-eliot	1044	
+Curien, Pierre-Louis	logic-linear	1045	
+Currie, Gregory	imaginative-resistance	1046	
+Curry, Haskell Brooks	deductivism-mathematics	1047	
+Curti, (Cardinal)	autrecourt	1048	
+Cuvier, Georges	origin-descent	1049	
+Czeżowski, Tadeusz	lvov-warsaw	1050	
+D'Alembert, Jean le Rond	montesquieu	1056	
+D'Alembert, Jean le Rond	newton	1056	
+Dabringer, Gerhard	it-moral-values	1058	
+Daehaeng	korean-buddhism	1059	
+Dahl, Robert	economic-democracy	1060	
+Dahrendorf, Ralf	erasmus	1061	
+Dahui Zonggao	korean-buddhism	1062	
+Dai Zhen	dai-zhen	1063	
+Dal Lago, Ugo	logic-linear	1064	
+Dalen, Dirk van	intuitionism	1065	
+Damaris Masham	lady-masham	1066	
+Damascius	neoplatonism	1067	
+Dąmbska, Izydora	lvov-warsaw	1068	
+Damon	zeno-elea	1069	
+Damourette, Jacques	logic-massexpress	1070	
+Dan, Joseph	scholem	1072	
+Dana, Jason	justice-moral-psych	1074	
+Danecki	logic-dynamic	1076	
+Daniel Bell	law-ideology	1077	
+Daniel Sennert	locke-on-medicine	1078	
+Daniels, Norman / Norman Daniels	reflective-equilibrium	1080	
+Danielson, Peter	it-moral-values	1081	
+Danos, Vincent	logic-linear	1082	
+Dante	schlegel	1083	
+Dao Qian	zhu-xi	1084	
+Darboux, Gaston	duhem	1085	
+Darden, Lindley	biology-philosophy	1086	
+Dargazīnī, Qawwām al-Dīn	al-qudat	1087	
+Dārimī, ʿUthmān ibn Saʿīd al-	ibn-taymiyya	1088	
+Darrigol, Olivier	bohr-correspondence	1089	
+Dasgupta, Partha	ramsey-economics	1091	
+Dashtakī, Ghiyāth al-Dīn Manṣur	arabic-islamic-mysticism	1092	
+Dashtakī, Ghiyāth al-Dīn Manṣur	theology-aristotle	1092	
+Dashtakī, Mīr Ṣadr al-Dīn	arabic-islamic-mysticism	1093	
+Dauben, Joseph W.	logic-fuzzy	1094	
+Daubert, Johannes	reinach	1095	
+David Malament	spacetime-convensimul	1100	
+David Qimhi	israeli	1102	
+David Schmidtz	justice-virtue	1104	
+David Thomas	locke-on-medicine	1105	
+Davidowicz, Klaus S.	scholem	1107	
+Davidson, Donald	truth-coherence	1108	
+Davidson, Maria	erotic-art	1109	
+Davies, Emily	george-eliot	1110	
+Davies, Stephen	erotic-art	1111	
+Davis, Stephen T.	omniscience	1112	
+Dawānī, Jalāl al-Dīn	arabic-islamic-mysticism	1113	
+Dawkins, Richard	biology-philosophy	1114	
+Day, Willard	behaviorism	1115	
+de Almeida, Claudio Gonçalves	epistemology-latin-america	1116	
+de Finetti, Bruno	quantum-bayesian	1118	
+De Giacomo, Giuseppe	logic-dynamic	1119	
+De Groote, Philippe	logic-linear	1120	
+de Jouvenel, Bertrand	sovereignty	1121	
+de Laguna, Grace	langer	1122	
+De Libera, Alain	condemnation	1123	
+De Lolme, Jean Louis	august-rehberg	1124	
+de Man, Paul	novalis	1125	
+De Mowbray, Malcolm	condemnation	1126	
+de Olaso, Ezequiel	epistemology-latin-america	1127	
+de Rijk, L. M.	william-sherwood	1128	
+de Rossi, Azariah	albo-joseph	1129	
+de Sailly	duhem	1130	
+De Santis, Daniele	reinach	1131	
+de Sitter, Willem	cosmology-30s	1132	
+de Soto, Domingo	duhem	1133	
+De Sousa, Ronald	imaginative-resistance	1134	
+De Voisin, Louis	albo-joseph	1135	
+De Volder	leibniz-mind	1136	
+Defoe, Daniel	novalis	1138	
+Dekker, Paul	dynamic-semantics	1139	
+del Ferro, Scipione	umar-khayyam	1140	
+Del Soldato, Eva	natphil-ren	1141	
+Delacroix, Eugène	erotic-art	1142	
+Delande, Olivier	logic-linear	1143	
+Deleuze, Gilles	bergson	1144	
+della Rovere, Francesco	bessarion	1146	
+della Valle, Paolo	zabarella	1147	
+Democedes	alcmaeon	1149	
+Democrates	democritus	1150	
+Democritus	arabic-islamic-phil-math	1151	
+den Hartogh, Govert	organ-donation	1153	
+Dennett, Daniel	behaviorism	1155	
+DePaul, Michael R.	reflective-equilibrium	1156	
+Depew, David	origin-descent	1157	
+DeRose, Keith	closure-epistemic	1159	
+Derrida, Jacques	bergson	1160	
+Des Bosses	leibniz-mind	1161	
+Desargues, Gérard	geometry-19th	1162	
+Descartes, René / René Descartes	descartes-works	1163	
+Descartes, René / René Descartes	gadamer-aesthetics	1163	
+Destutt de Tracy	law-ideology	1165	
+Detlev Claussen	adorno	1166	
+Deutsch, David	qt-entangle	1167	
+Devadatta	buddhism-chan	1168	
+Dewey, John / John Dewey	dewey-political	1169	
+Dharmakīrti	gelukpa	1170	
+Dharmamitra	srigupta	1171	
+Dharmapāla	yogacara	1172	
+Di Cosmo, Roberto	logic-linear	1174	
+Diaconescu, Radu	intuitionism	1175	
+Diagoras	bayle	1176	
+Diamond, Peter	ramsey-economics	1177	
+Dickens, Charles	paradox-of-tragedy	1179	
+Dickie, George	hume-aesthetics	1180	
+Dickmann, M. A.	logic-infinitary	1181	
+Didier of Monte Cassino	peter-damian	1183	
+Dietrich of Freiberg	albert-great	1184	
+Dietrich, Franz	jury-theorems	1185	
+Digby, Kenelm	cambridge-platonists	1186	
+Dignāga	korean-buddhism	1187	
+Dijksterhuis, E. J.	cassirer	1188	
+Dilthey, Wilhelm / Wilhelm Dilthey	dilthey	1189	
+Dilthey, Wilhelm / Wilhelm Dilthey	gadamer-aesthetics	1189	
+Dinet, Jacques	henricus-regius	1190	
+Dingle, Herbert	cosmology-30s	1191	
+Dio	dialectical-school	1192	
+Diodorus Cronus	dialectical-school	1193	
+Diogenes Laertius	alcmaeon	1194	
+Diogenes of Babylon	carneades	1195	
+Dionysius of Chalcedon	dialectical-school	1196	
+Dionysius the Areopagite	abner-burgos	1197	
+Dioscorides	natphil-ren	1198	
+DiSalle, Robert	newton-principia	1200	
+Disraeli	bauer	1201	
+Ditmarsch, Hans van / Van Ditmarsch, Hans	dynamic-semantics	1202	
+Ditmarsch, Hans van / Van Ditmarsch, Hans	logic-dynamic	1202	
+Dix, Otto	erotic-art	1203	
+Dobbs, Betty Jo Teeter	newton-philosophy	1204	
+Dobzhansky, Theodosius	ecological-genetics	1205	
+Dodwell, Henry	john-norris	1206	
+Doetjes, Jenny	logic-massexpress	1207	
+Dōgen	japanese-aesthetics	1208	
+Dokic, Jérôme	bodily-awareness	1209	
+Dolpopa	gorampa	1210	
+Dolz, Juan	vives	1211	
+Domenico Giulini	spacetime-convensimul	1212	
+Donagan, Alan	informed-consent	1214	
+Donato, Girolamo	delmedigo	1216	
+Donatus	peter-spain	1217	
+Dong Zhongshu	chinese-phil-medicine	1218	
+Doolittle, W. Ford	fitness	1220	
+Doppelmayr, Johann Gabriel	johann-sturm	1221	
+Dorandi, Tiziano	epicurus	1222	
+Dormandy, Katherine	faith	1223	
+Dorothea Christiane Erxleben (née Leporin)	18thGerman-preKant	1224	
+Dorothea Veit	schlegel	1225	
+Dorsey, Dale	truth-coherence	1227	
+Douglas Duckworth	gelukpa	1229	
+Douglas Hofstadter	reasoning-analogy	1230	
+Douven, Igor	necessary-sufficient	1231	
+Downing, Peter	necessary-sufficient	1232	
+Drake, Frank R.	logic-infinitary	1233	
+Dred Scott	alexander-crummell	1234	
+Dretske, Fred / Fred Dretske	closure-epistemic	1235	
+Dreyfus, Hubert L.	frame-problem	1236	
+Driver, Julia	imaginative-resistance	1237	
+Droysen, Johann Gustav	oakeshott	1238	
+Dryzek, John	global-democracy	1239	
+Du Hamel, Jean Baptiste	johann-sturm	1240	
+Duan Yucai	dai-zhen	1241	
+DuBois, James M.	reinach	1242	
+Dubos, Jean-Baptiste	hume-aesthetics	1243	
+Ducasse, C. J.	environmental-aesthetics	1244	
+Duddy, Conal	belief-merging	1245	
+Duden, Barbara	genetics	1246	
+Dufrenne, Mikel	ingarden	1247	
+Dughet, Gaspard	environmental-aesthetics	1248	
+Duhem, Hélène	duhem	1249	
+Duhem, Pierre	duhem	1250	
+Dühring, Eugen	vaihinger	1251	
+Dullaert, Jan	vives	1252	
+Dummett, Michael	logic-fuzzy	1253	
+Dummett, Michael	brouwer	1253	
+Dunash Ibn Tamim	israeli	1254	
+Duncan-Jones, Austin	stebbing	1255	
+Dunn, J. Michael	logic-relevance	1256	
+Duns Scotus, John / Duns Scotus / Scotus, John Duns	occasionalism	1257	
+Duns Scotus, John / Duns Scotus / Scotus, John Duns	albert-great	1257	
+Dupleix, Scipion	natphil-ren	1258	
+Duplessis-Mornay, Philippe	la-forge	1259	
+Durà-Vilà, Víctor	hume-aesthetics	1260	
+Duran, Simeon ben Zemah	albo-joseph	1261	
+Durand of St. Pourcain	auriol	1262	
+Durandus	occasionalism	1263	
+Durkheim, Émile	bergson	1264	
+Dury, John	descartes-works	1265	
+Dussel, Enrique	habermas	1266	
+Dutton, Denis	erotic-art	1268	
+Dworkin, Gerald	informed-consent	1269	
+Dworkin, Ronald / Ronald Dworkin	hegel-social-political	1270	
+Dworkin, Ronald / Ronald Dworkin	justice-healthcareaccess	1270	
+d’Entrèves, Alessandro Passerin	grotius	1271	
+d’Este, Bianca Maria	gianfrancesco-pico	1272	
+E.P. Thompson	law-ideology	1279	
+Eagleton, Terry	bloch	1280	
+Eaton, Anne	erotic-art	1281	
+Ebbinghaus, Hermann	dilthey	1282	
+Eberhard, Johann August	august-rehberg	1283	
+Ecker-Ehrhardt, Matthias	global-democracy	1284	
+Eckert, J. Presper	computing-history	1285	
+Eckhard, Arnold	evil-kinds-origins	1286	
+Eckhart, Meister	albert-great	1287	
+Edgar Bauer	bauer	1289	
+Edgar Salin	landmann-kalischer	1290	
+Edgeworth, Francis Ysidro	ramsey-economics	1291	
+Edith Landmann-Kalischer	landmann-kalischer	1292	
+Edmonds, Jack	computability	1294	
+Eduard Bernstein	luxemburg	1295	
+Eduard Steuermann	adorno	1296	
+Edward Stillingfleet	lady-masham	1297	
+Eeden, Frederik van	brouwer	1299	
+Egan, Frances	idiolects	1300	
+Ehrenfels, Christian von	ehrenfels	1301	
+Ehrenfried Walther von Tschirnhaus	18thGerman-preKant	1302	
+Ehrhard, Thomas	logic-linear	1303	
+Eichmann, Adolf	evil-kinds-origins	1304	
+Eisler, Rudolf	ehrenfels	1306	
+Ekbohm, G.	fitness	1307	
+Ekert, Artur	qt-entangle	1308	
+Elbourne, Paul	dynamic-semantics	1309	
+Electress Sophie of Hanover	18thGerman-preKant	1311	
+Elgin, Catherine Z.	reflective-equilibrium	1312	
+Elias	olympiodorus	1313	
+Elihu	gersonides	1314	
+Eliot, George	george-eliot	1315	
+Eliot, T.S.	bergson	1316	
+Eliot, William Greenleaf	umar-khayyam	1317	
+Eliphaz the Temanite	evil-kinds-origins	1318	
+Ellentuck, Erik	logic-infinitary	1320	
+Elwood, Douglas J.	edwards	1322	
+Emanuel, Ezekiel	euthanasia-voluntary	1323	
+Emerson, E. Allen	logic-dynamic	1324	
+Emerson, Ralph Waldo	edwards	1325	
+Emin, Tracey	erotic-art	1327	
+Empedocles	alcmaeon	1328	
+Emperor Huan	han-dynasty	1329	
+Emperor Wu (Han)	han-dynasty	1330	
+Emperor Zhao (Han)	han-dynasty	1331	
+Endler, John A.	fitness	1332	
+Engel, Amir	scholem	1333	
+Engel, Johann Jakob	august-rehberg	1334	
+Engeler, Erwin	logic-dynamic	1335	
+Ennis, Robert	children	1336	
+Eno, Robert	confucius	1337	
+Enoch	peter-damian	1338	
+Epicurus	democritus	1341	
+Epimenides	xenophanes	1342	
+Epiphanius	zeno-elea	1343	
+Epstein, Klaus	august-rehberg	1344	
+Erasmus, Desiderius	erasmus	1345	
+Erculiani, Camilla	natphil-ren	1346	
+Erdmann, Johann Eduard	leibniz-logic-influence	1347	
+Erdoğan, Recep Tayyip	globalization	1348	
+Erdős, Paul	boolalg-math	1349	
+Erich Przywara	landmann-kalischer	1351	
+Ernest Trumpp	sikh-philosophy	1354	
+Ernst Christoph Graf von Manteuffel	18thGerman-preKant	1355	
+Ernst Meumann	landmann-kalischer	1357	
+Ernst Schröder	leibniz-logic-influence	1358	
+Ernst, Jason	fitness	1360	
+Ess, Charles	it-moral-values	1362	
+Esteva, Francesc	logic-fuzzy	1363	
+Estlund, David	jury-theorems	1364	
+Etchemendy, John	logical-consequence	1365	
+Euathlus	lorenzo-valla	1367	
+Eubulides of Miletus	dialectical-school	1368	
+Euclides of Megara	dialectical-school	1370	
+Eudemus	zeno-elea	1371	
+Eudorus	xenocrates	1372	
+Eudoxus	umar-khayyam	1373	
+Eugenikos, Marcos	bessarion	1375	
+Euhemerus	bayle	1376	
+Euler, Leonhard	emilie-du-chatelet	1377	
+Eunapius	porphyry	1378	
+Euphantus of Olyntus	dialectical-school	1379	
+Eusebius	timon-phlius	1380	
+Eustachius a Sancto Paulo	descartes-ethics	1381	
+Eustachius a Sancto Paulo	descartes-works	1381	
+Eustochium	peter-damian	1382	
+Eustratios of Nicaea	john-italos	1383	
+Euthydemus	intentionality-ancient	1384	
+Eutyches	boethius	1385	
+Euwe, Max	brouwer	1386	
+Evans, C. Stephen	faith	1388	
+Evans, Gareth	bodily-awareness	1389	
+Eve	qt-entangle	1390	
+Evelyn	aesthetic-testimony	1391	
+Everett, Hugh	qt-entangle	1393	
+Everitt, Nicholas	omnipresence	1394	
+Ewens, Warren John	ecological-genetics	1395	
+Exner, Franz	ehrenfels	1396	
+Ezra	god-necessary-being	1397	
+F.A. Hayek	law-ideology	1403	
+Faden, Ruth	informed-consent	1404	
+Fagerstrom, T.	fitness	1405	
+Fagin, Ronald	computability	1406	
+Fakhr al-Dīn al-Rāzī / al-Rāzī, Fakhr al-Dīn	al-qudat	1407	
+Falaquera, Shem Tov ibn	falaquera	1408	
+Falk, Raphael	genetics	1409	
+Falk, Richard	global-democracy	1410	
+Fanārī, Shams al-Dīn	al-qudat	1411	
+Fang Muru	dai-zhen	1412	
+Fanon, Frantz	colonialism	1413	
+Faral, Edmond	buridan	1414	
+Farin, Ingo	yorck	1415	
+Farinier, William	auriol	1416	
+Farissol, Abraham	natphil-ren	1417	
+Farley, Belmont	computing-history	1418	
+Farmer, Daniel Diederich	omniscience	1419	
+Fazang	buddhism-chan	1420	
+Fechner, Gustav	experimental-aesthetics	1421	
+Fehige, Christoph	repugnant-conclusion	1422	
+Feigl, Herbert	langer	1423	
+Feldman, Fred	repugnant-conclusion	1425	
+Feldman, Yishai A.	social-procedures	1426	
+Fellner, William	risk	1428	
+Felsenstein, Joseph	biology-philosophy	1429	
+Fénelon, François de	lady-masham	1430	
+Feng Youlan	zhu-xi	1431	
+Ferber, Ilit	scholem	1432	
+Ferguson, Adam	colonialism	1433	
+Ferguson, Christopher J.	it-moral-values	1434	
+Ferguson, Sally	biology-philosophy	1435	
+Fermé, Eduardo	epistemology-latin-america	1436	
+Fermüller, Christian G.	logic-fuzzy	1437	
+Fernando de Cordoba	bessarion	1438	
+Ferreras, Isabelle	economic-democracy	1439	
+Ferrero, Luca	intention	1440	
+Fetchenhauer, Detlef	justice-moral-psych	1441	
+Fetscher, Iring	yorck	1442	
+Fetzer, James H.	frame-problem	1443	
+Feuerbach, Ludwig	bloch	1444	
+Feyerabend, Gottfried	kant-social-political	1445	
+Fichte	korean-philosophy	1446	
+Ficino, Marsilio	agrippa-nettesheim	1447	
+Fifer, Stanley	computing-history	1448	
+Figgis, J. N.	sovereignty	1449	
+Figo, Azariah	natphil-ren	1450	
+Filip, Hana	logic-massexpress	1451	
+Filmer, Robert	hobbes-moral	1452	
+Filon, L. N. G.	cosmology-30s	1453	
+Finch, Heneage	conway	1454	
+Finch, John	conway	1455	
+Findiriskī, Mīr	arabic-islamic-mysticism	1456	
+Findlay, J. N.	omniscience	1457	
+Fine, Kit	reinach	1458	
+Finocchiaro, Maurice	copernicus	1459	
+Finsen, Susan	fitness	1460	
+Firth, Roderick	conscience	1461	
+Fischer, John Martin	omniscience	1462	
+Fischer, Kuno	dilthey	1463	
+Fischer, Michael J.	logic-dynamic	1464	
+Fisher, Ronald Aylmer	ecological-genetics	1465	
+Fitch, Frederic	logic-relevance	1466	
+Fitelson, Branden	bayes-theorem	1467	
+FitzGerald, Edward	umar-khayyam	1468	
+Fjellstand, Andreas	logic-substructural	1469	
+Flanagan, Owen	zombies	1470	
+Flasch, Kurt	condemnation	1471	
+Flaubert, Gustave	langer	1472	
+Flew, Antony	religion-epistemology	1473	
+Flint, Thomas P.	omniscience	1474	
+Floridi, Luciano	it-moral-values	1475	
+Flowers, Thomas	computing-history	1476	
+Floyd, Robert W.	logic-dynamic	1477	
+Fludd, Robert	natphil-ren	1478	
+Fodor, Jerry	behaviorism	1480	
+Fogelin, Robert J.	epistemology-latin-america	1481	
+Fohr, Susan Anderson	double-effect	1482	
+Fonfara, Dirk	jaspers	1483	
+Fonseca, Pedro da	johann-sturm	1484	
+Fontenelle, Bernard le Bovier de	newton	1485	
+Foot, Philippa	ethics-deontological	1486	
+Ford, Edmund Brisco	ecological-genetics	1487	
+Forrester, Jay	computing-history	1488	
+Forster, Thomas	quine-nf	1489	
+Forster, Yannick	logic-linear	1490	
+Forsythe, Robert	justice-moral-psych	1491	
+Forti, Marco	quine-nf	1492	
+Fortunato, Giustino	gramsci	1493	
+Foucault, Léon	duhem	1494	
+Foucault, Michel	oakeshott	1495	
+Foucher de Careil, Louis Alexandre	descartes-ethics	1496	
+Fox Morcillo, Sebastian	natphil-ren	1497	
+Fox, Danny	dynamic-semantics	1498	
+Fracassati	locke-on-medicine	1499	
+Fracastoro, Girolamo	telesio	1500	
+Fraenkel, Abraham	tarski-truth	1501	
+Fraenkel, Carlos	delmedigo	1502	
+Frances Kamm	ethics-deontological	1503	
+Francesco Patrizi of Cherso	lorenzo-valla	1505	
+Francine	descartes-works	1506	
+Francis Glisson	locke-on-medicine	1507	
+Francis I	vives	1508	
+Francis Mercury Van Helmont	18thGerman-preKant	1509	
+Francis of Assisi, St.	arabic-islamic-mysticism	1510	
+Francis of Marchia	gregory-rimini	1511	
+Francis of Prato	sharpe	1512	
+Franck, Jacob	scholem	1515	
+Franco, Eli	concept-emotion-india	1516	
+Frank, Adolphe	scholem	1518	
+Frankel, Stanley	computing-history	1520	
+Frankish, Keith	zombies	1521	
+Franklin, Rosalind	genetics	1522	
+Franz Mehring	luxemburg	1524	
+Franz Neumann	adorno	1525	
+Franzen, Nils	imaginative-resistance	1526	
+Fraser, Nancy	habermas	1527	
+Frazier	behaviorism	1528	
+Fred Pirani	spacetime-convensimul	1529	
+Freddoso, Alfred J.	william-sherwood	1530	
+Frederick Douglass	alexander-crummell	1532	
+Freeman, Walter J.	frame-problem	1533	
+Frega, Roberto	economic-democracy	1534	
+Frege, Gottlob / Gottlob Frege	logical-consequence	1535	
+Freind, John	emilie-du-chatelet	1536	
+Freire, Paulo	montessori-maria	1537	
+French, Rohan	logic-substructural	1538	
+French, Sally	disability	1539	
+Freudenthal, Hans	brouwer	1540	
+Freyer, Hans	dilthey	1541	
+Fricker, Elizabeth	aesthetic-testimony	1542	
+Friedländer, Paul	gadamer	1544	
+Friedman, Harvey	logic-relevance	1545	
+Friedman, Michael	scientific-explanation-20th	1546	
+Friedman, Milton	cosmopolitanism	1547	
+Friedmann, Alexander	cosmology-30s	1548	
+Friedrich Bachmann	scholz	1550	
+Friedrich Ebert	luxemburg	1551	
+Friedrich Engels	law-ideology	1552	
+Friedrich II	18thGerman-preKant	1553	
+Friedrich III (later king Friedrich I)	18thGerman-preKant	1554	
+Friedrich Karl Forberg	schlegel	1555	
+Friedrich Paulsen	scholz	1556	
+Friedrich Pollock	adorno	1557	
+Friedrich Wilhelm I	18thGerman-preKant	1559	
+Friedrich Wilhelm Stosch	18thGerman-preKant	1560	
+Friend, Stacie	imaginative-resistance	1561	
+Fries, Jakob Friedrich	dilthey	1562	
+Fritsche, Franz	quine-nf	1563	
+Froben, Hieronymus	erasmus	1564	
+Froben, Johann	erasmus	1565	
+Froude, James Anthony	george-eliot	1566	
+Fuchs, Thomas	jaspers	1567	
+Fuhrmann, André	logic-relevance	1568	
+Fukuba Bisei	kokugaku-school	1569	
+Fukuyama, Francis	oakeshott	1570	
+Fumerton, Richard	closure-epistemic	1571	
+Fuqiu Bo	xunzi	1572	
+Furlanus, Daniel	natphil-ren	1573	
+Furley, David	democritus	1574	
+Furth, Charlotte	chinese-phil-science	1575	
+G. A. Cohen	justice-healthcareaccess	1581	
+Gabbay, Dov	logic-fuzzy	1582	
+Gadādhara	early-modern-india	1583	
+Gadamer, Hans-Georg / Hans-Georg Gadamer	davidson	1584	
+Gadamer, Hans-Georg / Hans-Georg Gadamer	gadamer-aesthetics	1584	
+Gage, Phineas	experimental-aesthetics	1585	
+Gale, David	social-procedures	1586	
+Gale, George	cosmology-30s	1587	
+Gale, Richard	omniscience	1588	
+Galeano, Moses	copernicus	1589	
+Galen	alcmaeon	1590	
+Galgut, Elisa	hume-aesthetics	1591	
+Galileo Galilei	reasoning-analogy	1592	
+Gallagher, Shaun	bodily-awareness	1593	
+Gallegos, Francisco	existentialism-mexican	1594	
+Gallegos-Ordorica, Sergio	existentialism-mexican	1595	
+Gallie, W. B.	global-democracy	1596	
+Galton, Francis	jury-theorems	1597	
+Gandhi	wisdom-analytic	1598	
+Gandy, Robin	computing-history	1599	
+Gaṅgeśa	early-modern-india	1601	
+Gaos, José	existentialism-mexican	1602	
+Gaozu (Han)	han-dynasty	1603	
+Garber, Daniel	descartes-works	1604	
+García Bacca, Juan David	existentialism-mexican	1605	
+García-Ramírez, Eduardo	idiolects	1606	
+Gärdenfors, Peter	social-procedures	1607	
+Gardner, Howard	langer	1608	
+Gargov, George	logic-dynamic	1609	
+Garson, James	logical-consequence	1610	
+Gaspardo, Murilo	global-democracy	1612	
+Gassendi	legrand	1613	
+Gasser, Achilles Pirmin	copernicus	1614	
+Gasser, Georg	omnipresence	1615	
+Gatti, Giovanni	bessarion	1617	
+Gaukroger, Stephen	descartes-works	1618	
+Gaunilo	descartes-ontological	1619	
+Gaurus	porphyry	1620	
+Gaus, Gerald F. / Gerald Gaus	reflective-equilibrium	1621	
+Gauss, Carl Friedrich	geometry-19th	1622	
+Gauthier, David	ethics-deontological	1623	
+Gay, Peter	cassirer	1624	
+Gaza, Theodore	bessarion	1625	
+Gbadegesin, Segun	african-ethics	1626	
+Ge Hong	chinese-phil-medicine	1627	
+Geach, Peter	omniscience	1628	
+Gedündrup	epistemology-language-tibetan	1629	
+Geertz, Clifford	langer	1630	
+Gehlot, Vijay	logic-linear	1631	
+Gehrke, Mai	logic-fuzzy	1632	
+Geiger, Moritz	reinach	1633	
+Geis, Michael L.	necessary-sufficient	1634	
+Gelernter, David	it-moral-values	1635	
+Geller, Jay Howard	scholem	1636	
+Gellman, Jerome	religion-epistemology	1637	
+Gelman, Rochel	innateness-cognition	1638	
+Gelman, Susan	innateness-cognition	1639	
+Gemistos Plethon	john-italos	1640	
+Gendler, Tamar Szabó	imaginative-resistance	1641	
+Gentile, Giovanni	gramsci	1642	
+Gentili, Alberico	sovereignty	1643	
+Gentz, Friedrich	august-rehberg	1644	
+Gentzen, Gerhard	logic-fuzzy	1645	
+Genua, Marcantonio	zabarella	1646	
+Geoffroy Saint-Hilaire, Étienne	origin-descent	1648	
+Georg Bernhard Bilfinger	18thGerman-preKant	1649	
+Georg Ernst Stahl	kant-science	1650	
+Georg Forster	schlegel	1651	
+Georg Simmel	landmann-kalischer	1652	
+Georg Volckmar Hartmann	18thGerman-preKant	1653	
+Georg Wilhelm Friedrich Hegel	gadamer-aesthetics	1654	
+George Boole	leibniz-logic-influence	1655	
+George Campbell	scottish-18th	1657	
+George III	august-rehberg	1658	
+George of Trebizond	lorenzo-valla	1660	
+George, Benjamin Ross	dynamic-semantics	1663	
+Gerald Feinberg	spacetime-convensimul	1664	
+Geraldus Odonis	nicole-oresme	1665	
+Gerard of Odo	crathorn	1666	
+Gerard, Alexander	aesthetics-18th-british	1667	
+Gerbrandy, Jelle	dynamic-semantics	1668	
+Gergonne, Joseph Diaz	geometry-19th	1670	
+Geronimo de Santa Fe	albo-joseph	1671	
+Gerrig, Richard	paradox-suspense	1672	
+Gershom ben Salomon de Beziers	gersonides	1673	
+Gersonides	israeli	1676	
+Gertrud Kantorowicz	landmann-kalischer	1677	
+Gettier, Edmund / Edmund Gettier	knowledge-analysis	1678	
+Gettier, Edmund / Edmund Gettier	closure-epistemic	1678	
+Geulincx, Arnold	occasionalism	1679	
+Ghassim, Farsan	global-democracy	1680	
+Ghazālī, Aḥmad	al-qudat	1681	
+Ghiselin, Michael	biology-philosophy	1682	
+Giambrone, Steve	logic-relevance	1683	
+Giani Badan Singh	sikh-philosophy	1684	
+Gibieuf, Guillaume	descartes-ideas	1685	
+Gibson, James J.	bodily-awareness	1686	
+Giese, Tiedemann	copernicus	1687	
+Gilbert of Poitiers	analogy-medieval	1688	
+Gilbertus Porretanus	albert-great	1689	
+Giles of Feno	autrecourt	1690	
+Giles of Rome	delmedigo	1691	
+Giles, Robin	logic-fuzzy	1692	
+Gillespie, John H.	fitness	1693	
+Gillon, Brendan	logic-massexpress	1694	
+Gilpin, William	aesthetics-18th-british	1695	
+Gilson, Étienne	binarium	1696	
+Ginet, Carl	closure-epistemic	1697	
+Gingerich, Owen	copernicus	1698	
+Ginsberg, Matthew	belief-merging	1699	
+Girard, Jean-Yves	logic-relevance	1701	
+Gisbert Hasenjaeger	scholz	1702	
+Glanvill, Joseph	cambridge-platonists	1704	
+Glymour, Clark	bayes-theorem	1705	
+Go-Daigo	kokugaku-school	1706	
+Goddu, André	copernicus	1707	
+Gödel, Kurt	deductivism-mathematics	1708	
+Godfrey-Smith, Peter	information-biological	1710	
+Godo, Lluís	logic-fuzzy	1711	
+Godwin, William	godwin	1712	
+Goff, Philip	zombies	1713	
+Goffin, Kris	imaginative-resistance	1714	
+Gogh, Vincent van	collingwood-aesthetics	1715	
+Goguen, Joseph	logic-fuzzy	1716	
+Goldblatt, Robert	logic-relevance	1717	
+Goldman, Alvin	bayes-theorem	1718	
+Goldmann, Nicolai	johann-sturm	1719	
+Goldstein, Bernard R.	copernicus	1720	
+Goldstein, Laurence	necessary-sufficient	1721	
+Goldstine, Herman	computing-history	1722	
+Goldziher, Ignace	ibn-kammuna	1723	
+Göller, Stefan	logic-dynamic	1724	
+Gollwitzer, Manfred	justice-moral-psych	1725	
+Gombrich, E. H.	langer	1726	
+Gomes, Gilberto	necessary-sufficient	1727	
+Gong, Peng	chinese-phil-science	1729	
+Gonseth, Ferdinand	brouwer	1731	
+Gonzalez-Torres, Felix	digital-art	1732	
+Goodin, Robert	jury-theorems	1733	
+Goodman, Nelson	langer	1734	
+Goodrum, Abby	it-moral-values	1735	
+Gopal Sreenivasan	justice-healthcareaccess	1736	
+Gopnik, Alison	innateness-cognition	1737	
+Gorampa	gorampa	1738	
+Gordon, Pamela	epicurus	1740	
+Gorgias	intentionality-ancient	1741	
+Göring, Dorothea Elisabeth	johann-sturm	1742	
+Gorsuch, Neil	euthanasia-voluntary	1743	
+Goschke, Thomas	epiphenomenalism	1744	
+Goswin of Chapelle	condemnation	1745	
+Götmann, Alexander	justice-moral-psych	1746	
+Gouhier, Henri	bergson	1747	
+Gould, Stephen Jay	biology-philosophy	1748	
+Govinda Tirtha, Swami	umar-khayyam	1749	
+Goya, Francisco	erotic-art	1750	
+Grabmann, Martin	william-sherwood	1751	
+Gracyk, Theodore	hume-aesthetics	1753	
+Graetz, Heinrich	scholem	1754	
+Graham	william-jevons	1756	
+Graham Parkes	japanese-aesthetics	1757	
+Graham, A.C.	zhu-xi	1758	
+Gramsci, Antonio	gramsci	1759	
+Grandy, Richard	logic-massexpress	1760	
+Grant, Edward	condemnation	1761	
+Grant, James	hume-aesthetics	1762	
+Grant, Robert	oakeshott	1763	
+Gratian	lorenzo-valla	1764	
+Graves, Morris	langer	1765	
+Gray, Asa	origin-descent	1767	
+Greeley, Horace	fuller-margaret	1768	
+Green, Adam	imaginative-resistance	1769	
+Green, Romuald	william-sherwood	1770	
+Green, T.H.	dewey-political	1771	
+Greenberg, Clement	langer	1773	
+Grégoire, Éric	belief-merging	1774	
+Gregory of Nazianzus	neoplatonism	1775	
+Gregory of Nyssa	neoplatonism	1776	
+Gregory of Rimini	autrecourt	1777	
+Gregory U. Rigsby	alexander-crummell	1778	
+Gregory, Alex	disability	1779	
+Gregory, David	newton-principia	1780	
+Gregory, Maughn Rollins	children	1781	
+Gregory, R. A.	cosmology-30s	1782	
+Grendler, Paul	copernicus	1783	
+Grene, Marjorie	biology-philosophy	1784	
+Gretel Karplus	adorno	1785	
+Grew, Nehemiah	johann-sturm	1786	
+Grice, H. Paul / Paul Grice	innateness-cognition	1787	
+Griffiths, Paul	genetics	1788	
+Grim, Patrick	omniscience	1789	
+Grimaldi, Francesco Maria	newton	1790	
+Grimani, Domenico	delmedigo	1791	
+Grimm, Scott	logic-massexpress	1792	
+Grishin, V. N.	quine-nf	1793	
+Grishin, Viacheslav	logic-linear	1794	
+Grocyn, William	erasmus	1795	
+Groenendijk, Jeroen	dynamic-semantics	1796	
+Grofman, Bernard	jury-theorems	1797	
+Grosseteste, Robert	binarium	1798	
+Grosz, George	erotic-art	1799	
+Gruber, Thomas	ontology-is	1800	
+Gründer, Karlfried	yorck	1801	
+Gu Yanwu	dai-zhen	1802	
+Guardia, José M.	gomez-pereira	1803	
+Guericke, Otto von	johann-sturm	1804	
+Gueroult, Martial	descartes-ethics	1805	
+Guerrini, Stefano	logic-linear	1806	
+Guglielmi, Alessio	logic-linear	1807	
+Guhrauer, Gottschalk Eduard	evil-kinds-origins	1808	
+Guifeng Zongmi	buddhism-chan	1809	
+Guijarro, Juan Martínez	gomez-pereira	1810	
+Gundissalinus, Dominic	binarium	1811	
+Gunkel, Hermann	scholem	1812	
+Gunter, Carl	logic-linear	1813	
+Guo Xiang	han-dynasty	1814	
+Guru Amar Das	sikh-philosophy	1815	
+Guru Angad	sikh-philosophy	1816	
+Guru Arjan	sikh-philosophy	1817	
+Guru Gobind Singh	sikh-philosophy	1818	
+Guru Nanak	sikh-philosophy	1819	
+Gustav Noske	luxemburg	1820	
+Gustavus Adolphus	grotius	1821	
+Güth, Werner	justice-moral-psych	1822	
+Guthrie, E.R.	behaviorism	1823	
+Gutschoven, Gerard van	la-forge	1824	
+Guttmann, Julius	delmedigo	1825	
+Gutton, Jean	bergson	1826	
+Guy Terrena	gregory-rimini	1827	
+Guyer, Paul	hume-aesthetics	1828	
+Guyon, Madame	lady-masham	1829	
+Guzman, Juan Carlos	logic-linear	1830	
+Gyekye, Kwame	african-ethics	1831	
+Gyeltsapjé	epistemology-language-tibetan	1832	
+Gautama(正理)	jaina-philosophy	1834	
+Haakonssen, Knud	oakeshott	1839	
+Haber, Matt	fitness	1840	
+Ḥabīb ibn Bahrīz	arabic-islamic-phil-math	1841	
+Hacker, P. M. S.	intuitionism	1842	
+Hacking, Ian	bayes-theorem	1843	
+Hadrian	bauer	1844	
+Ḥāfiz	arabic-islamic-mysticism	1846	
+Hägerström, Axel	cassirer	1847	
+Hailperin, Theodore	quine-nf	1848	
+Hájek, Petr	logic-fuzzy	1849	
+Hakuin	japanese-aesthetics	1850	
+Halayudha	umar-khayyam	1851	
+Haldane, John Burdon Sanderson	ecological-genetics	1852	
+Hale, Thomas	global-democracy	1853	
+Halfwassen, Jens	jaspers	1855	
+Hall, David L.	confucius	1856	
+Hall, J. B.	william-sherwood	1857	
+Ḥallāj	arabic-islamic-mysticism	1858	
+Hallaq, Wael B.	ibn-taymiyya	1859	
+Halley, Edmond	descartes-works	1860	
+Hallyn, Fernand	copernicus	1861	
+Hallywell, Henry	cambridge-platonists	1862	
+Halmos, Paul	algebra-logic-tradition	1863	
+Halpern, Joseph Y.	social-procedures	1864	
+Hamacher, Elisabeth	scholem	1865	
+Hamacher, Werner	scholem	1866	
+Hamann, Johann Georg	novalis	1867	
+Hamberger, Georg Albrecht	johann-sturm	1868	
+Hamhŏ Kihwa	korean-confucianism	1869	
+Hamhŏ Tŭkt’ong	korean-buddhism	1870	
+Hamilton, William / William Hamilton	antonio-rosmini	1871	
+Hamilton, William D.	altruism-biological	1872	
+Hamilton, William Rowan	peirce-benjamin	1873	
+Hamlet	ingarden	1874	
+Hamlin, J. Kiley	innateness-cognition	1875	
+Hammerstaedt, Jürgen	epicurus	1876	
+Hampshire, Stuart / Stuart Hampshire	intention	1877	
+Han Chengdi	chinese-phil-science	1878	
+Han Fei	xunzi	1879	
+Han Feizi	han-dynasty	1880	
+Han Wŏnjin	korean-philosophy	1881	
+Han Yongun	korean-buddhism	1882	
+Han Yu	xunzi	1883	
+Hanf, William P.	logic-infinitary	1884	
+Haniková, Zuzana	logic-fuzzy	1885	
+Hanke, Miroslav	buridan	1886	
+Hannah (Newton's mother)	newton	1887	
+Hannibal	descartes-ethics	1888	
+Hanoch Ben-Yami	spacetime-convensimul	1889	
+Hans Cornelius	adorno	1890	
+Hans Hermes	scholz	1892	
+Hans Kelsen	lawphil-theory	1893	
+Hans Ohanian	spacetime-convensimul	1894	
+Hanson, William	logical-consequence	1896	
+Hansson, Sven Ove	risk	1897	
+Harclay, Henry of	crathorn	1899	
+Hardie, W. F. R.	african-ethics	1900	
+Hardimon, Michael	genetics	1901	
+Hardin, Garrett	economic-democracy	1902	
+Hare, R. M.	reflective-equilibrium	1903	
+Harel, David	social-procedures	1905	
+Haribhadra Sūri	jaina-philosophy	1906	
+Harman, Gilbert	closure-epistemic	1907	
+Harper, Donald	chinese-phil-science	1908	
+Harriet Scott	alexander-crummell	1909	
+Harrison, John	cudworth	1910	
+Harrod, Roy / Roy Harrod	ramsey-economics	1911	
+Harrod, Roy / Roy Harrod	reasoning-analogy	1911	
+Harsanyi, John / John Harsanyi	ethics-deontological	1912	
+Hartlib, Samuel	descartes-works	1914	
+Hartmann, Eduard von	langer	1915	
+Hartmann, Emma von	ehrenfels	1916	
+Hartmann, Nicolai	gadamer	1917	
+Hartsoeker, Nicholas	newton-philosophy	1920	
+Harvey, Warren Zev	crescas	1921	
+Hasker, William	omniscience	1922	
+Haslanger, Sally	disability	1923	
+Hausdorff, Felix	axiom-choice	1925	
+Hawkins, Jennifer	informed-consent	1926	
+Hawthorne, John	closure-epistemic	1927	
+Hay, Louise	logic-fuzzy	1928	
+Haynes, Johana	children	1929	
+Haynes, John-Dylan	epiphenomenalism	1930	
+Ḥazm, Ibn / Ibn Hazm	arabic-islamic-mysticism	1931	
+He Yan	han-dynasty	1932	
+Heal, Jane	frame-problem	1933	
+Heath, Quentin	logic-linear	1934	
+Heaviside, Oliver	duhem	1935	
+Hebel, Johann Peter	bloch	1936	
+Hecataeus	heraclitus	1937	
+Hedge, Frederick Henry	fuller-margaret	1938	
+Hegel	truth-coherence	1939	
+Hegewisch, Dietrich Hermann	cosmopolitanism	1940	
+Heidegger, Martin / Martin Heidegger	environmental-aesthetics	1941	
+Heidegger, Martin / Martin Heidegger	gadamer-aesthetics	1941	
+Heijltjes, Willem	logic-linear	1942	
+Heim, Irene	dynamic-semantics	1943	
+Heine, Heinrich	globalization	1944	
+Heinrich Scholz	scholz	1945	
+Heinrich Scholz	leibniz-logic-influence	1945	
+Heisenberg, Werner	bohr-correspondence	1946	
+Heizer, Michael	environmental-aesthetics	1947	
+Held, Carsten	necessary-sufficient	1948	
+Held, David	global-democracy	1949	
+Helen of Troy	diodorus-cronus	1950	
+Helene	descartes-works	1952	
+Helias, Peter	buridan	1954	
+Hellman, Geoffrey	deductivism-mathematics	1955	
+Helm, Georg	duhem	1956	
+Helm, Paul	faith	1957	
+Helvétius, Claude-Adrien	godwin	1960	
+Hemacandra	jaina-philosophy	1961	
+Hempel, Carl G.	biology-philosophy	1962	
+Hemsterhuis, Franz	novalis	1963	
+Hendrik Lorentz	spacetime-convensimul	1964	
+Hengstenberg	bauer	1965	
+Hennig, Willi	biology-philosophy	1966	
+Henrich, Joseph	innateness-cognition	1967	
+Henriette Herz	schlegel	1968	
+Henry David Thoreau	japanese-aesthetics	1970	
+Henry IV	grotius	1971	
+Henry of Ghent	alyngton	1972	
+Henry of Langenstein	nicole-oresme	1973	
+Henry of Zomeren	bessarion	1974	
+Henry VIII	vives	1975	
+Henson, C. W.	quine-nf	1976	
+Hepburn, Ronald	environmental-aesthetics	1977	
+Heraclides of Pontus	xenocrates	1978	
+Heraclitus	alcmaeon	1979	
+Herbart, Johann Friedrich	bradley	1980	
+Herbrand, Jacques	hilbert-program	1982	
+Herder, Johann Gottfried / Johann Gottfried Herder	august-rehberg	1983	
+Herder, Johann Gottfried / Johann Gottfried Herder	18thGerman-preKant	1983	
+Héring, Jean	reinach	1984	
+Hermann Schweitzer	scholz	1987	
+Hermann von Wied	agrippa-nettesheim	1988	
+Hermann, Jacob	newton-principia	1989	
+Hermannus Alemannus	marsilius-padua	1990	
+Hermes Trismegistus	natphil-ren	1992	
+Hermias of Atarneus	xenocrates	1993	
+Hermite, Charles	duhem	1994	
+Hermodorus	heraclitus	1995	
+Herodian	xenophanes	1996	
+Herschel, John F. W.	origin-descent	1997	
+Hershey, Alfred	genetics	1998	
+Hervaeus Natalis	auriol	1999	
+Hesiod	landmann-kalischer	2000	
+Hesse, Eva	langer	2001	
+Hester, Marcus	hume-aesthetics	2002	
+Heyting, Arend	deductivism-mathematics	2004	
+Hideyoshi	japanese-aesthetics	2005	
+Higginbotham, James	logic-massexpress	2006	
+Hilary of Poitier	gianfrancesco-pico	2008	
+Hilbert, David / David Hilbert	scholz	2009	
+Hilbert, David / David Hilbert	geometry-19th	2009	
+Hilbig, Benjamin	justice-moral-psych	2010	
+Hill, Christopher S.	zombies	2013	
+Hill, Thomas	environmental-aesthetics	2014	
+Himma, Kenneth	it-moral-values	2017	
+Hindemith, Paul	langer	2018	
+Hinnion, Roland	quine-nf	2019	
+Hinsley, F. H.	sovereignty	2020	
+Hintikka, Jaakko	tarski-truth	2021	
+Hintikka, Jaakko	necessary-sufficient	2021	
+Hippias	cosmopolitanism	2022	
+Hippo	bayle	2023	
+Hippobotus	dialectical-school	2024	
+Hippocrates	simon-faversham	2025	
+Hirao Rosen	kokugaku-school	2026	
+Hirata Atsutane	kokugaku-school	2027	
+Hirata Kanetane	kokugaku-school	2028	
+Hirsch, E. D.	gadamer	2029	
+Hirsch, Emil	albo-joseph	2030	
+Hirsch, Samson Raphael	scholem	2031	
+Hisdal, Ellen	logic-fuzzy	2032	
+Hissette, Roland	condemnation	2033	
+Hitchcock, Alfred	paradox-suspense	2034	
+Hitchcock, Christopher	scientific-explanation-20th	2035	
+Hitler, Adolf	computing-history	2036	
+Hiż, Henryk	lvov-warsaw	2037	
+Hjortland, Ole	logical-consequence	2038	
+Ho, Hock Lai	evidence-legal	2039	
+Hoare, C. A. R.	logic-dynamic	2040	
+Hobbes, Thomas / Thomas Hobbes	descartes-works	2041	
+Höchstetter, Maria Salome	johann-sturm	2042	
+Hodas, Joshua	logic-linear	2043	
+Hodgson, Shadworth	epiphenomenalism	2044	
+Hoernlé, Agnes Winifred	langer	2045	
+Hoernlé, R.F.A.	langer	2046	
+Hoeven, Gerrit van der	intuitionism	2047	
+Höffding, Harald	quantum-bayesian	2048	
+Höffe, Otfried	jaspers	2049	
+Hoffman, Joshua	omnipresence	2050	
+Hoffman, Paul	descartes-ideas	2051	
+Hoffmann, Stanley	sovereignty	2052	
+Höfler, Alois	ehrenfels	2053	
+Hofmann, Martin	logic-linear	2054	
+Holbach, Paul-Henri Thiry, baron d'	godwin	2055	
+Holbrook, Clyde A.	edwards	2056	
+Hölderlin, Friedrich / Friedrich Hölderlin	schlegel	2057	
+Hölderlin, Friedrich / Friedrich Hölderlin	august-rehberg	2057	
+Holdsworth	cockburn	2058	
+Holguín, Magdalena	epistemology-latin-america	2059	
+Holkot, Robert / Robert Holcot	crathorn	2060	
+Holl, Lize de	brouwer	2061	
+Holmes, M. Randall	quine-nf	2062	
+Holz, Hans Heinz	bloch	2063	
+Home, Henry	hume-aesthetics	2064	
+Homer	aesthetics-18th-british	2065	
+Hong Taeyong	korean-philosophy	2067	
+Hönigswald, Richard	gadamer	2068	
+Honneth, Axel	economic-democracy	2069	
+Honoré Fabri	legrand	2070	
+Honsell, Furio	quine-nf	2071	
+Hoogerbeets, Rombout	grotius	2072	
+Hook, Sidney	dewey-political	2073	
+Hooke, Robert / Robert Hooke	nicole-oresme	2074	
+Hoover, Jon	ibn-taymiyya	2075	
+Hopkins, Jasper	omniscience	2076	
+Horace	erasmus	2077	
+Horatio	mandeville	2079	
+Horčík, Rostislav	logic-fuzzy	2080	
+Horrocks, Jeremiah	newton-principia	2081	
+Horwicz, Adolf	vaihinger	2083	
+Hosiasson, Janina	lvov-warsaw	2084	
+Hösli, Hannes	logic-substructural	2085	
+Hotho	bauer	2087	
+Hŏŭngdang Pou	korean-buddhism	2088	
+Houston, Robin	logic-linear	2089	
+Howard	disability	2090	
+Howard, William	logic-linear	2091	
+Howard-Snyder, Daniel	faith	2092	
+Hu Hong	zhu-xi	2093	
+Hu Shih	zhu-xi	2094	
+Huan Kuan	han-dynasty	2095	
+Huan Tan	han-dynasty	2096	
+Huang Chun-chieh	zhu-xi	2097	
+Huang Yong	zhu-xi	2098	
+Huang, Xu	justice-moral-psych	2100	
+Huangbo Xiyun	buddhism-chan	2101	
+Huarte de San Juan, Juan	vives	2102	
+Hubble, Edwin	cosmology-30s	2103	
+Hubien, Hubert	buridan	2104	
+Hübsch, Adolf	delmedigo	2105	
+Hudak, Paul	logic-linear	2106	
+Hudry, Olivier	belief-merging	2107	
+Hudson, Hud	omnipresence	2108	
+Huet, Pierre Daniel	johann-sturm	2109	
+Hugh Ripelin	albert-great	2111	
+Hughes, Dominic	logic-linear	2112	
+Hügli, Anton	jaspers	2113	
+Hugo Grotius	grotius	2114	
+Hugo Münsterberg	landmann-kalischer	2116	
+Hugolino of Orvieto	gregory-rimini	2117	
+Hui-kuo	kukai	2119	
+Huike	buddhism-chan	2120	
+Huineng	buddhism-chan	2121	
+Huizinga, Johan	erasmus	2122	
+Hull, C.L.	behaviorism	2123	
+Humboldt, Wilhelm von / Wilhelm von Humboldt	novalis	2124	
+Humboldt, Wilhelm von / Wilhelm von Humboldt	leibniz-logic-influence	2124	
+Hume, David / David Hume	august-rehberg	2125	
+Ḥunayn ibn Isḥāq / Isḥāq ibn Ḥunayn	arabic-islamic-greek	2126	
+Huneman, Philippe	fitness	2127	
+Hunt, David	omniscience	2128	
+Hunter, Michael J.	confucius	2129	
+Huntington, Edward Vermilye	langer	2130	
+Hupfer, Johannes	johann-sturm	2131	
+Hurd, Heidi	ethics-deontological	2132	
+Hurewicz, Witold	brouwer	2133	
+Hurtado de Mendoza, Pedro	johann-sturm	2134	
+Hurtado, Guillermo	epistemology-latin-america	2135	
+Husik, Isaac	albo-joseph	2136	
+Huskey, Harry	computing-history	2137	
+Huss, Boaz	scholem	2138	
+Hussein, Saddam	immigration	2139	
+Husserl, Edmund / Edmund Husserl	scholz	2140	
+Husserl, Edmund / Edmund Husserl	intentionality-ancient	2140	
+Hutton, Sarah	cambridge-platonists	2142	
+Huxley, Julian	ecological-genetics	2143	
+Huxley, T. H.	zombies	2144	
+Huxley, Thomas Henry	origin-descent	2145	
+Huygens, Christiaan	emilie-du-chatelet	2146	
+Huygens, Constantijn	descartes-works	2147	
+Hwang, Woo-Suk	cloning	2148	
+Hyde, Thomas	umar-khayyam	2149	
+Hyland, Martin	logic-linear	2150	
+Hyman Minsky	luxemburg	2151	
+Hypatia	wisdom-analytic	2152	
+Hyppolite, Jean	ricoeur	2153	
+Hipparchus(毕达哥拉斯派)	bessarion	2155	
+Iacona, Andrea	necessary-sufficient	2160	
+Iamblichus	neoplatonism	2161	
+Ibn Abi Usaybi'a	israeli	2163	
+Ibn al-Jazzar	israeli	2165	
+Ibn al-Khaṭīb, Lisān al-Dīn	theology-aristotle	2166	
+Ibn Gabirol / Solomon ibn Gabirol / Avicebron	israeli	2168	
+Ibn Hasday, Abraham	israeli	2169	
+Ibn Masarrah	arabic-islamic-mysticism	2172	
+Ibn Naʿīma al-Ḥimsī	theology-aristotle	2173	
+Ibn Tibbon, Moses / Moses ibn Tibbon	israeli	2177	
+Ibn Tzaddiq, Joseph	israeli	2179	
+Ibn ʿArabī	arabic-islamic-mysticism	2180	
+Ibrāhīm ibn Sinān	arabic-islamic-phil-math	2181	
+Ichikawa Kon	japanese-aesthetics	2182	
+Idel, Moshe	scholem	2183	
+Iemhoff, Rosalie	truth-coherence	2184	
+Im Yunjidang	korean-philosophy	2186	
+Immanuel Niethammer	schlegel	2187	
+Immel, Oliver	jaspers	2188	
+Imre Lakatos	lakatos	2189	
+Indrabhūti Gautama / Gautama (Indrabhūti)	jaina-philosophy	2190	
+Ingelo, Nathaniel	cambridge-platonists	2191	
+Inglehart, Ronald	global-democracy	2192	
+Inman, Ross	omnipresence	2193	
+Innocent IV	colonialism	2194	
+Innocent X	sovereignty	2195	
+Inoue Enryō	korean-buddhism	2196	
+Inwood, Brad	epicurus	2197	
+Iongh, Johan de	brouwer	2198	
+Iris	xenophanes	2200	
+Isaac Israeli	crescas	2202	
+Isaac Israeli	israeli	2202	
+Iṣfahānī, Ibn Turkah	arabic-islamic-mysticism	2203	
+Isocrates	zeno-elea	2205	
+Israel, David	logic-relevance	2206	
+Israel, Jonathan	bayle	2207	
+Isserles, Moses	natphil-ren	2208	
+Ivanhoe, Philip J.	confucius	2210	
+Ivory, James	it-moral-values	2211	
+Iwakura Tomomi	kokugaku-school	2212	
+Jābir ibn Ḥayyān	arabic-islamic-mysticism	2219	
+Jablonka, Eva	genetics	2220	
+Jachmann, Johann Benjamin	august-rehberg	2221	
+Jack, Gilbert (Jacchaeus)	johann-sturm	2222	
+Jackendoff, Ray	idiolects	2223	
+Jackson, Frank	necessary-sufficient	2224	
+Jacob	yorck	2225	
+Jacobi, Friedrich Heinrich / Friedrich Heinrich Jacobi	schlegel	2227	
+Jacobi, Friedrich Heinrich / Friedrich Heinrich Jacobi	august-rehberg	2227	
+Jacobson, Eric	scholem	2228	
+Jacques Maritain	sovereignty	2230	
+Jacques Morizot	aesthetics-18th-french	2231	
+Jacques Rohault	legrand	2233	
+Jagadeesan, Radha	logic-linear	2235	
+Jagadīśa	early-modern-india	2236	
+Jäger, Gerhard	logic-substructural	2237	
+Jaidev	sikh-philosophy	2238	
+Jaimini	kumaarila	2239	
+Jakob Thomasius	18thGerman-preKant	2240	
+Jakobson, Roman	ricoeur	2241	
+Jamāli	jaina-philosophy	2242	
+James E. Sabin	justice-healthcareaccess	2246	
+James I	grotius	2249	
+James Legge	zhu-xi	2250	
+James of Eltville	gregory-rimini	2251	
+James Shelley	aesthetics-18th-british	2252	
+James Tyrrell	locke-on-medicine	2253	
+James, Alan	sovereignty	2255	
+James, C.L.R.	colonialism	2256	
+James, Henry	george-eliot	2257	
+James, William / William James	bodily-awareness	2258	
+Jameson, Fredric	bloch	2259	
+Jamgyal Rinpoche	gorampa	2260	
+Jāmī, ʿAbd al-Raḥmān	al-qudat	2261	
+Jamyang Chokla Öser	epistemology-language-tibetan	2262	
+Jamyang Zhepa	gelukpa	2263	
+Jandun, John of	delmedigo	2264	
+Janet, Paul	cudworth	2265	
+Janiszewski, Zygmunt	lvov-warsaw	2266	
+Jankélévitch, Vladimir	bergson	2267	
+Jaquelot, Isaac	bayle	2268	
+Jaśkowski, Stanisław	lvov-warsaw	2269	
+Jaspers, Karl	yorck	2271	
+Jaurès, Jean	bergson	2272	
+Jayanta Bhaṭṭa	concept-emotion-india	2273	
+Jayarāśi Bhaṭṭa	jayaraasi	2274	
+Jean de Meun	boethius	2276	
+Jean Fernel	locke-on-medicine	2277	
+Jean Hampton	justice-virtue	2278	
+Jeans, James	cosmology-30s	2280	
+Jeffreys, Harold	cosmology-30s	2282	
+Jenei, Sándor	logic-fuzzy	2283	
+Jenkin, Henry Fleeming	origin-descent	2284	
+Jenkins	disability	2285	
+Jennie Simpson	alexander-crummell	2286	
+Jennifer Tsien	aesthetics-18th-french	2288	
+Jensen, Ronald	quine-nf	2289	
+Jerome (St.)	erasmus	2290	
+Jessica Benjamin	adorno	2291	
+Jessop, Bob	gramsci	2292	
+Jesus	william-jevons	2293	
+Jesus of Nazareth	god-necessary-being	2294	
+Jevons, Thomas	william-jevons	2295	
+Jevons, William Stanley / William Stanley Jevons	william-jevons	2296	
+Jevons, William Stanley / William Stanley Jevons	lvov-warsaw	2296	
+Jevons, William Stanley / William Stanley Jevons	leibniz-logic-influence	2296	
+Jha, Ganganatha	concept-emotion-india	2297	
+Ji Kang	xunzi	2298	
+Ji Yun	dai-zhen	2299	
+Jia Xian	umar-khayyam	2300	
+Jia Yi	han-dynasty	2301	
+Jiang Yong	dai-zhen	2303	
+Jiao Xun	dai-zhen	2304	
+Jitāri	srigupta	2306	
+Jñānaśrīmitra	yogacara	2307	
+Joachim Lange	18thGerman-preKant	2308	
+Joan Baptista van Helmont	locke-on-medicine	2310	
+Joas, Hans	habermas	2311	
+Johann Adolf Schlegel	schlegel	2312	
+Johann Benjamin Erhard	schlegel	2313	
+Johann Christoph Gottsched	18thGerman-preKant	2314	
+Johann Eck	lorenzo-valla	2315	
+Johann Elias Schlegel	schlegel	2316	
+Johann Franz Budde	18thGerman-preKant	2317	
+Johann Friedrich	leibniz-evil	2318	
+Johann Gottlob Krüger	18thGerman-preKant	2320	
+Johann Heinrich Lambert	leibniz-logic-influence	2321	
+Johann Wolfgang von Goethe	landmann-kalischer	2322	
+Johann-Friedrich of Pfalz-Hilpoltstein	johann-sturm	2323	
+Johanna Charlotte Unzer (née Ziegler)	18thGerman-preKant	2324	
+Johannes Pagus	peter-spain	2325	
+Johansson, Marcus	it-moral-values	2326	
+Johansson, Scarlett	cloning	2327	
+John Calvin	religious-experience	2328	
+John Corcoran	schema	2330	
+John Donne	gadamer-aesthetics	2332	
+John Hick	religious-experience	2338	
+John Italos	john-italos	2339	
+John L. Wilson	alexander-crummell	2340	
+John Lutterell	ockham	2341	
+John Maynard Keynes	luxemburg	2342	
+John of Alleux	condemnation	2346	
+John of Cornwall	demonstration-medieval	2347	
+John of Dacia	boethius-dacia	2348	
+John of Damascus	john-italos	2349	
+John of Naples	condemnation	2350	
+John of Paris	ockham	2351	
+John of Pouilly	condemnation	2352	
+John of Salisbury	william-sherwood	2353	
+John of St. Thomas	analogy-medieval	2354	
+John Paul II	conscience	2355	
+John Pecham	illumination	2356	
+John Scotus Eriugena	neoplatonism	2358	
+John Sergeant	legrand	2359	
+John Venn	leibniz-logic-influence	2361	
+John Winnie	spacetime-convensimul	2362	
+John XXI	condemnation	2364	
+Johnson, Samuel	paradox-of-tragedy	2366	
+Johnston, Charlotte	john-norris	2367	
+Jonah	necessary-sufficient	2368	
+Jonas, Hans	scholem	2369	
+Jones, Peter	hume-aesthetics	2373	
+Jordan of Saxony	giles	2374	
+Jordanus de Nemore	duhem	2375	
+Jorge Luis Borges	leibniz-modal	2376	
+Jorn, Asger	langer	2377	
+Joscelin of Soissons	william-sherwood	2378	
+Josef Ibn Haviva	crescas	2382	
+Josef Ibn Shem Tov	crescas	2383	
+Joseph Priestley	reasoning-analogy	2384	
+Joseph Story	alexander-crummell	2385	
+Jospe, Raphael	falaquera	2387	
+Joyce, James	bayes-theorem	2388	
+Joyce, James Augustine Aloysius	davidson	2389	
+Juan Luis Vives	lorenzo-valla	2391	
+Judah ben Solomon ha-Cohen	gersonides	2392	
+Judith Butler	academic-freedom	2394	
+Julian	montesquieu	2395	
+Julius II	gianfrancesco-pico	2396	
+Julius Landmann	landmann-kalischer	2397	
+Jung, Carl Gustav	langer	2398	
+Jürgen Habermas	gadamer-aesthetics	2399	
+Jurieu, Pierre	bayle	2400	
+Jurjānī	arabic-islamic-mysticism	2401	
+Justin Martyr	gianfrancesco-pico	2402	
+Justinian	neoplatonism	2404	
+Jutla, Charanjit S.	logic-dynamic	2406	
+Juzhi	buddhism-chan	2407	
+’Jam mgon ’Ju Mi pham	srigupta	2408	
+K. Ladin	justice-healthcareaccess	2414	
+Kabir	sikh-philosophy	2415	
+Kada Arimaro	kokugaku-school	2416	
+Kada no Azumamaro	kokugaku-school	2417	
+Kaegi, Dominic	jaspers	2418	
+Kafka, Franz	scholem	2419	
+Kagan, Shelly	double-effect	2420	
+Kahane, Guy	disability	2421	
+Kahn Singh Nabha	sikh-philosophy	2422	
+Kahneman, Daniel	risk	2423	
+Kalicki, Jan	lvov-warsaw	2425	
+Kalinowski, Marc	chinese-phil-science	2426	
+Kamalaśīla	jayaraasi	2427	
+Kamei Koremi	kokugaku-school	2428	
+Kamo no Chōmei	japanese-aesthetics	2429	
+Kamo no Mabuchi	kokugaku-school	2430	
+Kamp, Hans	dynamic-semantics	2431	
+Kaṇāda	early-modern-india	2432	
+Kang Chŏngildang	korean-philosophy	2433	
+Kang Youwei	xunzi	2434	
+Kanizsa, Gaetano	idiolects	2435	
+Kann, Christoph	william-sherwood	2436	
+Kanovich, Max	logic-linear	2437	
+Kant, Immanuel / Immanuel Kant	leibniz-modal	2438	
+Kant, Immanuel / Immanuel Kant	descartes-works	2438	
+Kantorowicz, Ernst	sovereignty	2439	
+Kaplan, David	omniscience	2440	
+Kaplan, David M.	fitness	2441	
+Karl Kautsky	luxemburg	2442	
+Karl Liebknecht	luxemburg	2443	
+Karl Schröter	scholz	2445	
+Karl Welcker	bauer	2446	
+Karp, Carol	logic-infinitary	2447	
+Karttunen, Lauri	dynamic-semantics	2448	
+Kāshānī, Afḍal al-Dīn	arabic-islamic-mysticism	2449	
+Kāshānī, Mullā Muḥsin Fayḍ	arabic-islamic-mysticism	2450	
+Kastil, Alfred	brentano	2451	
+Kātibī al-Qazwīnī / Najm al-Dīn al-Kātibī	arabic-islamic-phil-math	2454	
+Katz, Jerrold	tarski-truth	2456	
+Katz, Leo	ethics-deontological	2457	
+Kaufmann, Fritz	yorck	2458	
+Kaunda, Kenneth	african-ethics	2459	
+Kavi Santokh Singh	sikh-philosophy	2460	
+Kaye, Richard	quine-nf	2461	
+Keen, Andrew	it-moral-values	2462	
+Keichū	kokugaku-school	2463	
+Keil, Frank	innateness-cognition	2464	
+Keill, John	emilie-du-chatelet	2465	
+Keisler, H. Jerome	logic-infinitary	2467	
+Keith, George	john-norris	2468	
+Keller, Evelyn Fox	genetics	2469	
+Kelley, Anne	cockburn	2470	
+Kelly, Grace	paradox-suspense	2471	
+Kelvin, Lord	computing-history	2472	
+Kemeny, John G.	belief-merging	2473	
+Kemp Smith, Norman	vaihinger	2474	
+Kennedy, Hubert C.	deductivism-mathematics	2475	
+Kennedy, Juliette	logical-consequence	2476	
+Kenny, Anthony	omniscience	2477	
+Keohane, Robert O.	sovereignty	2479	
+Keown, John	euthanasia-voluntary	2480	
+Kerferd, George	zeno-elea	2482	
+Kerger	locke-on-medicine	2483	
+Kesler, Barbara Johanna	johann-sturm	2484	
+Kesner, Delia	logic-linear	2485	
+Kessler, Johann	erasmus	2486	
+Khājuʾī, Mullā Ismāʿīl	arabic-islamic-mysticism	2488	
+Khayyam, ʿUmar	al-qudat	2489	
+Khāzinī, Abd al-Raḥmān	umar-khayyam	2490	
+Khédrupjé	epistemology-language-tibetan	2491	
+Khidr (al-Khiḍr)	al-qudat	2492	
+Khomskii, Yurii	william-sherwood	2493	
+Ki Chŏngjin	korean-confucianism	2494	
+Ki Taesŭng, Kobong	korean-philosophy	2495	
+Kieran, Matthew	erotic-art	2496	
+Kierkegaard, Søren	scholem	2497	
+Kilburn, Tom	computing-history	2498	
+Kilcher, Andreas B.	scholem	2499	
+Kilpatrick, William Heard	montessori-maria	2500	
+Kilwardby, Robert	albert-great	2501	
+Kim Il-sŏng	korean-philosophy	2502	
+Kim Iryŏp	korean-buddhism	2503	
+Kim Yung Sik	zhu-xi	2504	
+Kim, Jaegwon / Jaegwon Kim	epiphenomenalism	2505	
+Kimura, Motoo	ecological-genetics	2507	
+King, Hayden	colonialism	2510	
+King, Martin Luther	global-democracy	2511	
+King, Peter	lady-masham	2512	
+Kingma, Elselijn	disability	2513	
+Kircher, Athanasius	johann-sturm	2514	
+Kirchhoff, Raina	william-sherwood	2515	
+Kirk, Robert	zombies	2516	
+Kirmānī, Ḥamīd al-Dīn	arabic-islamic-mysticism	2517	
+Kirmānī, Ḥamīd al-Dīn	theology-aristotle	2517	
+Kitcher, Philip	biology-philosophy	2518	
+Kleene, Stephen	lvov-warsaw	2519	
+Klein, Felix	geometry-19th	2520	
+Klein, Peter	closure-epistemic	2521	
+Klement, Erich Peter	logic-fuzzy	2522	
+Klima, Gyula	buridan	2523	
+Klir, George J.	logic-fuzzy	2524	
+Kneale, Martha	leibniz-logic-influence	2525	
+Kneale, William	leibniz-logic-influence	2526	
+Knight, Carl	truth-coherence	2527	
+Knobe, Joshua	double-effect	2528	
+Knorr von Rosenroth, Christian	cambridge-platonists	2529	
+Knorre, Martin	johann-sturm	2530	
+Knuuttila, Simo	william-sherwood	2531	
+Kobayashi, Naoki	logic-linear	2532	
+Koenig, Samuel	emilie-du-chatelet	2533	
+Koestler, Arthur	copernicus	2534	
+Koffka, Kurt	langer	2535	
+Kohler, Kaufmann	albo-joseph	2536	
+Köhler, Wolfgang	langer	2537	
+Kohlhase, Michael	dynamic-semantics	2538	
+Kokoszyńska, Maria	lvov-warsaw	2539	
+Kolb, Brendan	evil-kinds-origins	2540	
+Kolmogorov, Andrey	intuitionism	2541	
+Kolodny, Niko	intention	2542	
+Komnene, Anna	john-italos	2543	
+Konieczny, Sébastien	belief-merging	2544	
+Konstan, David	epicurus	2545	
+Kooi, Barteld	logic-dynamic	2546	
+Koopmans, Tjalling	ramsey-economics	2547	
+Koppelman, Jacob	albo-joseph	2548	
+Kopylov, Alexei	logic-linear	2549	
+Korcz, Keith Allen	basing-epistemic	2550	
+Kornhauser, Lewis A.	belief-merging	2551	
+Korsmeyer, Carolyn	hume-aesthetics	2553	
+Korteweg, Diederik	brouwer	2554	
+Koslicki, Kathrin	logic-massexpress	2555	
+Kotarbiński, Tadeusz	lvov-warsaw	2556	
+Kowalewski, Gerhard	ehrenfels	2557	
+Koyré, Alexander / Alexandre Koyré / Koyré, Alexandre	reinach	2558	
+Koyré, Alexander / Alexandre Koyré / Koyré, Alexandre	cambridge-platonists	2558	
+Kozen, Dexter	logic-dynamic	2559	
+Kraal, Anders	deductivism-mathematics	2560	
+Kraft, Victor	langer	2561	
+Krahmer, Emiel	dynamic-semantics	2562	
+Kramer, Amit	justice-moral-psych	2563	
+Kramer, Heinrich	gianfrancesco-pico	2564	
+Kramers, Hendrik	bohr-correspondence	2565	
+Krasner, Stephen D.	sovereignty	2566	
+Kratz, Frida	gadamer	2567	
+Krebs, John	information-biological	2568	
+Kreisel, Georg	logical-consequence	2569	
+Kretzmann, Norman	william-sherwood	2570	
+Krifka, Manfred	logic-massexpress	2571	
+Krige, E. J.	african-ethics	2572	
+Krige, J. D.	african-ethics	2573	
+Krika, Manfred	logic-massexpress	2574	
+Kripke, Saul / Saul Kripke	closure-epistemic	2575	
+Kripke, Saul / Saul Kripke	knowledge-analysis	2575	
+Krisch, Nico	global-democracy	2576	
+Kroon, Fred	necessary-sufficient	2579	
+Kropotkin, Peter	godwin	2580	
+Kṛṣṇa	jaina-philosophy	2581	
+Kruskal, Joseph B.	intuitionism	2582	
+Kuhn, Helmut	gadamer	2583	
+Kuhn, Jeremy	logic-massexpress	2584	
+Kuhn, Thomas / Thomas Kuhn	copernicus	2585	
+Kuhn, Thomas / Thomas Kuhn	lakatos	2585	
+Kuhse, Helga	euthanasia-voluntary	2586	
+Kuiji	korean-philosophy	2587	
+Kūkai	kukai	2588	
+Kukathas, Chandran	immigration	2589	
+Kuki Shūzō	japanese-aesthetics	2590	
+Kulenkampff, Jens	hume-aesthetics	2591	
+Kumārajīva	buddhism-chan	2592	
+Kumārila Bhaṭṭa	kumaarila	2593	
+Kundakunda	jaina-philosophy	2594	
+Künzang Sönam	gelukpa	2595	
+Kuokkanen, Rauna	colonialism	2596	
+Kuper, Andrew	global-democracy	2597	
+Kuratowski, Kazimierz	quine-nf	2598	
+Kurosawa, Akira	digital-art	2599	
+Kurz, Mordecai	ramsey-economics	2600	
+Kurzweil, Ray	it-moral-values	2601	
+Kuschert, Susanna	dynamic-semantics	2602	
+Kusunoki Masashige	kokugaku-school	2603	
+Kuyper, Jonathan	global-democracy	2604	
+Kvanvig, Jonathan	omniscience	2605	
+Kwŏn Ilsin	korean-confucianism	2606	
+Kwŏn Kŭn	korean-philosophy	2607	
+Kyburg, Henry	closure-epistemic	2608	
+Kydones, Demetrios	bessarion	2609	
+Kymlicka, Will	cosmopolitanism	2610	
+Kyropoulou, Maria	social-procedures	2611	
+La Palme-Reyes, Gonzalo	logic-massexpress	2619	
+La Rochefoucauld	schlegel	2620	
+Laborde, Cécile	cosmopolitanism	2621	
+Labriola, Antonio	gramsci	2622	
+Labrousse, Elisabeth	bayle	2623	
+Lachelier, Jules	bergson	2624	
+Laclau, Ernesto	gramsci	2625	
+Lactantius	johann-sturm	2626	
+Ladd-Franklin, Christine	langer	2627	
+Ladner, Richard E.	logic-dynamic	2628	
+Lafont, Yves	logic-linear	2629	
+Lagerlund, Henrik	william-sherwood	2630	
+Lagrange, Joseph-Louis	newton-principia	2631	
+Lāhijī, ʿAbd al-Razzāq	arabic-islamic-mysticism	2632	
+Lamarche, François	logic-linear	2633	
+Lamarck, Jean-Baptiste	origin-descent	2634	
+Lambek, Joachim	logic-linear	2635	
+Lambert (example)	necessary-sufficient	2636	
+Lambert of Auxerre	william-sherwood	2637	
+Lamping, John	logic-linear	2638	
+Lamy, Bernard	la-forge	2639	
+Lamy, Guillaume	telesio	2640	
+Lana de Terzi, Francisco	johann-sturm	2641	
+Landau, Lev	quantum-bayesian	2642	
+Landemore, Hélène	jury-theorems	2643	
+Landman, Fred	logic-massexpress	2644	
+Landulph Caracciolo	gregory-rimini	2645	
+Lang, Matthew	gianfrancesco-pico	2646	
+Lange, Marc	fitness	2647	
+Lange, Martin	logic-dynamic	2648	
+Langer, Susanne K.	langer	2649	
+Langer, William L.	langer	2650	
+Langton, Christopher	it-moral-values	2651	
+Langtry, Bruce	omniscience	2652	
+Lanier, Jaron	langer	2653	
+Laozi	han-dynasty	2654	
+Laplace, Pierre-Simon	newton	2655	
+Larchey-Wendling, Dominique	logic-linear	2656	
+Largent, Mark	genetics	2657	
+Lartigue, Jeanne de	montesquieu	2658	
+Las Casas, Bartolomé de	colonialism	2659	
+Lasersohn, Peter	logic-massexpress	2660	
+Lau, D.C.	zhu-xi	2661	
+Lau, Joe Y. F.	content-externalism	2662	
+Laurent, Olivier	logic-linear	2664	
+Lavallee, Marie	erotic-art	2665	
+Lavater, Johann Caspar	natphil-ren	2666	
+Laverty, Megan Jane	children	2667	
+Lavoisier, Antoine	newton	2668	
+Law, William	mandeville	2669	
+Lawrence Kohlberg	justice-virtue	2671	
+Lawry, Jonathan	logic-fuzzy	2672	
+Lax, Gaspar	vives	2673	
+Laycock, Henry	logic-massexpress	2674	
+Lazarus	peter-damian	2675	
+Lazic, Ranko	logic-linear	2676	
+Le Clerc, Jean / Jean Le Clerc	lady-masham	2677	
+Le Clerc, Jean / Jean Le Clerc	bayle	2677	
+Le Page, John	william-sherwood	2678	
+Le Roy, Édouard	duhem	2680	
+Le Roy, Louis	bessarion	2681	
+Lebesgue, Henri	intuitionism	2684	
+Ledin, George	it-moral-values	2685	
+Lee Ming-huei	zhu-xi	2686	
+Lee, Daniel	sovereignty	2687	
+Lee, Kibeom	justice-moral-psych	2688	
+Leeuwenhoek, Antonie Philips van	johann-sturm	2689	
+Lefèvre d'Étaples, Jacques	agrippa-nettesheim	2690	
+Lefèvre d'Étaples, Jacques	bessarion	2690	
+Leftow, Brian / Brian Leftow	omniscience	2691	
+Lehrer, Keith	basing-epistemic	2692	
+Leibniz, Gottfried Wilhelm / Gottfried Wilhelm Leibniz	lady-masham	2693	
+Leibniz, Gottfried Wilhelm / Gottfried Wilhelm Leibniz	emilie-du-chatelet	2693	
+Lejewski, Czesław	lvov-warsaw	2696	
+Lekebusch, Käte	gadamer	2697	
+Leland, John	william-sherwood	2698	
+LeMaître, Georges	cosmology-30s	2699	
+Leng, Mary	deductivism-mathematics	2700	
+Lenin	colonialism	2701	
+Lennon, Thomas	bayle	2702	
+Lenz, Tobias	global-democracy	2703	
+Leo Jogiches	luxemburg	2704	
+Leo Loewenthal	adorno	2705	
+Leo X	gianfrancesco-pico	2706	
+Leo XIII	antonio-rosmini	2707	
+Leon, Moses de	scholem	2710	
+Leonardo Bruni	lorenzo-valla	2711	
+Leonardo da Vinci	natphil-ren	2712	
+Leone, Giuliana	epicurus	2713	
+Leoniceno, Niccolò	natphil-ren	2714	
+Leopold, Aldo	environmental-aesthetics	2716	
+Leslie Pincus	japanese-aesthetics	2718	
+Leslie, Alan	innateness-cognition	2719	
+Leśniewski, Stanisław / Stanisław Leśniewski	lesniewski	2720	
+Leśniewski, Stanisław / Stanisław Leśniewski	lvov-warsaw	2720	
+Leśniewski, Stanisław / Stanisław Leśniewski	reism	2720	
+Lessig, Larry	it-moral-values	2721	
+Lessing, Gotthold Ephraim / Gotthold Ephraim Lessing	schlegel	2722	
+Lessing, Gotthold Ephraim / Gotthold Ephraim Lessing	august-rehberg	2722	
+Leucippus	leucippus	2723	
+Levi ben Abraham ben Hayyim	gersonides	2724	
+Levi, Isaac	bayes-theorem	2725	
+Lévinas, Emmanuel	bergson	2726	
+Levine, Joseph	zombies	2727	
+Levins, Richard	biology-philosophy	2728	
+Levinson, Jerrold / Jerrold Levinson	hume-aesthetics	2729	
+Levy, Arnon	information-biological	2730	
+Levy, Azriel	tarski-truth	2731	
+Lévy, Jean-Jacques	logic-linear	2732	
+Levy, Steven	it-moral-values	2733	
+Lewens, Tim	fitness	2734	
+Lewes, George Henry	george-eliot	2735	
+Lewis, C.I.	langer	2736	
+Lewis, David / David Lewis	leibniz-modal	2737	
+Lewis, David / David Lewis	closure-epistemic	2737	
+Li Guangdi	zhu-xi	2738	
+Li Si	xunzi	2739	
+Li Tong	zhu-xi	2740	
+Li Zhuguo	chinese-phil-science	2742	
+Li, XuPing	logic-massexpress	2743	
+Liang Qichao	dai-zhen	2744	
+Liao, Shen-yi	imaginative-resistance	2746	
+Liberatore, Paolo	belief-merging	2747	
+Libet, Benjamin	epiphenomenalism	2748	
+Licata, Giovanni	delmedigo	2749	
+Liceti, Fortunio	natphil-ren	2750	
+Lie, Sophus	geometry-19th	2751	
+Lieben, Ida von	brentano	2752	
+Lifshitz, Evgeny	quantum-bayesian	2753	
+Lightfoot, Sheryl	colonialism	2754	
+Lim, Chong-min	disability	2755	
+Limborch, Philip van	lady-masham	2756	
+Lin, J.	belief-merging	2757	
+Lin, Patrick	double-effect	2758	
+Linacre, Thomas	erasmus	2759	
+Lincoln, Abraham	fuller-margaret	2760	
+Lincoln, Patrick	logic-linear	2761	
+Lindee, Susan	genetics	2762	
+Lindenbaum, Adolf	lvov-warsaw	2763	
+Ling Tingkan	xunzi	2764	
+Ling, Cho-Hsin	logic-fuzzy	2765	
+Linji Yixuan	buddhism-chan	2766	
+Linklater, Andrew	global-democracy	2767	
+Linnaeus, Carl	origin-descent	2768	
+Linnebo, Øystein / Øystein Linnebo	logic-massexpress	2769	
+Linnebo, Øystein / Øystein Linnebo	abstract-objects	2769	
+Linser, Katrin	epiphenomenalism	2770	
+Lipman, Matthew	children	2771	
+Lippmann, Gabriel	duhem	2772	
+Lippmann, Walter	dewey-political	2773	
+Lipschitz, Gedaliah	albo-joseph	2774	
+Lipsius	descartes-works	2775	
+List, Christian	jury-theorems	2776	
+List, John	justice-moral-psych	2777	
+Little, Adrian	global-democracy	2778	
+Little, Ian M. D.	ramsey-economics	2779	
+Liu An	han-dynasty	2780	
+Liu Bei	han-dynasty	2781	
+Liu Shipei	dai-zhen	2782	
+Liu Xiang	chinese-phil-science	2783	
+Liu, Fenrong	logic-preference	2785	
+Lloyd, Elisabeth	biology-philosophy	2786	
+Lloyd, G. E. R.	chinese-phil-science	2787	
+Lo, Vivienne	chinese-phil-science	2789	
+Lo, Y. S.	necessary-sufficient	2790	
+Loar, Brian	zombies	2791	
+Lobachevsky, Nikolai Ivanovich	geometry-19th	2792	
+Löbner, Sebastian	logic-massexpress	2793	
+Locke, John / John Locke	emilie-du-chatelet	2794	
+Lockwood, Michael	epiphenomenalism	2795	
+Loew ben Bezalel, Judah	natphil-ren	2796	
+Loewe, Michael	chinese-phil-science	2797	
+Logan, Shay	logic-relevance	2798	
+Lohrey, Markus	logic-dynamic	2799	
+Lokert, George	duhem	2800	
+Lon Fuller	law-ideology	2802	
+Lonergan, Bernard	gadamer	2803	
+Longeway, John	simon-faversham	2804	
+Longfellow, Henry Wadsworth	umar-khayyam	2805	
+Longino, Helen	basing-epistemic	2806	
+Longinus	porphyry	2807	
+López Velarde, Ramón	existentialism-mexican	2808	
+Lopez-Escobar, Edgar	logic-infinitary	2809	
+Lord Chunshen	xunzi	2810	
+Lorde, Audre	erotic-art	2812	
+Lorenzen, Paul	logic-linear	2813	
+Lorki, Joshua	albo-joseph	2814	
+Lorrain, Claude	environmental-aesthetics	2815	
+Lotze, Hermann	bradley	2817	
+Louis Couturat	leibniz-logic-influence	2819	
+Louis XVI	august-rehberg	2820	
+Louise of Savoy	agrippa-nettesheim	2822	
+Lovati, Lovato	marsilius-padua	2823	
+Lovelace, Ada	computing-history	2824	
+Löwe, Benedikt	social-procedures	2825	
+Löwenheim, Leopold	lvov-warsaw	2826	
+Lowokenchen Sönam Lündrup	epistemology-language-tibetan	2827	
+Lu Ann Aday	justice-healthcareaccess	2828	
+Lü Buwei	chinese-phil-medicine	2829	
+Lu Jia	han-dynasty	2830	
+Lu Jiuyuan	zhu-xi	2831	
+Lü Zuqian	zhu-xi	2832	
+Lubarsky, Robert	intuitionism	2833	
+Lucian	erasmus	2835	
+Luck, Morgan	it-moral-values	2837	
+Lucretius	democritus	2838	
+Ludlow, Peter	it-moral-values	2839	
+Ludwig Klages	adorno	2840	
+Ludwig of Bavaria / Ludwig the Bavarian	ockham	2841	
+Ludwig of Bavaria / Ludwig the Bavarian	marsilius-padua	2841	
+Luhmann, Niklas	habermas	2844	
+Luise Adelgunde Viktorie Gottsched (née Kulmus)	18thGerman-preKant	2845	
+Lukács, Georg / Georg Lukács	lakatos	2846	
+Lukács, Georg / Georg Lukács	novalis	2846	
+Luo Guanzhong	han-dynasty	2847	
+Luo Qinshun	dai-zhen	2848	
+Luper, Steven	closure-epistemic	2849	
+Luppicini, Rocci	it-moral-values	2850	
+Luria, Isaac	scholem	2851	
+Luria, Solomon	democritus	2852	
+Luther, Martin	erasmus	2853	
+Lutz, Carsten	logic-dynamic	2854	
+Lutz, Catherine	concept-emotion-india	2855	
+Luxemburg, Rosa / Rosa Luxemburg	luxemburg	2856	
+Lycan, William G.	necessary-sufficient	2857	
+Lynceus	erasmus	2858	
+Lynch, Dorothy	langer	2859	
+Lynch, Nancy A.	social-procedures	2860	
+Lyons, David	ethics-deontological	2862	
+Lyotard, Jean-François	bloch	2863	
+Lysis	bessarion	2865	
+Lønning, Jan Tore	logic-massexpress	2866	
+Łukasiewicz, Jan / Jan Łukasiewicz	logic-fuzzy	2867	
+Maagt, Sem de	reflective-equilibrium	2873	
+Macclesfield, Earl of (Thomas Parker)	mandeville	2874	
+MacColl, Hugh	logic-relevance	2875	
+Macdonald, Kate	global-democracy	2876	
+Macdonald, Terry	global-democracy	2877	
+Macedo, Stephen	global-democracy	2878	
+MacFarlane, John / John MacFarlane	logical-consequence	2879	
+Mach, Ernst	bodily-awareness	2880	
+Machiavelli, Niccolò	justus-lipsius	2881	
+Machin, John	newton	2882	
+Machuca, Diego E.	epistemology-latin-america	2883	
+MacIntyre, Alasdair	oakeshott	2884	
+Mackenzie, J. S.	bradley-moral	2885	
+Mackie, J. L.	necessary-sufficient	2886	
+Mackintosh, James	origin-descent	2887	
+MacLeod, Colin	genetics	2889	
+Maddy, Penelope	deductivism-mathematics	2891	
+Madeleine Angélique Poisson de Gomez	18thGerman-preKant	2892	
+Madison, James	oakeshott	2893	
+Maestlin, Michael	copernicus	2894	
+Mag Uidhir, Christy	erotic-art	2895	
+Magee, John	boethius	2896	
+Magid, Shaul	scholem	2897	
+Magnani, Lorenzo	it-moral-values	2898	
+Magni, Valeriano	natphil-ren	2899	
+Magnus Wedderkopf	leibniz-evil	2900	
+Mahākāśyapa	buddhism-chan	2901	
+Mahāvīra	jaina-philosophy	2902	
+Maher, Patrick	bayes-theorem	2903	
+Maia Neto, José R.	bayle	2904	
+Maier, Anneliese	buridan	2905	
+Maignan, Emmanuel	cordemoy	2907	
+Maimonides	delmedigo	2908	
+Maine, Henry	dewey-political	2909	
+Mairan, Jean-Jacques Dortous de	emilie-du-chatelet	2910	
+Maistre, Joseph de	oakeshott	2911	
+Maitreya	yogacara	2912	
+Majer, Ondrej	logic-relevance	2913	
+Major, John S.	chinese-phil-science	2914	
+Makinson, David	epistemology-latin-america	2915	
+Makkai, Michael	logic-infinitary	2916	
+Makkhali Gośāla	jaina-philosophy	2917	
+Maksimova, Larisa	logic-relevance	2918	
+Maland, David	sovereignty	2919	
+Malebranche, Nicolas / Nicolas Malebranche	evil-kinds-origins	2920	
+Malgieri, Maria Evelina	condemnation	2921	
+Malik-shāh, Jalāl al-Dīn	umar-khayyam	2922	
+Malliṣeṇa	jayaraasi	2923	
+Malpighi, Marcello	johann-sturm	2925	
+Malraux, André	langer	2926	
+Malthus, Thomas Robert	origin-descent	2927	
+Mandeville, Bernard	emilie-du-chatelet	2928	
+Mandonnet, Pierre	condemnation	2929	
+Manet, Edouard	erotic-art	2930	
+Manetti, Giannozzo	bessarion	2931	
+Mangan, Joseph	double-effect	2932	
+Maniacutia, Nicholas	bessarion	2933	
+Manion, Mark	it-moral-values	2934	
+Mañjuśrī	buddhism-chan	2935	
+Mannheim, Karl / Karl Mannheim	law-ideology	2936	
+Mannheim, Karl / Karl Mannheim	novalis	2936	
+Mannoury, Gerrit	brouwer	2937	
+Manutius, Aldus	gianfrancesco-pico	2939	
+Mao Heng	xunzi	2940	
+Maquet, J. J.	african-ethics	2941	
+Marazia, Chantal	jaspers	2942	
+Marcel Proust	adorno	2944	
+Marcel, Gabriel	ricoeur	2945	
+Marcella	porphyry	2946	
+March, Blanquina	vives	2947	
+Marcus Garvey	alexander-crummell	2949	
+Marenbon, John	boethius	2950	
+Mares, Edwin	logic-relevance	2951	
+Maresius, Samuel	johann-sturm	2952	
+Margalit, Avishai	cosmopolitanism	2953	
+Margaret of Austria	agrippa-nettesheim	2956	
+Marguerite of Navarre	erasmus	2958	
+Margutti Pinto, Paulo Roberto	epistemology-latin-america	2959	
+Marheineke	bauer	2960	
+Maria Calvelli-Adorno	adorno	2961	
+Marinus	olympiodorus	2967	
+Marion, Mathieu	intuitionism	2968	
+Mariotte, Edme	johann-sturm	2969	
+Marker, David	logic-infinitary	2973	
+Markov, A. A.	computability	2974	
+Markowitz, Harry	risk	2975	
+Marr, David	bodily-awareness	2976	
+Marsh, George Perkins	environmental-aesthetics	2977	
+Marshall, Megan	fuller-margaret	2978	
+Marsilius of Inghen	autrecourt	2979	
+Martianus Capella	grotius	2981	
+Martín Alcoff, Linda	epistemology-latin-america	2982	
+Martin Knutzen	kant-science	2983	
+Martin of Dacia	boethius-dacia	2984	
+Martin, C.J.	boethius	2985	
+Martin, Christopher J.	binarium	2986	
+Martin, Errol	logic-relevance	2987	
+Martin, M. G. F.	bodily-awareness	2988	
+Martin, Scott	dynamic-semantics	2989	
+Martin-Löf, Per	logic-linear	2990	
+Martin-Löf, Per	intuitionism	2990	
+Martineau, Harriet	fuller-margaret	2991	
+Martini, Simone	logic-linear	2993	
+Marušić, Berislav	intention	2994	
+Marx, Karl / Karl Marx	law-ideology	2996	
+Marx, Karl / Karl Marx	hegel-social-political	2996	
+Mary Hesse	reasoning-analogy	2999	
+Mary I	vives	3000	
+Masaryk, Thomas	ehrenfels	3002	
+Masham, Francis Cudworth	lady-masham	3003	
+Masham, Sir Francis	lady-masham	3005	
+Masini, Andrea	logic-linear	3006	
+Mason, Richard	it-moral-values	3007	
+Massacci, Fabio	logic-dynamic	3008	
+Massumi, Brian	langer	3009	
+Mastrius, Bartolomaeus	analogy-medieval	3010	
+Mates, Benson	dialectical-school	3011	
+Mathuranātha	early-modern-india	3013	
+Matisse, Henri	aesthetic-testimony	3014	
+Matravers, Derek	imaginative-resistance	3015	
+Matsudaira Yoshitatsu	kokugaku-school	3016	
+Matsuo Bashō	japanese-aesthetics	3017	
+Matsuo Taseko	kokugaku-school	3018	
+Mattei, Caterina (da Racconigi)	gianfrancesco-pico	3019	
+Matteo Ricci	korean-philosophy	3020	
+Matteotti, Giacomo	gramsci	3021	
+Mattern, Janice Bially	global-democracy	3022	
+Matthen, Mohan	bodily-awareness	3023	
+Matthew C. Perry	kokugaku-school	3024	
+Matthew of Aquasparta	illumination	3025	
+Matthew S. Bedke	intuitionism-ethics	3027	
+Matthews, Gareth B.	children	3028	
+Mauchly, John	computing-history	3029	
+Maudsley, Henry	epiphenomenalism	3030	
+Maupertuis, Pierre Louis de	emilie-du-chatelet	3031	
+Maurice of Nassau	grotius	3032	
+Mauro Mamone Capria	spacetime-convensimul	3033	
+Maus, Ingeborg	global-democracy	3034	
+Mauthner, Fritz	scholem	3035	
+Mavrodes, George	omniscience	3036	
+Mawson, T. J.	omniscience	3037	
+Max Dessoir	landmann-kalischer	3038	
+Max Jammer	spacetime-convensimul	3040	
+Max Steck	scholz	3041	
+Max Stirner	bauer	3042	
+Max Zangari	spacetime-convensimul	3044	
+Maximilian I (Habsburg)	gianfrancesco-pico	3045	
+May, Karl	bloch	3048	
+Mayans y Siscár, Gregorio	vives	3049	
+Mayer, Tobias	newton	3050	
+Maynard Smith, John	information-biological	3051	
+Mazu Daoyi	buddhism-chan	3052	
+Mazzini, Giuseppe	fuller-margaret	3053	
+McCain, Kevin	basing-epistemic	3054	
+McCann, Hugh	intention	3055	
+McCarty, Maclyn	genetics	3056	
+McCawley, James D.	necessary-sufficient	3057	
+McCracken, Charles	john-norris	3058	
+McCrae, Robert	justice-moral-psych	3059	
+McCrea, William	cosmology-30s	3060	
+McCullough, Michael	justice-moral-psych	3061	
+McDermott, Drew	frame-problem	3062	
+McDougall, William	epiphenomenalism	3063	
+McDowell, John	gadamer	3064	
+McEwan, Ian	erotic-art	3065	
+McGinn, Colin	truth-coherence	3066	
+McGuire, J. E.	newton-philosophy	3067	
+McKay, Thomas	logic-massexpress	3068	
+McKenna, Antony	bayle	3069	
+McLaughlin, Brian	zombies	3070	
+McLuhan, Marshall	globalization	3071	
+McMahan, Jeff	euthanasia-voluntary	3072	
+McMahon, Joan M.	it-moral-values	3073	
+McNaughton, Robert	logic-fuzzy	3074	
+McNealy, Scott	it-moral-values	3075	
+McTaggart, J.M.E.	oakeshott	3076	
+McVeigh, Malcolm J.	african-ethics	3077	
+McVittie, George C.	cosmology-30s	3078	
+Mead, George Herbert	davidson	3079	
+Meade, James	ramsey-economics	3080	
+Meehl, Paul	behaviorism	3081	
+Megill, Jason	epiphenomenalism	3082	
+Mehlberg, Henryk	lvov-warsaw	3083	
+Mehta, Uday	colonialism	3084	
+Meier, Georg Friedrich / Georg Friedrich Meier	18thGerman-preKant	3085	
+Meier, Georg Friedrich / Georg Friedrich Meier	gadamer	3085	
+Meinecke, Friedrich	august-rehberg	3086	
+Melanchthon, Philip	johann-sturm	3087	
+Melchior Boisserée	schlegel	3088	
+Melchior Scrivani	lorenzo-valla	3089	
+Meléndez, Raúl	epistemology-latin-america	3090	
+Melia, Joseph	deductivism-mathematics	3091	
+Melissus	leucippus	3092	
+Melissus	democritus	3092	
+Melliès, Paul-André	logic-linear	3093	
+Melon, Jean-François	mandeville	3094	
+Melozzo da Forlì	bessarion	3095	
+Mendelssohn, Moses / Moses Mendelssohn	august-rehberg	3096	
+Mendelssohn, Moses / Moses Mendelssohn	18thGerman-preKant	3096	
+Menedemus of Pyrrha	xenocrates	3098	
+Menéndez Pelayo, Marcelino	gomez-pereira	3099	
+Menexene	dialectical-school	3100	
+Menger, Carl	ehrenfels	3101	
+Menger, Karl	brouwer	3102	
+Mengzi	han-dynasty	3103	
+Menkiti, Ifeanyi	african-ethics	3104	
+Mensch, Pamela	epicurus	3105	
+Mercator, Nicolaus	newton-principia	3106	
+Meredith, George	umar-khayyam	3107	
+Merleau-Ponty, Maurice / Maurice Merleau-Ponty	landmann-kalischer	3108	
+Merleau-Ponty, Maurice / Maurice Merleau-Ponty	environmental-aesthetics	3108	
+Merricks, Trenton	prophecy	3109	
+Merrim, Stephanie	existentialism-mexican	3110	
+Mersenne, Marin / Marin Mersenne	descartes-works	3111	
+Mesiar, Radko	logic-fuzzy	3112	
+Meskin, Aaron	aesthetic-testimony	3113	
+Metcalfe, George	logic-fuzzy	3114	
+Metochites, Theodore	bessarion	3115	
+Metrodorus of Chios	intentionality-ancient	3116	
+Metrodorus of Lampsacus	epicurus	3117	
+Metternich	schlegel	3118	
+Meyer, Jürgen Bona	vaihinger	3119	
+Meyer, Robert K.	logic-relevance	3120	
+Michael Bakunin	bauer	3122	
+Michael D. Resnik	abstract-objects	3124	
+Michael Marmot	justice-healthcareaccess	3127	
+Michael of Cesena	ockham	3129	
+Michael of Marbais	boethius-dacia	3130	
+Michael of Massa	gregory-rimini	3131	
+Michael Redhead	spacetime-convensimul	3134	
+Michael Slote	justice-virtue	3135	
+Michael VII Doukas	john-italos	3137	
+Michael, John	reinach	3138	
+Michal Kalecki	luxemburg	3139	
+Michie, Donald	computing-history	3141	
+Midgley, Mary	it-moral-values	3142	
+Mikhail, John	innateness-cognition	3143	
+Mikkola, Mari	erotic-art	3145	
+Milhaud, Gaston	duhem	3146	
+Mill, James	james-mill	3148	
+Mill, John Stuart / John Stuart Mill	academic-freedom	3149	
+Mill, John Stuart / John Stuart Mill	bradley-moral	3149	
+Miller, Christian B.	justice-moral-psych	3150	
+Miller, Dale	logic-linear	3151	
+Miller, David	cosmopolitanism	3152	
+Miller, Russ	social-procedures	3153	
+Millikan, Ruth	information-biological	3154	
+Mills, Susan K.	fitness	3155	
+Millstein, Roberta	fitness	3156	
+Milne, E. A.	cosmology-30s	3157	
+Milner, Robin	dynamic-semantics	3158	
+Milton, John	descartes-works	3159	
+Milverley, John	penbygull	3160	
+Minkowski, Hermann / Hermann Minkowski	spacetime-convensimul	3161	
+Minkowski, Hermann / Hermann Minkowski	geometry-19th	3161	
+Minnema, Anthony	condemnation	3162	
+Mints, Gregory	logic-relevance	3163	
+Mīr Dāmād	arabic-islamic-mysticism	3165	
+Mirkowska, Grażyna	logic-dynamic	3166	
+Mirrlees, James	ramsey-economics	3167	
+Misak, Cheryl	ramsey-economics	3168	
+Misch, Georg	yorck	3169	
+Mishima Yukio	japanese-aesthetics	3170	
+Mitchell, Basil	religion-epistemology	3172	
+Mivart, St. George Jackson	origin-descent	3173	
+Miyahiro Sadao	kokugaku-school	3174	
+Miyazono, Kengo	imaginative-resistance	3175	
+Mizer, Nicholas	justice-moral-psych	3176	
+Moebius	locke-on-medicine	3177	
+Moerbeke, William of	marsilius-padua	3178	
+Moerdijk, Ieke	intuitionism	3179	
+Moffitt, Benjamin	global-democracy	3180	
+Moh, Shaw-Kwei	logic-substructural	3181	
+Molema, S. M.	african-ethics	3182	
+Molesworth, William	hobbes-moral	3183	
+Molière	cordemoy	3184	
+Molina, Luis de / Luis de Molina	leibniz-evil	3185	
+Molina, Luis de / Luis de Molina	omniscience	3185	
+Moltmann, Friederike	logic-massexpress	3186	
+Moltmann, Jürgen	bloch	3187	
+Monk, J. Donald	logic-massexpress	3190	
+Monk, Ray	anscombe	3191	
+Montagna, Franco	logic-fuzzy	3192	
+Montague, Richard	logic-massexpress	3193	
+Montaigne, Michel de	justus-lipsius	3194	
+Montbron, Fougeret de	cosmopolitanism	3195	
+Montesquieu, Charles-Louis de Secondat, Baron de	montesquieu	3196	
+Montezuma	montesquieu	3197	
+Moon, Andrew	religion-epistemology	3198	
+Moor, James	it-moral-values	3199	
+Moore, Brooke N.	necessary-sufficient	3200	
+Moore, G. E.	closure-epistemic	3201	
+Moore, Gordon E.	it-moral-values	3202	
+Moore, Michael / Michael Moore	ethics-deontological	3203	
+Moortgat, Michael	logic-substructural	3204	
+Moot, Richard	logic-substructural	3205	
+Mora-Márquez, Ana María	william-sherwood	3206	
+Moran, Richard	imaginative-resistance	3207	
+Moran, Thomas	environmental-aesthetics	3208	
+Moravcsik, Julius	logic-massexpress	3209	
+More, Henry / Henry More	lady-masham	3210	
+More, Henry / Henry More	descartes-works	3210	
+More, Thomas	erasmus	3211	
+Morgan, Thomas Hunt	genetics	3212	
+Morgenstern, Oskar	social-procedures	3213	
+Morgenthau, Hans	global-democracy	3214	
+Mori, Gianluca	bayle	3215	
+Morley, Michael	logic-infinitary	3216	
+Morrill, Glyn	logic-substructural	3217	
+Morris, George S.	dewey-political	3218	
+Morrison, Robert	copernicus	3219	
+Moschovakis, Yiannis N.	intuitionism	3220	
+Möser, Justus	august-rehberg	3221	
+Moser, Paul	basing-epistemic	3222	
+Moses	saadya	3223	
+Moses Ibn Ezra	israeli	3224	
+Mosès, Stéphane	scholem	3226	
+Moses, Yoram	social-procedures	3227	
+Mosheim, Johann Lorenz	cambridge-platonists	3228	
+Moss, Lawrence S.	dynamic-semantics	3229	
+Moss, Lenny	genetics	3230	
+Mostert, Paul	logic-fuzzy	3231	
+Mostowski, Andrzej	quine-nf	3232	
+Mothersill, Mary	hume-aesthetics	3233	
+Motoori Haruniwa	kokugaku-school	3234	
+Mouffe, Chantal	gramsci	3237	
+Mounier, Emmanuel	bergson	3238	
+Mourelatos, Alexander P.D.	democritus	3239	
+Moutier, Jules	duhem	3240	
+Mozart / Mozart, Wolfgang Amadeus	william-jevons	3241	
+Mozi	han-dynasty	3242	
+Muir, John	environmental-aesthetics	3243	
+Muirhead, J. H.	bradley-moral	3244	
+Mullā Ṣadrā	al-qudat	3245	
+Müller, Adam	august-rehberg	3246	
+Muller, Hermann Joseph	ecological-genetics	3247	
+Müller, Johann Heinrich	johann-sturm	3248	
+Müller-Doohm, Stephan	habermas	3250	
+Mulligan, Kevin	reinach	3251	
+Mullinger, James Bass	william-sherwood	3252	
+Munro, Thomas	experimental-aesthetics	3253	
+Müntzer, Thomas	bloch	3254	
+Murasaki Shikibu	japanese-aesthetics	3255	
+Murata Harukado	kokugaku-school	3256	
+Murata Shukō	japanese-aesthetics	3257	
+Murdoch, Iris	anscombe	3258	
+Murnighan, J. Keith	justice-moral-psych	3259	
+Murphy, Peter	closure-epistemic	3260	
+Murray, Sarah E.	dynamic-semantics	3261	
+Murris, Karen	children	3262	
+Murzi, Julien	logical-consequence	3263	
+Muskens, Reinhard	dynamic-semantics	3264	
+Muslim ibn al-Ḥajjāj	ibn-taymiyya	3265	
+Mussato, Albertino	marsilius-padua	3266	
+Mussolini, Benito	gramsci	3267	
+Muyskens, James L.	faith	3268	
+Myers, David N.	scholem	3269	
+Myhill, John	intuitionism	3270	
+Nadler, Steven	cordemoy	3277	
+Nāgārjuna	gelukpa	3278	
+Nagasawa, Yujin	omniscience	3279	
+Nagel, Ernest	biology-philosophy	3280	
+Nagel, Thomas	ethics-deontological	3281	
+Nahmanides	albo-joseph	3282	
+Namdev	sikh-philosophy	3283	
+Nanay, Bence	imaginative-resistance	3284	
+Nanyue Huairang	buddhism-chan	3285	
+Nardin, Terry	oakeshott	3287	
+Narveson, Jan	contractarianism	3288	
+Nasafī, ʿAzīz al-Dīn	al-qudat	3289	
+Nāṣir-i Khusraw	arabic-islamic-mysticism	3290	
+Natorp, Paul	gadamer	3292	
+Nausiphanes	epicurus	3293	
+Neander, Karen	information-biological	3294	
+Nebel, Jacob	necessary-sufficient	3295	
+Needham, Joseph	chinese-phil-science	3296	
+Negri, Sara	logical-consequence	3297	
+Nehamas, Alexander	erotic-art	3298	
+Nel Noddings	justice-virtue	3301	
+Nelkin, Dorothy	genetics	3302	
+Nellie	necessary-sufficient	3303	
+Nelson, Alan	descartes-works	3304	
+Nelson, Leonard	hilbert-program	3305	
+Nemesius	porphyry	3306	
+Nemicandra	jaina-philosophy	3307	
+Neocles	epicurus	3308	
+Nerburn, Kent	social-procedures	3309	
+Nero	godwin	3310	
+Neruda, Pablo	basing-epistemic	3311	
+Nestorius	boethius	3312	
+Neugebauer, Otto	copernicus	3313	
+Neumann, John von / John von Neumann	schema	3314	
+Neumann, John von / John von Neumann	it-moral-values	3314	
+Neumann-Held, Eva	genetics	3315	
+Nevo, Eviatar	ecological-genetics	3316	
+Newman, John Henry	origin-descent	3317	
+Newton, Isaac	emilie-du-chatelet	3318	
+Ng, On-cho	qing-philosophy	3319	
+Ng, Yew-Kwang	repugnant-conclusion	3320	
+Ngawang Chödrak	epistemology-language-tibetan	3321	
+Ngok Loden Shérap	epistemology-language-tibetan	3322	
+Nguyen, Hung T.	logic-fuzzy	3323	
+Niaoke	buddhism-chan	3324	
+Nicanor	bayle	3325	
+Nicholas III	ockham	3326	
+Nicholas of Autrecourt	occasionalism	3327	
+Nicholas of Cusa	bessarion	3328	
+Nicholas of Otranto	john-italos	3329	
+Nicholas of Paris	analogy-medieval	3330	
+Nicholas of Paris	peter-spain	3330	
+Nicholas V / Nicholas V (antipope)	bessarion	3331	
+Nicholas V / Nicholas V (antipope)	marsilius-padua	3331	
+Nichols, Shaun / Shaun Nichols	imaginative-resistance	3332	
+Nicolas Bonet	crathorn	3333	
+Nicolas Dessaux	bauer	3334	
+Nicolas Steno	leibniz-evil	3335	
+Nicolas, David	logic-massexpress	3336	
+Nicolovius	august-rehberg	3338	
+Nicomachus	arabic-islamic-phil-math	3339	
+Nielsen, Kai	cosmopolitanism	3340	
+Niethammer, Friedrich Immanuel	novalis	3341	
+Nietzsche, Friedrich / Friedrich Nietzsche	gadamer-aesthetics	3342	
+Nietzsche, Friedrich / Friedrich Nietzsche	evil-kinds-origins	3342	
+Nifo, Agostino	natphil-ren	3343	
+Nigam, Vivek	logic-linear	3344	
+Niketas Choniates	john-italos	3345	
+Nisbett, Richard E.	epiphenomenalism	3347	
+Nishida Kitarō	japanese-aesthetics	3348	
+Nishimura	logic-dynamic	3349	
+Nishitani Keiji	japanese-aesthetics	3350	
+Nissenbaum, Helen	it-moral-values	3351	
+Nissim ben Solomon	israeli	3352	
+Nissim of Gerona	albo-joseph	3353	
+Nixon, Richard	illumination	3354	
+Niẓām al-Mulk	umar-khayyam	3355	
+Nizolio, Mario	vives	3356	
+Noble, C.	boethius	3357	
+Nodelman, Uri	necessary-sufficient	3358	
+Noether, Emmy	brouwer	3359	
+Noguera, Carles	logic-fuzzy	3360	
+Nohl, Herman	dilthey	3361	
+Nolan, Daniel	imaginative-resistance	3362	
+Nordhaus, William	ramsey-economics	3363	
+Normore, Calvin	condemnation	3365	
+Norris, John / John Norris	lady-masham	3366	
+Norris, John / John Norris	john-norris	3366	
+Nouwen, Rick	dynamic-semantics	3367	
+Novák, Vilém	logic-fuzzy	3368	
+Novalis	schlegel	3369	
+Novara, Domenico Maria	copernicus	3370	
+Noxon, James	hume-aesthetics	3372	
+Nozick, Robert	ethics-deontological	3373	
+Numenius	neoplatonism	3374	
+Nurī, Mullā ʿAlī	arabic-islamic-mysticism	3375	
+Nussbaum, Martha	erotic-art	3376	
+Nyerere, Julius	african-ethics	3377	
+Nylan, Michael	chinese-phil-science	3378	
+O'Grady, Jane	anscombe	3384	
+O'Keefe, Tim	democritus	3385	
+O'Malley, Maureen A.	fitness	3386	
+O'Neill, Onora	cosmopolitanism	3387	
+Oakes, Robert	omnipresence	3388	
+Oakeshott, Michael	oakeshott	3389	
+Obbink, Dirk	epicurus	3390	
+Ober, Josiah	jury-theorems	3391	
+Oberman, Keiran	immigration	3392	
+Ockham, William of / William of Ockham	buridan	3393	
+Ockham, William of / William of Ockham	richard-sophister	3393	
+Octavia	necessary-sufficient	3394	
+Odo, Gerald of	buridan	3395	
+Ogden, C.K.	langer	3397	
+Ogilby, John	hume-aesthetics	3398	
+Ohnesorg, Benno	habermas	3400	
+Okada, Mitsuhiro	logic-linear	3401	
+Okasha, Samir	genetics	3402	
+Ōkuni Takamasa	kokugaku-school	3403	
+Olby, Robert	genetics	3404	
+Oldenbarnevelt, Johan van	grotius	3405	
+Oldenburg, Henry	newton-philosophy	3406	
+Oliveira, Luis	epistemology-latin-america	3407	
+Olivetti, Nicola	logic-fuzzy	3409	
+Olympiodorus	alyngton	3411	
+Omodeo, Pietro Daniel	copernicus	3412	
+Omori, Hitoshi	logic-relevance	3413	
+Ong, Luke	logic-linear	3414	
+Ono, Hiroakira	logic-linear	3415	
+Oosten, Jaap van	intuitionism	3416	
+Oppy, Graham	omniscience	3417	
+Orbán, Viktor	globalization	3418	
+Oresme, Nicole	duhem	3419	
+Oresme, Nicole	nicole-oresme	3419	
+Orey, Steven	quine-nf	3420	
+Oria, Juan de	gomez-pereira	3421	
+Origen	erasmus	3422	
+Orikuchi Shinobu	kokugaku-school	3423	
+Ortega y Gasset, José	existentialism-mexican	3424	
+Ortony, Andrew	paradox-suspense	3425	
+Oscar Wiesengrund	adorno	3427	
+Osiander, Andreas	copernicus	3428	
+Ossoli, Giovanni Angelo	fuller-margaret	3429	
+Ostrom, Elinor	economic-democracy	3430	
+Ostwald, Wilhelm	vaihinger	3431	
+Oswald Spengler	adorno	3432	
+Oswald, Urs	quine-nf	3433	
+Otto Kirchheimer	adorno	3434	
+Otto Neurath	scholz	3435	
+Otto von Bismarck	luxemburg	3436	
+Otto von Bismarck	bauer	3436	
+Oughtred, William	newton	3437	
+Ouseley, Gore	umar-khayyam	3438	
+Overbeck, Franz	scholem	3439	
+Ovid	descartes-ethics	3440	
+Owen, Richard	origin-descent	3441	
+Oxenstierna, Axel	grotius	3442	
+Oyama, Susan	genetics	3443	
+Ozu Yasujirō	japanese-aesthetics	3444	
+O’Donnell, J. Reginald	william-sherwood	3445	
+O’Neill, Daniel	colonialism	3446	
+O’Shaughnessy, Brian	bodily-awareness	3447	
+Pace, Giulio	johann-sturm	3453	
+Pacuit, Eric	social-procedures	3454	
+Padma, T. V.	social-procedures	3455	
+Paek I-jŏng	korean-confucianism	3456	
+Paek Munbo	korean-confucianism	3457	
+Paek Sŏnguk	korean-philosophy	3458	
+Páez, Andrés	epistemology-latin-america	3459	
+Pak Cheka	korean-philosophy	3460	
+Pak Chiwon	korean-philosophy	3461	
+Pak Sedang	korean-confucianism	3462	
+Palacios, Miguel de	gomez-pereira	3463	
+Palaephatus	epicurus	3464	
+Palaiologos, John VIII	bessarion	3465	
+Palamedes	zeno-elea	3466	
+Palingenio Stellato	natphil-ren	3467	
+Palissy, Bernard	natphil-ren	3468	
+Pandit Gulab Singh	sikh-philosophy	3470	
+Pandit Tara Singh Narotam	sikh-philosophy	3471	
+Pāṇini	early-modern-india	3472	
+Pankenier, David W.	chinese-phil-science	3473	
+Panofsky, Erwin	cassirer	3474	
+Pantacleia	dialectical-school	3475	
+Panthoides	dialectical-school	3476	
+Pantoja, Diego de	korean-confucianism	3477	
+Pap, Arthur	cassirer	3478	
+Pap, Endre	logic-fuzzy	3479	
+Papineau, David	closure-epistemic	3480	
+Papini, Giovanni	duhem	3481	
+Paracelsus	locke-on-medicine	3482	
+Pardies, Ignace-Gaston	newton-philosophy	3483	
+Parens, Erik	genetics	3484	
+Pareschi, Remo	logic-linear	3485	
+Parfit, Derek	ethics-deontological	3486	
+Parikh, Rohit	social-procedures	3487	
+Paris, Jeff	logic-fuzzy	3488	
+Paris, Roland	sovereignty	3489	
+Parizek, Michal	global-democracy	3490	
+Park Chungbin, Sot’aesan	korean-buddhism	3491	
+Park, Gewnhi	justice-moral-psych	3492	
+Parker, Richard	necessary-sufficient	3493	
+Parker, Theodore	fuller-margaret	3494	
+Parmenides	alcmaeon	3495	
+Paroush, Jacob	jury-theorems	3496	
+Parreut, John	marsilius-inghen	3497	
+Parrish, James	it-moral-values	3498	
+Parry, William	logic-relevance	3499	
+Parsons, Charles	deductivism-mathematics	3500	
+Parsons, Terence	logic-massexpress	3501	
+Partee, Barbara	tarski-truth	3502	
+Pascal, Blaise / Blaise Pascal	schlegel	3503	
+Pascal, Blaise / Blaise Pascal	geometry-19th	3503	
+Pasch, Moritz	deductivism-mathematics	3504	
+Pascoe, Peggy	genetics	3505	
+Paseau, Alexander	deductivism-mathematics	3506	
+Pashukanis, Evgeny	bloch	3507	
+Passmore, John	cudworth	3508	
+Passy, Solomon	logic-dynamic	3509	
+Patañjali	concept-emotion-india	3510	
+Paterson, Michael S.	logic-dynamic	3512	
+Patomäki, Heikki	global-democracy	3513	
+Pauen, Michael	epiphenomenalism	3514	
+Paul (apostle)	conscience	3515	
+Paul Celan	gadamer-aesthetics	3517	
+Paul Cézanne	landmann-kalischer	3518	
+Paul Feyerabend	lakatos	3520	
+Paul III	copernicus	3522	
+Paul Lazarsfeld	adorno	3523	
+Paul of Venice	lorenzo-valla	3524	
+Paul Rosenbloom	schema	3526	
+Pauli, Wolfgang	bohr-correspondence	3531	
+Pavlov, Ivan	behaviorism	3532	
+Paz, Octavio	existentialism-mexican	3533	
+Peabody, Elizabeth Palmer	fuller-margaret	3534	
+Peacock, George	peirce-benjamin	3535	
+Pease, Adam	ontology-is	3536	
+Pecquet, Jean	johann-sturm	3537	
+Pedro IV	crescas	3538	
+Peirce, Benjamin	peirce-benjamin	3539	
+Pelacani, Biagio	natphil-ren	3540	
+Pelczynski, Z. A.	hegel-social-political	3541	
+Peleg, David	logic-dynamic	3542	
+Peliš, Michal	logic-relevance	3543	
+Pelletier, Francis Jeffry	logic-massexpress	3544	
+Penbygull, William	alyngton	3546	
+Pence, Charles H.	fitness	3547	
+Penelhum, Terence	faith	3548	
+Penelope	necessary-sufficient	3549	
+Peng Meng	chinese-phil-science	3550	
+Percy Bridgman	spacetime-convensimul	3552	
+Percy, Walker	langer	3553	
+Pereda, Carlos	epistemology-latin-america	3554	
+Peregrin, Jaroslav	logical-consequence	3555	
+Pereira, Benito	natphil-ren	3556	
+Perotti, Niccolò	bessarion	3557	
+Perrault, Claude	johann-sturm	3559	
+Perry, John	logic-relevance	3560	
+Peter Bowman	spacetime-convensimul	3561	
+Peter Damian	peter-damian	3562	
+Peter de Rivo	auriol	3563	
+Peter Havas	spacetime-convensimul	3564	
+Peter John Olivi	illumination	3565	
+Peter of Abano	marsilius-padua	3567	
+Peter of Auvergne	condemnation	3568	
+Peter of Candia	gregory-rimini	3569	
+Peter of Spain	peter-spain	3570	
+Peter Stahl	locke-on-medicine	3571	
+Peter Szondi	schlegel	3572	
+Peter Thomae	analogy-medieval	3573	
+Peterborough, Lord	lady-masham	3575	
+Petreius, Johann	copernicus	3577	
+Petrizi, Joane	joane-petrizi	3578	
+Petrus Aureoli	nicole-oresme	3579	
+Petrus Ferrandi Hispanus	peter-spain	3580	
+Pettit, Philip	economic-democracy	3581	
+Peucer, Caspar	copernicus	3582	
+Peurbach, Georg	copernicus	3583	
+Peutinger, Conrad	gianfrancesco-pico	3584	
+Pfänder, Alexander	reinach	3585	
+Phaedo of Elis	diodorus-cronus	3586	
+Phelan, Mark	imaginative-resistance	3587	
+Philip (the Handsome)	erasmus	3588	
+Philip Bump	justice-healthcareaccess	3589	
+Philip II	gomez-pereira	3590	
+Philip IV (the Fair), King of France	giles	3591	
+Philip the Chancellor	conscience	3594	
+Philip the Chancellor	analogy-medieval	3594	
+Philipp Jakob Spener	18thGerman-preKant	3595	
+Phillips, D. Z.	religion-epistemology	3596	
+Philo (follower of Pyrrho)	timon-phlius	3597	
+Philo Judaeus	gersonides	3598	
+Philo of Larissa	carneades	3599	
+Philo the Logician	dialectical-school	3600	
+Philodemus	epicurus	3601	
+Philoponus, John	duhem	3602	
+Philoponus, John	democritus	3602	
+Piaget, Jean / Jean Piaget	justice-virtue	3603	
+Piaget, Jean / Jean Piaget	innateness-cognition	3603	
+Picard, Emile	duhem	3604	
+Picasso, Pablo	early-modern-india	3605	
+Piccinini, Gualtiero	zombies	3606	
+Piccolomini, Alessandro	natphil-ren	3607	
+Piccolomini, Francesco	zabarella	3608	
+Pichon, Édouard	logic-massexpress	3609	
+Pickheimer, Caritas	erasmus	3610	
+Pico della Mirandola, Gianfrancesco / Gianfrancesco Pico della Mirandola	nicole-oresme	3611	
+Pico della Mirandola, Gianfrancesco / Gianfrancesco Pico della Mirandola	gianfrancesco-pico	3611	
+Pico della Mirandola, Giovanni	erasmus	3612	
+Pico, Galeotto I / II	gianfrancesco-pico	3613	
+Pico, Ludovico / Federico / Antonmaria	gianfrancesco-pico	3614	
+Pierre Ceffons	nicole-oresme	3616	
+Pierre Coste	lady-masham	3617	
+Pigafetta, Antonio	natphil-ren	3619	
+Piggins, Ashley	belief-merging	3620	
+Pigozzi, Gabriella	belief-merging	3621	
+Pike, Nelson	omniscience	3622	
+Pillutla, Madan	justice-moral-psych	3624	
+Pinborg, Jan	william-sherwood	3625	
+Pines, Shlomo	ibn-kammuna	3626	
+Pingala, Acharya	umar-khayyam	3627	
+Pini, Maria Silvia	social-procedures	3628	
+Pinker, Steven	innateness-cognition	3629	
+Pinnock, Clark H.	omniscience	3630	
+Pino Pérez, Ramón	belief-merging	3631	
+Pio di Carpi, Alberto III	gianfrancesco-pico	3632	
+Piper, Klaus	jaspers	3633	
+Pirandello, Luigi	gramsci	3634	
+Pirckheimer, Willibald	gianfrancesco-pico	3635	
+Piron, Sylvain	condemnation	3636	
+Pironet, Fabienne	buridan	3637	
+Pisanellus, Balthassar	natphil-ren	3638	
+Pitot, Henri	emilie-du-chatelet	3639	
+Pitt, William, Earl of Chatham	godwin	3640	
+Pitts, Andrea J.	bergson	3641	
+Pius II	bessarion	3642	
+Pius IV	telesio	3643	
+Pius IX	fuller-margaret	3644	
+Pius VII	antonio-rosmini	3645	
+Pivato, Marcus	jury-theorems	3646	
+Planck, Max	bohr-correspondence	3648	
+Planer, Ronald	information-biological	3649	
+Plantinga, Alvin / Alvin Plantinga	leibniz-modal	3650	
+Plantinga, Alvin / Alvin Plantinga	omniscience	3650	
+Planudes, Maximus	bessarion	3651	
+Platek, Richard	logic-infinitary	3652	
+Plato	alcmaeon	3653	
+Platzer, André	logic-dynamic	3654	
+Plautus	erasmus	3655	
+Plaza, Jan A.	dynamic-semantics	3656	
+Pliny the Elder	agrippa-nettesheim	3657	
+Plumwood, Val	logic-relevance	3658	
+Plutarch	landmann-kalischer	3659	
+Pocheville, Arnaud	information-biological	3660	
+Podolsky, Boris	qt-entangle	3661	
+Podong Choklé Namgyel	epistemology-language-tibetan	3662	
+Pogge, Thomas	sovereignty	3663	
+Poggio Bracciolini	lorenzo-valla	3664	
+Poincaré, Henri / Henri Poincaré	spacetime-convensimul	3665	
+Poincaré, Henri / Henri Poincaré	lvov-warsaw	3665	
+Poiret, Pierre	johann-sturm	3666	
+Poisson, Siméon Denis	belief-merging	3667	
+Polger, Thomas	zombies	3669	
+Pöll, Wilhelm	reinach	3670	
+Pomponazzi, Pietro	auriol	3672	
+Poncelet, Jean-Victor	geometry-19th	3673	
+Pope, Alexander	cudworth	3674	
+Popkin, Richard / Richard Popkin	bayle	3675	
+Popper, Karl / Karl Popper	lakatos	3676	
+Popper, Karl / Karl Popper	hegel-social-political	3676	
+Porchat Pereira, Oswaldo	epistemology-latin-america	3677	
+Porphyry	abelard	3678	
+Porta, Giovanbattista della	natphil-ren	3679	
+Portilla, Jorge	existentialism-mexican	3680	
+Portin, Petter	genetics	3681	
+Portugal, Agnaldo	epistemology-latin-america	3682	
+Porzio, Simone	natphil-ren	3683	
+Posidonius	ancient-soul	3684	
+Posidonius	epictetus	3684	
+Posidonius	justus-lipsius	3684	
+Posner, Richard	erotic-art	3685	
+Post, Emil	computability	3686	
+Potamon of Alexandria	johann-sturm	3687	
+Poulain de la Barre, François	rationalism-early-modern	3688	
+Poulantzas, Nicos	gramsci	3689	
+Pound, Ezra	confucius	3690	
+Pourciau, Bruce	newton-principia	3691	
+Poznański, Edward	lvov-warsaw	3692	
+Prabhācandra	jaina-philosophy	3693	
+Pradeu, Thomas	fitness	3695	
+Prajñākaragupta	srigupta	3696	
+Prajñākaramati	srigupta	3697	
+Praśastapāda	early-modern-india	3698	
+Pratt, John W.	risk	3699	
+Pratt, Vaughan	logic-dynamic	3700	
+Prawitz, Dag	logical-consequence	3701	
+Presburger, Moses	lvov-warsaw	3702	
+Prezzolini, Giuseppe	gramsci	3703	
+Price, Henry Habberley	epiphenomenalism	3704	
+Price, Uvedale	aesthetics-18th-british	3706	
+Prichard, H. A.	intuitionism-ethics	3707	
+Prierias, Sylvester Mazzolini	analogy-medieval	3708	
+Priest, Graham	logic-relevance	3709	
+Prinz, Dietrich	computing-history	3710	
+Prinz, Jesse	innateness-cognition	3711	
+Prior, Arthur	dialectical-school	3712	
+Priscian	lorenzo-valla	3713	
+Pritchard, Duncan	closure-epistemic	3714	
+Proast, Jonas	conscience	3715	
+Proclus	john-italos	3716	
+Proclus	joane-petrizi	3716	
+Profiat Duran	crescas	3718	
+Prost, Joseph	cordemoy	3720	
+Protagoras	lorenzo-valla	3721	
+Proudhon, Pierre-Joseph	economic-democracy	3722	
+Provine, William	genetics	3723	
+Pruss, Alexander R.	omnipresence	3724	
+Pseudo-Empedocles	falaquera	3725	
+Ptolemy	emilie-du-chatelet	3726	
+Ptolemy I Soter	diodorus-cronus	3727	
+Puett, Michael	chinese-phil-science	3728	
+Pūjyapāda	jaina-philosophy	3729	
+Punčochář, Vít	logic-relevance	3730	
+Purcell, M.	it-moral-values	3731	
+Putin, Vladimir	sovereignty	3732	
+Pyle, Andrew	cordemoy	3734	
+Pylyshyn, Zenon W.	frame-problem	3735	
+Pyrrho	timon-phlius	3736	
+Pythagoras	alcmaeon	3737	
+Pythodorus	zeno-elea	3738	
+Qāḍī Abū Naṣr	umar-khayyam	3744	
+Qāḍī Nasawī	umar-khayyam	3745	
+Qayṣarī, Dāwūd al-	al-qudat	3746	
+Qian Daxin	dai-zhen	3747	
+Qian Mu	zhu-xi	3748	
+Qin Shi Huang	chinese-phil-science	3749	
+Qu Yuan	han-dynasty	3750	
+Quattromani, Sertorio	telesio	3751	
+Quetelet, Adolphe	william-jevons	3753	
+Quine, W. V.	reflective-equilibrium	3755	
+Quine, W.V.O.	logical-consequence	3756	
+Quinn, Warren	ethics-deontological	3757	
+Quintilian	erasmus	3758	
+Qummī, Qāḍī Saʿīd	arabic-islamic-mysticism	3759	
+Qummī, Qāḍī Saʿīd	theology-aristotle	3759	
+Qūnawī, Ṣadr al-Dīn	al-qudat	3760	
+Qusta Ibn Luqa	israeli	3761	
+Raatikainen, Panu	logical-consequence	3768	
+Rabelais	sophismata	3769	
+Rachels, James	euthanasia-voluntary	3770	
+Radcliff	bradley	3771	
+Radder, Hans	bohr-correspondence	3772	
+Raey, Johannes De	johann-sturm	3774	
+Ragaz, Emil	logic-fuzzy	3775	
+Ragep, F. Jamil	copernicus	3776	
+Raghunātha	early-modern-india	3777	
+Rahel Levin	schlegel	3778	
+Raidl, Eric	necessary-sufficient	3779	
+Railton, Peter	fitness	3780	
+Rainer Maria Rilke	gadamer-aesthetics	3781	
+Ralph Strode	lorenzo-valla	3784	
+Rāma	early-modern-india	3785	
+Ramelli, Ilaria	epicurus	3787	
+Ramírez, Mario Teodoro	existentialism-mexican	3788	
+Ramirez, Richard	evil-kinds-origins	3789	
+Ramos, Samuel	existentialism-mexican	3790	
+Ramsay, Michael	bayle	3791	
+Ramsey, Frank	closure-epistemic	3792	
+Ramsey, Grant	fitness	3793	
+Ramus, Petrus (La Ramée, Pierre de)	johann-sturm	3794	
+Randall, John Herman	zabarella	3795	
+Randell, Brian	computing-history	3796	
+Ranke, Leopold von	gadamer	3797	
+Ranulph of Houblonnire	condemnation	3798	
+Raphals, Lisa	chinese-phil-science	3799	
+Rashdall, Hastings	autrecourt	3800	
+Rashīd al-Dīn Hamadānī	ibn-kammuna	3801	
+Ratnākaraśānti	yogacara	3802	
+Ratnakīrti	yogacara	3803	
+Ratzinger, Joseph	conscience	3804	
+Ravaisson, Félix	bergson	3805	
+Ravigupta	srigupta	3806	
+Ravitzky, Aviezer	crescas	3807	
+Rawls, John / John Rawls	ethics-deontological	3808	
+Ray, John	cudworth	3809	
+Ray, Man	erotic-art	3810	
+Raymond Sebond	montaigne	3811	
+Raymundus Lullus	leibniz-logic-influence	3812	
+Raynal, Guillaume-Thomas	godwin	3813	
+Raz, Joseph / Joseph Raz	lawphil-theory	3814	
+Raz, Joseph / Joseph Raz	ethics-deontological	3814	
+Rāzī, Abū Ḥātim	arabic-islamic-mysticism	3815	
+Read, Stephen	buridan	3816	
+Regiomontanus	bessarion	3818	
+Regius	descartes-works	3819	
+Regius, Henricus	la-forge	3820	
+Regnier, Laurent	logic-linear	3821	
+Rehberg, August Wilhelm	august-rehberg	3822	
+Rehnquist, William	double-effect	3823	
+Reich, Robert	economic-democracy	3824	
+Reichardt, Werner	change	3825	
+Reichenbach, Hans / Hans Reichenbach	spacetime-convensimul	3826	
+Reichenbach, Hans / Hans Reichenbach	lvov-warsaw	3826	
+Reicher-Marek, Maria	ehrenfels	3827	
+Reigersbergen, Maria van	grotius	3829	
+Reiner, Hans	reinach	3830	
+Reinhold, Erasmus	copernicus	3832	
+Reinhold, Karl Leonhard / Karl Leonhard Reinhold	schlegel	3833	
+Reinhold, Karl Leonhard / Karl Leonhard Reinhold	august-rehberg	3833	
+Reiter, Raymond	logic-substructural	3834	
+Relihan, Joel	boethius	3835	
+Rembrandt	landmann-kalischer	3836	
+Remigius of Auxerre	boethius	3837	
+Ren Hong	chinese-phil-science	3838	
+Renata von Scheliha	landmann-kalischer	3839	
+Reneri, Henry	descartes-works	3840	
+Renthe-Fink, Leonhard von	yorck	3841	
+Rescher, Nicholas	truth-coherence	3842	
+Restall, Greg	logic-relevance	3843	
+Retoré, Christian	logic-linear	3844	
+Reuchlin, Johannes	agrippa-nettesheim	3845	
+Reutenauer, Christophe	logic-linear	3846	
+Revesz, Peter Z.	belief-merging	3847	
+Rey, Georges	idiolects	3848	
+Rheinwald, Rosemarie	deductivism-mathematics	3849	
+Rheticus	natphil-ren	3850	
+Rica	montesquieu	3851	
+Richard Arneson	justice-healthcareaccess	3853	
+Richard Lower	locke-on-medicine	3864	
+Richard Swineshead	sophismata	3868	
+Richards, I.A.	langer	3870	
+Richelieu, Cardinal	grotius	3871	
+Richmond, Marsha	genetics	3872	
+Rickert, Heinrich / Heinrich Rickert	landmann-kalischer	3873	
+Rickert, Heinrich / Heinrich Rickert	lvov-warsaw	3873	
+Ricoeur, Paul	dilthey	3874	
+Rieger, Ladislav	quine-nf	3875	
+Riehl, Wilhelm	george-eliot	3876	
+Riemann, Bernhard	bergson	3877	
+Ripley, David	logical-consequence	3878	
+Riverius	locke-on-medicine	3879	
+Robbins, Herbert	algebra-logic-tradition	3880	
+Robert Halifax	gregory-rimini	3884	
+Robert Post	academic-freedom	3887	
+Robert Rynasiewicz	spacetime-convensimul	3888	
+Roberts, Craige	dynamic-semantics	3891	
+Robertson, G.	william-jevons	3892	
+Robertson, H. P.	cosmology-30s	3893	
+Robertson, Jack	social-procedures	3894	
+Robinson, Abraham	quine-nf	3895	
+Robinson, Denis	epiphenomenalism	3896	
+Robinson, William S.	epiphenomenalism	3897	
+Robortello, Francesco	zabarella	3898	
+Robson, Eleanor	deductivism-mathematics	3899	
+Rodis-Lewis, Genevieve	descartes-works	3901	
+Rodrigues, Odinaldo	epistemology-latin-america	3902	
+Roemer, John	economic-democracy	3903	
+Roeper, Thomas	logic-massexpress	3904	
+Roger B. Taney	alexander-crummell	3905	
+Roger Bacon	lambert-auxerre	3906	
+Roger Marston	illumination	3907	
+Roger Swineshead	sophismata	3909	
+Rogers, K.	boethius	3910	
+Rolf Wiggershaus	adorno	3911	
+Roman Ingarden	ingarden	3912	
+Romanes, George John	epiphenomenalism	3913	
+Romeo, Rosario	gramsci	3914	
+Romulus Augustulus	boethius	3915	
+Ronald Andersen	justice-healthcareaccess	3916	
+Rondelet, Guillaume	natphil-ren	3917	
+Rongton Sheja Kunrig	gorampa	3918	
+Ronzoni, Miriam	global-democracy	3919	
+Rorty, Richard / Richard Rorty	law-ideology	3920	
+Rorty, Richard / Richard Rorty	dewey-political	3920	
+Rosa, Salvator	environmental-aesthetics	3921	
+Roscoe, Mary Anne	william-jevons	3923	
+Rosemont, Henry Jr.	confucius	3924	
+Rosen, Edward	copernicus	3925	
+Rosen, Nathan	qt-entangle	3927	
+Rosenberg, Alexander	biology-philosophy	3928	
+Rosenfeld, Léon	bohr-correspondence	3929	
+Rosenfield, Leonora Cohen	cordemoy	3930	
+Rosenkrantz, Gary	omnipresence	3931	
+Rosenzweig, Franz	scholem	3932	
+Rosmini, Antonio	antonio-rosmini	3933	
+Ross, Jacob Joshua	delmedigo	3934	
+Ross, Stephanie	hume-aesthetics	3935	
+Ross, Timothy J.	logic-fuzzy	3936	
+Ross, W. D.	bradley-moral	3937	
+Rosser, J. Barkley	quine-nf	3938	
+Rossetti, Dante Gabriel	umar-khayyam	3939	
+Rötenbeck, Georg Paul	johann-sturm	3940	
+Rothacker, Erich	yorck	3941	
+Rothman, K. J.	necessary-sufficient	3942	
+Rothschild, Daniel	dynamic-semantics	3943	
+Rothschild, Michael	risk	3944	
+Rothstein, Richard	evil-kinds-origins	3945	
+Rothstein, Susan	logic-massexpress	3946	
+Roure, Marie Louise	william-sherwood	3947	
+Roush, Sherrilyn	closure-epistemic	3948	
+Rousseau, Jean-Jacques / Jean-Jacques Rousseau	kant-social-political	3949	
+Rousseau, Jean-Jacques / Jean-Jacques Rousseau	jury-theorems	3949	
+Roux, Wilhelm	vaihinger	3951	
+Rowe, Nicholas	hume-aesthetics	3952	
+Rowe, William	omniscience	3953	
+Roxana	montesquieu	3954	
+Royall, Richard	bayes-theorem	3956	
+Royce, Josiah	langer	3957	
+Royer, Clémence	origin-descent	3958	
+Rubio, Antonio	johann-sturm	3959	
+Ruch, Willibald	justice-moral-psych	3960	
+Rudolph Haym	bauer	3961	
+Rudolph Hilferding	luxemburg	3962	
+Ruet, Paul	logic-linear	3963	
+Rühle, Jürgen	bloch	3964	
+Rulfo, Juan	existentialism-mexican	3965	
+Rūmī	al-qudat	3966	
+Ruppel, Antonia	evil-kinds-origins	3967	
+Ruprecht, Emilie	brentano	3968	
+Ruse, Michael	biology-philosophy	3969	
+Ruskin, John	collingwood-aesthetics	3970	
+Ruspini, Enrique	logic-fuzzy	3971	
+Russell, Bertrand / Bertrand Russell	stebbing	3972	
+Rust, George	cambridge-platonists	3973	
+Rutherford, Ernest	bohr-correspondence	3976	
+Rutherforth, Thomas	cockburn	3977	
+Ryan, Todd	bayle	3978	
+Ryle, Gilbert	behaviorism	3979	
+Sa'id al-Andalusi	israeli	3985	
+Saadya Gaon	israeli	3986	
+Sabziwārī, Ḥājj Mullā Hādī	arabic-islamic-mysticism	3987	
+Sabʿīn, Ibn	arabic-islamic-mysticism	3988	
+Saccheri, Girolamo	geometry-19th	3989	
+Sade, Marquis de	erotic-art	3990	
+Sadger, Isidor	ehrenfels	3991	
+Sadhu Anandghan	sikh-philosophy	3992	
+Sadik, Shalom	crescas	3993	
+Sager, Lawrence G.	belief-merging	3994	
+Sagi, Gil	logical-consequence	3995	
+Said, Edward	colonialism	3996	
+Saint-Lambert, Jean-François de	emilie-du-chatelet	3997	
+Saint-Pierre, Abbé de	global-democracy	3998	
+Sakalauskaite, J.	logic-dynamic	3999	
+Śākya Chokden	gorampa	4000	
+Sakya Pandita Künga Gyeltsen	epistemology-language-tibetan	4001	
+Śākyaśrībhadra	epistemology-language-tibetan	4002	
+Salamucha, Jan / Jan Salamucha	scholz	4003	
+Salamucha, Jan / Jan Salamucha	lvov-warsaw	4003	
+Salamun, Kurt	jaspers	4004	
+Saliba, George	copernicus	4006	
+Salice, Alessandro	reinach	4007	
+Salvemini, Gaetano	gramsci	4008	
+Salwicki, Andrzej	logic-dynamic	4009	
+Sampson, R. A.	cosmology-30s	4010	
+Samuel Beckett	adorno	4011	
+Samuel Ibn Tibbon	saadya	4012	
+Samuel Parker	legrand	4013	
+Samuel Pufendorf	leibniz-ethics	4014	
+Samuel Pufendorf	cosmopolitanism	4014	
+Sanches, Francisco	vives	4015	
+Sánchez, Carlos Alberto	existentialism-mexican	4016	
+Sanchez, Robert Eli	existentialism-mexican	4017	
+Sand, George	fuller-margaret	4018	
+Sandbach, F.H.	democritus	4019	
+Sandel, Michael	stem-cells	4020	
+Saner, Hans	jaspers	4022	
+Sanford, David H.	necessary-sufficient	4023	
+Sanjō	kokugaku-school	4024	
+Śaṅkara	kumaarila	4025	
+Śaṅkara Miśra	concept-emotion-india	4026	
+Śāntarakṣita	abhidharma	4027	
+Santayana, George	environmental-aesthetics	4028	
+Santorio, Santorio	henricus-regius	4030	
+Santos Ruiz, Ana	existentialism-mexican	4031	
+Sapir, Edward	langer	4032	
+Sarah Mabitt Elston	alexander-crummell	4036	
+Sarkar, Sahotra / Sahotra Sarkar	spacetime-convensimul	4037	
+Sarkar, Sahotra / Sahotra Sarkar	information-biological	4037	
+Sartre, Jean-Paul / Jean-Paul Sartre	japanese-aesthetics	4038	
+Sartre, Jean-Paul / Jean-Paul Sartre	early-modern-india	4038	
+Sasaki "Raku" Chōjirō	japanese-aesthetics	4040	
+Saussure, Ferdinand de	idiolects	4042	
+Savigny, Friedrich Carl von	august-rehberg	4043	
+Savile, Anthony	hume-aesthetics	4044	
+Savonarola, Girolamo	gianfrancesco-pico	4045	
+Savulescu, Julian	disability	4046	
+Saxton, Marsha	genetics	4047	
+Sayyid al-Sharīf al-Jurjānī	arabic-islamic-phil-math	4048	
+Scaliger, Julius Caesar	johann-sturm	4049	
+Scanlon, T. M.	reflective-equilibrium	4050	
+Scanu, Maria	erotic-art	4051	
+Scarantino, Andrea	information-biological	4052	
+Scarpellini, Bruno	logic-fuzzy	4053	
+Schaefer, Thomas	computability	4054	
+Schaerf, Marco	belief-merging	4055	
+Schaffer, Jonathan	basing-epistemic	4056	
+Schaffner, Kenneth F.	biology-philosophy	4057	
+Schapp, Wilhelm	reinach	4058	
+Scheffler, Samuel / Samuel Scheffler	ethics-deontological	4059	
+Scheibler, Christoph	johann-sturm	4060	
+Schein, Edgar	economic-democracy	4061	
+Scheler, Max	ingarden	4062	
+Schelhammer, Günther Christoph	johann-sturm	4063	
+Schellenberg, J. L.	religion-epistemology	4064	
+Schelling, Caroline	novalis	4065	
+Schelling, Friedrich Wilhelm Joseph / Friedrich Wilhelm Joseph Schelling	landmann-kalischer	4066	
+Schelling, Friedrich Wilhelm Joseph / Friedrich Wilhelm Joseph Schelling	dilthey	4066	
+Schelling, Thomas	risk	4067	
+Schellinx, Harold	logic-linear	4068	
+Scheuchzer, Johann Jakob	johann-sturm	4069	
+Scheuerman, William	global-democracy	4070	
+Scheutz, Edvard	computing-history	4071	
+Scheutz, Georg	computing-history	4072	
+Schilder, Paul	bodily-awareness	4073	
+Schiller, Friedrich / Friedrich Schiller	bauer	4074	
+Schiller, Friedrich / Friedrich Schiller	experimental-aesthetics	4074	
+Schinkel, Karl Friedrich	yorck	4075	
+Schlegel, August Wilhelm / August Wilhelm Schlegel	schlegel	4076	
+Schlegel, August Wilhelm / August Wilhelm Schlegel	august-rehberg	4076	
+Schlegel, Dorothea	novalis	4077	
+Schlegel, Friedrich / Friedrich Schlegel	schlegel	4078	
+Schlegel, Friedrich / Friedrich Schlegel	august-rehberg	4078	
+Schleiermacher, Friedrich / Friedrich Schleiermacher	bauer	4079	
+Schleiermacher, Friedrich / Friedrich Schleiermacher	august-rehberg	4079	
+Schlenker, Philippe	dynamic-semantics	4080	
+Schlick, Moritz	langer	4081	
+Schlimm, Dirk	deductivism-mathematics	4082	
+Schlosser, Johann Georg	cosmopolitanism	4083	
+Schlösser, Thomas	justice-moral-psych	4084	
+Schlözer, August Ludwig von	august-rehberg	4085	
+Schmaltz, Tad	cordemoy	4086	
+Schmidt, Christoph	scholem	4087	
+Schmidtke, Henning	global-democracy	4088	
+Schmierer, Zygmunt	lvov-warsaw	4089	
+Schmitt, Carl / Carl Schmitt	novalis	4090	
+Schmitt, Manfred	justice-moral-psych	4091	
+Schmitz, Sylvain	logic-linear	4092	
+Schneider, Klaus	logic-dynamic	4093	
+Schofield, Malcolm	democritus	4094	
+Scholem, Gershom	scholem	4095	
+Scholte, Jan Aart	global-democracy	4096	
+Schönberg, Nicholas	copernicus	4097	
+Schöner, Johann	copernicus	4098	
+Schoock, Martinus	henricus-regius	4099	
+Schookius	locke-on-medicine	4100	
+Schott, Caspar	johann-sturm	4101	
+Schrödinger, Erwin	bohr-correspondence	4102	
+Schubert, Lenhart	logic-massexpress	4104	
+Schucht, Julija	gramsci	4105	
+Schucht, Tatiana	gramsci	4106	
+Schuhmann, Karl	reinach	4107	
+Schulz, Reinhard	jaspers	4108	
+Schulz, Stephan	ontology-is	4109	
+Schulz, Walter	yorck	4110	
+Schulzke, Marcus	it-moral-values	4111	
+Schütte, Kurt	logic-substructural	4112	
+Schuurman, Henry	william-sherwood	4113	
+Schuyl, Florentius	la-forge	4114	
+Schwarzschild, Roger	logic-massexpress	4116	
+Schweid, Eliezer	scholem	4117	
+Schweigger, Elisabeth	vaihinger	4118	
+Scriven, Michael	scientific-explanation-20th	4119	
+Scully, Jackie	genetics	4120	
+Searle, John	reinach	4121	
+Sedgwick, Adam	origin-descent	4122	
+Sedley, David	democritus	4123	
+Sedley, David	dialectical-school	4123	
+Seel, Gerhard	dialectical-school	4124	
+Segal, Gabriel	epiphenomenalism	4125	
+Segerberg, Krister	logic-dynamic	4126	
+Seidl, Oliver	quine-nf	4127	
+Selden, John	grotius	4128	
+Selig, Richard	langer	4129	
+Sellars, Wilfrid	behaviorism	4130	
+Sen no Rikyū	japanese-aesthetics	4131	
+Sen, Amartya / Amartya Sen	justice-healthcareaccess	4132	
+Sen, Amartya / Amartya Sen	ethics-deontological	4132	
+Seneca	legrand	4133	
+Seneca the Elder	buridan	4134	
+Serdok Panchen Śākya Chokden	epistemology-language-tibetan	4135	
+Sesshū Tōyō	japanese-aesthetics	4136	
+Setiya, Kieran	intention	4137	
+Seuren, Pieter	dynamic-semantics	4138	
+Sewall, Helen	langer	4140	
+Sextus	leibniz-modal	4141	
+Shacknove, Andrew	immigration	4143	
+Shaftesbury, 3rd Earl of / 3rd Earl of Shaftesbury / Lord Shaftesbury	aesthetics-18th-british	4145	
+Shahrazurī, Muḥammad	arabic-islamic-mysticism	4146	
+Shakespeare	landmann-kalischer	4147	
+Shalkowski, Scott	religion-epistemology	4148	
+Shanahan, Murray	frame-problem	4149	
+Shang Yang	han-dynasty	4150	
+Shannon, Claude	qt-entangle	4152	
+Shao Yong	zhu-xi	4153	
+Shapiro, Lawrence A.	epiphenomenalism	4154	
+Shapiro, Stewart	deductivism-mathematics	4155	
+Shapley, Lloyd	social-procedures	4156	
+Sharp, Ann Margaret	children	4158	
+Sharpe, Johannes	alyngton	4159	
+Shatz, David	closure-epistemic	4160	
+Shea, Nicholas	information-biological	4161	
+Sheffer, Henry Maurice	langer	4162	
+Sheikh Farid	sikh-philosophy	4163	
+Shelley, Percy Bysshe	environmental-aesthetics	4165	
+Shen Buhai	han-dynasty	4166	
+Shen Dao	chinese-phil-science	4167	
+Sher, Gila	logical-consequence	4168	
+Sheridan, Richard Brinsley	idiolects	4169	
+Sherman	logic-dynamic	4170	
+Sherman, Benjamin	closure-epistemic	4171	
+Sherrington, Charles	bodily-awareness	4172	
+Shiel, James	boethius	4173	
+Shields, Allen	logic-fuzzy	4174	
+Shiffman, Yair	falaquera	4175	
+Shiner, Roger A.	hume-aesthetics	4176	
+Shīrāzī, Quṭb al-Dīn	arabic-islamic-mysticism	4177	
+Shīrāzī, Quṭb al-Dīn	copernicus	4177	
+Shlomi Segall	justice-healthcareaccess	4178	
+Shoemaker, Sydney	bodily-awareness	4179	
+Shoenfield, Joseph R.	axiom-choice	4180	
+Shu Jingnan	zhu-xi	4181	
+Shumaker, Wayne	copernicus	4183	
+Shun, Kwong-Loi	confucius	4184	
+Shusterman, Richard	erotic-art	4185	
+Sibley, Frank	aesthetics-18th-british	4186	
+Siddharṣigaṇi	jaina-philosophy	4187	
+Siddhartha Gautama	buddhism-chan	4188	
+Siddhasena Mahāmati	jaina-philosophy	4189	
+Sidgwick, Henry	modesty-humility	4190	
+Siegmund Jakob Baumgarten	18thGerman-preKant	4191	
+Siger of Brabant	boethius-dacia	4192	
+Siger of Courtrai	autrecourt	4193	
+Sigmund Freud	leibniz-mind	4194	
+Sigwart, Christoph	lvov-warsaw	4195	
+Sijistānī, Abū Yaʿqub	arabic-islamic-mysticism	4196	
+Sikorski, Roman	axiom-choice	4197	
+Silva Filho, Waldomiro José da	epistemology-latin-america	4198	
+Silvers, Anita	genetics	4199	
+Simmons, Craig	fuller-margaret	4201	
+Simmons, Keith	omniscience	4202	
+Simocatta, Theophylactus	copernicus	4203	
+Simon du Val	condemnation	4205	
+Simon of Brion	condemnation	4206	
+Simon of Faversham	alyngton	4207	
+Simon, Richard	albo-joseph	4208	
+Simons, Peter	ehrenfels	4210	
+Simplicius	leucippus	4211	
+Simpson, Leanne Betasamosake	colonialism	4212	
+Sin Hudam	korean-confucianism	4213	
+Singer, Peter	intuitionism-ethics	4214	
+Sinha, Jadunath	concept-emotion-india	4215	
+Sinnott-Armstrong, Walter	justice-moral-psych	4216	
+Siraisi, Nancy	copernicus	4218	
+Sircello, Guy	erotic-art	4219	
+Sirhindī, Shaykh Aḥmad	arabic-islamic-mysticism	4220	
+Sītā	early-modern-india	4221	
+Sitwell, Edith	ingarden	4222	
+Sivin, Nathan	chinese-phil-science	4223	
+Sixtus IV	auriol	4224	
+Skinner, B.F.	behaviorism	4225	
+Skolem, Thoralf	tarski-truth	4227	
+Skow, Bradford	imaginative-resistance	4228	
+Skyrms, Brian	information-biological	4229	
+Slaney, John	logic-relevance	4230	
+Slechta, Jan	erasmus	4232	
+Slingerland, Edward	chinese-phil-science	4233	
+Sloane, Hans	mandeville	4234	
+Slutz, Ralph	computing-history	4235	
+Smart, J. J. C.	biology-philosophy	4236	
+Smillie, Luke	justice-moral-psych	4237	
+Smith, Adam / Adam Smith	newton	4238	
+Smith, Barry	reinach	4239	
+Smith, Holly	justice-moral-psych	4240	
+Smith, John (Cambridge Platonist)	cambridge-platonists	4241	
+Smith, Kiki	erotic-art	4242	
+Smith, Martin Ferguson	epicurus	4243	
+Smith, Nicholas J.J.	logic-fuzzy	4244	
+Smith, Plínio Junqueira	epistemology-latin-america	4245	
+Smith, Wilfred Cantwell	faith	4246	
+Smithson, Robert	environmental-aesthetics	4247	
+Smuts, Aaron	paradox-suspense	4248	
+Snell, Willebrord	descartes-works	4249	
+Sŏ Kyŏngdok	korean-philosophy	4250	
+Soames, Scott	dynamic-semantics	4251	
+Sober, Elliott	bayes-theorem	4252	
+Sobociński, Bolesław	lvov-warsaw	4253	
+Socrates	democritus	4254	
+Solange	necessary-sufficient	4255	
+Solère, Jean-Luc	bayle	4256	
+Solomon	wisdom-analytic	4257	
+Solon	xenophanes	4259	
+Solovay, Robert M.	axiom-choice	4260	
+Solow, Robert	ramsey-economics	4261	
+Solt, Stephanie	logic-massexpress	4262	
+Somerville, Mary	newton-philosophy	4263	
+Sommer, Andreas Urs	jaspers	4264	
+Sommerfeld, Arnold	bohr-correspondence	4265	
+Soncinas, Paulus	analogy-medieval	4266	
+Sŏng Hon, Ugye	korean-philosophy	4267	
+Song Xiaozong	buddhism-chan	4268	
+Song Xing	chinese-phil-science	4269	
+Sophie Charlotte	leibniz-evil	4270	
+Sor Juana Inés de la Cruz	rationalism-early-modern	4272	
+Sorell, Tom	descartes-works	4273	
+Sosa, Ernest / Ernest Sosa	closure-epistemic	4274	
+Sosa, Francisco	gomez-pereira	4275	
+Sotion	epicurus	4276	
+Soukup, C.	it-moral-values	4277	
+Southworth, Jason	necessary-sufficient	4278	
+Spade, Paul	buridan	4279	
+Spafford, Eugene	it-moral-values	4280	
+Specker, Ernst	quine-nf	4281	
+Spelke, Elizabeth	innateness-cognition	4282	
+Spencer, Herbert	origin-descent	4283	
+Sperber, Dan	innateness-cognition	4284	
+Sperling, Johann	johann-sturm	4285	
+Spero, Nancy	erotic-art	4286	
+Speusippus	xenocrates	4287	
+Spiegelberg, Herbert	reinach	4288	
+Spiekermann, Kai	jury-theorems	4289	
+Spigelius, Adrianus	henricus-regius	4290	
+Spina, Bartolomeo	copernicus	4291	
+Spittler, Ludwig Timotheus	august-rehberg	4292	
+Spivak, Gayatri Chakravorty	colonialism	4293	
+Splitter, Laurance J.	children	4294	
+Spoercke, Henning	johann-sturm	4295	
+Sprenger, Jacob	gianfrancesco-pico	4296	
+Squatrito, Theresa	global-democracy	4297	
+Sraffa, Piero	gramsci	4298	
+Sri Chand	sikh-philosophy	4300	
+Śrīgupta	abhidharma	4301	
+Śrīharṣa	knowledge-analysis	4302	
+Stahl	bauer	4303	
+Stalin, Joseph	gramsci	4304	
+Stalnaker, Robert	closure-epistemic	4305	
+Stamos, David	fitness	4306	
+Standefer, Shawn	logic-relevance	4307	
+Stanhope, Philip	hume-aesthetics	4308	
+Stanley Cavell	japanese-aesthetics	4309	
+Stanley Fish	academic-freedom	4310	
+Stanton, Elizabeth Cady	fuller-margaret	4311	
+Stapp, Henry	quantum-bayesian	4312	
+Staudacher, Alexander	epiphenomenalism	4313	
+Stavenhagen, Kurt	reinach	4314	
+Stear, Nils-Hennes	imaginative-resistance	4315	
+Stebbing, Susan	langer	4316	
+Steele, Richard	mandeville	4317	
+Steen, Mark	logic-massexpress	4318	
+Stefan George	landmann-kalischer	4319	
+Stefan Müller-Doohm	adorno	4320	
+Steglich-Petersen, Asbjørn	evil-kinds-origins	4321	
+Stegmann, Ulrich	information-biological	4322	
+Stein, Howard	newton-philosophy	4323	
+Stein, Karl von	august-rehberg	4324	
+Stein, Michael	disability-care-rationing	4325	
+Steinem, Gloria	erotic-art	4326	
+Steinhaus, Hugo	social-procedures	4327	
+Steinheim, Salomon	scholem	4328	
+Steinschneider, Moritz	ibn-kammuna	4329	
+Sten Ebbesen	boethius-dacia	4330	
+Stendhal	erotic-art	4331	
+Stepanenko, Pedro	epistemology-latin-america	4332	
+Stephanus of Alexandria	neoplatonism	4333	
+Stephen Angle	zhu-xi	4334	
+Stephen of Rieti	sharpe	4336	
+Stephen, Matthew	global-democracy	4339	
+Stephens, Chris	fitness	4340	
+Sterelny, Kim	innateness-cognition	4341	
+Stern, Alexandra	genetics	4342	
+Stern, Nicholas	ramsey-economics	4343	
+Sternberger, Dolf	habermas	4344	
+Sterry, Peter	cambridge-platonists	4345	
+Steuco, Agostino	cambridge-platonists	4346	
+Stevens, Wallace	bergson	4348	
+Stewart, Dugald	antonio-rosmini	4349	
+Stewart, James	paradox-suspense	4350	
+Sthiramati	yogacara	4351	
+Stibitz, George	computing-history	4352	
+Stich, Stephen / Stephen Stich	imaginative-resistance	4353	
+Stiglitz, Joseph	risk	4354	
+Stigt, Walter van	brouwer	4355	
+Stillingfleet, Elizabeth	lady-masham	4356	
+Stilpo	timon-phlius	4357	
+Stobaeus	democritus	4358	
+Stock, Kathleen	erotic-art	4359	
+Stockmeyer, Larry	logic-dynamic	4360	
+Stoddard, Solomon	edwards	4361	
+Stokes, Dustin	imaginative-resistance	4362	
+Stokhof, Martin	logic-dynamic	4363	
+Stone, Marshall Harvey	algebra-logic-tradition	4364	
+Story, William Edward	umar-khayyam	4365	
+Stotz, Karola	genetics	4366	
+Stout, G.F.	langer	4367	
+Stowe, Harriet Beecher	george-eliot	4368	
+Strabo	timon-phlius	4369	
+Strachey, Christopher	computing-history	4370	
+Straßburger, Lutz	logic-linear	4372	
+Straub, Paul	justice-moral-psych	4373	
+Strauss, David Friedrich / David Friedrich Strauss	bauer	4374	
+Strauss, David Friedrich / David Friedrich Strauss	george-eliot	4374	
+Strauss, Leo	oakeshott	4375	
+Strawson, P.F.	object	4377	
+Strayer, Joseph R.	sovereignty	4378	
+Streete, Thomas	newton-principia	4379	
+Streett, Robert S.	logic-dynamic	4380	
+Stroud, Barry	epistemology-latin-america	4381	
+Stump, Eleonore	omnipresence	4382	
+Sturgeon, Scott	zombies	4383	
+Sturm, Johann Christoph / Johann Sturm	johann-sturm	4384	
+Sturm, Johann Eucharius	johann-sturm	4385	
+Sturm, Leonhard Christoph	johann-sturm	4386	
+Suárez, Francisco	descartes-ontological	4387	
+Suárez, Francisco	gregory-rimini	4387	
+Suhrawardī, Shihāb al-Dīn	al-qudat	4388	
+Sully, James	george-eliot	4389	
+Sulpiz Boisserée	schlegel	4390	
+Sumner, L. W.	euthanasia-voluntary	4391	
+Sun Quan	han-dynasty	4392	
+Sun Simiao	chinese-phil-medicine	4393	
+Sundholm, Göran	intuitionism	4394	
+Susan Buck-Morss	adorno	4397	
+Susan Moller Okin	law-ideology	4399	
+Sutherland, John	bradley	4402	
+Sutton, Peter	logic-massexpress	4403	
+Sutton, Thomas	analogy-medieval	4404	
+Swain, John	disability	4405	
+Swain, Marshall	basing-epistemic	4406	
+Swartz, Norman	necessary-sufficient	4408	
+Swerdlow, Noel	copernicus	4409	
+Swinburne, Algernon Charles	umar-khayyam	4410	
+Swinburne, Richard	omniscience	4411	
+Swoyer, Chris	necessary-sufficient	4412	
+Sylla, Edith	buridan	4413	
+Sylvester of Ferrara, Francis	analogy-medieval	4414	
+Sylvester, J. J.	peirce-benjamin	4415	
+Szilágyi, K.	abraham-daud	4418	
+Sztejnbarg, Dina	lvov-warsaw	4419	
+Słupecki, Jerzy	lvov-warsaw	4420	
+Samantabhadra(耆那)	jayaraasi	4422	
+Ṭabāṭabāʾī	arabic-islamic-mysticism	4427	
+Tabrizī	umar-khayyam	4428	
+Tacitus	justus-lipsius	4429	
+Taehyŏn	korean-philosophy	4430	
+Taftazānī	arabic-islamic-mysticism	4431	
+Takeno Jōō	japanese-aesthetics	4433	
+Takeuti, Gaisi	hilbert-program	4434	
+Taktsang Lotsawa Shérap Rinchen	epistemology-language-tibetan	4435	
+Taliaferro, Charles	omnipresence	4437	
+Tallberg, Jonas	global-democracy	4438	
+Tamamatsu Misao	kokugaku-school	4439	
+Tamir, Yael	cosmopolitanism	4440	
+Tammelleo, Scott	epiphenomenalism	4441	
+Tan Sitong	xunzi	4442	
+Tang Yan	xunzi	4445	
+Tanizaki Jun'ichirō	japanese-aesthetics	4446	
+Tanner, Michael	anscombe	4447	
+Tännsjö, Torbjörn	global-democracy	4448	
+Tao Hongjing	chinese-phil-medicine	4449	
+Tāranātha	kumaarila	4450	
+Tarski, Alfred / Alfred Tarski	reism	4451	
+Tarski, Alfred / Alfred Tarski	logic-fuzzy	4451	
+Tartaglia	descartes-works	4452	
+Tarteys, John	alyngton	4453	
+Tate, Nahum	paradox-of-tragedy	4454	
+Taurek, John	ethics-deontological	4455	
+Tavani, Herman	it-moral-values	4456	
+Tayasu Munetake	kokugaku-school	4457	
+Taylor, Alan D.	social-procedures	4458	
+Taylor, C.C.W.	democritus	4459	
+Taylor, Charles	hegel-social-political	4460	
+Taylor, Harriet A. / Harriet Taylor	william-jevons	4461	
+Taylor, Jacqueline	hume-aesthetics	4462	
+Teichmüller, Oswald	axiom-choice	4464	
+Teilhard de Chardin	neoplatonism	4465	
+Temkin, Larry	repugnant-conclusion	4466	
+Tempier, Stephen	condemnation	4467	
+Tennant, F. R.	faith	4468	
+Tennant, Neil	logic-relevance	4469	
+Tennyson, Alfred	origin-descent	4470	
+Ter Meulen, Alice	logic-massexpress	4471	
+Terence	erasmus	4472	
+Tertullian	conscience	4475	
+Terwijn, Sebastiaan	intuitionism	4476	
+Thābit ibn Qurra	arabic-islamic-phil-math	4477	
+Thagard, Paul	truth-coherence	4478	
+Thamus	it-moral-values	4479	
+Thaumas	xenophanes	4480	
+Theaetetus	intentionality-ancient	4481	
+Themistius	illumination	4482	
+Themo Judaeus	duhem	4483	
+Theobald II of Navarre	lambert-auxerre	4484	
+Theocritus	environmental-aesthetics	4485	
+Theoderic (the Great)	boethius	4486	
+Theodor Ludwig Lau	18thGerman-preKant	4488	
+Theodoretus	xenophanes	4489	
+Theodorus	intentionality-ancient	4490	
+Theognis	dialectical-school	4491	
+Theon of Alexandria	copernicus	4492	
+Theophrastus	alcmaeon	4493	
+Theresa, Saint	george-eliot	4494	
+Theuth	it-moral-values	4495	
+Thijssen, Hans	buridan	4496	
+Thirteenth Dalai Lama	gorampa	4497	
+Thoday, J. M.	fitness	4498	
+Thomas Buckingham	gregory-rimini	4499	
+Thomas Gresham	nicole-oresme	4500	
+Thomas of York	binarium	4505	
+Thomas Selden	justice-healthcareaccess	4507	
+Thomas Sidney	alexander-crummell	4508	
+Thomas Sydenham	locke-on-medicine	4509	
+Thomas Willis	locke-on-medicine	4510	
+Thomas, Elizabeth	john-norris	4511	
+Thomas, Keith	conscience	4512	
+Thompson, Michael	intention	4513	
+Thompson, Paul	fitness	4514	
+Thomsen Thörnqvist, Christina	simon-faversham	4515	
+Thomson, Judith Jarvis	ethics-deontological	4516	
+Thorndike, Edward	behaviorism	4517	
+Thorneycroft, Rachel	erotic-art	4518	
+Thurman, Judith	fuller-margaret	4519	
+Tian Pian	chinese-phil-science	4520	
+Tieck, Ludwig / Ludwig Tieck	schlegel	4521	
+Tieck, Ludwig / Ludwig Tieck	novalis	4521	
+Tieszen, Richard	intuitionism	4522	
+Tillman, Hoyt Cleveland	zhu-xi	4523	
+Timaeus	neoplatonism	4526	
+Timon of Phlius	timon-phlius	4527	
+Tintoretto	erotic-art	4528	
+Titchener, Edward	bodily-awareness	4529	
+Titelmans, Frans	erasmus	4530	
+Titian	erotic-art	4531	
+Tobey, Mark	langer	4532	
+Tobin, James	risk	4533	
+Tochŭng	korean-philosophy	4534	
+Tocqueville, Alexis de	colonialism	4535	
+Todd, Cain	erotic-art	4536	
+Togliatti, Palmiro	gramsci	4537	
+Toledo, Francisco de	johann-sturm	4538	
+Tolliver, Joseph	basing-epistemic	4539	
+Tolman, E.C.	behaviorism	4540	
+Tolman, Richard	cosmology-30s	4541	
+Tolstoy, Leo	music	4542	
+Tomasello, Michael	reinach	4544	
+Tomasini Bassols, Alejandro	epistemology-latin-america	4545	
+Tomitano, Bernardino	zabarella	4546	
+Tooby, John	innateness-cognition	4547	
+Tooley, Michael	evil-kinds-origins	4548	
+Tooming, Uku	imaginative-resistance	4549	
+Torre, Ernesto	omniscience	4550	
+Torricelli, Evangelista	duhem	4551	
+Tortora de Falco, Lorenzo	logic-linear	4552	
+Townsend, Dabney	hume-aesthetics	4553	
+Traint, Mark	it-moral-values	4554	
+Treitschke, Heinrich von	dilthey	4555	
+Tremain, Shelley	disability	4556	
+Trendelenburg, Friedrich Adolf / Friedrich Adolf Trendelenburg	leibniz-logic-influence	4557	
+Trendelenburg, Friedrich Adolf / Friedrich Adolf Trendelenburg	dilthey	4557	
+Trew, Abdias	johann-sturm	4560	
+Trithemius, Johannes	agrippa-nettesheim	4561	
+Trivers, Robert	altruism-biological	4562	
+Trivet, Nicholas	boethius	4563	
+Trivulzio, Francesca	gianfrancesco-pico	4564	
+Trivulzio, Gian Giacomo	gianfrancesco-pico	4565	
+Troelstra, Anne	logic-linear	4566	
+Troelstra, Anne S.	intuitionism	4567	
+Troeltsch, Ernst	scholem	4568	
+Troquard, Nicolas	logic-dynamic	4569	
+Trotsky, Leon	gramsci	4570	
+Trotter, Catharine	cockburn	4571	
+Trump, Donald	sovereignty	4572	
+Tsang Nakpa Tsöndrü Senggé	epistemology-language-tibetan	4573	
+Tsongkhapa	gelukpa	4574	
+Tsuruya Ariyo	kokugaku-school	4575	
+Tuck, Eve	colonialism	4577	
+Tufts, James Hayden	dewey-political	4578	
+Tugendhat, Ernst	object	4579	
+Tukey, John W.	axiom-choice	4580	
+Tully, James	colonialism	4581	
+Tuna, Emine Hande	imaginative-resistance	4582	
+Turing, Alan	deductivism-mathematics	4583	
+Turner, Dale	colonialism	4584	
+Turner, J. Scott	fitness	4585	
+Turri, John	basing-epistemic	4586	
+Tversky, Amos	risk	4587	
+Twain, Mark	conscience	4588	
+Twardowski, Kazimierz	ingarden	4589	
+Tychonoff, Andrey	axiom-choice	4591	
+Ubaldo	descartes-works	4598	
+Uckelman, Sara L.	william-sherwood	4599	
+Udayana	early-modern-india	4600	
+Uddyotakara	early-modern-india	4601	
+Ŭich’ŏn	korean-buddhism	4603	
+Ŭisang	korean-buddhism	4604	
+Ulam, Stanisław	logic-infinitary	4605	
+Ulaş, Luke	global-democracy	4606	
+Ullian, J. S.	reflective-equilibrium	4607	
+Ulloa, Juan de	gomez-pereira	4608	
+Ulrich of Strasbourg	albert-great	4609	
+Umāsvāmin	jaina-philosophy	4612	
+Umāsvāti	jaina-philosophy	4613	
+Unger, Peter	cosmopolitanism	4614	
+Uniacke, Suzanne	double-effect	4615	
+Unschuld, Paul U.	chinese-phil-science	4616	
+Uranga, Emilio	existentialism-mexican	4617	
+Urceo, Antonio Cortesi	copernicus	4619	
+Urmson, J. O.	stebbing	4620	
+Urquhart, Alasdair	logic-relevance	4621	
+Usbek	montesquieu	4622	
+Usener, Hermann	epicurus	4623	
+Uyukpa Rikpé Senggé	epistemology-language-tibetan	4624	
+Väänänen, Jouko	logical-consequence	4630	
+Vacca	belief-merging	4632	
+Vādi Devasūri	jaina-philosophy	4633	
+Vaihinger, Johann Georg	vaihinger	4634	
+Vakarelov, Dimiter	logic-dynamic	4635	
+Valentini, Laura	global-democracy	4636	
+Valéry, Paul	langer	4637	
+Valiev, M. K.	logic-dynamic	4638	
+Valla, Lorenzo / Lorenzo Valla	lorenzo-valla	4639	
+Valla, Lorenzo / Lorenzo Valla	erasmus	4639	
+Valldaura, Margarita	vives	4640	
+Vallés, Francisco	gomez-pereira	4641	
+Vallor, Shannon	it-moral-values	4642	
+van Benthem, Johan	social-procedures	4644	
+van den Berg, Martin H.	dynamic-semantics	4646	
+Van Der Hoek, Wiebe	logic-dynamic	4647	
+van Eijck, Jan	social-procedures	4648	
+van Fraassen, Bas C.	epistemology-latin-america	4649	
+Van Glabbeek, Rob	logic-linear	4651	
+van Inwagen, Peter	omniscience	4654	
+van Loon, Henricus	henricus-regius	4656	
+van Norden, B.W.	zhu-xi	4657	
+Van Rooij, Robert	logic-substructural	4659	
+van Schooten, Frans	newton	4661	
+Van Steenberghen, Fernand	condemnation	4662	
+Van Valen, Leigh	fitness	4663	
+Van Vleck, John	bohr-correspondence	4664	
+VanderWeele, Tyler J.	necessary-sufficient	4665	
+Vanini, Giulio Cesare	telesio	4666	
+Vardi, Moshe Y.	logic-dynamic	4667	
+Vargas, Manuel	existentialism-mexican	4668	
+Varnhagen, Karl August	yorck	4669	
+Varzi, Achille	logic-massexpress	4670	
+Vasconcelos, José	existentialism-mexican	4671	
+Vásquez, Gabriel	johann-sturm	4672	
+Vasubandhu	yogacara	4673	
+Vattimo, Gianni	bloch	4675	
+Vaudemont, Nicholas of	buridan	4676	
+Vaught, Robert	tarski-truth	4677	
+Veldman, Wim	intuitionism	4678	
+Veltman, Frank	dynamic-semantics	4680	
+Verbrugge, Rineke	social-procedures	4681	
+Verde, Francesco	epicurus	4682	
+Vermeer, Johannes	erotic-art	4683	
+Vermeulen, C. F. M.	dynamic-semantics	4684	
+Vicaire, Eugène	duhem	4685	
+Vickris, Richard	john-norris	4686	
+Vico, Giambattista	oakeshott	4687	
+Vidyānandin	jaina-philosophy	4689	
+Vidyānandin	jayaraasi	4689	
+Viète, François	newton	4690	
+Villegas, Abelardo	existentialism-mexican	4691	
+Villoro, Luis	epistemology-latin-america	4692	
+Vimalakīrti	buddhism-chan	4693	
+Vimercato, Francesco	bessarion	4694	
+Violant de Bar	crescas	4695	
+Virgil	erasmus	4696	
+Virginia Held	justice-virtue	4697	
+Virilio, Paul	globalization	4698	
+Visconti, Matteo	marsilius-padua	4699	
+Visser, Albert	dynamic-semantics	4700	
+Vives Valeriola, Luis	vives	4703	
+Vladimir Lenin	luxemburg	4704	
+Voeten, Erik	global-democracy	4705	
+Voetius, Gijsbert	descartes-ethics	4706	
+Voetius, Gijsbert	descartes-works	4706	
+Vogel, Jonathan	closure-epistemic	4707	
+Voltaire / François-Marie d’Arouet	emilie-du-chatelet	4708	
+von Fintel, Kai	necessary-sufficient	4709	
+von Hildebrand, Dietrich	reinach	4710	
+von Wright, Georg Henrik	necessary-sufficient	4712	
+Vossius, Gerardus (Vos, Gerrit Janszoon)	johann-sturm	4713	
+Vyāsa	concept-emotion-india	4714	
+Vygotsky, Lev	innateness-cognition	4715	
+Vardhamāna(新正理)	early-modern-india	4717	
+W. E. B. Du Bois	alexander-crummell	4722	
+W.D. Ross	justice-virtue	4723	
+Waals, Johannes Diderik van	brouwer	4724	
+Wackenroder, Wilhelm Heinrich / Wilhelm Heinrich Wackenroder	novalis	4725	
+Wackenroder, Wilhelm Heinrich / Wilhelm Heinrich Wackenroder	schlegel	4725	
+Waddington, C. H.	fitness	4726	
+Wadler, Philip	logic-linear	4727	
+Waerden, Bartel Leendert van der	intuitionism	4728	
+Wagener	bauer	4729	
+Wagner, Richard	ehrenfels	4730	
+Wahl, Jean	bergson	4731	
+Wahl, Russell	descartes-ideas	4732	
+Wainwright, William	omniscience	4733	
+Wajsberg, Mordchaj	logic-fuzzy	4734	
+Waldron, Jeremy	cosmopolitanism	4735	
+Waliullāh, Shāh	arabic-islamic-mysticism	4736	
+Walker, A. G.	cosmology-30s	4737	
+Walker, Carol	logic-fuzzy	4738	
+Walker, Ralph C. S.	truth-coherence	4739	
+Wallace, Mark	it-moral-values	4740	
+Wallace, R. Jay	blame	4741	
+Wallace, William	duhem	4742	
+Wallach, Wendell	it-moral-values	4743	
+Wallerstein, Immanuel	colonialism	4744	
+Wallis, John	newton	4745	
+Walpole, Horace	origin-descent	4746	
+Walsh, Denis	fitness	4747	
+Walter Kinder	scholz	4748	
+Walther, Gerda	reinach	4750	
+Walton, Kendall	erotic-art	4751	
+Walzer, Michael	economic-democracy	4752	
+Wang Bi	han-dynasty	4753	
+Wang Chong	han-dynasty	4754	
+Wang Fu	han-dynasty	4755	
+Wang Mang	han-dynasty	4757	
+Wang Su	han-dynasty	4758	
+Wang Yangming	dai-zhen	4759	
+Wang, Yanjing	logic-epistemic	4760	
+Wansing, Heinrich	logic-relevance	4761	
+Warburg, Aby	cassirer	4762	
+Wardy, Robert	democritus	4764	
+Ware, Robert	logic-massexpress	4765	
+Warham, William	erasmus	4766	
+Warhol, Andy	paradox-of-tragedy	4767	
+Warnock, Mary	stebbing	4768	
+Warren, James	epicurus	4769	
+Warren, Jared	deductivism-mathematics	4770	
+Wartenberg, Tom	children	4771	
+Wasserman, David	disability	4772	
+Wasserman, Ryan	logic-massexpress	4773	
+Wassermann, Renata	epistemology-latin-america	4774	
+Wasserstrom, Steven M.	scholem	4775	
+Waters, Kenneth	biology-philosophy	4776	
+Watson, John B.	behaviorism	4777	
+Watson, Richard A.	epistemology-latin-america	4778	
+Watzenrode, Barbara	copernicus	4780	
+Watzenrode, Lucas	copernicus	4781	
+Weatherson, Brian	imaginative-resistance	4782	
+Webb, Beatrice	economic-democracy	4783	
+Webb, Peter	erotic-art	4784	
+Webb, Sidney	economic-democracy	4785	
+Webb, William	social-procedures	4786	
+Weber, Max	bloch	4787	
+Weber, Zach	logic-relevance	4788	
+Webster	disability	4789	
+Weckert, John	it-moral-values	4790	
+Wedgewood, Ralph	ethics-deontological	4791	
+Wegener, Gerda	erotic-art	4792	
+Wegner, Daniel M.	epiphenomenalism	4793	
+Wei Boyang	zhu-xi	4794	
+Weidmann, Bernd	jaspers	4795	
+Weidner, Daniel	scholem	4796	
+Weigel, Erhard	johann-sturm	4797	
+Weil, André	brouwer	4798	
+Weinberg, Jonathan	imaginative-resistance	4799	
+Weinreich, Uriel	logic-massexpress	4800	
+Weinrich, Martin	gianfrancesco-pico	4801	
+Weir, Alan	logic-substructural	4802	
+Weishan Lingyou	buddhism-chan	4803	
+Weismann, August	cancer	4804	
+Weismann, August	cancer	4804	
+Weizsacker, Carl Christian von	ramsey-economics	4805	
+Welby, Victoria	langer	4806	
+Welchman, Gordon	computing-history	4807	
+Wellman, Christopher Heath	immigration	4808	
+Wellman, Henry	innateness-cognition	4809	
+Wells, H. G.	global-democracy	4810	
+Wellwood, Alexis	logic-massexpress	4811	
+Weltsch, Felix	ehrenfels	4812	
+Wendell, Susan	genetics	4813	
+Wendt, Alexander	global-democracy	4814	
+Werner, Johannes	copernicus	4815	
+Wertheimer, Max	ehrenfels	4816	
+Wertheimer, Roger	necessary-sufficient	4817	
+Wesley Salmon	spacetime-convensimul	4819	
+Westerståhl, Dag	logical-consequence	4820	
+Westfall, Richard S.	zabarella	4821	
+Westin, Alan	it-moral-values	4822	
+Westman, Robert	copernicus	4823	
+Westmoreland, Mark William	bergson	4824	
+Wetzel, Linda	deductivism-mathematics	4825	
+Weyl, Hermann	cosmology-30s	4826	
+Whately, Richard	origin-descent	4827	
+Wheatley, Thalia	epiphenomenalism	4828	
+Wheeler, Michael	frame-problem	4830	
+Whelan, Frederick	immigration	4831	
+Whelpdale, Roger	alyngton	4832	
+Whichcote, Benjamin	cambridge-platonists	4834	
+Whiston, William	newton-philosophy	4835	
+White, Jonathan	global-democracy	4836	
+White, Michael V.	william-jevons	4837	
+Whitehead, Alfred North / Alfred North Whitehead	scholz	4838	
+Whitehead, Alfred North / Alfred North Whitehead	davidson	4838	
+Whiteside, D. T.	newton-principia	4839	
+Whitman, Anne	newton-principia	4840	
+Whitrow, G. J.	cosmology-30s	4841	
+Whittaker, E. T.	cosmology-30s	4842	
+Wicklund, Robert	justice-moral-psych	4843	
+Widerker, David	prophecy	4844	
+Wieand, Jeffrey	hume-aesthetics	4845	
+Wieland, Christoph Martin	cosmopolitanism	4846	
+Wielockx, Robert	condemnation	4847	
+Wiener, Norbert	quine-nf	4848	
+Wierenga, Edward	omnipresence	4849	
+Wieser, Friedrich von	ehrenfels	4850	
+Wiggins, David / David Wiggins	justice-virtue	4851	
+Wiggins, David / David Wiggins	early-modern-india	4851	
+Wikler, Daniel	disability	4852	
+Wilbois, Joseph	duhem	4853	
+Wildenbruch, Ernst von	yorck	4854	
+Wiles, Andrew	computability	4855	
+Wilhelm Windelband	landmann-kalischer	4856	
+Wilkerson, W.S.	frame-problem	4857	
+Wilkes, Maurice	computing-history	4858	
+Wilkins, John	ontology-is	4859	
+Wilkinson, Gerald S.	altruism-biological	4860	
+Wilkinson, Karina	logic-massexpress	4861	
+Wilkinson, Martin	organ-donation	4862	
+Wilkinson, Stephen	organ-donation	4863	
+Wilkinson, T.M.	organ-donation	4864	
+Willard, Dallas	reinach	4865	
+William Gilbert	locke-on-medicine	4867	
+William Harvey	locke-on-medicine	4868	
+William of Auvergne	illumination	4870	
+William of Conches	boethius	4872	
+William of Rubio	gregory-rimini	4873	
+William of Sherwood	lambert-auxerre	4874	
+William of Ware	auriol	4875	
+Williams, Bernard / Bernard Williams	justice-healthcareaccess	4878	
+Williams, Bernard / Bernard Williams	ethics-deontological	4878	
+Williams, Eric	colonialism	4879	
+Williams, George C.	biology-philosophy	4880	
+Williams, Mary B.	biology-philosophy	4881	
+Williamson	william-jevons	4882	
+Williamson, Jon	belief-merging	4883	
+Williamson, Oliver	economic-democracy	4884	
+Williamson, Timothy	closure-epistemic	4885	
+Wilshaw, Sky	quine-nf	4886	
+Wilson Jeremiah Moses	alexander-crummell	4887	
+Wilson, David Sloan	fitness	4888	
+Wilson, Edward O.	biology-philosophy	4889	
+Wilson, Ian R.	necessary-sufficient	4890	
+Wilson, James	fitness	4891	
+Wilson, Timothy D.	epiphenomenalism	4892	
+Wilton, Thomas	autrecourt	4893	
+Winchelsey, John	simon-faversham	4894	
+Winckelmann	schlegel	4895	
+Wing, Vincent	newton-principia	4896	
+Winking, Jeffrey	justice-moral-psych	4897	
+Winkler, Timothy	logic-linear	4898	
+Wippel, John F.	condemnation	4899	
+Wiredu, Kwasi	african-ethics	4900	
+Wisdom, John	stebbing	4901	
+Wise, Thomas	cudworth	4902	
+Witasek, Stephan	ehrenfels	4903	
+Witelo	nicole-oresme	4904	
+Wittgenstein, Ludwig	behaviorism	4905	
+Witzel, Andreas	social-procedures	4906	
+Wohlfahrt, Irving	scholem	4908	
+Wojtyła, Karol	ingarden	4909	
+Woleński, Jan	lvov-warsaw	4910	
+Wolfe, Patrick	colonialism	4912	
+Wolff, Christian / Christian Wolff	emilie-du-chatelet	4913	
+Wolff, R. P.	sovereignty	4914	
+Wolfgang Wilhelm	johann-sturm	4915	
+Wolfhart Pannenberg	gadamer-aesthetics	4916	
+Wolfson, Harry Austryn	israeli	4917	
+Wollheim, Richard	bradley-moral	4918	
+Wollstonecraft, Mary	godwin	4919	
+Wolterstorff, Nicholas / Nicholas Wolterstorff	justice-virtue	4920	
+Wolterstorff, Nicholas / Nicholas Wolterstorff	omniscience	4920	
+Womersley, John	computing-history	4921	
+Wŏnchŭk	korean-buddhism	4922	
+Wŏnhyo	korean-buddhism	4924	
+Wŏn’gwang	korean-buddhism	4925	
+Woodger, J. H.	biology-philosophy	4926	
+Woodruff, Paul	binarium	4927	
+Woods, Jack	logical-consequence	4928	
+Wooldridge, Michael	social-procedures	4929	
+Woolf, Virginia	ingarden	4930	
+Wordsworth, William	fuller-margaret	4931	
+Worley, Peter	children	4932	
+Worms, Frederic	bergson	4933	
+Worthington, John	cambridge-platonists	4934	
+Wren, Christopher	newton-principia	4935	
+Wright, Crispin	intuitionism	4936	
+Wülfer, Daniel	johann-sturm	4937	
+Wundheiler, Aleksander	lvov-warsaw	4938	
+Wundt, Wilhelm / Wilhelm Wundt	bodily-awareness	4939	
+Wynn, Karen	innateness-cognition	4940	
+Wynn-Williams, C. E.	computing-history	4941	
+Xenocrates	xenocrates	4947	
+Xenophon	diodorus-cronus	4949	
+Xhignesse, Michel-Antoine	imaginative-resistance	4950	
+Xi Jinping	sovereignty	4951	
+Xiang Kai	han-dynasty	4952	
+Xu Gan	han-dynasty	4955	
+Xu Shen	han-dynasty	4956	
+Xuanzang	buddhism-chan	4957	
+Xun Kuang	xunzi	4958	
+Xunzi	han-dynasty	4959	
+Yaari, Menahem	ramsey-economics	4965	
+Yablo, Stephen	zombies	4966	
+Yamazaki Ansai	korean-confucianism	4968	
+Yanagida Kunio	kokugaku-school	4970	
+Yanal, Robert	paradox-suspense	4971	
+Yang Hui	umar-khayyam	4972	
+Yang Liang	xunzi	4973	
+Yang Shi	zhu-xi	4974	
+Yang Xiong	han-dynasty	4975	
+Yang, Wayne	colonialism	4977	
+Yano Gendō / Harumichi	kokugaku-school	4978	
+Yanov, Yuri I.	logic-dynamic	4979	
+Yaśovijaya	jaina-philosophy	4980	
+Yates, Frances	copernicus	4981	
+Yates, Robin D. S.	chinese-phil-science	4982	
+Ye, Ru	basing-epistemic	4983	
+Yessenin-Volpin, Alexander S.	intuitionism	4984	
+Yetter, David	logic-linear	4985	
+Yi Che-hyŏn	korean-confucianism	4986	
+Yi Chin-sang	korean-confucianism	4987	
+Yi Hangno	korean-confucianism	4988	
+Yi Hwang, T’oegye	korean-philosophy	4989	
+Yi I, Yulgok	korean-philosophy	4990	
+Yi Ik	korean-philosophy	4991	
+Yi Kan	korean-confucianism	4992	
+Yi Onjŏk	korean-philosophy	4993	
+Yi Pyŏk	korean-confucianism	4994	
+Yi Saek	korean-confucianism	4995	
+Yi Sŏnggye	korean-confucianism	4996	
+Yi Sugwang	korean-confucianism	4997	
+Yi Sŭnghun	korean-confucianism	4998	
+Yin Xian	chinese-phil-science	4999	
+Yohay, Shim'on Bar	delmedigo	5000	
+Yorck von Wartenburg, Hans David Ludwig	yorck	5001	
+Yorck von Wartenburg, Hans Ludwig Paul	yorck	5002	
+Yorck, Peter	yorck	5003	
+Yoshida Kenkō	japanese-aesthetics	5004	
+Young, James O.	truth-coherence	5005	
+Young, Robert	euthanasia-voluntary	5006	
+Yu Hyŏngwon	korean-philosophy	5007	
+Yu Ying-shih	zhu-xi	5008	
+Yudell, Michael	genetics	5010	
+Yukio Lippit	japanese-aesthetics	5011	
+Yun Hyu	korean-confucianism	5012	
+Yunus, Muhammad	stebbing	5013	
+Yuriko Saito	aesthetics-of-everyday	5014	
+Zabarella, Giacomo	zabarella	5020	
+Zabarella, Giulio	zabarella	5021	
+Zadeh, Lotfi	logic-fuzzy	5022	
+Zadoff, Mirjam	scholem	5023	
+Zadoff, Noam	scholem	5024	
+Zagzebski, Linda / Linda Zagzebski	omniscience	5025	
+Zalta, Edward N.	logic-fuzzy	5026	
+Zarakol, Ayşe	global-democracy	5027	
+Zardini, Elia	logic-substructural	5028	
+Zawirski, Zygmunt	lvov-warsaw	5029	
+Zea, Leopoldo / Leopoldo Zea	existentialism-mexican	5030	
+Zeami Motokiyo	japanese-aesthetics	5031	
+Zeilinger, Anton	qt-entangle	5032	
+Zeisold, Johannes	johann-sturm	5033	
+Zeller, Eduard	vaihinger	5034	
+Zeno (of Citium)	descartes-ethics	5035	
+Zeno (of Citium)	dialectical-school	5035	
+Zeno of Elea	democritus	5036	
+Zerahia Halevi Saladin	albo-joseph	5037	
+Zettler, Ingo	justice-moral-psych	5038	
+Zeus	heraclitus	5039	
+Zhang Cang	xunzi	5040	
+Zhang Shi	zhu-xi	5043	
+Zhang Taiyan	dai-zhen	5044	
+Zhang Xichun	chinese-phil-medicine	5045	
+Zhang Xuecheng	dai-zhen	5046	
+Zhang Zai	korean-philosophy	5047	
+Zhao, Dingxin	han-dynasty	5049	
+Zhao, Kun	justice-moral-psych	5050	
+Zhendi	korean-buddhism	5051	
+Zhiyan	korean-buddhism	5052	
+Zhiyi	buddhism-chan	5053	
+Zhong, Lei	zombies	5054	
+Zhu Xi	korean-philosophy	5056	
+Zhu Yun	dai-zhen	5057	
+Zhuangzi	han-dynasty	5058	
+Zimmer, Alfred	ehrenfels	5059	
+Zimmerman, Michael	ethics-deontological	5060	
+Zola, Emile	erotic-art	5061	
+Zora Neale Hurston	alexander-crummell	5062	
+Zorn, Max	axiom-choice	5063	
+Zoroaster	bayle	5064	
+Zosimus	olympiodorus	5065	
+Zou Yan	chinese-phil-science	5066	
+Zuckerberg, Mark	it-moral-values	5067	
+Zuluaga, Mauricio	epistemology-latin-america	5068	
+Zunuzī, Mullā ʿAbdallāh	arabic-islamic-mysticism	5069	
+Zunuzī, Mullā ʿAlī	arabic-islamic-mysticism	5070	
+Zurbaran, Francisco de	erotic-art	5071	
+Zürn, Michael	global-democracy	5072	
+Zvi, Shabbatai	scholem	5073	
+von Plato, Jan	logical-consequence	5082	
+al-Juwaynī	al-din-al-razi	5083	
+al-Jīlī, Majd al-Dīn	al-din-al-razi	5084	
+al-Farghānī	copernicus	5085	
+al-Battānī	copernicus	5086	
+al-ʿUrḍī, Muʾayyad al-Dīn	copernicus	5087	
+Ibn al-Shāṭir	copernicus	5088	
+Jābir ibn Aflaḥ	copernicus	5089	
+ʿAlī ibn Abī l-Rijāl	copernicus	5090	
+Qushjī, ʿAlāʾ al-Dīn ʿAlī	copernicus	5091	
+Snell, Bruno	ancient-soul	5092	
+Thales	ancient-soul	5094	
+Thales	wisdom-analytic	5094	
+Euripides	ancient-soul	5095	
+Euripides	xenophanes	5095	
+Herodotus	ancient-soul	5096	
+Herodotus	alcmaeon	5096	
+Thucydides	ancient-soul	5097	
+Pindar	ancient-soul	5098	
+Agenor	ancient-soul	5099	
+Ajax	ancient-soul	5100	
+Oedipus	ancient-soul	5101	
+Yaḥyā Ibn ʿAdī	al-din-al-razi	5102	
+al-Ṭūsī, Naṣīr al-Dīn / Naṣīr al-Dīn al-Ṭūsī	al-din-al-razi	5103	
+Pericles	ancient-soul	5104	
+Antiphon	ancient-soul	5105	
+Sophocles	ancient-soul	5106	
+Hippolytus	ancient-soul	5107	
+Hippolytus	xenophanes	5107	
+Philolaus	ancient-soul	5108	
+Philolaus	alcmaeon	5108	
+Zimmermann, Robert	lvov-warsaw	5109	
+Cebes	ancient-soul	5110	
+Simmias	ancient-soul	5111	
+Glaucon	ancient-soul	5112	
+Thrasymachus	ancient-soul	5113	
+Adeimantus	ancient-soul	5114	
+Odysseus	ancient-soul	5115	
+Odysseus	timon-phlius	5115	
+Diogenes of Oenoanda	ancient-soul	5116	
+Theodor W. Adorno	adorno	5117	
+Herbert Marcuse	adorno	5118	
+Zhou Chicheng	xunzi	5119	
+Zuse, Konrad	computing-history	5120	
+Zhuk, Dmitriy	computability	5121	
+Siegfried Kracauer	adorno	5122	
+Bertolt Brecht	adorno	5123	
+Erich Fromm	adorno	5124	
+汇总	4509	人名首现悬空（ADR-0009 目录命名）
+汇总	0	人名首现非规范形（<letter>/<slug>，宜归一裸 slug）

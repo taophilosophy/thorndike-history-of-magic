@@ -13,7 +13,6 @@ use serde_json::{Map, Value, json};
 use sha2::{Digest, Sha256};
 use std::collections::{HashMap, HashSet};
 use std::fs;
-use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -100,6 +99,16 @@ impl Ctx {
         self.root.join(rel)
     }
 
+    /// 任务 slug 的字符白名单：ASCII 字母数字、`-`、`_`，非空且不以 `-` 开头（现有
+    /// slug 的实测字符集如此）。拒绝 `/`、`.`、空白与控制字符——防止经 slug 拼
+    /// `tasks/<letter>/<slug>.json` 时越出 `tasks/`。
+    fn is_safe_slug(slug: &str) -> bool {
+        if slug.is_empty() || slug.starts_with('-') {
+            return false;
+        }
+        slug.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+    }
+
     /// `tasks/<首字符>/<slug>.json`（与 task_ops._os_path 同构）。
     fn task_path(&self, slug: &str) -> PathBuf {
         let letter = slug.chars().next().map(|c| c.to_string()).unwrap_or_else(|| "0".into());
@@ -107,6 +116,9 @@ impl Ctx {
     }
 
     fn load_task(&self, slug: &str) -> Result<Option<Value>, String> {
+        if !Self::is_safe_slug(slug) {
+            return Err(format!("非法任务 slug: {slug:?}"));
+        }
         let path = self.task_path(slug);
         if !path.exists() {
             return Ok(None);
@@ -119,23 +131,15 @@ impl Ctx {
     /// 写 JSON 并自校验：临时文件→读回比对→原子替换→再读回比对。
     fn save_task(&self, task: &Value) -> Result<(), String> {
         let slug = task.get("slug").and_then(|v| v.as_str()).ok_or("任务缺 slug")?;
+        if !Self::is_safe_slug(slug) {
+            return Err(format!("非法任务 slug: {slug:?}"));
+        }
         let path = self.task_path(slug);
         if let Some(dir) = path.parent() {
             fs::create_dir_all(dir).map_err(|e| format!("建目录失败 {}: {e}", dir.display()))?;
         }
         let data = to_pretty(task)?;
-        let tmp = path.with_extension("json.tmp");
-        {
-            let mut f = fs::File::create(&tmp).map_err(|e| format!("建临时文件失败: {e}"))?;
-            f.write_all(&data).map_err(|e| format!("写临时文件失败: {e}"))?;
-            f.sync_all().map_err(|e| format!("fsync 失败: {e}"))?;
-        }
-        let back = fs::read(&tmp).map_err(|e| format!("读回临时文件失败: {e}"))?;
-        if back != data {
-            let _ = fs::remove_file(&tmp);
-            return Err("写入自校验失败：临时文件内容不符".into());
-        }
-        fs::rename(&tmp, &path).map_err(|e| format!("原子替换失败 {}: {e}", path.display()))?;
+        crate::atomic_file::write_atomic(&path, &data).map_err(|e| format!("原子替换失败 {}: {e}", path.display()))?;
         let back = fs::read(&path).map_err(|e| format!("替换后读回失败: {e}"))?;
         if back != data {
             return Err("替换后自校验失败：文件内容不符".into());
@@ -442,8 +446,15 @@ pub fn clear(ctx: &Ctx, slug: &str) -> TaskResult<Value> {
     } else {
         ctx.p(&zh)
     };
-    if !full.exists() {
+    if !full.exists() || !full.is_file() {
         return Err(TaskError::precondition(format!("中文文档缺失: {zh:?}")));
+    }
+    // 包含性校验（078 审计 RS-ZH-ABS-WRITE）：任务 JSON 的 zh_docs 不可信——绝对路径、
+    // `..` 与符号链接都不许把 clear 的写盘带出仓库根。
+    let root_canon = fs::canonicalize(&ctx.root).map_err(|e| format!("解析仓库根失败: {e}"))?;
+    let full_canon = fs::canonicalize(&full).map_err(|e| format!("解析中文文档路径失败: {e}"))?;
+    if !full_canon.starts_with(&root_canon) {
+        return Err(TaskError::precondition(format!("中文文档越出仓库根，拒绝清空: {zh:?}")));
     }
     let text = fs::read_to_string(&full).map_err(|e| format!("读中文文档失败: {e}"))?;
     let first = text.split('\n').next().unwrap_or("");
@@ -454,7 +465,7 @@ pub fn clear(ctx: &Ctx, slug: &str) -> TaskResult<Value> {
         )));
     }
     let new_text = format!("{}\n", first.trim_end());
-    fs::write(&full, new_text).map_err(|e| format!("写中文文档失败: {e}"))?;
+    crate::atomic_file::write_atomic(&full, new_text.as_bytes()).map_err(|e| format!("写中文文档失败: {e}"))?;
 
     set_state(&mut task, "cleared");
     push_step(
@@ -2534,5 +2545,19 @@ mod tests {
         assert_eq!(again["skipped"], 1);
         assert_eq!(again["changed"], 0);
         let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn slug_whitelist_rejects_path_characters() {
+        assert!(Ctx::is_safe_slug("abduction"));
+        assert!(Ctx::is_safe_slug("18thGerman-preKant"));
+        assert!(Ctx::is_safe_slug("a_b-2"));
+        assert!(!Ctx::is_safe_slug(""));
+        assert!(!Ctx::is_safe_slug("../x"));
+        assert!(!Ctx::is_safe_slug("a/b"));
+        assert!(!Ctx::is_safe_slug("a\\b"));
+        assert!(!Ctx::is_safe_slug("a.b"));
+        assert!(!Ctx::is_safe_slug("-lead"));
+        assert!(!Ctx::is_safe_slug("a b"));
     }
 }

@@ -8,15 +8,17 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::SystemTime;
 
-const SKIP_DIRS: [&str; 8] = [
+const SKIP_DIRS: [&str; 10] = [
     ".git",
     "node_modules",
     "en",
     "html",
+    "zh",
     "baseline",
     "script",
     ".specify",
     ".zcode",
+    ".secrets",
 ];
 const PROTECTED_PATHS: [&str; 5] = ["en", "html", "zh", "baseline", "zh/SUMMARY.md"];
 const JUNK_DIRS: [&str; 6] = [
@@ -73,6 +75,17 @@ fn tracked_set(root: &Path) -> Result<HashSet<String>, String> {
     let out = Command::new("git")
         .args(["ls-files", "-z"])
         .current_dir(root)
+        .env("GIT_TERMINAL_PROMPT", "0")
+        .env_remove("GIT_DIR")
+        .env_remove("GIT_WORK_TREE")
+        .env_remove("GIT_INDEX_FILE")
+        .env_remove("GIT_CONFIG")
+        .env_remove("GIT_CONFIG_PARAMETERS")
+        .env_remove("GIT_CONFIG_COUNT")
+        .env_remove("GIT_OBJECT_DIRECTORY")
+        .env_remove("GIT_ALTERNATE_OBJECT_DIRECTORIES")
+        .env_remove("GIT_SSH_COMMAND")
+        .env_remove("GIT_PROXY_COMMAND")
         .output()
         .map_err(|e| format!("git 不可用：{e}"))?;
     if !out.status.success() {
@@ -112,8 +125,17 @@ fn tracked_dirs(tracked: &HashSet<String>) -> HashSet<String> {
 
 fn handle_dir(root: &Path, path: &Path, tracked: &HashSet<String>, dirs: &HashSet<String>, out: &mut Vec<Target>) {
     let name = path.file_name().unwrap_or_default().to_string_lossy().to_string();
+    if name.contains('\\') || name.chars().any(char::is_control) {
+        return;
+    }
+    let Ok(meta) = fs::symlink_metadata(path) else {
+        return;
+    };
+    if meta.file_type().is_symlink() || !meta.is_dir() {
+        return;
+    }
     let rel = posix(path.strip_prefix(root).unwrap_or(path));
-    if SKIP_DIRS.contains(&name.as_str()) {
+    if SKIP_DIRS.contains(&name.as_str()) || under(&rel, &PROTECTED_PATHS) || under(&rel, &NEVER_DELETE) {
         return;
     }
     if is_junk_dir(&rel, &name) {
@@ -126,11 +148,23 @@ fn handle_dir(root: &Path, path: &Path, tracked: &HashSet<String>, dirs: &HashSe
 }
 
 fn handle_file(root: &Path, path: &Path, tracked: &HashSet<String>, out: &mut Vec<Target>) {
+    let name = path.file_name().unwrap_or_default().to_string_lossy().to_string();
+    if name.contains('\\') || name.chars().any(char::is_control) {
+        return;
+    }
+    let Ok(meta) = fs::symlink_metadata(path) else {
+        return;
+    };
+    if meta.file_type().is_symlink() || !meta.is_file() {
+        return;
+    }
     let rel = posix(path.strip_prefix(root).unwrap_or(path));
+    if under(&rel, &PROTECTED_PATHS) || under(&rel, &NEVER_DELETE) {
+        return;
+    }
     if tracked.contains(&rel) {
         return;
     }
-    let name = path.file_name().unwrap_or_default().to_string_lossy().to_string();
     if is_junk_file(&rel, &name) {
         out.push(Target {
             path: rel,
@@ -147,9 +181,15 @@ fn scan_children(root: &Path, dir: &Path, tracked: &HashSet<String>, dirs: &Hash
     let mut files: Vec<PathBuf> = Vec::new();
     for entry in entries.flatten() {
         let path = entry.path();
-        if path.is_dir() {
+        let Ok(meta) = fs::symlink_metadata(&path) else {
+            continue;
+        };
+        if meta.file_type().is_symlink() {
+            continue;
+        }
+        if meta.is_dir() {
             subdirs.push(path);
-        } else {
+        } else if meta.is_file() {
             files.push(path);
         }
     }
@@ -179,10 +219,25 @@ fn protected_issues(root: &Path, targets: &[Target]) -> Vec<String> {
 }
 
 fn delete(root: &Path, target: &Target) -> Result<(), String> {
+    let root_canon = fs::canonicalize(root).map_err(|e| format!("解析仓库根失败: {e}"))?;
     let path = root.join(&target.path);
+    let meta = fs::symlink_metadata(&path).map_err(|e| format!("{}：{e}", target.path))?;
+    if meta.file_type().is_symlink() {
+        return Err(format!("{}：拒绝删除符号链接", target.path));
+    }
+    let canon = fs::canonicalize(&path).map_err(|e| format!("{}：{e}", target.path))?;
+    if !canon.starts_with(&root_canon) {
+        return Err(format!("{}：目标越出仓库根，拒绝删除", target.path));
+    }
     let result = if target.kind == "dir" {
+        if !meta.is_dir() {
+            return Err(format!("{}：目标不再是目录", target.path));
+        }
         fs::remove_dir_all(&path)
     } else {
+        if !meta.is_file() {
+            return Err(format!("{}：目标不再是普通文件", target.path));
+        }
         fs::remove_file(&path)
     };
     result.map_err(|e| format!("{}：{e}", target.path))
@@ -382,7 +437,7 @@ pub fn run_cache(
             if !canon.starts_with(&root_canon) {
                 return excluded("outside-root");
             }
-            if under(rel, &NEVER_DELETE) {
+            if under(rel, &NEVER_DELETE) || under(rel, &PROTECTED_PATHS) {
                 return excluded("protected");
             }
             let (files, bytes, newest) = dir_usage(&path);
@@ -445,7 +500,7 @@ pub fn run_cache(
     let mut failures = Vec::new();
     if go {
         for target in &targets {
-            if !target.eligible || under(&target.path, &NEVER_DELETE) {
+            if !target.eligible || under(&target.path, &NEVER_DELETE) || under(&target.path, &PROTECTED_PATHS) {
                 continue;
             }
             let per_file = matches!(target.kind, "run-report" | "session-draft");
@@ -463,9 +518,13 @@ pub fn run_cache(
                 // 视为已删除，保持 --go 幂等。
                 continue;
             }
-            match fs::remove_dir_all(&path) {
+            let dir_target = Target {
+                path: target.path.clone(),
+                kind: "dir",
+            };
+            match delete(root, &dir_target) {
                 Ok(()) => deleted.push(target.path.clone()),
-                Err(err) => failures.push(format!("{}：{err}", target.path)),
+                Err(err) => failures.push(err),
             }
         }
     }
@@ -492,7 +551,11 @@ pub fn run_cache(
 fn collect(root: &Path, tracked: &HashSet<String>) -> Vec<Target> {
     let known_dirs = tracked_dirs(tracked);
     let mut children: Vec<PathBuf> = match fs::read_dir(root) {
-        Ok(entries) => entries.flatten().map(|e| e.path()).collect(),
+        Ok(entries) => entries
+            .flatten()
+            .map(|e| e.path())
+            .filter(|p| fs::symlink_metadata(p).is_ok_and(|m| !m.file_type().is_symlink()))
+            .collect(),
         Err(_) => Vec::new(),
     };
     children.sort();
@@ -530,6 +593,10 @@ pub fn run(root: &Path, _check: bool, strict: bool, go: bool) -> Envelope {
     let mut failures = Vec::new();
     if go {
         for target in &targets {
+            if under(&target.path, &PROTECTED_PATHS) || under(&target.path, &NEVER_DELETE) {
+                failures.push(format!("{}：受保护路径，拒绝删除", target.path));
+                continue;
+            }
             if let Err(err) = delete(root, target) {
                 failures.push(err);
             }

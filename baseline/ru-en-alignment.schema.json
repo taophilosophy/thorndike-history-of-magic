@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:thorndike-history-of-magic:ru-en-alignment-record:v1",
+  "title": "英俄段落对齐账记录（ru-en-alignment.jsonl 单行）",
+  "description": "ru 段落清单 para_id 与 en/ 转写段落的对应记录（001-J2／J4）。当前 en/ 仅卷 I p.1–11，对齐账待随转写补全。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ru_para_id", "alignment", "status", "evidence"],
+  "properties": {
+    "ru_para_id": {
+      "type": "string",
+      "pattern": "^ru-b[12]-c[0-9]{2}-p[0-9]{4}$"
+    },
+    "ru_para_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^ru-b[12]-c[0-9]{2}-p[0-9]{4}$"
+      },
+      "minItems": 1
+    },
+    "en_para_id": {
+      "type": ["string", "null"]
+    },
+    "en_locator": {
+      "type": ["object", "null"],
+      "properties": {
+        "file": { "type": "string" },
+        "printed_page": { "type": "string" },
+        "paragraph": { "type": "integer", "minimum": 1 },
+        "footnote_key": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "alignment": {
+      "type": "string",
+      "enum": ["one_to_one", "split", "merged", "ru_only", "en_only", "unresolved"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["aligned", "pending", "unresolved"]
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

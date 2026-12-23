@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" SCHEMAVERSION="4.4">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>specs/001-critical-en-base-text/results/b0-trial/rounds/p28_r01.json</fileName>
+    </sourceImageInformation>
+  </Description>
+  <Layout>
+    <Page ID="page_1" PHYSICAL_IMG_NR="28" PRINTED_IMG_NR="4" LANG="en">
+      <PrintSpace>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

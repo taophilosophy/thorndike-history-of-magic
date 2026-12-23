@@ -14,8 +14,9 @@ max_concurrency = 30
 user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36"
 timeout = 30
 retry_wait_time = 3
-accept = ["200", "429", "403", "418", "402"]
-insecure = true
+accept = ["200", "429"]
+# 安全审计：必须校验 TLS 证书，禁止 insecure 模式；403/402/418 不作有效状态（会掩盖失效或被封链接）。
+insecure = false
 method = "get"
 
 #############################  Exclusions  ##########################

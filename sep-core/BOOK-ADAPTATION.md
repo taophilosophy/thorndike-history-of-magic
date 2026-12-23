@@ -6,7 +6,7 @@
 
 * 161 个跟踪文件原样复制（`src/` 144、`tests/` 16、`Cargo.toml`、`README.md`、`SUPPLY-CHAIN.md`），无 SEP-CN 路径依赖。
 * 与 `thorndike-core` 同属一个 workspace；依赖与 `deny.toml` 在根级并集（ADR-0134）。
-* 未改动任何实现逻辑（`src` 仅加 `#[ignore]` 属性，见 §2）。
+* 初始快照未改动任何实现逻辑（`src` 仅加 `#[ignore]` 属性，见 §2）；2026-12-21 安全审计后回移上游安全提交并加本地安全补丁，见 §4。
 
 ## 2 `#[ignore]` 测试清单（59 项）
 
@@ -71,10 +71,25 @@
 * `golden`（`tests/golden.rs`）：`golden_cases_all_mapped`、`golden_metas_have_no_python_command`、`golden_replays_frozen_entry_parse`
 * `i33_l2`：`pool_l2_recomputes_from_current_pool_and_persons`
 
-其余测试全绿（本书 2026-12-20 实测：sep-core 1,174 通过／59 忽略；thorndike-core 104 通过）。
+其余测试全绿（本书 2026-12-23 实测：sep-core lib 1,182 通过／48 忽略；thorndike-core lib 147 通过；cli 集成 6、tei_cli 4；sep 集成 6 套件；全仓合计 1,366 通过／0 失败／59 忽略，其中忽略项为依赖 SEP-CN 语料之测试）。
 
 ## 3 尚未适配／预期不适用
 
 * `sep check --all`／`--list-gates` 的 28 门中依赖 `html/`、`yuanwen/`、`baseline/entries.json`、`baseline/catalog.json`、`zh/mu-lu-s.md`、`tools/`、`specs/005` 等的门禁在本书没有对应语料，属不适用或待适配；本书门禁仍以 `thorndike check repo` 为准（见 `specs/081` 沙盘报告）。
+* `sep progress`：本书 `baseline/entries.json` 不存在，且该命令固定写 `zh/PROGRESS.md`（违反 001 R-05 中文冻结）。2026-12-23 已改为基线缺失／损坏时 `EXIT_DATA_ERROR`（fail-closed），本书仍**不运行**该命令；`sep stage`／`journal replay` 为诊断器，可只读运行（`journal replay` 在缺 `tasks/` 时 exit 2）。
+* `sep check math-zh`／`style`／`pairs`：本书 `zh/` 无 SEP-CN 单字母目录，故不带显式路径时扫描面为空；2026-12-23 已改为缺输入／空扫 `EXIT_INPUT_MISSING`（fail-closed），不得再出现“0 文件绿灯”。详见 `specs/001-critical-en-base-text/results/2026-12-23-r9-residual-review.md`。
 * `sep fetch`／`compare`／`assemble`／`campaign`／`sync`／`clean`／`golden` 等 SEP-CN 抓取与转换链命令不适用本书（`rules/00` §8.3）。
 * 上游 `sep-core/tests/{e2_l3,e4_l5}.rs`（`4ac0430e8` 新增，依赖 073 `results/`）未携入。
+
+## 4 2026-12-21 安全审计本地补丁（ADR-0141）
+
+快速通道说明：以下改动不属于 SEP-CN `9c61660f9` 原样副本，是本书安全审计后经用户批准（R6–R9）的本地安全补丁；后续再基线到 SEP-CN 新提交时须逐项比对。上游提交 `bff50fc1d`（task slug 白名单／`clear` 包含性）与 `ed748533a`（fmt）已回移；其余为本书本地补丁（应上游化）：
+
+* `src/task.rs`：回移 `bff50fc1d`／`ed748533a`；`save_task`、`clear` 写盘改 `atomic_file`。
+* `src/atomic_file.rs`（新增）：共享原子写（同目录 `create_new` 唯一临时文件、fsync、读回校验、rename、失败清理）。
+* `src/http.rs`：响应体读取错误不再吞成空体；仅允许 `https://plato.stanford.edu`／`www.plato.stanford.edu`（443）；agent `https_only(true)`；落盘原子写。
+* `src/fetch.rs`／`src/fetch/entry.rs`／`src/fetch/all.rs`：slug 白名单校验；`BaselineState::load`／`load_ctx` 损坏 JSON fail-closed；基线／日志／页面原子写；写失败传播；目录为空／缺 slug 拒绝覆盖；委派 `discover_package` 非法 slug 返回空。
+* `src/checks/clean.rs`：跳过 symlink 与含反斜杠/控制字符文件名；`zh`／`.secrets`／`.env` 等保护路径在扫描与删除阶段强制排除；`delete` canonicalize containment 且拒绝 symlink；git 子进程清理环境变量。
+* `src/journal_migrate.rs`：暂存目录全量成功后替换、旧文件仅清非新路径；slug/报告路径约束；解析错误 fail-closed；symlink 跳过。
+* `src/termbase/tbx.rs`／`write.rs`／`flow.rs`／`grade.rs`／`prescreen.rs`／`tbx_export.rs`／`audit.rs`／`analysis.rs`：`write_atomic` 委托共享实现；写锁覆盖 load→变更→save 全事务且按 token 释放；写错误传播（不再 `let _` 吞掉）。
+* `src/qchain.rs`／`checks/baseline_audit.rs`／`checks/term_pool.rs`／`checks/fidelity.rs`／`checks/en_lint.rs`／`checks/math.rs`／`drift_scan.rs`／`merkle.rs`／`summary_sync.rs`／`checks/en_source.rs`／`campaign.rs`／`checks/catalog_network.rs`／`parser.rs`／`phase12.rs`：修复假绿、越界、可触发 panic、O(n²) 与 `--no-write`／`--fetch` 互斥等（详见 ADR-0141）。

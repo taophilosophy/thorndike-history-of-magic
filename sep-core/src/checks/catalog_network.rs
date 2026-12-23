@@ -93,7 +93,7 @@ fn replay_mulu(root: &Path) -> Result<String, String> {
             if let Some(lines) = fixed.get(&order) {
                 out.extend(lines.iter().cloned());
             }
-            let indent = " ".repeat(row["indent"].as_u64().unwrap_or(0) as usize);
+            let indent = " ".repeat(row["indent"].as_u64().unwrap_or(0).min(64) as usize);
             if row["kind"].as_str() == Some("link") {
                 let path = row["path"].as_str().unwrap_or("");
                 let key = normalize_key(path);

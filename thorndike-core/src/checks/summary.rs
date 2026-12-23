@@ -52,6 +52,9 @@ fn target_path_error(target: &str) -> Option<&'static str> {
     if target.contains('\\') {
         return Some("链接目标含反斜杠");
     }
+    if target.chars().any(char::is_control) {
+        return Some("链接目标含控制字符");
+    }
     if target.starts_with('/') {
         return Some("链接目标为绝对路径");
     }

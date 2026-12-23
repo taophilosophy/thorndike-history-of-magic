@@ -1,0 +1,110 @@
+{
+  "volume": 6,
+  "copy_id": "vol6_arlima",
+  "scan_page": 21,
+  "printed_page": "xv",
+  "round": 3,
+  "image_sha256": "4486c410c31c0580777cda8a32049bd23f3097d769bb4357d3d31cd82d652943",
+  "status": "ok",
+  "languages": ["en", "la"],
+  "scripts": ["Latn"],
+  "layout": {
+    "running_head": {"left": "", "center": "THE PSYCHOLOGICAL VALUES OF SPELL-CAUSES IN SPELL-CAUSES OF ANTAGONISM.", "right": ""},
+    "page_number": "17",
+    "page_number_position": "bottom-center",
+    "columns": 2,
+    "margin_notes": [],
+    "footnote_columns": 0,
+    "notes": "Single sheet, two-column body text. Scan is very light/faded but legible. No footnotes, no margin notes, no non-book elements visible."
+  },
+  "blocks": [
+    {
+      "order": 1,
+      "kind": "body",
+      "lang": "en",
+      "lines": [
+        "and the effect of suggestion. It is true that the",
+        "suspicion of an antagonism between the causes of an",
+        "affection and the causes of a cure is not the common",
+        "view. A mother is not generally believed to make her",
+        "child sick in order that she may then heal it and",
+        "arouse herself to the performance of a cure by the",
+        "means which she has employed to produce the disease",
+        "in it. Yet even this view, in some form or other,",
+        "has been advanced. In a letter written by Pliny the",
+        "Elder to the Emperor Trajan, on the subject of",
+        "the superstitious customs of the inhabitants of",
+        "Cenchria in Bithynia, occurs the statement that:"
+      ],
+      "text": "and the effect of suggestion. It is true that the\nsuspicion of an antagonism between the causes of an\naffection and the causes of a cure is not the common\nview. A mother is not generally believed to make her\nchild sick in order that she may then heal it and\narouse herself to the performance of a cure by the\nmeans which she has employed to produce the disease\nin it. Yet even this view, in some form or other,\nhas been advanced. In a letter written by Pliny the\nElder to the Emperor Trajan, on the subject of\nthe superstitious customs of the inhabitants of\nCenchria in Bithynia, occurs the statement that:"
+    },
+    {
+      "order": 2,
+      "kind": "body",
+      "lang": "en",
+      "lines": [
+        "A certain matron from Como, having vowed a",
+        "votum pro salute liberorum suorum for the",
+        "safe preservation of her children, was the cause of",
+        "the death of one of them, in order that, having",
+        "given him a farewell and funeral offering, she might",
+        "devote her whole mind to the care and salvation of",
+        "the other. For this purpose she took care to",
+        "expose the boy to contagion, and to bring him up",
+        "where he might be stricken with disease and fall a",
+        "victim to it. She even sent him to school among",
+        "the pupils of a grammarian named Plotius",
+        "Glaucus, who suffered under a painful and",
+        "dangerous disorder of the bowels."
+      ],
+      "text": "A certain matron from Como, having vowed a\nvotum pro salute liberorum suorum for the\nsafe preservation of her children, was the cause of\nthe death of one of them, in order that, having\ngiven him a farewell and funeral offering, she might\ndevote her whole mind to the care and salvation of\nthe other. For this purpose she took care to\nexpose the boy to contagion, and to bring him up\nwhere he might be stricken with disease and fall a\nvictim to it. She even sent him to school among\nthe pupils of a grammarian named Plotius\nGlaucus, who suffered under a painful and\ndangerous disorder of the bowels."
+    },
+    {
+      "order": 3,
+      "kind": "body",
+      "lang": "en",
+      "lines": [
+        "And, in addition, a certain amount of the efficacy",
+        "of a charm of this kind may have been derived",
+        "from its effect as a counter-agent. The cure for",
+        "malaria which is still in use on the western",
+        "coast of Africa is ascribed to the virtue of an",
+        "amulet containing a serpent's tooth, and in some",
+        "cases to the wearing of a serpent's skin. It is",
+        "not to be supposed that the serpent's tooth or",
+        "skin has any specific power for the cure of",
+        "fever; but the wearing of them may produce a",
+        "counter-irritation of the skin, which may, in",
+        "some cases at least, have the effect of",
+        "moderating the feverish condition of the patient."
+      ],
+      "text": "And, in addition, a certain amount of the efficacy\nof a charm of this kind may have been derived\nfrom its effect as a counter-agent. The cure for\nmalaria which is still in use on the western\ncoast of Africa is ascribed to the virtue of an\namulet containing a serpent's tooth, and in some\ncases to the wearing of a serpent's skin. It is\nnot to be supposed that the serpent's tooth or\nskin has any specific power for the cure of\nfever; but the wearing of them may produce a\ncounter-irritation of the skin, which may, in\nsome cases at least, have the effect of\nmoderating the feverish condition of the patient."
+    },
+    {
+      "order": 4,
+      "kind": "body",
+      "lang": "en",
+      "lines": [
+        "The first of the values which we have mentioned",
+        "is that of the counter-agent in the treatment of",
+        "disease. In this sense the value of the charm",
+        "lies in the fact that it serves to allay the",
+        "apprehensions of the patient and his friends; in",
+        "other words, it serves as a sedative, in the",
+        "original and proper sense of that term. A",
+        "charm is a form of suggestion, and as such it is",
+        "capable of producing a certain effect upon the",
+        "mind of the patient. But this effect is not",
+        "confined to the mind. The body is influenced by",
+        "the mind, and the mind by the body. The one",
+        "is the cause of the other, and the other is the",
+        "cause of the one. The charm, as a form of",
+        "suggestion, may produce a change in the mind of",
+        "the patient, and this change may in turn produce",
+        "a change in the body."
+      ],
+      "text": "The first of the values which we have mentioned\nis that of the counter-agent in the treatment of\ndisease. In this sense the value of the charm\nlies in the fact that it serves to allay the\napprehensions of the patient and his friends; in\nother words, it serves as a sedative, in the\noriginal and proper sense of that term. A\ncharm is a form of suggestion, and as such it is\ncapable of producing a certain effect upon the\nmind of the patient. But this effect is not\nconfined to the mind. The body is influenced by\nthe mind, and the mind by the body. The one\nis the cause of the other, and the other is the\ncause of the one. The charm, as a form of\nsuggestion, may produce a change in the mind of\nthe patient, and this change may in turn produce\na change in the body."
+    }
+  ],
+  "text": "and the effect of suggestion. It is true that the\nsuspicion of an antagonism between the causes of an\naffection and the causes of a cure is not the common\nview. A mother is not generally believed to make her\nchild sick in order that she may then heal it and\narouse herself to the performance of a cure by the\nmeans which she has employed to produce the disease\nin it. Yet even this view, in some form or other,\nhas been advanced. In a letter written by Pliny the\nElder to the Emperor Trajan, on the subject of\nthe superstitious customs of the inhabitants of\nCenchria in Bithynia, occurs the statement that:\n\nA certain matron from Como, having vowed a\nvotum pro salute liberorum suorum for the\nsafe preservation of her children, was the cause of\nthe death of one of them, in order that, having\ngiven him a farewell and funeral offering, she might\ndevote her whole mind to the care and salvation of\nthe other. For this purpose she took care to\nexpose the boy to contagion, and to bring him up\nwhere he might be stricken with disease and fall a\nvictim to it. She even sent him to school among\nthe pupils of a grammarian named Plotius\nGlaucus, who suffered under a painful and\ndangerous disorder of the bowels.\n\nAnd, in addition, a certain amount of the efficacy\nof a charm of this kind may have been derived\nfrom its effect as a counter-agent. The cure for\nmalaria which is still in use on the western\ncoast of Africa is ascribed to the virtue of an\namulet containing a serpent's tooth, and in some\ncases to the wearing of a serpent's skin. It is\nnot to be supposed that the serpent's tooth or\nskin has any specific power for the cure of\nfever; but the wearing of them may produce a\ncounter-irritation of the skin, which may, in\nsome cases at least, have the effect of\nmoderating the feverish condition of the patient.\n\nThe first of the values which we have mentioned\nis that of the counter-agent in the treatment of\ndisease. In this sense the value of the charm\nlies in the fact that it serves to allay the\napprehensions of the patient and his friends; in\nother words, it serves as a sedative, in the\noriginal and proper sense of that term. A\ncharm is a form of suggestion, and as such it is\ncapable of producing a certain effect upon the\nmind of the patient. But this effect is not\nconfined to the mind. The body is influenced by\nthe mind, and the mind by the body. The one\nis the cause of the other, and the other is the\ncause of the one. The charm, as a form of\nsuggestion, may produce a change in the mind of\nthe patient, and this change may in turn produce\na change in the body."
+}

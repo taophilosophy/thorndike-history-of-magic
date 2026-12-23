@@ -3,7 +3,9 @@
 //! 只编排不裁判：依次跑 cite／logic／grammar／register／measure／punct 六器，
 //! 汇总为一张工单；`--gate` 追加各器门禁，任一失败退出 1。不写任务状态。
 
-use crate::{Diagnostic, EXIT_DATA_ERROR, EXIT_INPUT_MISSING, EXIT_OK, EXIT_VIOLATION, Envelope, axis, checks};
+#[cfg(test)]
+use crate::EXIT_VIOLATION;
+use crate::{Diagnostic, EXIT_DATA_ERROR, EXIT_INPUT_MISSING, EXIT_OK, Envelope, axis, checks};
 use serde::Serialize;
 use serde_json::{Value, json};
 use std::path::Path;
@@ -74,11 +76,15 @@ pub fn run(root: &Path, paths: &[String], all: bool, gate: bool, out: Option<&st
 
     let mut nodes = serde_json::Map::new();
     let mut fails = 0usize;
+    let mut worst = EXIT_OK;
     for (node, tool) in ORDER {
         let env = run_check(root, node, &targets, gate);
         let rc = env.exit_code;
-        if rc == EXIT_VIOLATION {
+        if rc != EXIT_OK {
             fails += 1;
+            if rc > worst {
+                worst = rc;
+            }
         }
         let problems: Vec<Value> = env.data["problems"]
             .as_array()
@@ -115,12 +121,15 @@ pub fn run(root: &Path, paths: &[String], all: bool, gate: bool, out: Option<&st
         }
         None => root.join("state").join("axis").join("qchain-latest.json"),
     };
-    if let Some(dir) = dst.parent() {
-        let _ = std::fs::create_dir_all(dir);
+    if let Some(dir) = dst.parent()
+        && let Err(err) = std::fs::create_dir_all(dir)
+    {
+        return Envelope::new("qchain", EXIT_DATA_ERROR)
+            .with_errors(vec![Diagnostic::error("E_WRITE", format!("建目录失败: {err}"))]);
     }
     match to_indent1(&doc) {
         Ok(text) => {
-            if let Err(e) = std::fs::write(&dst, text) {
+            if let Err(e) = crate::atomic_file::write_atomic(&dst, text.as_bytes()) {
                 return Envelope::new("qchain", EXIT_DATA_ERROR)
                     .with_errors(vec![Diagnostic::error("E_WRITE", e.to_string())]);
             }
@@ -129,7 +138,7 @@ pub fn run(root: &Path, paths: &[String], all: bool, gate: bool, out: Option<&st
             return Envelope::new("qchain", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error("E_JSON", e)]);
         }
     }
-    let code = if gate && fails > 0 { EXIT_VIOLATION } else { EXIT_OK };
+    let code = if gate && fails > 0 { worst } else { EXIT_OK };
     Envelope::new("qchain", code).with_data(doc)
 }
 
@@ -162,5 +171,15 @@ mod tests {
         let root = std::env::temp_dir();
         let env = run(&root, &[], false, false, None);
         assert_eq!(env.exit_code, EXIT_INPUT_MISSING);
+    }
+
+    #[test]
+    fn gate_propagates_nonzero_child_codes() {
+        let root = std::env::temp_dir();
+        let env = run(&root, &["no-such-file.md".to_string()], false, true, None);
+        assert_ne!(env.exit_code, EXIT_OK, "{:?}", env.errors);
+        assert!(
+            env.exit_code == EXIT_INPUT_MISSING || env.exit_code == EXIT_VIOLATION || env.exit_code == EXIT_DATA_ERROR
+        );
     }
 }

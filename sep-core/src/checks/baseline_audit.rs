@@ -1,6 +1,6 @@
 //! 基线完整性审计（自 `tools/baseline_audit.py` 迁移；宪法门 I／ADR-0045）。
 
-use crate::{EXIT_OK, Envelope};
+use crate::{Diagnostic, EXIT_DATA_ERROR, EXIT_INPUT_MISSING, EXIT_OK, EXIT_VIOLATION, Envelope};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::collections::{HashMap, HashSet};
@@ -34,26 +34,36 @@ pub fn run(root: &Path, slugs: &[String]) -> Envelope {
     let path = root.join("baseline/entries.json");
     let text = match std::fs::read_to_string(&path) {
         Ok(v) => v,
-        Err(_) => {
-            return Envelope::new("audit.baseline", EXIT_OK).with_data(json!({
-                "audited": 0,
-                "hash_ok": 0,
-                "hash_fail": [],
-                "missing_files": [],
-                "error": "baseline/entries.json 不存在（先运行 fetch_entry）"
-            }));
+        Err(err) => {
+            return Envelope::new("audit.baseline", EXIT_INPUT_MISSING)
+                .with_errors(vec![Diagnostic::error(
+                    "E_INPUT_MISSING",
+                    format!("baseline/entries.json 不存在或不可读（先运行 fetch_entry）: {err}"),
+                )])
+                .with_data(json!({
+                    "audited": 0,
+                    "hash_ok": 0,
+                    "hash_fail": [],
+                    "missing_files": [],
+                    "error": "baseline/entries.json 不存在（先运行 fetch_entry）"
+                }));
         }
     };
     let data: Value = match serde_json::from_str(&text) {
         Ok(v) => v,
         Err(err) => {
-            return Envelope::new("audit.baseline", EXIT_OK).with_data(json!({
-                "audited": 0,
-                "hash_ok": 0,
-                "hash_fail": [],
-                "missing_files": [],
-                "error": format!("baseline/entries.json 非法 JSON：{err}")
-            }));
+            return Envelope::new("audit.baseline", EXIT_DATA_ERROR)
+                .with_errors(vec![Diagnostic::error(
+                    "E_DATA_ERROR",
+                    format!("baseline/entries.json 非法 JSON：{err}"),
+                )])
+                .with_data(json!({
+                    "audited": 0,
+                    "hash_ok": 0,
+                    "hash_fail": [],
+                    "missing_files": [],
+                    "error": format!("baseline/entries.json 非法 JSON：{err}")
+                }));
         }
     };
     let entries = data
@@ -131,7 +141,15 @@ pub fn run(root: &Path, slugs: &[String]) -> Envelope {
     if !absent.is_empty() {
         out["not_in_baseline"] = json!(absent);
     }
-    Envelope::new("audit.baseline", EXIT_OK).with_data(out)
+    let failed = !hash_fail.is_empty() || !missing_files.is_empty() || !absent.is_empty();
+    let mut env = Envelope::new("audit.baseline", if failed { EXIT_VIOLATION } else { EXIT_OK }).with_data(out);
+    if failed {
+        env = env.with_errors(vec![Diagnostic::error(
+            "E_BASELINE_AUDIT",
+            "基线完整性审计未通过（哈希不符／文件缺失／请求词条不在基线）",
+        )]);
+    }
+    env
 }
 
 #[cfg(test)]
@@ -174,6 +192,23 @@ mod tests {
         let env = run(&root, &[]);
         assert_eq!(env.data["hash_ok"], 1);
         assert_eq!(env.data["hash_fail"].as_array().unwrap().len(), 0);
+        assert_eq!(env.exit_code, EXIT_OK);
+        fs::remove_dir_all(&root).expect("cleanup");
+    }
+
+    #[test]
+    fn missing_or_corrupt_or_mismatch_is_not_green() {
+        let root = fixture("bad");
+        let env = run(&root, &[]);
+        assert_eq!(env.exit_code, EXIT_INPUT_MISSING);
+        std::fs::write(root.join("baseline/entries.json"), "{bad").expect("bad");
+        let env = run(&root, &[]);
+        assert_eq!(env.exit_code, EXIT_DATA_ERROR);
+        fs::write(root.join("en/a/index.html"), b"hello").expect("file");
+        write_entries(&root, "deadbeef");
+        let env = run(&root, &[]);
+        assert_eq!(env.exit_code, EXIT_VIOLATION);
+        assert!(!env.data["hash_fail"].as_array().unwrap().is_empty());
         fs::remove_dir_all(&root).expect("cleanup");
     }
 

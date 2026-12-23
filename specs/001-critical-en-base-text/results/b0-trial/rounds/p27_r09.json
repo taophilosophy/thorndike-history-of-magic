@@ -1,0 +1,22 @@
+{
+  "volume": 6,
+  "copy_id": "vol6_arlima",
+  "scan_page": 27,
+  "printed_page": "3",
+  "round": 9,
+  "image_sha256": "e19ea9ae3085a15b144c84aa714e3b4b0a56f352c75176fb0b7f1d3f63d9c6ef",
+  "status": "unreadable",
+  "languages": [],
+  "scripts": [],
+  "layout": {
+    "running_head": {"left": "", "center": "", "right": ""},
+    "page_number": "",
+    "page_number_position": "",
+    "columns": 1,
+    "margin_notes": [],
+    "footnote_columns": 0,
+    "notes": ""
+  },
+  "blocks": [],
+  "text": ""
+}

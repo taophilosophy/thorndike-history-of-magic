@@ -49,6 +49,24 @@ pub enum Command {
         #[command(subcommand)]
         what: crate::tei::TeiWhat,
     },
+    /// 逐页多轮独立直读记录的校验、比较与 ALTO 4.4 导出（001-B0）
+    Rounds {
+        /// 要执行的子命令
+        #[command(subcommand)]
+        what: crate::rounds::RoundsWhat,
+    },
+    /// 全局勘误表的校验与人读渲染（001-I1）
+    Errata {
+        /// 要执行的子命令
+        #[command(subcommand)]
+        what: crate::errata::ErrataWhat,
+    },
+    /// 俄语译本 FB2 的校验与 GitBook Markdown 转换（001-J1）
+    Fb2 {
+        /// 要执行的子命令
+        #[command(subcommand)]
+        what: crate::fb2::Fb2What,
+    },
 }
 
 /// `termbase` 子命令。
@@ -177,6 +195,9 @@ pub fn execute(cli: &Cli) -> CliOutput {
         Command::Check { what } => run(*what, &cli.root),
         Command::Termbase { what } => crate::termbase::run(*what, &cli.root),
         Command::Tei { what } => crate::tei::run(what, &cli.root),
+        Command::Rounds { what } => crate::rounds::run(what, &cli.root),
+        Command::Errata { what } => crate::errata::run(what, &cli.root),
+        Command::Fb2 { what } => crate::fb2::run(what, &cli.root),
     };
     match result {
         Ok(outcome) => {
@@ -240,6 +261,15 @@ impl Cli {
     pub fn tei_what(&self) -> Option<&crate::tei::TeiWhat> {
         match &self.command {
             Command::Tei { what } => Some(what),
+            _ => None,
+        }
+    }
+
+    /// 若为 `rounds` 子命令，提取其子命令。
+    #[must_use]
+    pub fn rounds_what(&self) -> Option<&crate::rounds::RoundsWhat> {
+        match &self.command {
+            Command::Rounds { what } => Some(what),
             _ => None,
         }
     }

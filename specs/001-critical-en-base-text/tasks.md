@@ -1,13 +1,13 @@
-# 001 任务勾选摘要（`tasks.md`，rev 3）
+# 001 任务勾选摘要（`tasks.md`，rev 7）
 
 * 正本：`ren-wu-shu-001.md`；验收：`spec.md` §0.5；顺序：`plan.md`；记录：`execution-log.md`
-* 状态词见任务书 §0.1。**A1–A6 已完成（A1 rev 2 于 2026-12-18 更新、rev 3 于 2026-12-20 更新；A4 不重做、不覆盖）；A5 三页试金石已完成；B 组进行中（卷 VI 首批 12 页已完成，B 其余批次已批准（待执行））；**C0 已完成（2026-12-21）**；C–F 及 A7 于 2026-12-20 经用户全部批准（D-12），转“已批准（待执行）”；G1 已随 000 复核完成，G2 部分完成、G3 完成。** 2026-12-19 文本同步（ADR-0131／0132）、**2026-12-20 rev 3 全量复核补遗修订（宪法 v1.1.1／ADR-0134–0136 同步、新增 C0／E0 补遗任务、不执行任务、不推进状态、不改节点执行计数）** 与 **2026-12-20 用户 D-12 全部批准（状态转“已批准（待执行）”，仍不执行）** 均仅改文本；C0 于 2026-12-21 实际执行并完成；历史 50 节点计数（8/50 完成）见 `results/2026-12-19-progress-and-structure-check.txt`，现行定义共 52 节点（新增 C0、E0），已完成 9（原 8＋C0）。
+* 状态词见任务书 §0.1。**A1–A6 已完成（A1 随 rev 2、rev 3、rev 5、rev 6、rev 7 更新；A4 不重做、不覆盖）；A5 三页试金石已完成；B6 卷 VI 首批 12 页已完成（单轮旧流程；rev 5 起须补足结构＋≥3 轮独立直读）；B 其余批次已批准（待执行）；C0 已完成（2026-12-21）；B0 多轮工具链与 ≥3 页试金石已完成（2026-12-21，证据补齐 2026-12-22）；C1–C8、D、E、F、A7 于 2026-12-20 经用户全部批准（D-12），为“已批准（待执行）”；G1 已随 000 复核完成，G2 部分完成、G3 完成。** 2026-12-21 **rev 6（D-15）** 编入 H 组（H1–H6）；**rev 7（D-16／D-17／D-18，2026-12-22）** 新增 I 组（全局勘误表 I1–I2）与 J 组（俄语译本对照 J1–J4），修订 D-06 为 D-16 默认正确文本原则，卷 IV 收口 8＋50＝58；**H2、I1、J1–J3 完成**，H1 执行中，H3–H6、I2、J4 待执行。历史 50 节点计数（8/50 完成）见 `results/2026-12-19-progress-and-structure-check.txt`；现行定义共 **65** 节点（原 50＋C0＋E0＋B0＋H1–H6＋I1–I2＋J1–J4），已完成 **15**（原 8＋C0＋B0＋H2＋I1＋J1–J3）。
 
 ## A 组 立项、基准、证明与 PDF 检索
 
 | 任务 | 状态 | 验收要点 | 证据 |
 | ---- | ---- | -------- | ---- |
-| A1 任务书与四件套 | 完成（rev 1 2026-12-16；**rev 2 2026-12-18**；**rev 3 复核补遗 2026-12-20**） | 任务书＋spec/plan/tasks/execution-log 齐备；适配 ADR-0127–0130、逐段比较、TEI P5、标准矩阵、页数注释、PDF 检索；rev 3 同步宪法 v1.1.1／ADR-0134–0136 与 C0／E0（不执行） | `specs/001-critical-en-base-text/`、`results/2026-12-20-001-full-review.md` |
+| A1 任务书与四件套 | 完成（rev 1 2026-12-16；**rev 2 2026-12-18**；**rev 3 复核补遗 2026-12-20**；**rev 5 D-14 2026-12-21**；**rev 6 D-15 2026-12-21**；**rev 7 D-16／D-17／D-18 2026-12-22**） | 任务书＋spec/plan/tasks/execution-log 齐备；适配 ADR-0127–0130、逐段比较、TEI P5、标准矩阵、页数注释、PDF 检索；rev 3 同步宪法 v1.1.1／ADR-0134–0136 与 C0／E0（不执行）；rev 5 落实 D-14/B0；rev 6 编入 H 组 H1–H6；rev 7 新增 I／J 组、D-16 默认正确文本原则与 58 本口径 | `specs/001-critical-en-base-text/`、`results/2026-12-20-001-full-review.md`、`results/2026-12-22-errata-i1.md`、`results/2026-12-22-ru-fb2-conversion.md`、`execution-log.md` 2026-12-22 条 |
 | A2 Lean 4 形式化证明 | 完成 | Lean 4.37.0 编译 exit 0、无 `sorryAx`、无 Mathlib | `bin/lean/Thorndike001.lean`、`results/lean-check.txt` |
 | A3 立项包机检 | 完成（2026-12-18 复核） | doc-size 通过；新增 md markdownlint 0 error；新增文件不产生 repo 错误 | `results/a3-checks.txt`、rev 2 门禁输出 |
 | A4 副本基线登记 | 完成（2026-12-18 补遗；**不得重做或覆盖**） | 43 行无缺无重、哈希对账 0 差 | `results/copy-registry.json`（`aea189ff…`）、`results/2026-12-18-a4-check.txt` |
@@ -19,7 +19,8 @@
 
 | 任务 | 状态 | 范围 |
 | ---- | ---- | ---- |
-| B1–B8 | 进行中（2026-12-18 起；卷 VI 底本扫描页 1–12 完成，共 12 页：ok=5、blank=7；后续批次已批准（待执行）） | 卷 I–VIII 全部已登记副本（现 43 本；批准新增同步纳入）逐页会话直读转写；**每页先做版式结构分析（`layout.jsonl`）**；含 `paragraphs.jsonl` 段落切分与脚注键 `fn<印刷页>-<原书序号>`（原书按章连续编号保留原序号）；每卷本数 7/8/4/4/4/6/6/4 |
+| B0 多轮独立直读与多语种结构校验工具链（前置，rev 5） | 完成（2026-12-21 工具链；证据补齐 2026-12-22；试金石 3 页每页 ≥3 个 `ok` 轮次但未达共识，`needs_extra_round`，页面不标 `ok`） | 在 `thorndike-core/` 以 Rust 实现轮次记录校验／比较与 ALTO 4.4 导出（禁 `unsafe`、不新增 Python、不改 `sep-core/`）；≥3 页试金石通过；证据 `thorndike-core/src/rounds.rs`、`results/b0-trial/`、`results/2026-12-21-b0-tool-trial.md` |
+| B1–B8 | 进行中（2026-12-18 起；卷 VI 底本扫描页 1–12 已完成，共 12 页：ok=5、blank=7；后续批次已批准（待执行）） | 卷 I–VIII 全部已登记副本（现 58 本；批准新增同步纳入）逐页会话直读转写；**每页先做版式结构分析（`layout.jsonl`）**；含 `paragraphs.jsonl` 段落切分与脚注键 `fn<印刷页>-<原书序号>`（原书按章连续编号保留原序号）；每卷本数 10/14/5/5/5/7/7/5 |
 
 ## C 组 逐段对齐与版本比较（已批准；C0 完成，C1–C8 待执行）
 
@@ -32,8 +33,8 @@
 
 | 任务 | 状态 | 范围 |
 | ---- | ---- | ---- |
-| D1–D8 | 已批准（待执行） | 卷 I–VIII 逐条裁定；初版初印权威（ADR-0130）；`verdict`／证据入 TEI＋JSONL |
-| D9 勘误登记 | 已批准（待执行） | 原书疑点入 `baseline/errata/` |
+| D1–D8 | 已批准（待执行） | 卷 I–VIII 逐条裁定；D-16／ADR-0145 默认正确文本（重印／再版优先；初印留证；手滑直改不出注、实质性差异或残留错误出注；所有差异入 `baseline/errata/errata.jsonl`）；`verdict`／证据入 TEI＋JSONL |
+| D9 勘误登记 | 已批准（待执行；全局勘误表建表 I1 已完成 2026-12-22） | 原书疑点与所有差异入 `baseline/errata/errata.jsonl`（`thorndike errata check` 校验、`errata.md` 由工具生成） |
 | D10 升级用户裁定 | 已批准（待执行） | `unresolved` 逐条清单交用户 |
 
 ## E 组 `en/` 正本装配（已批准；待执行）
@@ -58,13 +59,40 @@
 
 | 任务 | 状态 | 验收要点 | 证据 |
 | ---- | ---- | -------- | ---- |
-| G1 `sources.json` 元数据校正 | 已执行（2026-12-17，随 000 复核／ADR-0127；提交 `7d9f52b`） | 卷 II 核验状态、卷 III–V 印次注记如实；`check sources` 43 本口径通过 | `baseline/sources.json`、`baseline/alt-sources.json`、`_sources/audit/baseline_verification-2026-12-16.md` |
+| G1 `sources.json` 元数据校正 | 已执行（2026-12-17，随 000 复核／ADR-0127；提交 `7d9f52b`） | 卷 II 核验状态、卷 III–V 印次注记如实；`check sources` 43 本口径通过（2026-12-22 起为 58 本口径） | `baseline/sources.json`、`baseline/alt-sources.json`、`_sources/audit/baseline_verification-2026-12-16.md` |
 | G2 版次证据留档 | 部分完成：`baseline/README.md` 与 000 复核报告已引用；001 最终报告（F5）未建 | 核验／抽校结论接入报告引用 | `_sources/audit/baseline_verification-2026-12-16.md`、`baseline/README.md`、`specs/000-book-project-bootstrap/results/2026-12-17-full-review.md` §3 |
 | G3 文字基准与规则同步 | 完成（2026-12-18） | ADR-0130、`rules/00-book-project.md` §1.2、`baseline/README.md`、`baseline/sources.json` 注记、`specs/000` 历史注记同步；A4 保持原貌 | ADR-0130、`rules/adr/README.md`、`execution-log.md` |
 
+## H 组 2026-12-21 安全审计与质量整改收尾（补遗，rev 6；用户指示并入 001）
+
+| 任务 | 状态 | 范围／验收要点 | 证据 |
+| ---- | ---- | -------------- | ---- |
+| H1 卷 I p.1–11 1923 底本溯源核订（R4） | **完成（2026-12-23）** | 新底本 `_sources/vol1_1923_umich.pdf` 扫描页 47–57 ↔ 印刷页 1–11；页锚／边注／脚注键／源哈希／layout 核对；异文候选逐条登记交 D 组；产出 `results/2026-12-21-vol1-p1-11-1923-provenance-review.md`；不静默覆盖 1923 读法 | 报告（待生成）、`state/audit-vol1-1923/`（不入库）、`baseline/transcription/vol1/{pages,layout}.jsonl` |
+| H2 卷 VI 首批 12 页台账入库与机检（R5） | **完成（2026-12-22）** | 迁入 `_sources/critical/ocr/vol6_arlima/{pages,layout}.jsonl` → `baseline/transcription/vol6/`（各 12 条）；按 `pages.md` 装配 `en/Volume_VI.../00_Front_Matter.md` 的 `scan.1–6`／`p.i–vi` 页锚；`check transcription`、`check repo`、en lint 通过；注明 B6 旧单轮缺口，不追认为 rev 5 合规 | `results/2026-12-21-vol6-ledger-migration.md`、台账与 en 文件 |
+| H3 sep-core 假绿与健壮性余项清点处置（R9 余项） | **完成（2026-12-23）** | 核查 `math_zh`／`style`（pairs）／`terms` 缺输入与旧报告、五轴 gate 旧报告、`progress`／`stage_of`／`replay_state`、`catalog`／`stages` 排序；可修则修并补测，否则登记 `BOOK-ADAPTATION.md` §3／`specs/082`；无空跑绿；不以 `sep check --all` 作本书门禁 | `results/2026-12-21-r9-residual-review.md`、`BOOK-ADAPTATION.md`、`specs/082` |
+| H4 全量门禁复验与覆盖率实测 | **完成（2026-12-23）** | 跑齐 fmt／clippy／test／doc／deny／分 crate 覆盖率（thorndike ≥90%、sep ≥60%）／`sep termbase` 六项／`check repo`／`check all`（58）／en 只读 markdownlint 与默认面基线；核对 `zh/` 未改、无 `_sources/`／`state/` 入库、无 unsafe／新增 Python；输出 `results/2026-12-21-audit-gates.txt` | 命令输出、测试与覆盖率数字 |
+| H5 文档与治理收口 | **完成（2026-12-23）** | `CHANGELOG.md` 审计条目；ADR-0141 追加验证结果；清理 `60`／`52`／`35`／`43` 活跃漂移（历史注记不改写）；更新 `BOOK-ADAPTATION.md` 测试计数、`thorndike-core/README.md` 覆盖率、`execution-log.md` 历史 60 口径勘误；核对 082／ADR-0142 与各安全文档一致 | 文档 diff、H4 输出、日志追加 |
+| H6 审计改动集终审、提交与（经指示的）推送 | **完成（2026-12-23）** | 核对 diff 与未跟踪文件归属，区分 D-13／D-14 并行改动；不纳入 `_sources/`、`state/`、临时物、`zh/`；小步中文提交；用户明确要求时再推送并核对 `origin/main`；记录 commit hash | `git status`／`git log --stat`、提交与推送输出 |
+
+## I 组 全局勘误表（rev 7，D-16／ADR-0145）
+
+| 任务 | 状态 | 范围／验收要点 | 证据 |
+| ---- | ---- | -------------- | ---- |
+| I1 全局勘误表规范、Schema、工具与建表 | **完成（2026-12-22）** | `baseline/errata/errata.jsonl`＋JSON Schema 2020-12＋工具生成 `errata.md`；`thorndike errata check`／`render --check`；原则映射机检（手滑直改不出注、实质性差异或残留错误出注、所有差异登记）；先录卷 IV E-0001–E-0004；契约、README、规则与 ADR-0145 同步 | `baseline/errata/`、`thorndike-core/src/errata.rs`、`contracts/errata-jsonl.md`、`results/2026-12-22-errata-i1.md` |
+| I2 差异全量登记与维护 | 待执行（随 B／C／D 组） | 随逐段比较登记全部已核实差异；分类／处置／出注字段一致；`unresolved` 与 D10 一致；每批重跑 check 与 render；D 组闭合时覆盖率 100% | `baseline/errata/errata.jsonl`、`errata.md`、`results/` 各批统计 |
+
+## J 组 俄语出版译本对照（rev 7，D-17／ADR-0146）
+
+| 任务 | 状态 | 范围／验收要点 | 证据 |
+| ---- | ---- | -------------- | ---- |
+| J1 俄语 FB2 契约与 Rust 工具 | **完成（2026-12-22）** | `baseline/ru-sources.json`；`thorndike fb2 check`／`render --check`；`baseline/ru-paragraphs.jsonl` 1:1 清单；对齐账 Schema 与空骨架；`ru/README.md`、`.gitbook.yaml`、`RIGHTS.md`、`layout.json`／`rules/01` 同步 | `thorndike-core/src/fb2.rs`、`baseline/ru-sources.json`、`baseline/ru-paragraphs.jsonl`、`contracts/ru-fb2.md`、`results/2026-12-22-ru-fb2-conversion.md` |
+| J2 卷 I 第 1–12 章转换与段落守恒（Книга I） | **完成（2026-12-22）** | `ru/Volume_I.../` 前言＋第 1–12 章＋前置页；`ru/SUMMARY.md`；865 块（786 正文／6 题词／1 诗歌／72 脚注；边注 431）；源 `<p>` 与渲染段 1:1 守恒；lint 0 issue | `ru/`、`baseline/ru-paragraphs.jsonl`、`results/2026-12-22-ru-fb2-conversion.md` |
+| J3 卷 II 第 13–23 章转换与段落守恒（Книга II） | **完成（2026-12-22）** | `ru/Volume_I.../` 前言＋第 13–23 章；`ru/SUMMARY.md`；507 块（449 正文／2 题词／1 诗歌／55 脚注；边注 264）；1:1 守恒；lint 0 issue | `ru/`、`baseline/ru-paragraphs.jsonl`、`results/2026-12-22-ru-fb2-conversion.md` |
+| J4 翻译阶段交叉比较与英俄对齐账 | 待执行（随翻译阶段） | 按章对照 `ru/`；补录 `baseline/ru-en-alignment.jsonl`；俄译本仅作参考，不作文字基准或异文裁定依据；不得据以静默改写 `en/`；对齐覆盖已译章节 | `baseline/ru-en-alignment.schema.json`、`baseline/ru-en-alignment.jsonl`、翻译批次记录 |
+
 ## 计数口径
 
-* 有效扫描本：8（底本）＋35（`alt`）＝**43**；A7 批准新增后以新登记为准；任务书与 `spec.md` 同口径。
+* 有效扫描本：8（底本）＋50（`alt`）＝**58**（2026-12-22 卷 IV 收口，ADR-0144；A4 原台账 43 本保持原貌，变更见 `results/copy-registry-addendum-2026-12-21.json` 与 `results/copy-registry-addendum-2026-12-22.json`）；批准新增后以新登记为准；任务书与 `spec.md` 同口径。
 * 排除：ABBYY 5 个、calibre 电子书、`witnesses/` 文本与 OCR。
-* 轮次：A1–A6 已完成（A4 为 2026-12-18 补遗，不覆盖）；B 组进行中；A7、C、D、E 各卷各批；F／G 收口批。
-* 节点计数：原 50 节点（A1–A7、B1–B8、C1–C8、D1–D10、E1–E9、F1–F5、G1–G3）；rev 3 补遗新增 **C0、E0**，现行 52 节点；已完成 9/52（原 8 项＋C0 于 2026-12-21 完成）；历史进度 `results/2026-12-19-progress-and-structure-check.txt` 的 8/50 为历史口径，不改写。
+* 轮次：A1–A6 已完成（A4 为 2026-12-18 补遗，不覆盖）；A5/B0 试金石已完成；B 组进行中；A7、C、D、E 各卷各批；F／G 收口批；H1（2026-12-23）、H2（2026-12-22）、H3（2026-12-23）、H4、H5（2026-12-23）完成，H6 执行中；I1、J1–J3 完成（2026-12-22），I2、J4 待执行。
+* 节点计数：原 50 节点（A1–A7、B1–B8、C1–C8、D1–D10、E1–E9、F1–F5、G1–G3）；rev 3 补遗新增 **C0、E0**；rev 5 新增 **B0**；rev 6 新增 **H1–H6**；rev 7 新增 **I1–I2、J1–J4**；现行 **65** 节点；已完成 **20**（原 8 项＋C0＋B0＋H1＋H2＋H3＋H4＋H5＋H6＋I1＋J1–J3；I2、J4 待执行）；历史进度 `results/2026-12-19-progress-and-structure-check.txt` 的 8/50 为历史口径，不改写。

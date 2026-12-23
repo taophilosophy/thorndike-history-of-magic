@@ -72,7 +72,16 @@ fn load_ledger(path: &Path) -> Result<Value, String> {
         return Ok(json!({"version": 1, "batches": {}}));
     }
     let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
-    serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))
+    let doc: Value = serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
+    if !doc.is_object() {
+        return Err(format!("{} 根须为 JSON 对象", path.display()));
+    }
+    if let Some(batches) = doc.get("batches")
+        && !batches.is_object()
+    {
+        return Err(format!("{} 的 batches 须为 JSON 对象", path.display()));
+    }
+    Ok(doc)
 }
 
 fn to_indent1<T: Serialize>(v: &T) -> String {
@@ -85,11 +94,8 @@ fn to_indent1<T: Serialize>(v: &T) -> String {
 
 fn save_ledger(path: &Path, d: &mut Value) -> Result<(), String> {
     d["updated_at"] = Value::String(crate::task::now_iso());
-    if let Some(parent) = path.parent() {
-        std::fs::create_dir_all(parent).map_err(|e| format!("{}: {e}", parent.display()))?;
-    }
     let text = format!("{}\n", to_indent1(d));
-    std::fs::write(path, text).map_err(|e| format!("{}: {e}", path.display()))
+    crate::atomic_file::write_atomic(path, text.as_bytes()).map_err(|e| format!("{}: {e}", path.display()))
 }
 
 fn batches_mut(d: &mut Value) -> &mut Map<String, Value> {

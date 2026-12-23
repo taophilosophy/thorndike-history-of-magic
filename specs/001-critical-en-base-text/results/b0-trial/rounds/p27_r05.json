@@ -1,0 +1,93 @@
+{
+  "volume": 6,
+  "copy_id": "vol6_arlima",
+  "scan_page": 27,
+  "printed_page": "3",
+  "round": 5,
+  "image_sha256": "e19ea9ae3085a15b144c84aa714e3b4b0a56f352c75176fb0b7f1d3f63d9c6ef",
+  "status": "ok",
+  "languages": ["en", "la"],
+  "scripts": ["Latn"],
+  "layout": {
+    "running_head": {"left": "", "center": "", "right": ""},
+    "page_number": "",
+    "page_number_position": "",
+    "columns": 1,
+    "margin_notes": [],
+    "footnote_columns": 2,
+    "notes": "章首页（CHAPTER XXXI 起始页），无页眉、无印刷页码（版面底部仅有 Google 数字化页脚，未见书页码）。页脚非原书元素：左端 “Digitized by Google”，右端 “Original from UNIVERSITY OF MICHIGAN”。脚注排作两栏：左栏 3 行接右栏 3 行，为同一条注文，lines 按左栏至右栏的栏序逐行录入。"
+  },
+  "blocks": [
+    {
+      "order": 1,
+      "kind": "heading",
+      "lang": "en",
+      "lines": ["CHAPTER XXXI"],
+      "text": "CHAPTER XXXI"
+    },
+    {
+      "order": 2,
+      "kind": "heading",
+      "lang": "en",
+      "lines": ["POST-COPERNICAN ASTRONOMY"],
+      "text": "POST-COPERNICAN ASTRONOMY"
+    },
+    {
+      "order": 3,
+      "kind": "quote",
+      "lang": "la",
+      "lines": [
+        "Copernicus . . . omnia in re astronomica invertit",
+        "—SCHRECKENFUCHS"
+      ],
+      "text": "Copernicus . . . omnia in re astronomica invertit\n—SCHRECKENFUCHS"
+    },
+    {
+      "order": 4,
+      "kind": "body",
+      "lang": "en",
+      "lines": [
+        "Erasmus Reinhold, whom we saw looking forward in 1542 to",
+        "the publication of De revolutionibus, as a result of the appear-",
+        "ance of that work composed new astronomical tables, which",
+        "were first printed at Tübingen in 1551. They were called Pru-",
+        "tenic Tables in honor of Albert, duke of Prussia and margrave of",
+        "Brandenburg, to whom they were dedicated.¹ In the preface",
+        "Reinhold states that observations, made for many years past",
+        "by leading astronomers, have shown that the old tables can no",
+        "longer be used as a basis for calculating the positions of the",
+        "heavenly bodies. We therefore, Reinhold continues, owe much",
+        "thanks to that great man, Nicolaus Copernicus, for having freely",
+        "communicated to the studious his observations, won by the",
+        "vigils of many years and by assiduous labor, and for having by",
+        "the publication of De revolutionibus restored the theory of move-",
+        "ments, which was in a state of almost total collapse. In geome-",
+        "try Copernicus was supreme, but in numerical reckoning he",
+        "sometimes made slips. Reinhold has compared the observations",
+        "of Copernicus with those of Ptolemy and others very accurately,",
+        "and, except for the bare observations and demonstrations, has",
+        "“taken nothing else” from Copernicus but has worked out the",
+        "canons anew and in some cases in a totally different way. Rein-",
+        "hold presently reiterates that that very learned man, Copernicus,",
+        "who was a second Atlas or Ptolemy, although he most eruditely",
+        "set forth demonstrations and the causes of movements on the"
+      ],
+      "text": "Erasmus Reinhold, whom we saw looking forward in 1542 to\nthe publication of De revolutionibus, as a result of the appear-\nance of that work composed new astronomical tables, which\nwere first printed at Tübingen in 1551. They were called Pru-\ntenic Tables in honor of Albert, duke of Prussia and margrave of\nBrandenburg, to whom they were dedicated.¹ In the preface\nReinhold states that observations, made for many years past\nby leading astronomers, have shown that the old tables can no\nlonger be used as a basis for calculating the positions of the\nheavenly bodies. We therefore, Reinhold continues, owe much\nthanks to that great man, Nicolaus Copernicus, for having freely\ncommunicated to the studious his observations, won by the\nvigils of many years and by assiduous labor, and for having by\nthe publication of De revolutionibus restored the theory of move-\nments, which was in a state of almost total collapse. In geome-\ntry Copernicus was supreme, but in numerical reckoning he\nsometimes made slips. Reinhold has compared the observations\nof Copernicus with those of Ptolemy and others very accurately,\nand, except for the bare observations and demonstrations, has\n“taken nothing else” from Copernicus but has worked out the\ncanons anew and in some cases in a totally different way. Rein-\nhold presently reiterates that that very learned man, Copernicus,\nwho was a second Atlas or Ptolemy, although he most eruditely\nset forth demonstrations and the causes of movements on the"
+    },
+    {
+      "order": 5,
+      "kind": "footnote",
+      "lang": "la",
+      "lines": [
+        "¹ Prutenicae Tabulae Coelestium mo-",
+        "tium autore Erasmo Reinholdo Sal-",
+        "veldensi, cum gratia et privilegio",
+        "Caesareae et Regiae Maiestatis, Tu-",
+        "bingae per Ulricum Morhardum anno",
+        "MDLI Copy used: BM 8560.cc.6.(1)."
+      ],
+      "text": "¹ Prutenicae Tabulae Coelestium mo-\ntium autore Erasmo Reinholdo Sal-\nveldensi, cum gratia et privilegio\nCaesareae et Regiae Maiestatis, Tu-\nbingae per Ulricum Morhardum anno\nMDLI Copy used: BM 8560.cc.6.(1)."
+    }
+  ],
+  "text": "CHAPTER XXXI\n\nPOST-COPERNICAN ASTRONOMY\n\nCopernicus . . . omnia in re astronomica invertit\n—SCHRECKENFUCHS\n\nErasmus Reinhold, whom we saw looking forward in 1542 to\nthe publication of De revolutionibus, as a result of the appear-\nance of that work composed new astronomical tables, which\nwere first printed at Tübingen in 1551. They were called Pru-\ntenic Tables in honor of Albert, duke of Prussia and margrave of\nBrandenburg, to whom they were dedicated.¹ In the preface\nReinhold states that observations, made for many years past\nby leading astronomers, have shown that the old tables can no\nlonger be used as a basis for calculating the positions of the\nheavenly bodies. We therefore, Reinhold continues, owe much\nthanks to that great man, Nicolaus Copernicus, for having freely\ncommunicated to the studious his observations, won by the\nvigils of many years and by assiduous labor, and for having by\nthe publication of De revolutionibus restored the theory of move-\nments, which was in a state of almost total collapse. In geome-\ntry Copernicus was supreme, but in numerical reckoning he\nsometimes made slips. Reinhold has compared the observations\nof Copernicus with those of Ptolemy and others very accurately,\nand, except for the bare observations and demonstrations, has\n“taken nothing else” from Copernicus but has worked out the\ncanons anew and in some cases in a totally different way. Rein-\nhold presently reiterates that that very learned man, Copernicus,\nwho was a second Atlas or Ptolemy, although he most eruditely\nset forth demonstrations and the causes of movements on the\n\n¹ Prutenicae Tabulae Coelestium mo-\ntium autore Erasmo Reinholdo Sal-\nveldensi, cum gratia et privilegio\nCaesareae et Regiae Maiestatis, Tu-\nbingae per Ulricum Morhardum anno\nMDLI Copy used: BM 8560.cc.6.(1)."
+}

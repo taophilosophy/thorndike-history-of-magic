@@ -20,6 +20,20 @@ static COMMENT_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?s)<!--.*?--
 static FILENAME_RE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?s)^[A-Za-z0-9][A-Za-z0-9._-]*\.[A-Za-z0-9._-]+$").unwrap());
 
+/// slug 白名单：ASCII 字母数字、`-`、`_`，非空且不以 `-` 开头（防路径穿越）。
+pub(super) fn validate_slug(slug: &str) -> Result<(), String> {
+    if slug.is_empty() {
+        return Err("slug 为空".to_string());
+    }
+    if slug.starts_with('-') {
+        return Err(format!("slug 不得以 `-` 开头: {slug:?}"));
+    }
+    if !slug.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_') {
+        return Err(format!("slug 含非法字符: {slug:?}"));
+    }
+    Ok(())
+}
+
 fn read_file(path: &Path) -> Option<String> {
     let bytes = fs::read(path).ok()?;
     Some(String::from_utf8_lossy(&bytes).to_string())
@@ -464,8 +478,11 @@ pub fn fetch_catalog_live(root: &Path, snapshot_only: bool) -> Envelope {
     let ts = crate::checks::en_source::utc_now_iso().replace([':', '-'], "");
     let rel = format!("html/_catalog/{ts}-contents.html");
     let raw_path = root.join(&rel);
-    if let Some(parent) = raw_path.parent() {
-        let _ = fs::create_dir_all(parent);
+    if let Some(parent) = raw_path.parent()
+        && let Err(err) = fs::create_dir_all(parent)
+    {
+        return Envelope::new("fetch.catalog", 3)
+            .with_errors(vec![Diagnostic::error("E_WRITE", format!("创建目录失败: {err}"))]);
     }
     let (status, data) = match crate::http::get(
         root,
@@ -484,6 +501,12 @@ pub fn fetch_catalog_live(root: &Path, snapshot_only: bool) -> Envelope {
             format!("contents.html HTTP {status}"),
         )]);
     }
+    if data.is_empty() {
+        return Envelope::new("fetch.catalog", 3).with_errors(vec![Diagnostic::error(
+            "E_FETCH",
+            "contents.html 响应体为空，拒绝覆盖基线",
+        )]);
+    }
     let fetched_at = crate::checks::en_source::utc_now_iso();
     let text = String::from_utf8_lossy(&data).to_string();
     let full = parser::parse_catalog_full(&text);
@@ -492,6 +515,24 @@ pub fn fetch_catalog_live(root: &Path, snapshot_only: bool) -> Envelope {
         .and_then(|x| x.as_array())
         .cloned()
         .unwrap_or_default();
+    if items.is_empty() {
+        return Envelope::new("fetch.catalog", 3).with_errors(vec![Diagnostic::error(
+            "E_FETCH",
+            "contents.html 解析结果为空，拒绝覆盖基线",
+        )]);
+    }
+    for item in &items {
+        let Some(slug) = item.get("slug").and_then(|s| s.as_str()) else {
+            return Envelope::new("fetch.catalog", 3)
+                .with_errors(vec![Diagnostic::error("E_DATA", "目录条目缺少 slug，拒绝覆盖基线")]);
+        };
+        if let Err(reason) = validate_slug(slug) {
+            return Envelope::new("fetch.catalog", 3).with_errors(vec![Diagnostic::error(
+                "E_DATA",
+                format!("目录含非法 slug {slug:?}: {reason}"),
+            )]);
+        }
+    }
     items.sort_by_key(|it| it.get("slug").and_then(|s| s.as_str()).unwrap_or("").to_string());
     let bpath = root.join("baseline").join("catalog.json");
     if !snapshot_only {
@@ -527,8 +568,19 @@ pub fn fetch_catalog_live(root: &Path, snapshot_only: bool) -> Envelope {
         "alias_rows": alias_rows,
         "cluster_mothers": mothers,
     });
-    if let Ok(t) = serde_json::to_string_pretty(&catalog) {
-        let _ = fs::write(&bpath, t);
+    match serde_json::to_string_pretty(&catalog) {
+        Ok(t) => {
+            if let Err(err) = crate::atomic_file::write_atomic(&bpath, t.as_bytes()) {
+                return Envelope::new("fetch.catalog", 3).with_errors(vec![Diagnostic::error(
+                    "E_WRITE",
+                    format!("写入 baseline/catalog.json 失败: {err}"),
+                )]);
+            }
+        }
+        Err(err) => {
+            return Envelope::new("fetch.catalog", 3)
+                .with_errors(vec![Diagnostic::error("E_JSON", format!("序列化目录失败: {err}"))]);
+        }
     }
     // 与上一份快照 diff
     let mut diff = json!({"added": [], "removed": [], "renamed": [], "alias_changed": []});
@@ -772,7 +824,10 @@ pub(super) fn select_slugs(
     resume: bool,
 ) -> Result<(Vec<String>, usize), String> {
     let mut slugs: Vec<String> = match only {
-        Some(slug) => vec![slug.to_string()],
+        Some(slug) => {
+            validate_slug(slug).map_err(|e| format!("非法 slug: {e}"))?;
+            vec![slug.to_string()]
+        }
         None => {
             let Some(cat) = load_json(&root.join("baseline").join("catalog.json")) else {
                 return Err("baseline/catalog.json 不可读".to_string());
@@ -785,6 +840,9 @@ pub(super) fn select_slugs(
                 .filter(|it| it.get("alias_of").is_none_or(|a| a.is_null()))
                 .filter_map(|it| it.get("slug").and_then(|s| s.as_str()).map(|s| s.to_string()))
                 .collect();
+            for slug in &v {
+                validate_slug(slug).map_err(|e| format!("catalog 含非法 slug: {e}"))?;
+            }
             v.sort();
             v
         }

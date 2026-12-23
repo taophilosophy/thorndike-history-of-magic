@@ -161,7 +161,7 @@
 | [0127](0127-规则再基线与本书适配.md) | 规则再基线与本书适配（首轮 HEAD `86517e6`；二次再基线见 [0128](0128-二次再基线与CI真实化.md)） | accepted |
 | [0128](0128-二次再基线与CI真实化.md) | 二次再基线至 `a1c9a40ac`；CI YAML／coverage／termbase 真实化；构建支持 action 白名单与 markdownlint 债务基线 | accepted |
 | [0129](0129-TBX-profile与空库纪律.md) | TBX profile 与空库纪律（本书 `tbx-profile.md`；命名空间感知解析；空库 `entries=0`；渲染原子写与确定性） | accepted |
-| [0130](0130-文字基准统一为初版初印.md) | 八卷文字基准统一为初版初印（I–II 1923、III–IV 1934、V–VI 1941、VII–VIII 1958；1929 订正二印降为对校本；扫描底本与文字基准分离） | accepted |
+| [0130](0130-文字基准统一为初版初印.md) | 八卷文字基准统一为初版初印（I–II 1923、III–IV 1934、V–VI 1941、VII–VIII 1958；1929 订正二印降为对校本；扫描底本与文字基准分离）；文字基准部分经 **[0145](0145-全局勘误表与默认正确文本原则修订.md)** 修订（重印／再版为默认正确文本） | accepted |
 | [0131](0131-三次再基线与规则体系修订.md) | 三次再基线至 SEP-CN `46d855e93`；ADR 编号分界；宪法 v1.1.0；rules/README 与 00 §8–§9 补强；适配注；AGENTS／README 现状同步；CI 基线复测；001 文本同步（不执行） | accepted |
 | [0132](0132-六轴工具复用与规格索引.md) | 六轴工具路线改为移植 SEP-CN Rust 实现；`specs/060` 同步上游 T1 修订；新增 `specs/README.md` 与规格编号规则；引入 `.specify` 中文模板 | accepted |
 | [0133](0133-CI治理增强与标准联网复核.md) | 增补 CI 工作流（CodeQL／Scorecard／links／format）与治理文档（GOVERNANCE／CODE_OF_CONDUCT／CHANGELOG 等）；标准登记“待核”项联网复核 | accepted |
@@ -169,6 +169,15 @@
 | [0135](0135-术语人名库快照与termbase引擎复刻.md) | 术语／人名库整本快照（`sep-cn` 剖面保留；10,030／4,935 条）、termbase 引擎与流程复刻、指纹口径（承 SEP-CN ADR-0129）、两登记册引号豁免、I 组后续另计 | accepted |
 | [0136](0136-流程规格复刻与技能迁移及CI门禁适配.md) | 7 份 SEP-CN 流程规格核心文本按原号复刻（适配注）；11 技能迁 `.specify/skills/`；CI termbase 六项与覆盖率分 crate 口径 | accepted |
 | [0137](0137-001参照标准补登与标准表同步.md) | 补登 001 参照标准 C93–C100（待核项如实标注）；README 标准表以 `standards-table --write` 同步（98 条）；修 V5 残项（C54 增前身号） | accepted |
+| [0138](0138-底本升级为初版初印高清扫描.md) | 1219 批次筛查后底本升级：卷 I/II/III/V/VII/VIII 换为初版初印高清扫描；原 6 底本降为对校；新增 11 对校本；有效扫描本由 43 扩增，经 ADR-0139／0140 复核最终 8＋49＝57（中间口径 60 仅见历史记录） | accepted |
+| [0139](0139-历史对校本筛查与全量保留.md) | 历史对校本 41 本逐页图 OCR 核验并更正印次；仅删缺陷本 `vol1_1923_duxiu.pdf`，其余 40 本全量保留作比较；总数 8＋49＝57（经 ADR-0140 更正）；卷 IV 初印缺口 | accepted |
+| [0140](0140-底本完整性复核与卷I-II底本更正.md) | 卷 I/II 原选 DLI 底本缺页；改以 UMich 28631（I）与 DLI 2015.201717（II）为底本；删除缺陷底本；总数 8＋49＝57 | accepted |
+| [0141](0141-全仓安全审计整改与sep-core本地安全补丁.md) | 全仓安全审计整改（R1–R10）：文档/CI/依赖口径收口；thorndike-core 路径与原子写加固；sep-core 回移 SEP-CN `bff50fc1d` 并加本地安全补丁（http/https-only、fetch fail-closed、atomic_file、clean/journal/termbase 锁与写错误、假绿/panic 修复）；供应链残余风险与发布 SBOM 缺口登记 | accepted |
+| [0142](0142-质量债专项Markdown与sep-core重复逻辑.md) | 质量债专项立项（R11）：Markdown 44,063/120 表格式债与 `sep-core` 重复逻辑/SEP-CN 路径假设迁 `specs/082` 独立治理；禁止机械改写 `en/`／`zh/` | accepted |
+| [0143](0143-001多轮独立直读与多语种结构存储.md) | 001 rev 5（D-14）：每页结构分析先行（ALTO 4.4）、每页 ≥3 轮独立上下文直读＋自动加轮、BCP 47／ISO 15924 多语种标注、TEI P5＋ALTO 4.4＋JSONL 标准存储；新增 B0 工具链（`rounds check/compare/alto`）与试金石；标准 C101–C105 补登（承 001 rev 5 标准注） | accepted |
+| [0144](0144-卷IV底本升级为1934初版初印对开扫描.md) | 卷 IV 底本升级为 1934 初版初印对开扫描 `_sources/vol4_1934_spread.pdf`（393 对开＝786 页图，缺首叶半书名页）；1960 第三印降为对校；有效扫描本 8＋50＝58；四条初印／三印差异入勘误表 E-0001–E-0004 | accepted |
+| [0145](0145-全局勘误表与默认正确文本原则修订.md) | D-16：建立全局勘误表（`baseline/errata/errata.jsonl`＋JSON Schema＋生成 `errata.md`＋`thorndike errata`）；修订 ADR-0130 文字基准部分：以重印／再版为默认正确文本，手滑类直改不出注，仅实质性差异或残留错误出注；所有差异均登记；新增 001 I 组 | accepted |
+| [0146](0146-俄语出版译本对照ru结构与段落清单.md) | D-17：俄语出版译本（Ламанова 译，Клуб Касталия 2018）转换为 `ru/` GitBook 结构（镜像卷 I 与章文件命名，独立 `ru/SUMMARY.md`）；`baseline/ru-sources.json` 登记源哈希；`thorndike fb2 check/render` 与 `baseline/ru-paragraphs.jsonl` 1:1 守恒；英俄对齐账 Schema；新增 001 J 组；`RIGHTS.md` 权利说明 | accepted |
 
 ## 编号分界与上游 ADR 处置（ADR-0131，2026-12-19）
 

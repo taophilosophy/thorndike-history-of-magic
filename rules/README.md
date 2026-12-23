@@ -159,7 +159,12 @@
 | 学术编辑 | MLA Guidelines for Editors of Scholarly Editions | 未核（2026-12-20 官方页未达；学术规范参考，非 ISO/GB） | specs/001-critical-en-base-text/spec.md |
 | 数字出版审校 | CY/T 158-2017 | 待核（2026-12-20 全国标准信息平台检索未得；001 任务书列为参照） | specs/001-critical-en-base-text/spec.md |
 | 古籍整理 | CY/T 124-2015 | 待核（2026-12-20 全国标准信息平台检索未得；001 任务书列为参照） | specs/001-critical-en-base-text/spec.md |
-| 语言与文字代码 | ISO 639 系列 | 待核（2026-12-20 ISO 官方页不可达 403；各分册状态待复检） | specs/001-critical-en-base-text/spec.md |
+| 语言与文字代码 | ISO 639:2023（含 ISO 639-3 代码） | 现行（2023-11 发布，60.60；ISO 639-1:2002／639-2:1998／639-3:2007／639-4:2010／639-5:2008 均已撤销） | specs/001-critical-en-base-text/spec.md |
+| 版面结构与转写 | ALTO XML 4.4 | 现行（4.4，2023-04-07 发布；新增 Page LANG／OTHERLANGS／ROTATION；4.3 起 BASEDIRECTION 与 ReadingOrder） | specs/001-critical-en-base-text/spec.md |
+| 语言与文字代码 | BCP 47（RFC 5646／RFC 4647） | 现行（RFC 5646，2009-09；RFC 4647，2006-09；BCP 47 现行） | specs/001-critical-en-base-text/spec.md |
+| 多文字处理 | Unicode UAX #29（Unicode 18.0.0） | 现行（Unicode 18.0.0，Revision 49，2026-09-01） | specs/001-critical-en-base-text/spec.md |
+| 多文字处理 | Unicode UAX #9（Unicode 18.0.0） | 现行（Unicode 18.0.0，Revision 52，2026-09-01） | specs/001-critical-en-base-text/spec.md |
+| 机器可读存储 | ISO/IEC 21778:2017 | 现行（Edition 1，2017-11；2023-03-06 系统性复审确认 90.93） | specs/001-critical-en-base-text/spec.md |
 <!-- standards:end -->
 
 **偏离登记**（单一事实源 `rules/standards.json` 的 `deviations`）：①引号与西文/数字间保留半角空格（偏离 CY/T 154-2017 8.2）；②着重号以加粗替代、中文不用斜体；③参考文献骨架、数学定界符与单位照录（豁免 GB/T 7714、GB 3100、GB/T 15834 连接号）；④三审前两审与初译同人的偏离已撤销（ADR-0093：译者≠初审≠复审≠终审，无补偿）；⑤2026-11-25 之前的 journal 与 steps 历史已按用户授权清空（ADR-0082／0084 D4=B，此后恢复只追加）；⑥全项目双审豁免（ADR-0103，2026-12-01）：四审 actor 分离与双评强制取消，单审须记录方法与局限，偏离 ISO 17100 5.3.3／GB/T 19363.1／ISO 5060 §4。

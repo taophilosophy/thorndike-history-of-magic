@@ -1,0 +1,1113 @@
+//! `rounds`：逐页多轮独立直读记录的校验、比较与 ALTO 4.4 结构导出（001-B0）。
+//!
+//! 约定见 `specs/001-critical-en-base-text/contracts/rounds-jsonl.md` 与任务书 R-16–R-19：
+//! * 每轮一个 JSON（UTF-8），字段含卷次、副本、扫描页、印刷页、轮次、状态、语言／文字标签、
+//!   版式结构、blocks 与整页文本；
+//! * 每页至少 3 个独立 `ok` 轮次；任两轮差异、`[unclear]`／`[?]`、结构不一致、语言／文字歧义时
+//!   须追加轮次；`rounds compare` 生成确定性 `rounds-compare.jsonl`；
+//! * `rounds alto` 由单轮结构记录生成 ALTO XML 4.4（`ns-v4`）。
+//!
+//! 工具只读记录、只做机械校验、比较与格式导出，不承担辨字（001 R-02／R-03）。
+
+use std::collections::{BTreeMap, BTreeSet, HashSet};
+use std::fs;
+use std::io::Write;
+use std::path::{Path, PathBuf};
+
+use clap::Subcommand;
+use serde_json::{Map, Value, json};
+use unicode_normalization::UnicodeNormalization;
+
+use crate::outcome::{AppError, Outcome};
+use crate::util::rel;
+
+/// 每页至少独立 `ok` 轮次数。
+pub const MIN_ROUNDS: usize = 3;
+/// 轮次状态合法值。
+pub const STATUSES: &[&str] = &["ok", "unclear", "missing", "blank", "unreadable"];
+/// block 类型合法值。
+pub const KINDS: &[&str] = &[
+    "heading", "body", "quote", "list", "footnote", "margin", "table", "caption",
+];
+/// 差异分类合法值。
+pub const DIFF_KINDS: &[&str] = &[
+    "layout",
+    "wording",
+    "punctuation",
+    "numeral",
+    "name",
+    "footnote",
+    "table",
+    "structure",
+    "script",
+    "language",
+    "transliteration",
+    "scan_artifact",
+];
+
+/// `thorndike rounds` 子命令。
+#[derive(Debug, Clone, PartialEq, Eq, Subcommand)]
+pub enum RoundsWhat {
+    /// 校验一轮或多轮记录（字段、标签、block／text 一致性）
+    Check {
+        /// 轮次 JSON 文件或目录（目录递归收集 `*.json`）
+        #[arg(required = true)]
+        paths: Vec<PathBuf>,
+    },
+    /// 按页比较各轮记录并输出确定性 JSONL
+    Compare {
+        /// 轮次 JSON 文件或目录（目录递归收集 `*.json`）
+        #[arg(required = true)]
+        paths: Vec<PathBuf>,
+        /// 输出 JSONL 路径（相对 `--root` 或绝对路径）
+        #[arg(long)]
+        out: PathBuf,
+    },
+    /// 由单轮记录导出 ALTO XML 4.4
+    Alto {
+        /// 轮次 JSON 文件
+        file: PathBuf,
+        /// 输出 ALTO XML 路径
+        #[arg(long)]
+        out: PathBuf,
+    },
+}
+
+/// 一条轮次记录（解析后的最小字段集）。
+#[derive(Debug, Clone)]
+struct Round {
+    path: String,
+    volume: u64,
+    copy_id: String,
+    scan_page: u64,
+    printed_page: String,
+    round: u64,
+    status: String,
+    languages: Vec<String>,
+    scripts: Vec<String>,
+    layout: Value,
+    blocks: Vec<Value>,
+    text: String,
+    #[allow(dead_code)]
+    image_sha256: String,
+}
+
+impl Round {
+    fn key(&self) -> (String, u64) {
+        (self.copy_id.clone(), self.scan_page)
+    }
+}
+
+/// 按子命令分派。
+pub fn run(what: &RoundsWhat, root: &Path) -> Result<Outcome, AppError> {
+    match what {
+        RoundsWhat::Check { paths } => check_cmd(paths, root),
+        RoundsWhat::Compare { paths, out } => compare_cmd(paths, &resolve(root, out), root),
+        RoundsWhat::Alto { file, out } => alto_cmd(&resolve(root, file), &resolve(root, out), root),
+    }
+}
+
+fn resolve(root: &Path, path: &Path) -> PathBuf {
+    if path.is_absolute() {
+        path.to_path_buf()
+    } else {
+        root.join(path)
+    }
+}
+
+fn collect_json(paths: &[PathBuf], root: &Path) -> Result<Vec<PathBuf>, AppError> {
+    let mut out = Vec::new();
+    for raw in paths {
+        let path = resolve(root, raw);
+        let meta =
+            fs::metadata(&path).map_err(|_| AppError::Missing(format!("轮次路径不存在: {}", rel(root, &path))))?;
+        if meta.is_dir() {
+            collect_dir(&path, &mut out)?;
+        } else {
+            out.push(path);
+        }
+    }
+    out.sort();
+    out.dedup();
+    Ok(out)
+}
+
+fn collect_dir(dir: &Path, out: &mut Vec<PathBuf>) -> Result<(), AppError> {
+    let mut entries: Vec<PathBuf> = fs::read_dir(dir)
+        .map_err(|err| AppError::Data(format!("读取目录失败 {}: {err}", dir.display())))?
+        .filter_map(Result::ok)
+        .map(|entry| entry.path())
+        .collect();
+    entries.sort();
+    for path in entries {
+        if path.is_dir() {
+            collect_dir(&path, out)?;
+        } else if path.extension().and_then(|ext| ext.to_str()) == Some("json") {
+            out.push(path);
+        }
+    }
+    Ok(())
+}
+
+fn parse_round(path: &Path, root: &Path, outcome: &mut Outcome) -> Option<Round> {
+    let text = match fs::read_to_string(path) {
+        Ok(text) => text,
+        Err(err) => {
+            outcome.err("E_ROUNDS_READ", format!("{}: 读取失败: {err}", rel(root, path)));
+            return None;
+        }
+    };
+    let value: Value = match serde_json::from_str(&text) {
+        Ok(value) => value,
+        Err(err) => {
+            outcome.err("E_ROUNDS_JSON", format!("{}: 非法 JSON: {err}", rel(root, path)));
+            return None;
+        }
+    };
+    let relpath = rel(root, path);
+    let mut round = validate_round(&value, &relpath, outcome)?;
+    round.path = relpath;
+    Some(round)
+}
+
+fn validate_round(value: &Value, relpath: &str, outcome: &mut Outcome) -> Option<Round> {
+    let before = outcome.errors.len();
+    let obj = match value.as_object() {
+        Some(obj) => obj,
+        None => {
+            outcome.err("E_ROUNDS_OBJECT", format!("{relpath}: 顶层应为 JSON 对象"));
+            return None;
+        }
+    };
+    let volume = req_u64(obj, "volume", relpath, outcome);
+    let scan_page = req_u64(obj, "scan_page", relpath, outcome);
+    let round = req_u64(obj, "round", relpath, outcome);
+    let copy_id = req_str(obj, "copy_id", relpath, outcome);
+    let printed_page = req_str(obj, "printed_page", relpath, outcome);
+    let status = req_str(obj, "status", relpath, outcome);
+    let text = if status == "ok" {
+        req_str(obj, "text", relpath, outcome)
+    } else {
+        obj.get("text").and_then(Value::as_str).unwrap_or("").trim().to_string()
+    };
+    if let Some(volume) = volume
+        && !(1..=8).contains(&volume)
+    {
+        outcome.err("E_ROUNDS_VOLUME", format!("{relpath}: volume 应在 1–8，实际 {volume}"));
+    }
+    if volume == Some(0) || scan_page == Some(0) || round == Some(0) {
+        outcome.err(
+            "E_ROUNDS_RANGE",
+            format!("{relpath}: volume／scan_page／round 须为正整数"),
+        );
+    }
+    if !status.is_empty() && !STATUSES.contains(&status.as_str()) {
+        outcome.err(
+            "E_ROUNDS_STATUS",
+            format!("{relpath}: 未知 status {status}（允许 {}）", STATUSES.join("／")),
+        );
+    }
+    let languages = str_array(obj, "languages", relpath, outcome);
+    let scripts = str_array(obj, "scripts", relpath, outcome);
+    for lang in &languages {
+        if !is_language_tag(lang) {
+            outcome.err("E_ROUNDS_LANG", format!("{relpath}: 非法 BCP 47 语言标签 {lang}"));
+        }
+    }
+    for script in &scripts {
+        if !is_script_code(script) {
+            outcome.err(
+                "E_ROUNDS_SCRIPT",
+                format!("{relpath}: 非法 ISO 15924 文字代码 {script}"),
+            );
+        }
+    }
+    let layout = obj.get("layout").cloned().unwrap_or(Value::Null);
+    if !layout.is_object() {
+        outcome.err("E_ROUNDS_LAYOUT", format!("{relpath}: 缺 layout 对象"));
+    }
+    let blocks = obj.get("blocks").and_then(Value::as_array).cloned().unwrap_or_default();
+    if !obj.get("blocks").is_some_and(Value::is_array) {
+        outcome.err("E_ROUNDS_BLOCKS", format!("{relpath}: 缺 blocks 数组"));
+    }
+    if status.as_str() == "ok" {
+        validate_ok_content(&blocks, &text, &layout, relpath, outcome);
+    }
+    if outcome.errors.len() > before {
+        return None;
+    }
+    Some(Round {
+        path: relpath.to_string(),
+        volume: volume.unwrap_or(0),
+        copy_id,
+        scan_page: scan_page.unwrap_or(0),
+        printed_page,
+        round: round.unwrap_or(0),
+        status,
+        languages,
+        scripts,
+        layout,
+        blocks,
+        text,
+        image_sha256: obj
+            .get("image_sha256")
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .to_string(),
+    })
+}
+
+fn validate_ok_content(blocks: &[Value], text: &str, layout: &Value, relpath: &str, outcome: &mut Outcome) {
+    if blocks.is_empty() {
+        outcome.err("E_ROUNDS_EMPTY", format!("{relpath}: status=ok 但 blocks 为空"));
+        return;
+    }
+    let layout_obj = layout.as_object();
+    if let Some(obj) = layout_obj {
+        let head = obj.get("running_head");
+        let valid_head = head.is_none_or(|h| {
+            h.as_object().is_some_and(|o| {
+                ["left", "center", "right"]
+                    .iter()
+                    .all(|k| o.get(*k).is_some_and(Value::is_string))
+            })
+        });
+        if !valid_head {
+            outcome.err(
+                "E_ROUNDS_HEAD",
+                format!("{relpath}: layout.running_head 须为 left/center/right 字符串对象"),
+            );
+        }
+        if !obj
+            .get("columns")
+            .is_some_and(|c| c.as_u64().is_some_and(|n| (1..=2).contains(&n)))
+        {
+            outcome.err("E_ROUNDS_COLUMNS", format!("{relpath}: layout.columns 应为 1 或 2"));
+        }
+        if !obj
+            .get("footnote_columns")
+            .is_some_and(|c| c.as_u64().is_some_and(|n| n <= 2))
+        {
+            outcome.err("E_ROUNDS_FNCOL", format!("{relpath}: layout.footnote_columns 应为 0–2"));
+        }
+    }
+    let mut parts: Vec<String> = Vec::new();
+    let mut last_order = 0u64;
+    for (idx, block) in blocks.iter().enumerate() {
+        let Some(block_obj) = block.as_object() else {
+            outcome.err("E_ROUNDS_BLOCK", format!("{relpath}: blocks[{idx}] 应为对象"));
+            continue;
+        };
+        let order = block_obj.get("order").and_then(Value::as_u64).unwrap_or(0);
+        if order == 0 || order < last_order {
+            outcome.err(
+                "E_ROUNDS_ORDER",
+                format!("{relpath}: blocks[{idx}] order 须正且按阅读顺序递增"),
+            );
+        }
+        last_order = order;
+        let kind = block_obj.get("kind").and_then(Value::as_str).unwrap_or("");
+        if !KINDS.contains(&kind) {
+            outcome.err("E_ROUNDS_KIND", format!("{relpath}: blocks[{idx}] 未知 kind {kind:?}"));
+        }
+        let block_lang = block_obj
+            .get("lang")
+            .and_then(Value::as_str)
+            .map(str::trim)
+            .filter(|s| !s.is_empty());
+        if block_lang.is_none() || !is_language_tag(block_lang.unwrap_or("")) {
+            outcome.err(
+                "E_ROUNDS_LANG",
+                format!("{relpath}: blocks[{idx}] 缺合法 lang（BCP 47）"),
+            );
+        }
+        let lines: Vec<String> = block_obj
+            .get("lines")
+            .and_then(Value::as_array)
+            .map(|arr| arr.iter().map(|line| line.as_str().unwrap_or("").to_string()).collect())
+            .unwrap_or_default();
+        if lines.is_empty() {
+            outcome.err("E_ROUNDS_LINES", format!("{relpath}: blocks[{idx}] lines 为空"));
+        }
+        let joined = lines.join("\n");
+        let btext = block_obj.get("text").and_then(Value::as_str).unwrap_or("");
+        if joined != btext {
+            outcome.err(
+                "E_ROUNDS_BLOCK_TEXT",
+                format!("{relpath}: blocks[{idx}] text 与 lines 拼接不一致"),
+            );
+        }
+        parts.push(btext.to_string());
+    }
+    let expected = parts.join("\n\n");
+    if expected != text {
+        outcome.err(
+            "E_ROUNDS_PAGE_TEXT",
+            format!("{relpath}: 整页 text 与 blocks 拼接不一致"),
+        );
+    }
+}
+
+fn req_u64(obj: &Map<String, Value>, key: &str, relpath: &str, outcome: &mut Outcome) -> Option<u64> {
+    match obj.get(key).and_then(Value::as_u64) {
+        Some(value) => Some(value),
+        None => {
+            outcome.err("E_ROUNDS_FIELD", format!("{relpath}: 缺非负整数字段 {key}"));
+            None
+        }
+    }
+}
+
+fn req_str(obj: &Map<String, Value>, key: &str, relpath: &str, outcome: &mut Outcome) -> String {
+    match obj.get(key).and_then(Value::as_str) {
+        Some(value) if !value.trim().is_empty() => value.trim().to_string(),
+        _ => {
+            outcome.err("E_ROUNDS_FIELD", format!("{relpath}: 缺非空字符串字段 {key}"));
+            String::new()
+        }
+    }
+}
+
+fn str_array(obj: &Map<String, Value>, key: &str, relpath: &str, outcome: &mut Outcome) -> Vec<String> {
+    match obj.get(key).and_then(Value::as_array) {
+        Some(arr) => arr.iter().map(|item| item.as_str().unwrap_or("").to_string()).collect(),
+        None => {
+            outcome.err("E_ROUNDS_FIELD", format!("{relpath}: 缺字符串数组字段 {key}"));
+            Vec::new()
+        }
+    }
+}
+
+/// 校验 BCP 47 语言标签的简化形状：主语言子标签 2–3 小写字母，可选 4 字母文字子标签。
+pub fn is_language_tag(tag: &str) -> bool {
+    let mut parts = tag.split('-');
+    let Some(primary) = parts.next() else {
+        return false;
+    };
+    if !(2..=3).contains(&primary.len()) || !primary.chars().all(|c| c.is_ascii_lowercase()) {
+        return false;
+    }
+    let mut rest: Vec<&str> = parts.collect();
+    if rest.is_empty() {
+        return true;
+    }
+    if let Some(script) = rest.first()
+        && is_script_code(script)
+    {
+        rest.remove(0);
+    }
+    rest.iter()
+        .all(|sub| !sub.is_empty() && sub.len() <= 8 && sub.chars().all(|c| c.is_ascii_alphanumeric()))
+}
+
+/// 校验 ISO 15924 文字代码形状：四位字母，首字母大写、余下小写。
+pub fn is_script_code(code: &str) -> bool {
+    let bytes = code.as_bytes();
+    bytes.len() == 4 && bytes[0].is_ascii_uppercase() && bytes[1..].iter().all(u8::is_ascii_lowercase)
+}
+
+fn check_cmd(paths: &[PathBuf], root: &Path) -> Result<Outcome, AppError> {
+    let files = collect_json(paths, root)?;
+    if files.is_empty() {
+        return Err(AppError::Missing("未找到轮次 JSON 文件".to_string()));
+    }
+    let mut outcome = Outcome::new(json!({}));
+    let mut rounds = Vec::new();
+    for file in &files {
+        if let Some(round) = parse_round(file, root, &mut outcome) {
+            rounds.push(round);
+        }
+    }
+    let mut seen = HashSet::new();
+    let mut statuses: BTreeMap<String, usize> = BTreeMap::new();
+    for round in &rounds {
+        let key = (round.copy_id.clone(), round.scan_page, round.round);
+        if !seen.insert(key.clone()) {
+            outcome.err(
+                "E_ROUNDS_DUP",
+                format!("{}: 重复轮次 {} 扫描页 {} r{}", round.path, key.0, key.1, key.2),
+            );
+        }
+        *statuses.entry(round.status.clone()).or_default() += 1;
+    }
+    outcome.data = json!({
+        "files": files.len(),
+        "valid": rounds.len(),
+        "statuses": statuses,
+    });
+    Ok(outcome)
+}
+
+/// 分隔符级差异（字素与空白不敏感以外的原始字符比较）。
+#[derive(Debug, Default, PartialEq, Eq)]
+struct TextDiff {
+    wording: usize,
+    punctuation: usize,
+    whitespace: usize,
+    total: usize,
+}
+
+fn normalize_compare(text: &str) -> String {
+    text.nfc().collect::<String>()
+}
+
+fn is_punct(c: char) -> bool {
+    c.is_ascii_punctuation() || "“”‘’—–…·".contains(c)
+}
+
+fn text_diff(left: &str, right: &str) -> TextDiff {
+    let a = normalize_compare(left);
+    let b = normalize_compare(right);
+    let mut diff = TextDiff::default();
+    if a == b {
+        return diff;
+    }
+    if a.chars().filter(|c| !c.is_whitespace()).collect::<String>()
+        == b.chars().filter(|c| !c.is_whitespace()).collect::<String>()
+    {
+        diff.whitespace = 1;
+        diff.total = 1;
+        return diff;
+    }
+    let lines_a: Vec<&str> = a.lines().collect();
+    let lines_b: Vec<&str> = b.lines().collect();
+    let common = lines_a.len().min(lines_b.len());
+    for idx in 0..common {
+        let la = lines_a[idx];
+        let lb = lines_b[idx];
+        if la == lb {
+            continue;
+        }
+        let ca: Vec<char> = la.chars().collect();
+        let cb: Vec<char> = lb.chars().collect();
+        let mut prefix = 0usize;
+        while prefix < ca.len() && prefix < cb.len() && ca[prefix] == cb[prefix] {
+            prefix += 1;
+        }
+        let mut suffix = 0usize;
+        while suffix < ca.len().saturating_sub(prefix)
+            && suffix < cb.len().saturating_sub(prefix)
+            && ca[ca.len() - 1 - suffix] == cb[cb.len() - 1 - suffix]
+        {
+            suffix += 1;
+        }
+        let sa: Vec<char> = ca[prefix..ca.len() - suffix].to_vec();
+        let sb: Vec<char> = cb[prefix..cb.len() - suffix].to_vec();
+        let only_space = |chars: &[char]| chars.iter().all(|c| c.is_whitespace());
+        let only_punct = |chars: &[char]| chars.iter().all(|c| is_punct(*c));
+        let sa_punct = !sa.is_empty() && only_punct(&sa);
+        let sb_punct = !sb.is_empty() && only_punct(&sb);
+        if only_space(&sa) && only_space(&sb) {
+            diff.whitespace += 1;
+        } else if (sa_punct || sb_punct) && only_punct(&sa) && only_punct(&sb) {
+            diff.punctuation += 1;
+        } else {
+            diff.wording += 1;
+        }
+    }
+    let extra = lines_a.len().abs_diff(lines_b.len());
+    if extra > 0 {
+        diff.wording += extra;
+    }
+    diff.total = diff.wording + diff.punctuation + diff.whitespace;
+    diff
+}
+
+fn layout_signature(round: &Round) -> String {
+    let obj = round.layout.as_object();
+    let head = obj
+        .and_then(|o| o.get("running_head"))
+        .and_then(Value::as_object)
+        .map(|o| {
+            ["left", "center", "right"]
+                .iter()
+                .map(|k| o.get(*k).and_then(Value::as_str).unwrap_or(""))
+                .collect::<Vec<_>>()
+                .join("|")
+        })
+        .unwrap_or_default();
+    let columns = obj.and_then(|o| o.get("columns")).and_then(Value::as_u64).unwrap_or(0);
+    let fncols = obj
+        .and_then(|o| o.get("footnote_columns"))
+        .and_then(Value::as_u64)
+        .unwrap_or(0);
+    let kinds = round
+        .blocks
+        .iter()
+        .map(|b| b.get("kind").and_then(Value::as_str).unwrap_or(""))
+        .collect::<Vec<_>>()
+        .join(",");
+    format!("{head}#{columns}#{fncols}#{kinds}")
+}
+
+fn round_has_uncertainty(round: &Round) -> bool {
+    round.text.contains("[unclear]") || round.text.contains("[?]")
+}
+
+fn compare_page(rounds: &[Round]) -> Value {
+    let mut sorted: Vec<&Round> = rounds.iter().collect();
+    sorted.sort_by_key(|r| r.round);
+    let ok: Vec<&Round> = sorted.iter().copied().filter(|r| r.status == "ok").collect();
+    let unreadable = sorted.iter().filter(|r| r.status == "unreadable").count();
+    let first = sorted.first();
+    let (volume, copy_id, scan_page, printed_page) = first.map_or((0, String::new(), 0, String::new()), |r| {
+        (r.volume, r.copy_id.clone(), r.scan_page, r.printed_page.clone())
+    });
+
+    let mut differences: Vec<Value> = Vec::new();
+    let mut diff_counts: BTreeMap<&'static str, usize> = BTreeMap::new();
+    let mut has_structure_diff = false;
+    let mut has_language_diff = false;
+    let has_uncertain = ok.iter().any(|r| round_has_uncertainty(r));
+    if let Some(base) = ok.first() {
+        let base_layout = layout_signature(base);
+        let base_langs: BTreeSet<String> = base.languages.iter().cloned().collect();
+        let base_scripts: BTreeSet<String> = base.scripts.iter().cloned().collect();
+        for other in ok.iter().skip(1) {
+            let layout_diff = layout_signature(other) != base_layout;
+            if layout_diff {
+                has_structure_diff = true;
+                diff_counts.insert("layout", diff_counts.get("layout").copied().unwrap_or(0) + 1);
+            }
+            let langs: BTreeSet<String> = other.languages.iter().cloned().collect();
+            let scripts: BTreeSet<String> = other.scripts.iter().cloned().collect();
+            if langs != base_langs || scripts != base_scripts {
+                has_language_diff = true;
+                diff_counts.insert("language", diff_counts.get("language").copied().unwrap_or(0) + 1);
+            }
+            let td = text_diff(&base.text, &other.text);
+            if td.total > 0 {
+                if td.wording > 0 {
+                    diff_counts.insert("wording", diff_counts.get("wording").copied().unwrap_or(0) + td.wording);
+                }
+                if td.punctuation > 0 {
+                    diff_counts.insert(
+                        "punctuation",
+                        diff_counts.get("punctuation").copied().unwrap_or(0) + td.punctuation,
+                    );
+                }
+                if td.whitespace > 0 {
+                    diff_counts.insert(
+                        "layout",
+                        diff_counts.get("layout").copied().unwrap_or(0) + td.whitespace,
+                    );
+                }
+                differences.push(json!({
+                    "a": base.round,
+                    "b": other.round,
+                    "wording": td.wording,
+                    "punctuation": td.punctuation,
+                    "whitespace": td.whitespace,
+                    "layout": layout_diff,
+                    "languages": langs != base_langs || scripts != base_scripts,
+                }));
+            } else if layout_diff || langs != base_langs || scripts != base_scripts {
+                differences.push(json!({
+                    "a": base.round,
+                    "b": other.round,
+                    "wording": 0,
+                    "punctuation": 0,
+                    "whitespace": 0,
+                    "layout": layout_diff,
+                    "languages": langs != base_langs || scripts != base_scripts,
+                }));
+            }
+        }
+    }
+    let consensus = ok.len() >= MIN_ROUNDS && differences.is_empty() && !has_uncertain;
+    let needs_extra =
+        ok.len() < MIN_ROUNDS || !differences.is_empty() || has_uncertain || has_structure_diff || has_language_diff;
+    let status = if consensus {
+        "consensus"
+    } else if ok.len() < MIN_ROUNDS {
+        "insufficient_rounds"
+    } else {
+        "needs_extra_round"
+    };
+    let rounds_meta: Vec<Value> = sorted
+        .iter()
+        .map(|r| {
+            json!({
+                "round": r.round,
+                "status": r.status,
+                "path": r.path,
+                "languages": r.languages,
+                "scripts": r.scripts,
+                "layout": layout_signature(r),
+                "text_nfc_sha256": sha256_hex(&normalize_compare(&r.text)),
+            })
+        })
+        .collect();
+    let mut counts = Map::new();
+    for (k, v) in &diff_counts {
+        counts.insert((*k).to_string(), json!(v));
+    }
+    json!({
+        "copy_id": copy_id,
+        "volume": volume,
+        "scan_page": scan_page,
+        "printed_page": printed_page,
+        "rounds_total": sorted.len(),
+        "rounds_ok": ok.len(),
+        "rounds_unreadable": unreadable,
+        "min_rounds": MIN_ROUNDS,
+        "consensus": consensus,
+        "needs_extra_round": needs_extra,
+        "status": status,
+        "uncertain_markers": has_uncertain,
+        "structure_diff": has_structure_diff,
+        "language_diff": has_language_diff,
+        "differences": differences,
+        "diff_counts": Value::Object(counts),
+        "rounds": rounds_meta,
+    })
+}
+
+fn sha256_hex(text: &str) -> String {
+    use sha2::{Digest, Sha256};
+    let mut hasher = Sha256::new();
+    hasher.update(text.as_bytes());
+    let digest = hasher.finalize();
+    digest.iter().map(|byte| format!("{byte:02x}")).collect()
+}
+
+fn compare_cmd(paths: &[PathBuf], out: &Path, root: &Path) -> Result<Outcome, AppError> {
+    let files = collect_json(paths, root)?;
+    if files.is_empty() {
+        return Err(AppError::Missing("未找到轮次 JSON 文件".to_string()));
+    }
+    let mut outcome = Outcome::new(json!({}));
+    let mut groups: BTreeMap<(String, u64), Vec<Round>> = BTreeMap::new();
+    for file in &files {
+        if let Some(round) = parse_round(file, root, &mut outcome) {
+            groups.entry(round.key()).or_default().push(round);
+        }
+    }
+    let mut lines: Vec<String> = Vec::new();
+    let mut pages = 0usize;
+    let mut consensus_pages = 0usize;
+    for ((_, _), rounds) in &groups {
+        let value = compare_page(rounds);
+        if value["consensus"].as_bool().unwrap_or(false) {
+            consensus_pages += 1;
+        }
+        pages += 1;
+        lines.push(serde_json::to_string(&value).unwrap_or_else(|_| "{}".to_string()));
+    }
+    insert_data(&mut outcome, "out", json!(rel(root, out)));
+    insert_data(&mut outcome, "pages", json!(pages));
+    insert_data(&mut outcome, "consensus_pages", json!(consensus_pages));
+    insert_data(&mut outcome, "records", json!(lines.len()));
+    if !outcome.is_ok() {
+        insert_data(&mut outcome, "written", json!(false));
+        return Ok(outcome);
+    }
+    let mut content = lines.join("\n");
+    if !content.is_empty() {
+        content.push('\n');
+    }
+    if let Some(parent) = out.parent()
+        && !parent.as_os_str().is_empty()
+    {
+        fs::create_dir_all(parent).map_err(|err| AppError::Data(format!("创建输出目录失败: {err}")))?;
+    }
+    write_atomic(out, content.as_bytes())
+        .map_err(|err| AppError::Data(format!("写 {} 失败: {err}", rel(root, out))))?;
+    insert_data(&mut outcome, "written", json!(true));
+    insert_data(&mut outcome, "bytes", json!(content.len()));
+    Ok(outcome)
+}
+
+fn insert_data(outcome: &mut Outcome, key: &str, value: Value) {
+    if let Some(map) = outcome.data.as_object_mut() {
+        map.insert(key.to_string(), value);
+    }
+}
+
+fn xml_escape(text: &str) -> String {
+    text.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+        .replace('\'', "&apos;")
+}
+
+fn base_direction(lang: &str) -> &'static str {
+    let primary = lang.split('-').next().unwrap_or("");
+    if matches!(primary, "ar" | "he" | "fa" | "ur" | "syc" | "arc" | "dv" | "yi") {
+        "rtl"
+    } else {
+        "ltr"
+    }
+}
+
+/// 生成 ALTO XML 4.4 文本（单页）。
+fn alto_xml(round: &Round) -> String {
+    let first_lang = round.languages.first().cloned().unwrap_or_else(|| "en".to_string());
+    let other: Vec<String> = round.languages.iter().skip(1).cloned().collect();
+    let mut kinds_used: BTreeSet<String> = BTreeSet::new();
+    for block in &round.blocks {
+        if let Some(kind) = block.get("kind").and_then(Value::as_str) {
+            kinds_used.insert(kind.to_string());
+        }
+    }
+    let mut full = String::new();
+    full.push_str("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
+    full.push_str("<alto xmlns=\"http://www.loc.gov/standards/alto/ns-v4#\" SCHEMAVERSION=\"4.4\">\n");
+    full.push_str(
+        "  <Description>\n    <MeasurementUnit>pixel</MeasurementUnit>\n    <sourceImageInformation>\n      <fileName>",
+    );
+    full.push_str(&xml_escape(&round.path));
+    full.push_str("</fileName>\n    </sourceImageInformation>\n  </Description>\n");
+    if !kinds_used.is_empty() {
+        full.push_str("  <Tags>\n");
+        for kind in &kinds_used {
+            full.push_str(&format!(
+                "    <OtherTag ID=\"kind_{}\" LABEL=\"{}\"/>\n",
+                kind,
+                xml_escape(kind)
+            ));
+        }
+        full.push_str("  </Tags>\n");
+    }
+    full.push_str("  <Layout>\n");
+    full.push_str(&format!(
+        "    <Page ID=\"page_1\" PHYSICAL_IMG_NR=\"{}\" PRINTED_IMG_NR=\"{}\" LANG=\"{}\"",
+        round.scan_page,
+        xml_escape(&round.printed_page),
+        xml_escape(&first_lang)
+    ));
+    if !other.is_empty() {
+        full.push_str(&format!(" OTHERLANGS=\"{}\"", xml_escape(&other.join(" "))));
+    }
+    full.push_str(">\n      <PrintSpace>\n");
+    for (idx, block) in round.blocks.iter().enumerate() {
+        let order = block.get("order").and_then(Value::as_u64).unwrap_or((idx + 1) as u64);
+        let kind = block.get("kind").and_then(Value::as_str).unwrap_or("body");
+        let lang = block.get("lang").and_then(Value::as_str).unwrap_or(&first_lang);
+        let lines = block
+            .get("lines")
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default();
+        full.push_str(&format!(
+            "        <TextBlock ID=\"block_{order}\" LANG=\"{}\" BASEDIRECTION=\"{}\" TAGREFS=\"kind_{}\">\n",
+            xml_escape(lang),
+            base_direction(lang),
+            xml_escape(kind)
+        ));
+        for (line_idx, line) in lines.iter().enumerate() {
+            let content = line.as_str().unwrap_or("");
+            full.push_str(&format!(
+                "          <TextLine ID=\"block_{order}_line_{}\" LANG=\"{}\" BASEDIRECTION=\"{}\">\n",
+                line_idx + 1,
+                xml_escape(lang),
+                base_direction(lang)
+            ));
+            full.push_str(&format!(
+                "            <String ID=\"block_{order}_line_{}_str_1\" CONTENT=\"{}\" LANG=\"{}\"/>\n",
+                line_idx + 1,
+                xml_escape(content),
+                xml_escape(lang)
+            ));
+            full.push_str("          </TextLine>\n");
+        }
+        full.push_str("        </TextBlock>\n");
+    }
+    full.push_str("      </PrintSpace>\n    </Page>\n  </Layout>\n</alto>\n");
+    full
+}
+
+fn alto_cmd(file: &Path, out: &Path, root: &Path) -> Result<Outcome, AppError> {
+    let mut outcome = Outcome::new(json!({}));
+    let Some(round) = parse_round(file, root, &mut outcome) else {
+        insert_data(&mut outcome, "written", json!(false));
+        return Ok(outcome);
+    };
+    insert_data(&mut outcome, "file", json!(rel(root, file)));
+    insert_data(&mut outcome, "out", json!(rel(root, out)));
+    let xml = alto_xml(&round);
+    if let Some(parent) = out.parent()
+        && !parent.as_os_str().is_empty()
+    {
+        fs::create_dir_all(parent).map_err(|err| AppError::Data(format!("创建输出目录失败: {err}")))?;
+    }
+    write_atomic(out, xml.as_bytes()).map_err(|err| AppError::Data(format!("写 {} 失败: {err}", rel(root, out))))?;
+    insert_data(&mut outcome, "written", json!(true));
+    insert_data(&mut outcome, "bytes", json!(xml.len()));
+    insert_data(&mut outcome, "blocks", json!(round.blocks.len()));
+    Ok(outcome)
+}
+
+fn write_atomic(out: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    let file_name = out.file_name().and_then(|n| n.to_str()).unwrap_or("rounds-out");
+    let stamp = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_nanos());
+    let tmp = out.with_file_name(format!(".{file_name}.tmp-{}-{stamp}", std::process::id()));
+    let mut file = fs::OpenOptions::new().write(true).create_new(true).open(&tmp)?;
+    let mut fail: Option<std::io::Error> = None;
+    if let Err(err) = file.write_all(bytes) {
+        fail = Some(err);
+    }
+    if fail.is_none()
+        && let Err(err) = file.sync_all()
+    {
+        fail = Some(err);
+    }
+    drop(file);
+    if fail.is_none() {
+        match fs::read(&tmp) {
+            Ok(back) if back == bytes => {}
+            Ok(_) => fail = Some(std::io::Error::other("写入自校验失败：临时文件内容不符")),
+            Err(err) => fail = Some(err),
+        }
+    }
+    if fail.is_none()
+        && let Err(err) = fs::rename(&tmp, out)
+    {
+        fail = Some(err);
+    }
+    if let Some(err) = fail {
+        let _ = fs::remove_file(&tmp);
+        return Err(err);
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const SAMPLE: &str = r#"{
+      "volume": 6,
+      "copy_id": "vol6_arlima",
+      "scan_page": 27,
+      "printed_page": "3",
+      "round": 1,
+      "status": "ok",
+      "languages": ["en", "la"],
+      "scripts": ["Latn"],
+      "layout": {
+        "running_head": {"left": "", "center": "", "right": ""},
+        "page_number": "",
+        "page_number_position": "",
+        "columns": 1,
+        "margin_notes": [],
+        "footnote_columns": 2,
+        "notes": ""
+      },
+      "blocks": [
+        {"order": 1, "kind": "heading", "lang": "en", "lines": ["CHAPTER XXXI"], "text": "CHAPTER XXXI"},
+        {"order": 2, "kind": "body", "lang": "en", "lines": ["magic"], "text": "magic"}
+      ],
+      "text": "CHAPTER XXXI\n\nmagic"
+    }"#;
+
+    fn sample_round() -> Round {
+        let mut outcome = Outcome::new(json!({}));
+        let value: Value = serde_json::from_str(SAMPLE).unwrap();
+        validate_round(&value, "sample.json", &mut outcome).unwrap()
+    }
+
+    #[test]
+    fn validates_good_sample_and_rejects_bad_text() {
+        let round = sample_round();
+        assert_eq!(round.copy_id, "vol6_arlima");
+        assert_eq!(round.blocks.len(), 2);
+        let mut outcome = Outcome::new(json!({}));
+        let mut bad: Value = serde_json::from_str(SAMPLE).unwrap();
+        bad["blocks"][0]["text"] = json!("WRONG");
+        assert!(validate_round(&bad, "bad.json", &mut outcome).is_none());
+        assert!(outcome.errors.iter().any(|e| e.code == "E_ROUNDS_BLOCK_TEXT"));
+    }
+
+    #[test]
+    fn validates_language_and_script_shapes() {
+        assert!(is_language_tag("en"));
+        assert!(is_language_tag("la"));
+        assert!(is_language_tag("grc-Grek"));
+        assert!(!is_language_tag("english"));
+        assert!(!is_language_tag("EN"));
+        assert!(is_script_code("Latn"));
+        assert!(is_script_code("Grek"));
+        assert!(!is_script_code("latn"));
+        assert!(!is_script_code("Lat"));
+    }
+
+    #[test]
+    fn text_diff_classifies_punctuation_and_wording() {
+        let td = text_diff("magic", "magic,");
+        assert_eq!(td.punctuation, 1);
+        assert_eq!(td.wording, 0);
+        let td = text_diff("magic", "magicke");
+        assert_eq!(td.wording, 1);
+        let td = text_diff("line one\nline two", "line one  line two");
+        assert_eq!(td.whitespace, 1);
+    }
+
+    #[test]
+    fn compare_page_consensus_and_disagreement() {
+        let base = sample_round();
+        let mut second = base.clone();
+        second.round = 2;
+        let mut third = base.clone();
+        third.round = 3;
+        let value = compare_page(&[base.clone(), second, third]);
+        assert_eq!(value["consensus"], true);
+        assert_eq!(value["status"], "consensus");
+
+        let mut conflict = base.clone();
+        conflict.round = 4;
+        conflict.text = "CHAPTER XXXI\n\nmagicke".to_string();
+        conflict.blocks[1]["text"] = json!("magicke");
+        conflict.blocks[1]["lines"] = json!(["magicke"]);
+        let value = compare_page(&[base, conflict]);
+        assert_eq!(value["consensus"], false);
+        assert_eq!(value["status"], "insufficient_rounds");
+    }
+
+    #[test]
+    fn alto_contains_required_elements() {
+        let xml = alto_xml(&sample_round());
+        assert!(xml.contains("xmlns=\"http://www.loc.gov/standards/alto/ns-v4#\""));
+        assert!(xml.contains("SCHEMAVERSION=\"4.4\""));
+        assert!(xml.contains("PHYSICAL_IMG_NR=\"27\""));
+        assert!(xml.contains("PRINTED_IMG_NR=\"3\""));
+        assert!(xml.contains("LANG=\"en\""));
+        assert!(xml.contains("<TextBlock ID=\"block_1\""));
+        assert!(xml.contains("<TextLine ID=\"block_1_line_1\""));
+        assert!(xml.contains("<String ID=\"block_1_line_1_str_1\" CONTENT=\"CHAPTER XXXI\""));
+        assert!(xml.contains("OTHERLANGS=\"la\""));
+    }
+
+    #[test]
+    fn base_direction_handles_rtl_languages() {
+        assert_eq!(base_direction("ar"), "rtl");
+        assert_eq!(base_direction("he-Hebr"), "rtl");
+        assert_eq!(base_direction("en"), "ltr");
+        assert_eq!(base_direction("grc-Grek"), "ltr");
+    }
+
+    fn write_round(root: &Path, name: &str, status: &str, body: &str, round: u64) -> PathBuf {
+        let mut value: Value = serde_json::from_str(SAMPLE).unwrap();
+        value["status"] = json!(status);
+        value["round"] = json!(round);
+        if body.is_empty() {
+            value["text"] = json!("");
+            value["blocks"] = json!([]);
+        } else {
+            value["text"] = json!(format!("CHAPTER XXXI\n\n{body}"));
+            value["blocks"][1]["text"] = json!(body);
+            value["blocks"][1]["lines"] = json!([body]);
+        }
+        let path = root.join(name);
+        fs::write(&path, value.to_string()).unwrap();
+        path
+    }
+
+    #[test]
+    fn check_and_compare_commands_end_to_end() {
+        let root = std::env::temp_dir().join(format!("thorndike-rounds-cmd-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("rounds")).unwrap();
+        fs::create_dir_all(root.join("out")).unwrap();
+        write_round(&root, "rounds/a1.json", "ok", "magic", 1);
+        write_round(&root, "rounds/a2.json", "ok", "magic", 2);
+        write_round(&root, "rounds/a3.json", "ok", "magic", 3);
+        write_round(&root, "rounds/a4.json", "unreadable", "", 4);
+
+        let checked = run(
+            &RoundsWhat::Check {
+                paths: vec![PathBuf::from("rounds")],
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(checked.is_ok(), "{:?}", checked.errors);
+        assert_eq!(checked.data["files"], 4);
+        assert_eq!(checked.data["valid"], 4);
+        assert_eq!(checked.data["statuses"]["ok"], 3);
+        assert_eq!(checked.data["statuses"]["unreadable"], 1);
+
+        let compared = run(
+            &RoundsWhat::Compare {
+                paths: vec![PathBuf::from("rounds")],
+                out: PathBuf::from("out/compare.jsonl"),
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(compared.is_ok(), "{:?}", compared.errors);
+        assert_eq!(compared.data["pages"], 1);
+        assert_eq!(compared.data["consensus_pages"], 1);
+        assert_eq!(compared.data["written"], true);
+        let first = fs::read_to_string(root.join("out/compare.jsonl")).unwrap();
+        let compared2 = run(
+            &RoundsWhat::Compare {
+                paths: vec![PathBuf::from("rounds")],
+                out: PathBuf::from("out/compare2.jsonl"),
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(compared2.is_ok());
+        let second = fs::read_to_string(root.join("out/compare2.jsonl")).unwrap();
+        assert_eq!(first, second, "比较输出须确定性");
+
+        let alto = run(
+            &RoundsWhat::Alto {
+                file: PathBuf::from("rounds/a1.json"),
+                out: PathBuf::from("out/a1.xml"),
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(alto.is_ok(), "{:?}", alto.errors);
+        let xml = fs::read_to_string(root.join("out/a1.xml")).unwrap();
+        assert!(xml.contains("<alto"));
+        assert!(xml.contains("PHYSICAL_IMG_NR"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn missing_rounds_inputs_fail_closed() {
+        let root = std::env::temp_dir().join(format!("thorndike-rounds-missing-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(&root).unwrap();
+        let err = run(
+            &RoundsWhat::Check {
+                paths: vec![PathBuf::from("nope")],
+            },
+            &root,
+        )
+        .unwrap_err();
+        assert_eq!(err.exit_code(), 2);
+        let empty = run(&RoundsWhat::Check { paths: vec![] }, &root).unwrap_err();
+        assert_eq!(empty.exit_code(), 2, "空路径须 fail-closed");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn duplicate_rounds_are_reported() {
+        let root = std::env::temp_dir().join(format!("thorndike-rounds-dup-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("rounds")).unwrap();
+        fs::create_dir_all(root.join("out")).unwrap();
+        write_round(&root, "rounds/a1.json", "ok", "magic", 1);
+        write_round(&root, "rounds/a1b.json", "ok", "magic", 1);
+        let checked = run(
+            &RoundsWhat::Check {
+                paths: vec![PathBuf::from("rounds")],
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(
+            checked.errors.iter().any(|e| e.code == "E_ROUNDS_DUP"),
+            "{:?}",
+            checked.errors
+        );
+        let _ = fs::remove_dir_all(&root);
+    }
+}

@@ -1,7 +1,7 @@
 # baseline 目录
 
 * `sources.json`：八卷底本登记（卷次、版次、PDF 路径、SHA-256、字节数、页数、来源 URL、获取日期、核验状态）；`verification` 字段口径见下节。
-* `alt-sources.json`：35 个对校本登记（卷次、文件、页数、字节数、SHA-256、印次年、页宽、文本层与来源注记）；与 8 个底本合计 43 本有效扫描本。文件路径相对 `_sources/`；`printing_year` 的已知疑点见“对校本登记”节。
+* `alt-sources.json`：50 个对校本登记（卷次、文件、页数、字节数、SHA-256、印次年、页宽、文本层与来源注记）；与 8 个底本合计 58 本有效扫描本（2026-12-22 卷 IV 收口，ADR-0144）。文件路径相对 `_sources/`；`printing_year` 的已知疑点见“对校本登记”节。
 * `termbase/terms.tbx`、`termbase/persons.tbx`：术语与人名的 TBX-Core 唯一机器事实源（ADR-0106／ADR-0127；当前为 SEP-CN `9c61660f9` 快照，`sep-cn` 剖面，ADR-0135）；同目录 `quotations.tbx`、`schema/`、`*.tpl.md`、`audit.jsonl`、`tbx-profile.md`、`tbx-person-profile.md` 随快照；`zh/shu-yu-biao.md`、`zh/ren-ming-biao.md` 是 `sep termbase render` 生成的装配产物，禁手改。
 * `witnesses/`：第二见证本（Project Gutenberg 等）与扫描底本的逐页差异记录；仅作辅助，不作底稿。
 * `transcription/<volume>/pages.jsonl`：逐页转写台账（页级）。
@@ -56,20 +56,19 @@
 
 ## 对校本登记（`alt-sources.json`）
 
-* 35 个副本由 `_sources/alt/manifest.json` 机械转装；`file` 相对 `_sources/`，`sha256`／`bytes`／`pages` 为登记字段；`check sources` 校验文件存在、哈希／字节数与字段类型，页数由 2026-12-16 外部审计另核（机检当前不解析 PDF 页树）。
+* 49 个副本由 `_sources/alt/manifest.json` 机械转装；`file` 相对 `_sources/`，`sha256`／`bytes`／`pages` 为登记字段；`check sources` 校验文件存在、哈希／字节数与字段类型，页数由 2026-12-16 外部审计另核（机检当前不解析 PDF 页树）。
 * `printing_year` 是**清单著录值，不是经过页图核验的印次结论**。卷四、卷五的 IGNCA 副本存在疑点：
-  * `alt/vol4/vol4_1934_ignca38121.pdf`：`printing_year` 为 `"1934"`，但同条 `source_note` 记 “IGNCA/ASI 38121；版权页列 1934/1953/1960 印次”；该字段可能表示初版／版次年份而非实际印次年。
-  * `alt/vol5/vol5_1941_ignca38122.pdf`：`printing_year` 为 `"1941"`，但同条 `source_note` 记 “IGNCA/ASI 38122；版权页列 1941/1951/1959 印次”；同上。
-* 在上述副本的版权页页图逐条核对前，**不得**据 `printing_year` 断言其为初印或第三印，也不得把底本卷四／卷五已核的 1960／1959 第三印结论移用于这两个 IGNCA 副本；副本印次只作见证属性记录。文字基准依 ADR-0130（2026-12-18）统一为八卷初版初印；各卷后印次与 1929 订正二印均作对校本／见证本，异文按 `specs/001` rev 2 逐条裁定。
+  * 2026-12-21 已对全部 41 本历史对校本逐页图 OCR 复核版权页并更正 `printing_year`／`source_note`（见 `_sources/audit/alt_printing_corrections-2026-12-21.md`、`state/historical_screening.md`）；其中 `vol4_1934_zl-64265af4.pdf` 为现代重印（`"later"`），`vol4_1934_ignca38121.pdf` 版权页列 1934/1953/1960、实际印次待核（`"later"`）。
+  * 用户 2026-12-21 裁定：历史对校本仅删除缺陷副本 `vol1_1923_duxiu.pdf`（缺版权页），其余 40 本全部保留作比较（不计成本，力求最佳）；文字基准依 ADR-0130（2026-12-18）统一为八卷初版初印，各卷后印次与 1929 订正二印均作对校本／见证本，异文按 `specs/001` 逐条裁定。
 
 ## 校验
 
 ```sh
 cargo run --locked --release -- check repo      # 台账、页锚点、脚注与版式结构
-cargo run --locked --release -- check all       # 追加 8 底本与 35 对校本哈希（需本地 _sources/）
+cargo run --locked --release -- check all       # 追加 8 底本与 50 对校本哈希（需本地 _sources/）
 ./target/release/sep --json termbase check --kind terms --idempotent
 ./target/release/sep --json termbase check --kind persons --idempotent
 ./target/release/sep --json termbase render --kind terms|persons --check
 ```
 
-`check transcription` 完整校验规则见 `thorndike-core/README.md`。底本 PDF 不纳入 Git。底本版次核验证据见 `_sources/audit/baseline_verification-2026-12-16.md`：底本卷 I–II 为 1929 订正二印、卷 III–IV 为 1960 第三印、卷 V 为 1959 第三印、卷 VI–VIII 为初版初印（扫描底本印次与文字基准分离；八卷文字基准均为初版初印，见 ADR-0130）。对校本卷四／五 IGNCA 副本的 `printing_year` 疑点见上节；该结论不适用于对校本。
+`check transcription` 完整校验规则见 `thorndike-core/README.md`。底本 PDF 不纳入 Git。底本版次核验证据见 `_sources/audit/baseline_verification-2026-12-16.md` 与 `_sources/audit/baseline_replacement-2026-12-21.md`：2026-12-21 经用户批准替换后，底本卷 I–III、V–VIII 为初版初印（I 1923 UMich 28631、II 1923 DLI 2015.201717、III 1934 OSU、V 1941 OSU、VII–VIII 1958 OSU）；卷 I 原选 DLI 2015.42956 与卷 II 原选 DLI 2015.42958 经完整性复核缺页已删除，卷 IV 仍为 1960 第三印、卷 VI 为 1941 初版初印（arlima）；八卷文字基准均为初版初印（ADR-0130／ADR-0138）。对校本卷四／五 IGNCA 副本的 `printing_year` 疑点见上节；该结论不适用于对校本。

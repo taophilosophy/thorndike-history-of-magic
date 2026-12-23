@@ -1,0 +1,22 @@
+{
+  "volume": 6,
+  "copy_id": "vol6_arlima",
+  "scan_page": 28,
+  "printed_page": "4",
+  "round": 9,
+  "image_sha256": "7c1c4ef885228a6cbb1119d0b5d420bc6ffef0470885f99f114d50d637f0ec67",
+  "status": "unreadable",
+  "languages": ["en", "la"],
+  "scripts": ["Latn"],
+  "layout": {
+    "running_head": {"left": "", "center": "", "right": ""},
+    "page_number": "",
+    "page_number_position": "",
+    "columns": 1,
+    "margin_notes": [],
+    "footnote_columns": 0,
+    "notes": "图像未可读：Read 对 scan_0028.jpg、small/scan_0028_top.jpg、small/scan_0028_bottom.jpg 三次调用均返回占位符，视觉管道报告 “Access Denied: Access Denied.”，未获得任何页面像素内容。未作转写，未推断页眉、页码、首行或末行。printed_page 字段沿用任务给定值 4，未经图像核验。"
+  },
+  "blocks": [],
+  "text": ""
+}

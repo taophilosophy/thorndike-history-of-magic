@@ -1,0 +1,33 @@
+{
+  "volume": 6,
+  "copy_id": "vol6_arlima",
+  "scan_page": 21,
+  "printed_page": "xv",
+  "round": 2,
+  "status": "ok",
+  "languages": ["en", "fr", "de", "la", "it"],
+  "scripts": ["Latn"],
+  "layout": {
+    "running_head": {"left": "", "center": "", "right": ""},
+    "page_number": "",
+    "page_number_position": "",
+    "columns": 2,
+    "margin_notes": [],
+    "footnote_columns": 0,
+    "notes": "页眉 \"ARIM. ABBREVIATIONS.\" 居中粗体，其后小号斜体 \"(continued)\"（续前表）。本页为缩略语表（ABBREVIATIONS 续），两栏排列。左栏顶部第 1 条左起有一小写手书 \"o\" 字符（原书元素，非正文）。页脚无印刷页码（底本为连续排版，本缩写页未标页码）。"
+  },
+  "blocks": [
+    {"order": 1, "kind": "heading", "lang": "en", "lines": ["ARIM. ABBREVIATIONS. (continued)"], "text": "ARIM. ABBREVIATIONS. (continued)"},
+    {"order": 2, "kind": "list", "lang": "en", "lines": ["in. ... — in. the square of the side of the inscribed square (line 5)."], "text": "in. ... — in. the square of the side of the inscribed square (line 5)."},
+    {"order": 3, "kind": "list", "lang": "en", "lines": ["in. ... — in. the side of the inscribed pentagon (line 7)."], "text": "in. ... — in. the side of the inscribed pentagon (line 7)."},
+    {"order": 4, "kind": "list", "lang": "en", "lines": ["in. ... — in. the side of the inscribed polygon (line 9)."], "text": "in. ... — in. the side of the inscribed polygon (line 9)."},
+    {"order": 5, "kind": "list", "lang": "en", "lines": ["out. ... — out. the square of the side of the circumscribed square (line 4)."], "text": "out. ... — out. the square of the side of the circumscribed square (line 4)."},
+    {"order": 6, "kind": "list", "lang": "en", "lines": ["out. ... — out. the side of the circumscribed pentagon (line 6)."], "text": "out. ... — out. the side of the circumscribed pentagon (line 6)."},
+    {"order": 7, "kind": "list", "lang": "en", "lines": ["out. ... — out. the side of the circumscribed polygon (line 8)."], "text": "out. ... — out. the side of the circumscribed polygon (line 8)."},
+    {"order": 8, "kind": "list", "lang": "en", "lines": ["in. ... — in. the side of the inscribed equilateral triangle (line 6)."], "text": "in. ... — in. the side of the inscribed equilateral triangle (line 6)."},
+    {"order": 9, "kind": "list", "lang": "en", "lines": ["out. ... — out. the side of the circumscribed equilateral triangle (line 5)."], "text": "out. ... — out. the side of the circumscribed equilateral triangle (line 5)."},
+    {"order": 10, "kind": "list", "lang": "en", "lines": ["in. ... — in. the side of the inscribed polygon, the number of whose sides is 2^n (line 9)."], "text": "in. ... — in. the side of the inscribed polygon, the number of whose sides is 2^n (line 9)."},
+    {"order": 11, "kind": "list", "lang": "en", "lines": ["out. ... — out. the side of the circumscribed polygon, the number of whose sides is 2^n (line 9)."], "text": "out. ... — out. the side of the circumscribed polygon, the number of whose sides is 2^n (line 9)."}
+  ],
+  "text": "ARIM. ABBREVIATIONS. (continued)\n\nin. ... — in. the square of the side of the inscribed square (line 5).\n\nin. ... — in. the side of the inscribed pentagon (line 7).\n\nin. ... — in. the side of the inscribed polygon (line 9).\n\nout. ... — out. the square of the side of the circumscribed square (line 4).\n\nout. ... — out. the side of the circumscribed pentagon (line 6).\n\nout. ... — out. the side of the circumscribed polygon (line 8).\n\nin. ... — in. the side of the inscribed equilateral triangle (line 6).\n\nout. ... — out. the side of the circumscribed equilateral triangle (line 5).\n\nin. ... — in. the side of the inscribed polygon, the number of whose sides is 2^n (line 9).\n\nout. ... — out. the side of the circumscribed polygon, the number of whose sides is 2^n (line 9)."
+}

@@ -1,9 +1,10 @@
 name: "Thorndike CodeQL configuration"
 
-# 分析范围：工作流、Rust 内核与规格文档；原文与抓取/运行态排除。
+# 分析范围：工作流、两 Rust crate 与规格文档；原文与抓取/运行态排除。
 paths:
   - .github/workflows
   - thorndike-core
+  - sep-core
   - specs
   - rules
 

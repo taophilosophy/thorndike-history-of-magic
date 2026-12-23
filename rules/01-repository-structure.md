@@ -12,6 +12,7 @@
 | ---- | ---- | -------- |
 | `zh/` | 中文译本（GitBook 正文，当前仅骨架）；`SUMMARY.md` 为目录唯一源；`shu-yu-biao.md`／`ren-ming-biao.md` 为 TBX 装配产物 | 是 |
 | `en/` | 英文原文逐页转写，与 `zh/` 镜像 | 是 |
+| `ru/` | 俄语出版译本对照（GitBook 结构；独立 `ru/SUMMARY.md`；D-17／ADR-0146；非文字基准） | 是 |
 | `rules/` | 继承规则与 ADR（`00-book-project.md` 为本书覆盖层） | 是 |
 | `specs/` | 工程规格（000、001、060 等） | 是 |
 | `baseline/` | 底本与对校本登记、转写台账、见证、勘误、TBX（`sources.json`、`alt-sources.json`、`transcription/`、`termbase/`） | 是 |
@@ -24,7 +25,7 @@
 | `.github/` | CI（`ci.yml`、`codeql.yml`、`scorecard.yml`、`links.yml`、`format.yml`）、`.github/codeql`、`.github/lychee.toml`、CODEOWNERS、PR 与 issue 模板、Dependabot | 是 |
 | `README.md`、`AGENTS.md`、`RIGHTS.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`CODE_OF_CONDUCT.md`、`CHANGELOG.md`、`SECURITY.md`、`NOTICE`、`LICENSE`、`CITATION.cff`、`DEPENDENCIES.md` | 叙事文档、治理与许可／依赖登记 | 是 |
 | `.specify/` | 项目宪法、spec-kit 记忆、中文规格模板与迁移技能（`.specify/skills/`，ADR-0136） | 是 |
-| `.gitignore`、`.gitattributes`、`.gitbook.yaml`、`.editorconfig`、`.autocorrectrc`、`.markdownlint-cli2.jsonc` | 版本库、工具与 lint 配置 | 是 |
+| `.gitignore`、`.gitattributes`、`.gitbook.yaml`、`.editorconfig`、`.autocorrectrc`、`.markdownlint-cli2.jsonc`、`.sonarcloud.properties` | 版本库、工具与 lint 配置 | 是 |
 | `_sources/`、`target/`、`state/`、`script/`、`.mimosa/`、`.zcode/`、`.secrets/`、`.workbuddy/`、`.workbuddy-ai/` | 本地底本、构建产物、运行态与例外目录（ADR-0035） | 否 |
 
 ## 继承目录表（SEP-CN 原样；本书按 00-book-project §8 阅读）
@@ -55,6 +56,7 @@
 | `.gitattributes` | 换行与二进制属性（UTF-8/LF 契约的机读面） | 是 |
 | `.gitignore` | 忽略规则；只管不入库，不管可堆放 | 是 |
 | `.markdownlint-cli2.jsonc` | markdownlint 唯一配置（ADR-0061） | 是 |
+| `.sonarcloud.properties` | SonarCloud 自动分析排除面（SHA-1 内容指纹三文件与 fancy-regex 误报文件，同 SEP-CN sonar.yml 口径） | 是 |
 | `.mimosa` | Mimosa 安全扫描插件运行态；不入库（ADR-0100） | 否 |
 | `.secrets`、`.workbuddy`、`.workbuddy-ai`、`.zcode` | 本地凭证、会话记忆与代理配置（ADR-0035 登记例外） | 否 |
 | `AGENTS.md` | AI 代理入口指针；不复制数字、不新增义务（S6） | 是 |

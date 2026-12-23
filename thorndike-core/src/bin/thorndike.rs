@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! `thorndike` 可执行入口：解析参数、调用内核、输出并设定退出码。
 
 use clap::Parser;

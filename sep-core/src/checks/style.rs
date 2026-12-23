@@ -4,7 +4,7 @@
 //! 逐行移植 `tools/check_style.py`。17 处 lookaround 按 T080 处置表保留原式，
 //! 由 `fancy-regex` 执行；逐文件 rayon 并行、按输入序收集，issue 顺序与 Python 一致。
 
-use crate::{Diagnostic, EXIT_OK, EXIT_VIOLATION, Envelope};
+use crate::{Diagnostic, EXIT_INPUT_MISSING, EXIT_OK, EXIT_VIOLATION, Envelope};
 use fancy_regex::Regex;
 use rayon::prelude::*;
 use serde::Serialize;
@@ -620,7 +620,7 @@ fn collect_md(path: &Path, out: &mut Vec<PathBuf>) {
 
 pub fn run(root: &Path, paths: &[String], connector: bool) -> Envelope {
     if paths.is_empty() {
-        return Envelope::new("check.style", 2)
+        return Envelope::new("check.style", EXIT_INPUT_MISSING)
             .with_errors(vec![Diagnostic::error("E_INPUT", "用法: sep check style <路径>...")]);
     }
     let mut files: Vec<String> = Vec::new();
@@ -630,6 +630,9 @@ pub fn run(root: &Path, paths: &[String], connector: bool) -> Envelope {
         } else {
             root.join(raw)
         };
+        if !p.exists() {
+            continue;
+        }
         let before = files.len();
         let mut collected = Vec::new();
         collect_md(&p, &mut collected);
@@ -643,6 +646,11 @@ pub fn run(root: &Path, paths: &[String], connector: bool) -> Envelope {
         if files.len() == before && p.exists() && p.is_file() {
             files.push(raw.replace('\\', "/"));
         }
+    }
+    // 显式路径一个可检文件都没产出时不空跑绿灯（H3；部分存在时以 files 为准照常检查）。
+    if files.is_empty() {
+        return Envelope::new("check.style", EXIT_INPUT_MISSING)
+            .with_errors(vec![Diagnostic::error("E_INPUT", "指定路径均不存在或不含可检文件")]);
     }
     let results: Vec<(Vec<Issue>, Vec<Issue>)> = files.par_iter().map(|f| check_file(f, root, connector)).collect();
     let mut issues = Vec::new();
@@ -692,6 +700,22 @@ mod tests {
         let mut issues = Vec::new();
         check_line("x", 1, "现代汉语学术书面语，术语按登记表落地。", &mut issues);
         assert!(issues.is_empty(), "{issues:?}");
+    }
+
+    #[test]
+    fn missing_inputs_fail_closed() {
+        // H3：无参数、路径全不存在、目录无 .md 时不得 0 文件绿灯。
+        let root = std::env::temp_dir().join(format!("sep-style-missing-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(root.join("empty")).unwrap();
+        let no_paths = run(&root, &[], false);
+        assert_eq!(no_paths.exit_code, EXIT_INPUT_MISSING);
+        assert!(!no_paths.ok);
+        let gone = run(&root, &["none.md".to_string()], false);
+        assert_eq!(gone.exit_code, EXIT_INPUT_MISSING);
+        let empty = run(&root, &["empty".to_string()], false);
+        assert_eq!(empty.exit_code, EXIT_INPUT_MISSING, "空目录须 fail-closed");
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     #[test]

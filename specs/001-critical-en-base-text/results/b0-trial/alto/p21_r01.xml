@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" SCHEMAVERSION="4.4">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>specs/001-critical-en-base-text/results/b0-trial/rounds/p21_r01.json</fileName>
+    </sourceImageInformation>
+  </Description>
+  <Tags>
+    <OtherTag ID="kind_list" LABEL="list"/>
+  </Tags>
+  <Layout>
+    <Page ID="page_1" PHYSICAL_IMG_NR="21" PRINTED_IMG_NR="xv" LANG="en" OTHERLANGS="fr de la it">
+      <PrintSpace>
+        <TextBlock ID="block_1" LANG="en" BASEDIRECTION="ltr" TAGREFS="kind_list">
+          <TextLine ID="block_1_line_1" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_1_line_1_str_1" CONTENT="FN	Florence, Biblioteca Nazionale." LANG="en"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="block_2" LANG="en" BASEDIRECTION="ltr" TAGREFS="kind_list">
+          <TextLine ID="block_2_line_1" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_2_line_1_str_1" CONTENT="FR	Florence, Riccardian Library." LANG="en"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="block_3" LANG="en" BASEDIRECTION="ltr" TAGREFS="kind_list">
+          <TextLine ID="block_3_line_1" LANG="en" BASEDIRECTION="ltr">
+            <String ID="block_3_line_1_str_1" CONTENT="fr.	français or French." LANG="en"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="block_4" LANG="la" BASEDIRECTION="ltr" TAGREFS="kind_list">
+          <TextLine ID="block_4_line_1" LANG="la" BASEDIRECTION="ltr">
+            <String ID="block_4_line_1_str_1" CONTENT="Gaurico (1552)	Lucas Gauricus, Tractatus astrologicus in quo agitvr" LANG="la"/>
+          </TextLine>
+          <TextLine ID="block_4_line_2" LANG="la" BASEDIRECTION="ltr">
+            <String ID="block_4_line_2_str_1" CONTENT="de praeteritis multorum hominum accidentibus per" LANG="la"/>
+          </TextLine>
+          <TextLine ID="block_4_line_3" LANG="la" BASEDIRECTION="ltr">
+            <String ID="block_4_line_3_str_1" CONTENT="proprias eorum genituras . . . , Venetiis, 1552." LANG="la"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="block_5" LANG="la" BASEDIRECTION="ltr" TAGREFS="kind_list">
+          <TextLine ID="block_5_line_1" LANG="la" BASEDIRECTION="ltr">
+            <String ID="block_5_line_1_str_1" CONTENT="Gesner (1545)	Conrad Gesner, Bibliotheca universalis, Tiguri, 1545." LANG="la"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="block_6" LANG="de" BASEDIRECTION="ltr" TAGREFS="kind_list">
+          <TextLine ID="block_6_line_1" LANG="de" BASEDIRECTION="ltr">
+            <String ID="block_6_line_1_str_1" CONTENT="Grabmann II (1936)	Martin Grabmann, Mittelalterliches Geistesleben:" LANG="de"/>
+          </TextLine>
+          <TextLine ID="block_6_line_2" LANG="de" BASEDIRECTION="ltr">
+            <String ID="block_6_line_2_str_1" CONTENT="Abhandlungen zur Geschichte der Scholastik und" LANG="de"/>
+          </TextLine>
+          <TextLine ID="block_6_line_3" LANG="de" BASEDIRECTION="ltr">
+            <String ID="block_6_line_3_str_1" CONTENT="Mystik, Band II, Munich, 1936." LANG="de"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="block_7" LANG="fr" BASEDIRECTION="ltr" TAGREFS="kind_list">
+          <TextLine ID="block_7_line_1" LANG="fr" BASEDIRECTION="ltr">
+            <String ID="block_7_line_1_str_1" CONTENT="Graesse	Jean George Théodore Graesse, Trésor de livres" LANG="fr"/>
+          </TextLine>
+          <TextLine ID="block_7_line_2" LANG="fr" BASEDIRECTION="ltr">
+            <String ID="block_7_line_2_str_1" CONTENT="rares et précieux, ou, Nouveau dictionnaire biblio-" LANG="fr"/>
+          </TextLine>
+          <TextLine ID="block_7_line_3" LANG="fr" BASEDIRECTION="ltr">
+            <String ID="block_7_line_3_str_1" CONTENT="graphique, Dresden, 1859-1869, 7 vols." LANG="fr"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="block_8" LANG="de" BASEDIRECTION="ltr" TAGREFS="kind_list">
+          <TextLine ID="block_8_line_1" LANG="de" BASEDIRECTION="ltr">
+            <String ID="block_8_line_1_str_1" CONTENT="GW	Gesamtkatalog der Wiegendrucke, Leipzig, 1925- ." LANG="de"/>
+          </TextLine>
+          <TextLine ID="block_8_line_2" LANG="de" BASEDIRECTION="ltr">
+            <String ID="block_8_line_2_str_1" CONTENT="In process." LANG="de"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="block_9" LANG="la" BASEDIRECTION="ltr" TAGREFS="kind_list">
+          <TextLine ID="block_9_line_1" LANG="la" BASEDIRECTION="ltr">
+            <String ID="block_9_line_1_str_1" CONTENT="Hain	Ludwig Hain, Repertorium bibliographicum in quo" LANG="la"/>
+          </TextLine>
+          <TextLine ID="block_9_line_2" LANG="la" BASEDIRECTION="ltr">
+            <String ID="block_9_line_2_str_1" CONTENT="libri omnes ab arte typographica inventa usque ad" LANG="la"/>
+          </TextLine>
+          <TextLine ID="block_9_line_3" LANG="la" BASEDIRECTION="ltr">
+            <String ID="block_9_line_3_str_1" CONTENT="annum MD typis expressi ordine alphabetico vel" LANG="la"/>
+          </TextLine>
+          <TextLine ID="block_9_line_4" LANG="la" BASEDIRECTION="ltr">
+            <String ID="block_9_line_4_str_1" CONTENT="simpliciter enumerantur vel adcuratius recensentur," LANG="la"/>
+          </TextLine>
+          <TextLine ID="block_9_line_5" LANG="la" BASEDIRECTION="ltr">
+            <String ID="block_9_line_5_str_1" CONTENT="Stuttgart, 1826-1838, 4 vols." LANG="la"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="block_10" LANG="de" BASEDIRECTION="ltr" TAGREFS="kind_list">
+          <TextLine ID="block_10_line_1" LANG="de" BASEDIRECTION="ltr">
+            <String ID="block_10_line_1_str_1" CONTENT="Hansen (1900)	Joseph Hansen, Zauberwahn Inquisition und Hexen-" LANG="de"/>
+          </TextLine>
+          <TextLine ID="block_10_line_2" LANG="de" BASEDIRECTION="ltr">
+            <String ID="block_10_line_2_str_1" CONTENT="prozess im Mittelalter, Munich and Leipzig, 1900." LANG="de"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="block_11" LANG="de" BASEDIRECTION="ltr" TAGREFS="kind_list">
+          <TextLine ID="block_11_line_1" LANG="de" BASEDIRECTION="ltr">
+            <String ID="block_11_line_1_str_1" CONTENT="Hansen, Quellen	Joseph Hansen, Quellen und Untersuchungen zur" LANG="de"/>
+          </TextLine>
+          <TextLine ID="block_11_line_2" LANG="de" BASEDIRECTION="ltr">
+            <String ID="block_11_line_2_str_1" CONTENT="Geschichte des Hexenwahns und der Hexenverfolgung" LANG="de"/>
+          </TextLine>
+          <TextLine ID="block_11_line_3" LANG="de" BASEDIRECTION="ltr">
+            <String ID="block_11_line_3_str_1" CONTENT="im Mittelalter, Bonn, 1901." LANG="de"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="block_12" LANG="de" BASEDIRECTION="ltr" TAGREFS="kind_list">
+          <TextLine ID="block_12_line_1" LANG="de" BASEDIRECTION="ltr">
+            <String ID="block_12_line_1_str_1" CONTENT="Hellmann (1914)	G. Hellmann, Beiträge zur Geschichte der Meteorol-" LANG="de"/>
+          </TextLine>
+          <TextLine ID="block_12_line_2" LANG="de" BASEDIRECTION="ltr">
+            <String ID="block_12_line_2_str_1" CONTENT="ogie, Berlin, 1914." LANG="de"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="block_13" LANG="de" BASEDIRECTION="ltr" TAGREFS="kind_list">
+          <TextLine ID="block_13_line_1" LANG="de" BASEDIRECTION="ltr">
+            <String ID="block_13_line_1_str_1" CONTENT="Hellmann (1917)	G. Hellmann, “Die Wettervorhersage im ausgehenden" LANG="de"/>
+          </TextLine>
+          <TextLine ID="block_13_line_2" LANG="de" BASEDIRECTION="ltr">
+            <String ID="block_13_line_2_str_1" CONTENT="Mittelalter,” Beiträge z. Gesch. d. Meteorologie, II," LANG="de"/>
+          </TextLine>
+          <TextLine ID="block_13_line_3" LANG="de" BASEDIRECTION="ltr">
+            <String ID="block_13_line_3_str_1" CONTENT="169-229, Berlin, 1917." LANG="de"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="block_14" LANG="de" BASEDIRECTION="ltr" TAGREFS="kind_list">
+          <TextLine ID="block_14_line_1" LANG="de" BASEDIRECTION="ltr">
+            <String ID="block_14_line_1_str_1" CONTENT="Hellmann (1924)	G. Hellmann, “Versuch einer Geschichte der Wet-" LANG="de"/>
+          </TextLine>
+          <TextLine ID="block_14_line_2" LANG="de" BASEDIRECTION="ltr">
+            <String ID="block_14_line_2_str_1" CONTENT="tervorhersage im XVI Jahrhundert,” 54 pp. Abhand-" LANG="de"/>
+          </TextLine>
+          <TextLine ID="block_14_line_3" LANG="de" BASEDIRECTION="ltr">
+            <String ID="block_14_line_3_str_1" CONTENT="lungen d. preussischen Akademie d. Wissenschaften," LANG="de"/>
+          </TextLine>
+          <TextLine ID="block_14_line_4" LANG="de" BASEDIRECTION="ltr">
+            <String ID="block_14_line_4_str_1" CONTENT="Jahrgang 1924, Physikalisch-Mathematische Klasse," LANG="de"/>
+          </TextLine>
+          <TextLine ID="block_14_line_5" LANG="de" BASEDIRECTION="ltr">
+            <String ID="block_14_line_5_str_1" CONTENT="Berlin, 1924." LANG="de"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="block_15" LANG="fr" BASEDIRECTION="ltr" TAGREFS="kind_list">
+          <TextLine ID="block_15_line_1" LANG="fr" BASEDIRECTION="ltr">
+            <String ID="block_15_line_1_str_1" CONTENT="HL	Histoire littéraire de la France, Paris, 1733- . In" LANG="fr"/>
+          </TextLine>
+          <TextLine ID="block_15_line_2" LANG="fr" BASEDIRECTION="ltr">
+            <String ID="block_15_line_2_str_1" CONTENT="process." LANG="fr"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="block_16" LANG="fr" BASEDIRECTION="ltr" TAGREFS="kind_list">
+          <TextLine ID="block_16_line_1" LANG="fr" BASEDIRECTION="ltr">
+            <String ID="block_16_line_1_str_1" CONTENT="Hoefer	J. C. F. Hoefer, Nouvelle biographie générale depuis" LANG="fr"/>
+          </TextLine>
+          <TextLine ID="block_16_line_2" LANG="fr" BASEDIRECTION="ltr">
+            <String ID="block_16_line_2_str_1" CONTENT="les temps reculés jusqu&apos;à nos jours, 1853-1870, 46" LANG="fr"/>
+          </TextLine>
+          <TextLine ID="block_16_line_3" LANG="fr" BASEDIRECTION="ltr">
+            <String ID="block_16_line_3_str_1" CONTENT="vols." LANG="fr"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="block_17" LANG="fr" BASEDIRECTION="ltr" TAGREFS="kind_list">
+          <TextLine ID="block_17_line_1" LANG="fr" BASEDIRECTION="ltr">
+            <String ID="block_17_line_1_str_1" CONTENT="Houzeau et Lancaster	J. C. Houzeau et A. Lancaster, Bibliographie générale" LANG="fr"/>
+          </TextLine>
+          <TextLine ID="block_17_line_2" LANG="fr" BASEDIRECTION="ltr">
+            <String ID="block_17_line_2_str_1" CONTENT="de l&apos;astronomie, Bruxelles, 1882-1889, 2 parts in 3" LANG="fr"/>
+          </TextLine>
+          <TextLine ID="block_17_line_3" LANG="fr" BASEDIRECTION="ltr">
+            <String ID="block_17_line_3_str_1" CONTENT="vols." LANG="fr"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

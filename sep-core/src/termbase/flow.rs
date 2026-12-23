@@ -299,9 +299,18 @@ pub fn run(root: &Path, spec_path: Option<&str>, dry_run: bool) -> Envelope {
 
     let wrote = !dry_run && miss.is_empty();
     if wrote {
-        let _ = std::fs::write(&reg_path, reg.join("\n"));
-        let _ = std::fs::write(&ren_path, ren.join("\n"));
-        let _ = std::fs::write(&pool_path, py_compact(&pool));
+        for (path, text) in [
+            (&reg_path, reg.join("\n")),
+            (&ren_path, ren.join("\n")),
+            (&pool_path, py_compact(&pool)),
+        ] {
+            if let Err(err) = crate::atomic_file::write_atomic(path, text.as_bytes()) {
+                return Envelope::new("termbase.flow", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
+                    "E_WRITE",
+                    format!("写 {} 失败: {err}", path.display()),
+                )]);
+            }
+        }
     }
     let exit = if miss.is_empty() { EXIT_OK } else { EXIT_VIOLATION };
     let mut messages = Vec::new();

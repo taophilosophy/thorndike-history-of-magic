@@ -1,0 +1,89 @@
+{
+  "volume": 6,
+  "copy_id": "vol6_arlima",
+  "scan_page": 28,
+  "printed_page": "4",
+  "round": 3,
+  "status": "ok",
+  "languages": ["en", "la"],
+  "scripts": ["Latn"],
+  "layout": {
+    "running_head": {"left": "", "center": "POST-COPERNICAN ASTRONOMY", "right": ""},
+    "page_number": "4",
+    "page_number_position": "top left, on the running-head line",
+    "columns": 1,
+    "margin_notes": [],
+    "footnote_columns": 1,
+    "notes": "Running head set in small capitals and centered at the head of the page; arabic page number 4 at the head left. Single column of body text. One footnote line at the foot, separated from the body by blank space only (no rule), set full measure. The last body line breaks mid-sentence ('partly') at the foot of the page. The small superscript footnote marker in the body (after 'Copernicus.') and the corresponding marker beginning the footnote line both read as a superscript 2 (tiny and slightly blurred in the scan). Non-book elements at the bottom: Google digitization logo with the words 'Digitized by Google' at bottom left, and 'Original from UNIVERSITY OF MICHIGAN' at bottom right; these are not part of the printed page and are excluded from the body blocks."
+  },
+  "blocks": [
+    {
+      "order": 1,
+      "kind": "body",
+      "lang": "en",
+      "lines": [
+        "basis of his observation, yet so shunned this labor of constructing",
+        "tables, that a computation based upon his canons does not agree",
+        "with his own observations. To this laborious task of construct-",
+        "ing tables Reinhold has given seven years, to the detriment",
+        "of his private fortune, which he might have been augmenting",
+        "by paying undertakings and divinations. It thus appears that",
+        "the Prutenic Tables were not merely a tabulation of the results",
+        "of Copernicus, although both then and since they were often",
+        "referred to roughly as Copernican, or by some such phrase as",
+        "“according to the calculation of Copernicus,” as if his canons",
+        "and reckoning and those of Reinhold were identical."
+      ],
+      "text": "basis of his observation, yet so shunned this labor of constructing\ntables, that a computation based upon his canons does not agree\nwith his own observations. To this laborious task of construct-\ning tables Reinhold has given seven years, to the detriment\nof his private fortune, which he might have been augmenting\nby paying undertakings and divinations. It thus appears that\nthe Prutenic Tables were not merely a tabulation of the results\nof Copernicus, although both then and since they were often\nreferred to roughly as Copernican, or by some such phrase as\n“according to the calculation of Copernicus,” as if his canons\nand reckoning and those of Reinhold were identical."
+    },
+    {
+      "order": 2,
+      "kind": "body",
+      "lang": "en",
+      "lines": [
+        "These Prutenic Tables found favor with many persons who",
+        "either did not accept the Copernican hypotheses in their en-",
+        "tirety, feeling that they required some modification, or who had",
+        "less interest in such theoretical and revolutionary proposals than",
+        "in practical tables which gave the positions of the planets more",
+        "accurately than the tables of the past and so would serve as",
+        "a safer basis for prediction from the stars. The Prutenic Tables",
+        "were reissued at Tübingen in 1572 and at Wittenberg in 1585",
+        "by G. Strubius. They appear to have been well received from",
+        "their first appearance and to have been supplanted only by the",
+        "Rudolphine Tables of Kepler, whereas the Copernican theory",
+        "won general acceptance only in the next century after it had been",
+        "modified and further developed by the discoveries of Kepler",
+        "and others. Tycho Brahe, however, while calling Reinhold an",
+        "“illustrious astronomer of our age,” remarked that he had been",
+        "chiefly occupied with demonstrations and numerical calculations,",
+        "and had observed the stars little, using a poor wooden quadrant",
+        "and borrowing largely in this respect from Copernicus.²"
+      ],
+      "text": "These Prutenic Tables found favor with many persons who\neither did not accept the Copernican hypotheses in their en-\ntirety, feeling that they required some modification, or who had\nless interest in such theoretical and revolutionary proposals than\nin practical tables which gave the positions of the planets more\naccurately than the tables of the past and so would serve as\na safer basis for prediction from the stars. The Prutenic Tables\nwere reissued at Tübingen in 1572 and at Wittenberg in 1585\nby G. Strubius. They appear to have been well received from\ntheir first appearance and to have been supplanted only by the\nRudolphine Tables of Kepler, whereas the Copernican theory\nwon general acceptance only in the next century after it had been\nmodified and further developed by the discoveries of Kepler\nand others. Tycho Brahe, however, while calling Reinhold an\n“illustrious astronomer of our age,” remarked that he had been\nchiefly occupied with demonstrations and numerical calculations,\nand had observed the stars little, using a poor wooden quadrant\nand borrowing largely in this respect from Copernicus.²"
+    },
+    {
+      "order": 3,
+      "kind": "body",
+      "lang": "en",
+      "lines": [
+        "Maestlin, although a defender of the Copernican system,",
+        "when discussing in 1596 the dimensions of the celestial orbs",
+        "and spheres, preferred to use the Prutenic Tables of Erasmus",
+        "Reinhold rather than De revolutionibus, “although these (fig-",
+        "ures) might have been excerpted and copied without labor partly"
+      ],
+      "text": "Maestlin, although a defender of the Copernican system,\nwhen discussing in 1596 the dimensions of the celestial orbs\nand spheres, preferred to use the Prutenic Tables of Erasmus\nReinhold rather than De revolutionibus, “although these (fig-\nures) might have been excerpted and copied without labor partly"
+    },
+    {
+      "order": 4,
+      "kind": "footnote",
+      "lang": "en",
+      "lines": [
+        "²Tycho Brahe, Opera, ed. Dreyer, III (1916), 146."
+      ],
+      "text": "²Tycho Brahe, Opera, ed. Dreyer, III (1916), 146."
+    }
+  ],
+  "text": "basis of his observation, yet so shunned this labor of constructing\ntables, that a computation based upon his canons does not agree\nwith his own observations. To this laborious task of construct-\ning tables Reinhold has given seven years, to the detriment\nof his private fortune, which he might have been augmenting\nby paying undertakings and divinations. It thus appears that\nthe Prutenic Tables were not merely a tabulation of the results\nof Copernicus, although both then and since they were often\nreferred to roughly as Copernican, or by some such phrase as\n“according to the calculation of Copernicus,” as if his canons\nand reckoning and those of Reinhold were identical.\n\nThese Prutenic Tables found favor with many persons who\neither did not accept the Copernican hypotheses in their en-\ntirety, feeling that they required some modification, or who had\nless interest in such theoretical and revolutionary proposals than\nin practical tables which gave the positions of the planets more\naccurately than the tables of the past and so would serve as\na safer basis for prediction from the stars. The Prutenic Tables\nwere reissued at Tübingen in 1572 and at Wittenberg in 1585\nby G. Strubius. They appear to have been well received from\ntheir first appearance and to have been supplanted only by the\nRudolphine Tables of Kepler, whereas the Copernican theory\nwon general acceptance only in the next century after it had been\nmodified and further developed by the discoveries of Kepler\nand others. Tycho Brahe, however, while calling Reinhold an\n“illustrious astronomer of our age,” remarked that he had been\nchiefly occupied with demonstrations and numerical calculations,\nand had observed the stars little, using a poor wooden quadrant\nand borrowing largely in this respect from Copernicus.²\n\nMaestlin, although a defender of the Copernican system,\nwhen discussing in 1596 the dimensions of the celestial orbs\nand spheres, preferred to use the Prutenic Tables of Erasmus\nReinhold rather than De revolutionibus, “although these (fig-\nures) might have been excerpted and copied without labor partly\n\n²Tycho Brahe, Opera, ed. Dreyer, III (1916), 146."
+}

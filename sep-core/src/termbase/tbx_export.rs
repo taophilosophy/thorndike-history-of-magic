@@ -589,18 +589,27 @@ fn render_view(items: &[Rec], view: &str) -> String {
     format!("{}\n", out.join("\n"))
 }
 
-fn write_sample(out_tbx: &Path, views_dir: &Path, n: usize, reg: &Path, con: &Path, name: &Path) -> Vec<Rec> {
+fn write_sample(
+    out_tbx: &Path,
+    views_dir: &Path,
+    n: usize,
+    reg: &Path,
+    con: &Path,
+    name: &Path,
+) -> Result<Vec<Rec>, String> {
     let items = migrate_items(&parse_rows(reg), &parse_rows(con), &parse_rows(name), n);
-    let _ = std::fs::write(out_tbx, render(&items));
-    let _ = std::fs::create_dir_all(views_dir);
+    crate::atomic_file::write_atomic(out_tbx, render(&items).as_bytes())
+        .map_err(|e| format!("写 {} 失败: {e}", out_tbx.display()))?;
     for (view, fn_name) in [("shu-yu", "shu-yu-sample.md"), ("ren-ming", "ren-ming-sample.md")] {
         let body = render_view(&items, view);
         let title = format!(
             "# TBX 迁移样本视图：{view}\n\n> 由 `baseline/termbase-sample.tbx` 生成，仅供往返验收；不替代正式两表。\n\n"
         );
-        let _ = std::fs::write(views_dir.join(fn_name), format!("{title}{body}"));
+        let path = views_dir.join(fn_name);
+        crate::atomic_file::write_atomic(&path, format!("{title}{body}").as_bytes())
+            .map_err(|e| format!("写 {} 失败: {e}", path.display()))?;
     }
-    items
+    Ok(items)
 }
 
 fn rel_display(root: &Path, p: &Path) -> String {
@@ -667,7 +676,13 @@ pub fn run(
         }
         let sample_out_path = root.join(sample_out);
         let views_path = root.join(views);
-        let items = write_sample(&sample_out_path, &views_path, sample_n, &reg, &con, &name);
+        let items = match write_sample(&sample_out_path, &views_path, sample_n, &reg, &con, &name) {
+            Ok(items) => items,
+            Err(err) => {
+                return Envelope::new("termbase.tbx", EXIT_DATA_ERROR)
+                    .with_errors(vec![Diagnostic::error("E_WRITE", err)]);
+            }
+        };
         return Envelope::new("termbase.tbx", EXIT_OK).with_data(json!({
             "items": items.len(),
             "out": rel_display(root, &sample_out_path),
