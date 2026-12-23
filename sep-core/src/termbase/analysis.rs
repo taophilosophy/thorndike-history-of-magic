@@ -335,17 +335,11 @@ pub fn anchors(root: &Path, args: &AnchorArgs) -> Envelope {
     } else {
         root.join(args.out_none)
     };
-    if let Some(parent) = map_path.parent() {
-        let _ = std::fs::create_dir_all(parent);
-    }
-    if let Some(parent) = none_path.parent() {
-        let _ = std::fs::create_dir_all(parent);
-    }
-    if let Err(e) = std::fs::write(&map_path, map_text) {
+    if let Err(e) = crate::atomic_file::write_atomic(&map_path, map_text.as_bytes()) {
         return Envelope::new("termbase.anchors", EXIT_DATA_ERROR)
             .with_errors(vec![crate::Diagnostic::error("anchors", e.to_string())]);
     }
-    if let Err(e) = std::fs::write(&none_path, none_text) {
+    if let Err(e) = crate::atomic_file::write_atomic(&none_path, none_text.as_bytes()) {
         return Envelope::new("termbase.anchors", EXIT_DATA_ERROR)
             .with_errors(vec![crate::Diagnostic::error("anchors", e.to_string())]);
     }
@@ -355,18 +349,19 @@ pub fn anchors(root: &Path, args: &AnchorArgs) -> Envelope {
         } else {
             root.join(jo)
         };
-        let _ = std::fs::write(
-            p,
-            serde_json::to_string_pretty(&json!({
-                "total": parsed.records.len(),
-                "valid": n_valid,
-                "parsed": n_parsed,
-                "rebuild_hit": n_rebuilt,
-                "zero_hit": n_zero,
-                "rows": json_rows,
-            }))
-            .unwrap_or_default(),
-        );
+        let text = serde_json::to_string_pretty(&json!({
+            "total": parsed.records.len(),
+            "valid": n_valid,
+            "parsed": n_parsed,
+            "rebuild_hit": n_rebuilt,
+            "zero_hit": n_zero,
+            "rows": json_rows,
+        }))
+        .unwrap_or_default();
+        if let Err(e) = crate::atomic_file::write_atomic(&p, text.as_bytes()) {
+            return Envelope::new("termbase.anchors", EXIT_DATA_ERROR)
+                .with_errors(vec![crate::Diagnostic::error("anchors", e.to_string())]);
+        }
     }
     Envelope::new("termbase.anchors", EXIT_OK).with_data(json!({
         "total": parsed.records.len(),
@@ -503,10 +498,7 @@ pub fn domains(root: &Path, anchor_map: &str, out: &str) -> Envelope {
     } else {
         root.join(out)
     };
-    if let Some(parent) = path.parent() {
-        let _ = std::fs::create_dir_all(parent);
-    }
-    if let Err(e) = std::fs::write(&path, format!("{}\n", lines.join("\n"))) {
+    if let Err(e) = crate::atomic_file::write_atomic(&path, format!("{}\n", lines.join("\n")).as_bytes()) {
         return Envelope::new("termbase.domains", EXIT_DATA_ERROR)
             .with_errors(vec![crate::Diagnostic::error("domains", e.to_string())]);
     }

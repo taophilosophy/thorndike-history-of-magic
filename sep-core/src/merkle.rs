@@ -54,12 +54,26 @@ pub fn sha256_file(path: &Path) -> std::io::Result<(String, u64)> {
     Ok((format!("{:x}", h.finalize()), total))
 }
 
+fn validate_rel(p: &str) -> Result<(), String> {
+    if p.is_empty() || p.contains('\\') || p.starts_with('/') || p.contains(':') || p.chars().any(char::is_control) {
+        return Err(format!("非法相对路径: {p:?}"));
+    }
+    for seg in p.split('/') {
+        if seg.is_empty() || seg == "." || seg == ".." {
+            return Err(format!("路径含非法段: {p:?}"));
+        }
+    }
+    Ok(())
+}
+
+fn is_sha256_hex(s: &str) -> bool {
+    s.len() == 64 && s.bytes().all(|b| b.is_ascii_hexdigit())
+}
+
 fn collect(root: &Path, dirs: &[String]) -> Result<Vec<(String, PathBuf)>, String> {
     let mut files = Vec::new();
     for d in dirs {
-        if d.contains("..") {
-            return Err(format!("--dir 不得含 ..：{d}"));
-        }
+        validate_rel(d)?;
         let base = root.join(d);
         if !base.is_dir() {
             return Err(format!("缺目录：{}", base.display()));
@@ -209,20 +223,13 @@ pub fn build(root: &Path, dirs: &[String], form: &str, out: Option<&str>) -> Env
     });
     let mut written = String::new();
     if let Some(o) = out {
-        if o.contains("..") {
+        if let Err(err) = validate_rel(o) {
             return Envelope::new("merkle build", EXIT_INPUT_MISSING)
-                .with_errors(vec![Diagnostic::error("E_PATH", "--out 不得含 ..")]);
+                .with_errors(vec![Diagnostic::error("E_PATH", format!("--out {err}"))]);
         }
         let dest = root.join(o);
-        if !dest.starts_with(root) {
-            return Envelope::new("merkle build", EXIT_INPUT_MISSING)
-                .with_errors(vec![Diagnostic::error("E_PATH", "--out 越出仓库根")]);
-        }
-        if let Some(parent) = dest.parent() {
-            let _ = fs::create_dir_all(parent);
-        }
         let text = serde_json::to_string_pretty(&manifest).unwrap_or_default() + "\n";
-        if let Err(e) = fs::write(&dest, text) {
+        if let Err(e) = crate::atomic_file::write_atomic(&dest, text.as_bytes()) {
             return Envelope::new("merkle build", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
                 "E_WRITE",
                 format!("写入 {} 失败：{e}", dest.display()),
@@ -242,9 +249,9 @@ pub fn build(root: &Path, dirs: &[String], form: &str, out: Option<&str>) -> Env
 }
 
 pub fn verify(root: &Path, manifest_path: &str) -> Envelope {
-    if manifest_path.contains("..") {
+    if let Err(err) = validate_rel(manifest_path) {
         return Envelope::new("merkle verify", EXIT_INPUT_MISSING)
-            .with_errors(vec![Diagnostic::error("E_PATH", "--manifest 不得含 ..")]);
+            .with_errors(vec![Diagnostic::error("E_PATH", format!("--manifest {err}"))]);
     }
     let path = root.join(manifest_path);
     let text = match fs::read_to_string(&path) {
@@ -263,13 +270,44 @@ pub fn verify(root: &Path, manifest_path: &str) -> Envelope {
                 .with_errors(vec![Diagnostic::error("E_MANIFEST", format!("manifest 解析失败：{e}"))]);
         }
     };
-    let form = v["form"].as_str().unwrap_or("tree");
-    let files = v["files"].as_array().cloned().unwrap_or_default();
+    let form = v["form"].as_str().unwrap_or("");
+    if !matches!(form, "tree" | "flat" | "set") {
+        return Envelope::new("merkle verify", EXIT_DATA_ERROR)
+            .with_errors(vec![Diagnostic::error("E_MANIFEST", format!("未知 form: {form:?}"))]);
+    }
+    if v["schema"].as_str() != Some(SCHEMA) {
+        return Envelope::new("merkle verify", EXIT_DATA_ERROR)
+            .with_errors(vec![Diagnostic::error("E_MANIFEST", "manifest schema 不符")]);
+    }
+    let Some(files) = v["files"].as_array() else {
+        return Envelope::new("merkle verify", EXIT_DATA_ERROR)
+            .with_errors(vec![Diagnostic::error("E_MANIFEST", "manifest 缺少 files 数组")]);
+    };
+    if v["count"].as_u64() != Some(files.len() as u64) {
+        return Envelope::new("merkle verify", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
+            "E_MANIFEST",
+            "manifest count 与 files 数量不符",
+        )]);
+    }
     let mut rows: Vec<(String, String, u64)> = Vec::new();
     let mut first_diff: Option<String> = None;
-    for f in &files {
+    let mut invalid_manifest: Option<String> = None;
+    let mut seen_paths = std::collections::HashSet::new();
+    for f in files {
         let p = f["path"].as_str().unwrap_or("");
+        if let Err(err) = validate_rel(p) {
+            invalid_manifest = Some(format!("manifest 文件路径非法: {err}"));
+            break;
+        }
+        if !seen_paths.insert(p.to_string()) {
+            invalid_manifest = Some(format!("manifest 文件路径重复: {p}"));
+            break;
+        }
         let want = f["sha256"].as_str().unwrap_or("");
+        if !is_sha256_hex(want) {
+            invalid_manifest = Some(format!("manifest sha256 非法: {p}"));
+            break;
+        }
         let want_bytes = f["bytes"].as_u64().unwrap_or(0);
         let fp = root.join(p);
         match sha256_file(&fp) {
@@ -286,6 +324,9 @@ pub fn verify(root: &Path, manifest_path: &str) -> Envelope {
                 rows.push((p.to_string(), String::new(), 0));
             }
         }
+    }
+    if let Some(err) = invalid_manifest {
+        return Envelope::new("merkle verify", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error("E_MANIFEST", err)]);
     }
     let hashes: Vec<String> = rows.iter().map(|(_, s, _)| s.clone()).collect();
     let (root_hash, _) = match form {

@@ -616,21 +616,19 @@ pub fn lint_slugs(root: &Path, slugs: &[String], strict: bool) -> serde_json::Va
     paths.sort();
     paths.dedup();
     if paths.is_empty() {
-        return json!({"status": "skipped", "files": 0, "issues": [], "missing": [], "pass": true});
+        return json!({"status": "skipped", "files": 0, "issues": [], "missing": [], "pass": false});
     }
     let env = run(root, &paths, strict);
+    let exit_code = env.exit_code;
     let mut data = env.data;
+    if !data.is_object() {
+        data = json!({});
+    }
     if let Some(obj) = data.as_object_mut() {
-        let failed = obj
-            .get("issues")
-            .and_then(|v| v.as_array())
-            .is_some_and(|a| !a.is_empty())
-            || (strict
-                && obj
-                    .get("new_missing")
-                    .and_then(|v| v.as_array())
-                    .is_some_and(|a| !a.is_empty()));
+        let failed = exit_code != crate::EXIT_OK;
         obj.insert("status".to_string(), json!(if failed { "fail" } else { "pass" }));
+        obj.insert("pass".to_string(), json!(!failed));
+        obj.insert("exit_code".to_string(), json!(exit_code));
     }
     data
 }

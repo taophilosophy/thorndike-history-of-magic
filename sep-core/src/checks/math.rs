@@ -1,5 +1,6 @@
 //! 数学保真门禁（自 `tools/check_math.py` 迁移；用户 2026-10-27 裁定）。
 
+use crate::{Diagnostic, EXIT_DATA_ERROR, EXIT_INPUT_MISSING};
 use crate::{EXIT_OK, EXIT_VIOLATION, Envelope};
 use crate::{html_entities::unescape, parser};
 use regex::Regex;
@@ -68,8 +69,15 @@ fn check_entry(root: &Path, rec: &Value) -> (usize, Vec<Value>, Vec<String>) {
         return (0, Vec::new(), Vec::new());
     };
     let md_path = root.join(md_rel);
-    let Ok(md) = std::fs::read_to_string(&md_path) else {
-        return (0, Vec::new(), Vec::new());
+    let md = match std::fs::read_to_string(&md_path) {
+        Ok(md) => md,
+        Err(err) => {
+            return (
+                0,
+                vec![json!({"kind": "md-missing", "excerpt": format!("{md_rel}: {err}")})],
+                Vec::new(),
+            );
+        }
     };
     let md_norm = norm(&md);
     let md_unesc = unescape(&md_norm);
@@ -123,15 +131,27 @@ fn check_entry(root: &Path, rec: &Value) -> (usize, Vec<Value>, Vec<String>) {
 
 pub fn run(root: &Path, slugs: &[String]) -> Envelope {
     let path = root.join("baseline/entries.json");
-    let Ok(text) = std::fs::read_to_string(&path) else {
-        return Envelope::new("check.math", EXIT_OK).with_data(json!({
-            "checked": 0, "formulas": 0, "missing": [], "unbalanced": []
-        }));
+    let text = match std::fs::read_to_string(&path) {
+        Ok(text) => text,
+        Err(err) => {
+            return Envelope::new("check.math", EXIT_INPUT_MISSING)
+                .with_errors(vec![Diagnostic::error(
+                    "E_INPUT_MISSING",
+                    format!("读 {} 失败: {err}", path.display()),
+                )])
+                .with_data(json!({"checked": 0, "formulas": 0, "missing": [], "unbalanced": []}));
+        }
     };
-    let Ok(data) = serde_json::from_str::<Value>(&text) else {
-        return Envelope::new("check.math", EXIT_OK).with_data(json!({
-            "checked": 0, "formulas": 0, "missing": [], "unbalanced": []
-        }));
+    let data: Value = match serde_json::from_str(&text) {
+        Ok(data) => data,
+        Err(err) => {
+            return Envelope::new("check.math", EXIT_DATA_ERROR)
+                .with_errors(vec![Diagnostic::error(
+                    "E_DATA_ERROR",
+                    format!("{} 非法 JSON: {err}", path.display()),
+                )])
+                .with_data(json!({"checked": 0, "formulas": 0, "missing": [], "unbalanced": []}));
+        }
     };
     let want: std::collections::HashSet<&str> = slugs.iter().map(String::as_str).collect();
     let recs: Vec<&Value> = data
@@ -158,7 +178,11 @@ pub fn run(root: &Path, slugs: &[String]) -> Envelope {
             unbalanced.push(json!({"slug": slug, "line": line}));
         }
     }
-    let code = if missing.is_empty() { EXIT_OK } else { EXIT_VIOLATION };
+    let code = if missing.is_empty() && unbalanced.is_empty() {
+        EXIT_OK
+    } else {
+        EXIT_VIOLATION
+    };
     Envelope::new("check.math", code).with_data(json!({
         "checked": recs.len(),
         "formulas": formulas,

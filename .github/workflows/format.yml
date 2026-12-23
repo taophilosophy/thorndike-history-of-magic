@@ -46,7 +46,7 @@ jobs:
         if: steps.changed.outputs.count != '0'
         continue-on-error: true
         run: |
-          xargs -r -d '\n' bunx markdownlint-cli2@0.24.2 --config .markdownlint-cli2.jsonc < "$RUNNER_TEMP/lint-files.txt"
+          xargs -r -d '\n' bunx markdownlint-cli2@0.24.2 --config .markdownlint-cli2.jsonc -- < "$RUNNER_TEMP/lint-files.txt"
 
   lint-full:
     if: github.event_name != 'pull_request'

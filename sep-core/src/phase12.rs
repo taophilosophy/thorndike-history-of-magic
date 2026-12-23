@@ -718,6 +718,13 @@ pub fn run(root: &Path, args: Phase12Args) -> Envelope {
         );
     }
     let entries_path = root.join("baseline").join("entries.json");
+    if args.no_write && args.fetch {
+        return error_env(
+            EXIT_INPUT_MISSING,
+            "E_ARGS",
+            "--no-write 与 --fetch 互斥：只读模式不得发起写盘抓取",
+        );
+    }
     if !entries_path.is_file() {
         return error_env(
             EXIT_INPUT_MISSING,
@@ -849,7 +856,7 @@ pub fn run(root: &Path, args: Phase12Args) -> Envelope {
             Vec::new()
         }
     };
-    let fidelity_env = crate::checks::fidelity::run(root, None, None, None, false, true, false);
+    let fidelity_env = crate::checks::fidelity::run(root, None, None, None, false, false, false);
     let fidelity = if fidelity_env.data.is_null() {
         Value::Null
     } else {

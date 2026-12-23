@@ -6,7 +6,7 @@
 
 use crate::term_hood::termhood_ok;
 use crate::termbase::fold::norm_key;
-use crate::{Diagnostic, EXIT_INPUT_MISSING, EXIT_OK, EXIT_VIOLATION, Envelope};
+use crate::{Diagnostic, EXIT_DATA_ERROR, EXIT_INPUT_MISSING, EXIT_OK, EXIT_VIOLATION, Envelope};
 use serde_json::{Value, json};
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
@@ -51,12 +51,22 @@ pub fn run(root: &Path, pool: Option<&str>, manifest: Option<&str>) -> Envelope 
             format!("读 {} 失败", pool_path.display()),
         )]);
     };
-    let pool_json: Value = serde_json::from_str(&text).unwrap_or(Value::Null);
-    let cands = pool_json
-        .get("candidates")
-        .and_then(Value::as_array)
-        .cloned()
-        .unwrap_or_default();
+    let pool_json: Value = match serde_json::from_str(&text) {
+        Ok(v) => v,
+        Err(err) => {
+            return Envelope::new("check.term-pool", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
+                "E_DATA_ERROR",
+                format!("候选池不是有效 JSON: {}: {err}", pool_path.display()),
+            )]);
+        }
+    };
+    let Some(cands) = pool_json.get("candidates").and_then(Value::as_array) else {
+        return Envelope::new("check.term-pool", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
+            "E_DATA_ERROR",
+            format!("候选池缺少 candidates 数组: {}", pool_path.display()),
+        )]);
+    };
+    let cands = cands.clone();
 
     let mut regress: Vec<(String, String)> = Vec::new();
     for c in &cands {
@@ -74,23 +84,53 @@ pub fn run(root: &Path, pool: Option<&str>, manifest: Option<&str>) -> Envelope 
         }
     }
 
-    let manifest_keys: Option<HashSet<String>> = manifest_path.as_ref().and_then(|p| {
-        let text = std::fs::read_to_string(p).ok()?;
-        let m: Value = serde_json::from_str(&text).ok()?;
-        let mut keys = HashSet::new();
-        if let Some(rej) = m.get("rejected").and_then(Value::as_object) {
-            for list in rej.values() {
-                if let Some(arr) = list.as_array() {
-                    for k in arr {
-                        if let Some(s) = k.as_str() {
-                            keys.insert(norm_key(s));
+    let needs_manifest = cands.iter().any(|c| {
+        c.get("status")
+            .and_then(Value::as_str)
+            .is_some_and(|s| s.starts_with("rejected:自动预筛"))
+    });
+    let manifest_keys: Option<HashSet<String>> = match manifest_path.as_ref() {
+        Some(p) => {
+            let text = match std::fs::read_to_string(p) {
+                Ok(t) => t,
+                Err(err) => {
+                    return Envelope::new("check.term-pool", EXIT_INPUT_MISSING).with_errors(vec![Diagnostic::error(
+                        "E_INPUT_MISSING",
+                        format!("读 manifest 失败 {}: {err}", p.display()),
+                    )]);
+                }
+            };
+            let m: Value = match serde_json::from_str(&text) {
+                Ok(v) => v,
+                Err(err) => {
+                    return Envelope::new("check.term-pool", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
+                        "E_DATA_ERROR",
+                        format!("manifest 非法 JSON {}: {err}", p.display()),
+                    )]);
+                }
+            };
+            let mut keys = HashSet::new();
+            if let Some(rej) = m.get("rejected").and_then(Value::as_object) {
+                for list in rej.values() {
+                    if let Some(arr) = list.as_array() {
+                        for k in arr {
+                            if let Some(s) = k.as_str() {
+                                keys.insert(norm_key(s));
+                            }
                         }
                     }
                 }
             }
+            Some(keys)
         }
-        Some(keys)
-    });
+        None if needs_manifest => {
+            return Envelope::new("check.term-pool", EXIT_INPUT_MISSING).with_errors(vec![Diagnostic::error(
+                "E_INPUT_MISSING",
+                "存在自动预筛拒绝条目但缺少 prescreen manifest",
+            )]);
+        }
+        None => None,
+    };
 
     let mut orphan: Vec<String> = Vec::new();
     if let Some(keys) = &manifest_keys {

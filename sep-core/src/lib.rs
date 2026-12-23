@@ -10,6 +10,7 @@
 //! - 告警只进 `warnings`，不改变退出码。
 
 pub mod assembly;
+mod atomic_file;
 mod axis;
 mod backfill;
 mod campaign;

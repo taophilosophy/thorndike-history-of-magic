@@ -3,7 +3,7 @@
 //! C1–C10 十类；C1–C6/C8 为硬错误，--strict 加 C7/C9，C10 恒告警。
 
 use crate::axis;
-use crate::{Diagnostic, EXIT_OK, EXIT_VIOLATION, Envelope};
+use crate::{Diagnostic, EXIT_INPUT_MISSING, EXIT_OK, EXIT_VIOLATION, Envelope};
 use regex::Regex;
 use serde::Serialize;
 use serde_json::{Value, json};
@@ -419,7 +419,7 @@ fn iter_targets(root: &Path, paths: &[String], out: &mut Vec<PathBuf>) {
                         out.push(n);
                     }
                 }
-            } else if full.extension().is_some_and(|x| x == "md") {
+            } else if full.extension().is_some_and(|x| x == "md") && full.is_file() {
                 out.push(full);
             }
         }
@@ -458,6 +458,12 @@ pub fn run(root: &Path, paths: &[String], strict: bool) -> Envelope {
     let data = load_data(root);
     let mut targets = Vec::new();
     iter_targets(root, paths, &mut targets);
+    // 显式传入路径却一个 .md 都没找到时不得空跑绿灯（H3：缺输入 fail-closed）。
+    let explicit: Vec<&String> = paths.iter().filter(|p| !p.starts_with('-')).collect();
+    if !explicit.is_empty() && targets.is_empty() {
+        return Envelope::new("check.math-zh", EXIT_INPUT_MISSING)
+            .with_errors(vec![Diagnostic::error("E_INPUT", "指定路径不存在或不含 .md 文件")]);
+    }
     let mut hard: HashSet<&str> = ["C1", "C2", "C3", "C4", "C5", "C6", "C8"].into_iter().collect();
     if strict {
         hard.extend(["C7", "C9"]);
@@ -600,6 +606,21 @@ mod tests {
         assert_eq!(env.exit_code, EXIT_OK, "C10 是告警级，不得影响退出码");
         let issues = env.data["issues"].as_array().cloned().unwrap_or_default();
         assert!(issues.iter().any(|i| i["code"] == "C10"), "{issues:?}");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn explicit_missing_input_fails_closed() {
+        // H3：显式路径不存在或目录内无 .md 时不得 0 文件绿灯。
+        let root = std::env::temp_dir().join(format!("sep-mathzh-missing-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("empty")).unwrap();
+        let env = run(&root, &["no-such-file.md".to_string()], false);
+        assert_eq!(env.exit_code, EXIT_INPUT_MISSING, "缺输入须 fail-closed");
+        assert!(!env.ok);
+        assert!(env.data.is_null());
+        let env2 = run(&root, &["empty".to_string()], false);
+        assert_eq!(env2.exit_code, EXIT_INPUT_MISSING, "空目录须 fail-closed");
         let _ = fs::remove_dir_all(&root);
     }
 

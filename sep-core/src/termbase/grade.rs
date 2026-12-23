@@ -3,7 +3,7 @@
 //! 机检为筛、人审为判（ADR-0070）：只给每条的建议档位与理由，不登记、不译名。
 
 use crate::term_hood::{COMMON_SINGLE, FOREIGN_LEXICON, GERMAN_SUFFIX_RE, NONASCII_LATIN_RE, TERM_SUFFIX_RE, WORD_RE};
-use crate::{Diagnostic, EXIT_INPUT_MISSING, EXIT_OK, Envelope};
+use crate::{Diagnostic, EXIT_DATA_ERROR, EXIT_INPUT_MISSING, EXIT_OK, Envelope};
 use regex::Regex;
 use serde::Serialize;
 use serde_json::{Map, Value, json};
@@ -198,9 +198,14 @@ pub fn run(root: &Path, pool: Option<&str>, out: Option<&str>, dry_run: bool) ->
     let mp = out_dir.join(format!("grade-{today}.md"));
     // dry-run：只报告不落盘（073-A3.1）；输出路径字段置 null 以保确定性
     if !dry_run {
-        let _ = std::fs::create_dir_all(&out_dir);
-        let _ = std::fs::write(&jp, to_indent1(&manifest));
-        let _ = std::fs::write(&mp, md);
+        for (path, text) in [(&jp, to_indent1(&manifest)), (&mp, md.clone())] {
+            if let Err(err) = crate::atomic_file::write_atomic(path, text.as_bytes()) {
+                return Envelope::new("termbase.grade", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
+                    "E_WRITE",
+                    format!("写 {} 失败: {err}", path.display()),
+                )]);
+            }
+        }
     }
     let (out_json, out_md) = if dry_run {
         (Value::Null, Value::Null)

@@ -1,5 +1,5 @@
 #![allow(clippy::collapsible_if, clippy::regex_creation_in_loops, clippy::too_many_arguments)]
-use crate::{Diagnostic, EXIT_OK, EXIT_VIOLATION, Envelope};
+use crate::{Diagnostic, EXIT_INPUT_MISSING, EXIT_OK, EXIT_VIOLATION, Envelope};
 use rayon::prelude::*;
 use regex::Regex;
 use serde::Serialize;
@@ -875,6 +875,7 @@ fn check_file(root: &Path, path: &str, errata_map: &HashMap<String, Vec<(String,
 pub fn run(root: &Path, all: bool, gate: bool, args: &[String]) -> Envelope {
     let paths: Vec<String> = if all {
         let mut out = Vec::new();
+        let mut scanned = 0usize;
         if let Ok(entries) = fs::read_dir(root.join("zh")) {
             for e in entries.flatten() {
                 let name = e.file_name().to_string_lossy().to_string();
@@ -882,6 +883,7 @@ pub fn run(root: &Path, all: bool, gate: bool, args: &[String]) -> Envelope {
                     && name.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit())
                     && e.path().is_dir()
                 {
+                    scanned += 1;
                     if let Ok(files) = fs::read_dir(e.path()) {
                         for f in files.flatten() {
                             let n = f.file_name().to_string_lossy().to_string();
@@ -893,13 +895,32 @@ pub fn run(root: &Path, all: bool, gate: bool, args: &[String]) -> Envelope {
                 }
             }
         }
+        // `--all` 扫描到单字母目录却一个 .md 都没有时同样不得空跑绿灯（H3）。
+        if scanned > 0 && out.is_empty() {
+            return Envelope::new("check.pairs", EXIT_INPUT_MISSING).with_errors(vec![Diagnostic::error(
+                "E_INPUT",
+                "--all 在 zh/ 单字母目录下未找到任何 .md",
+            )]);
+        }
         out.sort();
         out
     } else {
         args.to_vec()
     };
     if paths.is_empty() {
-        return Envelope::new("check.pairs", 2).with_errors(vec![Diagnostic::error("E_INPUT", "无路径")]);
+        return Envelope::new("check.pairs", EXIT_INPUT_MISSING)
+            .with_errors(vec![Diagnostic::error("E_INPUT", "无路径")]);
+    }
+    // 显式路径无一个存在时不得空跑绿灯（H3）。
+    if !all {
+        let missing: Vec<&String> = paths
+            .iter()
+            .filter(|p| !p.starts_with('-') && !root.join(p).exists() && !Path::new(p).exists())
+            .collect();
+        if missing.len() == paths.iter().filter(|p| !p.starts_with('-')).count() && !missing.is_empty() {
+            return Envelope::new("check.pairs", EXIT_INPUT_MISSING)
+                .with_errors(vec![Diagnostic::error("E_INPUT", "指定路径均不存在")]);
+        }
     }
     let errata_map = errata(root);
     // 文件间无依赖：按路径索引并行、按原序收集，输出与 Python 逐条同序。
@@ -945,6 +966,24 @@ pub fn run(root: &Path, all: bool, gate: bool, args: &[String]) -> Envelope {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn missing_inputs_fail_closed() {
+        // H3：空参数、路径全不存在、--all 扫到单字母目录却无 .md，均须 fail-closed。
+        let root = std::env::temp_dir().join(format!("sep-pairs-missing-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("zh").join("a")).unwrap();
+        let no_paths = run(&root, false, false, &[]);
+        assert_eq!(no_paths.exit_code, EXIT_INPUT_MISSING);
+        assert!(!no_paths.ok);
+        let gone = run(&root, false, false, &["zh/a/none.md".to_string()]);
+        assert_eq!(gone.exit_code, EXIT_INPUT_MISSING);
+        assert!(!gone.ok);
+        let empty_all = run(&root, true, false, &[]);
+        assert_eq!(empty_all.exit_code, EXIT_INPUT_MISSING, "--all 空扫须 fail-closed");
+        assert!(!empty_all.ok);
+        let _ = fs::remove_dir_all(&root);
+    }
 
     #[test]
     fn circled_ranges_are_continuous() {

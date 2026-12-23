@@ -69,8 +69,14 @@ pub fn run(
         return Envelope::new("fetch", 0).with_data(json!({"error": "无待处理词条"}));
     }
     let started = Instant::now();
-    let state = Arc::new(Mutex::new(BaselineState::load(root)));
-    let ctx = Arc::new(load_ctx(root));
+    let state = match BaselineState::load(root) {
+        Ok(state) => Arc::new(Mutex::new(state)),
+        Err(err) => return Envelope::new("fetch", 3).with_errors(vec![Diagnostic::error("E_DATA", err)]),
+    };
+    let ctx = match load_ctx(root) {
+        Ok(ctx) => Arc::new(ctx),
+        Err(err) => return Envelope::new("fetch", 3).with_errors(vec![Diagnostic::error("E_DATA", err)]),
+    };
     let root_arc = root.to_path_buf();
     let runtime = match tokio::runtime::Builder::new_multi_thread()
         .worker_threads(4)

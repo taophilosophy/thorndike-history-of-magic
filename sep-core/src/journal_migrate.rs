@@ -3,10 +3,10 @@
 //! 只读 `tasks/*.json` 的 steps+state，派生 journal 事件。默认干跑；`--go` 才清空并重写
 //! `journal/**/*.ndjson`（保留 README.md）。这是历史迁移工具，日常链路不使用。
 
-use crate::{Diagnostic, EXIT_INPUT_MISSING, EXIT_OK, EXIT_VIOLATION, Envelope};
+use crate::{Diagnostic, EXIT_DATA_ERROR, EXIT_INPUT_MISSING, EXIT_OK, EXIT_VIOLATION, Envelope};
 use regex::Regex;
 use serde_json::{Value, json};
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 use std::sync::LazyLock;
 
 static REVERT_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"回退到\s*([A-Za-z0-9._]+)").unwrap());
@@ -123,9 +123,15 @@ fn walk_tasks(dir: &Path, out: &mut Vec<PathBuf>) {
     };
     for e in rd.filter_map(Result::ok) {
         let p = e.path();
-        if p.is_dir() {
+        let Ok(meta) = std::fs::symlink_metadata(&p) else {
+            continue;
+        };
+        if meta.file_type().is_symlink() {
+            continue;
+        }
+        if meta.is_dir() {
             walk_tasks(&p, out);
-        } else if p.extension().is_some_and(|x| x == "json") {
+        } else if meta.is_file() && p.extension().is_some_and(|x| x == "json") {
             out.push(p);
         }
     }
@@ -137,12 +143,24 @@ fn walk_ndjson(dir: &Path, out: &mut Vec<PathBuf>) {
     };
     for e in rd.filter_map(Result::ok) {
         let p = e.path();
-        if p.is_dir() {
+        let Ok(meta) = std::fs::symlink_metadata(&p) else {
+            continue;
+        };
+        if meta.file_type().is_symlink() {
+            continue;
+        }
+        if meta.is_dir() {
             walk_ndjson(&p, out);
-        } else if p.extension().is_some_and(|x| x == "ndjson") {
+        } else if meta.is_file() && p.extension().is_some_and(|x| x == "ndjson") {
             out.push(p);
         }
     }
+}
+
+fn is_safe_slug(slug: &str) -> bool {
+    !slug.is_empty()
+        && !slug.starts_with('-')
+        && slug.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
 }
 
 fn letter_of(slug: &str) -> String {
@@ -152,6 +170,23 @@ fn letter_of(slug: &str) -> String {
         .map_or_else(|| "0".to_string(), |c| c.to_string())
 }
 
+fn report_destination(root: &Path, path: &str) -> Result<PathBuf, String> {
+    let root_canon = std::fs::canonicalize(root).map_err(|e| format!("解析仓库根失败: {e}"))?;
+    let pb = Path::new(path);
+    if pb.components().any(|c| matches!(c, Component::ParentDir)) {
+        return Err(format!("报告路径不得包含 `..`: {path}"));
+    }
+    let dst = if pb.is_absolute() {
+        pb.to_path_buf()
+    } else {
+        root_canon.join(pb)
+    };
+    if !dst.starts_with(&root_canon) {
+        return Err(format!("报告路径须位于仓库根内: {path}"));
+    }
+    Ok(dst)
+}
+
 /// CLI 入口：`sep journal migrate [--go] [--report PATH]`。
 pub fn run(root: &Path, go: bool, report_path: Option<&str>) -> Envelope {
     let tasks_dir = root.join("tasks");
@@ -159,6 +194,16 @@ pub fn run(root: &Path, go: bool, report_path: Option<&str>) -> Envelope {
         return Envelope::new("journal.migrate", EXIT_INPUT_MISSING)
             .with_errors(vec![Diagnostic::error("E_TASKS", "输入缺失: tasks/")]);
     }
+    let report_dst = match report_path {
+        Some(p) => match report_destination(root, p) {
+            Ok(dst) => Some(dst),
+            Err(err) => {
+                return Envelope::new("journal.migrate", EXIT_INPUT_MISSING)
+                    .with_errors(vec![Diagnostic::error("E_PATH", err)]);
+            }
+        },
+        None => None,
+    };
     let mut files = Vec::new();
     walk_tasks(&tasks_dir, &mut files);
     files.sort();
@@ -167,17 +212,30 @@ pub fn run(root: &Path, go: bool, report_path: Option<&str>) -> Envelope {
     let mut done_slugs = Vec::new();
     let mut synthetic_slugs = Vec::new();
     let mut total_events = 0usize;
+    let mut task_errors: Vec<String> = Vec::new();
     for p in files {
-        let Ok(text) = std::fs::read_to_string(&p) else {
-            continue;
+        let text = match std::fs::read_to_string(&p) {
+            Ok(text) => text,
+            Err(err) => {
+                task_errors.push(format!("读 {} 失败: {err}", p.display()));
+                continue;
+            }
         };
-        let Ok(task) = serde_json::from_str::<Value>(&text) else {
-            continue;
+        let task: Value = match serde_json::from_str(&text) {
+            Ok(task) => task,
+            Err(err) => {
+                task_errors.push(format!("解析 {} 失败: {err}", p.display()));
+                continue;
+            }
         };
         if task["slug"].as_str().is_none() || !matches!(task["kind"].as_str(), Some("retranslate" | "update")) {
             continue;
         }
         let slug = task["slug"].as_str().unwrap_or_default().to_string();
+        if !is_safe_slug(&slug) {
+            task_errors.push(format!("{} 含非法 slug: {slug:?}", p.display()));
+            continue;
+        }
         let events = derive(&task);
         total_events += events.len();
         if task["steps"]
@@ -191,29 +249,99 @@ pub fn run(root: &Path, go: bool, report_path: Option<&str>) -> Envelope {
         }
         derived.push((slug, events));
     }
+    if !task_errors.is_empty() {
+        return Envelope::new("journal.migrate", EXIT_DATA_ERROR).with_errors(
+            task_errors
+                .into_iter()
+                .map(|e| Diagnostic::error("E_DATA", e))
+                .collect(),
+        );
+    }
     done_slugs.sort();
     synthetic_slugs.sort();
 
     if go {
         let jdir = root.join("journal");
-        let mut old = Vec::new();
-        walk_ndjson(&jdir, &mut old);
-        for p in old {
-            let _ = std::fs::remove_file(&p);
+        let stamp = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_or(0, |d| d.as_nanos());
+        let staging = jdir.join(format!(".migrate-tmp-{}-{stamp}", std::process::id()));
+        if let Err(err) = std::fs::create_dir_all(&staging) {
+            return Envelope::new("journal.migrate", EXIT_DATA_ERROR)
+                .with_errors(vec![Diagnostic::error("E_WRITE", format!("建暂存目录失败: {err}"))]);
         }
+        let mut staged: Vec<(String, String, String)> = Vec::new();
+        let mut stage_err: Option<String> = None;
         for (slug, events) in &derived {
-            let dir = jdir.join(letter_of(slug));
-            if std::fs::create_dir_all(&dir).is_err() {
-                continue;
+            let letter = letter_of(slug);
+            let dir = staging.join(&letter);
+            if let Err(err) = std::fs::create_dir_all(&dir) {
+                stage_err = Some(format!("建 {} 失败: {err}", dir.display()));
+                break;
             }
             let mut text = String::new();
             for e in events {
-                if let Ok(line) = serde_json::to_string(e) {
-                    text.push_str(&line);
-                    text.push('\n');
+                match serde_json::to_string(e) {
+                    Ok(line) => {
+                        text.push_str(&line);
+                        text.push('\n');
+                    }
+                    Err(err) => {
+                        stage_err = Some(format!("序列化 {slug} 事件失败: {err}"));
+                        break;
+                    }
                 }
             }
-            let _ = std::fs::write(dir.join(format!("{slug}.ndjson")), text);
+            if stage_err.is_some() {
+                break;
+            }
+            if let Err(err) = crate::atomic_file::write_atomic(&dir.join(format!("{slug}.ndjson")), text.as_bytes()) {
+                stage_err = Some(format!("写暂存 {slug} 失败: {err}"));
+                break;
+            }
+            staged.push((slug.clone(), letter, text));
+        }
+        if let Some(err) = stage_err {
+            let _ = std::fs::remove_dir_all(&staging);
+            return Envelope::new("journal.migrate", EXIT_DATA_ERROR)
+                .with_errors(vec![Diagnostic::error("E_WRITE", err)]);
+        }
+        let mut old = Vec::new();
+        walk_ndjson(&jdir, &mut old);
+        let mut new_paths: std::collections::HashSet<PathBuf> = std::collections::HashSet::new();
+        let mut write_errs = Vec::new();
+        for (slug, letter, text) in &staged {
+            let dst = jdir.join(letter).join(format!("{slug}.ndjson"));
+            new_paths.insert(dst.clone());
+            if let Err(err) = crate::atomic_file::write_atomic(&dst, text.as_bytes()) {
+                write_errs.push(format!("写 {} 失败: {err}", dst.display()));
+            }
+        }
+        if !write_errs.is_empty() {
+            let _ = std::fs::remove_dir_all(&staging);
+            return Envelope::new("journal.migrate", EXIT_DATA_ERROR).with_errors(
+                write_errs
+                    .into_iter()
+                    .map(|e| Diagnostic::error("E_WRITE", e))
+                    .collect(),
+            );
+        }
+        for p in old {
+            if new_paths.contains(&p) {
+                continue;
+            }
+            if let Err(err) = std::fs::remove_file(&p) {
+                write_errs.push(format!("删旧 {} 失败: {err}", p.display()));
+            }
+        }
+        let _ = std::fs::remove_dir_all(&staging);
+        if !write_errs.is_empty() {
+            return Envelope::new("journal.migrate", EXIT_DATA_ERROR).with_errors(
+                write_errs
+                    .into_iter()
+                    .map(|e| Diagnostic::error("E_WRITE", e))
+                    .collect(),
+            );
         }
     }
 
@@ -225,13 +353,7 @@ pub fn run(root: &Path, go: bool, report_path: Option<&str>) -> Envelope {
         "done_slugs": done_slugs,
         "synthetic_slugs": synthetic_slugs,
     });
-    if let Some(p) = report_path {
-        let pb = Path::new(p);
-        let dst = if pb.is_absolute() {
-            pb.to_path_buf()
-        } else {
-            root.join(pb)
-        };
+    if let Some(dst) = report_dst {
         if let Some(parent) = dst.parent()
             && let Err(e) = std::fs::create_dir_all(parent)
         {
@@ -239,7 +361,7 @@ pub fn run(root: &Path, go: bool, report_path: Option<&str>) -> Envelope {
                 .with_errors(vec![Diagnostic::error("E_WRITE", e.to_string())]);
         }
         if let Ok(text) = serde_json::to_string_pretty(&report)
-            && let Err(e) = std::fs::write(&dst, format!("{text}\n"))
+            && let Err(e) = crate::atomic_file::write_atomic(&dst, format!("{text}\n").as_bytes())
         {
             return Envelope::new("journal.migrate", EXIT_VIOLATION)
                 .with_errors(vec![Diagnostic::error("E_WRITE", e.to_string())]);

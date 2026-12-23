@@ -110,6 +110,31 @@ fn parse_attrs(rest: &str) -> (Vec<(String, String)>, bool) {
     (attrs, self_closing)
 }
 
+fn find_ci_ascii(chars: &[char], start: usize, needle: &str) -> Option<usize> {
+    let bytes = needle.as_bytes();
+    if bytes.is_empty() {
+        return Some(start);
+    }
+    let first = bytes[0].to_ascii_lowercase() as char;
+    let mut idx = start;
+    while idx + bytes.len() <= chars.len() {
+        if chars[idx].to_ascii_lowercase() == first {
+            let mut matched = true;
+            for (k, &b) in bytes.iter().enumerate() {
+                if chars[idx + k].to_ascii_lowercase() != b.to_ascii_lowercase() as char {
+                    matched = false;
+                    break;
+                }
+            }
+            if matched {
+                return Some(idx);
+            }
+        }
+        idx += 1;
+    }
+    None
+}
+
 fn tokenize(html: &str) -> Vec<Token> {
     let chars: Vec<char> = html.chars().collect();
     let n = chars.len();
@@ -189,9 +214,7 @@ fn tokenize(html: &str) -> Vec<Token> {
         i = (j + 1).min(n);
         if tag_l == "script" || tag_l == "style" {
             let needle = format!("</{tag_l}");
-            let lower: String = chars[i..].iter().collect::<String>().to_lowercase();
-            if let Some(pos) = lower.find(&needle) {
-                let end_start = i + lower[..pos].chars().count();
+            if let Some(end_start) = find_ci_ascii(&chars, i, &needle) {
                 let text: String = chars[i..end_start].iter().collect();
                 out.push(Token {
                     tag: String::new(),

@@ -98,7 +98,9 @@ pub fn run(root: &Path, limit: Option<usize>, only: Option<&[String]>, channels:
     let total = items.len();
     eprintln!("[drift_scan] {total} 词条，{channels} 路并发");
 
-    let pool = rayon::ThreadPoolBuilder::new().num_threads(channels.max(1)).build();
+    let pool = rayon::ThreadPoolBuilder::new()
+        .num_threads(channels.clamp(1, 256))
+        .build();
     let results: Vec<(String, &'static str, Option<Value>)> = match pool {
         Ok(p) => p.install(|| items.par_iter().map(|(slug, pin)| scan_one(root, slug, pin)).collect()),
         Err(_) => items.iter().map(|(slug, pin)| scan_one(root, slug, pin)).collect(),
@@ -184,11 +186,8 @@ pub fn run(root: &Path, limit: Option<usize>, only: Option<&[String]>, channels:
             .join("001-sep-sync-pipeline")
             .join("results")
             .join(format!("drift-scan-{ts}.json"));
-        if let Some(dir) = rp.parent() {
-            let _ = std::fs::create_dir_all(dir);
-        }
         let body = serde_json::to_string_pretty(&out).unwrap_or_default();
-        if let Err(e) = std::fs::write(&rp, body) {
+        if let Err(e) = crate::atomic_file::write_atomic(&rp, body.as_bytes()) {
             return Envelope::new("drift-scan", EXIT_DATA_ERROR)
                 .with_errors(vec![Diagnostic::error("E_WRITE", e.to_string())]);
         }
@@ -200,8 +199,20 @@ pub fn run(root: &Path, limit: Option<usize>, only: Option<&[String]>, channels:
         );
     }
 
-    let ok = total == 0 || unchanged + changed_n + soft_n + http404_n + http_err_n > 0;
-    Envelope::new("drift-scan", if ok { EXIT_OK } else { EXIT_VIOLATION }).with_data(out)
+    let judged = unchanged + changed_n + soft_n + http404_n + http_err_n;
+    let ok = total > 0 && failure_n == 0 && judged > 0;
+    let mut env = Envelope::new("drift-scan", if ok { EXIT_OK } else { EXIT_VIOLATION }).with_data(out);
+    if !ok {
+        env = env.with_errors(vec![Diagnostic::error(
+            "E_DRIFT_SCAN",
+            if total == 0 {
+                "候选为空（无输入可判）".to_string()
+            } else {
+                format!("扫描存在失败或无可判结果：failure={failure_n}, judged={judged}")
+            },
+        )]);
+    }
+    env
 }
 
 #[cfg(test)]

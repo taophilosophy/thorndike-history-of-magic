@@ -604,28 +604,7 @@ pub fn by_section(records: &[Record]) -> BTreeMap<String, usize> {
 }
 
 pub fn write_atomic(path: &Path, content: &str) -> io::Result<()> {
-    if let Some(parent) = path.parent() {
-        fs::create_dir_all(parent)?;
-    }
-    let file = path.file_name().and_then(|s| s.to_str()).unwrap_or("termbase.tbx");
-    let tmp = path.with_file_name(format!(".{}.tmp-{}", file, std::process::id()));
-    fs::write(&tmp, content.as_bytes())?;
-    if fs::rename(&tmp, path).is_ok() {
-        return Ok(());
-    }
-    if path.exists() {
-        fs::remove_file(path)?;
-        let r = fs::rename(&tmp, path);
-        if r.is_err() {
-            let _ = fs::remove_file(&tmp);
-        }
-        return r;
-    }
-    let r = fs::rename(&tmp, path);
-    if r.is_err() {
-        let _ = fs::remove_file(&tmp);
-    }
-    r
+    crate::atomic_file::write_atomic(path, content.as_bytes())
 }
 
 #[cfg(test)]

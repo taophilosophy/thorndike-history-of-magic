@@ -56,9 +56,10 @@ fn load(root: &Path, kind: Kind) -> Result<ParsedTbx, Envelope> {
         .map_err(|e| Envelope::new("termbase", EXIT_VIOLATION).with_errors(vec![Diagnostic::error("E_PARSE", e)]))
 }
 
-/// 单写者锁：`<file>.lock` 以 create_new 建立；退出时删除。
+/// 单写者锁：`<file>.lock` 以 create_new 建立，写入唯一 token；退出时仅删除自己持有的锁。
 struct Lock {
     path: PathBuf,
+    token: String,
 }
 
 impl Lock {
@@ -67,8 +68,23 @@ impl Lock {
         match fs::OpenOptions::new().write(true).create_new(true).open(&path) {
             Ok(mut f) => {
                 use std::io::Write;
-                let _ = writeln!(f, "pid={}", std::process::id());
-                Ok(Self { path })
+                let token = format!(
+                    "pid={}-{}",
+                    std::process::id(),
+                    std::time::SystemTime::now()
+                        .duration_since(std::time::UNIX_EPOCH)
+                        .map_or(0, |d| d.as_nanos())
+                );
+                if let Err(err) = writeln!(f, "pid={}\ntoken={}", std::process::id(), token) {
+                    let _ = fs::remove_file(&path);
+                    return Err(
+                        Envelope::new("termbase", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
+                            "E_LOCK",
+                            format!("写锁失败 {}: {err}", path.display()),
+                        )]),
+                    );
+                }
+                Ok(Self { path, token })
             }
             Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {
                 let holder = fs::read_to_string(&path).unwrap_or_default();
@@ -91,12 +107,13 @@ impl Lock {
 
 impl Drop for Lock {
     fn drop(&mut self) {
-        let _ = fs::remove_file(&self.path);
+        if fs::read_to_string(&self.path).is_ok_and(|text| text.contains(&self.token)) {
+            let _ = fs::remove_file(&self.path);
+        }
     }
 }
 
-fn save(root: &Path, kind: Kind, records: &mut [Record]) -> Result<ParsedTbx, Envelope> {
-    let _lock = Lock::acquire(root, kind)?;
+fn save(root: &Path, kind: Kind, records: &mut [Record], _lock: &Lock) -> Result<ParsedTbx, Envelope> {
     // 重算 order（缺省 0 时按现有次第补）与计数。
     records.sort_by(|a, b| {
         a.section
@@ -246,6 +263,10 @@ pub fn add(root: &Path, a: &AddArgs<'_>) -> Envelope {
     if !errs.is_empty() {
         return reject("termbase add", errs);
     }
+    let lock = match Lock::acquire(root, kind) {
+        Ok(l) => l,
+        Err(e) => return e,
+    };
     let mut parsed = match load(root, kind) {
         Ok(p) => p,
         Err(e) => return e,
@@ -278,7 +299,7 @@ pub fn add(root: &Path, a: &AddArgs<'_>) -> Envelope {
         rec.source_lang = lang.to_string();
     }
     parsed.records.push(rec);
-    match save(root, kind, &mut parsed.records) {
+    match save(root, kind, &mut parsed.records, &lock) {
         Ok(_) => match check_after(root, kind) {
             Ok(chk) => ok(
                 "termbase add",
@@ -306,11 +327,15 @@ pub fn rewrite(root: &Path, kind_name: &str) -> Envelope {
         Ok(k) => k,
         Err(e) => return e,
     };
+    let lock = match Lock::acquire(root, kind) {
+        Ok(l) => l,
+        Err(e) => return e,
+    };
     let mut parsed = match load(root, kind) {
         Ok(p) => p,
         Err(e) => return e,
     };
-    match save(root, kind, &mut parsed.records) {
+    match save(root, kind, &mut parsed.records, &lock) {
         Ok(_) => match check_after(root, kind) {
             Ok(chk) => ok("termbase rewrite", json!({"kind": kind_name, "check": chk})),
             Err(e) => e,
@@ -365,6 +390,10 @@ pub fn set(root: &Path, a: &SetArgs<'_>) -> Envelope {
     {
         return reject("termbase set", vec![format!("date 须 YYYY-MM-DD：{d}")]);
     }
+    let lock = match Lock::acquire(root, kind) {
+        Ok(l) => l,
+        Err(e) => return e,
+    };
     let mut parsed = match load(root, kind) {
         Ok(p) => p,
         Err(e) => return e,
@@ -413,7 +442,7 @@ pub fn set(root: &Path, a: &SetArgs<'_>) -> Envelope {
     if rec.status != was_status && a.date.is_some() {
         rec.date = a.date.unwrap_or(&rec.date).to_string();
     }
-    match save(root, kind, &mut parsed.records) {
+    match save(root, kind, &mut parsed.records, &lock) {
         Ok(_) => match check_after(root, kind) {
             Ok(chk) => ok(
                 "termbase set",
@@ -434,6 +463,10 @@ pub fn deprecate(root: &Path, kind_name: &str, key: &str, date: &str) -> Envelop
     if !date_ok(date) {
         return reject("termbase deprecate", vec![format!("date 须 YYYY-MM-DD：{date}")]);
     }
+    let lock = match Lock::acquire(root, kind) {
+        Ok(l) => l,
+        Err(e) => return e,
+    };
     let mut parsed = match load(root, kind) {
         Ok(p) => p,
         Err(e) => return e,
@@ -443,7 +476,7 @@ pub fn deprecate(root: &Path, kind_name: &str, key: &str, date: &str) -> Envelop
     };
     parsed.records[idx].status = "deprecated".to_string();
     parsed.records[idx].date = date.to_string();
-    match save(root, kind, &mut parsed.records) {
+    match save(root, kind, &mut parsed.records, &lock) {
         Ok(_) => match check_after(root, kind) {
             Ok(chk) => ok(
                 "termbase deprecate",
@@ -467,6 +500,10 @@ pub fn rename(root: &Path, kind_name: &str, old_key: &str, new_key: &str, date: 
     if !date_ok(date) {
         return reject("termbase rename", vec![format!("date 须 YYYY-MM-DD：{date}")]);
     }
+    let lock = match Lock::acquire(root, kind) {
+        Ok(l) => l,
+        Err(e) => return e,
+    };
     let mut parsed = match load(root, kind) {
         Ok(p) => p,
         Err(e) => return e,
@@ -489,7 +526,7 @@ pub fn rename(root: &Path, kind_name: &str, old_key: &str, new_key: &str, date: 
     parsed.records[idx].key = new_key.to_string();
     parsed.records[idx].id = tbx::id_for(kind, new_key);
     parsed.records[idx].date = date.to_string();
-    match save(root, kind, &mut parsed.records) {
+    match save(root, kind, &mut parsed.records, &lock) {
         Ok(_) => match check_after(root, kind) {
             Ok(chk) => ok(
                 "termbase rename",
@@ -556,6 +593,10 @@ pub fn withdraw(root: &Path, kind_name: &str, keys: &[String], date: &str, reaso
     if reason.trim().is_empty() {
         return reject("termbase withdraw", vec!["撤回须 --reason".to_string()]);
     }
+    let lock = match Lock::acquire(root, kind) {
+        Ok(l) => l,
+        Err(e) => return e,
+    };
     let mut parsed = match load(root, kind) {
         Ok(p) => p,
         Err(e) => return e,
@@ -592,7 +633,7 @@ pub fn withdraw(root: &Path, kind_name: &str, keys: &[String], date: &str, reaso
             json!({"kind": kind_name, "dry_run": true, "changed": changed, "skipped": skipped, "message": "干跑，未写 TBX 与审计"}),
         );
     }
-    match save(root, kind, &mut parsed.records) {
+    match save(root, kind, &mut parsed.records, &lock) {
         Ok(_) => match check_after(root, kind) {
             Ok(chk) => {
                 let mut audit_errors = Vec::new();
@@ -712,6 +753,10 @@ pub fn merge(root: &Path, kind_name: &str, from: &str, to: &str, date: &str, rea
     if reason.trim().is_empty() {
         return reject("termbase merge", vec!["并键须 --reason".to_string()]);
     }
+    let lock = match Lock::acquire(root, kind) {
+        Ok(l) => l,
+        Err(e) => return e,
+    };
     let mut parsed = match load(root, kind) {
         Ok(p) => p,
         Err(e) => return e,
@@ -750,7 +795,7 @@ pub fn merge(root: &Path, kind_name: &str, from: &str, to: &str, date: &str, rea
         let remove_idx = find_index(&parsed.records, from).expect("from 仍在");
         parsed.records.remove(remove_idx);
     }
-    match save(root, kind, &mut parsed.records) {
+    match save(root, kind, &mut parsed.records, &lock) {
         Ok(_) => match check_after(root, kind) {
             Ok(chk) => {
                 let entry = json!({

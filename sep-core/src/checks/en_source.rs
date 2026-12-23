@@ -488,7 +488,11 @@ fn check_tables(raw: &str, hard: &mut Vec<Value>, info: &mut Vec<Value>, counts:
         if !tr_re.is_match(t) {
             hard.push(json!({"class": "table_no_row", "msg": format!("table 无 <tr>: {}", t.chars().take(100).collect::<String>())}));
         }
-        if t.len() > 7 && TABLE_RE.is_match(&t[7..]) {
+        let nested = t
+            .strip_prefix("<table")
+            .and_then(|rest| rest.chars().next().map(|c| &rest[c.len_utf8()..]))
+            .is_some_and(|rest| TABLE_RE.is_match(rest));
+        if nested {
             info.push(json!({"cls": "nested_table", "msg": "嵌套 table（核对转换透传）"}));
         }
     }

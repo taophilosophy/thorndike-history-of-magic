@@ -21,6 +21,7 @@ const ALLOWED_HOSTS: [&str; 2] = ["plato.stanford.edu", "www.plato.stanford.edu"
 static AGENT: LazyLock<ureq::Agent> = LazyLock::new(|| {
     let config = ureq::Agent::config_builder()
         .http_status_as_error(false)
+        .https_only(true)
         .max_redirects(0)
         .timeout_global(Some(Duration::from_secs(60)))
         .build();
@@ -49,14 +50,14 @@ fn validate_url(url: &str) -> Result<(), FetchError> {
         return Err(FetchError {
             url: url.to_string(),
             status: None,
-            detail: "URL 不在抓取白名单（仅 http/https + plato.stanford.edu）".to_string(),
+            detail: "URL 不在抓取白名单（仅 https + plato.stanford.edu）".to_string(),
         });
     };
-    if scheme != "http" && scheme != "https" {
+    if scheme != "https" {
         return Err(FetchError {
             url: url.to_string(),
             status: None,
-            detail: "URL 不在抓取白名单（仅 http/https + plato.stanford.edu）".to_string(),
+            detail: "URL 不在抓取白名单（仅 https + plato.stanford.edu）".to_string(),
         });
     }
     let authority = rest.split('/').next().unwrap_or("");
@@ -76,12 +77,11 @@ fn validate_url(url: &str) -> Result<(), FetchError> {
         return Err(FetchError {
             url: url.to_string(),
             status: None,
-            detail: "URL 不在抓取白名单（仅 http/https + plato.stanford.edu）".to_string(),
+            detail: "URL 不在抓取白名单（仅 https + plato.stanford.edu）".to_string(),
         });
     }
-    let expected = if scheme == "https" { "443" } else { "80" };
     if let Some(p) = port {
-        if p != expected {
+        if p != "443" {
             return Err(FetchError {
                 url: url.to_string(),
                 status: None,
@@ -173,8 +173,17 @@ pub fn get(root: &Path, url: &str, dest: Option<&Path>, retries: usize) -> Resul
                             continue;
                         }
                     }
-                    let body = r.body_mut().read_to_vec().unwrap_or_default();
-                    break (status, body, current.clone());
+                    match r.body_mut().read_to_vec() {
+                        Ok(body) => break (status, body, current.clone()),
+                        Err(err) => {
+                            last_err = Some(FetchError {
+                                url: current.clone(),
+                                status: Some(status),
+                                detail: format!("读取响应体失败: {err}"),
+                            });
+                            break (0u16, Vec::new(), current.clone());
+                        }
+                    }
                 }
                 Err(err) => {
                     last_err = Some(FetchError {
@@ -221,10 +230,7 @@ pub fn get(root: &Path, url: &str, dest: Option<&Path>, retries: usize) -> Resul
             });
         }
         if let Some(dest) = dest {
-            if let Some(parent) = dest.parent() {
-                let _ = fs::create_dir_all(parent);
-            }
-            if let Err(err) = fs::write(dest, &data) {
+            if let Err(err) = crate::atomic_file::write_atomic(dest, &data) {
                 return Err(FetchError {
                     url: url.to_string(),
                     status: Some(status),
@@ -249,9 +255,8 @@ mod tests {
     fn allows_sep_hosts() {
         for url in [
             "https://plato.stanford.edu/entries/abduction/",
-            "http://www.plato.stanford.edu/contents.html",
+            "https://www.plato.stanford.edu/contents.html",
             "https://plato.stanford.edu:443/contents.html",
-            "http://plato.stanford.edu:80/contents.html",
         ] {
             assert!(validate_url(url).is_ok(), "{url}");
         }
@@ -264,6 +269,9 @@ mod tests {
             "http://127.0.0.1/x",
             "https://evil.example/x",
             "ftp://plato.stanford.edu/x",
+            "http://plato.stanford.edu/x",
+            "http://www.plato.stanford.edu/contents.html",
+            "http://plato.stanford.edu:80/contents.html",
         ] {
             assert!(validate_url(url).is_err(), "{url}");
         }
@@ -273,7 +281,7 @@ mod tests {
     fn rejects_nonstandard_port_and_userinfo() {
         for url in [
             "https://plato.stanford.edu:8443/x",
-            "http://plato.stanford.edu:443/x",
+            "https://plato.stanford.edu:80/x",
             "https://user:pass@plato.stanford.edu/x",
         ] {
             assert!(validate_url(url).is_err(), "{url}");

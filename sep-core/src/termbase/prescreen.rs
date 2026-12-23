@@ -4,7 +4,7 @@
 //! `rejected:自动预筛-<类>`；默认实写，`--dry-run` 只报告。只动 new，不碰既有裁定账。
 
 use crate::term_hood::termhood_ok;
-use crate::{Diagnostic, EXIT_INPUT_MISSING, EXIT_OK, Envelope};
+use crate::{Diagnostic, EXIT_DATA_ERROR, EXIT_INPUT_MISSING, EXIT_OK, Envelope};
 use regex::Regex;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -259,7 +259,6 @@ pub fn run(root: &Path, pool: Option<&str>, out: Option<&str>, dry_run: bool) ->
     };
     let mut manifest_path = String::new();
     if !dry_run {
-        let _ = std::fs::create_dir_all(&out_dir);
         let mpath = out_dir.join(format!("prescreen-{today}.json"));
         if let Ok(old_text) = std::fs::read_to_string(&mpath)
             && let Ok(old) = serde_json::from_str::<Value>(&old_text)
@@ -300,19 +299,22 @@ pub fn run(root: &Path, pool: Option<&str>, out: Option<&str>, dry_run: bool) ->
             }
             manifest.rejected = merged;
         }
-        let _ = std::fs::write(
-            &mpath,
-            format!(
-                "{}\n",
-                json_indent1(&serde_json::to_value(&manifest).unwrap_or(Value::Null))
-            ),
+        let manifest_text = format!(
+            "{}\n",
+            json_indent1(&serde_json::to_value(&manifest).unwrap_or(Value::Null))
         );
+        if let Err(err) = crate::atomic_file::write_atomic(&mpath, manifest_text.as_bytes()) {
+            return Envelope::new("termbase.prescreen", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
+                "E_WRITE",
+                format!("写 {} 失败: {err}", mpath.display()),
+            )]);
+        }
         manifest_path = rel_display(root, &mpath);
-        let tmp = pool_path.with_extension("json.tmp");
-        let _ = std::fs::write(&tmp, json_indent1(&pool_json));
-        if std::fs::rename(&tmp, &pool_path).is_err() {
-            let _ = std::fs::write(&pool_path, json_indent1(&pool_json));
-            let _ = std::fs::remove_file(&tmp);
+        if let Err(err) = crate::atomic_file::write_atomic(&pool_path, json_indent1(&pool_json).as_bytes()) {
+            return Envelope::new("termbase.prescreen", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
+                "E_WRITE",
+                format!("写 {} 失败: {err}", pool_path.display()),
+            )]);
         }
     }
     Envelope::new("termbase.prescreen", EXIT_OK).with_data(json!({

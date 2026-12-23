@@ -93,22 +93,18 @@ fn load_summary(root: &Path) -> Result<Summary, String> {
     })
 }
 
-fn load_baseline(root: &Path) -> (usize, HashSet<String>) {
+fn load_baseline(root: &Path) -> Result<(usize, HashSet<String>), String> {
     let p = root.join("baseline").join("entries.json");
-    let Ok(text) = std::fs::read_to_string(p) else {
-        return (0, HashSet::new());
-    };
-    let Ok(v) = serde_json::from_str::<Value>(&text) else {
-        return (0, HashSet::new());
-    };
+    let text = std::fs::read_to_string(&p).map_err(|e| format!("{}: {e}", p.display()))?;
+    let v: Value = serde_json::from_str(&text).map_err(|e| format!("{}: {e}", p.display()))?;
     let slugs: HashSet<String> = v["entries"]
         .as_array()
-        .into_iter()
-        .flatten()
+        .ok_or_else(|| format!("{}: entries 非数组", p.display()))?
+        .iter()
         .filter_map(|e| e["slug"].as_str())
         .map(str::to_string)
         .collect();
-    (slugs.len(), slugs)
+    Ok((slugs.len(), slugs))
 }
 
 fn walk_tasks(dir: &Path, out: &mut Vec<PathBuf>) {
@@ -321,7 +317,12 @@ pub fn run(root: &Path, out: Option<&str>) -> Envelope {
             return Envelope::new("progress", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error("E_SUMMARY", e)]);
         }
     };
-    let (baseline_n, baseline_slugs) = load_baseline(root);
+    let (baseline_n, baseline_slugs) = match load_baseline(root) {
+        Ok(v) => v,
+        Err(e) => {
+            return Envelope::new("progress", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error("E_BASELINE", e)]);
+        }
+    };
     let tasks = load_tasks(root);
     let (nodes, mand) = match load_pipeline(root) {
         Ok(v) => v,

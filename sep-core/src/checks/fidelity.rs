@@ -850,6 +850,16 @@ pub fn run(
 ) -> Envelope {
     let baseline = load_baseline(root);
     let entries = iter_entries(root, slug, letter, limit);
+    if gate && entries.is_empty() {
+        return Envelope::new("check.fidelity", 2)
+            .with_errors(vec![Diagnostic::error("E_INPUT", "en 侧无条目可检，gate 拒绝空通过")]);
+    }
+    if gate && !root.join("baseline/entries.json").is_file() {
+        return Envelope::new("check.fidelity", 2).with_errors(vec![Diagnostic::error(
+            "E_INPUT",
+            "基线 baseline/entries.json 缺失，gate 拒绝空通过",
+        )]);
+    }
     if dump {
         if slug.is_none() {
             return Envelope::new("check.fidelity", 2)
@@ -887,7 +897,7 @@ pub fn run(
         }
     }
     let issue_total = issues.len();
-    let blocking = issues.iter().any(|i| i.rule != "no-baseline");
+    let blocking = issues.iter().any(|i| i.rule != "no-baseline" || gate);
     let exit = if gate && blocking { EXIT_VIOLATION } else { EXIT_OK };
     let report = Report {
         schema: "sep-cn-yuanwen-fidelity/1",

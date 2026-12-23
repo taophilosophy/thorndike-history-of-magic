@@ -20,6 +20,40 @@ fn slug_file(slug: &str) -> String {
     SLUG_SAFE_RE.replace_all(slug, "_").to_string()
 }
 
+fn slug_initial(slug: &str) -> String {
+    slug.chars().next().map(|c| c.to_string()).unwrap_or_default()
+}
+
+fn is_word_boundary_char(c: char) -> bool {
+    c.is_alphanumeric() || c == '_' || c == '-'
+}
+
+fn replace_bounded_slug(text: &str, needle: &str, replacement: &str) -> String {
+    if needle.is_empty() {
+        return text.to_string();
+    }
+    let mut out = String::with_capacity(text.len());
+    let mut last = 0usize;
+    let mut start = 0usize;
+    while let Some(rel) = text[start..].find(needle) {
+        let idx = start + rel;
+        let end = idx + needle.len();
+        let prev_ok = text[..idx]
+            .chars()
+            .next_back()
+            .is_none_or(|c| !is_word_boundary_char(c));
+        let next_ok = text[end..].chars().next().is_none_or(|c| !is_word_boundary_char(c));
+        if prev_ok && next_ok {
+            out.push_str(&text[last..idx]);
+            out.push_str(replacement);
+            last = end;
+        }
+        start = end;
+    }
+    out.push_str(&text[last..]);
+    out
+}
+
 fn summary_lines(root: &Path) -> Vec<String> {
     std::fs::read_to_string(root.join("zh").join("SUMMARY.md"))
         .unwrap_or_default()
@@ -353,7 +387,7 @@ fn summary_slug_lines(lines: &[String]) -> HashMap<String, (usize, String)> {
 
 fn write_summary_lines(root: &Path, lines: &[String]) -> Result<(), String> {
     let data = lines.join("\n");
-    std::fs::write(root.join("zh").join("SUMMARY.md"), data).map_err(|e| e.to_string())
+    crate::atomic_file::write_atomic(&root.join("zh").join("SUMMARY.md"), data.as_bytes()).map_err(|e| e.to_string())
 }
 
 fn walk_md(root: &Path, out: &mut Vec<std::path::PathBuf>) {
@@ -371,16 +405,23 @@ fn walk_md(root: &Path, out: &mut Vec<std::path::PathBuf>) {
         let Ok(rd) = std::fs::read_dir(&dir) else { continue };
         for e in rd.filter_map(|x| x.ok()) {
             let p = e.path();
+            let Ok(meta) = std::fs::symlink_metadata(&p) else {
+                continue;
+            };
+            if meta.file_type().is_symlink() {
+                continue;
+            }
             let name = e.file_name().to_string_lossy().to_string();
-            if p.is_dir() {
+            if meta.is_dir() {
                 if !skip.contains(&name.as_str()) {
                     stack.push(p);
                 }
-            } else if name.ends_with(".md") {
+            } else if meta.is_file() && name.ends_with(".md") {
                 out.push(p);
             }
         }
     }
+    out.sort();
 }
 
 /// `migrate-plan`：存量文件名 → slug 计划（dry-run JSON）。
@@ -406,13 +447,14 @@ pub fn migrate_plan(root: &Path) -> crate::Envelope {
         } else {
             ("", zh.as_str())
         };
+        let initial = slug_initial(slug);
         let new = if file == "README.md" {
             format!("{}/README.md", slug_file(slug))
-        } else if !dir.is_empty() && *dir != slug[..1] {
+        } else if !dir.is_empty() && *dir != initial {
             phase2 += 1;
             continue;
         } else {
-            format!("{}/{}.md", &slug[..1], slug_file(slug))
+            format!("{}/{}.md", initial, slug_file(slug))
         };
         if new != zh {
             plan.push(json!({"old": zh, "new": new, "slug": slug}));
@@ -555,7 +597,7 @@ pub fn apply_add(
             .with_errors(vec![crate::Diagnostic::error("E_SUMMARY", "基线记录缺 title")]);
     }
     let fname = slug_file(file_name.unwrap_or(slug));
-    let rel = format!("{}/{}.md", &slug[..1], fname);
+    let rel = format!("{}/{}.md", slug_initial(slug), fname);
     if root.join("zh").join(&rel).exists() {
         return crate::Envelope::new("catalog.summary-add", crate::EXIT_DATA_ERROR).with_errors(vec![
             crate::Diagnostic::error("E_SUMMARY", format!("目标文件已存在: {rel}")),
@@ -616,10 +658,11 @@ pub fn apply_add(
             .with_errors(vec![crate::Diagnostic::error("E_SUMMARY", err)]);
     }
     let full = root.join("zh").join(&rel);
-    if let Some(parent) = full.parent() {
-        let _ = std::fs::create_dir_all(parent);
+    if let Err(err) = crate::atomic_file::write_atomic(&full, format!("# {link_text}\n").as_bytes()) {
+        return crate::Envelope::new("catalog.summary-add", crate::EXIT_DATA_ERROR).with_errors(vec![
+            crate::Diagnostic::error("E_WRITE", format!("写 {} 失败: {err}", full.display())),
+        ]);
     }
-    let _ = std::fs::write(&full, format!("# {link_text}\n"));
     if let Some(mut base) = baseline(root) {
         if let Some(entries) = base.get_mut("entries").and_then(|x| x.as_array_mut()) {
             for r in entries {
@@ -664,7 +707,11 @@ pub fn apply_rename(root: &Path, slug: &str, new_slug: &str, yes: bool) -> crate
             crate::Diagnostic::error("E_SUMMARY", format!("SUMMARY 中找不到 {slug} 的条目")),
         ]);
     };
-    let new_zh = format!("{}/{}.md", &new_slug[..1], slug_file(new_slug));
+    if slug.is_empty() || new_slug.is_empty() {
+        return crate::Envelope::new("catalog.summary-rename", crate::EXIT_INPUT_MISSING)
+            .with_errors(vec![crate::Diagnostic::error("E_SUMMARY", "slug 与 new_slug 不得为空")]);
+    }
+    let new_zh = format!("{}/{}.md", slug_initial(new_slug), slug_file(new_slug));
     let mut refs = Vec::new();
     let mut files = Vec::new();
     walk_md(root, &mut files);
@@ -701,10 +748,13 @@ pub fn apply_rename(root: &Path, slug: &str, new_slug: &str, yes: bool) -> crate
         if let Ok(t) = std::fs::read_to_string(&p) {
             let mut nt = t.replace(&old_zh, &new_zh);
             if rel == "zh/SUMMARY.md" {
-                let re = Regex::new(&format!(r"(?<![\w-]){}(?![\w-])", regex::escape(slug))).unwrap();
-                nt = re.replace_all(&nt, new_slug).to_string();
+                nt = replace_bounded_slug(&nt, slug, new_slug);
             }
-            let _ = std::fs::write(&p, nt);
+            if let Err(err) = crate::atomic_file::write_atomic(&p, nt.as_bytes()) {
+                return crate::Envelope::new("catalog.summary-rename", crate::EXIT_DATA_ERROR).with_errors(vec![
+                    crate::Diagnostic::error("E_WRITE", format!("写 {} 失败: {err}", p.display())),
+                ]);
+            }
         }
     }
     if let Some(mut base) = baseline(root) {

@@ -7,7 +7,7 @@
 use super::coverage::translations;
 use super::fold::norm_key_quote;
 use crate::checks::terms::registry_rows;
-use crate::{EXIT_OK, Envelope};
+use crate::{Diagnostic, EXIT_DATA_ERROR, EXIT_OK, Envelope};
 use regex::Regex;
 use serde_json::{Map, Value, json};
 use std::collections::HashSet;
@@ -239,11 +239,8 @@ fn to_indent1<T: serde::Serialize>(v: &T) -> String {
     String::from_utf8(buf).expect("utf8")
 }
 
-fn write_atomic(path: &Path, content: &str) {
-    let tmp = path.with_file_name(format!(".audit-{}.tmp", std::process::id()));
-    if std::fs::write(&tmp, content).is_ok() {
-        let _ = std::fs::rename(&tmp, path);
-    }
+fn write_atomic(path: &Path, content: &str) -> std::io::Result<()> {
+    crate::atomic_file::write_atomic(path, content.as_bytes())
 }
 
 fn rel_display(root: &Path, p: &Path) -> String {
@@ -405,9 +402,11 @@ pub fn run(
     let md_path = out_dir.join(format!("audit-{today}.md"));
     let js_path = out_dir.join(format!("audit-{today}.json"));
     // dry-run：只报告不落盘（073-A3.1）；输出路径字段置 null 以保确定性
-    if !dry_run {
-        let _ = std::fs::create_dir_all(&out_dir);
-        write_atomic(&md_path, &md);
+    if !dry_run && let Err(err) = write_atomic(&md_path, &md) {
+        return Envelope::new("termbase.audit", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
+            "E_WRITE",
+            format!("写 {} 失败: {err}", md_path.display()),
+        )]);
     }
     let payload = json!({
         "date": today,
@@ -415,8 +414,11 @@ pub fn run(
         "counts": Value::Object(counts.clone()),
         "results": results,
     });
-    if !dry_run {
-        write_atomic(&js_path, &to_indent1(&payload));
+    if !dry_run && let Err(err) = write_atomic(&js_path, &to_indent1(&payload)) {
+        return Envelope::new("termbase.audit", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
+            "E_WRITE",
+            format!("写 {} 失败: {err}", js_path.display()),
+        )]);
     }
     let mut sorted: Vec<(&String, &Value)> = counts.iter().collect();
     sorted.sort_by_key(|(k, _)| k.as_str());
