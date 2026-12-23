@@ -38,6 +38,8 @@ const CLASSIFICATIONS: &[&str] = &[
 const DISPOSITIONS: &[&str] = &["direct_correct", "note", "record_only", "unresolved"];
 const STATUSES: &[&str] = &["recorded", "verified", "unresolved"];
 const DEFAULT_SOURCES: &[&str] = &["reprint", "first_printing"];
+/// 差异来源类别：两印真实异文 vs `en/` 转写偏离两印共同读法。
+const COMPARISON_TYPES: &[&str] = &["printing_variant", "transcription_error"];
 const RECORD_KEYS: &[&str] = &[
     "id",
     "volume",
@@ -52,6 +54,7 @@ const RECORD_KEYS: &[&str] = &[
     "annotation_required",
     "disposition",
     "status",
+    "comparison_type",
     "evidence",
     "recorded_at",
     "notes",
@@ -105,6 +108,7 @@ struct Record {
     annotation_required: bool,
     disposition: String,
     status: String,
+    comparison_type: String,
     evidence: Vec<String>,
     recorded_at: String,
     notes: String,
@@ -311,6 +315,14 @@ fn parse_record(value: &Value) -> Result<Record, Problems> {
             format!("recorded_at 须为 YYYY-MM-DD：{recorded_at}"),
         );
     }
+    let comparison_type = text_field(obj, "comparison_type", "记录", false, &mut errors);
+    if !comparison_type.is_empty() && !COMPARISON_TYPES.contains(&comparison_type.as_str()) {
+        push(
+            &mut errors,
+            "E_ERRATA_FIELD",
+            format!("comparison_type 非法：{comparison_type}（允许 printing_variant／transcription_error）"),
+        );
+    }
     let notes = match obj.get("notes") {
         Some(Value::String(s)) => s.clone(),
         Some(_) => {
@@ -386,12 +398,30 @@ fn parse_record(value: &Value) -> Result<Record, Problems> {
             "classification=other 时 notes 须说明判定",
         );
     }
-    if classification != "typesetting_only" && classification != "other" && first.text == reprint.text {
-        push(
-            &mut errors,
-            "E_ERRATA_FIELD",
-            "first_printing.text 与 reprint.text 不同才构成差异",
-        );
+    // 差异来源分两类：两印真实异文要求两读法不同；`en/` 转写偏离两印共同读法时两读法相同。
+    match comparison_type.as_str() {
+        "printing_variant"
+            if classification != "typesetting_only" && classification != "other" && first.text == reprint.text =>
+        {
+            push(
+                &mut errors,
+                "E_ERRATA_FIELD",
+                "comparison_type=printing_variant 要求 first_printing.text 与 reprint.text 不同",
+            );
+        }
+        "transcription_error"
+            if !matches!(
+                classification.as_str(),
+                "slip_grammar" | "slip_duplication" | "slip_omission" | "slip_typo"
+            ) =>
+        {
+            push(
+                &mut errors,
+                "E_ERRATA_CLASS",
+                "comparison_type=transcription_error 仅适用于手滑类（slip_*）",
+            );
+        }
+        _ => {}
     }
 
     if errors.is_empty() {
@@ -409,6 +439,7 @@ fn parse_record(value: &Value) -> Result<Record, Problems> {
             annotation_required,
             disposition,
             status,
+            comparison_type,
             evidence,
             recorded_at,
             notes,
@@ -686,6 +717,15 @@ fn status_label(code: &str) -> &'static str {
     }
 }
 
+fn comparison_label(code: &str) -> &'static str {
+    match code {
+        "printing_variant" => "两印异文",
+        "transcription_error" => "转写偏离",
+        "" => "未标",
+        _ => "未知",
+    }
+}
+
 fn roman_volume(volume: u8) -> &'static str {
     match volume {
         1 => "I",
@@ -730,7 +770,8 @@ fn render_markdown(records: &[Record]) -> String {
     out.push_str("1. 以重印或再版的为默认正确文本，通常不必专门加注。\n");
     out.push_str("2. 明显的语法疏忽、重复、漏字等“手滑”性质的错误，按翻译通行做法在译文中直接改正，通常不出注。\n");
     out.push_str("3. 仅对影响学术理解的实质性差异或残留错误出注。\n");
-    out.push_str("4. 所有差异（手滑、实质性差异、残留错误与纯排版差异）均登记于本表。\n\n");
+    out.push_str("4. 所有差异（手滑、实质性差异、残留错误与纯排版差异）均登记于本表。\n");
+    out.push_str("5. **差异来源分两类**：`printing_variant` 为两印（初印与重印／再版）真实异文，按 D-16 取重印读法；`transcription_error` 为两印读法一致而 `en/` 转写偏离，属转写缺陷、按两印共同读法改正。\n\n");
     out.push_str("## 差异性质与处置判定\n\n");
     let legend_rows = vec![
         vec![
@@ -797,9 +838,16 @@ fn render_markdown(records: &[Record]) -> String {
         let direct = rows.iter().filter(|r| r.disposition == "direct_correct").count();
         let record_only = rows.iter().filter(|r| r.disposition == "record_only").count();
         let unresolved = rows.iter().filter(|r| r.disposition == "unresolved").count();
+        let variant = rows.iter().filter(|r| r.comparison_type == "printing_variant").count();
+        let trans = rows
+            .iter()
+            .filter(|r| r.comparison_type == "transcription_error")
+            .count();
         summary_rows.push(vec![
             roman_volume(volume).to_string(),
             count.to_string(),
+            variant.to_string(),
+            trans.to_string(),
             notes.to_string(),
             direct.to_string(),
             record_only.to_string(),
@@ -810,7 +858,16 @@ fn render_markdown(records: &[Record]) -> String {
         out.push_str("（暂无登记）\n\n");
     } else {
         out.push_str(&md_table(
-            &["卷", "差异条数", "需出注", "直接改正", "仅登记", "待裁定"],
+            &[
+                "卷",
+                "差异条数",
+                "两印异文",
+                "转写偏离",
+                "需出注",
+                "直接改正",
+                "仅登记",
+                "待裁定",
+            ],
             &summary_rows,
         ));
         out.push('\n');
@@ -825,6 +882,7 @@ fn render_markdown(records: &[Record]) -> String {
         "重印／再版读法（版本）",
         "默认正确文本（来源）",
         "差异性质",
+        "差异来源",
         "处置",
         "状态",
         "凭证",
@@ -858,6 +916,7 @@ fn render_markdown(records: &[Record]) -> String {
                 reading_cell(&record.reprint),
                 format!("{}（{default_source}）", md_code(&record.default_text)),
                 classification_label(&record.classification).to_string(),
+                comparison_label(&record.comparison_type).to_string(),
                 disposition_label(&record.disposition).to_string(),
                 status_label(&record.status).to_string(),
                 md_plain(&evidence),
@@ -898,6 +957,7 @@ mod tests {
             "annotation_required": false,
             "disposition": "direct_correct",
             "status": "recorded",
+            "comparison_type": "printing_variant",
             "evidence": ["页图核验"],
             "recorded_at": "2026-12-22",
             "notes": ""
@@ -1013,14 +1073,14 @@ mod tests {
             "\"locator\":\"正文\",\"first_printing\":{\"edition\":\"e\",\"witness\":\"w\",\"text\":\"a\"},",
             "\"reprint\":{\"edition\":\"e\",\"witness\":\"w\",\"text\":\"b\"},\"default_text\":\"b\",",
             "\"default_source\":\"reprint\",\"classification\":\"slip_typo\",\"annotation_required\":false,",
-            "\"disposition\":\"direct_correct\",\"status\":\"recorded\",\"evidence\":[\"e\"],",
+            "\"disposition\":\"direct_correct\",\"status\":\"recorded\",\"comparison_type\":\"printing_variant\",\"evidence\":[\"e\"],",
             "\"recorded_at\":\"2026-12-22\",\"notes\":\"\"}\n",
             "not json\n",
             "{\"id\":\"E-0001\",\"volume\":1,\"chapter\":\"c\",\"printed_page\":\"1\",",
             "\"locator\":\"正文\",\"first_printing\":{\"edition\":\"e\",\"witness\":\"w\",\"text\":\"a\"},",
             "\"reprint\":{\"edition\":\"e\",\"witness\":\"w\",\"text\":\"b\"},\"default_text\":\"b\",",
             "\"default_source\":\"reprint\",\"classification\":\"slip_typo\",\"annotation_required\":false,",
-            "\"disposition\":\"direct_correct\",\"status\":\"recorded\",\"evidence\":[\"e\"],",
+            "\"disposition\":\"direct_correct\",\"status\":\"recorded\",\"comparison_type\":\"printing_variant\",\"evidence\":[\"e\"],",
             "\"recorded_at\":\"2026-12-22\",\"notes\":\"\"}\n",
         );
         let records = parse_jsonl(text, &mut outcome);
@@ -1171,5 +1231,53 @@ mod tests {
         let mut bad8 = base.clone();
         bad8["recorded_at"] = json!("2026-13-40");
         assert!(codes(&bad8).iter().any(|c| c == "E_ERRATA_DATE"));
+    }
+
+    #[test]
+    fn comparison_type_rules() {
+        // transcription_error：两印同读、仅手滑类；printing_variant：两印须不同。
+        let mut same = valid_value();
+        same["reprint"]["text"] = json!(same["first_printing"]["text"].as_str().unwrap());
+        same["default_text"] = same["first_printing"]["text"].clone();
+        same["comparison_type"] = json!("printing_variant");
+        assert!(codes(&same).iter().any(|c| c == "E_ERRATA_FIELD"), "{:?}", codes(&same));
+
+        let mut trans = valid_value();
+        trans["reprint"]["text"] = trans["first_printing"]["text"].clone();
+        trans["default_text"] = trans["first_printing"]["text"].clone();
+        trans["comparison_type"] = json!("transcription_error");
+        assert!(codes(&trans).is_empty(), "{:?}", codes(&trans));
+
+        let mut bad = valid_value();
+        bad["comparison_type"] = json!("substantive_shift");
+        assert!(codes(&bad).iter().any(|c| c == "E_ERRATA_FIELD"));
+
+        let mut non_slip = trans.clone();
+        non_slip["comparison_type"] = json!("transcription_error");
+        non_slip["classification"] = json!("substantive");
+        non_slip["disposition"] = json!("note");
+        non_slip["annotation_required"] = json!(true);
+        assert!(
+            codes(&non_slip).iter().any(|c| c == "E_ERRATA_CLASS"),
+            "{:?}",
+            codes(&non_slip)
+        );
+    }
+
+    #[test]
+    fn comparison_label_and_summary() {
+        for code in ["printing_variant", "transcription_error", "", "x"] {
+            assert!(!comparison_label(code).is_empty());
+        }
+        let mut a = valid_value();
+        let r: Record = parse_record(&a).unwrap();
+        a["comparison_type"] = json!("transcription_error");
+        a["reprint"]["text"] = a["first_printing"]["text"].clone();
+        a["default_text"] = a["first_printing"]["text"].clone();
+        let b: Record = parse_record(&a).unwrap();
+        let md = render_markdown(&[r, b]);
+        assert!(md.contains("两印异文"));
+        assert!(md.contains("转写偏离"));
+        assert!(md.contains("差异来源"));
     }
 }

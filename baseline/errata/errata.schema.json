@@ -20,7 +20,8 @@
     "disposition",
     "status",
     "evidence",
-    "recorded_at"
+    "recorded_at",
+    "comparison_type"
   ],
   "properties": {
     "id": {
@@ -56,7 +57,10 @@
     },
     "default_source": {
       "type": "string",
-      "enum": ["reprint", "first_printing"]
+      "enum": [
+        "reprint",
+        "first_printing"
+      ]
     },
     "classification": {
       "type": "string",
@@ -76,11 +80,20 @@
     },
     "disposition": {
       "type": "string",
-      "enum": ["direct_correct", "note", "record_only", "unresolved"]
+      "enum": [
+        "direct_correct",
+        "note",
+        "record_only",
+        "unresolved"
+      ]
     },
     "status": {
       "type": "string",
-      "enum": ["recorded", "verified", "unresolved"]
+      "enum": [
+        "recorded",
+        "verified",
+        "unresolved"
+      ]
     },
     "evidence": {
       "type": "array",
@@ -98,13 +111,25 @@
     "notes": {
       "type": "string",
       "default": ""
+    },
+    "comparison_type": {
+      "type": "string",
+      "enum": [
+        "printing_variant",
+        "transcription_error"
+      ],
+      "description": "差异来源：两印真实异文（printing_variant）或 en/ 转写偏离两印共同读法（transcription_error）"
     }
   },
   "$defs": {
     "reading": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["edition", "witness", "text"],
+      "required": [
+        "edition",
+        "witness",
+        "text"
+      ],
       "properties": {
         "edition": {
           "type": "string",
@@ -123,79 +148,213 @@
   "allOf": [
     {
       "if": {
-        "properties": { "disposition": { "const": "note" } },
-        "required": ["disposition"]
+        "properties": {
+          "disposition": {
+            "const": "note"
+          }
+        },
+        "required": [
+          "disposition"
+        ]
       },
       "then": {
         "properties": {
-          "annotation_required": { "const": true },
-          "classification": { "enum": ["substantive", "residual_error"] }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": { "disposition": { "const": "direct_correct" } },
-        "required": ["disposition"]
-      },
-      "then": {
-        "properties": {
-          "annotation_required": { "const": false },
+          "annotation_required": {
+            "const": true
+          },
           "classification": {
-            "enum": ["slip_grammar", "slip_duplication", "slip_omission", "slip_typo"]
+            "enum": [
+              "substantive",
+              "residual_error"
+            ]
           }
         }
       }
     },
     {
       "if": {
-        "properties": { "disposition": { "const": "record_only" } },
-        "required": ["disposition"]
+        "properties": {
+          "disposition": {
+            "const": "direct_correct"
+          }
+        },
+        "required": [
+          "disposition"
+        ]
       },
       "then": {
         "properties": {
-          "annotation_required": { "const": false },
-          "classification": { "enum": ["typesetting_only", "other"] }
+          "annotation_required": {
+            "const": false
+          },
+          "classification": {
+            "enum": [
+              "slip_grammar",
+              "slip_duplication",
+              "slip_omission",
+              "slip_typo"
+            ]
+          }
         }
       }
     },
     {
       "if": {
-        "properties": { "disposition": { "const": "unresolved" } },
-        "required": ["disposition"]
+        "properties": {
+          "disposition": {
+            "const": "record_only"
+          }
+        },
+        "required": [
+          "disposition"
+        ]
       },
       "then": {
         "properties": {
-          "annotation_required": { "const": false }
+          "annotation_required": {
+            "const": false
+          },
+          "classification": {
+            "enum": [
+              "typesetting_only",
+              "other"
+            ]
+          }
         }
       }
     },
     {
       "if": {
-        "properties": { "status": { "const": "unresolved" } },
-        "required": ["status"]
+        "properties": {
+          "disposition": {
+            "const": "unresolved"
+          }
+        },
+        "required": [
+          "disposition"
+        ]
       },
       "then": {
-        "properties": { "disposition": { "const": "unresolved" } }
+        "properties": {
+          "annotation_required": {
+            "const": false
+          }
+        }
       }
     },
     {
       "if": {
-        "properties": { "disposition": { "const": "unresolved" } },
-        "required": ["disposition"]
+        "properties": {
+          "status": {
+            "const": "unresolved"
+          }
+        },
+        "required": [
+          "status"
+        ]
       },
       "then": {
-        "properties": { "status": { "const": "unresolved" } }
+        "properties": {
+          "disposition": {
+            "const": "unresolved"
+          }
+        }
       }
     },
     {
       "if": {
-        "properties": { "classification": { "const": "other" } },
-        "required": ["classification"]
+        "properties": {
+          "disposition": {
+            "const": "unresolved"
+          }
+        },
+        "required": [
+          "disposition"
+        ]
       },
       "then": {
-        "properties": { "notes": { "minLength": 1 } },
-        "required": ["notes"]
+        "properties": {
+          "status": {
+            "const": "unresolved"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "classification": {
+            "const": "other"
+          }
+        },
+        "required": [
+          "classification"
+        ]
+      },
+      "then": {
+        "properties": {
+          "notes": {
+            "minLength": 1
+          }
+        },
+        "required": [
+          "notes"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "comparison_type": {
+            "const": "printing_variant"
+          }
+        },
+        "required": [
+          "comparison_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "classification": {
+            "enum": [
+              "slip_grammar",
+              "slip_duplication",
+              "slip_omission",
+              "slip_typo",
+              "substantive",
+              "residual_error",
+              "typesetting_only",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "comparison_type": {
+            "const": "transcription_error"
+          }
+        },
+        "required": [
+          "comparison_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "classification": {
+            "enum": [
+              "slip_grammar",
+              "slip_duplication",
+              "slip_omission",
+              "slip_typo"
+            ]
+          },
+          "annotation_required": {
+            "const": false
+          }
+        }
       }
     }
   ]

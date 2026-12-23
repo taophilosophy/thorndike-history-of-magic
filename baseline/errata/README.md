@@ -30,6 +30,8 @@
 | `typesetting_only` | 纯排版差异 | 仅登记 | 否 |
 | `other` | 其他（备注说明） | 待裁定 | 否 |
 
+`comparison_type` 取值：`printing_variant`（两印真实异文，按 D-16 取重印读法）、`transcription_error`（`en/` 转写偏离两印共同读法，按共同读法改正，仅限 `slip_*`）。
+
 `disposition` 取值：`direct_correct`（译文直接改正）、`note`（出注）、`record_only`（仅登记）、`unresolved`（待裁定）。校验器强制：`note` 仅允许 `substantive`／`residual_error` 且 `annotation_required=true`；`direct_correct` 仅允许 `slip_*`；`record_only` 仅允许 `typesetting_only`／`other`；`unresolved` 与 `status=unresolved` 成对出现。
 
 ## 使用与门禁

@@ -16,7 +16,12 @@
 3. 仅对影响学术理解的实质性差异或残留错误出注；
 4. 所有差异均登记于本表——不只登记需出注者。
 
-登记范围：八卷全部已登记有效扫描本之间（初版初印与重印／再版、重印与重印）已核实的正文、脚注、边注与表格文字差异；纯排版与扫描伪影单列，不进入“出注”类。当前仅录入已核实条目，随 B／C／D 组逐段比较与裁定增量补全；本表未闭合前不得宣称“全部差异已登记”。
+登记范围分两类（`comparison_type`）：
+
+* `printing_variant`——两印（初版初印与重印／再版，或重印彼此之间）真实文字异文；按 D-16 取重印／再版读法。
+* `transcription_error`——两印读法一致、但 `en/` 转写偏离两印共同读法；属转写缺陷，按两印共同读法改正，仅适用于手滑类（`slip_*`）。
+
+以上均须登记已核实的正文、脚注、边注与表格文字差异；纯排版与扫描伪影单列，不进入“出注”类。当前仅录入已核实条目，随 B／C／D 组逐段比较与裁定增量补全；本表未闭合前不得宣称“全部差异已登记”。
 
 ## 2 JSONL 约定
 
@@ -41,6 +46,7 @@
 | `annotation_required` | boolean | 是 | 读者可见译注是否必需；仅 `disposition=note` 为 `true` |
 | `disposition` | string | 是 | `direct_correct`／`note`／`record_only`／`unresolved` |
 | `status` | string | 是 | `recorded`（已登记）／`verified`（已核实）／`unresolved`（待裁定） |
+| `comparison_type` | string | 是 | 差异来源：`printing_variant`（两印真实异文）／`transcription_error`（`en/` 转写偏离两印共同读法） |
 | `evidence` | array | 是 | 至少 1 条非空字符串；页图、转写台账、比对记录或报告路径 |
 | `recorded_at` | string | 是 | 登记日期 `YYYY-MM-DD` |
 | `notes` | string | 否 | 备注；`classification=other` 时必填 |
