@@ -61,6 +61,12 @@
   * 2026-12-21 已对全部 41 本历史对校本逐页图 OCR 复核版权页并更正 `printing_year`／`source_note`（见 `_sources/audit/alt_printing_corrections-2026-12-21.md`、`state/historical_screening.md`）；其中 `vol4_1934_zl-64265af4.pdf` 为现代重印（`"later"`），`vol4_1934_ignca38121.pdf` 版权页列 1934/1953/1960、实际印次待核（`"later"`）。
   * 用户 2026-12-21 裁定：历史对校本仅删除缺陷副本 `vol1_1923_duxiu.pdf`（缺版权页），其余 40 本全部保留作比较（不计成本，力求最佳）；文字基准依 ADR-0130（2026-12-18）统一为八卷初版初印，各卷后印次与 1929 订正二印均作对校本／见证本，异文按 `specs/001` 逐条裁定。
 
+## 内容形态台账（rev 9／L1，2026-12-24）
+
+* `content.jsonl`、`characters.jsonl`：字段、枚举与跨字段规则见 `specs/001-critical-en-base-text/contracts/content-forms.md`；L1 工具 `thorndike content check --volume <N>` 校验；当前 B lane 尚未产出，字段说明以契约为准。
+* `en/assets/<Volume_Folder>/manifest.json`：资产台账；裁切图只从页图原像素裁切，PNG，空 alt 链接用 `../assets/<Volume_Folder>/<file>`；契约与 Schema 同在 `contracts/`。
+* 本目录既有 `pages.jsonl`／`layout.jsonl` 字段不变；`layout.jsonl` 增 `content_types`／`content_status`／`content_regions`，由 L2 随 B lane 写入。
+
 ## 校验
 
 ```sh
