@@ -1,9 +1,11 @@
-//! `errata`：全局勘误表的校验与人读渲染（001-I1）。
+//! `errata`：全局勘误表的校验与人读渲染（001-I1、ADR-0148）。
 //!
-//! 机器事实源 `baseline/errata/errata.jsonl`（JSONL，ISO/IEC 21778:2017）；
+//! 唯一登记面为按卷分片 `baseline/errata/shards/errata-vol01…08.jsonl`（ADR-0148 条 1）：
+//! 每分片只收本卷记录，卷号与文件名一致，历史号 `E-0001–E-0999` 保留、卷 N 新号自 `E-N001` 起。
+//! `baseline/errata/errata.jsonl` 与 `baseline/errata/errata.md` 均为生成产物（禁手改）：
+//! 前者由 `errata render --merge` 从八分片确定性装配，后者由同一渲染路径生成。
 //! 记录契约 `baseline/errata/errata.schema.json` 与
-//! `specs/001-critical-en-base-text/contracts/errata-jsonl.md`；人读表
-//! `baseline/errata/errata.md` 由本模块确定性渲染（禁手改）。
+//! `specs/001-critical-en-base-text/contracts/errata-jsonl.md`。
 //!
 //! 内部原则（D-16，2026-12-22）：以重印或再版的为默认正确文本，通常不必专门加注；
 //! 明显的语法疏忽、重复、漏字等“手滑”性质的错误在译文中直接改正，通常不出注；
@@ -16,14 +18,21 @@ use std::path::{Path, PathBuf};
 
 use clap::Subcommand;
 use serde_json::{Map, Value, json};
+use unicode_normalization::UnicodeNormalization;
 
 use crate::outcome::{AppError, Outcome};
 use crate::util::{page_label_kind, rel};
 
-/// 默认机器事实源路径（相对 `--root`）。
+/// 默认机器事实源路径（相对 `--root`）：由分片合并装配的产物，禁手改。
 pub const DEFAULT_INPUT: &str = "baseline/errata/errata.jsonl";
 /// 默认人读渲染产物路径（相对 `--root`）。
 pub const DEFAULT_OUTPUT: &str = "baseline/errata/errata.md";
+/// 默认按卷分片目录（相对 `--root`，ADR-0148 条 1.1）。
+pub const DEFAULT_SHARDS: &str = "baseline/errata/shards";
+/// 分片卷数（卷 I–VIII）；分片集合固定，空卷保留空文件。
+pub const SHARD_VOLUMES: u8 = 8;
+/// 卷分片文件名的前缀与后缀（中间为两位卷号）。
+const SHARD_STEM: (&str, &str) = ("errata-vol", ".jsonl");
 
 const CLASSIFICATIONS: &[&str] = &[
     "slip_grammar",
@@ -64,15 +73,25 @@ const READING_KEYS: &[&str] = &["edition", "witness", "text"];
 /// `thorndike errata` 子命令。
 #[derive(Debug, Clone, PartialEq, Eq, Subcommand)]
 pub enum ErrataWhat {
-    /// 校验 JSONL 勘误表（字段、枚举、原则一致性、编号唯一）
+    /// 校验 JSONL 勘误表（字段、枚举、原则一致性、编号唯一）；`--shards` 改为逐分片校验
     Check {
         /// JSONL 勘误表（相对 `--root` 或绝对路径；缺省 `baseline/errata/errata.jsonl`）
         #[arg(long)]
         file: Option<PathBuf>,
+        /// 按卷分片目录（相对 `--root` 或绝对路径；单独 `--shards` 时取 `baseline/errata/shards`）
+        #[arg(
+            long,
+            value_name = "DIR",
+            num_args = 0..=1,
+            default_missing_value = "baseline/errata/shards"
+        )]
+        shards: Option<PathBuf>,
     },
-    /// 由 JSONL 渲染人读 Markdown（确定性输出；`--check` 只校验不写盘）
+    /// 由 JSONL 渲染人读 Markdown（确定性输出；`--check` 只校验不写盘）；`--merge` 改为分片合并装配
     Render {
         /// JSONL 勘误表（相对 `--root` 或绝对路径；缺省 `baseline/errata/errata.jsonl`）
+        ///
+        /// 与 `--merge` 同用时表示装配产物路径（即 merge 的输出）。
         #[arg(long)]
         file: Option<PathBuf>,
         /// 输出 Markdown（相对 `--root` 或绝对路径；缺省 `baseline/errata/errata.md`）
@@ -81,6 +100,14 @@ pub enum ErrataWhat {
         /// 仅校验既有输出与渲染结果一致，不写盘
         #[arg(long)]
         check: bool,
+        /// 由按卷分片合并装配 `errata.jsonl` 并渲染人读表（相对 `--root` 或绝对路径；单独 `--merge` 时取 `baseline/errata/shards`）
+        #[arg(
+            long,
+            value_name = "DIR",
+            num_args = 0..=1,
+            default_missing_value = "baseline/errata/shards"
+        )]
+        merge: Option<PathBuf>,
     },
 }
 
@@ -494,17 +521,193 @@ fn resolve(root: &Path, path: &Path) -> PathBuf {
     }
 }
 
+/// 卷 `volume` 的分片文件名（`errata-volNN.jsonl`，ADR-0148 条 1.1）。
+fn shard_name(volume: u8) -> String {
+    format!("{}{volume:02}{}", SHARD_STEM.0, SHARD_STEM.1)
+}
+
+fn shard_path(dir: &Path, volume: u8) -> PathBuf {
+    dir.join(shard_name(volume))
+}
+
+/// 一条已校验的分片记录及其原始行文本。
+///
+/// merge 保留原始行而不重新序列化，保证装配产物与登记行逐字节一致。
+#[derive(Debug, Clone)]
+struct ShardEntry {
+    record: Record,
+    line: String,
+}
+
+/// 编号是否落在卷 `volume` 的合法号段（ADR-0148 条 2）。
+///
+/// 历史号 `E-0001–E-0999` 保留原号、不绑定卷；卷 N 新号为 `E-N001–E-N999`
+/// （即 `1000N+1..=1000N+999`），故首位数字即卷号，`E-9001` 起不分配。
+fn id_in_range(id: &str, volume: u8) -> bool {
+    let Some(number) = id.strip_prefix("E-").and_then(|rest| rest.parse::<u32>().ok()) else {
+        return false;
+    };
+    if (1..=999).contains(&number) {
+        return true;
+    }
+    let base = 1000 * u32::from(volume);
+    (base + 1..=base + 999).contains(&number)
+}
+
+/// 分片文件约定（ADR-0148 条 1.3）：UTF-8 无 BOM、LF、NFC、文件尾单换行；空文件零字节合法。
+fn check_shard_format(text: &str, label: &str, outcome: &mut Outcome) {
+    if text.is_empty() {
+        return;
+    }
+    if text.starts_with('\u{feff}') {
+        outcome.err("E_ERRATA_SHARD_FORMAT", format!("{label} 含 UTF-8 BOM；分片须无 BOM"));
+    }
+    if text.contains('\r') {
+        outcome.err("E_ERRATA_SHARD_FORMAT", format!("{label} 含 CR；分片须为 LF 换行"));
+    }
+    let normalized: String = text.nfc().collect();
+    if normalized != text {
+        outcome.err("E_ERRATA_SHARD_FORMAT", format!("{label} 非 NFC 归一化形态"));
+    }
+    if !text.ends_with('\n') {
+        outcome.err("E_ERRATA_SHARD_FORMAT", format!("{label} 文件尾缺单个换行"));
+    } else if text.ends_with("\n\n") {
+        outcome.err(
+            "E_ERRATA_SHARD_FORMAT",
+            format!("{label} 文件尾有多余空行；须为单个换行"),
+        );
+    }
+}
+
+/// 读取并校验八分片全集；缺失分片按空处理但记 `E_ERRATA_SHARD_MISSING`（ADR-0148 条 1.1 硬拦静默漏条）。
+///
+/// 返回全部合法记录（含原始行），并把「实际存在分片数」写入 `data.shards`。
+fn collect_shards(dir: &Path, root: &Path, outcome: &mut Outcome) -> Result<Vec<ShardEntry>, AppError> {
+    if !dir.is_dir() {
+        return Err(AppError::Missing(format!("分片目录不存在: {}", rel(root, dir))));
+    }
+    let mut entries = Vec::new();
+    let mut seen: BTreeSet<String> = BTreeSet::new();
+    let mut present = 0usize;
+    for volume in 1..=SHARD_VOLUMES {
+        let path = shard_path(dir, volume);
+        let label = rel(root, &path);
+        if !path.is_file() {
+            outcome.err(
+                "E_ERRATA_SHARD_MISSING",
+                format!("{label} 缺失；八分片全集须存在（空文件合法，ADR-0148 条 1.1）"),
+            );
+            continue;
+        }
+        present += 1;
+        let text = fs::read_to_string(&path).map_err(|e| AppError::Data(format!("无法读取 {label}: {e}")))?;
+        check_shard_format(&text, &label, outcome);
+        for (idx, line) in text.lines().enumerate() {
+            if line.trim().is_empty() {
+                continue;
+            }
+            let value: Value = match serde_json::from_str(line) {
+                Ok(v) => v,
+                Err(err) => {
+                    outcome.err(
+                        "E_ERRATA_JSON",
+                        format!("{label} 第 {} 行不是有效 JSON: {err}", idx + 1),
+                    );
+                    continue;
+                }
+            };
+            match parse_record(&value) {
+                Ok(record) => {
+                    let mut keep = true;
+                    if record.volume != volume {
+                        outcome.err(
+                            "E_ERRATA_SHARD_VOLUME",
+                            format!(
+                                "{label} 第 {} 行 volume={} 与文件名卷号 {volume} 不符（跨卷记录不得入此分片）",
+                                idx + 1,
+                                record.volume
+                            ),
+                        );
+                        keep = false;
+                    }
+                    if !id_in_range(&record.id, volume) {
+                        outcome.err(
+                            "E_ERRATA_ID_RANGE",
+                            format!(
+                                "{label} 第 {} 行 id {} 不在卷 {volume} 号段（历史号 E-0001–E-0999 或新号 E-{volume}001–E-{volume}999）",
+                                idx + 1,
+                                record.id
+                            ),
+                        );
+                        keep = false;
+                    }
+                    if !seen.insert(record.id.clone()) {
+                        outcome.err(
+                            "E_ERRATA_ID",
+                            format!("{label} 第 {} 行 id 跨分片重复：{}", idx + 1, record.id),
+                        );
+                        keep = false;
+                    }
+                    if keep {
+                        entries.push(ShardEntry {
+                            record,
+                            line: line.to_string(),
+                        });
+                    }
+                }
+                Err(problems) => {
+                    for (code, message) in problems {
+                        outcome.err(&code, format!("{label} 第 {} 行：{message}", idx + 1));
+                    }
+                }
+            }
+        }
+    }
+    outcome.data["shards"] = json!(present);
+    Ok(entries)
+}
+
+/// 按契约 §2 的 `(volume, 印刷页规范序, id)` 合并分片，保留原始行字节。
+///
+/// 同一输入两次运行字节一致（`id` 全局唯一使排序成为全序）。
+fn merged_jsonl(entries: &[ShardEntry]) -> String {
+    let mut sorted: Vec<&ShardEntry> = entries.iter().collect();
+    sorted.sort_by_key(|entry| sort_key(&entry.record));
+    let mut out = String::new();
+    for entry in sorted {
+        out.push_str(&entry.line);
+        out.push('\n');
+    }
+    out
+}
+
 /// 按子命令分派。
 pub fn run(what: &ErrataWhat, root: &Path) -> Result<Outcome, AppError> {
     match what {
-        ErrataWhat::Check { file } => {
-            let path = resolve(root, file.as_deref().unwrap_or_else(|| Path::new(DEFAULT_INPUT)));
-            check_file(&path, root)
-        }
-        ErrataWhat::Render { file, out, check } => {
-            let input = resolve(root, file.as_deref().unwrap_or_else(|| Path::new(DEFAULT_INPUT)));
+        ErrataWhat::Check { file, shards } => match shards {
+            Some(dir) => check_shards(&resolve(root, dir), root),
+            None => {
+                let path = resolve(root, file.as_deref().unwrap_or_else(|| Path::new(DEFAULT_INPUT)));
+                check_file(&path, root)
+            }
+        },
+        ErrataWhat::Render {
+            file,
+            out,
+            check,
+            merge,
+        } => {
             let output = resolve(root, out.as_deref().unwrap_or_else(|| Path::new(DEFAULT_OUTPUT)));
-            render_file(&input, &output, *check, root)
+            match merge {
+                Some(dir) => {
+                    let merged = resolve(root, file.as_deref().unwrap_or_else(|| Path::new(DEFAULT_INPUT)));
+                    render_merge(&resolve(root, dir), &merged, &output, *check, root)
+                }
+                None => {
+                    let input = resolve(root, file.as_deref().unwrap_or_else(|| Path::new(DEFAULT_INPUT)));
+                    render_file(&input, &output, *check, root)
+                }
+            }
         }
     }
 }
@@ -522,6 +725,21 @@ fn check_file(path: &Path, root: &Path) -> Result<Outcome, AppError> {
     Ok(outcome)
 }
 
+/// `errata check --shards`：五谓词（存在性、schema、卷号一致、跨分片唯一与号段、凭证与日期）由既有校验路径承担。
+fn check_shards(dir: &Path, root: &Path) -> Result<Outcome, AppError> {
+    let mut outcome = Outcome::new(json!({
+        "dir": rel(root, dir),
+        "shards": 0,
+        "records": 0,
+        "note_required": 0,
+    }));
+    let entries = collect_shards(dir, root, &mut outcome)?;
+    let note_required = entries.iter().filter(|e| e.record.annotation_required).count();
+    outcome.data["records"] = json!(entries.len());
+    outcome.data["note_required"] = json!(note_required);
+    Ok(outcome)
+}
+
 fn render_file(input: &Path, output: &Path, check: bool, root: &Path) -> Result<Outcome, AppError> {
     let mut outcome = Outcome::new(json!({
         "file": rel(root, input),
@@ -531,45 +749,121 @@ fn render_file(input: &Path, output: &Path, check: bool, root: &Path) -> Result<
     }));
     let records = read_records(input, root, &mut outcome)?;
     outcome.data["records"] = json!(records.len());
-    if outcome.is_ok() {
-        let content = render_markdown(&records);
-        if check {
-            match fs::read_to_string(output) {
-                Ok(existing) if existing == content => {
-                    outcome.data["matches"] = json!(true);
-                }
-                Ok(_) => {
-                    outcome.err(
-                        "E_ERRATA_OUT_DRIFT",
-                        format!(
-                            "{} 与 JSONL 渲染结果不一致；请运行 thorndike errata render（禁手改）",
-                            rel(root, output)
-                        ),
-                    );
-                    outcome.data["matches"] = json!(false);
-                }
-                Err(_) => {
-                    outcome.err(
-                        "E_ERRATA_OUT_MISSING",
-                        format!("{} 不存在；请运行 thorndike errata render", rel(root, output)),
-                    );
-                    outcome.data["matches"] = json!(false);
-                }
-            }
-            return Ok(outcome);
-        }
-        if let Some(parent) = output.parent()
-            && !parent.as_os_str().is_empty()
-        {
-            fs::create_dir_all(parent)
-                .map_err(|e| AppError::Data(format!("创建输出目录失败 {}: {e}", rel(root, parent))))?;
-        }
-        write_atomic(output, content.as_bytes())
-            .map_err(|e| AppError::Data(format!("写 {} 失败: {e}", rel(root, output))))?;
-        outcome.data["written"] = json!(true);
-        outcome.data["bytes"] = json!(content.len());
+    if outcome.is_ok()
+        && let Some(bytes) = sync_markdown(&records, output, check, root, &mut outcome)?
+    {
+        outcome.data["bytes"] = json!(bytes);
     }
     Ok(outcome)
+}
+
+/// `errata render --merge`：合并八分片装配 JSONL，并渲染人读表；`--check` 只比对不写盘。
+fn render_merge(dir: &Path, merged: &Path, output: &Path, check: bool, root: &Path) -> Result<Outcome, AppError> {
+    let mut outcome = Outcome::new(json!({
+        "dir": rel(root, dir),
+        "file": rel(root, merged),
+        "out": rel(root, output),
+        "shards": 0,
+        "records": 0,
+        "merged": 0,
+        "written": false,
+    }));
+    let entries = collect_shards(dir, root, &mut outcome)?;
+    let records: Vec<Record> = entries.iter().map(|entry| entry.record.clone()).collect();
+    outcome.data["records"] = json!(records.len());
+    outcome.data["merged"] = json!(records.len());
+    let content = merged_jsonl(&entries);
+    if check {
+        match fs::read(merged) {
+            Ok(existing) if existing == content.as_bytes() => {
+                outcome.data["jsonl_matches"] = json!(true);
+            }
+            Ok(_) => {
+                outcome.err(
+                    "E_ERRATA_MERGE_DRIFT",
+                    format!(
+                        "{} 与八分片合并结果不一致；请运行 thorndike errata render --merge（禁手改）",
+                        rel(root, merged)
+                    ),
+                );
+                outcome.data["jsonl_matches"] = json!(false);
+            }
+            Err(_) => {
+                outcome.err(
+                    "E_ERRATA_MERGE_MISSING",
+                    format!("{} 不存在；请运行 thorndike errata render --merge", rel(root, merged)),
+                );
+                outcome.data["jsonl_matches"] = json!(false);
+            }
+        }
+        sync_markdown(&records, output, true, root, &mut outcome)?;
+        return Ok(outcome);
+    }
+    if !outcome.is_ok() {
+        return Ok(outcome);
+    }
+    ensure_parent(merged, root)?;
+    write_atomic(merged, content.as_bytes())
+        .map_err(|e| AppError::Data(format!("写 {} 失败: {e}", rel(root, merged))))?;
+    outcome.data["jsonl_bytes"] = json!(content.len());
+    outcome.data["written"] = json!(true);
+    if let Some(bytes) = sync_markdown(&records, output, false, root, &mut outcome)? {
+        outcome.data["md_bytes"] = json!(bytes);
+    }
+    Ok(outcome)
+}
+
+fn ensure_parent(path: &Path, root: &Path) -> Result<(), AppError> {
+    if let Some(parent) = path.parent()
+        && !parent.as_os_str().is_empty()
+    {
+        fs::create_dir_all(parent)
+            .map_err(|e| AppError::Data(format!("创建输出目录失败 {}: {e}", rel(root, parent))))?;
+    }
+    Ok(())
+}
+
+/// 人读表同步：`check` 比对既有产物（`data.matches`），否则原子写出并置 `data.written`。
+///
+/// 返回写出的字节数（`check` 模式返回 `None`）。
+fn sync_markdown(
+    records: &[Record],
+    output: &Path,
+    check: bool,
+    root: &Path,
+    outcome: &mut Outcome,
+) -> Result<Option<usize>, AppError> {
+    let content = render_markdown(records);
+    if check {
+        match fs::read_to_string(output) {
+            Ok(existing) if existing == content => {
+                outcome.data["matches"] = json!(true);
+            }
+            Ok(_) => {
+                outcome.err(
+                    "E_ERRATA_OUT_DRIFT",
+                    format!(
+                        "{} 与 JSONL 渲染结果不一致；请运行 thorndike errata render（禁手改）",
+                        rel(root, output)
+                    ),
+                );
+                outcome.data["matches"] = json!(false);
+            }
+            Err(_) => {
+                outcome.err(
+                    "E_ERRATA_OUT_MISSING",
+                    format!("{} 不存在；请运行 thorndike errata render", rel(root, output)),
+                );
+                outcome.data["matches"] = json!(false);
+            }
+        }
+        return Ok(None);
+    }
+    ensure_parent(output, root)?;
+    write_atomic(output, content.as_bytes())
+        .map_err(|e| AppError::Data(format!("写 {} 失败: {e}", rel(root, output))))?;
+    outcome.data["written"] = json!(true);
+    Ok(Some(content.len()))
 }
 
 /// 原子写：同目录唯一临时文件 `create_new` → 写入并 fsync → 读回比对 → rename 替换。
@@ -1103,6 +1397,7 @@ mod tests {
         let ok = run(
             &ErrataWhat::Check {
                 file: Some(PathBuf::from("baseline/errata/errata.jsonl")),
+                shards: None,
             },
             &root,
         )
@@ -1115,6 +1410,7 @@ mod tests {
                 file: Some(PathBuf::from("baseline/errata/errata.jsonl")),
                 out: Some(PathBuf::from("baseline/errata/errata.md")),
                 check: false,
+                merge: None,
             },
             &root,
         )
@@ -1128,6 +1424,7 @@ mod tests {
                 file: Some(PathBuf::from("baseline/errata/errata.jsonl")),
                 out: Some(PathBuf::from("baseline/errata/errata.md")),
                 check: true,
+                merge: None,
             },
             &root,
         )
@@ -1140,6 +1437,7 @@ mod tests {
                 file: Some(PathBuf::from("baseline/errata/errata.jsonl")),
                 out: Some(PathBuf::from("baseline/errata/none.md")),
                 check: true,
+                merge: None,
             },
             &root,
         )
@@ -1152,6 +1450,7 @@ mod tests {
                 file: Some(PathBuf::from("baseline/errata/errata.jsonl")),
                 out: Some(PathBuf::from("baseline/errata/errata.md")),
                 check: true,
+                merge: None,
             },
             &root,
         )
@@ -1165,7 +1464,14 @@ mod tests {
         let root = std::env::temp_dir().join(format!("thorndike-errata-missing-{}", std::process::id()));
         let _ = fs::remove_dir_all(&root);
         fs::create_dir_all(&root).unwrap();
-        let err = run(&ErrataWhat::Check { file: None }, &root).unwrap_err();
+        let err = run(
+            &ErrataWhat::Check {
+                file: None,
+                shards: None,
+            },
+            &root,
+        )
+        .unwrap_err();
         assert_eq!(err.exit_code(), 2, "缺输入须 EXIT_INPUT_MISSING");
         let _ = fs::remove_dir_all(&root);
     }
@@ -1279,5 +1585,277 @@ mod tests {
         assert!(md.contains("两印异文"));
         assert!(md.contains("转写偏离"));
         assert!(md.contains("差异来源"));
+    }
+
+    // ---- ADR-0148：按卷分片与合并装配 ----
+
+    fn temp_root(tag: &str) -> PathBuf {
+        let root = std::env::temp_dir().join(format!("thorndike-errata-{}-{}", tag, std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join(DEFAULT_SHARDS)).unwrap();
+        root
+    }
+
+    fn shards_of(root: &Path) -> PathBuf {
+        root.join(DEFAULT_SHARDS)
+    }
+
+    /// 一条卷 `volume` 的合法分片记录行（其余字段取 `valid_value`）。
+    fn shard_line(id: &str, volume: u8) -> String {
+        let mut value = valid_value();
+        value["id"] = json!(id);
+        value["volume"] = json!(volume);
+        format!("{value}\n")
+    }
+
+    /// 写入八分片全集：仅卷 1／卷 4 供内容，其余为空文件（零字节，ADR-0148 条 1.1）。
+    fn seed_shards(root: &Path, vol1: &[String], vol4: &[String]) {
+        let dir = shards_of(root);
+        for volume in 1..=SHARD_VOLUMES {
+            let body = match volume {
+                1 => vol1.concat(),
+                4 => vol4.concat(),
+                _ => String::new(),
+            };
+            fs::write(shard_path(&dir, volume), body).unwrap();
+        }
+    }
+
+    fn check_shards_args() -> ErrataWhat {
+        ErrataWhat::Check {
+            file: None,
+            shards: Some(PathBuf::from(DEFAULT_SHARDS)),
+        }
+    }
+
+    fn merge_args(check: bool) -> ErrataWhat {
+        ErrataWhat::Render {
+            file: None,
+            out: None,
+            check,
+            merge: Some(PathBuf::from(DEFAULT_SHARDS)),
+        }
+    }
+
+    #[test]
+    fn shard_naming_and_defaults_match_adr() {
+        assert_eq!(DEFAULT_SHARDS, "baseline/errata/shards");
+        assert_eq!(SHARD_VOLUMES, 8);
+        assert_eq!(shard_name(1), "errata-vol01.jsonl");
+        assert_eq!(shard_name(8), "errata-vol08.jsonl");
+    }
+
+    #[test]
+    fn id_range_covers_legacy_and_own_volume_segment() {
+        assert!(id_in_range("E-0001", 4), "历史号不绑定卷");
+        assert!(id_in_range("E-0999", 8));
+        assert!(id_in_range("E-1001", 1));
+        assert!(id_in_range("E-8001", 8));
+        assert!(!id_in_range("E-1001", 4), "卷 4 不得用卷 1 号段");
+        assert!(!id_in_range("E-9001", 8), "E-9001 起不分配");
+        assert!(!id_in_range("E-0000", 1));
+        assert!(!id_in_range("X-1", 1));
+    }
+
+    #[test]
+    fn shard_volume_mismatch_is_error() {
+        let root = temp_root("vol-mismatch");
+        seed_shards(&root, &[shard_line("E-4001", 4)], &[]);
+        let outcome = run(&check_shards_args(), &root).unwrap();
+        assert_eq!(outcome.data["shards"], 8);
+        assert_eq!(outcome.data["records"], 0);
+        assert_eq!(outcome.exit_code(), 1);
+        assert!(
+            outcome.errors.iter().any(|e| e.code == "E_ERRATA_SHARD_VOLUME"),
+            "{:?}",
+            outcome.errors
+        );
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn shard_id_out_of_range_is_error() {
+        let root = temp_root("id-range");
+        seed_shards(&root, &[shard_line("E-2001", 1)], &[]);
+        let outcome = run(&check_shards_args(), &root).unwrap();
+        assert_eq!(outcome.data["records"], 0);
+        assert!(
+            outcome.errors.iter().any(|e| e.code == "E_ERRATA_ID_RANGE"),
+            "{:?}",
+            outcome.errors
+        );
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn shard_id_duplicate_across_shards_is_error() {
+        let root = temp_root("id-dup");
+        seed_shards(&root, &[shard_line("E-0009", 1)], &[shard_line("E-0009", 4)]);
+        let outcome = run(&check_shards_args(), &root).unwrap();
+        assert_eq!(outcome.data["records"], 1, "跨分片重复只保留首见条");
+        assert!(
+            outcome.errors.iter().any(|e| e.code == "E_ERRATA_ID"),
+            "{:?}",
+            outcome.errors
+        );
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn shard_format_and_schema_violations_are_errors() {
+        let root = temp_root("shard-fmt");
+        seed_shards(&root, &[], &[]);
+        let dir = shards_of(&root);
+        let crlf = shard_line("E-1001", 1).replace('\n', "\r\n");
+        fs::write(shard_path(&dir, 1), crlf).unwrap();
+        let format = run(&check_shards_args(), &root).unwrap();
+        assert!(
+            format.errors.iter().any(|e| e.code == "E_ERRATA_SHARD_FORMAT"),
+            "{:?}",
+            format.errors
+        );
+        let mut value = valid_value();
+        value["id"] = json!("E-1002");
+        value["volume"] = json!(1);
+        value["evidence"] = json!([]);
+        fs::write(shard_path(&dir, 1), format!("{value}\n")).unwrap();
+        let schema = run(&check_shards_args(), &root).unwrap();
+        assert!(
+            schema.errors.iter().any(|e| e.code == "E_ERRATA_FIELD"),
+            "{:?}",
+            schema.errors
+        );
+        assert!(schema.errors.iter().any(|e| e.message.contains("errata-vol01.jsonl")));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn shards_check_requires_all_eight_files() {
+        let root = temp_root("shards-present");
+        let dir = shards_of(&root);
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        fs::write(shard_path(&dir, 1), shard_line("E-1001", 1)).unwrap();
+        fs::write(shard_path(&dir, 4), shard_line("E-0001", 4)).unwrap();
+        let outcome = run(&check_shards_args(), &root).unwrap();
+        assert_eq!(outcome.data["shards"], 2);
+        assert_eq!(outcome.data["records"], 2);
+        assert_eq!(
+            outcome
+                .errors
+                .iter()
+                .filter(|e| e.code == "E_ERRATA_SHARD_MISSING")
+                .count(),
+            6,
+            "六个缺失分片各记一条"
+        );
+        assert_eq!(outcome.exit_code(), 1);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn missing_shards_dir_is_input_missing() {
+        let root = temp_root("no-dir");
+        let _ = fs::remove_dir_all(shards_of(&root));
+        let err = run(&check_shards_args(), &root).unwrap_err();
+        assert_eq!(err.exit_code(), 2);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn merge_is_deterministic_and_check_matches() {
+        let root = temp_root("merge-det");
+        let vol1 = [shard_line("E-1001", 1), shard_line("E-1002", 1)];
+        seed_shards(&root, &vol1, &[shard_line("E-0001", 4)]);
+
+        let first = run(&merge_args(false), &root).unwrap();
+        assert!(first.is_ok(), "{:?}", first.errors);
+        assert_eq!(first.data["merged"], 3);
+        assert_eq!(first.data["shards"], 8);
+        assert_eq!(first.data["written"], true);
+        let bytes_one = fs::read(root.join(DEFAULT_INPUT)).unwrap();
+
+        let second = run(&merge_args(false), &root).unwrap();
+        assert!(second.is_ok(), "{:?}", second.errors);
+        let bytes_two = fs::read(root.join(DEFAULT_INPUT)).unwrap();
+        assert_eq!(bytes_one, bytes_two, "同一输入两次 merge 须字节一致");
+
+        let text = String::from_utf8(bytes_one.clone()).unwrap();
+        assert!(text.ends_with('\n'), "文件尾单个换行");
+        let expected = format!("{}{}", vol1.concat(), shard_line("E-0001", 4));
+        assert_eq!(text, expected, "按卷序合并、保留分片行原字节");
+        assert!(
+            text.find("E-1001").unwrap() < text.find("E-0001").unwrap(),
+            "卷 I 先于卷 IV"
+        );
+
+        let checked = run(&merge_args(true), &root).unwrap();
+        assert!(checked.is_ok(), "{:?}", checked.errors);
+        assert_eq!(checked.data["jsonl_matches"], true);
+        assert_eq!(checked.data["matches"], true, "人读表亦一致");
+
+        fs::write(root.join(DEFAULT_INPUT), "{\"id\":\"E-9999\"}\n").unwrap();
+        let drift = run(&merge_args(true), &root).unwrap();
+        assert!(
+            drift.errors.iter().any(|e| e.code == "E_ERRATA_MERGE_DRIFT"),
+            "{:?}",
+            drift.errors
+        );
+        assert_eq!(drift.data["jsonl_matches"], false);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn merge_missing_shard_is_empty_but_reported() {
+        let root = temp_root("merge-missing");
+        seed_shards(&root, &[shard_line("E-1001", 1)], &[shard_line("E-0001", 4)]);
+        assert!(run(&merge_args(false), &root).unwrap().is_ok());
+        fs::remove_file(shard_path(&shards_of(&root), 3)).unwrap();
+
+        let outcome = run(&merge_args(true), &root).unwrap();
+        assert_eq!(outcome.data["merged"], 2, "缺分片按空处理，记录集不变");
+        assert_eq!(outcome.data["shards"], 7);
+        assert_eq!(outcome.exit_code(), 1);
+        assert!(
+            outcome.errors.iter().any(|e| e.code == "E_ERRATA_SHARD_MISSING"),
+            "{:?}",
+            outcome.errors
+        );
+        assert_eq!(outcome.data["jsonl_matches"], true, "记录集不变时装配产物仍一致");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn cli_accepts_bare_shards_and_merge_flags() {
+        use crate::cli::{Cli, Command};
+        use clap::Parser;
+
+        let cli = Cli::try_parse_from(["thorndike", "errata", "check", "--shards"]).unwrap();
+        match cli.command {
+            Command::Errata {
+                what:
+                    ErrataWhat::Check {
+                        file,
+                        shards: Some(dir),
+                    },
+            } => {
+                assert_eq!(dir, PathBuf::from(DEFAULT_SHARDS), "裸 --shards 取默认分片目录");
+                assert!(file.is_none());
+            }
+            other => panic!("unexpected: {other:?}"),
+        }
+
+        let cli = Cli::try_parse_from(["thorndike", "errata", "render", "--merge", "--check"]).unwrap();
+        match cli.command {
+            Command::Errata {
+                what:
+                    ErrataWhat::Render {
+                        merge: Some(dir),
+                        check: true,
+                        ..
+                    },
+            } => assert_eq!(dir, PathBuf::from(DEFAULT_SHARDS), "裸 --merge 取默认分片目录"),
+            other => panic!("unexpected: {other:?}"),
+        }
     }
 }

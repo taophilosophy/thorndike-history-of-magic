@@ -1,14 +1,15 @@
-# 全局勘误表（001-I1）
+# 全局勘误表（001-I1、ADR-0148）
 
-本目录是 001 任务 I 组的全局勘误表，承载全书所有已登记差异（初版初印底本与重印／再版读法之间，以及重印仍残留的错误）。目录遵循“单一机器事实源＋生成人读册”：
+本目录是 001 任务 I 组的全局勘误表，承载全书所有已登记差异（初版初印底本与重印／再版读法之间，以及重印仍残留的错误）。自 ADR-0148（2026-12-24 落地）起改为“分片登记＋装配产物”：
 
 | 文件 | 性质 | 说明 |
 | ---- | ---- | ---- |
-| `errata.jsonl` | 机器事实源 | 每行一条 JSON 记录；UTF-8／LF／NFC；禁止手改渲染产物反向覆盖它 |
-| `errata.md` | 人读册（生成） | 由 `thorndike errata render` 确定性生成，**禁手改**；`--check` 校验漂移 |
+| `shards/errata-vol01…08.jsonl` | 唯一登记面（分片） | 每分片只收本卷记录（`volume` 与文件名一致）；历史号 `E-0001–E-0999` 保留、卷 N 新号自 `E-N001` 起；八分片全集须存在，空卷留零字节空文件 |
+| `errata.jsonl` | 机器产物（生成） | 由 `thorndike errata render --merge` 从八分片确定性装配，**禁手改**；仍是翻译阶段、F 组复算与其他消费者的读取入口 |
+| `errata.md` | 人读册（生成） | 由同一渲染路径确定性生成，**禁手改**；`render --check` 校验漂移 |
 | `errata.schema.json` | 契约 Schema | JSON Schema 2020-12；字段与枚举约束 |
 
-字段细则与判定规则见 `specs/001-critical-en-base-text/contracts/errata-jsonl.md`；任务定义见 `specs/001-critical-en-base-text/ren-wu-shu-001.md` I 组。
+字段细则、号段与合并条款见 `specs/001-critical-en-base-text/contracts/errata-jsonl.md`；任务定义见 `specs/001-critical-en-base-text/ren-wu-shu-001.md` I 组；决策见 `rules/adr/0148-errata按卷分片与号段.md`。
 
 ## 内部原则（D-16，2026-12-22）
 
@@ -36,11 +37,12 @@
 
 ## 使用与门禁
 
-* 校验：`cargo run --locked --release -- errata check`（默认文件 `baseline/errata/errata.jsonl`）。
-* 渲染：`cargo run --locked --release -- errata render`（写出 `baseline/errata/errata.md`）。
-* 防手改：`cargo run --locked --release -- errata render --check`（不一致即 exit 1）。
-* 登记流程：先补页图／转写证据 → 写入 `errata.jsonl` → `errata check` → `errata render` → `markdownlint-cli2`（只读）→ 提交；禁止只改 `errata.md`。
-* 进度：2026-12-22 建立骨架并录入卷 IV 已核实 4 条；卷 IV 其余与各卷差异随 B／C／D 组逐段比较、裁定持续补全。本表未闭合前，不得宣称“全部差异已登记”。
+* 分片校验：`cargo run --locked --release --bin thorndike -- errata check --shards`（八分片存在性、schema、卷号一致、跨分片 `id` 唯一与号段；exit 1 即判红）。
+* 合并装配：`cargo run --locked --release --bin thorndike -- errata render --merge`（由八分片写出 `errata.jsonl` 与 `errata.md`，装配顺序按契约 §2 的 `(volume, 印刷页规范序, id)`）。
+* 防手改：`errata render --merge --check`（装配产物或人读表与分片合并结果不一致即 exit 1）；`errata render --check` 校验 `errata.md` 与 `errata.jsonl` 一致。
+* 单文件校验：`errata check`（默认 `baseline/errata/errata.jsonl`；`--file` 可指向任意 JSONL），`--file` 仍作 merge 产物校验入口。
+* 登记流程：先补页图／转写证据 → 追加到**本卷分片**（不重排、不重写他人行）→ `errata check --shards` → 主会话 `errata render --merge` → `markdownlint-cli2`（只读）→ 提交；**禁手改 `errata.jsonl`／`errata.md`**，也不得以“先手改再补分片”消解漂移。
+* 进度：2026-12-22 建立骨架并录入卷 IV 已核实 4 条；2026-12-24 迁移为八分片（卷 I 9 条 `E-0005`–`E-0013`、卷 IV 4 条 `E-0001`–`E-0004`，其余六卷空分片）。卷 IV 其余与各卷差异随 B／C／D 组逐段比较、裁定持续补全。本表未闭合前，不得宣称“全部差异已登记”。
 
 ## 标准参照（筛查结论，不宣称合规）
 

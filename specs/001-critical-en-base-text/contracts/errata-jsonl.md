@@ -1,13 +1,13 @@
 # 全局勘误表机器契约（errata.jsonl，001-I1）
 
-* 状态：生效（2026-12-22，001-I1；用户 D-16 裁定）
-* 上位：`specs/001-critical-en-base-text/spec.md` §0.2（D-16）、§0.3、I 组任务；ADR-0145
-* 工具：`thorndike errata check`、`thorndike errata render [--check]`（`thorndike-core/src/errata.rs`，纯 Rust，禁 `unsafe`）
+* 状态：生效（2026-12-22，001-I1；用户 D-16 裁定）；**2026-12-24 随 ADR-0148 修订 §2／§3／§5：登记面改为按卷分片，`errata.jsonl` 降为合并装配产物**
+* 上位：`specs/001-critical-en-base-text/spec.md` §0.2（D-16）、§0.3、I 组任务；ADR-0145（决策 1／2／4 不变）、**ADR-0148**（分片与号段）
+* 工具：`thorndike errata check [--shards]`、`thorndike errata render [--merge] [--check]`（`thorndike-core/src/errata.rs`，纯 Rust，禁 `unsafe`；二进制 `--bin thorndike`）
 * 交换机读契约：`baseline/errata/errata.schema.json`（JSON Schema 2020-12）；人读产物：`baseline/errata/errata.md`（生成，禁手改）
 
 ## 1 目的、原则与边界
 
-本契约固定全局勘误表的机器记录（`baseline/errata/errata.jsonl`）与人读渲染（`baseline/errata/errata.md`），供 001 B／C／D 组登记差异、翻译阶段查询与 F 组独立复算使用。工具只做结构、枚举、判定一致性与确定性渲染，不承担辨字与学术裁定。
+本契约固定全局勘误表的机器记录与人读渲染，供 001 B／C／D 组登记差异、翻译阶段查询与 F 组独立复算使用。工具只做结构、枚举、判定一致性、号段与确定性渲染，不承担辨字与学术裁定。
 
 **内部原则（D-16，2026-12-22）**：
 
@@ -23,17 +23,36 @@
 
 以上均须登记已核实的正文、脚注、边注与表格文字差异；纯排版与扫描伪影单列，不进入“出注”类。当前仅录入已核实条目，随 B／C／D 组逐段比较与裁定增量补全；本表未闭合前不得宣称“全部差异已登记”。
 
-## 2 JSONL 约定
+## 2 JSONL 约定与分片
+
+### 2.1 JSONL 文件约定（分片、装配产物与单文件输入同用）
 
 * 每行一个 JSON 对象（UTF-8、无 BOM、LF、NFC）；文件尾单个换行；空行忽略。
 * 记录必须严格匹配 `baseline/errata/errata.schema.json`；工具额外强制本契约 §4 的跨字段规则（JSON Schema 标准无法表达的默认读法一致性、读法不相等条件等）。
-* 排序：文件不强制排序；`errata render` 按 `(volume, 印刷页规范序（阿拉伯数字优先，其后罗马数字）, id)` 稳定排序，同一输入两次渲染字节一致。
+* 排序：文件不强制排序；`errata render` 与 `errata render --merge` 按 `(volume, 印刷页规范序（阿拉伯数字优先，其后罗马数字）, id)` 稳定排序，同一输入两次渲染／装配字节一致。
+
+### 2.2 按卷分片（登记面；ADR-0148 条 1）
+
+* 分片固定八件：`baseline/errata/shards/errata-vol01.jsonl` … `errata-vol08.jsonl`（卷号两位，卷 I–VIII 依次对应 01–08）。**八件全集须存在**：空卷保留零字节空文件，不得因空而删（删即破坏“全集存在”判据，`check --shards` 判 `E_ERRATA_SHARD_MISSING`）。
+* 每分片只收 `volume` 等于文件名卷号的记录；跨卷记录不得写入任一分片（`E_ERRATA_SHARD_VOLUME`）。
+* 分片为追加式：新记录只追加到本卷分片末尾，不重排既有行、不重写他人已登记行。他卷 lane 禁写（ADR-0147 条 2）。
+* 分片是唯一登记面；`baseline/errata/errata.jsonl` 与 `baseline/errata/errata.md` 均为生成产物，**禁手改**。手改即漂移，`render --merge --check` 判 `E_ERRATA_MERGE_DRIFT`。
+* 装配：`errata render --merge` 以八分片全集为输入，按 §2.1 的排序写出单一 `errata.jsonl`，并渲染 `errata.md`；**同一输入两次运行字节一致**。装配保留登记行原字节，不做重新序列化。
+* 分片与装配产物的差异只能由 merge 产生（ADR-0148 条 6.3）。
+
+### 2.3 号段（ADR-0148 条 2）
+
+* 历史号 `E-0001–E-0999` 保留原号：不重排、不改号、字段不变；历史号不绑定卷号。
+* 卷 N 新号自 `E-N001` 起（卷 I `E-1001`、卷 II `E-2001`、……卷 VIII `E-8001`），即允许区间 `1000N+1 … 1000N+999`；首位数字即卷号。
+* `E-9001`–`E-9999` 不分配（未来批次或全局条目留用）；新号落在卷号区间外即 `E_ERRATA_ID_RANGE`。
+* `id` 在全库（跨八分片、含装配产物）唯一；同一卷内按追加顺序递增，不要求数值连续。`E-0000` 等零号非法。
+
 
 ## 3 记录字段
 
 | 字段 | 类型 | 必填 | 说明 |
 | ---- | ---- | ---- | ---- |
-| `id` | string | 是 | 稳定编号 `E-<4 位以上数字>`，文件内唯一 |
+| `id` | string | 是 | 稳定编号 `E-<4 位以上数字>`，**全库唯一**；号段见 §2.3（历史号 `E-0001–E-0999`、卷 N 新号 `E-N001` 起） |
 | `volume` | integer | 是 | 卷号 1–8 |
 | `chapter` | string | 是 | 章名或 `Front Matter` 等标签 |
 | `printed_page` | string | 是 | 初印底本印刷页标签（如 `395`、`xii`） |
@@ -78,18 +97,30 @@
 
 | 命令 | 行为 | 通过 `data` 字段 |
 | ---- | ---- | ---------------- |
-| `thorndike errata check [--file <JSONL>]` | 只读校验（缺省 `baseline/errata/errata.jsonl`） | `file`、`records`、`note_required` |
+| `thorndike errata check [--file <JSONL>]` | 只读校验单文件（缺省 `baseline/errata/errata.jsonl`，即装配产物） | `file`、`records`、`note_required` |
+| `thorndike errata check --shards [<DIR>]` | 只读校验八分片全集（缺省目录 `baseline/errata/shards`）：P1 存在性、P2 schema、P3 `volume`＝文件名卷号、P4 跨分片 `id` 唯一与号段（§2.3）、P5 `evidence` 与 `recorded_at` | `dir`、`shards`、`records`、`note_required` |
 | `thorndike errata render [--file <JSONL>] [--out <MD>]` | 校验后原子写出人读 Markdown（缺省 `baseline/errata/errata.md`）；有 error 不写盘 | `file`、`out`、`records`、`written`、`bytes` |
+| `thorndike errata render --merge [<DIR>] [--file <JSONL>] [--out <MD>]` | 合并八分片装配 JSONL（`--file` 转指装配产物路径，缺省 `baseline/errata/errata.jsonl`）并渲染人读表；有 error 不写盘 | `dir`、`file`、`out`、`shards`、`records`、`merged`、`written`、`jsonl_bytes`、`md_bytes` |
 | `thorndike errata render --check ...` | 只读比对既有 `--out` 与渲染结果，不写盘 | `file`、`out`、`records`、`matches` |
+| `thorndike errata render --merge --check ...` | 只读比对装配产物与分片合并结果（`jsonl_matches`）、人读表与渲染结果（`matches`），不写盘 | `dir`、`file`、`out`、`shards`、`records`、`merged`、`jsonl_matches`、`matches` |
+
+`--shards`／`--merge` 的目录参数可省：只写标志时取默认 `baseline/errata/shards`。分片目录不存在按输入缺失处理（exit 2）；单个分片文件缺失按判据违例处理（exit 1，`E_ERRATA_SHARD_MISSING`），此时 merge 将缺失分片按空处理，但不得写盘。
 
 | 退出码 | 含义 |
 | -----: | ---- |
 | 0 | 通过（可有告警） |
-| 1 | 判据违例：`E_ERRATA_JSON`（JSON 解析）、`E_ERRATA_FIELD`（字段／类型／未知字段）、`E_ERRATA_ID`（编号格式或重复）、`E_ERRATA_CLASS`（枚举或判定原则不一致）、`E_ERRATA_DEFAULT`（默认文本不一致）、`E_ERRATA_DATE`（日期格式）、`E_ERRATA_OUT_DRIFT`（人读产物漂移）、`E_ERRATA_OUT_MISSING`（人读产物缺失） |
-| 2 | 输入缺失（`E_INPUT`） |
-| 3 | 数据／写入错误（`E_DATA`，含原子写失败） |
+| 1 | 判据违例：`E_ERRATA_JSON`（JSON 解析）、`E_ERRATA_FIELD`（字段／类型／未知字段）、`E_ERRATA_ID`（编号格式或重复）、`E_ERRATA_ID_RANGE`（新号不在本卷号段）、`E_ERRATA_CLASS`（枚举或判定原则不一致）、`E_ERRATA_DEFAULT`（默认文本不一致）、`E_ERRATA_DATE`（日期格式）、`E_ERRATA_SHARD_MISSING`（分片缺失；八分片全集须存在）、`E_ERRATA_SHARD_VOLUME`（记录 `volume` 与文件名卷号不符）、`E_ERRATA_SHARD_FORMAT`（分片非无 BOM 的 UTF-8／LF／NFC 或缺／多尾换行）、`E_ERRATA_MERGE_DRIFT`（装配产物与分片合并结果不一致）、`E_ERRATA_MERGE_MISSING`（装配产物缺失）、`E_ERRATA_OUT_DRIFT`（人读产物漂移）、`E_ERRATA_OUT_MISSING`（人读产物缺失） |
+| 2 | 输入缺失（`E_INPUT`，含分片目录不存在） |
+| 3 | 数据／写入错误（`E_DATA`，含原子写失败、分片不可读） |
 
 人读渲染约定：GitBook 风格 Markdown；表头与分隔线按 MD060 `compact`＋`aligned_delimiter` 对齐；按卷分节；读法以行内代码显示并转义 `|`；首部载明原则、判定表与汇总；文件为生成产物，禁手改。
+
+迁移与回退（ADR-0148 条 5 与“回退”条）：
+
+1. 迁移一次完成：存量记录按 `volume` 入本卷分片、号不变；其余分片建零字节空文件；旧单文件与新装配产物按 §2.1 排序后须逐条一致（注意：装配按卷序写出，行序可能与旧单文件不同，逐条一致判据按排序后比对）。
+2. 对照通过后 `errata.jsonl` 只由 `render --merge` 写出；`errata.md` 重渲染一次；`render --merge --check` 与 `render --check` 须同时一致。
+3. 仅工具回退：撤 `--shards`／`--merge` 入口，保留分片文件与单文件校验；此状态分片不进门禁，登记暂以装配产物为准（须显式记录该例外）。
+4. 整体回退：删 `baseline/errata/shards/` 与合并逻辑，`errata.jsonl` 恢复为迁移前原文（登记对照记录留作证据）。
 
 ## 6 标准参照（2026-12-22 筛查结论；不宣称合规）
 
@@ -105,6 +136,7 @@
 
 ## 7 关联与边界
 
+* 与 `baseline/errata/shards/`：分片是唯一登记面与审计入口；`errata.jsonl` 是 merge 装配产物、是翻译阶段与 F 组复算的读取入口；两者语义等价（装配产物即分片全集，ADR-0148 条 3.4）。
 * 与 C 组 `variants.tei.xml`／`variants.jsonl`：C 组记录逐段全部异文（含非勘误性质读数）；本表从其中抽取并裁定“勘误”条目，`id` 独立，可在 `evidence` 中引用 `variant_id`。
 * 与 `baseline/witnesses/`：逐副本见证记录与 `summary.md` 保留；本表为全卷汇总入口。
 * 与 `baseline/sources.json`／`baseline/alt-sources.json`：`witness` 以登记 `copy_id`／底本标识为准。
