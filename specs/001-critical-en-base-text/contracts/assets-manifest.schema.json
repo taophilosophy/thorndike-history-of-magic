@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thorndike.local/schema/assets-manifest.json",
+  "title": "001 en/assets manifest",
+  "type": "object",
+  "required": ["schema", "volume", "assets"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "type": "string", "const": "content-forms/assets-manifest/1" },
+    "volume": { "type": "integer", "minimum": 1, "maximum": 8 },
+    "assets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/asset" }
+    }
+  },
+  "$defs": {
+    "asset": {
+      "type": "object",
+      "required": [
+        "asset_id",
+        "pixel_width",
+        "pixel_height",
+        "crop_box_px",
+        "source_page_px",
+        "source_scan_page",
+        "source_copy_id",
+        "rotation",
+        "color",
+        "rights",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": { "type": "string", "pattern": "^v[1-8]-p[a-z0-9]+-f[0-9]{2}[ab]?$" },
+        "file": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$|^[A-Za-z0-9_.-]+$" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "pixel_width": { "type": "integer", "minimum": 1 },
+        "pixel_height": { "type": "integer", "minimum": 1 },
+        "crop_box_px": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "source_page_px": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "source_scan_page": { "type": "integer", "minimum": 1 },
+        "source_copy_id": { "type": "string", "minLength": 1 },
+        "rotation": { "type": "integer", "enum": [0, 90, 180, 270] },
+        "color": { "type": "string", "enum": ["monochrome", "grayscale", "color"] },
+        "color_profile": { "type": "string" },
+        "caption_printed_page": { "type": "string" },
+        "caption_position": {
+          "type": "string",
+          "enum": ["above", "below", "left", "right", "facing", "on_plate", ""]
+        },
+        "caption_text": { "type": "string" },
+        "labels": { "type": "array", "items": { "type": "string" } },
+        "technique": {
+          "type": "string",
+          "enum": ["halftone", "line_block", "engraving", "woodcut", "photo", "mixed", ""]
+        },
+        "foldout": { "type": "boolean" },
+        "segments": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "rights": { "type": "string", "enum": ["pd-cn", "withheld", "other"] },
+        "rights_note": { "type": "string" },
+        "status": { "type": "string", "enum": ["ok", "withheld", "missing"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "ok" } }, "required": ["status"] },
+          "then": { "required": ["file", "sha256", "bytes"] }
+        }
+      ]
+    }
+  }
+}

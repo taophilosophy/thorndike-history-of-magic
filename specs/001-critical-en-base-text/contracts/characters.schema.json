@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thorndike.local/schema/characters.json",
+  "title": "001 characters.jsonl record",
+  "type": "object",
+  "required": [
+    "char_id",
+    "codepoint",
+    "name",
+    "block",
+    "category",
+    "occurrences",
+    "encoded",
+    "status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "char_id": {
+      "type": "string",
+      "pattern": "^v[1-8]-u[0-9A-F]{4,6}(-v[0-9]{2})?$"
+    },
+    "codepoint": {
+      "oneOf": [
+        { "type": "string", "pattern": "^U\\+[0-9A-F]{4,6}$" },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^U\\+[0-9A-F]{4,6}$" }
+        }
+      ]
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "block": { "type": "string", "minLength": 1 },
+    "category": {
+      "type": "string",
+      "enum": ["letter", "symbol", "ligature", "abbreviation", "mark", "numeral", "punctuation", "space", "other"]
+    },
+    "glyph_variant": { "type": "string" },
+    "occurrences": {
+      "type": "object",
+      "required": ["count", "refs"],
+      "additionalProperties": false,
+      "properties": {
+        "count": { "type": "integer", "minimum": 1 },
+        "refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "encoded": { "type": "boolean" },
+    "tei_id": { "type": "string", "minLength": 1 },
+    "translit": { "type": "string" },
+    "expansion": { "type": "string" },
+    "status": { "type": "string", "enum": ["ok", "unclear", "unencoded"] },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "encoded": { "const": false } }, "required": ["encoded"] },
+      "then": { "required": ["tei_id"] }
+    },
+    {
+      "if": { "properties": { "status": { "const": "unencoded" } }, "required": ["status"] },
+      "then": { "properties": { "encoded": { "const": false } } }
+    }
+  ]
+}

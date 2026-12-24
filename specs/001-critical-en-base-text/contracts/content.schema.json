@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thorndike.local/schema/content.json",
+  "title": "001 content.jsonl record",
+  "type": "object",
+  "required": [
+    "content_id",
+    "volume",
+    "scan_page",
+    "printed_page",
+    "region_id",
+    "type",
+    "subtype",
+    "render_mode",
+    "status",
+    "languages",
+    "scripts",
+    "model",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "content_id": {
+      "type": "string",
+      "pattern": "^v[1-8]-(p[a-z0-9]+|s[0-9]+)-c[0-9]{2,3}$"
+    },
+    "volume": { "type": "integer", "minimum": 1, "maximum": 8 },
+    "scan_page": { "type": "integer", "minimum": 1 },
+    "printed_page": { "type": "string", "minLength": 1 },
+    "region_id": { "type": "string", "pattern": "^c[0-9]+-[0-9]{2,3}$" },
+    "type": {
+      "type": "string",
+      "enum": ["table", "figure", "formula", "chemical", "symbol_run", "music"]
+    },
+    "subtype": { "type": "string" },
+    "render_mode": {
+      "type": "string",
+      "enum": ["markdown_grid", "markdown_grid_flat", "image_link", "inline_text", "fixed_width", "none"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ok", "pending", "unclear", "unrepresentable", "missing", "not_applicable"]
+    },
+    "languages": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "scripts": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^[A-Z][a-z]{3}$" }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "table_model": { "$ref": "#/$defs/table_model" },
+        "figure_model": { "$ref": "#/$defs/figure_model" },
+        "formula_model": { "$ref": "#/$defs/formula_model" },
+        "chemical_model": { "$ref": "#/$defs/chemical_model" },
+        "symbol_model": { "$ref": "#/$defs/symbol_model" }
+      }
+    },
+    "render_locator": {
+      "type": "object",
+      "required": ["file", "table_index"],
+      "additionalProperties": false,
+      "properties": {
+        "file": { "type": "string", "minLength": 1 },
+        "table_index": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "table" } }, "required": ["type"] },
+      "then": {
+        "required": ["render_locator"],
+        "properties": { "model": { "required": ["table_model"] } }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "figure" } }, "required": ["type"] },
+      "then": { "properties": { "model": { "required": ["figure_model"] } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "music" } }, "required": ["type"] },
+      "then": { "properties": { "model": { "required": ["figure_model"] } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "formula" } }, "required": ["type"] },
+      "then": { "properties": { "model": { "required": ["formula_model"] } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "chemical" } }, "required": ["type"] },
+      "then": { "properties": { "model": { "required": ["chemical_model"] } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "symbol_run" } }, "required": ["type"] },
+      "then": { "properties": { "model": { "required": ["symbol_model"] } } }
+    }
+  ],
+  "$defs": {
+    "table_cell": {
+      "type": "object",
+      "required": ["r", "c", "rowspan", "colspan", "text", "cell_kind"],
+      "additionalProperties": false,
+      "properties": {
+        "r": { "type": "integer", "minimum": 0 },
+        "c": { "type": "integer", "minimum": 0 },
+        "rowspan": { "type": "integer", "minimum": 1 },
+        "colspan": { "type": "integer", "minimum": 1 },
+        "text": { "type": "string" },
+        "cell_kind": {
+          "type": "string",
+          "enum": ["text", "blank", "dash", "missing", "diagonal"]
+        },
+        "cell_lines": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "table_model": {
+      "type": "object",
+      "required": ["rows", "cols", "header_rows", "cells"],
+      "additionalProperties": false,
+      "properties": {
+        "rows": { "type": "integer", "minimum": 1 },
+        "cols": { "type": "integer", "minimum": 1 },
+        "header_rows": { "type": "integer", "minimum": 0 },
+        "header_levels": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "cells": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/table_cell" }
+        },
+        "rules": { "type": "string", "enum": ["grid", "none", "partial", ""] },
+        "caption": { "type": "string" },
+        "notes": { "type": "array", "items": { "type": "string" } },
+        "page_break": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["row", "col", "char_offset", "printed_page"],
+            "additionalProperties": false,
+            "properties": {
+              "row": { "type": "integer", "minimum": 0 },
+              "col": { "type": "integer", "minimum": 0 },
+              "char_offset": { "type": "integer", "minimum": 0 },
+              "printed_page": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "figure_model": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": { "type": "string", "minLength": 1 },
+        "parts": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "labels": { "type": "array", "items": { "type": "string" } },
+        "technique": {
+          "type": "string",
+          "enum": ["halftone", "line_block", "engraving", "woodcut", "photo", "mixed", ""]
+        },
+        "orientation": { "type": "string", "enum": ["portrait", "landscape", "rotated", ""] },
+        "foldout": { "type": "boolean" },
+        "caption_relation": {
+          "type": "string",
+          "enum": ["above", "below", "left", "right", "facing", "on_plate", ""]
+        }
+      }
+    },
+    "position_item": {
+      "type": "object",
+      "required": ["text", "position"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "position": { "type": "string", "enum": ["superior", "inferior", "baseline"] }
+      }
+    },
+    "formula_model": {
+      "type": "object",
+      "required": ["printed_form", "layout"],
+      "additionalProperties": false,
+      "properties": {
+        "printed_form": { "type": "string", "minLength": 1 },
+        "lines": { "type": "array", "items": { "type": "string" } },
+        "layout": {
+          "type": "string",
+          "enum": ["inline", "display", "stacked", "matrix", "fraction", "radical", "sexagesimal", "astronomical", "mixed"]
+        },
+        "operators": { "type": "array", "items": { "type": "string" } },
+        "components": { "type": "array", "items": { "type": "string" } },
+        "figure_positions": { "type": "array", "items": { "$ref": "#/$defs/position_item" } },
+        "tex": { "type": "string" },
+        "auxiliary": { "type": "boolean" }
+      }
+    },
+    "chemical_model": {
+      "type": "object",
+      "required": ["printed_form", "formula_class"],
+      "additionalProperties": false,
+      "properties": {
+        "printed_form": { "type": "string", "minLength": 1 },
+        "formula_class": {
+          "type": "string",
+          "enum": ["empirical", "molecular", "reaction", "alchemical", "recipe", "abbreviation", "mixed"]
+        },
+        "species": { "type": "array", "items": { "type": "string" } },
+        "elements": { "type": "array", "items": { "type": "string" } },
+        "subscripts": { "type": "array", "items": { "type": "string" } },
+        "charge": { "type": "string" },
+        "arrow": { "type": "string" },
+        "conditions": { "type": "array", "items": { "type": "string" } },
+        "figure_positions": { "type": "array", "items": { "$ref": "#/$defs/position_item" } }
+      }
+    },
+    "symbol_model": {
+      "type": "object",
+      "required": ["codepoints", "reading"],
+      "additionalProperties": false,
+      "properties": {
+        "codepoints": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^U\\+[0-9A-F]{4,6}$" }
+        },
+        "glyph_variant": { "type": "string" },
+        "reading": { "type": "string", "minLength": 1 },
+        "order": { "type": "array", "items": { "type": "integer", "minimum": 0 } }
+      }
+    }
+  }
+}

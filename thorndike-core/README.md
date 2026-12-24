@@ -14,6 +14,7 @@ thorndike-core/
   src/termbase.rs      TBX 机器载体验证与两 Markdown 装配产物渲染
   src/tei.rs           TEI P5 校勘正本校验与 JSONL 投影（001-C0）
   src/errata.rs        全局勘误表校验与人读册渲染（001-I1，D-16／ADR-0145）
+  src/content.rs       内容形态台账与 en/ 禁止形态校验（001-L1，D-19）
   src/fb2.rs           俄语 FB2 → GitBook Markdown 转换与 1:1 段落清单（001-J1，D-17／ADR-0146）
   src/rounds.rs        多轮独立直读记录校验、比较与 ALTO 4.4 导出（001-B0，D-14／ADR-0143）
   src/util.rs          文件遍历、SHA-256、罗马数字、引号与 JSON 辅助
@@ -70,6 +71,7 @@ thorndike [--json] [--root <DIR>] fb2 render [--check]
 thorndike [--json] [--root <DIR>] rounds check <PATHS>...
 thorndike [--json] [--root <DIR>] rounds compare --out <JSONL> <PATHS>...
 thorndike [--json] [--root <DIR>] rounds alto --out <XML> <FILE>
+thorndike [--json] [--root <DIR>] content check [--volume <1-8>]
 ```
 
 | 子命令 | 作用 |
@@ -81,6 +83,7 @@ thorndike [--json] [--root <DIR>] rounds alto --out <XML> <FILE>
 | `rounds check` | 校验多轮直读记录字段、状态、BCP 47 标签与 `block`／`text` 一致性（001-B0） |
 | `rounds compare` | 按页比较各轮并输出确定性 `rounds-compare.jsonl`（差异分类、共识、`needs_extra_round`） |
 | `rounds alto` | 由单轮记录导出 ALTO XML 4.4（`PHYSICAL_IMG_NR`／`PRINTED_IMG_NR`／`LANG`／`BASEDIRECTION`） |
+| `content check` | 校验 `baseline/transcription/vol<N>/{layout,content,characters}.jsonl` 与 `en/assets/<卷>/manifest.json`：内容形态覆盖、类型模型、表格与 Markdown 守恒、码位合法性、资产哈希／裁切框、`en/` 禁止 HTML／TeX／PUA；契约见 `specs/001-critical-en-base-text/contracts/content-forms.md`，夹具根 `--root specs/001-critical-en-base-text/results/l1-trial/fixture-root` |
 
 > 过渡说明（ADR-0135，2026-12-20）：本书术语／人名库已切换为 SEP-CN `sep-cn` 剖面快照，机器门禁与渲染改由 `sep-core` 的 `sep termbase` 承担（见 `../sep-core/README.md` 与 `../rules/00-book-project.md` §6.2）；`thorndike termbase` 仅保留旧 `thorndike/term` 剖面的过渡实现与单测，不再入本书门禁。
 
@@ -142,7 +145,7 @@ cargo run --locked --release -- check repo
 cargo run --locked --release -- tei check <TEI>      # 001-C0；project 见上
 ```
 
-CI（`.github/workflows/ci.yml`）执行上述标准命令的 CI 可执行子集，另跑 `sep termbase` 六项、分 crate 覆盖率阈值（thorndike-core ≥90%／sep-core ≥60%）与 markdownlint 两步；thorndike-core 行覆盖率 90.63%（2026-12-23 本地实测，`--fail-under-lines 90` 通过；新增 `errata`／`fb2`／`rounds` 模块后已补测达标），数值以 CI 日志为准。本地 `check all` 额外校验 `_sources/` 的 8 底本＋50 对校本（58 本口径）哈希。Dependabot 每周检查 Cargo 与 GitHub Actions 升级。依赖与替代方案见根目录 `DEPENDENCIES.md`。
+CI（`.github/workflows/ci.yml`）执行上述标准命令的 CI 可执行子集，另跑 `sep termbase` 六项、分 crate 覆盖率阈值（thorndike-core ≥90%／sep-core ≥60%）与 markdownlint 两步；thorndike-core 行覆盖率 **90.13%**（2026-12-24 本地实测，`--fail-under-lines 90` 通过；`content.rs` 97.61%，余债为 `witness` 81.95%／`fb2` 84.95%／`rounds` 86.60%），数值以 CI 日志为准。本地 `check all` 额外校验 `_sources/` 的 8 底本＋50 对校本（58 本口径）哈希。Dependabot 每周检查 Cargo 与 GitHub Actions 升级。依赖与替代方案见根目录 `DEPENDENCIES.md`。
 
 ## 只读约束
 

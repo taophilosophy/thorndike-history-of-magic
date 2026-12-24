@@ -73,6 +73,12 @@ pub enum Command {
         #[command(subcommand)]
         what: crate::witness::WitnessWhat,
     },
+    /// 内容形态台账与 `en/` 禁止形态的只读校验（001-L1）
+    Content {
+        /// 要执行的子命令
+        #[command(subcommand)]
+        what: crate::content::ContentWhat,
+    },
 }
 
 /// `termbase` 子命令。
@@ -205,6 +211,7 @@ pub fn execute(cli: &Cli) -> CliOutput {
         Command::Errata { what } => crate::errata::run(what, &cli.root),
         Command::Fb2 { what } => crate::fb2::run(what, &cli.root),
         Command::Witness { what } => crate::witness::run(what, &cli.root),
+        Command::Content { what } => crate::content::run(what, &cli.root),
     };
     match result {
         Ok(outcome) => {
@@ -312,6 +319,24 @@ mod tests {
         assert_eq!(cli.termbase_what(), Some(TermbaseWhat::Check));
         let cli = Cli::try_parse_from(["thorndike", "termbase", "render"]).unwrap();
         assert_eq!(cli.termbase_what(), Some(TermbaseWhat::Render));
+    }
+
+    #[test]
+    fn parse_content_subcommand() {
+        let cli = Cli::try_parse_from(["thorndike", "content", "check", "--volume", "1"]).unwrap();
+        assert!(matches!(
+            cli.command,
+            Command::Content {
+                what: crate::content::ContentWhat::Check { volume: Some(1) }
+            }
+        ));
+        let cli = Cli::try_parse_from(["thorndike", "content", "check"]).unwrap();
+        assert!(matches!(
+            cli.command,
+            Command::Content {
+                what: crate::content::ContentWhat::Check { volume: None }
+            }
+        ));
     }
 
     #[test]

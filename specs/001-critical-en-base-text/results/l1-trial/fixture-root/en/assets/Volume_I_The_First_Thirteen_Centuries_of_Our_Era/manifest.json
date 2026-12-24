@@ -1,0 +1,30 @@
+{
+ "schema": "content-forms/assets-manifest/1",
+ "volume": 1,
+ "assets": [
+  {
+   "asset_id": "v1-p13-f01",
+   "file": "v1-p13-f01.png",
+   "sha256": "a1abfd410973b0111c215baa879b9edcd739e601659ba44168269767cc2e9108",
+   "bytes": 67,
+   "pixel_width": 1,
+   "pixel_height": 1,
+   "crop_box_px": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "source_page_px": [
+    100,
+    100
+   ],
+   "source_scan_page": 13,
+   "source_copy_id": "fixture",
+   "rotation": 0,
+   "color": "monochrome",
+   "rights": "pd-cn",
+   "status": "ok"
+  }
+ ]
+}

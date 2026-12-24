@@ -15,6 +15,7 @@
 
 pub mod checks;
 pub mod cli;
+pub mod content;
 pub mod errata;
 pub mod fb2;
 pub mod outcome;
