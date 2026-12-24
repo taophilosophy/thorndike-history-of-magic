@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/vol3_1934_osu.pdf",
+    "out": "_sources/critical/textfree/vol3_1934_osu.pdf",
+    "pdf_pages": 870,
+    "text_ops_removed": 333274,
+    "images": 870,
+    "boxes_preserved": true,
+    "objects_pruned": 0,
+    "residual_text_ops": 0,
+    "sha256": "067ca8ac179936f61dcfb5fe1b3675b6fb4e81a6a9ba73d4af62946e423fe488",
+    "bytes": 398298346
+  }
+}

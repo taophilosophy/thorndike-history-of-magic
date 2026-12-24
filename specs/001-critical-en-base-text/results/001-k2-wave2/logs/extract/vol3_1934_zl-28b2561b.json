@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol3/vol3_1934_zl-28b2561b.pdf",
+    "out": "_sources/critical/textlayer_a/vol3_1934_zl-28b2561b/pages.jsonl",
+    "pdf_pages": 864,
+    "pages": 864,
+    "statuses": {
+      "empty": 9,
+      "ok": 855
+    },
+    "written": true,
+    "bytes": 2298560
+  }
+}

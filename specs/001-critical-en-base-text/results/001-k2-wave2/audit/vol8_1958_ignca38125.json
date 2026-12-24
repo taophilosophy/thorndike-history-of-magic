@@ -1,0 +1,21 @@
+{
+  "copy_id": "vol8_1958_ignca38125",
+  "volume": 8,
+  "role": "alt",
+  "source": "_sources/alt/vol8/vol8_1958_ignca38125.pdf",
+  "pdf_pages_registered": 822,
+  "text_layer_probe": "no",
+  "producer": "Adobe Acrobat 9.0 Image Conversion Plug-in",
+  "pages_source": 822,
+  "annots_source": 0,
+  "fileattach_source": 0,
+  "annots_kinds_source": {},
+  "embedded_source": [],
+  "names_embedded_source": false,
+  "acroform_source": null,
+  "actualtext_source_pages": [],
+  "actualtext_source_forms": [],
+  "strip": "no-op",
+  "textfree": null,
+  "box_audit": "not_applicable (原件即渲染源，ADR-0150 条 3.6)"
+}

@@ -1,0 +1,21 @@
+{
+  "copy_id": "vol4_1934_ignca38121",
+  "volume": 4,
+  "role": "alt",
+  "source": "_sources/alt/vol4/vol4_1934_ignca38121.pdf",
+  "pdf_pages_registered": 794,
+  "text_layer_probe": "no",
+  "producer": "Adobe Acrobat 9.0 Image Conversion Plug-in",
+  "pages_source": 794,
+  "annots_source": 0,
+  "fileattach_source": 0,
+  "annots_kinds_source": {},
+  "embedded_source": [],
+  "names_embedded_source": false,
+  "acroform_source": null,
+  "actualtext_source_pages": [],
+  "actualtext_source_forms": [],
+  "strip": "no-op",
+  "textfree": null,
+  "box_audit": "not_applicable (原件即渲染源，ADR-0150 条 3.6)"
+}

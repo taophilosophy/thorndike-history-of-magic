@@ -1,0 +1,19 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/critical/textfree/vol5_1941_zl-2fe8da3e.pdf",
+    "out": "_sources/critical/textlayer_a/_textfree_audit/vol5_1941_zl-2fe8da3e.jsonl",
+    "pdf_pages": 730,
+    "pages": 730,
+    "statuses": {
+      "empty": 730
+    },
+    "written": true,
+    "bytes": 200642
+  }
+}

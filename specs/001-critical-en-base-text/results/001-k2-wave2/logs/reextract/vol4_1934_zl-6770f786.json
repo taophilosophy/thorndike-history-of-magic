@@ -1,0 +1,19 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/critical/textfree/vol4_1934_zl-6770f786.pdf",
+    "out": "_sources/critical/textlayer_a/_textfree_audit/vol4_1934_zl-6770f786.jsonl",
+    "pdf_pages": 796,
+    "pages": 796,
+    "statuses": {
+      "empty": 796
+    },
+    "written": true,
+    "bytes": 218792
+  }
+}

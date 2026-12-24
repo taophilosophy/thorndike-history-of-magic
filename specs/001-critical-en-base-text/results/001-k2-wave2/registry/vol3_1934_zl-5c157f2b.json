@@ -1,0 +1,32 @@
+{
+  "schema": "thorndike-textlayer-registry/v1",
+  "textfree_dir": "specs/001-critical-en-base-text/results/001-k2-wave2/stage/vol3_1934_zl-5c157f2b/textfree",
+  "pages_dir": "specs/001-critical-en-base-text/results/001-k2-wave2/stage/vol3_1934_zl-5c157f2b/pages",
+  "copies": [
+    {
+      "copy_id": "vol3_1934_zl-5c157f2b",
+      "volume": 3,
+      "scope": "full",
+      "source": {
+        "path": "_sources/alt/vol3/vol3_1934_zl-5c157f2b.pdf",
+        "sha256": "5c157f2bc6b0a3b1113ab1124961768fa6e26a4f46999f8a6bd5b590b4654a3d",
+        "pdf_pages": 864
+      },
+      "textfree": {
+        "path": "specs/001-critical-en-base-text/results/001-k2-wave2/stage/vol3_1934_zl-5c157f2b/textfree/vol3_1934_zl-5c157f2b.pdf",
+        "sha256": "382d8f561a08a12239119d4188c5aefaa8361e18f739633e7ad6bc9c5df5f008",
+        "pdf_pages": 864,
+        "bytes": 48188685
+      },
+      "pages": {
+        "path": "specs/001-critical-en-base-text/results/001-k2-wave2/stage/vol3_1934_zl-5c157f2b/pages/vol3_1934_zl-5c157f2b.jsonl",
+        "records": 864,
+        "from_scan_page": 1,
+        "to_scan_page": 864
+      },
+      "text_layer": "yes",
+      "producer": "Internet Archive PDF 1.2.2; including mupdf and pymupdf/skimage",
+      "tool": "thorndike witness 0.1.0 (release 2dd31c7a) 2026-12-24"
+    }
+  ]
+}

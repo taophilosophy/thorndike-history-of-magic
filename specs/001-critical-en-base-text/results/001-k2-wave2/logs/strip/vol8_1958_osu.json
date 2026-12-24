@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/vol8_1958_osu.pdf",
+    "out": "_sources/critical/textfree/vol8_1958_osu.pdf",
+    "pdf_pages": 824,
+    "text_ops_removed": 326560,
+    "images": 824,
+    "boxes_preserved": true,
+    "objects_pruned": 0,
+    "residual_text_ops": 0,
+    "sha256": "153299e816364782ccb454abb7df6350a4ca3d5cf5f2f7a86c88b071dc027979",
+    "bytes": 391115209
+  }
+}

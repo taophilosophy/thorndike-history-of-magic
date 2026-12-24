@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/vol3_1934_osu.pdf",
+    "out": "_sources/critical/textlayer_a/vol3_1934_osu/pages.jsonl",
+    "pdf_pages": 870,
+    "pages": 870,
+    "statuses": {
+      "empty": 163,
+      "ok": 707
+    },
+    "written": true,
+    "bytes": 1911660
+  }
+}

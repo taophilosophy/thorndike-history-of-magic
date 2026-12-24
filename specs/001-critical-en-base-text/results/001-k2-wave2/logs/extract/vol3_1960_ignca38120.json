@@ -1,0 +1,19 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol3/vol3_1960_ignca38120.pdf",
+    "out": "_sources/critical/textlayer_a/vol3_1960_ignca38120/pages.jsonl",
+    "pdf_pages": 860,
+    "pages": 860,
+    "statuses": {
+      "empty": 860
+    },
+    "written": true,
+    "bytes": 236392
+  }
+}

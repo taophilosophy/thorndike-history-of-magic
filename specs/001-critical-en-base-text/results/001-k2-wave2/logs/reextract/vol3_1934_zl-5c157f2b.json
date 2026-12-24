@@ -1,0 +1,19 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/critical/textfree/vol3_1934_zl-5c157f2b.pdf",
+    "out": "_sources/critical/textlayer_a/_textfree_audit/vol3_1934_zl-5c157f2b.jsonl",
+    "pdf_pages": 864,
+    "pages": 864,
+    "statuses": {
+      "empty": 864
+    },
+    "written": true,
+    "bytes": 237492
+  }
+}

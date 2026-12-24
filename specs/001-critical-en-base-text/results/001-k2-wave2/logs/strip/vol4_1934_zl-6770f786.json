@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol4/vol4_1934_zl-6770f786.pdf",
+    "out": "_sources/critical/textfree/vol4_1934_zl-6770f786.pdf",
+    "pdf_pages": 796,
+    "text_ops_removed": 303197,
+    "images": 1592,
+    "boxes_preserved": true,
+    "objects_pruned": 2362,
+    "residual_text_ops": 0,
+    "sha256": "b15a1eeda12f85932142264e908af8032eaa01efc868b168448e12eca6d5ac9a",
+    "bytes": 46757483
+  }
+}

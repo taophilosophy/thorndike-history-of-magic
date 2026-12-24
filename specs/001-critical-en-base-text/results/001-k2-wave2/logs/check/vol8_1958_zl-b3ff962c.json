@@ -1,0 +1,35 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "registry": "specs/001-critical-en-base-text/results/001-k2-wave2/registry/vol8_1958_zl-b3ff962c.json",
+    "copies": 1,
+    "textfree_files": 1,
+    "pages_files": 1,
+    "pages": 824,
+    "statuses": {
+      "empty": 8,
+      "ok": 816
+    },
+    "textfree_audit": {
+      "path": "specs/001-critical-en-base-text/results/001-k2-wave2/stage/vol8_1958_zl-b3ff962c/textfree/vol8_1958_zl-b3ff962c.pdf",
+      "registered": true,
+      "audited": true,
+      "original": "_sources/alt/vol8/vol8_1958_zl-b3ff962c.pdf",
+      "pdf_pages": 824,
+      "pages": 824,
+      "annots": 0,
+      "embedded_files": 0,
+      "actualtext": 0,
+      "boxes_match": true,
+      "box_check": "ok",
+      "residual_pages": 0,
+      "residual_chars": 0,
+      "undecoded_pages": 0
+    }
+  }
+}

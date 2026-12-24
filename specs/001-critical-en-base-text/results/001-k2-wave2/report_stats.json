@@ -1,0 +1,1442 @@
+{
+  "per_copy": {
+    "vol3_1934_osu": {
+      "volume": 3,
+      "role": "base",
+      "copy_id": "vol3_1934_osu",
+      "pages": 870,
+      "text_pages": 707,
+      "char_min": 1.0,
+      "char_median": 1.0,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {
+        "punct_space": 693,
+        "quote_space": 193,
+        "token_boundary": 488,
+        "hyphen_eol": 2,
+        "footnote_reorder": 1
+      },
+      "l5": {
+        "median": 0.918768,
+        "p10": 0.8593,
+        "p25": 0.8954,
+        "p90": 0.9533,
+        "min": 0.743961,
+        "ge099": 2.26,
+        "ge0985": 2.69,
+        "ge095": 13.15,
+        "lt090": 28.15
+      },
+      "l6": {
+        "median": 0.991957,
+        "p10": 0.9758,
+        "p25": 0.9852,
+        "p90": 1.0,
+        "min": 0.766667,
+        "ge099": 58.84,
+        "ge0985": 75.81,
+        "ge095": 98.3,
+        "lt090": 1.13
+      },
+      "l6k": {
+        "median": 0.995444,
+        "p10": 0.9837,
+        "p25": 0.9905,
+        "p90": 1.0,
+        "min": 0.766667,
+        "ge099": 77.37,
+        "ge0985": 87.98,
+        "ge095": 99.86,
+        "lt090": 0.14
+      },
+      "l6s": {
+        "median": 0.760814,
+        "p10": 0.6326,
+        "p25": 0.7158,
+        "p90": 0.8333,
+        "min": 0.219672,
+        "ge099": 1.56,
+        "ge0985": 1.56,
+        "ge095": 1.56,
+        "lt090": 97.03
+      }
+    },
+    "vol4_1934_spread": {
+      "volume": 4,
+      "role": "base",
+      "copy_id": "vol4_1934_spread",
+      "pages": 393,
+      "text_pages": 393,
+      "char_min": 1.0,
+      "char_median": 1.0,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {
+        "token_boundary": 391,
+        "quote_space": 3
+      },
+      "l5": {
+        "median": 0.19025,
+        "p10": 0.1392,
+        "p25": 0.161,
+        "p90": 0.2777,
+        "min": 0.0,
+        "ge099": 0.0,
+        "ge0985": 0.0,
+        "ge095": 0.0,
+        "lt090": 100.0
+      },
+      "l6": {
+        "median": 0.216316,
+        "p10": 0.1624,
+        "p25": 0.1861,
+        "p90": 0.3107,
+        "min": 0.0,
+        "ge099": 0.0,
+        "ge0985": 0.0,
+        "ge095": 0.0,
+        "lt090": 100.0
+      },
+      "l6k": {
+        "median": 0.370184,
+        "p10": 0.2837,
+        "p25": 0.3217,
+        "p90": 0.527,
+        "min": 0.0,
+        "ge099": 0.0,
+        "ge0985": 0.0,
+        "ge095": 0.0,
+        "lt090": 100.0
+      },
+      "l6s": {
+        "median": 0.186869,
+        "p10": 0.1351,
+        "p25": 0.1587,
+        "p90": 0.2678,
+        "min": 0.0,
+        "ge099": 0.0,
+        "ge0985": 0.0,
+        "ge095": 0.0,
+        "lt090": 100.0
+      }
+    },
+    "vol5_1941_osu": {
+      "volume": 5,
+      "role": "base",
+      "copy_id": "vol5_1941_osu",
+      "pages": 728,
+      "text_pages": 647,
+      "char_min": 1.0,
+      "char_median": 1.0,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {
+        "punct_space": 638,
+        "quote_space": 155,
+        "token_boundary": 434
+      },
+      "l5": {
+        "median": 0.928395,
+        "p10": 0.8967,
+        "p25": 0.9135,
+        "p90": 0.9538,
+        "min": 0.705882,
+        "ge099": 1.7,
+        "ge0985": 2.32,
+        "ge095": 14.53,
+        "lt090": 11.9
+      },
+      "l6": {
+        "median": 0.991914,
+        "p10": 0.9748,
+        "p25": 0.9832,
+        "p90": 1.0,
+        "min": 0.9375,
+        "ge099": 55.18,
+        "ge0985": 70.32,
+        "ge095": 99.69,
+        "lt090": 0.0
+      },
+      "l6k": {
+        "median": 0.993724,
+        "p10": 0.9808,
+        "p25": 0.9871,
+        "p90": 1.0,
+        "min": 0.963731,
+        "ge099": 66.46,
+        "ge0985": 81.3,
+        "ge095": 100.0,
+        "lt090": 0.0
+      },
+      "l6s": {
+        "median": 0.776812,
+        "p10": 0.7063,
+        "p25": 0.7404,
+        "p90": 0.8373,
+        "min": 0.318584,
+        "ge099": 0.93,
+        "ge0985": 1.08,
+        "ge095": 1.7,
+        "lt090": 96.45
+      }
+    },
+    "vol7_1958_osu": {
+      "volume": 7,
+      "role": "base",
+      "copy_id": "vol7_1958_osu",
+      "pages": 720,
+      "text_pages": 633,
+      "char_min": 1.0,
+      "char_median": 1.0,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {
+        "quote_space": 72,
+        "punct_space": 626,
+        "token_boundary": 491
+      },
+      "l5": {
+        "median": 0.908046,
+        "p10": 0.8732,
+        "p25": 0.8883,
+        "p90": 0.9372,
+        "min": 0.721127,
+        "ge099": 0.95,
+        "ge0985": 0.95,
+        "ge095": 3.95,
+        "lt090": 38.7
+      },
+      "l6": {
+        "median": 0.989305,
+        "p10": 0.972,
+        "p25": 0.9805,
+        "p90": 0.9976,
+        "min": 0.821429,
+        "ge099": 46.45,
+        "ge0985": 61.77,
+        "ge095": 99.21,
+        "lt090": 0.16
+      },
+      "l6k": {
+        "median": 0.993056,
+        "p10": 0.9807,
+        "p25": 0.9873,
+        "p90": 1.0,
+        "min": 0.821429,
+        "ge099": 64.45,
+        "ge0985": 82.46,
+        "ge095": 99.84,
+        "lt090": 0.16
+      },
+      "l6s": {
+        "median": 0.738839,
+        "p10": 0.6835,
+        "p25": 0.7103,
+        "p90": 0.7946,
+        "min": 0.495885,
+        "ge099": 0.95,
+        "ge0985": 0.95,
+        "ge095": 0.95,
+        "lt090": 99.05
+      }
+    },
+    "vol8_1958_osu": {
+      "volume": 8,
+      "role": "base",
+      "copy_id": "vol8_1958_osu",
+      "pages": 824,
+      "text_pages": 612,
+      "char_min": 1.0,
+      "char_median": 1.0,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {
+        "punct_space": 606,
+        "quote_space": 67,
+        "token_boundary": 465,
+        "hyphen_eol": 1,
+        "footnote_reorder": 3
+      },
+      "l5": {
+        "median": 0.904033,
+        "p10": 0.8584,
+        "p25": 0.8832,
+        "p90": 0.937,
+        "min": 0.659443,
+        "ge099": 1.31,
+        "ge0985": 1.47,
+        "ge095": 3.59,
+        "lt090": 42.65
+      },
+      "l6": {
+        "median": 0.98995,
+        "p10": 0.9734,
+        "p25": 0.9828,
+        "p90": 0.9976,
+        "min": 0.937984,
+        "ge099": 49.18,
+        "ge0985": 70.42,
+        "ge095": 99.84,
+        "lt090": 0.0
+      },
+      "l6k": {
+        "median": 0.993671,
+        "p10": 0.9828,
+        "p25": 0.9891,
+        "p90": 1.0,
+        "min": 0.960227,
+        "ge099": 70.59,
+        "ge0985": 85.29,
+        "ge095": 100.0,
+        "lt090": 0.0
+      },
+      "l6s": {
+        "median": 0.730766,
+        "p10": 0.1644,
+        "p25": 0.6805,
+        "p90": 0.7917,
+        "min": 0.096674,
+        "ge099": 0.98,
+        "ge0985": 0.98,
+        "ge095": 0.98,
+        "lt090": 99.02
+      }
+    },
+    "vol3_1934_zl-28b2561b": {
+      "volume": 3,
+      "role": "alt",
+      "copy_id": "vol3_1934_zl-28b2561b",
+      "pages": 864,
+      "text_pages": 855,
+      "char_min": 1.0,
+      "char_median": 1.0,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {
+        "token_boundary": 381,
+        "quote_space": 135,
+        "punct_space": 279,
+        "footnote_reorder": 22
+      },
+      "l5": {
+        "median": 0.990588,
+        "p10": 0.9702,
+        "p25": 0.9802,
+        "p90": 1.0,
+        "min": 0.0,
+        "ge099": 54.74,
+        "ge0985": 67.02,
+        "ge095": 96.73,
+        "lt090": 1.05
+      },
+      "l6": {
+        "median": 0.995745,
+        "p10": 0.9722,
+        "p25": 0.9868,
+        "p90": 1.0,
+        "min": 0.0,
+        "ge099": 69.71,
+        "ge0985": 78.36,
+        "ge095": 96.73,
+        "lt090": 1.05
+      },
+      "l6k": {
+        "median": 0.998366,
+        "p10": 0.9802,
+        "p25": 0.9908,
+        "p90": 1.0,
+        "min": 0.0,
+        "ge099": 76.49,
+        "ge0985": 85.26,
+        "ge095": 98.13,
+        "lt090": 0.23
+      },
+      "l6s": {
+        "median": 0.981723,
+        "p10": 0.9317,
+        "p25": 0.9607,
+        "p90": 1.0,
+        "min": 0.0,
+        "ge099": 36.37,
+        "ge0985": 45.03,
+        "ge095": 82.81,
+        "lt090": 3.51
+      }
+    },
+    "vol3_1934_zl-5c157f2b": {
+      "volume": 3,
+      "role": "alt",
+      "copy_id": "vol3_1934_zl-5c157f2b",
+      "pages": 864,
+      "text_pages": 858,
+      "char_min": 1.0,
+      "char_median": 1.0,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {
+        "token_boundary": 447,
+        "quote_space": 153,
+        "punct_space": 295,
+        "footnote_reorder": 19
+      },
+      "l5": {
+        "median": 0.990687,
+        "p10": 0.9705,
+        "p25": 0.9815,
+        "p90": 1.0,
+        "min": 0.333333,
+        "ge099": 53.96,
+        "ge0985": 66.67,
+        "ge095": 96.39,
+        "lt090": 1.28
+      },
+      "l6": {
+        "median": 0.994832,
+        "p10": 0.9738,
+        "p25": 0.9858,
+        "p90": 1.0,
+        "min": 0.333333,
+        "ge099": 65.38,
+        "ge0985": 76.34,
+        "ge095": 96.5,
+        "lt090": 1.4
+      },
+      "l6k": {
+        "median": 0.996244,
+        "p10": 0.9806,
+        "p25": 0.9892,
+        "p90": 1.0,
+        "min": 0.5,
+        "ge099": 72.26,
+        "ge0985": 83.45,
+        "ge095": 97.79,
+        "lt090": 0.35
+      },
+      "l6s": {
+        "median": 0.981481,
+        "p10": 0.9332,
+        "p25": 0.9592,
+        "p90": 1.0,
+        "min": 0.333333,
+        "ge099": 34.38,
+        "ge0985": 44.06,
+        "ge095": 82.87,
+        "lt090": 3.61
+      }
+    },
+    "vol3_1934_zl-804aec2b": {
+      "volume": 3,
+      "role": "alt",
+      "copy_id": "vol3_1934_zl-804aec2b",
+      "pages": 870,
+      "text_pages": 854,
+      "char_min": 1.0,
+      "char_median": 1.0,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {
+        "punct_space": 360,
+        "token_boundary": 335,
+        "quote_space": 312,
+        "hyphen_eol": 5,
+        "footnote_reorder": 4
+      },
+      "l5": {
+        "median": 0.989783,
+        "p10": 0.9712,
+        "p25": 0.9805,
+        "p90": 1.0,
+        "min": 0.666667,
+        "ge099": 48.83,
+        "ge0985": 63.93,
+        "ge095": 98.48,
+        "lt090": 0.47
+      },
+      "l6": {
+        "median": 0.99711,
+        "p10": 0.9821,
+        "p25": 0.9911,
+        "p90": 1.0,
+        "min": 0.6,
+        "ge099": 78.78,
+        "ge0985": 87.69,
+        "ge095": 97.66,
+        "lt090": 1.41
+      },
+      "l6k": {
+        "median": 1.0,
+        "p10": 0.9911,
+        "p25": 0.996,
+        "p90": 1.0,
+        "min": 0.941176,
+        "ge099": 91.92,
+        "ge0985": 97.54,
+        "ge095": 99.88,
+        "lt090": 0.0
+      },
+      "l6s": {
+        "median": 0.988909,
+        "p10": 0.9479,
+        "p25": 0.9706,
+        "p90": 1.0,
+        "min": 0.4,
+        "ge099": 46.6,
+        "ge0985": 57.49,
+        "ge095": 88.76,
+        "lt090": 2.93
+      }
+    },
+    "vol3_1960_ignca38120": {
+      "volume": 3,
+      "role": "alt",
+      "copy_id": "vol3_1960_ignca38120",
+      "pages": 860,
+      "text_pages": 0,
+      "char_min": null,
+      "char_median": null,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {}
+    },
+    "vol4_1934_ignca38121": {
+      "volume": 4,
+      "role": "alt",
+      "copy_id": "vol4_1934_ignca38121",
+      "pages": 794,
+      "text_pages": 0,
+      "char_min": null,
+      "char_median": null,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {}
+    },
+    "vol4_1934_zl-64265af4": {
+      "volume": 4,
+      "role": "alt",
+      "copy_id": "vol4_1934_zl-64265af4",
+      "pages": 796,
+      "text_pages": 783,
+      "char_min": 1.0,
+      "char_median": 1.0,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {
+        "punct_space": 209,
+        "token_boundary": 365,
+        "quote_space": 126,
+        "footnote_reorder": 16
+      },
+      "l5": {
+        "median": 0.990385,
+        "p10": 0.9683,
+        "p25": 0.9806,
+        "p90": 1.0,
+        "min": 0.714286,
+        "ge099": 53.13,
+        "ge0985": 66.28,
+        "ge095": 97.06,
+        "lt090": 1.15
+      },
+      "l6": {
+        "median": 0.995294,
+        "p10": 0.977,
+        "p25": 0.9874,
+        "p90": 1.0,
+        "min": 0.714286,
+        "ge099": 69.99,
+        "ge0985": 79.69,
+        "ge095": 97.57,
+        "lt090": 1.02
+      },
+      "l6k": {
+        "median": 0.997963,
+        "p10": 0.9832,
+        "p25": 0.991,
+        "p90": 1.0,
+        "min": 0.75,
+        "ge099": 77.14,
+        "ge0985": 87.87,
+        "ge095": 98.47,
+        "lt090": 0.26
+      },
+      "l6s": {
+        "median": 0.984334,
+        "p10": 0.9413,
+        "p25": 0.9629,
+        "p90": 1.0,
+        "min": 0.5,
+        "ge099": 40.49,
+        "ge0985": 48.91,
+        "ge095": 86.46,
+        "lt090": 2.68
+      }
+    },
+    "vol4_1934_zl-6770f786": {
+      "volume": 4,
+      "role": "alt",
+      "copy_id": "vol4_1934_zl-6770f786",
+      "pages": 796,
+      "text_pages": 787,
+      "char_min": 1.0,
+      "char_median": 1.0,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {
+        "punct_space": 194,
+        "token_boundary": 382,
+        "quote_space": 125,
+        "footnote_reorder": 11
+      },
+      "l5": {
+        "median": 0.990338,
+        "p10": 0.9684,
+        "p25": 0.98,
+        "p90": 1.0,
+        "min": 0.571429,
+        "ge099": 51.59,
+        "ge0985": 64.55,
+        "ge095": 96.57,
+        "lt090": 1.27
+      },
+      "l6": {
+        "median": 0.995074,
+        "p10": 0.9752,
+        "p25": 0.9871,
+        "p90": 1.0,
+        "min": 0.8,
+        "ge099": 67.98,
+        "ge0985": 79.42,
+        "ge095": 96.44,
+        "lt090": 1.27
+      },
+      "l6k": {
+        "median": 0.997509,
+        "p10": 0.9812,
+        "p25": 0.9911,
+        "p90": 1.0,
+        "min": 0.883333,
+        "ge099": 77.76,
+        "ge0985": 86.79,
+        "ge095": 98.09,
+        "lt090": 0.25
+      },
+      "l6s": {
+        "median": 0.985185,
+        "p10": 0.9405,
+        "p25": 0.9632,
+        "p90": 1.0,
+        "min": 0.7,
+        "ge099": 41.17,
+        "ge0985": 50.57,
+        "ge095": 85.26,
+        "lt090": 2.29
+      }
+    },
+    "vol4_1960_dli": {
+      "volume": 4,
+      "role": "alt",
+      "copy_id": "vol4_1960_dli",
+      "pages": 794,
+      "text_pages": 0,
+      "char_min": null,
+      "char_median": null,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {}
+    },
+    "vol5_1941_ignca38122": {
+      "volume": 5,
+      "role": "alt",
+      "copy_id": "vol5_1941_ignca38122",
+      "pages": 726,
+      "text_pages": 0,
+      "char_min": null,
+      "char_median": null,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {}
+    },
+    "vol5_1941_zl-0e7c0126": {
+      "volume": 5,
+      "role": "alt",
+      "copy_id": "vol5_1941_zl-0e7c0126",
+      "pages": 728,
+      "text_pages": 722,
+      "char_min": 1.0,
+      "char_median": 1.0,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {
+        "token_boundary": 281,
+        "punct_space": 149,
+        "quote_space": 89,
+        "footnote_reorder": 9
+      },
+      "l5": {
+        "median": 0.994688,
+        "p10": 0.9764,
+        "p25": 0.9855,
+        "p90": 1.0,
+        "min": 0.615385,
+        "ge099": 61.36,
+        "ge0985": 76.73,
+        "ge095": 98.48,
+        "lt090": 0.83
+      },
+      "l6": {
+        "median": 0.997518,
+        "p10": 0.9831,
+        "p25": 0.992,
+        "p90": 1.0,
+        "min": 0.615385,
+        "ge099": 77.84,
+        "ge0985": 87.53,
+        "ge095": 98.2,
+        "lt090": 0.83
+      },
+      "l6k": {
+        "median": 1.0,
+        "p10": 0.9875,
+        "p25": 0.9938,
+        "p90": 1.0,
+        "min": 0.733333,
+        "ge099": 84.49,
+        "ge0985": 92.38,
+        "ge095": 98.61,
+        "lt090": 0.55
+      },
+      "l6s": {
+        "median": 0.989834,
+        "p10": 0.9553,
+        "p25": 0.9742,
+        "p90": 1.0,
+        "min": 0.615385,
+        "ge099": 49.58,
+        "ge0985": 59.7,
+        "ge095": 92.52,
+        "lt090": 1.66
+      }
+    },
+    "vol5_1941_zl-2fe8da3e": {
+      "volume": 5,
+      "role": "alt",
+      "copy_id": "vol5_1941_zl-2fe8da3e",
+      "pages": 730,
+      "text_pages": 723,
+      "char_min": 1.0,
+      "char_median": 1.0,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {
+        "token_boundary": 280,
+        "punct_space": 151,
+        "quote_space": 119,
+        "footnote_reorder": 10
+      },
+      "l5": {
+        "median": 0.994475,
+        "p10": 0.9761,
+        "p25": 0.9849,
+        "p90": 1.0,
+        "min": 0.441176,
+        "ge099": 59.47,
+        "ge0985": 74.97,
+        "ge095": 98.06,
+        "lt090": 1.11
+      },
+      "l6": {
+        "median": 0.997475,
+        "p10": 0.9828,
+        "p25": 0.9905,
+        "p90": 1.0,
+        "min": 0.424242,
+        "ge099": 76.35,
+        "ge0985": 86.72,
+        "ge095": 98.2,
+        "lt090": 0.97
+      },
+      "l6k": {
+        "median": 1.0,
+        "p10": 0.9865,
+        "p25": 0.9935,
+        "p90": 1.0,
+        "min": 0.441176,
+        "ge099": 84.51,
+        "ge0985": 91.98,
+        "ge095": 98.62,
+        "lt090": 0.55
+      },
+      "l6s": {
+        "median": 0.989583,
+        "p10": 0.9536,
+        "p25": 0.9726,
+        "p90": 1.0,
+        "min": 0.424242,
+        "ge099": 48.27,
+        "ge0985": 58.23,
+        "ge095": 91.84,
+        "lt090": 1.66
+      }
+    },
+    "vol5_1959_dli": {
+      "volume": 5,
+      "role": "alt",
+      "copy_id": "vol5_1959_dli",
+      "pages": 726,
+      "text_pages": 0,
+      "char_min": null,
+      "char_median": null,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {}
+    },
+    "vol7_1958_ignca38124": {
+      "volume": 7,
+      "role": "alt",
+      "copy_id": "vol7_1958_ignca38124",
+      "pages": 714,
+      "text_pages": 0,
+      "char_min": null,
+      "char_median": null,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {}
+    },
+    "vol7_1958_zl-31471eed": {
+      "volume": 7,
+      "role": "alt",
+      "copy_id": "vol7_1958_zl-31471eed",
+      "pages": 720,
+      "text_pages": 708,
+      "char_min": 1.0,
+      "char_median": 1.0,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {
+        "token_boundary": 603,
+        "punct_space": 103,
+        "quote_space": 8,
+        "hyphen_eol": 1
+      },
+      "l5": {
+        "median": 0.982713,
+        "p10": 0.9698,
+        "p25": 0.9765,
+        "p90": 0.995,
+        "min": 0.8125,
+        "ge099": 21.89,
+        "ge0985": 40.82,
+        "ge095": 99.44,
+        "lt090": 0.14
+      },
+      "l6": {
+        "median": 0.985472,
+        "p10": 0.9748,
+        "p25": 0.9802,
+        "p90": 0.9955,
+        "min": 0.875,
+        "ge099": 30.69,
+        "ge0985": 53.18,
+        "ge095": 99.72,
+        "lt090": 0.14
+      },
+      "l6k": {
+        "median": 0.998095,
+        "p10": 0.9918,
+        "p25": 0.9959,
+        "p90": 1.0,
+        "min": 0.96,
+        "ge099": 93.36,
+        "ge0985": 98.02,
+        "ge095": 100.0,
+        "lt090": 0.0
+      },
+      "l6s": {
+        "median": 0.982767,
+        "p10": 0.9643,
+        "p25": 0.9743,
+        "p90": 0.9951,
+        "min": 0.769231,
+        "ge099": 25.0,
+        "ge0985": 42.37,
+        "ge095": 98.31,
+        "lt090": 0.28
+      }
+    },
+    "vol7_1958_zl-4839cbdb": {
+      "volume": 7,
+      "role": "alt",
+      "copy_id": "vol7_1958_zl-4839cbdb",
+      "pages": 720,
+      "text_pages": 709,
+      "char_min": 1.0,
+      "char_median": 1.0,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {
+        "token_boundary": 244,
+        "punct_space": 65,
+        "quote_space": 21,
+        "footnote_reorder": 4
+      },
+      "l5": {
+        "median": 0.994949,
+        "p10": 0.9812,
+        "p25": 0.9891,
+        "p90": 1.0,
+        "min": 0.571429,
+        "ge099": 68.55,
+        "ge0985": 85.05,
+        "ge095": 99.58,
+        "lt090": 0.42
+      },
+      "l6": {
+        "median": 1.0,
+        "p10": 0.9835,
+        "p25": 0.9922,
+        "p90": 1.0,
+        "min": 0.571429,
+        "ge099": 80.11,
+        "ge0985": 87.73,
+        "ge095": 99.44,
+        "lt090": 0.42
+      },
+      "l6k": {
+        "median": 1.0,
+        "p10": 0.9872,
+        "p25": 0.9939,
+        "p90": 1.0,
+        "min": 0.555556,
+        "ge099": 84.77,
+        "ge0985": 92.81,
+        "ge095": 99.58,
+        "lt090": 0.42
+      },
+      "l6s": {
+        "median": 0.995381,
+        "p10": 0.9691,
+        "p25": 0.9819,
+        "p90": 1.0,
+        "min": 0.571429,
+        "ge099": 62.62,
+        "ge0985": 70.52,
+        "ge095": 98.31,
+        "lt090": 0.56
+      }
+    },
+    "vol7_1958_zl-59e7c4ca": {
+      "volume": 7,
+      "role": "alt",
+      "copy_id": "vol7_1958_zl-59e7c4ca",
+      "pages": 720,
+      "text_pages": 709,
+      "char_min": 1.0,
+      "char_median": 1.0,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {
+        "token_boundary": 283,
+        "quote_space": 37,
+        "footnote_reorder": 5,
+        "punct_space": 75
+      },
+      "l5": {
+        "median": 0.994885,
+        "p10": 0.9805,
+        "p25": 0.9893,
+        "p90": 1.0,
+        "min": 0.755556,
+        "ge099": 68.55,
+        "ge0985": 84.2,
+        "ge095": 99.01,
+        "lt090": 0.56
+      },
+      "l6": {
+        "median": 0.997361,
+        "p10": 0.9825,
+        "p25": 0.9905,
+        "p90": 1.0,
+        "min": 0.8,
+        "ge099": 78.14,
+        "ge0985": 87.59,
+        "ge095": 99.29,
+        "lt090": 0.42
+      },
+      "l6k": {
+        "median": 0.997967,
+        "p10": 0.9868,
+        "p25": 0.9935,
+        "p90": 1.0,
+        "min": 0.8,
+        "ge099": 84.49,
+        "ge0985": 92.1,
+        "ge095": 99.44,
+        "lt090": 0.42
+      },
+      "l6s": {
+        "median": 0.992974,
+        "p10": 0.9674,
+        "p25": 0.9814,
+        "p90": 1.0,
+        "min": 0.733333,
+        "ge099": 57.69,
+        "ge0985": 69.39,
+        "ge095": 97.18,
+        "lt090": 0.71
+      }
+    },
+    "vol7_1958_zl-74cf406c": {
+      "volume": 7,
+      "role": "alt",
+      "copy_id": "vol7_1958_zl-74cf406c",
+      "pages": 720,
+      "text_pages": 706,
+      "char_min": 1.0,
+      "char_median": 1.0,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {
+        "token_boundary": 263,
+        "punct_space": 63,
+        "footnote_reorder": 4,
+        "quote_space": 22
+      },
+      "l5": {
+        "median": 0.994949,
+        "p10": 0.981,
+        "p25": 0.9893,
+        "p90": 1.0,
+        "min": 0.6875,
+        "ge099": 69.97,
+        "ge0985": 84.56,
+        "ge095": 99.43,
+        "lt090": 0.57
+      },
+      "l6": {
+        "median": 0.997512,
+        "p10": 0.9837,
+        "p25": 0.9918,
+        "p90": 1.0,
+        "min": 0.733333,
+        "ge099": 79.32,
+        "ge0985": 88.67,
+        "ge095": 99.43,
+        "lt090": 0.57
+      },
+      "l6k": {
+        "median": 0.999121,
+        "p10": 0.9874,
+        "p25": 0.9938,
+        "p90": 1.0,
+        "min": 0.764706,
+        "ge099": 85.55,
+        "ge0985": 93.63,
+        "ge095": 99.43,
+        "lt090": 0.42
+      },
+      "l6s": {
+        "median": 0.994872,
+        "p10": 0.9682,
+        "p25": 0.982,
+        "p90": 1.0,
+        "min": 0.642857,
+        "ge099": 60.91,
+        "ge0985": 70.54,
+        "ge095": 98.16,
+        "lt090": 0.57
+      }
+    },
+    "vol7_1958_zl-b6d05d67": {
+      "volume": 7,
+      "role": "alt",
+      "copy_id": "vol7_1958_zl-b6d05d67",
+      "pages": 720,
+      "text_pages": 707,
+      "char_min": 1.0,
+      "char_median": 1.0,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {
+        "punct_space": 62,
+        "token_boundary": 299,
+        "footnote_reorder": 7,
+        "quote_space": 23
+      },
+      "l5": {
+        "median": 0.995012,
+        "p10": 0.9819,
+        "p25": 0.9898,
+        "p90": 1.0,
+        "min": 0.691288,
+        "ge099": 72.56,
+        "ge0985": 86.28,
+        "ge095": 99.43,
+        "lt090": 0.42
+      },
+      "l6": {
+        "median": 0.996516,
+        "p10": 0.9796,
+        "p25": 0.9885,
+        "p90": 1.0,
+        "min": 0.680529,
+        "ge099": 72.14,
+        "ge0985": 82.89,
+        "ge095": 99.29,
+        "lt090": 0.14
+      },
+      "l6k": {
+        "median": 0.997942,
+        "p10": 0.9841,
+        "p25": 0.9909,
+        "p90": 1.0,
+        "min": 0.735202,
+        "ge099": 79.21,
+        "ge0985": 88.26,
+        "ge095": 99.43,
+        "lt090": 0.14
+      },
+      "l6s": {
+        "median": 0.992771,
+        "p10": 0.9659,
+        "p25": 0.98,
+        "p90": 1.0,
+        "min": 0.667308,
+        "ge099": 55.59,
+        "ge0985": 66.9,
+        "ge095": 97.6,
+        "lt090": 0.71
+      }
+    },
+    "vol8_1958_ignca38125": {
+      "volume": 8,
+      "role": "alt",
+      "copy_id": "vol8_1958_ignca38125",
+      "pages": 822,
+      "text_pages": 0,
+      "char_min": null,
+      "char_median": null,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {}
+    },
+    "vol8_1958_zl-50e12d2c": {
+      "volume": 8,
+      "role": "alt",
+      "copy_id": "vol8_1958_zl-50e12d2c",
+      "pages": 824,
+      "text_pages": 821,
+      "char_min": 1.0,
+      "char_median": 1.0,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {
+        "quote_space": 33,
+        "token_boundary": 385,
+        "punct_space": 74,
+        "footnote_reorder": 10,
+        "hyphen_eol": 1
+      },
+      "l5": {
+        "median": 0.995037,
+        "p10": 0.9814,
+        "p25": 0.9897,
+        "p90": 1.0,
+        "min": 0.25,
+        "ge099": 72.11,
+        "ge0985": 85.51,
+        "ge095": 99.03,
+        "lt090": 0.61
+      },
+      "l6": {
+        "median": 0.995238,
+        "p10": 0.9799,
+        "p25": 0.9881,
+        "p90": 1.0,
+        "min": 0.25,
+        "ge099": 70.04,
+        "ge0985": 81.73,
+        "ge095": 99.15,
+        "lt090": 0.61
+      },
+      "l6k": {
+        "median": 0.997519,
+        "p10": 0.9861,
+        "p25": 0.9918,
+        "p90": 1.0,
+        "min": 0.5,
+        "ge099": 81.0,
+        "ge0985": 92.45,
+        "ge095": 99.15,
+        "lt090": 0.49
+      },
+      "l6s": {
+        "median": 0.991903,
+        "p10": 0.9692,
+        "p25": 0.9805,
+        "p90": 1.0,
+        "min": 0.25,
+        "ge099": 54.57,
+        "ge0985": 64.68,
+        "ge095": 98.17,
+        "lt090": 0.61
+      }
+    },
+    "vol8_1958_zl-611995c7": {
+      "volume": 8,
+      "role": "alt",
+      "copy_id": "vol8_1958_zl-611995c7",
+      "pages": 824,
+      "text_pages": 818,
+      "char_min": 1.0,
+      "char_median": 1.0,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {
+        "punct_space": 200,
+        "token_boundary": 190,
+        "quote_space": 46,
+        "hyphen_eol": 1,
+        "footnote_reorder": 53
+      },
+      "l5": {
+        "median": 0.996514,
+        "p10": 0.9871,
+        "p25": 0.9926,
+        "p90": 1.0,
+        "min": 0.67,
+        "ge099": 83.86,
+        "ge0985": 92.54,
+        "ge095": 99.51,
+        "lt090": 0.37
+      },
+      "l6": {
+        "median": 1.0,
+        "p10": 0.9903,
+        "p25": 0.9951,
+        "p90": 1.0,
+        "min": 0.696078,
+        "ge099": 91.08,
+        "ge0985": 97.07,
+        "ge095": 99.63,
+        "lt090": 0.37
+      },
+      "l6k": {
+        "median": 1.0,
+        "p10": 0.9938,
+        "p25": 0.9965,
+        "p90": 1.0,
+        "min": 0.963687,
+        "ge099": 95.35,
+        "ge0985": 98.78,
+        "ge095": 100.0,
+        "lt090": 0.0
+      },
+      "l6s": {
+        "median": 0.995392,
+        "p10": 0.9811,
+        "p25": 0.9899,
+        "p90": 1.0,
+        "min": 0.486111,
+        "ge099": 74.69,
+        "ge0985": 85.21,
+        "ge095": 99.39,
+        "lt090": 0.49
+      }
+    },
+    "vol8_1958_zl-b3ff962c": {
+      "volume": 8,
+      "role": "alt",
+      "copy_id": "vol8_1958_zl-b3ff962c",
+      "pages": 824,
+      "text_pages": 816,
+      "char_min": 1.0,
+      "char_median": 1.0,
+      "content_missing": 0,
+      "one_side_empty": 0,
+      "labels": {
+        "token_boundary": 380,
+        "punct_space": 83,
+        "quote_space": 24,
+        "footnote_reorder": 10,
+        "hyphen_eol": 1
+      },
+      "l5": {
+        "median": 0.995037,
+        "p10": 0.9812,
+        "p25": 0.9893,
+        "p90": 1.0,
+        "min": 0.0,
+        "ge099": 71.08,
+        "ge0985": 85.17,
+        "ge095": 99.14,
+        "lt090": 0.37
+      },
+      "l6": {
+        "median": 0.995294,
+        "p10": 0.9793,
+        "p25": 0.9881,
+        "p90": 1.0,
+        "min": 0.75,
+        "ge099": 70.67,
+        "ge0985": 81.84,
+        "ge095": 99.39,
+        "lt090": 0.25
+      },
+      "l6k": {
+        "median": 0.99784,
+        "p10": 0.9862,
+        "p25": 0.992,
+        "p90": 1.0,
+        "min": 0.75,
+        "ge099": 80.64,
+        "ge0985": 91.91,
+        "ge095": 99.63,
+        "lt090": 0.25
+      },
+      "l6s": {
+        "median": 0.991903,
+        "p10": 0.9688,
+        "p25": 0.9801,
+        "p90": 1.0,
+        "min": 0.0,
+        "ge099": 53.19,
+        "ge0985": 65.44,
+        "ge095": 98.28,
+        "lt090": 0.74
+      }
+    }
+  },
+  "volumes": {
+    "3": {
+      "copies": 5,
+      "text_copies": 4,
+      "base": {
+        "copy_id": "vol3_1934_osu",
+        "median_l5_b_over_a": 0.918768,
+        "median_l6_b_over_a": 0.991957,
+        "median_l6k_b_over_a": 0.995444,
+        "median_l6s_b_over_a": 0.760814
+      },
+      "main_alt": {
+        "copy_id": "vol3_1934_zl-804aec2b",
+        "median_l5_b_over_a": 0.989783,
+        "median_l6_b_over_a": 0.99711,
+        "median_l6k_b_over_a": 1.0,
+        "median_l6s_b_over_a": 0.988909
+      },
+      "second_alt": {
+        "copy_id": "vol3_1934_zl-28b2561b",
+        "median_l6_b_over_a": 0.995745
+      },
+      "alt_median_range_l6_b_over_a": [
+        0.994832,
+        0.99711
+      ]
+    },
+    "4": {
+      "copies": 5,
+      "text_copies": 3,
+      "base": {
+        "copy_id": "vol4_1934_spread",
+        "median_l5_b_over_a": 0.19025,
+        "median_l6_b_over_a": 0.216316,
+        "median_l6k_b_over_a": 0.370184,
+        "median_l6s_b_over_a": 0.186869
+      },
+      "main_alt": {
+        "copy_id": "vol4_1934_zl-64265af4",
+        "median_l5_b_over_a": 0.990385,
+        "median_l6_b_over_a": 0.995294,
+        "median_l6k_b_over_a": 0.997963,
+        "median_l6s_b_over_a": 0.984334
+      },
+      "second_alt": {
+        "copy_id": "vol4_1934_zl-6770f786",
+        "median_l6_b_over_a": 0.995074
+      },
+      "alt_median_range_l6_b_over_a": [
+        0.995074,
+        0.995294
+      ]
+    },
+    "5": {
+      "copies": 5,
+      "text_copies": 3,
+      "base": {
+        "copy_id": "vol5_1941_osu",
+        "median_l5_b_over_a": 0.928395,
+        "median_l6_b_over_a": 0.991914,
+        "median_l6k_b_over_a": 0.993724,
+        "median_l6s_b_over_a": 0.776812
+      },
+      "main_alt": {
+        "copy_id": "vol5_1941_zl-0e7c0126",
+        "median_l5_b_over_a": 0.994688,
+        "median_l6_b_over_a": 0.997518,
+        "median_l6k_b_over_a": 1.0,
+        "median_l6s_b_over_a": 0.989834
+      },
+      "second_alt": {
+        "copy_id": "vol5_1941_zl-2fe8da3e",
+        "median_l6_b_over_a": 0.997475
+      },
+      "alt_median_range_l6_b_over_a": [
+        0.997475,
+        0.997518
+      ]
+    },
+    "7": {
+      "copies": 7,
+      "text_copies": 6,
+      "base": {
+        "copy_id": "vol7_1958_osu",
+        "median_l5_b_over_a": 0.908046,
+        "median_l6_b_over_a": 0.989305,
+        "median_l6k_b_over_a": 0.993056,
+        "median_l6s_b_over_a": 0.738839
+      },
+      "main_alt": {
+        "copy_id": "vol7_1958_zl-4839cbdb",
+        "median_l5_b_over_a": 0.994949,
+        "median_l6_b_over_a": 1.0,
+        "median_l6k_b_over_a": 1.0,
+        "median_l6s_b_over_a": 0.995381
+      },
+      "second_alt": {
+        "copy_id": "vol7_1958_zl-74cf406c",
+        "median_l6_b_over_a": 0.997512
+      },
+      "alt_median_range_l6_b_over_a": [
+        0.985472,
+        1.0
+      ]
+    },
+    "8": {
+      "copies": 5,
+      "text_copies": 4,
+      "base": {
+        "copy_id": "vol8_1958_osu",
+        "median_l5_b_over_a": 0.904033,
+        "median_l6_b_over_a": 0.98995,
+        "median_l6k_b_over_a": 0.993671,
+        "median_l6s_b_over_a": 0.730766
+      },
+      "main_alt": {
+        "copy_id": "vol8_1958_zl-611995c7",
+        "median_l5_b_over_a": 0.996514,
+        "median_l6_b_over_a": 1.0,
+        "median_l6k_b_over_a": 1.0,
+        "median_l6s_b_over_a": 0.995392
+      },
+      "second_alt": {
+        "copy_id": "vol8_1958_zl-b3ff962c",
+        "median_l6_b_over_a": 0.995294
+      },
+      "alt_median_range_l6_b_over_a": [
+        0.995238,
+        1.0
+      ]
+    }
+  }
+}

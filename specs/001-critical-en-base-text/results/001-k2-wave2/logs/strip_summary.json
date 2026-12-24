@@ -1,0 +1,428 @@
+{
+  "mode": "strip",
+  "generated": "2026-12-24 10:52:41",
+  "wall_s": 45.0,
+  "sum_machine_s": 88.5,
+  "results": {
+    "vol4_1934_spread": {
+      "ok": true,
+      "rc": 0,
+      "elapsed": 6.89,
+      "data": {
+        "pdf": "_sources/vol4_1934_spread.pdf",
+        "out": "_sources/critical/textfree/vol4_1934_spread.pdf",
+        "pdf_pages": 393,
+        "text_ops_removed": 586994,
+        "images": 393,
+        "boxes_preserved": true,
+        "objects_pruned": 299,
+        "residual_text_ops": 0,
+        "sha256": "775c5b68166cad8242444f6f4f72844584f7a70f5c1736280229271a3bc65dbd",
+        "bytes": 66368108
+      },
+      "err": null,
+      "stderr_head": "",
+      "out": "_sources/critical/textfree/vol4_1934_spread.pdf",
+      "out_bytes": 66368108
+    },
+    "vol3_1934_osu": {
+      "ok": true,
+      "rc": 0,
+      "elapsed": 11.22,
+      "data": {
+        "pdf": "_sources/vol3_1934_osu.pdf",
+        "out": "_sources/critical/textfree/vol3_1934_osu.pdf",
+        "pdf_pages": 870,
+        "text_ops_removed": 333274,
+        "images": 870,
+        "boxes_preserved": true,
+        "objects_pruned": 0,
+        "residual_text_ops": 0,
+        "sha256": "067ca8ac179936f61dcfb5fe1b3675b6fb4e81a6a9ba73d4af62946e423fe488",
+        "bytes": 398298346
+      },
+      "err": null,
+      "stderr_head": "",
+      "out": "_sources/critical/textfree/vol3_1934_osu.pdf",
+      "out_bytes": 398298346
+    },
+    "vol5_1941_osu": {
+      "ok": true,
+      "rc": 0,
+      "elapsed": 9.8,
+      "data": {
+        "pdf": "_sources/vol5_1941_osu.pdf",
+        "out": "_sources/critical/textfree/vol5_1941_osu.pdf",
+        "pdf_pages": 728,
+        "text_ops_removed": 280431,
+        "images": 728,
+        "boxes_preserved": true,
+        "objects_pruned": 0,
+        "residual_text_ops": 0,
+        "sha256": "b556b9a8a243934f3c0505b5d51c649b57fd2bea5a15d8009594624dea75caa2",
+        "bytes": 336796595
+      },
+      "err": null,
+      "stderr_head": "",
+      "out": "_sources/critical/textfree/vol5_1941_osu.pdf",
+      "out_bytes": 336796595
+    },
+    "vol7_1958_osu": {
+      "ok": true,
+      "rc": 0,
+      "elapsed": 9.69,
+      "data": {
+        "pdf": "_sources/vol7_1958_osu.pdf",
+        "out": "_sources/critical/textfree/vol7_1958_osu.pdf",
+        "pdf_pages": 720,
+        "text_ops_removed": 294616,
+        "images": 720,
+        "boxes_preserved": true,
+        "objects_pruned": 0,
+        "residual_text_ops": 0,
+        "sha256": "ef0623fcbafa40ce15c9e6cb95e25b16f909a174638da182087da6d4928c21f6",
+        "bytes": 333640554
+      },
+      "err": null,
+      "stderr_head": "",
+      "out": "_sources/critical/textfree/vol7_1958_osu.pdf",
+      "out_bytes": 333640554
+    },
+    "vol3_1934_zl-28b2561b": {
+      "ok": true,
+      "rc": 0,
+      "elapsed": 2.29,
+      "data": {
+        "pdf": "_sources/alt/vol3/vol3_1934_zl-28b2561b.pdf",
+        "out": "_sources/critical/textfree/vol3_1934_zl-28b2561b.pdf",
+        "pdf_pages": 864,
+        "text_ops_removed": 340309,
+        "images": 1728,
+        "boxes_preserved": true,
+        "objects_pruned": 2566,
+        "residual_text_ops": 0,
+        "sha256": "332976df73e1ac07edb6e70cfb0c705b5b4db4b8efcb7c008d9191b11cdea4a4",
+        "bytes": 50141062
+      },
+      "err": null,
+      "stderr_head": "",
+      "out": "_sources/critical/textfree/vol3_1934_zl-28b2561b.pdf",
+      "out_bytes": 50141062
+    },
+    "vol3_1934_zl-5c157f2b": {
+      "ok": true,
+      "rc": 0,
+      "elapsed": 2.82,
+      "data": {
+        "pdf": "_sources/alt/vol3/vol3_1934_zl-5c157f2b.pdf",
+        "out": "_sources/critical/textfree/vol3_1934_zl-5c157f2b.pdf",
+        "pdf_pages": 864,
+        "text_ops_removed": 341178,
+        "images": 1728,
+        "boxes_preserved": true,
+        "objects_pruned": 2575,
+        "residual_text_ops": 0,
+        "sha256": "382d8f561a08a12239119d4188c5aefaa8361e18f739633e7ad6bc9c5df5f008",
+        "bytes": 48188685
+      },
+      "err": null,
+      "stderr_head": "",
+      "out": "_sources/critical/textfree/vol3_1934_zl-5c157f2b.pdf",
+      "out_bytes": 48188685
+    },
+    "vol8_1958_osu": {
+      "ok": true,
+      "rc": 0,
+      "elapsed": 10.5,
+      "data": {
+        "pdf": "_sources/vol8_1958_osu.pdf",
+        "out": "_sources/critical/textfree/vol8_1958_osu.pdf",
+        "pdf_pages": 824,
+        "text_ops_removed": 326560,
+        "images": 824,
+        "boxes_preserved": true,
+        "objects_pruned": 0,
+        "residual_text_ops": 0,
+        "sha256": "153299e816364782ccb454abb7df6350a4ca3d5cf5f2f7a86c88b071dc027979",
+        "bytes": 391115209
+      },
+      "err": null,
+      "stderr_head": "",
+      "out": "_sources/critical/textfree/vol8_1958_osu.pdf",
+      "out_bytes": 391115209
+    },
+    "vol3_1934_zl-804aec2b": {
+      "ok": true,
+      "rc": 0,
+      "elapsed": 2.63,
+      "data": {
+        "pdf": "_sources/alt/vol3/vol3_1934_zl-804aec2b.pdf",
+        "out": "_sources/critical/textfree/vol3_1934_zl-804aec2b.pdf",
+        "pdf_pages": 870,
+        "text_ops_removed": 675496,
+        "images": 1740,
+        "boxes_preserved": true,
+        "objects_pruned": 1709,
+        "residual_text_ops": 0,
+        "sha256": "c31c3ebed5805ba3057043e210f5840a2ddea0c77761780d4042642333664e6e",
+        "bytes": 37444223
+      },
+      "err": null,
+      "stderr_head": "",
+      "out": "_sources/critical/textfree/vol3_1934_zl-804aec2b.pdf",
+      "out_bytes": 37444223
+    },
+    "vol4_1934_zl-64265af4": {
+      "ok": true,
+      "rc": 0,
+      "elapsed": 2.37,
+      "data": {
+        "pdf": "_sources/alt/vol4/vol4_1934_zl-64265af4.pdf",
+        "out": "_sources/critical/textfree/vol4_1934_zl-64265af4.pdf",
+        "pdf_pages": 796,
+        "text_ops_removed": 303233,
+        "images": 1592,
+        "boxes_preserved": true,
+        "objects_pruned": 2350,
+        "residual_text_ops": 0,
+        "sha256": "c057f4a5509fc1da8fdc102f553692fb38051901b62733cf4fc6c722f032e07d",
+        "bytes": 45212111
+      },
+      "err": null,
+      "stderr_head": "",
+      "out": "_sources/critical/textfree/vol4_1934_zl-64265af4.pdf",
+      "out_bytes": 45212111
+    },
+    "vol4_1934_zl-6770f786": {
+      "ok": true,
+      "rc": 0,
+      "elapsed": 3.02,
+      "data": {
+        "pdf": "_sources/alt/vol4/vol4_1934_zl-6770f786.pdf",
+        "out": "_sources/critical/textfree/vol4_1934_zl-6770f786.pdf",
+        "pdf_pages": 796,
+        "text_ops_removed": 303197,
+        "images": 1592,
+        "boxes_preserved": true,
+        "objects_pruned": 2362,
+        "residual_text_ops": 0,
+        "sha256": "b15a1eeda12f85932142264e908af8032eaa01efc868b168448e12eca6d5ac9a",
+        "bytes": 46757483
+      },
+      "err": null,
+      "stderr_head": "",
+      "out": "_sources/critical/textfree/vol4_1934_zl-6770f786.pdf",
+      "out_bytes": 46757483
+    },
+    "vol5_1941_zl-0e7c0126": {
+      "ok": true,
+      "rc": 0,
+      "elapsed": 2.91,
+      "data": {
+        "pdf": "_sources/alt/vol5/vol5_1941_zl-0e7c0126.pdf",
+        "out": "_sources/critical/textfree/vol5_1941_zl-0e7c0126.pdf",
+        "pdf_pages": 728,
+        "text_ops_removed": 267628,
+        "images": 1456,
+        "boxes_preserved": true,
+        "objects_pruned": 2167,
+        "residual_text_ops": 0,
+        "sha256": "100515e93285f5a4ca95facdc4d8867b6bcb8b8b70f66613bcc3d3c2905c7d6e",
+        "bytes": 40473253
+      },
+      "err": null,
+      "stderr_head": "",
+      "out": "_sources/critical/textfree/vol5_1941_zl-0e7c0126.pdf",
+      "out_bytes": 40473253
+    },
+    "vol5_1941_zl-2fe8da3e": {
+      "ok": true,
+      "rc": 0,
+      "elapsed": 2.45,
+      "data": {
+        "pdf": "_sources/alt/vol5/vol5_1941_zl-2fe8da3e.pdf",
+        "out": "_sources/critical/textfree/vol5_1941_zl-2fe8da3e.pdf",
+        "pdf_pages": 730,
+        "text_ops_removed": 267837,
+        "images": 1460,
+        "boxes_preserved": true,
+        "objects_pruned": 2170,
+        "residual_text_ops": 0,
+        "sha256": "a8f1c712110923e1956c205ee8ddb15965417e42b32d45106bd77693c08a0ae9",
+        "bytes": 41972987
+      },
+      "err": null,
+      "stderr_head": "",
+      "out": "_sources/critical/textfree/vol5_1941_zl-2fe8da3e.pdf",
+      "out_bytes": 41972987
+    },
+    "vol7_1958_zl-31471eed": {
+      "ok": true,
+      "rc": 0,
+      "elapsed": 2.25,
+      "data": {
+        "pdf": "_sources/alt/vol7/vol7_1958_zl-31471eed.pdf",
+        "out": "_sources/critical/textfree/vol7_1958_zl-31471eed.pdf",
+        "pdf_pages": 720,
+        "text_ops_removed": 557078,
+        "images": 1440,
+        "boxes_preserved": true,
+        "objects_pruned": 1417,
+        "residual_text_ops": 0,
+        "sha256": "7a6c1afa2576c1b9509ca32daefe5af8c5fde626cc218b8565451fae4dc3eb6c",
+        "bytes": 32610385
+      },
+      "err": null,
+      "stderr_head": "",
+      "out": "_sources/critical/textfree/vol7_1958_zl-31471eed.pdf",
+      "out_bytes": 32610385
+    },
+    "vol7_1958_zl-4839cbdb": {
+      "ok": true,
+      "rc": 0,
+      "elapsed": 2.54,
+      "data": {
+        "pdf": "_sources/alt/vol7/vol7_1958_zl-4839cbdb.pdf",
+        "out": "_sources/critical/textfree/vol7_1958_zl-4839cbdb.pdf",
+        "pdf_pages": 720,
+        "text_ops_removed": 276448,
+        "images": 1440,
+        "boxes_preserved": true,
+        "objects_pruned": 2128,
+        "residual_text_ops": 0,
+        "sha256": "c1251f9995b7d4d44defb61bbf5fdb8cdd331bad4dbf6a043bd126cf8a83d3e7",
+        "bytes": 40787677
+      },
+      "err": null,
+      "stderr_head": "",
+      "out": "_sources/critical/textfree/vol7_1958_zl-4839cbdb.pdf",
+      "out_bytes": 40787677
+    },
+    "vol7_1958_zl-59e7c4ca": {
+      "ok": true,
+      "rc": 0,
+      "elapsed": 3.04,
+      "data": {
+        "pdf": "_sources/alt/vol7/vol7_1958_zl-59e7c4ca.pdf",
+        "out": "_sources/critical/textfree/vol7_1958_zl-59e7c4ca.pdf",
+        "pdf_pages": 720,
+        "text_ops_removed": 275850,
+        "images": 1440,
+        "boxes_preserved": true,
+        "objects_pruned": 2128,
+        "residual_text_ops": 0,
+        "sha256": "6ba2b6068879da8539b4a6a975d0d624efe06a2fc0f786030b41882050dfe763",
+        "bytes": 42314603
+      },
+      "err": null,
+      "stderr_head": "",
+      "out": "_sources/critical/textfree/vol7_1958_zl-59e7c4ca.pdf",
+      "out_bytes": 42314603
+    },
+    "vol7_1958_zl-74cf406c": {
+      "ok": true,
+      "rc": 0,
+      "elapsed": 2.63,
+      "data": {
+        "pdf": "_sources/alt/vol7/vol7_1958_zl-74cf406c.pdf",
+        "out": "_sources/critical/textfree/vol7_1958_zl-74cf406c.pdf",
+        "pdf_pages": 720,
+        "text_ops_removed": 276220,
+        "images": 1440,
+        "boxes_preserved": true,
+        "objects_pruned": 2119,
+        "residual_text_ops": 0,
+        "sha256": "2f47f6a2eed3d55be5b31b51d8b13be2a1db2d9d46f6a4ec9471603c7ab7b2b6",
+        "bytes": 42785491
+      },
+      "err": null,
+      "stderr_head": "",
+      "out": "_sources/critical/textfree/vol7_1958_zl-74cf406c.pdf",
+      "out_bytes": 42785491
+    },
+    "vol7_1958_zl-b6d05d67": {
+      "ok": true,
+      "rc": 0,
+      "elapsed": 2.26,
+      "data": {
+        "pdf": "_sources/alt/vol7/vol7_1958_zl-b6d05d67.pdf",
+        "out": "_sources/critical/textfree/vol7_1958_zl-b6d05d67.pdf",
+        "pdf_pages": 720,
+        "text_ops_removed": 276473,
+        "images": 1440,
+        "boxes_preserved": true,
+        "objects_pruned": 2122,
+        "residual_text_ops": 0,
+        "sha256": "0d8539755727c3cc052d33c2a3074e604b842c88e60dd50bd496d2720bc160ab",
+        "bytes": 42053466
+      },
+      "err": null,
+      "stderr_head": "",
+      "out": "_sources/critical/textfree/vol7_1958_zl-b6d05d67.pdf",
+      "out_bytes": 42053466
+    },
+    "vol8_1958_zl-50e12d2c": {
+      "ok": true,
+      "rc": 0,
+      "elapsed": 3.47,
+      "data": {
+        "pdf": "_sources/alt/vol8/vol8_1958_zl-50e12d2c.pdf",
+        "out": "_sources/critical/textfree/vol8_1958_zl-50e12d2c.pdf",
+        "pdf_pages": 824,
+        "text_ops_removed": 337576,
+        "images": 1648,
+        "boxes_preserved": true,
+        "objects_pruned": 2464,
+        "residual_text_ops": 0,
+        "sha256": "3c26faa867801b633cf0935de6f7b3b1ebe2bd3129e843ae4be60fb0dcce4078",
+        "bytes": 49028711
+      },
+      "err": null,
+      "stderr_head": "",
+      "out": "_sources/critical/textfree/vol8_1958_zl-50e12d2c.pdf",
+      "out_bytes": 49028711
+    },
+    "vol8_1958_zl-611995c7": {
+      "ok": true,
+      "rc": 0,
+      "elapsed": 3.54,
+      "data": {
+        "pdf": "_sources/alt/vol8/vol8_1958_zl-611995c7.pdf",
+        "out": "_sources/critical/textfree/vol8_1958_zl-611995c7.pdf",
+        "pdf_pages": 824,
+        "text_ops_removed": 672612,
+        "images": 1648,
+        "boxes_preserved": true,
+        "objects_pruned": 1637,
+        "residual_text_ops": 0,
+        "sha256": "dad63cd1f3d194a285ceabdd756aa20b703f963515d49a59f568199627a30535",
+        "bytes": 38690273
+      },
+      "err": null,
+      "stderr_head": "",
+      "out": "_sources/critical/textfree/vol8_1958_zl-611995c7.pdf",
+      "out_bytes": 38690273
+    },
+    "vol8_1958_zl-b3ff962c": {
+      "ok": true,
+      "rc": 0,
+      "elapsed": 2.18,
+      "data": {
+        "pdf": "_sources/alt/vol8/vol8_1958_zl-b3ff962c.pdf",
+        "out": "_sources/critical/textfree/vol8_1958_zl-b3ff962c.pdf",
+        "pdf_pages": 824,
+        "text_ops_removed": 337105,
+        "images": 1648,
+        "boxes_preserved": true,
+        "objects_pruned": 2449,
+        "residual_text_ops": 0,
+        "sha256": "ac7239351f0c6b5eb49ceb08762a6c7cc55a3fa215e168c7b2a882c5d4e9e0ca",
+        "bytes": 49887539
+      },
+      "err": null,
+      "stderr_head": "",
+      "out": "_sources/critical/textfree/vol8_1958_zl-b3ff962c.pdf",
+      "out_bytes": 49887539
+    }
+  }
+}

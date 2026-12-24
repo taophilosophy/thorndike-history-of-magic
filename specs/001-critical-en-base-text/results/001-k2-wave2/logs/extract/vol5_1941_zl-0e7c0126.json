@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol5/vol5_1941_zl-0e7c0126.pdf",
+    "out": "_sources/critical/textlayer_a/vol5_1941_zl-0e7c0126/pages.jsonl",
+    "pdf_pages": 728,
+    "pages": 728,
+    "statuses": {
+      "empty": 6,
+      "ok": 722
+    },
+    "written": true,
+    "bytes": 1831459
+  }
+}

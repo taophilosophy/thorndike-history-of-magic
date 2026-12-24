@@ -1,0 +1,35 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "registry": "specs/001-critical-en-base-text/results/001-k2-wave2/registry/vol7_1958_osu.json",
+    "copies": 1,
+    "textfree_files": 1,
+    "pages_files": 1,
+    "pages": 720,
+    "statuses": {
+      "empty": 87,
+      "ok": 633
+    },
+    "textfree_audit": {
+      "path": "specs/001-critical-en-base-text/results/001-k2-wave2/stage/vol7_1958_osu/textfree/vol7_1958_osu.pdf",
+      "registered": true,
+      "audited": true,
+      "original": "_sources/vol7_1958_osu.pdf",
+      "pdf_pages": 720,
+      "pages": 720,
+      "annots": 0,
+      "embedded_files": 0,
+      "actualtext": 0,
+      "boxes_match": true,
+      "box_check": "ok",
+      "residual_pages": 0,
+      "residual_chars": 0,
+      "undecoded_pages": 0
+    }
+  }
+}

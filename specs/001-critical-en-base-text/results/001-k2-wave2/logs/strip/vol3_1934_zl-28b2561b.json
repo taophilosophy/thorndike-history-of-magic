@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol3/vol3_1934_zl-28b2561b.pdf",
+    "out": "_sources/critical/textfree/vol3_1934_zl-28b2561b.pdf",
+    "pdf_pages": 864,
+    "text_ops_removed": 340309,
+    "images": 1728,
+    "boxes_preserved": true,
+    "objects_pruned": 2566,
+    "residual_text_ops": 0,
+    "sha256": "332976df73e1ac07edb6e70cfb0c705b5b4db4b8efcb7c008d9191b11cdea4a4",
+    "bytes": 50141062
+  }
+}

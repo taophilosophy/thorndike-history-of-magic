@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/vol5_1941_osu.pdf",
+    "out": "_sources/critical/textlayer_a/vol5_1941_osu/pages.jsonl",
+    "pdf_pages": 728,
+    "pages": 728,
+    "statuses": {
+      "empty": 81,
+      "ok": 647
+    },
+    "written": true,
+    "bytes": 1674715
+  }
+}

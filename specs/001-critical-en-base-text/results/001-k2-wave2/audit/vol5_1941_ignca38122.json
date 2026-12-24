@@ -1,0 +1,21 @@
+{
+  "copy_id": "vol5_1941_ignca38122",
+  "volume": 5,
+  "role": "alt",
+  "source": "_sources/alt/vol5/vol5_1941_ignca38122.pdf",
+  "pdf_pages_registered": 726,
+  "text_layer_probe": "no",
+  "producer": "Adobe Acrobat 9.0 Image Conversion Plug-in",
+  "pages_source": 726,
+  "annots_source": 0,
+  "fileattach_source": 0,
+  "annots_kinds_source": {},
+  "embedded_source": [],
+  "names_embedded_source": false,
+  "acroform_source": null,
+  "actualtext_source_pages": [],
+  "actualtext_source_forms": [],
+  "strip": "no-op",
+  "textfree": null,
+  "box_audit": "not_applicable (原件即渲染源，ADR-0150 条 3.6)"
+}

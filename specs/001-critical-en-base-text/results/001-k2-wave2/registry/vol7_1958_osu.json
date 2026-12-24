@@ -1,0 +1,32 @@
+{
+  "schema": "thorndike-textlayer-registry/v1",
+  "textfree_dir": "specs/001-critical-en-base-text/results/001-k2-wave2/stage/vol7_1958_osu/textfree",
+  "pages_dir": "specs/001-critical-en-base-text/results/001-k2-wave2/stage/vol7_1958_osu/pages",
+  "copies": [
+    {
+      "copy_id": "vol7_1958_osu",
+      "volume": 7,
+      "scope": "full",
+      "source": {
+        "path": "_sources/vol7_1958_osu.pdf",
+        "sha256": "5c7066f24dfddb34874d8a1b2c280bd3e6fc656fd303d07d1c22c9b3457e3f48",
+        "pdf_pages": 720
+      },
+      "textfree": {
+        "path": "specs/001-critical-en-base-text/results/001-k2-wave2/stage/vol7_1958_osu/textfree/vol7_1958_osu.pdf",
+        "sha256": "ef0623fcbafa40ce15c9e6cb95e25b16f909a174638da182087da6d4928c21f6",
+        "pdf_pages": 720,
+        "bytes": 333640554
+      },
+      "pages": {
+        "path": "specs/001-critical-en-base-text/results/001-k2-wave2/stage/vol7_1958_osu/pages/vol7_1958_osu.jsonl",
+        "records": 720,
+        "from_scan_page": 1,
+        "to_scan_page": 720
+      },
+      "text_layer": "yes",
+      "producer": "PDFKit",
+      "tool": "thorndike witness 0.1.0 (release 2dd31c7a) 2026-12-24"
+    }
+  ]
+}

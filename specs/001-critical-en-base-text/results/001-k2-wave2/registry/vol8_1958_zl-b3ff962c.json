@@ -1,0 +1,32 @@
+{
+  "schema": "thorndike-textlayer-registry/v1",
+  "textfree_dir": "specs/001-critical-en-base-text/results/001-k2-wave2/stage/vol8_1958_zl-b3ff962c/textfree",
+  "pages_dir": "specs/001-critical-en-base-text/results/001-k2-wave2/stage/vol8_1958_zl-b3ff962c/pages",
+  "copies": [
+    {
+      "copy_id": "vol8_1958_zl-b3ff962c",
+      "volume": 8,
+      "scope": "full",
+      "source": {
+        "path": "_sources/alt/vol8/vol8_1958_zl-b3ff962c.pdf",
+        "sha256": "b3ff962cf6cee3fbebf26d2e3d14bd4da264e1c6c220c2a37e77b328d511892c",
+        "pdf_pages": 824
+      },
+      "textfree": {
+        "path": "specs/001-critical-en-base-text/results/001-k2-wave2/stage/vol8_1958_zl-b3ff962c/textfree/vol8_1958_zl-b3ff962c.pdf",
+        "sha256": "ac7239351f0c6b5eb49ceb08762a6c7cc55a3fa215e168c7b2a882c5d4e9e0ca",
+        "pdf_pages": 824,
+        "bytes": 49887539
+      },
+      "pages": {
+        "path": "specs/001-critical-en-base-text/results/001-k2-wave2/stage/vol8_1958_zl-b3ff962c/pages/vol8_1958_zl-b3ff962c.jsonl",
+        "records": 824,
+        "from_scan_page": 1,
+        "to_scan_page": 824
+      },
+      "text_layer": "yes",
+      "producer": "Internet Archive PDF 1.4.24; including mupdf and pymupdf/skimage",
+      "tool": "thorndike witness 0.1.0 (release 2dd31c7a) 2026-12-24"
+    }
+  ]
+}

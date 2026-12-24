@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/vol5_1941_osu.pdf",
+    "out": "_sources/critical/textfree/vol5_1941_osu.pdf",
+    "pdf_pages": 728,
+    "text_ops_removed": 280431,
+    "images": 728,
+    "boxes_preserved": true,
+    "objects_pruned": 0,
+    "residual_text_ops": 0,
+    "sha256": "b556b9a8a243934f3c0505b5d51c649b57fd2bea5a15d8009594624dea75caa2",
+    "bytes": 336796595
+  }
+}

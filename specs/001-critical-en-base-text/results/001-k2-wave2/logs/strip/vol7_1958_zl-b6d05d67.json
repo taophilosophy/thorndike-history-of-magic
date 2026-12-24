@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/alt/vol7/vol7_1958_zl-b6d05d67.pdf",
+    "out": "_sources/critical/textfree/vol7_1958_zl-b6d05d67.pdf",
+    "pdf_pages": 720,
+    "text_ops_removed": 276473,
+    "images": 1440,
+    "boxes_preserved": true,
+    "objects_pruned": 2122,
+    "residual_text_ops": 0,
+    "sha256": "0d8539755727c3cc052d33c2a3074e604b842c88e60dd50bd496d2720bc160ab",
+    "bytes": 42053466
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/vol8_1958_osu.pdf",
+    "out": "_sources/critical/textlayer_a/vol8_1958_osu/pages.jsonl",
+    "pdf_pages": 824,
+    "pages": 824,
+    "statuses": {
+      "empty": 212,
+      "ok": 612
+    },
+    "written": true,
+    "bytes": 1728602
+  }
+}

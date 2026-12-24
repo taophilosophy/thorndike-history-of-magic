@@ -1,0 +1,32 @@
+{
+  "schema": "thorndike-textlayer-registry/v1",
+  "textfree_dir": "specs/001-critical-en-base-text/results/001-k2-wave2/stage/vol4_1934_spread/textfree",
+  "pages_dir": "specs/001-critical-en-base-text/results/001-k2-wave2/stage/vol4_1934_spread/pages",
+  "copies": [
+    {
+      "copy_id": "vol4_1934_spread",
+      "volume": 4,
+      "scope": "full",
+      "source": {
+        "path": "_sources/vol4_1934_spread.pdf",
+        "sha256": "3bcf4631bd6d2932d72e2c4a095f59f8ba8325f3500f2ec6a2419a85bed779e3",
+        "pdf_pages": 393
+      },
+      "textfree": {
+        "path": "specs/001-critical-en-base-text/results/001-k2-wave2/stage/vol4_1934_spread/textfree/vol4_1934_spread.pdf",
+        "sha256": "775c5b68166cad8242444f6f4f72844584f7a70f5c1736280229271a3bc65dbd",
+        "pdf_pages": 393,
+        "bytes": 66368108
+      },
+      "pages": {
+        "path": "specs/001-critical-en-base-text/results/001-k2-wave2/stage/vol4_1934_spread/pages/vol4_1934_spread.jsonl",
+        "records": 393,
+        "from_scan_page": 1,
+        "to_scan_page": 393
+      },
+      "text_layer": "yes",
+      "producer": "ABBYY FineReader 8.0 Professional Edition",
+      "tool": "thorndike witness 0.1.0 (release 2dd31c7a) 2026-12-24"
+    }
+  ]
+}

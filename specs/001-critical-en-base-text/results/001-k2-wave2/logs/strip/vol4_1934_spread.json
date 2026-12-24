@@ -1,0 +1,20 @@
+{
+  "tool": "thorndike",
+  "ok": true,
+  "exit_code": 0,
+  "failure": null,
+  "warnings": [],
+  "errors": [],
+  "data": {
+    "pdf": "_sources/vol4_1934_spread.pdf",
+    "out": "_sources/critical/textfree/vol4_1934_spread.pdf",
+    "pdf_pages": 393,
+    "text_ops_removed": 586994,
+    "images": 393,
+    "boxes_preserved": true,
+    "objects_pruned": 299,
+    "residual_text_ops": 0,
+    "sha256": "775c5b68166cad8242444f6f4f72844584f7a70f5c1736280229271a3bc65dbd",
+    "bytes": 66368108
+  }
+}
