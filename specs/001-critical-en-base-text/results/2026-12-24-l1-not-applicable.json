@@ -1,0 +1,77 @@
+{
+  "schema": "001-l1-not-applicable/1",
+  "decision": "D-20",
+  "date": "2026-12-24",
+  "basis": "results/2026-12-24-l1-content-census.md",
+  "method": [
+    "text-layer keyword scan (finding aid only)",
+    "word-coordinate table-structure scan",
+    "72dpi ink scan of all 6271 scan pages",
+    "targeted visual review of front matter, covers, indexes, alchemy chapters"
+  ],
+  "content_types": [],
+  "content_status": "not_applicable",
+  "volumes": [
+    {
+      "volume": 1,
+      "scan_pages": 886,
+      "text_layer_pages": 734,
+      "content_types": [],
+      "content_status": "not_applicable"
+    },
+    {
+      "volume": 2,
+      "scan_pages": 1054,
+      "text_layer_pages": 0,
+      "content_types": [],
+      "content_status": "not_applicable"
+    },
+    {
+      "volume": 3,
+      "scan_pages": 870,
+      "text_layer_pages": 692,
+      "content_types": [],
+      "content_status": "not_applicable"
+    },
+    {
+      "volume": 4,
+      "scan_pages": 393,
+      "text_layer_pages": 390,
+      "content_types": [],
+      "content_status": "not_applicable"
+    },
+    {
+      "volume": 5,
+      "scan_pages": 728,
+      "text_layer_pages": 639,
+      "content_types": [],
+      "content_status": "not_applicable"
+    },
+    {
+      "volume": 6,
+      "scan_pages": 796,
+      "text_layer_pages": 0,
+      "content_types": [],
+      "content_status": "not_applicable"
+    },
+    {
+      "volume": 7,
+      "scan_pages": 720,
+      "text_layer_pages": 625,
+      "content_types": [],
+      "content_status": "not_applicable"
+    },
+    {
+      "volume": 8,
+      "scan_pages": 824,
+      "text_layer_pages": 604,
+      "content_types": [],
+      "content_status": "not_applicable"
+    }
+  ],
+  "caveats": [
+    "Volumes II and VI have no text layer (1850 pages); 689 further pages lack text layer.",
+    "Line-art figures with text-like ink density could evade the ink threshold.",
+    "Result is 'not found', not a mathematical proof of absence."
+  ]
+}
