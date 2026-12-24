@@ -266,6 +266,13 @@ struct Span {
     size: f64,
     text: String,
     order: usize,
+    /// 解码串在裁掉首尾空白**前**首部是否有空白：词界信号（见 `assemble_lines`）。
+    lead_space: bool,
+    /// 同上，尾部。
+    trail_space: bool,
+    /// x 是否来自 PDF 的显式定位（`Tm`／`Td`／`TD`／`T*`／`'`／`"`）。为 false 时 x 由
+    /// `estimate_width` 推进得来，带估算偏差，不能直接拿来排序（见 `assemble_lines`）。
+    explicit: bool,
 }
 
 #[derive(Debug, Default)]
@@ -308,6 +315,8 @@ impl<'a> Walker<'a> {
     ) -> Result<(), String> {
         let content = Content::decode(data).map_err(|err| format!("内容流解析失败：{err}"))?;
         let mut stack: Vec<TextState> = Vec::new();
+        // 本 `Tj` 的 x 是否由 PDF 显式给出（`Tm`／`Td` 等）；否则 x 只是按估算字宽累加得来。
+        let mut positioned = false;
         for operation in &content.operations {
             match operation.operator.as_str() {
                 "q" => stack.push(state.clone()),
@@ -324,12 +333,14 @@ impl<'a> Walker<'a> {
                 "BT" => {
                     state.tm = MAT_IDENTITY;
                     state.tlm = MAT_IDENTITY;
+                    positioned = true;
                 }
                 "ET" => {}
                 "Tm" => {
                     if let Some(matrix) = numbers_to_matrix(&operation.operands) {
                         state.tm = matrix;
                         state.tlm = matrix;
+                        positioned = true;
                     }
                 }
                 "Td" | "TD" => {
@@ -345,6 +356,7 @@ impl<'a> Walker<'a> {
                         .unwrap_or(0.0);
                     state.tlm = mat_concat(mat_translate(tx, ty), state.tlm);
                     state.tm = state.tlm;
+                    positioned = true;
                     if operation.operator == "TD" {
                         state.leading = -ty;
                     }
@@ -352,6 +364,7 @@ impl<'a> Walker<'a> {
                 "T*" => {
                     state.tlm = mat_concat(mat_translate(0.0, -state.leading), state.tlm);
                     state.tm = state.tlm;
+                    positioned = true;
                 }
                 "TL" => {
                     if let Some(leading) = operation.operands.first().and_then(|object| object.as_float_f64().ok()) {
@@ -373,8 +386,11 @@ impl<'a> Walker<'a> {
                     if operation.operator == "'" || operation.operator == "\"" {
                         state.tlm = mat_concat(mat_translate(0.0, -state.leading), state.tlm);
                         state.tm = state.tlm;
+                        positioned = true;
                     }
                     let decoded = self.decode_into(operation, common);
+                    let lead_space = decoded.starts_with([' ', '\t']);
+                    let trail_space = decoded.ends_with([' ', '\t']);
                     let trimmed = decoded.trim_matches(|c: char| c == ' ' || c == '\t');
                     if !trimmed.is_empty() {
                         let (x, y) = mat_apply(state.ctm, state.tm[4], state.tm[5]);
@@ -386,9 +402,14 @@ impl<'a> Walker<'a> {
                             size,
                             text: trimmed.to_string(),
                             order: common.spans.len(),
+                            lead_space,
+                            trail_space,
+                            explicit: positioned,
                         });
                         state.tm[4] += advance.max(0.0) / mat_scale(state.ctm).max(1.0e-6);
                         state.tlm = state.tm;
+                        // 后续 span 若不再显式定位，其 x 只由本次估算推进累加而来。
+                        positioned = false;
                     }
                 }
                 "Do" => {
@@ -693,10 +714,29 @@ fn starts_with_attach(text: &str) -> bool {
     )
 }
 
+/// 逐字形件的行内词界阈值（单位 em，乘当前 span 字号）。
+///
+/// 仅用于「整页 span 中位长度 ≤2 字符」的逐字形 PDF（ABBYY FineReader 一类）：
+/// 这类件把每个字形单独成一个 `Tj`，词界只能靠 x 间距判，取 0.20 em
+/// （实测：词内间距中位 −0.05 em、词界 +0.38 em；最窄词末字母 0.277＋空格 0.44−估宽 0.5≈0.217，
+/// 故上限 0.20）。整词件（PDFKit 一类，中位长度 >2）不用本阈值，显式重定位即词界。
+const SPAN_GLYPH_GAP_EM: f64 = 0.20;
+
+/// 极端字号缺失时的兜底 em（PDF 文字状态初值为 12，正常路径不会用到）。
+const SPAN_JOIN_FALLBACK_SIZE: f64 = 12.0;
+
 fn assemble_lines(spans: &[Span]) -> Vec<String> {
     if spans.is_empty() {
         return Vec::new();
     }
+    // span 粒度决定词界判据：逐字形件（中位长度 ≤2 字符）几何间距可用；整词件不可用
+    // （估宽误差会把真实词界算成负间距，实测卷 I 前 12 页少 60–107 词）。
+    let glyph_mode = {
+        let mut lens: Vec<usize> = spans.iter().map(|span| span.text.chars().count()).collect();
+        lens.sort_unstable();
+        let mid = lens[lens.len() / 2];
+        mid <= 2
+    };
     let mut sorted: Vec<&Span> = spans.iter().collect();
     sorted.sort_by(|left, right| {
         right
@@ -719,14 +759,35 @@ fn assemble_lines(spans: &[Span]) -> Vec<String> {
         }
     }
     raw_lines.push(current);
+    // 行内排序锚点：显式定位的 span 用真实 `x`；隐式推进的 span（同一 `Tj` 串的后续片段）
+    // 的 x 只是「上一 span ＋ 估算字宽」，偏差可达 ±0.3 em，用它排序会把词序颠倒
+    // （`Scriptoris — List of` 排成 `...List osf`、`attitude to` 排成 `attitud teo`）。
+    // 故隐式 span 继承所属串的锚点，靠 `order` 在锚点内保持内容序。
+    let mut anchors: Vec<f64> = Vec::with_capacity(spans.len());
+    let mut last_anchor = 0.0f64;
+    for (index, span) in spans.iter().enumerate() {
+        let anchor = if span.explicit || index == 0 {
+            span.x
+        } else {
+            last_anchor
+        };
+        anchors.push(anchor);
+        last_anchor = anchor;
+    }
     let mut lines = Vec::new();
     for group in raw_lines {
         let mut ordered = group;
-        ordered.sort_by(|left, right| left.x.total_cmp(&right.x).then(left.order.cmp(&right.order)));
+        ordered.sort_by(|left, right| {
+            let anchor_left = anchors.get(left.order).copied().unwrap_or(left.x);
+            let anchor_right = anchors.get(right.order).copied().unwrap_or(right.x);
+            anchor_left.total_cmp(&anchor_right).then(left.order.cmp(&right.order))
+        });
         let mut line = String::new();
         let mut previous = String::new();
+        let mut previous_trail_space = false;
+        let mut previous_end_x: Option<f64> = None;
         for span in ordered {
-            if !line.is_empty() {
+            if let Some(end_x) = previous_end_x {
                 let ends_open = matches!(previous.chars().last(), Some('(' | '[' | '{' | '“' | '‘'));
                 let prev_is_dash = is_dash(&previous);
                 let compound = !prev_is_dash
@@ -735,7 +796,30 @@ fn assemble_lines(spans: &[Span]) -> Vec<String> {
                         .last()
                         .is_some_and(|c| matches!(c, '-' | '\u{00AD}' | '\u{2010}' | '\u{2011}'));
                 let attach = starts_with_attach(&span.text) || ends_open;
-                if !attach && !compound {
+                // 词界二信号：① 原始解码串首／尾的空格（逐字形 PDF 的唯一词界来源）；
+                // ② 显式定位件的几何间距（见 SPAN_EXPLICIT_GAP_EM）；隐式推进件只认串内空格。
+                let marked_space = previous_trail_space || span.lead_space;
+                let em = if span.size.is_finite() && span.size > 0.0 {
+                    span.size
+                } else {
+                    SPAN_JOIN_FALLBACK_SIZE
+                };
+                // 两类 PDF 的 span 结构不同，词界判据必须分治：
+                // * **显式定位**（`Tm`／`Td`／`TD`／`T*`／`'`／`"`，PDFKit 等「一词一 span」）：
+                //   每次显式重定位就是新词起点，直接判词界。实测卷 I 前 12 页若改用间距判据
+                //   （无论 0.20 还是 0.05 em）都会少 60–107 词，因为 `end_x` 由
+                //   `estimate_width` 粗估（一律 0.5 em／字符），宽字母高估、窄字母低估。
+                // * **隐式推进**（同一串后续片段、无显式定位，ABBYY 逐字形件）：x 只是估算累加，
+                //   几何间距恒为 0，词界**只能**由串内空格给出。
+                let gap = span.x - end_x;
+                let boundary = if !span.explicit {
+                    marked_space
+                } else if glyph_mode {
+                    marked_space || gap > SPAN_GLYPH_GAP_EM * em
+                } else {
+                    true
+                };
+                if !attach && !compound && boundary {
                     line.push(' ');
                 }
                 if prev_is_dash && !line.ends_with(' ') {
@@ -744,6 +828,8 @@ fn assemble_lines(spans: &[Span]) -> Vec<String> {
             }
             line.push_str(&span.text);
             previous = span.text.clone();
+            previous_trail_space = span.trail_space;
+            previous_end_x = Some(span.x + estimate_width(&span.text, span.size));
         }
         let cleaned = clean_line(&line);
         if !cleaned.is_empty() {
@@ -2981,6 +3067,36 @@ mod tests {
         let _ = fs::remove_dir_all(&root);
     }
 
+    /// 临时调试：打印真实 PDF 的 span 序列（用完即删）。
+    #[test]
+    #[ignore]
+    fn debug_dump_spans() {
+        let path = Path::new("../_sources/vol4_1934_spread.pdf");
+        let doc = Document::load(path).unwrap();
+        let pages = doc.get_pages();
+        for pno in [1u32, 3, 5] {
+            let page_id = *pages.get(&pno).unwrap();
+            let mut common = WalkCommon::default();
+            let fonts = doc.get_page_fonts(page_id).unwrap();
+            let resources = doc
+                .get_page_resources(page_id)
+                .ok()
+                .and_then(|(d, ids)| d.or_else(|| ids.first().and_then(|id| doc.get_dictionary(*id).ok())));
+            let mut walker = Walker::new(&doc, fonts);
+            let content = doc.get_page_content(page_id);
+            walker
+                .walk_content(&content, resources, TextState::new(), &mut common)
+                .unwrap();
+            println!("===== page {pno} spans={}", common.spans.len());
+            for span in common.spans.iter().take(120) {
+                println!(
+                    "x={:8.2} y={:8.2} sz={:6.2} lead={} trail={} {:?}",
+                    span.x, span.y, span.size, span.lead_space as u8, span.trail_space as u8, span.text
+                );
+            }
+        }
+    }
+
     #[test]
     fn page_spec_parses_ranges_and_rejects_bad_ones() {
         assert_eq!(parse_page_spec(None, 3).unwrap(), vec![1, 2, 3]);
@@ -2990,6 +3106,67 @@ mod tests {
         assert!(parse_page_spec(Some("3-1"), 3).is_err());
         assert!(parse_page_spec(Some("1-1,1"), 3).is_err());
         assert!(parse_page_spec(Some("4"), 3).is_err());
+    }
+
+    /// 同一行上的 span 夹具：`y` 固定，仅按 x 与文本区分；两个空格标记缺省为 false。
+    fn span_at(x: f64, size: f64, text: &str, order: usize) -> Span {
+        Span {
+            x,
+            y: 700.0,
+            size,
+            text: text.to_string(),
+            order,
+            lead_space: false,
+            trail_space: false,
+            explicit: true,
+        }
+    }
+
+    /// 第二个 span 的 x：紧接上一 span 的估算终点偏移 `gap_em` 个 em。
+    fn next_x(prev: &Span, gap_em: f64) -> f64 {
+        prev.x + estimate_width(&prev.text, prev.size) + gap_em * prev.size
+    }
+
+    #[test]
+    fn assemble_lines_joins_touching_glyph_spans_without_space() {
+        // 逐字形定位（ABBYY 类）：第二个字形起点距上一字形估算终点仅 0.05 em，
+        // 属同一词内推进，须直接拼接，不得插空格。
+        let prev = span_at(72.0, 12.0, "th", 0);
+        let next = span_at(next_x(&prev, 0.05), 12.0, "e", 1);
+        assert_eq!(assemble_lines(&[prev, next]), vec!["the".to_string()]);
+    }
+
+    #[test]
+    fn assemble_lines_inserts_space_across_word_gap() {
+        // 词界（实测中位 0.38 em）：间距 0.4 em 远宽于同词推进，须插空格。
+        let prev = span_at(72.0, 12.0, "th", 0);
+        let next = span_at(next_x(&prev, 0.4), 12.0, "e", 1);
+        assert_eq!(assemble_lines(&[prev, next]), vec!["th e".to_string()]);
+    }
+
+    #[test]
+    fn assemble_lines_keeps_punctuation_attached_even_at_wide_gap() {
+        // 标点附着规则优先于几何间距：间距同为 0.4 em，但下一 span 以逗号起，
+        // 仍不得插空格（`starts_with_attach` 先判）。
+        let prev = span_at(72.0, 12.0, "th", 0);
+        let next = span_at(next_x(&prev, 0.4), 12.0, ",", 1);
+        assert_eq!(assemble_lines(&[prev, next]), vec!["th,".to_string()]);
+    }
+
+    #[test]
+    fn assemble_lines_uses_space_inside_string_as_word_boundary() {
+        // 逐字形 PDF 的词界写在 Tj 串里（`(A) Tj ( HISTOR) Tj`）：trim 后间距为 0，
+        // 但下一个 span 的原始解码串以空格起（lead_space），仍须插空格。
+        let prev = span_at(72.0, 12.0, "A", 0);
+        let mut next = span_at(next_x(&prev, 0.0), 12.0, "HISTOR", 1);
+        next.lead_space = true;
+        assert_eq!(assemble_lines(&[prev, next]), vec!["A HISTOR".to_string()]);
+        // 反向：上一 span 的原始解码串以空格收尾（`(C ) Tj`）亦为词界。
+        let mut prev = span_at(72.0, 12.0, "MAGIC", 0);
+        prev.trail_space = true;
+        let mut next = span_at(next_x(&prev, 0.0), 12.0, "OF", 1);
+        next.lead_space = true;
+        assert_eq!(assemble_lines(&[prev, next]), vec!["MAGIC OF".to_string()]);
     }
 
     fn write_registry(root: &Path, source: &Path, textfree: &Path, pages: &Path, records: u64) -> PathBuf {
