@@ -1,0 +1,36 @@
+{
+  "tool": "thorndike",
+  "ok": false,
+  "exit_code": 1,
+  "failure": null,
+  "warnings": [],
+  "errors": [
+    {
+      "level": "error",
+      "code": "E_WIT_UNREGISTERED",
+      "message": "_sources/critical/textfree/vol3_1934_osu.pdf: 未登记"
+    },
+    {
+      "level": "error",
+      "code": "E_WIT_UNREGISTERED",
+      "message": "_sources/critical/textfree/vol3_1934_zl-28b2561b.pdf: 未登记"
+    },
+    {
+      "level": "error",
+      "code": "E_WIT_UNREGISTERED",
+      "message": "_sources/critical/textfree/vol3_1934_zl-5c157f2b.pdf: 未登记"
+    },
+    {
+      "level": "error",
+      "code": "E_WIT_UNREGISTERED",
+      "message": "_sources/critical/textfree/vol3_1934_zl-804aec2b.pdf: 未登记"
+    },
+    {
+      "level": "error",
+      "code": "E_WIT_UNREGISTERED",
+      "message": "_sources/critical/textfree/vol4_1934_spread.pdf: 未登记"
+    },
+    {
+      "level": "error",
+      "code": "E_WIT_UNREGISTERED",
+      "message": "_sources/critical/textfree/vol4_1934_zl-64265af4.pdf: 未登记"
