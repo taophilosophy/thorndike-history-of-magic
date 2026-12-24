@@ -177,6 +177,8 @@
 
 构造 `check-negative/`：3 页空白 PDF（PyMuPDF 生成）、textfree=同字节副本、pages.jsonl 故意缺第 3 页（登记 `records=4`、`from=1`、`to=4`）、textfree 登记 SHA-256 置 64 个 `0`。
 
+> PDF 不入库（`.gitignore` 已忽略 `*.pdf`）：`check-negative/source.pdf` 与 `textfree/copy.pdf` 为本地夹具，仓库只保留其余文件与 `check-output`；复现时用 PyMuPDF 新建 3 页空白 PDF 保存为 `source.pdf`，复制同字节为 `textfree/copy.pdf` 即可（`pages.jsonl`／`registry.json` 已在库）。
+
 `witness check check-negative/registry.json` 退出 **1**，报错：
 
 ```text
