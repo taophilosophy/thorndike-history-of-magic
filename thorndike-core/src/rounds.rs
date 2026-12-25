@@ -11,7 +11,6 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::fs;
-use std::io::Write;
 use std::path::{Path, PathBuf};
 
 use clap::Subcommand;
@@ -19,7 +18,10 @@ use serde_json::{Map, Value, json};
 use unicode_normalization::UnicodeNormalization;
 
 use crate::outcome::{AppError, Outcome};
-use crate::util::rel;
+use crate::util::{read_text, rel};
+
+/// 目录递归深度上限（防符号链接环或超深目录栈溢出）。
+const MAX_DIR_DEPTH: usize = 64;
 
 /// 每页至少独立 `ok` 轮次数。
 pub const MIN_ROUNDS: usize = 3;
@@ -133,16 +135,35 @@ fn collect_json(paths: &[PathBuf], root: &Path) -> Result<Vec<PathBuf>, AppError
 }
 
 fn collect_dir(dir: &Path, out: &mut Vec<PathBuf>) -> Result<(), AppError> {
-    let mut entries: Vec<PathBuf> = fs::read_dir(dir)
-        .map_err(|err| AppError::Data(format!("读取目录失败 {}: {err}", dir.display())))?
-        .filter_map(Result::ok)
-        .map(|entry| entry.path())
-        .collect();
+    collect_dir_at(dir, out, 0)
+}
+
+fn collect_dir_at(dir: &Path, out: &mut Vec<PathBuf>, depth: usize) -> Result<(), AppError> {
+    if depth > MAX_DIR_DEPTH {
+        return Err(AppError::Data(format!(
+            "目录递归超过 {MAX_DIR_DEPTH} 层：{}",
+            dir.display()
+        )));
+    }
+    let mut entries: Vec<PathBuf> = Vec::new();
+    for entry in fs::read_dir(dir).map_err(|err| AppError::Data(format!("读取目录失败 {}: {err}", dir.display())))?
+    {
+        let entry = entry.map_err(|err| AppError::Data(format!("读取目录项失败 {}: {err}", dir.display())))?;
+        entries.push(entry.path());
+    }
     entries.sort();
     for path in entries {
-        if path.is_dir() {
-            collect_dir(&path, out)?;
-        } else if path.extension().and_then(|ext| ext.to_str()) == Some("json") {
+        let meta = fs::symlink_metadata(&path)
+            .map_err(|err| AppError::Data(format!("读取文件属性失败 {}: {err}", path.display())))?;
+        if meta.file_type().is_symlink() {
+            continue;
+        }
+        if meta.is_dir() {
+            collect_dir_at(&path, out, depth + 1)?;
+        } else if matches!(
+            path.extension().and_then(|ext| ext.to_str()),
+            Some("json") | Some("jsonl")
+        ) {
             out.push(path);
         }
     }
@@ -150,14 +171,31 @@ fn collect_dir(dir: &Path, out: &mut Vec<PathBuf>) -> Result<(), AppError> {
 }
 
 fn parse_round(path: &Path, root: &Path, outcome: &mut Outcome) -> Option<Round> {
-    let text = match fs::read_to_string(path) {
+    let text = match read_text(path, &rel(root, path)) {
         Ok(text) => text,
         Err(err) => {
-            outcome.err("E_ROUNDS_READ", format!("{}: 读取失败: {err}", rel(root, path)));
+            outcome.err("E_ROUNDS_READ", format!("{}: {err}", rel(root, path)));
             return None;
         }
     };
-    let value: Value = match serde_json::from_str(&text) {
+    let json_text: &str = if path.extension().and_then(|ext| ext.to_str()) == Some("jsonl") {
+        let mut lines = text.lines().filter(|line| !line.trim().is_empty());
+        let Some(line) = lines.next() else {
+            outcome.err("E_ROUNDS_JSON", format!("{}: JSONL 为空", rel(root, path)));
+            return None;
+        };
+        if lines.next().is_some() {
+            outcome.err(
+                "E_ROUNDS_JSON",
+                format!("{}: 每轮 JSONL 只允许一条记录", rel(root, path)),
+            );
+            return None;
+        }
+        line
+    } else {
+        &text
+    };
+    let value: Value = match serde_json::from_str(json_text) {
         Ok(value) => value,
         Err(err) => {
             outcome.err("E_ROUNDS_JSON", format!("{}: 非法 JSON: {err}", rel(root, path)));
@@ -293,16 +331,25 @@ fn validate_ok_content(blocks: &[Value], text: &str, layout: &Value, relpath: &s
     }
     let mut parts: Vec<String> = Vec::new();
     let mut last_order = 0u64;
+    let mut seen_block_ids: BTreeSet<String> = BTreeSet::new();
     for (idx, block) in blocks.iter().enumerate() {
         let Some(block_obj) = block.as_object() else {
             outcome.err("E_ROUNDS_BLOCK", format!("{relpath}: blocks[{idx}] 应为对象"));
             continue;
         };
+        // B0 既有轮次记录不含可选 `id`；仅当存在时校验非空唯一，避免作废真实台账。
+        let block_id = block_obj.get("id").and_then(Value::as_str).unwrap_or("").trim();
+        if !block_id.is_empty() && !seen_block_ids.insert(block_id.to_string()) {
+            outcome.err(
+                "E_ROUNDS_BLOCK",
+                format!("{relpath}: blocks[{idx}] id 重复：{block_id}"),
+            );
+        }
         let order = block_obj.get("order").and_then(Value::as_u64).unwrap_or(0);
-        if order == 0 || order < last_order {
+        if order == 0 || (last_order != 0 && order <= last_order) {
             outcome.err(
                 "E_ROUNDS_ORDER",
-                format!("{relpath}: blocks[{idx}] order 须正且按阅读顺序递增"),
+                format!("{relpath}: blocks[{idx}] order 须为正且严格递增（上一为 {last_order}，当前 {order}）"),
             );
         }
         last_order = order;
@@ -321,11 +368,22 @@ fn validate_ok_content(blocks: &[Value], text: &str, layout: &Value, relpath: &s
                 format!("{relpath}: blocks[{idx}] 缺合法 lang（BCP 47）"),
             );
         }
-        let lines: Vec<String> = block_obj
-            .get("lines")
-            .and_then(Value::as_array)
-            .map(|arr| arr.iter().map(|line| line.as_str().unwrap_or("").to_string()).collect())
-            .unwrap_or_default();
+        let lines: Vec<String> = match block_obj.get("lines").and_then(Value::as_array) {
+            Some(arr) => {
+                let mut out = Vec::with_capacity(arr.len());
+                for (line_idx, line) in arr.iter().enumerate() {
+                    match line.as_str() {
+                        Some(text) => out.push(text.to_string()),
+                        None => outcome.err(
+                            "E_ROUNDS_LINES",
+                            format!("{relpath}: blocks[{idx}] lines[{line_idx}] 须为字符串"),
+                        ),
+                    }
+                }
+                out
+            }
+            None => Vec::new(),
+        };
         if lines.is_empty() {
             outcome.err("E_ROUNDS_LINES", format!("{relpath}: blocks[{idx}] lines 为空"));
         }
@@ -683,6 +741,24 @@ fn compare_cmd(paths: &[PathBuf], out: &Path, root: &Path) -> Result<Outcome, Ap
             groups.entry(round.key()).or_default().push(round);
         }
     }
+    for rounds in groups.values_mut() {
+        let mut deduped = Vec::new();
+        let mut seen_round_numbers = BTreeSet::new();
+        for round in std::mem::take(rounds) {
+            if seen_round_numbers.insert(round.round) {
+                deduped.push(round);
+            } else {
+                outcome.err(
+                    "E_ROUNDS_DUP",
+                    format!(
+                        "同一 copy_id={} scan_page={} 下 round={} 重复（独立轮次须不同轮号）",
+                        round.copy_id, round.scan_page, round.round
+                    ),
+                );
+            }
+        }
+        *rounds = deduped;
+    }
     let mut lines: Vec<String> = Vec::new();
     let mut pages = 0usize;
     let mut consensus_pages = 0usize;
@@ -711,7 +787,7 @@ fn compare_cmd(paths: &[PathBuf], out: &Path, root: &Path) -> Result<Outcome, Ap
     {
         fs::create_dir_all(parent).map_err(|err| AppError::Data(format!("创建输出目录失败: {err}")))?;
     }
-    write_atomic(out, content.as_bytes())
+    crate::util::write_atomic(out, content.as_bytes())
         .map_err(|err| AppError::Data(format!("写 {} 失败: {err}", rel(root, out))))?;
     insert_data(&mut outcome, "written", json!(true));
     insert_data(&mut outcome, "bytes", json!(content.len()));
@@ -725,7 +801,15 @@ fn insert_data(outcome: &mut Outcome, key: &str, value: Value) {
 }
 
 fn xml_escape(text: &str) -> String {
-    text.replace('&', "&amp;")
+    let sanitized: String = text
+        .chars()
+        .filter(|ch| {
+            let value = *ch as u32;
+            matches!(ch, '\t' | '\n' | '\r') || value >= 0x20
+        })
+        .collect();
+    sanitized
+        .replace('&', "&amp;")
         .replace('<', "&lt;")
         .replace('>', "&gt;")
         .replace('"', "&quot;")
@@ -734,7 +818,10 @@ fn xml_escape(text: &str) -> String {
 
 fn base_direction(lang: &str) -> &'static str {
     let primary = lang.split('-').next().unwrap_or("");
-    if matches!(primary, "ar" | "he" | "fa" | "ur" | "syc" | "arc" | "dv" | "yi") {
+    if matches!(
+        primary,
+        "ar" | "he" | "fa" | "ur" | "syc" | "arc" | "dv" | "yi" | "ps" | "sd" | "ug" | "ckb" | "ku"
+    ) {
         "rtl"
     } else {
         "ltr"
@@ -764,7 +851,7 @@ fn alto_xml(round: &Round) -> String {
         for kind in &kinds_used {
             full.push_str(&format!(
                 "    <OtherTag ID=\"kind_{}\" LABEL=\"{}\"/>\n",
-                kind,
+                xml_escape(kind),
                 xml_escape(kind)
             ));
         }
@@ -832,47 +919,12 @@ fn alto_cmd(file: &Path, out: &Path, root: &Path) -> Result<Outcome, AppError> {
     {
         fs::create_dir_all(parent).map_err(|err| AppError::Data(format!("创建输出目录失败: {err}")))?;
     }
-    write_atomic(out, xml.as_bytes()).map_err(|err| AppError::Data(format!("写 {} 失败: {err}", rel(root, out))))?;
+    crate::util::write_atomic(out, xml.as_bytes())
+        .map_err(|err| AppError::Data(format!("写 {} 失败: {err}", rel(root, out))))?;
     insert_data(&mut outcome, "written", json!(true));
     insert_data(&mut outcome, "bytes", json!(xml.len()));
     insert_data(&mut outcome, "blocks", json!(round.blocks.len()));
     Ok(outcome)
-}
-
-fn write_atomic(out: &Path, bytes: &[u8]) -> std::io::Result<()> {
-    let file_name = out.file_name().and_then(|n| n.to_str()).unwrap_or("rounds-out");
-    let stamp = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map_or(0, |d| d.as_nanos());
-    let tmp = out.with_file_name(format!(".{file_name}.tmp-{}-{stamp}", std::process::id()));
-    let mut file = fs::OpenOptions::new().write(true).create_new(true).open(&tmp)?;
-    let mut fail: Option<std::io::Error> = None;
-    if let Err(err) = file.write_all(bytes) {
-        fail = Some(err);
-    }
-    if fail.is_none()
-        && let Err(err) = file.sync_all()
-    {
-        fail = Some(err);
-    }
-    drop(file);
-    if fail.is_none() {
-        match fs::read(&tmp) {
-            Ok(back) if back == bytes => {}
-            Ok(_) => fail = Some(std::io::Error::other("写入自校验失败：临时文件内容不符")),
-            Err(err) => fail = Some(err),
-        }
-    }
-    if fail.is_none()
-        && let Err(err) = fs::rename(&tmp, out)
-    {
-        fail = Some(err);
-    }
-    if let Some(err) = fail {
-        let _ = fs::remove_file(&tmp);
-        return Err(err);
-    }
-    Ok(())
 }
 
 #[cfg(test)]
@@ -1108,6 +1160,72 @@ mod tests {
             "{:?}",
             checked.errors
         );
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn xml_escape_removes_illegal_control_chars_and_escapes_quotes() {
+        let escaped = xml_escape("a\u{0001}b\"c&d<e>");
+        assert!(!escaped.contains('\u{1}'), "{escaped}");
+        assert!(escaped.contains("&quot;"), "{escaped}");
+        assert!(escaped.contains("&amp;"), "{escaped}");
+        assert!(escaped.contains("&lt;"), "{escaped}");
+    }
+
+    #[test]
+    fn repeated_round_numbers_cannot_forge_consensus() {
+        let root = std::env::temp_dir().join(format!("thorndike-rounds-forge-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("rounds")).unwrap();
+        fs::create_dir_all(root.join("out")).unwrap();
+        write_round(&root, "rounds/a1.json", "ok", "magic", 1);
+        write_round(&root, "rounds/a2.json", "ok", "magic", 1);
+        write_round(&root, "rounds/a3.json", "ok", "magic", 1);
+        let compared = run(
+            &RoundsWhat::Compare {
+                paths: vec![PathBuf::from("rounds")],
+                out: PathBuf::from("out/compare.jsonl"),
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(
+            compared.errors.iter().any(|e| e.code == "E_ROUNDS_DUP"),
+            "{:?}",
+            compared.errors
+        );
+        assert_eq!(compared.data["written"], false);
+        assert!(!root.join("out/compare.jsonl").exists());
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn jsonl_round_files_accept_single_record_and_reject_multiple() {
+        let root = std::env::temp_dir().join(format!("thorndike-rounds-jsonl-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("rounds")).unwrap();
+        let compact = serde_json::from_str::<Value>(SAMPLE).unwrap().to_string();
+        fs::write(root.join("rounds/r1.jsonl"), format!("{compact}\n")).unwrap();
+        let checked = run(
+            &RoundsWhat::Check {
+                paths: vec![PathBuf::from("rounds")],
+            },
+            &root,
+        )
+        .unwrap();
+        assert_eq!(checked.data["valid"], 1, "{:?}", checked.errors);
+
+        let two_lines = format!("{compact}\n{compact}\n");
+        fs::write(root.join("rounds/bad.jsonl"), two_lines).unwrap();
+        fs::remove_file(root.join("rounds/r1.jsonl")).unwrap();
+        let bad = run(
+            &RoundsWhat::Check {
+                paths: vec![PathBuf::from("rounds")],
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(bad.errors.iter().any(|e| e.code == "E_ROUNDS_JSON"), "{:?}", bad.errors);
         let _ = fs::remove_dir_all(&root);
     }
 }
