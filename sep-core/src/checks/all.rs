@@ -73,70 +73,58 @@ struct Outcome {
 /// `./sep`（CI 把二进制放在仓库根）；未迁门暂留 Python，逐门迁移时只改本表。
 pub fn gates() -> Vec<(&'static str, &'static str, &'static str)> {
     vec![
-        ("summary", "SUMMARY 结构审计", "state/sep check summary"),
-        ("layout", "目录布局一致性", "state/sep check layout"),
-        ("doc-shape", "文档形态三件套", "state/sep check doc-shape"),
-        ("stages", "判据登记表一致性", "state/sep check stages"),
-        ("mulu", "分类目录对应性", "state/sep check mulu"),
-        ("docsize", "单体文件大小", "state/sep check doc-size"),
-        ("junk", "垃圾与产物入库", "state/sep check junk"),
-        ("clean", "缓存与临时物", "state/sep clean --check --strict"),
-        ("images", "图片引用完整性", "state/sep check images --gate"),
-        ("terms", "术语一致性", "state/sep check terms"),
-        ("quotes", "直角引号总检", "state/sep check quotes"),
-        ("academic", "哲学学术规范", "state/sep check academic"),
-        ("mathzh", "公式体例总检", "state/sep check math-zh --strict"),
-        ("divergence", "原始物分歧账", "state/sep check divergence"),
-        (
-            "fidelity",
-            "转换保真（en≡html 基线）",
-            "state/sep check fidelity --gate",
-        ),
+        ("summary", "SUMMARY 结构审计", "sep check summary"),
+        ("layout", "目录布局一致性", "sep check layout"),
+        ("doc-shape", "文档形态三件套", "sep check doc-shape"),
+        ("stages", "判据登记表一致性", "sep check stages"),
+        ("mulu", "分类目录对应性", "sep check mulu"),
+        ("docsize", "单体文件大小", "sep check doc-size"),
+        ("junk", "垃圾与产物入库", "sep check junk"),
+        ("clean", "缓存与临时物", "sep clean --check --strict"),
+        ("images", "图片引用完整性", "sep check images --gate"),
+        ("terms", "术语一致性", "sep check terms"),
+        ("quotes", "直角引号总检", "sep check quotes"),
+        ("academic", "哲学学术规范", "sep check academic"),
+        ("mathzh", "公式体例总检", "sep check math-zh --strict"),
+        ("divergence", "原始物分歧账", "sep check divergence"),
+        ("fidelity", "转换保真（en≡html 基线）", "sep check fidelity --gate"),
         (
             "en-integrity",
             "英文镜像完整性（引用闭包/游离件/补丁命中）",
-            "state/sep check en-integrity --all",
+            "sep check en-integrity --all",
         ),
         (
             "en-patches",
             "补丁池合法性（命中/准入/INDEX/公共性）",
-            "state/sep check en-patches --strict",
+            "sep check en-patches --strict",
         ),
-        ("style", "中文体例归一", "state/sep check pairs --gate --all"),
-        ("ledger", "账实一致性", "state/sep check taskfile --strict"),
-        (
-            "catalog-net",
-            "目录四方重放网络",
-            "state/sep check catalog-network --gate",
-        ),
-        ("standards", "规范登记册一致性", "state/sep check standards"),
-        (
-            "standards-table",
-            "规范标准表同步",
-            "state/sep check standards-table --check",
-        ),
-        ("v2-checks", "流程 v2 校验", "state/sep check v2"),
+        ("style", "中文体例归一", "sep check pairs --gate --all"),
+        ("ledger", "账实一致性", "sep check taskfile --strict"),
+        ("catalog-net", "目录四方重放网络", "sep check catalog-network --gate"),
+        ("standards", "规范登记册一致性", "sep check standards"),
+        ("standards-table", "规范标准表同步", "sep check standards-table --check"),
+        ("v2-checks", "流程 v2 校验", "sep check v2"),
         (
             "term-concepts",
             "术语概念层（ADR-0084 D5=B）",
-            "state/sep check term-concepts",
+            "sep check term-concepts",
         ),
         (
             "term-anchor",
             "锚点零命中率（073-A1.9）",
-            "state/sep check term-anchor --threshold 2.0",
+            "sep check term-anchor --threshold 2.0",
         ),
         (
             "citation-overlap",
             "Q 台账与 TBX 双登记（073-F3）",
-            "state/sep check citation-overlap",
+            "sep check citation-overlap",
         ),
         (
             "python-zero",
             "零 Python 防复发（073-A3.8；ADR-0126）",
-            "state/sep check python-zero",
+            "sep check python-zero",
         ),
-        ("toc-titles", "目录标题与 P11 影子", "state/sep check toc-titles"),
+        ("toc-titles", "目录标题与 P11 影子", "sep check toc-titles"),
     ]
 }
 
@@ -244,7 +232,7 @@ mod tests {
             .find(|it| it["key"] == "toc-titles")
             .expect("含 toc-titles 门");
         assert_eq!(gate["name"], "目录标题与 P11 影子");
-        assert_eq!(gate["run"], "state/sep check toc-titles");
+        assert_eq!(gate["run"], "sep check toc-titles");
     }
 
     #[test]
@@ -288,7 +276,7 @@ mod tests {
             assert!(!name.is_empty(), "{key}");
             assert_eq!(key, key.to_lowercase(), "{key}");
             assert!(key.replace('-', "").chars().all(|c| c.is_ascii_alphanumeric()), "{key}");
-            assert!(run.starts_with("state/sep "), "{run}");
+            assert!(run.starts_with("sep "), "{run}");
             non_unittest += 1;
             keys.push(key.to_string());
         }

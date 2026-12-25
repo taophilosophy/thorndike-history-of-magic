@@ -174,8 +174,16 @@ pub fn run(root: &Path) -> Envelope {
     let frozen = match load_manifest(root) {
         Ok(v) => v,
         Err(err) => {
-            return Envelope::new("check.python-zero", EXIT_DATA_ERROR)
-                .with_errors(vec![Diagnostic::error("E_MANIFEST", err)]);
+            // 冻结清单只对有历史 Python 的仓库必要；本仓 Python 面为零时，
+            // 清单缺失不应伪报数据错误，而以空冻结集继续执行其余判据。
+            let has_python = tracked
+                .iter()
+                .any(|p| p.ends_with(".py") && (p.starts_with("specs/") || p.starts_with("tools/")));
+            if has_python {
+                return Envelope::new("check.python-zero", EXIT_DATA_ERROR)
+                    .with_errors(vec![Diagnostic::error("E_MANIFEST", err)]);
+            }
+            BTreeSet::new()
         }
     };
     let report = match evaluate(root, &tracked, &frozen) {
