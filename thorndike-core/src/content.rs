@@ -14,7 +14,12 @@ use regex::Regex;
 use serde_json::{Map, Value, json};
 
 use crate::outcome::{AppError, Outcome};
-use crate::util::{collect_files, rel, sha256_file};
+use crate::util::{collect_files, read_text, rel, sha256_file};
+
+/// 表格单边尺寸上限（防不可信 JSON 的超大 rows/cols 导致内存放大）。
+pub const MAX_TABLE_DIM: u64 = 10_000;
+/// 表格总格数上限（rows×cols，格点集合最多容纳此数量）。
+pub const MAX_TABLE_CELLS: u64 = 1_000_000;
 
 /// 八卷 `en/` 文件夹名（与 `spec.md` §1.1 一致）。
 pub const VOLUME_FOLDERS: [&str; 8] = [
@@ -129,7 +134,17 @@ pub fn run(what: &ContentWhat, root: &Path) -> Result<Outcome, AppError> {
                     "未找到 baseline/transcription/vol*/content.jsonl；请用 --volume 指定".to_string(),
                 ));
             }
+            let missing: Vec<u8> = (1..=8u8).filter(|volume| !checked.contains(volume)).collect();
+            if !missing.is_empty() {
+                aggregate.warn(
+                    "W_CONTENT_PARTIAL",
+                    format!(
+                        "仅校验了有 content.jsonl 的卷 {checked:?}；未校验卷 {missing:?}（显式 --volume 可逐卷校验）"
+                    ),
+                );
+            }
             aggregate.data["volumes"] = json!(checked);
+            aggregate.data["missing_volumes"] = json!(missing);
             Ok(aggregate)
         }
     }
@@ -503,8 +518,7 @@ fn check_volume(root: &Path, volume: u8) -> Result<Outcome, AppError> {
 }
 
 fn read_json(path: &Path, root: &Path, outcome: &mut Outcome) -> Result<Value, AppError> {
-    let text =
-        fs::read_to_string(path).map_err(|err| AppError::Missing(format!("读取 {} 失败：{err}", rel(root, path))))?;
+    let text = read_text(path, &rel(root, path))?;
     match serde_json::from_str(&text) {
         Ok(value) => Ok(value),
         Err(err) => {
@@ -515,8 +529,7 @@ fn read_json(path: &Path, root: &Path, outcome: &mut Outcome) -> Result<Value, A
 }
 
 fn read_jsonl(path: &Path, root: &Path, outcome: &mut Outcome) -> Result<Vec<Value>, AppError> {
-    let text =
-        fs::read_to_string(path).map_err(|err| AppError::Missing(format!("读取 {} 失败：{err}", rel(root, path))))?;
+    let text = read_text(path, &rel(root, path))?;
     let mut values = Vec::new();
     for (index, line) in text.lines().enumerate() {
         let line = line.trim();
@@ -683,10 +696,17 @@ fn validate_table_model(id: &str, model: &Map<String, Value>, outcome: &mut Outc
         outcome.err("E_CONTENT_FIELD", format!("表格 {id} 缺少 cells"));
         return;
     };
+    if rows > MAX_TABLE_DIM || cols > MAX_TABLE_DIM || rows.saturating_mul(cols) > MAX_TABLE_CELLS {
+        outcome.err(
+            "E_CONTENT_TABLE",
+            format!("表格 {id} 尺寸 {rows}×{cols} 超出上限（单边 ≤{MAX_TABLE_DIM} 且总格数 ≤{MAX_TABLE_CELLS}）"),
+        );
+        return;
+    }
     if cells.is_empty() {
         outcome.err("E_CONTENT_FIELD", format!("表格 {id} cells 不得为空"));
     }
-    let mut grid: Vec<Vec<bool>> = vec![vec![false; cols as usize]; rows as usize];
+    let mut occupied: BTreeSet<(u64, u64)> = BTreeSet::new();
     for (index, cell) in cells.iter().enumerate() {
         let Some(cell) = cell.as_object() else {
             outcome.err("E_CONTENT_FIELD", format!("表格 {id} cell[{index}] 须为对象"));
@@ -700,17 +720,24 @@ fn validate_table_model(id: &str, model: &Map<String, Value>, outcome: &mut Outc
             outcome.err("E_CONTENT_TABLE", format!("表格 {id} cell[{index}] 坐标或跨度非法"));
             continue;
         }
-        if r + rowspan > rows || c + colspan > cols {
+        let (Some(r_end), Some(c_end)) = (r.checked_add(rowspan), c.checked_add(colspan)) else {
+            outcome.err("E_CONTENT_TABLE", format!("表格 {id} cell[{index}] 跨度溢出"));
+            continue;
+        };
+        if r_end > rows || c_end > cols {
             outcome.err("E_CONTENT_TABLE", format!("表格 {id} cell[{index}] 超出 rows/cols"));
             continue;
         }
-        for rr in r..r + rowspan {
-            for cc in c..c + colspan {
-                if grid[rr as usize][cc as usize] {
-                    outcome.err("E_CONTENT_TABLE", format!("表格 {id} cell[{index}] 与其它单元格重叠"));
+        let mut overlapped = false;
+        for rr in r..r_end {
+            for cc in c..c_end {
+                if !occupied.insert((rr, cc)) {
+                    overlapped = true;
                 }
-                grid[rr as usize][cc as usize] = true;
             }
+        }
+        if overlapped {
+            outcome.err("E_CONTENT_TABLE", format!("表格 {id} cell[{index}] 与其它单元格重叠"));
         }
         if cell.get("text").and_then(Value::as_str).is_none() {
             outcome.err("E_CONTENT_TABLE", format!("表格 {id} cell[{index}] 缺少 text"));
@@ -1156,18 +1183,37 @@ fn validate_table(record: &ContentRecord, en_dir: &Path, volume: u8, outcome: &m
     };
     let file_rel = locator.0;
     let table_index = locator.1;
-    if !file_rel.starts_with(volume_folder(volume)) {
+    let expected_prefix = format!("{}/", volume_folder(volume));
+    if !safe_relative(&file_rel) || !file_rel.starts_with(&expected_prefix) {
         outcome.err(
             "E_CONTENT_TABLE",
-            format!("表格 {} render_locator 不在本卷 en/ 目录：{file_rel}", record.id),
+            format!(
+                "表格 {} render_locator 不在本卷 en/ 目录或路径不安全：{file_rel}",
+                record.id
+            ),
         );
         return;
     }
-    let path = en_dir.parent().unwrap_or(en_dir).join(&file_rel);
-    let Ok(text) = fs::read_to_string(&path) else {
+    let en_root = en_dir.parent().unwrap_or(en_dir);
+    let path = en_root.join(&file_rel);
+    let (Ok(canonical_file), Ok(canonical_base)) = (fs::canonicalize(&path), fs::canonicalize(en_root)) else {
         outcome.err(
             "E_CONTENT_TABLE",
-            format!("表格 {} 章文件不存在：{}", record.id, file_rel),
+            format!("表格 {} 章文件不存在或无法解析路径：{file_rel}", record.id),
+        );
+        return;
+    };
+    if !canonical_file.starts_with(&canonical_base) {
+        outcome.err(
+            "E_CONTENT_TABLE",
+            format!("表格 {} render_locator 实际路径逃逸 en/ 目录：{file_rel}", record.id),
+        );
+        return;
+    }
+    let Ok(text) = fs::read_to_string(&canonical_file) else {
+        outcome.err(
+            "E_CONTENT_TABLE",
+            format!("表格 {} 章文件读取失败：{file_rel}", record.id),
         );
         return;
     };
@@ -1191,8 +1237,20 @@ fn validate_table(record: &ContentRecord, en_dir: &Path, volume: u8, outcome: &m
     else {
         return;
     };
-    let rows = table_model.get("rows").and_then(Value::as_u64).unwrap_or_default() as usize;
-    let cols = table_model.get("cols").and_then(Value::as_u64).unwrap_or_default() as usize;
+    let rows_u64 = table_model.get("rows").and_then(Value::as_u64).unwrap_or_default();
+    let cols_u64 = table_model.get("cols").and_then(Value::as_u64).unwrap_or_default();
+    if rows_u64 > MAX_TABLE_DIM || cols_u64 > MAX_TABLE_DIM || rows_u64.saturating_mul(cols_u64) > MAX_TABLE_CELLS {
+        outcome.err(
+            "E_CONTENT_TABLE",
+            format!(
+                "表格 {} 尺寸 {rows_u64}×{cols_u64} 超出上限（单边 ≤{MAX_TABLE_DIM} 且总格数 ≤{MAX_TABLE_CELLS}）",
+                record.id
+            ),
+        );
+        return;
+    }
+    let rows = rows_u64 as usize;
+    let cols = cols_u64 as usize;
     let header_rows = table_model
         .get("header_rows")
         .and_then(Value::as_u64)
@@ -1235,12 +1293,28 @@ fn validate_table(record: &ContentRecord, en_dir: &Path, volume: u8, outcome: &m
             outcome.err("E_CONTENT_TABLE", format!("表格 {} 表头文本与台账不一致", record.id));
         }
     }
-    let model_texts = model_cell_texts(table_model, rows, cols);
-    let markdown_texts = markdown_cell_texts(table, header_rows == 1);
-    if model_texts != markdown_texts {
+    let model_grid = model_cell_grid(table_model);
+    let markdown_grid = markdown_cell_grid(table, header_rows == 1);
+    if model_grid != markdown_grid {
+        let mut diffs = Vec::new();
+        for (key, text) in &model_grid {
+            if markdown_grid.get(key) != Some(text) {
+                diffs.push(format!("台账 ({}, {}) = {text:?}", key.0, key.1));
+            }
+        }
+        for (key, text) in &markdown_grid {
+            if model_grid.get(key) != Some(text) {
+                diffs.push(format!("Markdown ({}, {}) = {text:?}", key.0, key.1));
+            }
+        }
+        let shown: Vec<&String> = diffs.iter().take(3).collect();
         outcome.err(
             "E_CONTENT_TABLE",
-            format!("表格 {} 非空单元格文本与台账不一致", record.id),
+            format!(
+                "表格 {} 非空单元格文本与台账不一致（按网格位置比较，差异 {} 处：{shown:?}）",
+                record.id,
+                diffs.len()
+            ),
         );
     }
 }
@@ -1342,46 +1416,48 @@ fn model_row_texts(table: &Map<String, Value>, row: u64, cols: usize) -> Vec<Str
     cells
 }
 
-fn model_cell_texts(table: &Map<String, Value>, _rows: usize, _cols: usize) -> Vec<String> {
-    let mut out = Vec::new();
+/// 台账中非空单元格按网格坐标 `(r, c)` 建映射，保证列位置互换不会被当作一致。
+fn model_cell_grid(table: &Map<String, Value>) -> BTreeMap<(u64, u64), String> {
+    let mut grid = BTreeMap::new();
     if let Some(values) = table.get("cells").and_then(Value::as_array) {
-        let mut entries: Vec<(u64, u64, String)> = values
-            .iter()
-            .filter_map(|value| {
-                let cell = value.as_object()?;
-                let r = cell.get("r").and_then(Value::as_u64)?;
-                let c = cell.get("c").and_then(Value::as_u64)?;
-                let text = cell.get("text").and_then(Value::as_str).unwrap_or_default();
-                Some((r, c, text.to_string()))
-            })
-            .collect();
-        entries.sort_by_key(|(r, c, _)| (*r, *c));
-        for (_, _, text) in entries {
+        for value in values {
+            let Some(cell) = value.as_object() else {
+                continue;
+            };
+            let (Some(r), Some(c)) = (
+                cell.get("r").and_then(Value::as_u64),
+                cell.get("c").and_then(Value::as_u64),
+            ) else {
+                continue;
+            };
+            let text = cell.get("text").and_then(Value::as_str).unwrap_or_default();
             if !text.is_empty() {
-                out.push(text);
+                grid.insert((r, c), text.to_string());
             }
         }
     }
-    out
+    grid
 }
 
-fn markdown_cell_texts(table: &MarkdownTable, include_header: bool) -> Vec<String> {
-    let mut out = Vec::new();
+/// Markdown 表格非空单元格按网格坐标建映射；`include_header` 时表头占第 0 行。
+fn markdown_cell_grid(table: &MarkdownTable, include_header: bool) -> BTreeMap<(u64, u64), String> {
+    let mut grid = BTreeMap::new();
     if include_header {
-        for cell in &table.header {
+        for (c, cell) in table.header.iter().enumerate() {
             if !cell.is_empty() {
-                out.push(cell.clone());
+                grid.insert((0, c as u64), cell.clone());
             }
         }
     }
-    for row in &table.rows {
-        for cell in row {
+    for (r, row) in table.rows.iter().enumerate() {
+        let row_index = (r as u64) + u64::from(include_header);
+        for (c, cell) in row.iter().enumerate() {
             if !cell.is_empty() {
-                out.push(cell.clone());
+                grid.insert((row_index, c as u64), cell.clone());
             }
         }
     }
-    out
+    grid
 }
 
 fn validate_en_forbidden(en_dir: &Path, volume: u8, outcome: &mut Outcome) {
@@ -2572,6 +2648,86 @@ mod tests {
         let outcome = check(&root);
         assert!(has_message(&outcome, "读取"));
         assert!(has_code(&outcome, "E_CONTENT_EN"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn oversized_table_dimensions_are_rejected_without_allocation() {
+        let (root, proto) = fixture("huge-dims");
+        let dir = root.join("baseline/transcription/vol1");
+        let mut content = proto;
+        content["model"]["table_model"]["rows"] = json!(u64::MAX);
+        content["model"]["table_model"]["cols"] = json!(u64::MAX);
+        write_jsonl(&dir.join("content.jsonl"), std::slice::from_ref(&content));
+        let outcome = check_volume(&root, 1).unwrap();
+        assert!(
+            outcome
+                .errors
+                .iter()
+                .any(|f| f.code == "E_CONTENT_TABLE" && f.message.contains("超出上限")),
+            "{:?}",
+            outcome.errors
+        );
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn swapped_column_texts_are_detected_by_grid_comparison() {
+        let (root, proto) = fixture("swapped");
+        let dir = root.join("baseline/transcription/vol1");
+        let mut content = proto;
+        content["model"]["table_model"]["cells"][0]["text"] = json!("B");
+        content["model"]["table_model"]["cells"][1]["text"] = json!("A");
+        write_jsonl(&dir.join("content.jsonl"), std::slice::from_ref(&content));
+        let outcome = check_volume(&root, 1).unwrap();
+        assert!(
+            outcome
+                .errors
+                .iter()
+                .any(|f| f.code == "E_CONTENT_TABLE" && f.message.contains("网格位置")),
+            "{:?}",
+            outcome.errors
+        );
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn render_locator_traversal_and_non_volume_prefix_are_rejected() {
+        let (root, proto) = fixture("locator");
+        let dir = root.join("baseline/transcription/vol1");
+        let folder = VOLUME_FOLDERS[0];
+        for (tag, file) in [
+            ("updir", format!("{folder}/../../Cargo.toml")),
+            ("sibling", format!("{}_evil/01.md", folder)),
+            (
+                "othervol",
+                "Volume_II_The_First_Thirteen_Centuries_of_Our_Era/00_Front_Matter.md".to_string(),
+            ),
+        ] {
+            let mut content = proto.clone();
+            content["render_locator"]["file"] = json!(file);
+            write_jsonl(&dir.join("content.jsonl"), std::slice::from_ref(&content));
+            let outcome = check_volume(&root, 1).unwrap();
+            assert!(
+                outcome.errors.iter().any(|f| f.code == "E_CONTENT_TABLE"),
+                "{tag}: {:?}",
+                outcome.errors
+            );
+        }
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn non_utf8_content_ledger_is_data_error_and_partial_volumes_warn() {
+        let (root, _) = fixture("partial");
+        fs::write(root.join("baseline/transcription/vol1/content.jsonl"), [0xFFu8, 0xFE]).unwrap();
+        assert_eq!(check_volume(&root, 1).unwrap_err().exit_code(), 3);
+
+        let (root, _) = fixture("partial-several");
+        let outcome = run(&ContentWhat::Check { volume: None }, &root).unwrap();
+        assert!(outcome.is_ok(), "{:?}", outcome.errors);
+        assert!(outcome.warnings.iter().any(|w| w.code == "W_CONTENT_PARTIAL"));
+        assert_eq!(outcome.data["missing_volumes"].as_array().unwrap().len(), 7);
         let _ = fs::remove_dir_all(&root);
     }
 }

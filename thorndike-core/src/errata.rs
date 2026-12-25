@@ -199,6 +199,20 @@ fn parse_reading(value: &Value, label: &str, errors: &mut Problems) -> Reading {
     }
 }
 
+fn is_leap_year(year: u32) -> bool {
+    (year.is_multiple_of(4) && !year.is_multiple_of(100)) || year.is_multiple_of(400)
+}
+
+fn days_in_month(year: u32, month: u32) -> u32 {
+    match month {
+        1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+        4 | 6 | 9 | 11 => 30,
+        2 if is_leap_year(year) => 29,
+        2 => 28,
+        _ => 0,
+    }
+}
+
 fn valid_date(value: &str) -> bool {
     let bytes = value.as_bytes();
     if bytes.len() != 10 || bytes[4] != b'-' || bytes[7] != b'-' {
@@ -214,7 +228,7 @@ fn valid_date(value: &str) -> bool {
     let year: u32 = value[0..4].parse().unwrap_or(0);
     let month: u32 = value[5..7].parse().unwrap_or(0);
     let day: u32 = value[8..10].parse().unwrap_or(0);
-    (1900..=9999).contains(&year) && (1..=12).contains(&month) && (1..=31).contains(&day)
+    (1900..=9999).contains(&year) && (1..=12).contains(&month) && day >= 1 && day <= days_in_month(year, month)
 }
 
 fn valid_id(id: &str) -> bool {
@@ -1857,5 +1871,35 @@ mod tests {
             } => assert_eq!(dir, PathBuf::from(DEFAULT_SHARDS), "裸 --merge 取默认分片目录"),
             other => panic!("unexpected: {other:?}"),
         }
+    }
+
+    #[test]
+    fn calendar_dates_reject_impossible_days_and_respect_leaps() {
+        assert!(valid_date("2026-02-28"));
+        assert!(!valid_date("2026-02-29"));
+        assert!(valid_date("2024-02-29"));
+        assert!(!valid_date("2025-02-29"));
+        assert!(valid_date("2000-02-29"));
+        assert!(!valid_date("1900-02-29"));
+        assert!(!valid_date("2026-04-31"));
+        assert!(!valid_date("2026-13-01"));
+        assert!(!valid_date("2026-00-10"));
+        assert!(!valid_date("2026-01-00"));
+        assert!(valid_date("2026-12-31"));
+        assert!(!valid_date("2026-1-01"));
+        assert!(!valid_date("26-01-01"));
+        assert!(!valid_date(""));
+    }
+
+    #[test]
+    fn record_with_impossible_calendar_date_is_rejected() {
+        let bad = with(valid_value(), "recorded_at", json!("2026-02-31"));
+        let problems = parse_record(&bad).unwrap_err();
+        assert!(
+            problems.iter().any(|(code, _)| code.as_str() == "E_ERRATA_DATE"),
+            "{problems:?}"
+        );
+        let ok = with(valid_value(), "recorded_at", json!("2024-02-29"));
+        assert!(parse_record(&ok).is_ok());
     }
 }
