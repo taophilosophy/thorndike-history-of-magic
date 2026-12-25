@@ -98,8 +98,10 @@ thorndike [--json] [--root <DIR>] content check [--volume <1-8>]
 | ------ | ---- |
 | 0 | 全部判据通过（可有告警） |
 | 1 | 判据违例（存在 error 级发现） |
-| 2 | 必要输入缺失（`E_INPUT` / `AppError::Missing`） |
-| 3 | 输入数据无效（`AppError::Data`，如 JSONL 解析失败） |
+| 2 | 必要输入缺失（`E_INPUT` / `AppError::Missing`；文件不存在或必需目录缺失） |
+| 3 | 输入数据无效或实现错误（`E_DATA` / `AppError::Data`：非 UTF-8、JSON 解析失败、CLI 用法错误等） |
+
+> CLI 参数解析失败（未知子命令、缺参数等）按 `E_DATA` 退出码 3；`--json` 时同样输出合法 JSON 信封（帮助与版本仍退出 0）。
 
 `--json` 输出：
 
@@ -108,11 +110,14 @@ thorndike [--json] [--root <DIR>] content check [--volume <1-8>]
   "tool": "thorndike",
   "ok": true,
   "exit_code": 0,
+  "failure": null,
   "warnings": [],
   "errors": [],
   "data": {}
 }
 ```
+
+`failure` 在输入缺失/数据错误时为 `{"code": "E_INPUT"|"E_DATA", "message": "…"}`；错误信封的 `data` 为 `{}`。
 
 ## 版式台账（`layout.jsonl`）判据
 

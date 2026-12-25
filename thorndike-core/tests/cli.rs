@@ -205,6 +205,26 @@ fn aggregate_preserves_missing_input_and_data_exit_codes() {
 }
 
 #[test]
+fn invalid_cli_arguments_yield_json_error_and_exit_three() {
+    let json = run(&["--json", "not-a-command"]);
+    assert_eq!(json.status.code(), Some(3));
+    let value = parse_json(&json);
+    assert_eq!(value["exit_code"], 3);
+    assert_eq!(value["failure"]["code"], "E_DATA");
+    assert_eq!(value["data"], json!({}));
+
+    let text = run(&["not-a-command"]);
+    assert_eq!(text.status.code(), Some(3));
+    assert!(!text.stderr.is_empty());
+    assert!(text.stdout.is_empty());
+
+    let help = run(&["--help"]);
+    assert_eq!(help.status.code(), Some(0));
+    let version = run(&["--version"]);
+    assert_eq!(version.status.code(), Some(0));
+}
+
+#[test]
 fn real_repository_governance_checks_pass() {
     let repo = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
     let out = run(&["--json", "--root", repo.to_str().unwrap(), "check", "repo"]);
