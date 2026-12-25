@@ -37,6 +37,8 @@ pub const REGISTRY_SCHEMA: &str = "thorndike-textlayer-registry/v1";
 const MAX_DECOMPRESSED: usize = 128 * 1024 * 1024;
 /// Form XObject 递归深度上限。
 const MAX_FORM_DEPTH: u32 = 8;
+/// 图形状态栈（`q`）深度上限：压缩内容流可用大量 `q` 放大内存，须设硬上限。
+const MAX_GS_DEPTH: usize = 4096;
 
 /// `thorndike witness` 子命令。
 #[derive(Debug, Clone, PartialEq, Eq, Subcommand)]
@@ -319,7 +321,12 @@ impl<'a> Walker<'a> {
         let mut positioned = false;
         for operation in &content.operations {
             match operation.operator.as_str() {
-                "q" => stack.push(state.clone()),
+                "q" => {
+                    if stack.len() >= MAX_GS_DEPTH {
+                        return Err(format!("图形状态栈超过 {MAX_GS_DEPTH} 层"));
+                    }
+                    stack.push(state.clone());
+                }
                 "Q" => {
                     if let Some(previous) = stack.pop() {
                         state = previous;
@@ -540,6 +547,9 @@ impl<'a> Walker<'a> {
         };
         let result = nested.walk_content(&data, form_resources, nested_state, common);
         self.visited_forms = std::mem::take(&mut nested.visited_forms);
+        // 递归返回后移出活跃集合：同一页多次 `Do` 同一 Form XObject 时每次都要抽取其文字；
+        // 仅递归栈上的祖先需要防环。
+        self.visited_forms.remove(&id);
         result?;
         Ok(())
     }
@@ -902,7 +912,7 @@ fn extract_page(doc: &Document, page_id: ObjectId, scan_page: u32) -> PageRecord
         && (common.text_ops > 0
             || notes
                 .iter()
-                .any(|note| note.contains("解析失败") || note.contains("解压失败")))
+                .any(|note| note.contains("解析失败") || note.contains("解压失败") || note.contains("递归超限")))
     {
         "garbage"
     } else if nfc_text.trim().is_empty() {
@@ -952,11 +962,18 @@ fn parse_page_spec(spec: Option<&str>, total: u32) -> Result<Vec<u32>, AppError>
             if start > end {
                 return Err(data_error(format!("页范围倒置：{part}")));
             }
+            if end > total {
+                return Err(data_error(format!("页号 {end} 超出 1–{total}")));
+            }
             for page in start..=end {
                 pages.push(page);
             }
         } else {
-            pages.push(parse_page_number(part)?);
+            let page = parse_page_number(part)?;
+            if page > total {
+                return Err(data_error(format!("页号 {page} 超出 1–{total}")));
+            }
+            pages.push(page);
         }
     }
     if pages.is_empty() {
@@ -990,6 +1007,9 @@ fn parse_page_number(text: &str) -> Result<u32, AppError> {
 fn extract_cmd(pdf: &Path, out: &Path, pages: Option<&str>, root: &Path) -> Result<Outcome, AppError> {
     if !pdf.is_file() {
         return Err(AppError::Missing(format!("PDF 不存在：{}", rel(root, pdf))));
+    }
+    if crate::util::same_file(pdf, out) {
+        return Err(data_error(format!("extract 输出不得覆盖源 PDF：{}", rel(root, out))));
     }
     let doc = Document::load(pdf).map_err(|err| data_error(format!("PDF 读取失败 {}：{err}", rel(root, pdf))))?;
     let pages_map = doc.get_pages();
@@ -1270,7 +1290,7 @@ fn strip_cmd(pdf: &Path, out: &Path, root: &Path) -> Result<Outcome, AppError> {
     if !pdf.is_file() {
         return Err(AppError::Missing(format!("PDF 不存在：{}", rel(root, pdf))));
     }
-    if out == pdf {
+    if crate::util::same_file(pdf, out) {
         return Err(data_error("strip 输出不得覆盖源 PDF"));
     }
     let mut doc = Document::load(pdf).map_err(|err| data_error(format!("PDF 读取失败 {}：{err}", rel(root, pdf))))?;
@@ -1343,24 +1363,25 @@ fn strip_cmd(pdf: &Path, out: &Path, root: &Path) -> Result<Outcome, AppError> {
     // 多内容流页面的旧流会因换入新流而成为不可达对象；剪除它们，避免文字层字节残留在副本中。
     let pruned = doc.prune_objects().len();
 
-    let tmp = out.with_file_name(format!(
-        ".{}.tmp-{}",
-        out.file_name()
-            .and_then(|name| name.to_str())
-            .unwrap_or("witness-strip"),
-        std::process::id()
-    ));
-    let _ = fs::remove_file(&tmp);
+    let tmp = unique_temp_path(out)?;
     if let Some(parent) = tmp.parent()
         && !parent.as_os_str().is_empty()
     {
         fs::create_dir_all(parent).map_err(|err| data_error(format!("创建输出目录失败：{err}")))?;
     }
-    doc.save(&tmp)
-        .map_err(|err| data_error(format!("写出 PDF 失败：{err}")))?;
+    if let Err(err) = doc.save(&tmp) {
+        let _ = fs::remove_file(&tmp);
+        return Err(data_error(format!("写出 PDF 失败：{err}")));
+    }
     drop(doc);
 
-    let stripped = Document::load(&tmp).map_err(|err| data_error(format!("剥离副本无法重新载入：{err}")))?;
+    let stripped = match Document::load(&tmp) {
+        Ok(stripped) => stripped,
+        Err(err) => {
+            let _ = fs::remove_file(&tmp);
+            return Err(data_error(format!("剥离副本无法重新载入：{err}")));
+        }
+    };
 
     let pages_after = stripped.get_pages();
     let boxes_after = page_boxes(&stripped, &pages_after);
@@ -1686,6 +1707,54 @@ fn require_u64(object: &Map<String, Value>, key: &str, label: &str) -> Result<u6
         .ok_or_else(|| data_error(format!("{label}: 缺非负整数字段 {key}")))
 }
 
+/// 唯一临时文件路径：`create_new` 占位（防可预测名被抢占或跟随符号链接）。
+fn unique_temp_path(out: &Path) -> Result<PathBuf, AppError> {
+    let file_name = out.file_name().and_then(|n| n.to_str()).unwrap_or("witness-tmp");
+    let stamp = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_nanos());
+    for attempt in 0..16u32 {
+        let tmp = out.with_file_name(format!(".{file_name}.tmp-{}-{stamp}-{attempt}", std::process::id()));
+        match fs::OpenOptions::new().write(true).create_new(true).open(&tmp) {
+            Ok(file) => {
+                drop(file);
+                return Ok(tmp);
+            }
+            Err(err) if err.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(err) => return Err(data_error(format!("创建临时文件失败：{err}"))),
+        }
+    }
+    Err(data_error("创建临时文件失败：重名重试超限"))
+}
+
+/// 校验注册表路径字符串为安全相对路径，并在 canonicalize 后确认仍位于 `root` 内。
+fn safe_join_root(root: &Path, path_text: &str, label: &str, field: &str) -> Result<PathBuf, AppError> {
+    if path_text.is_empty() {
+        return Err(data_error(format!("{label}: {field} 为空")));
+    }
+    if path_text.starts_with('/') || path_text.starts_with('\\') || path_text.contains('\\') {
+        return Err(data_error(format!("{label}: {field} 须为 POSIX 相对路径：{path_text}")));
+    }
+    if path_text.chars().any(char::is_control) {
+        return Err(data_error(format!("{label}: {field} 含控制字符：{path_text}")));
+    }
+    if path_text
+        .split('/')
+        .any(|segment| segment.is_empty() || segment == "." || segment == "..")
+    {
+        return Err(data_error(format!("{label}: {field} 含非法路径段：{path_text}")));
+    }
+    let path = root.join(path_text);
+    let canonical_root =
+        fs::canonicalize(root).map_err(|err| data_error(format!("{label}: 无法解析仓库根目录：{err}")))?;
+    let canonical_path = fs::canonicalize(&path)
+        .map_err(|err| data_error(format!("{label}: {field} 不可解析（{path_text}）：{err}")))?;
+    if !canonical_path.starts_with(&canonical_root) {
+        return Err(data_error(format!("{label}: {field} 逃逸仓库根目录：{path_text}")));
+    }
+    Ok(path)
+}
+
 fn registry_file_path(
     context: &RegistryContext,
     object: &Map<String, Value>,
@@ -1694,7 +1763,7 @@ fn registry_file_path(
     extension: &str,
 ) -> Result<(PathBuf, String), AppError> {
     let path_text = require_string(object, "path", label)?;
-    let path = context.root.join(path_text);
+    let path = safe_join_root(context.root, path_text, label, "path")?;
     let file_name = path
         .file_name()
         .and_then(|name| name.to_str())
@@ -1769,7 +1838,16 @@ fn check_pages_file(
             continue;
         };
         let page = match require_u64(object, "scan_page", &label) {
-            Ok(page) if page >= 1 => page as u32,
+            Ok(page) if page >= 1 => match u32::try_from(page) {
+                Ok(page) => page,
+                Err(_) => {
+                    outcome.err(
+                        "E_WIT_PAGE_FIELD",
+                        format!("{label}:{}: scan_page 超出 u32 范围", line_index + 1),
+                    );
+                    continue;
+                }
+            },
             _ => {
                 outcome.err(
                     "E_WIT_PAGE_FIELD",
@@ -2003,7 +2081,13 @@ fn check_cmd(
             }
         };
         let source_path_text = require_string(source, "path", &label).unwrap_or("");
-        let source_path = root.join(source_path_text);
+        let source_path = match safe_join_root(root, source_path_text, &label, "source.path") {
+            Ok(path) => path,
+            Err(err) => {
+                outcome.err("E_WIT_PATH", err.message().to_string());
+                continue;
+            }
+        };
         if !source_path.is_file() {
             outcome.err("E_WIT_FILE", format!("{label}: 源 PDF 不存在：{source_path_text}"));
         }
@@ -2109,8 +2193,8 @@ fn check_cmd(
                 format!("{label}: 页数不守恒（{source_pages} → {textfree_pages}）"),
             );
         }
-        let from = require_u64(pages_object, "from_scan_page", &label).unwrap_or(0) as u32;
-        let to = require_u64(pages_object, "to_scan_page", &label).unwrap_or(0) as u32;
+        let from = u32::try_from(require_u64(pages_object, "from_scan_page", &label).unwrap_or(0)).unwrap_or(0);
+        let to = u32::try_from(require_u64(pages_object, "to_scan_page", &label).unwrap_or(0)).unwrap_or(0);
         let records = require_u64(pages_object, "records", &label).unwrap_or(u64::MAX);
         if from == 0 || to == 0 || from > to {
             outcome.err("E_WIT_PAGE_SEQ", format!("{label}: pages 页范围非法（{from}–{to}）"));
@@ -3095,6 +3179,53 @@ mod tests {
                 );
             }
         }
+    }
+
+    #[test]
+    fn page_spec_rejects_huge_ranges_before_expansion() {
+        let err = parse_page_spec(Some("1-4000000000"), 10).unwrap_err();
+        assert_eq!(err.exit_code(), 3);
+        assert!(err.message().contains("超出"));
+        assert!(parse_page_spec(Some("999999999999"), 10).is_err());
+        assert!(parse_page_spec(Some("11"), 10).is_err());
+        assert_eq!(parse_page_spec(Some("3,5-7"), 10).unwrap(), vec![3, 5, 6, 7]);
+    }
+
+    #[test]
+    fn extract_and_strip_refuse_overwriting_source_pdf() {
+        let root = temp_dir("overwrite");
+        let pdf = root.join("doc.pdf");
+        build_pdf(&pdf, true, false);
+        assert_eq!(extract_cmd(&pdf, &pdf, None, &root).unwrap_err().exit_code(), 3);
+        assert_eq!(
+            extract_cmd(&pdf, &root.join("./doc.pdf"), None, &root)
+                .unwrap_err()
+                .exit_code(),
+            3
+        );
+        assert_eq!(strip_cmd(&pdf, &pdf, &root).unwrap_err().exit_code(), 3);
+        assert_eq!(
+            strip_cmd(&pdf, &root.join("./doc.pdf"), &root).unwrap_err().exit_code(),
+            3
+        );
+        assert!(pdf.is_file(), "源 PDF 不得被破坏");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn shared_form_xobject_drawn_twice_yields_text_twice() {
+        let root = temp_dir("form-twice");
+        let pdf = root.join("doc.pdf");
+        build_pdf(&pdf, false, true);
+        let mut doc = Document::load(&pdf).unwrap();
+        let page_id = *doc.get_pages().get(&1).unwrap();
+        doc.change_page_content(page_id, b"q 1 0 0 1 0 0 cm /Fm1 Do /Fm1 Do Q".to_vec())
+            .unwrap();
+        doc.save(&pdf).unwrap();
+        let doc = Document::load(&pdf).unwrap();
+        let record = extract_page(&doc, page_id, 1);
+        assert_eq!(record.text.matches("Form").count(), 2, "{}", record.text);
+        let _ = fs::remove_dir_all(&root);
     }
 
     #[test]

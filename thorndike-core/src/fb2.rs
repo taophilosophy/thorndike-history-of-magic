@@ -9,7 +9,6 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
-use std::io::Write;
 use std::path::{Path, PathBuf};
 
 use clap::Subcommand;
@@ -18,7 +17,42 @@ use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 
 use crate::outcome::{AppError, Outcome};
-use crate::util::rel;
+use crate::util::{read_text, rel};
+
+/// 校验登记表中的相对路径：拒绝绝对路径、盘符、反斜杠、控制字符与 `..`/`.`/空段。
+fn safe_registry_path(value: &str, label: &str) -> Result<(), AppError> {
+    if value.is_empty() {
+        return Err(AppError::Data(format!("{label} 不得为空")));
+    }
+    let bytes = value.as_bytes();
+    if value.starts_with('/') || value.starts_with('\\') {
+        return Err(AppError::Data(format!("{label} 不得为绝对路径: {value}")));
+    }
+    if value.contains('\\') {
+        return Err(AppError::Data(format!("{label} 不得含反斜杠: {value}")));
+    }
+    if value.chars().any(char::is_control) {
+        return Err(AppError::Data(format!("{label} 含控制字符: {value}")));
+    }
+    if bytes.len() >= 2 && bytes[0].is_ascii_alphabetic() && bytes[1] == b':' {
+        return Err(AppError::Data(format!("{label} 不得含盘符: {value}")));
+    }
+    for segment in value.split('/') {
+        if segment.is_empty() || segment == "." || segment == ".." {
+            return Err(AppError::Data(format!("{label} 路径段非法（{segment:?}）: {value}")));
+        }
+    }
+    Ok(())
+}
+
+/// 章文件与前置页文件名须为纯文件名（不得含目录分隔符），防止借 `../` 写出目标目录。
+fn safe_bare_filename(value: &str, label: &str) -> Result<(), AppError> {
+    safe_registry_path(value, label)?;
+    if value.contains('/') {
+        return Err(AppError::Data(format!("{label} 须为纯文件名（不得含 /）: {value}")));
+    }
+    Ok(())
+}
 
 const FB2_NS: &str = "http://www.gribuser.ru/xml/fictionbook/2.0";
 const REGISTRY_PATH: &str = "baseline/ru-sources.json";
@@ -122,7 +156,7 @@ fn optional_str(obj: &serde_json::Map<String, Value>, key: &str) -> String {
 }
 
 fn load_registry(path: &Path, root: &Path) -> Result<Registry, AppError> {
-    let text = fs::read_to_string(path).map_err(|e| AppError::Missing(format!("无法读取 {}: {e}", rel(root, path))))?;
+    let text = read_text(path, &rel(root, path))?;
     let doc: Value =
         serde_json::from_str(&text).map_err(|e| AppError::Data(format!("{} 不是有效 JSON: {e}", rel(root, path))))?;
     let obj = doc
@@ -155,15 +189,21 @@ fn load_registry(path: &Path, root: &Path) -> Result<Registry, AppError> {
                 .as_object()
                 .ok_or_else(|| AppError::Data("chapters[] 须为对象".to_string()))?;
             let _ = required_str(c, "title_en", "chapters[]")?;
+            let file = required_str(c, "file", "chapters[]")?;
+            safe_bare_filename(&file, "chapters[].file")?;
             chapters.push(ChapterSpec {
                 chapter: c.get("chapter").and_then(Value::as_u64).unwrap_or(0) as u32,
-                file: required_str(c, "file", "chapters[]")?,
+                file,
             });
         }
+        let source = required_str(b, "source", &format!("books[book={book}]"))?;
+        let foreword_file = required_str(b, "foreword_file", &format!("books[book={book}]"))?;
+        safe_registry_path(&source, "books[].source")?;
+        safe_bare_filename(&foreword_file, "books[].foreword_file")?;
         books.push(BookSpec {
             book,
             volume,
-            source: required_str(b, "source", &format!("books[book={book}]"))?,
+            source,
             sha256: required_str(b, "sha256", &format!("books[book={book}]"))?,
             bytes,
             author: required_str(b, "author", &format!("books[book={book}]"))?,
@@ -173,18 +213,34 @@ fn load_registry(path: &Path, root: &Path) -> Result<Registry, AppError> {
             place: required_str(b, "place", &format!("books[book={book}]"))?,
             year: required_str(b, "year", &format!("books[book={book}]"))?,
             isbn: optional_str(b, "isbn"),
-            foreword_file: required_str(b, "foreword_file", &format!("books[book={book}]"))?,
+            foreword_file,
             foreword_label: required_str(b, "foreword_label", &format!("books[book={book}]"))?,
             chapters,
         });
     }
+    let output_dir = required_str(obj, "output_dir", "ru-sources.json")?;
+    let volume_dir = required_str(obj, "volume_dir", "ru-sources.json")?;
+    let front_matter_file = required_str(obj, "front_matter_file", "ru-sources.json")?;
+    let summary_file = required_str(obj, "summary_file", "ru-sources.json")?;
+    let manifest_file = required_str(obj, "manifest_file", "ru-sources.json")?;
+    safe_registry_path(&output_dir, "output_dir")?;
+    safe_registry_path(&volume_dir, "volume_dir")?;
+    safe_bare_filename(&front_matter_file, "front_matter_file")?;
+    safe_registry_path(&summary_file, "summary_file")?;
+    safe_registry_path(&manifest_file, "manifest_file")?;
+    let volume_prefix = format!("{output_dir}/");
+    if !volume_dir.starts_with(&volume_prefix) || !summary_file.starts_with(&volume_prefix) {
+        return Err(AppError::Data(
+            "volume_dir 与 summary_file 必须位于 output_dir 之下".to_string(),
+        ));
+    }
     Ok(Registry {
         generated_at: required_str(obj, "generated_at", "ru-sources.json")?,
-        output_dir: required_str(obj, "output_dir", "ru-sources.json")?,
-        volume_dir: required_str(obj, "volume_dir", "ru-sources.json")?,
-        front_matter_file: required_str(obj, "front_matter_file", "ru-sources.json")?,
-        summary_file: required_str(obj, "summary_file", "ru-sources.json")?,
-        manifest_file: required_str(obj, "manifest_file", "ru-sources.json")?,
+        output_dir,
+        volume_dir,
+        front_matter_file,
+        summary_file,
+        manifest_file,
         books,
     })
 }
@@ -679,7 +735,9 @@ fn render_book(spec: &BookSpec, text: &str, volume_dir: &str) -> Result<BookRend
     // 逐章渲染。
     let mut by_number: BTreeMap<u32, &ChapterFound<'_>> = BTreeMap::new();
     for ch in &found.chapters {
-        by_number.insert(ch.number, ch);
+        if by_number.insert(ch.number, ch).is_some() {
+            errors.push(format!("第 {} 章在 FB2 中重复出现（章节号须唯一）", ch.number));
+        }
     }
     for spec_ch in &spec.chapters {
         let ch = by_number
@@ -705,7 +763,7 @@ fn render_book(spec: &BookSpec, text: &str, volume_dir: &str) -> Result<BookRend
                 spec_ch.chapter
             ));
         }
-        append_notes(&mut parts, &mut blocks, &ctx.refs, &notes);
+        append_notes(&mut parts, &mut blocks, &ctx.refs, &notes, &mut errors);
         let content = join_parts(&parts) + "\n";
         rendered_files.push(RenderedFile {
             path: format!("{volume_dir}/{}", spec_ch.file),
@@ -740,7 +798,7 @@ fn render_book(spec: &BookSpec, text: &str, volume_dir: &str) -> Result<BookRend
             spec.book
         ));
     }
-    append_notes(&mut parts, &mut blocks, &ctx.refs, &notes);
+    append_notes(&mut parts, &mut blocks, &ctx.refs, &notes, &mut errors);
     let fw_content = join_parts(&parts) + "\n";
     rendered_files.push(RenderedFile {
         path: format!("{volume_dir}/{}", spec.foreword_file),
@@ -774,14 +832,35 @@ fn append_notes(
     blocks: &mut Vec<Block>,
     refs: &[String],
     notes: &BTreeMap<String, Vec<Node<'_, '_>>>,
+    errors: &mut Vec<String>,
 ) {
     if refs.is_empty() {
         return;
     }
     let mut defs = Vec::new();
+    let mut visited: BTreeSet<String> = BTreeSet::new();
+    collect_note_defs(refs, notes, errors, &mut visited, &mut defs, blocks);
+    if !defs.is_empty() {
+        parts.push(defs.join("\n\n"));
+    }
+}
+
+fn collect_note_defs(
+    refs: &[String],
+    notes: &BTreeMap<String, Vec<Node<'_, '_>>>,
+    errors: &mut Vec<String>,
+    visited: &mut BTreeSet<String>,
+    defs: &mut Vec<String>,
+    blocks: &mut Vec<Block>,
+) {
     for id in refs {
+        if !visited.insert(id.clone()) {
+            continue;
+        }
         let Some(paras) = notes.get(id) else {
-            parts.push(format!("[^ERRATA_MISSING_NOTE_{id}]:"));
+            errors.push(format!(
+                "正文引用的脚注 {id} 在 <notes> 中无定义（契约 ru-fb2.md §3 要求渲染失败）"
+            ));
             continue;
         };
         let mut ctx = InlineCtx { refs: Vec::new() };
@@ -798,6 +877,7 @@ fn append_notes(
             });
         }
         if rendered.is_empty() {
+            errors.push(format!("脚注 {id} 的 <notes> 条目无正文段落"));
             continue;
         }
         let mut def = format!("[^{id}]: {}", rendered[0].0);
@@ -806,9 +886,10 @@ fn append_notes(
             def.push_str(md);
         }
         defs.push(def);
-    }
-    if !defs.is_empty() {
-        parts.push(defs.join("\n\n"));
+        let nested = std::mem::take(&mut ctx.refs);
+        if !nested.is_empty() {
+            collect_note_defs(&nested, notes, errors, visited, defs, blocks);
+        }
     }
 }
 
@@ -833,16 +914,21 @@ fn md_table(headers: &[&str], rows: &[Vec<String>]) -> String {
             })
             .sum()
     }
+    fn cell(text: &str) -> String {
+        text.replace('|', "\\|").replace(['\n', '\r'], " ")
+    }
+    let escaped_headers: Vec<String> = headers.iter().map(|h| cell(h)).collect();
     let mut out = String::new();
     out.push_str("| ");
-    out.push_str(&headers.join(" | "));
+    out.push_str(&escaped_headers.join(" | "));
     out.push_str(" |\n| ");
-    let delimiters: Vec<String> = headers.iter().map(|h| "-".repeat(width(h).max(2))).collect();
+    let delimiters: Vec<String> = escaped_headers.iter().map(|h| "-".repeat(width(h).max(2))).collect();
     out.push_str(&delimiters.join(" | "));
     out.push_str(" |\n");
     for row in rows {
         out.push_str("| ");
-        out.push_str(&row.join(" | "));
+        let cells: Vec<String> = row.iter().map(|c| cell(c)).collect();
+        out.push_str(&cells.join(" | "));
         out.push_str(" |\n");
     }
     out
@@ -964,11 +1050,20 @@ fn build_manifest(books: &[BookRendered]) -> String {
             }
         }
     }
-    let mut lines: Vec<String> = records
-        .iter()
-        .map(|v| serde_json::to_string(v).unwrap_or_else(|_| "{}".to_string()))
+    let mut sortable: Vec<(u32, u32, u64, Value)> = records
+        .into_iter()
+        .map(|value| {
+            let book = value.get("book").and_then(Value::as_u64).unwrap_or(0) as u32;
+            let chapter = value.get("chapter").and_then(Value::as_u64).unwrap_or(0) as u32;
+            let ordinal = value.get("ordinal").and_then(Value::as_u64).unwrap_or(0);
+            (book, chapter, ordinal, value)
+        })
         .collect();
-    lines.sort();
+    sortable.sort_by_key(|(book, chapter, ordinal, _)| (*book, *chapter, *ordinal));
+    let lines: Vec<String> = sortable
+        .into_iter()
+        .map(|(_, _, _, value)| serde_json::to_string(&value).unwrap_or_else(|_| "{}".to_string()))
+        .collect();
     lines.join("\n") + "\n"
 }
 
@@ -996,13 +1091,25 @@ fn render_all(reg: &Registry, root: &Path) -> Result<(Vec<(String, String)>, Str
         let text = String::from_utf8(bytes).map_err(|e| AppError::Data(format!("{} 非 UTF-8: {e}", spec.source)))?;
         let rendered = render_book(spec, &text, &reg.volume_dir).map_err(AppError::Data)?;
         for file in &rendered.files {
-            files.insert(file.path.clone(), file.content.clone());
+            if files.insert(file.path.clone(), file.content.clone()).is_some() {
+                return Err(AppError::Data(format!(
+                    "生成文件路径重复（会静默覆盖前一份）：{}",
+                    file.path
+                )));
+            }
         }
         rendered_books.push(rendered);
     }
-    let front = render_front_matter(reg);
-    files.insert(format!("{}/{}", reg.volume_dir, reg.front_matter_file), front);
-    files.insert(reg.summary_file.clone(), render_summary(reg, &rendered_books));
+    let front_path = format!("{}/{}", reg.volume_dir, reg.front_matter_file);
+    if files.insert(front_path.clone(), render_front_matter(reg)).is_some() {
+        return Err(AppError::Data(format!("生成文件路径重复：{front_path}")));
+    }
+    if files
+        .insert(reg.summary_file.clone(), render_summary(reg, &rendered_books))
+        .is_some()
+    {
+        return Err(AppError::Data(format!("生成文件路径重复：{}", reg.summary_file)));
+    }
     let manifest = build_manifest(&rendered_books);
     Ok((files.into_iter().collect(), manifest))
 }
@@ -1015,7 +1122,7 @@ fn check_single(file: &Path, root: &Path) -> Result<Outcome, AppError> {
         "content_paragraphs": 0,
         "notes": 0,
     }));
-    let text = fs::read_to_string(file).map_err(|e| AppError::Missing(format!("无法读取 {}: {e}", rel(root, file))))?;
+    let text = read_text(file, &rel(root, file))?;
     let doc = Document::parse(&text).map_err(|e| AppError::Data(format!("FB2 解析失败: {e}")))?;
     let root_el = doc.root_element();
     if node_tag(root_el) != "FictionBook" || root_el.tag_name().namespace() != Some(FB2_NS) {
@@ -1078,52 +1185,17 @@ fn render_cmd(reg_path: &Path, check: bool, root: &Path) -> Result<Outcome, AppE
             fs::create_dir_all(parent)
                 .map_err(|e| AppError::Data(format!("创建目录失败 {}: {e}", rel(root, parent))))?;
         }
-        fs::write(&path, content).map_err(|e| AppError::Data(format!("写 {} 失败: {e}", rel_path)))?;
+        crate::util::write_atomic(&path, content.as_bytes())
+            .map_err(|e| AppError::Data(format!("写 {} 失败: {e}", rel_path)))?;
     }
     let manifest_path = root.join(&reg.manifest_file);
     if let Some(parent) = manifest_path.parent() {
         fs::create_dir_all(parent).map_err(|e| AppError::Data(format!("创建目录失败 {}: {e}", rel(root, parent))))?;
     }
-    write_atomic(&manifest_path, manifest.as_bytes())
+    crate::util::write_atomic(&manifest_path, manifest.as_bytes())
         .map_err(|e| AppError::Data(format!("写 {} 失败: {e}", reg.manifest_file)))?;
     outcome.data["written"] = json!(true);
     Ok(outcome)
-}
-
-fn write_atomic(out: &Path, bytes: &[u8]) -> std::io::Result<()> {
-    let file_name = out.file_name().and_then(|n| n.to_str()).unwrap_or("fb2-out");
-    let stamp = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map_or(0, |d| d.as_nanos());
-    let tmp = out.with_file_name(format!(".{file_name}.tmp-{}-{stamp}", std::process::id()));
-    let mut file = fs::OpenOptions::new().write(true).create_new(true).open(&tmp)?;
-    let mut fail: Option<std::io::Error> = None;
-    if let Err(err) = file.write_all(bytes) {
-        fail = Some(err);
-    }
-    if fail.is_none()
-        && let Err(err) = file.sync_all()
-    {
-        fail = Some(err);
-    }
-    drop(file);
-    if fail.is_none() {
-        match fs::read(&tmp) {
-            Ok(back) if back == bytes => {}
-            Ok(_) => fail = Some(std::io::Error::other("写入自校验失败：临时文件内容不符")),
-            Err(err) => fail = Some(err),
-        }
-    }
-    if fail.is_none()
-        && let Err(err) = fs::rename(&tmp, out)
-    {
-        fail = Some(err);
-    }
-    if let Some(err) = fail {
-        let _ = fs::remove_file(&tmp);
-        return Err(err);
-    }
-    Ok(())
 }
 
 /// 按子命令分派。
