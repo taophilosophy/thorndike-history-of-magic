@@ -14,7 +14,7 @@ use regex::Regex;
 use serde_json::{Value, json};
 
 use crate::outcome::{AppError, Outcome};
-use crate::util::{collect_files, json_str, json_u64, page_label_kind, rel};
+use crate::util::{collect_files, json_str, json_u64, page_label_kind, read_text, rel};
 
 static MARKER_RE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"<!--\s*(p|scan)\.([A-Za-z0-9-]+)\s*-->").expect("valid marker regex"));
@@ -82,11 +82,18 @@ struct SourceRegistry {
     hashes: BTreeMap<u64, String>,
 }
 
+fn is_safe_segment(value: &str) -> bool {
+    !value.is_empty()
+        && value != "."
+        && value != ".."
+        && !value.contains(['/', '\\'])
+        && !value.chars().any(char::is_control)
+}
+
 /// 从 `sources.json` 读取卷号→目录名、卷号→PDF 哈希映射。
 fn load_source_registry(root: &Path) -> Result<SourceRegistry, AppError> {
     let path = root.join("baseline/sources.json");
-    let text =
-        std::fs::read_to_string(&path).map_err(|e| AppError::Missing(format!("无法读取 {}: {e}", rel(root, &path))))?;
+    let text = read_text(&path, &rel(root, &path))?;
     let doc: Value =
         serde_json::from_str(&text).map_err(|e| AppError::Data(format!("baseline/sources.json 不是有效 JSON: {e}")))?;
     let Some(volumes) = doc.get("volumes").and_then(Value::as_array) else {
@@ -96,7 +103,7 @@ fn load_source_registry(root: &Path) -> Result<SourceRegistry, AppError> {
     for vol in volumes {
         let number = json_u64(vol, "volume");
         let folder = json_str(vol, "folder");
-        if number != 0 && !folder.is_empty() {
+        if number != 0 && is_safe_segment(&folder) {
             registry.folders.insert(number, folder);
         }
         let sha = vol.get("witness").map(|w| json_str(w, "sha256")).unwrap_or_default();
@@ -113,7 +120,7 @@ fn page_ledger_present(root: &Path, volume: u64, folder: Option<&str>) -> bool {
     if base.join(format!("vol{volume}")).join("pages.jsonl").is_file() {
         return true;
     }
-    folder.is_some_and(|name| base.join(name).join("pages.jsonl").is_file())
+    folder.is_some_and(|name| is_safe_segment(name) && base.join(name).join("pages.jsonl").is_file())
 }
 
 fn folder_to_volume(rel_en: &str, folders: &BTreeMap<u64, String>) -> Option<u64> {
@@ -145,13 +152,12 @@ fn parse_page_ledgers(
     ledgers.sort();
     let mut scan_map: BTreeMap<(u64, u64), String> = BTreeMap::new();
     let mut by_volume: BTreeMap<u64, BTreeSet<String>> = BTreeMap::new();
+    let mut seen_scan: BTreeSet<(u64, u64)> = BTreeSet::new();
+    let mut seen_printed: BTreeSet<(u64, String)> = BTreeSet::new();
     let mut total = 0usize;
     for ledger in &ledgers {
         let rel_ledger = rel(root, ledger);
-        let text =
-            std::fs::read_to_string(ledger).map_err(|e| AppError::Missing(format!("无法读取 {rel_ledger}: {e}")))?;
-        let mut seen_scan = BTreeSet::new();
-        let mut seen_printed = BTreeSet::new();
+        let text = read_text(ledger, &rel_ledger)?;
         for (idx, line) in text.lines().enumerate() {
             if line.trim().is_empty() {
                 continue;
@@ -276,13 +282,14 @@ fn parse_layout_entry(value: &Value) -> Result<LayoutPage, String> {
     } else if value.get("margin_notes").is_some() {
         return Err("margin_notes 必须为数组".to_string());
     }
-    let footnote_columns = value
+    let footnote_columns_raw = value
         .get("footnote_columns")
         .and_then(Value::as_u64)
-        .ok_or_else(|| "缺少 footnote_columns".to_string())? as u8;
-    if footnote_columns > 2 {
-        return Err(format!("footnote_columns 非法: {footnote_columns}"));
+        .ok_or_else(|| "缺少 footnote_columns".to_string())?;
+    if footnote_columns_raw > 2 {
+        return Err(format!("footnote_columns 非法: {footnote_columns_raw}"));
     }
+    let footnote_columns = footnote_columns_raw as u8;
     let mut footnotes = Vec::new();
     if let Some(arr) = value.get("footnotes").and_then(Value::as_array) {
         for item in arr {
@@ -381,8 +388,7 @@ fn parse_layout_ledgers(
     let mut covered: BTreeSet<(u64, u64)> = BTreeSet::new();
     for file in &files {
         let rel_layout = rel(root, file);
-        let text =
-            std::fs::read_to_string(file).map_err(|e| AppError::Missing(format!("无法读取 {rel_layout}: {e}")))?;
+        let text = read_text(file, &rel_layout)?;
         let pages_path = file.with_file_name("pages.jsonl");
         if !pages_path.exists() {
             outcome.err(
@@ -451,14 +457,12 @@ fn parse_layout_ledgers(
             pages.insert(key, page);
         }
     }
-    if !files.is_empty() {
-        for key in scan_map.keys() {
-            if !covered.contains(key) {
-                outcome.err(
-                    "E_LAYOUT_MISSING",
-                    format!("pages.jsonl 页 volume={} scan_page={} 缺少版式台账", key.0, key.1),
-                );
-            }
+    for key in scan_map.keys() {
+        if !covered.contains(key) {
+            outcome.err(
+                "E_LAYOUT_MISSING",
+                format!("pages.jsonl 页 volume={} scan_page={} 缺少版式台账", key.0, key.1),
+            );
         }
     }
     Ok(pages)
@@ -607,14 +611,14 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
     let mut markers_by_volume: BTreeMap<u64, BTreeSet<String>> = BTreeMap::new();
     let mut page_slices: BTreeMap<(u64, String), String> = BTreeMap::new();
 
+    if en_files.is_empty() {
+        return Err(AppError::Missing("en/ 下无 Markdown 文件".to_string()));
+    }
     for file in &en_files {
         let rel_file = rel(root, file);
         let volume = folder_to_volume(&rel_file, &registry.folders);
-        let Ok(text) = std::fs::read_to_string(file) else {
-            outcome.err("E_TR_READ", format!("读取失败: {rel_file}"));
-            continue;
-        };
-        let body_end = text.find("\n[^fn").unwrap_or(text.len());
+        let text = read_text(file, &rel_file)?;
+        let body_end = FN_DEF_RE.find(&text).map_or(text.len(), |m| m.start());
         let body = &text[..body_end];
         let marker_matches: Vec<_> = MARKER_RE.captures_iter(body).collect();
         let mut labels = Vec::new();
@@ -1042,6 +1046,77 @@ mod tests {
         let outcome = check(&root).unwrap();
         assert!(outcome.is_ok(), "{:?}", outcome.errors);
         assert_eq!(outcome.data["ledger_entries"], 2);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn footnote_columns_overflow_wrap_is_rejected() {
+        let root = temp_root("colwrap");
+        write_fixture(&root);
+        let text = fs::read_to_string(root.join("baseline/transcription/vol1/layout.jsonl")).unwrap();
+        fs::write(
+            root.join("baseline/transcription/vol1/layout.jsonl"),
+            text.replace("\"footnote_columns\":1", "\"footnote_columns\":257"),
+        )
+        .unwrap();
+        let outcome = check(&root).unwrap();
+        assert!(outcome.errors.iter().any(|f| f.code == "E_LAYOUT_FIELD"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn missing_layout_file_entirely_is_flagged_per_page() {
+        let root = temp_root("nolayout");
+        write_fixture(&root);
+        fs::remove_file(root.join("baseline/transcription/vol1/layout.jsonl")).unwrap();
+        let outcome = check(&root).unwrap();
+        assert_eq!(
+            outcome.errors.iter().filter(|f| f.code == "E_LAYOUT_MISSING").count(),
+            2
+        );
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn cross_directory_duplicate_scan_and_printed_are_caught() {
+        let root = temp_root("crossdup");
+        write_fixture(&root);
+        let dup_dir = root.join("baseline/transcription/vol1-alias");
+        fs::create_dir_all(&dup_dir).unwrap();
+        let one = r#"{"volume":1,"scan_page":1,"printed_page":"1","status":"ok","source_sha256":"abc"}"#;
+        fs::write(dup_dir.join("pages.jsonl"), format!("{one}\n")).unwrap();
+        let outcome = check(&root).unwrap();
+        let codes: Vec<_> = outcome.errors.iter().map(|f| f.code.as_str()).collect();
+        assert!(codes.contains(&"E_TR_LEDGER_DUP_SCAN"), "{codes:?}");
+        assert!(codes.contains(&"E_TR_LEDGER_DUP_PRINTED"), "{codes:?}");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn line_start_footnote_reference_without_colon_does_not_cut_body() {
+        let root = temp_root("lstartref");
+        write_fixture(&root);
+        // 行首 [^fn1-1] 是引用而非定义（定义须带冒号）；旧实现按 "\n[^fn" 定位会在此处
+        // 提前截断正文，导致后续 p.2 页锚点与脚注引用全部漏检。
+        let en = "# C\n\n<!-- p.1 -->\n\n**Aim of this book.** This book aims\n\n[^fn1-1] 行首引用不是定义\n\n<!-- p.2 -->\n\n**Period covered.** At first[^fn2-1]\n\n[^fn1-1]: one\n\n[^fn2-1]: two\n";
+        fs::write(root.join("en/Volume_I/01.md"), en).unwrap();
+        let outcome = check(&root).unwrap();
+        assert_eq!(outcome.data["markers"], 2);
+        assert!(outcome.is_ok(), "{:?}", outcome.errors);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn non_utf8_ledger_and_empty_en_are_input_errors() {
+        let root = temp_root("utf8ledger");
+        write_fixture(&root);
+        fs::write(root.join("baseline/transcription/vol1/pages.jsonl"), [0xff, 0xfe]).unwrap();
+        assert_eq!(check(&root).unwrap_err().exit_code(), 3);
+
+        let root = temp_root("emptyen");
+        write_fixture(&root);
+        fs::remove_file(root.join("en/Volume_I/01.md")).unwrap();
+        assert_eq!(check(&root).unwrap_err().exit_code(), 2);
         let _ = fs::remove_dir_all(&root);
     }
 }

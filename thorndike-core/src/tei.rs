@@ -8,9 +8,8 @@
 //!
 //! 工具只读校勘记录、只做机械投影，不承担辨字（001 R-02／R-03）。
 
-use std::collections::{BTreeSet, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 use std::fs;
-use std::io::Write;
 use std::path::PathBuf;
 
 use clap::Subcommand;
@@ -123,6 +122,12 @@ fn check_file(path: &std::path::Path, root: &std::path::Path) -> Result<Outcome,
 }
 
 fn project_file(source: &std::path::Path, out: &std::path::Path, root: &std::path::Path) -> Result<Outcome, AppError> {
+    if crate::util::same_file(source, out) {
+        return Err(AppError::Data(format!(
+            "输出路径不得覆盖输入 TEI 正本: {}",
+            rel(root, out)
+        )));
+    }
     let text = read_source(source, root)?;
     let mut analysis = analyze(&text)?;
     insert_data(&mut analysis.outcome, "file", json!(rel(root, source)));
@@ -141,50 +146,11 @@ fn project_file(source: &std::path::Path, out: &std::path::Path, root: &std::pat
         fs::create_dir_all(parent)
             .map_err(|err| AppError::Data(format!("创建输出目录失败 {}: {err}", rel(root, parent))))?;
     }
-    write_atomic(out, content.as_bytes())
+    crate::util::write_atomic(out, content.as_bytes())
         .map_err(|err| AppError::Data(format!("写 {} 失败: {err}", rel(root, out))))?;
     insert_data(&mut analysis.outcome, "written", json!(true));
     insert_data(&mut analysis.outcome, "bytes", json!(content.len()));
     Ok(analysis.outcome)
-}
-
-/// 原子写：同目录唯一临时文件 `create_new` → 写入并 fsync → 读回比对 → rename 替换。
-fn write_atomic(out: &std::path::Path, bytes: &[u8]) -> std::io::Result<()> {
-    let file_name = out.file_name().and_then(|n| n.to_str()).unwrap_or("tei-out");
-    let stamp = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map_or(0, |d| d.as_nanos());
-    let tmp = out.with_file_name(format!(".{file_name}.tmp-{}-{stamp}", std::process::id()));
-    let mut file = fs::OpenOptions::new().write(true).create_new(true).open(&tmp)?;
-    let mut fail: Option<std::io::Error> = None;
-    if let Err(err) = file.write_all(bytes) {
-        fail = Some(err);
-    }
-    if fail.is_none()
-        && let Err(err) = file.sync_all()
-    {
-        fail = Some(err);
-    }
-    drop(file);
-    if fail.is_none() {
-        match fs::read(&tmp) {
-            Ok(back) if back == bytes => {}
-            Ok(_) => {
-                fail = Some(std::io::Error::other("写入自校验失败：临时文件内容不符"));
-            }
-            Err(err) => fail = Some(err),
-        }
-    }
-    if fail.is_none()
-        && let Err(err) = fs::rename(&tmp, out)
-    {
-        fail = Some(err);
-    }
-    if let Some(err) = fail {
-        let _ = fs::remove_file(&tmp);
-        return Err(err);
-    }
-    Ok(())
 }
 
 fn insert_data(outcome: &mut Outcome, key: &str, value: Value) {
@@ -193,10 +159,24 @@ fn insert_data(outcome: &mut Outcome, key: &str, value: Value) {
     }
 }
 
+fn is_tei_element(node: Node<'_, '_>, name: &str) -> bool {
+    node.is_element() && node.tag_name().name() == name && node.tag_name().namespace() == Some(TEI_NS)
+}
+
+fn is_valid_ncname(id: &str) -> bool {
+    let mut chars = id.chars();
+    let Some(first) = chars.next() else {
+        return false;
+    };
+    (first.is_ascii_alphabetic() || first == '_')
+        && chars.all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '_' | '.' | '-'))
+}
+
 fn analyze(text: &str) -> Result<Analysis, AppError> {
     let doc = Document::parse(text).map_err(|err| AppError::Data(format!("TEI XML 解析失败: {err}")))?;
     let mut outcome = Outcome::new(json!({}));
     let root = doc.root_element();
+    let sibling_pos = sibling_index_map(root);
     if root.tag_name().name() != "TEI" {
         outcome.err(
             "E_TEI_ROOT",
@@ -206,18 +186,28 @@ fn analyze(text: &str) -> Result<Analysis, AppError> {
     if root.tag_name().namespace() != Some(TEI_NS) {
         outcome.err("E_TEI_NS", format!("TEI 根命名空间应为 {TEI_NS}"));
     }
-    match doc
-        .descendants()
-        .find(|node| node.is_element() && node.tag_name().name() == "variantEncoding")
-    {
-        None => outcome.err("E_TEI_ENCODING", "缺少 <encodingDesc><variantEncoding>"),
+    match doc.descendants().find(|node| is_tei_element(*node, "variantEncoding")) {
+        None => outcome.err("E_TEI_ENCODING", "缺少 TEI 命名空间的 <encodingDesc><variantEncoding>"),
         Some(node) => {
-            if node.attribute("method") != Some("parallel-segmentation") {
+            let encoding_desc = node.parent_element().filter(|p| is_tei_element(*p, "encodingDesc"));
+            let tei_header = encoding_desc
+                .and_then(|p| p.parent_element())
+                .filter(|gp| is_tei_element(*gp, "teiHeader"));
+            if encoding_desc.is_none() || tei_header.is_none() {
+                outcome.err(
+                    "E_TEI_ENCODING",
+                    "variantEncoding 必须直接位于 <teiHeader><encodingDesc> 内",
+                );
+            }
+            if node.attribute("method") != Some("parallel-segmentation")
+                || node.attribute("location") != Some("internal")
+            {
                 outcome.err(
                     "E_TEI_ENCODING",
                     format!(
-                        "variantEncoding/@method 应为 parallel-segmentation，实际 {:?}",
-                        node.attribute("method")
+                        "variantEncoding 须为 method=\"parallel-segmentation\" location=\"internal\"，实际 method={:?} location={:?}",
+                        node.attribute("method"),
+                        node.attribute("location")
                     ),
                 );
             }
@@ -226,12 +216,24 @@ fn analyze(text: &str) -> Result<Analysis, AppError> {
 
     let mut witnesses: Vec<String> = Vec::new();
     let mut seen_witnesses: HashSet<String> = HashSet::new();
-    for witness in doc
-        .descendants()
-        .filter(|node| node.is_element() && node.tag_name().name() == "witness")
-    {
-        match xml_id(witness) {
-            None => outcome.err("E_TEI_WITNESS_ID", format!("{}: <witness> 缺 xml:id", xpath(witness))),
+    for witness in doc.descendants().filter(|node| is_tei_element(*node, "witness")) {
+        if !witness.parent_element().is_some_and(|p| is_tei_element(p, "listWit")) {
+            outcome.err(
+                "E_TEI_WITNESS",
+                format!(
+                    "{}: <witness> 必须直接位于 <listWit> 下",
+                    xpath_indexed(witness, &sibling_pos)
+                ),
+            );
+        }
+        match xml_id(witness).filter(|id| is_valid_ncname(id)) {
+            None => outcome.err(
+                "E_TEI_WITNESS_ID",
+                format!(
+                    "{}: <witness> 缺合法 NCName xml:id",
+                    xpath_indexed(witness, &sibling_pos)
+                ),
+            ),
             Some(id) => {
                 if seen_witnesses.insert(id.clone()) {
                     witnesses.push(id);
@@ -246,10 +248,7 @@ fn analyze(text: &str) -> Result<Analysis, AppError> {
     }
     let witness_set: HashSet<&str> = witnesses.iter().map(String::as_str).collect();
 
-    let app_nodes: Vec<Node<'_, '_>> = doc
-        .descendants()
-        .filter(|node| node.is_element() && node.tag_name().name() == "app")
-        .collect();
+    let app_nodes: Vec<Node<'_, '_>> = doc.descendants().filter(|node| is_tei_element(*node, "app")).collect();
     if app_nodes.is_empty() {
         outcome.err("E_TEI_APP_NONE", "未找到 <app> 异文条目");
     }
@@ -267,6 +266,8 @@ fn analyze(text: &str) -> Result<Analysis, AppError> {
             &mut seen_variants,
             &mut para_ids,
             &mut used_witnesses,
+            &seen_witnesses,
+            &sibling_pos,
         );
     }
     for witness in &witnesses {
@@ -307,17 +308,25 @@ fn process_app(
     seen_variants: &mut HashSet<String>,
     para_ids: &mut BTreeSet<String>,
     used_witnesses: &mut HashSet<String>,
+    seen_witness_ids: &HashSet<String>,
+    sibling_pos: &HashMap<roxmltree::NodeId, usize>,
 ) {
-    let xp = xpath(app);
-    let variant_id = match xml_id(app) {
+    let xp = xpath_indexed(app, sibling_pos);
+    let variant_id = match xml_id(app).filter(|id| is_valid_ncname(id)) {
         Some(id) => {
             if !seen_variants.insert(id.clone()) {
                 outcome.err("E_TEI_VARIANT_DUP", format!("variant_id 重复: {id}"));
             }
+            if seen_witness_ids.contains(&id) {
+                outcome.err("E_TEI_VARIANT_DUP", format!("app 与 witness 共用同一 xml:id: {id}"));
+            }
             id
         }
         None => {
-            outcome.err("E_TEI_VARIANT_ID", format!("{xp}: <app> 缺 xml:id（variant_id）"));
+            outcome.err(
+                "E_TEI_VARIANT_ID",
+                format!("{xp}: <app> 缺合法 NCName xml:id（variant_id）"),
+            );
             String::new()
         }
     };
@@ -363,13 +372,12 @@ fn process_app(
         }
     }
 
-    let raw_kind = app
+    let kind_raw = app
         .attribute("type")
         .or_else(|| app.attribute("ana"))
         .unwrap_or("")
-        .trim()
-        .trim_start_matches('#')
-        .to_string();
+        .trim();
+    let raw_kind = kind_raw.strip_prefix('#').unwrap_or(kind_raw).to_string();
     if raw_kind.is_empty() {
         outcome.err("E_TEI_KIND", format!("{variant_id}: 缺 type/ana（kind）"));
     } else if !KINDS.contains(&raw_kind.as_str()) {
@@ -397,13 +405,16 @@ fn process_app(
     let mut lems: Vec<Node<'_, '_>> = Vec::new();
     let mut rdgs: Vec<Node<'_, '_>> = Vec::new();
     for child in app.children().filter(Node::is_element) {
+        if child.tag_name().namespace() != Some(TEI_NS) {
+            continue;
+        }
         match child.tag_name().name() {
             "lem" => lems.push(child),
             "rdg" => rdgs.push(child),
             "rdgGrp" => {
                 let mut found = false;
                 for inner in child.children().filter(Node::is_element) {
-                    if inner.tag_name().name() == "rdg" {
+                    if is_tei_element(inner, "rdg") {
                         rdgs.push(inner);
                         found = true;
                     }
@@ -465,16 +476,38 @@ fn process_app(
             reading_wits.push(id.to_string());
             used_witnesses.insert(id.to_string());
         }
-        let gap = node
-            .descendants()
-            .any(|desc| desc.is_element() && desc.tag_name().name() == "gap");
+        let gap = node.descendants().any(|desc| is_tei_element(desc, "gap"));
         let text: String = node
             .descendants()
             .filter(|desc| desc.is_text())
+            .filter(|desc| {
+                let mut anc = desc.parent();
+                while let Some(a) = anc {
+                    if a == node {
+                        return true;
+                    }
+                    if is_tei_element(a, "app") {
+                        return false;
+                    }
+                    anc = a.parent();
+                }
+                false
+            })
             .filter_map(|desc| desc.text())
             .collect::<String>()
             .trim()
             .to_string();
+        if gap {
+            if role == "lem" {
+                outcome.err("E_TEI_LEM", format!("{variant_id}: <lem> 不得包含 <gap> 结构缺段"));
+            }
+            if !text.is_empty() {
+                outcome.err(
+                    "E_TEI_RDG",
+                    format!("{variant_id}: 含 <gap> 的读数文本须为空（契约 §2.5）"),
+                );
+            }
+        }
         if role == "lem" {
             chosen_reading.clone_from(&text);
         }
@@ -546,11 +579,25 @@ fn project_lines(records: &mut [AppRecord]) -> Vec<String> {
 
 fn xml_id(node: Node<'_, '_>) -> Option<String> {
     node.attribute((XML_NS, "id"))
-        .map(|value| value.trim().to_string())
+        .map(str::to_string)
         .filter(|value| !value.is_empty())
 }
 
-fn xpath(node: Node<'_, '_>) -> String {
+/// 一次遍历预计算全树每个元素在同名兄弟中的 1 起序号（O(N) 总复杂度，替代逐节点重复扫描兄弟的 O(N²)）。
+fn sibling_index_map(root: Node<'_, '_>) -> HashMap<roxmltree::NodeId, usize> {
+    let mut map = HashMap::new();
+    for parent in root.descendants().filter(|n| n.is_element()) {
+        let mut counts: HashMap<&str, usize> = HashMap::new();
+        for child in parent.children().filter(|n| n.is_element()) {
+            let entry = counts.entry(child.tag_name().name()).or_insert(0);
+            *entry += 1;
+            map.insert(child.id(), *entry);
+        }
+    }
+    map
+}
+
+fn xpath_indexed(node: Node<'_, '_>, sibling_pos: &HashMap<roxmltree::NodeId, usize>) -> String {
     let mut segments: Vec<String> = Vec::new();
     let mut current = Some(node);
     while let Some(element) = current {
@@ -558,20 +605,22 @@ fn xpath(node: Node<'_, '_>) -> String {
             break;
         }
         let name = element.tag_name().name();
-        let index = element
-            .parent_element()
-            .and_then(|parent| {
-                parent
-                    .children()
-                    .filter(|child| child.is_element() && child.tag_name().name() == name)
-                    .position(|child| child == element)
-            })
-            .map_or(1, |position| position + 1);
+        let index = sibling_pos.get(&element.id()).copied().unwrap_or(1);
         segments.push(format!("{name}[{index}]"));
         current = element.parent_element();
     }
     segments.reverse();
     format!("/{}", segments.join("/"))
+}
+
+#[cfg(test)]
+fn xpath(node: Node<'_, '_>) -> String {
+    let mut top = node;
+    while let Some(parent) = top.parent() {
+        top = parent;
+    }
+    let sibling_pos = sibling_index_map(top);
+    xpath_indexed(node, &sibling_pos)
 }
 
 fn parse_anchor(value: &str) -> Option<Anchor> {
@@ -603,24 +652,33 @@ fn parse_anchor(value: &str) -> Option<Anchor> {
     Some(Anchor { volume, locator, seq })
 }
 
+#[cfg(test)]
 fn locator_number(locator: &str) -> Option<u32> {
     let digits = locator.strip_prefix("scan").or_else(|| locator.strip_prefix('p'))?;
     digits.parse().ok()
+}
+
+fn locator_value(locator: &str) -> Option<(bool, u32)> {
+    if let Some(digits) = locator.strip_prefix("scan") {
+        return digits.parse::<u32>().ok().map(|n| (false, n));
+    }
+    if let Some(label) = locator.strip_prefix('p') {
+        let (is_numeric, value) = crate::util::page_label_kind(label);
+        return value.map(|n| (is_numeric, n));
+    }
+    None
 }
 
 fn span_matches(from: &str, to: &str, para_locator: &str, page_locator: &str) -> bool {
     if from != para_locator {
         return false;
     }
-    if from.starts_with('p')
-        && to.starts_with('p')
-        && page_locator.starts_with('p')
-        && let (Some(start), Some(end), Some(page)) =
-            (locator_number(from), locator_number(to), locator_number(page_locator))
+    if let (Some((kind_f, start)), Some((kind_t, end)), Some((kind_p, page))) =
+        (locator_value(from), locator_value(to), locator_value(page_locator))
     {
-        return start <= end && start <= page && page <= end;
+        return kind_f == kind_t && kind_f == kind_p && start <= end && start <= page && page <= end;
     }
-    page_locator == from || page_locator == to
+    false
 }
 
 fn printed_page(locator: &str) -> String {
@@ -1013,6 +1071,105 @@ mod tests {
         )
         .unwrap();
         assert_eq!(err.exit_code(), 1);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn variant_encoding_requires_internal_location_and_header_parent() {
+        let no_loc = SAMPLE.replacen(r#" location="internal""#, "", 1);
+        assert!(codes(&analyze(&no_loc).unwrap().outcome).contains(&"E_TEI_ENCODING".to_string()));
+
+        let wrong_parent = SAMPLE.replacen(
+            r#"<encodingDesc><variantEncoding method="parallel-segmentation" location="internal"/></encodingDesc>"#,
+            "<encodingDesc/>",
+            1,
+        )
+        .replacen("<body>", r#"<body><encodingDesc><variantEncoding method="parallel-segmentation" location="internal"/></encodingDesc>"#, 1);
+        assert!(codes(&analyze(&wrong_parent).unwrap().outcome).contains(&"E_TEI_ENCODING".to_string()));
+
+        let foreign_ns = SAMPLE.replacen("<variantEncoding ", r#"<variantEncoding xmlns="urn:other" "#, 1);
+        assert!(codes(&analyze(&foreign_ns).unwrap().outcome).contains(&"E_TEI_ENCODING".to_string()));
+    }
+
+    #[test]
+    fn namespace_ncname_and_shared_xml_id_rules_enforced() {
+        let out = analyze(&SAMPLE.replace("</listWit>", "</listWit><witness xml:id=\"extra_w\"/>"))
+            .unwrap()
+            .outcome;
+        assert!(codes(&out).contains(&"E_TEI_WITNESS".to_string()));
+
+        let bad_wit_id = SAMPLE.replacen(r#"xml:id="vol1_1923_c""#, r#"xml:id="a#b""#, 1);
+        assert!(codes(&analyze(&bad_wit_id).unwrap().outcome).contains(&"E_TEI_WITNESS_ID".to_string()));
+
+        let shared_id = SAMPLE.replacen(r#"xml:id="v1-p12-01""#, r#"xml:id="vol1_1923_a""#, 1);
+        assert!(codes(&analyze(&shared_id).unwrap().outcome).contains(&"E_TEI_VARIANT_DUP".to_string()));
+
+        let non_ns_lem = SAMPLE.replacen(
+            r##"<lem wit="#vol1_1923_a #vol1_1923_b">magic</lem>"##,
+            r##"<lem xmlns="" wit="#vol1_1923_a #vol1_1923_b">magic</lem>"##,
+            1,
+        );
+        assert!(codes(&analyze(&non_ns_lem).unwrap().outcome).contains(&"E_TEI_LEM".to_string()));
+
+        let double_hash = SAMPLE.replacen("type=\"wording\"", "ana=\"##wording\"", 1);
+        assert!(codes(&analyze(&double_hash).unwrap().outcome).contains(&"E_TEI_KIND".to_string()));
+    }
+
+    #[test]
+    fn span_matches_rejects_inverted_mixed_and_overflow_and_gap_with_text() {
+        assert!(!span_matches("scan5", "scan4", "scan5", "scan5"));
+        assert!(!span_matches("p12", "scan12", "p12", "scan12"));
+        assert!(!span_matches("p12", "p99999999999999999999", "p12", "p12"));
+        assert!(span_matches("pxii", "pxiv", "pxii", "pxiii"));
+        assert!(!span_matches("pxiv", "pxii", "pxii", "pxiii"));
+
+        let bad_gap = SAMPLE.replacen(
+            r##"<rdg wit="#vol1_1923_c">magicke</rdg>"##,
+            r##"<rdg wit="#vol1_1923_c">残留文字<gap/></rdg>"##,
+            1,
+        );
+        assert!(codes(&analyze(&bad_gap).unwrap().outcome).contains(&"E_TEI_RDG".to_string()));
+        let bad_lem_gap = SAMPLE.replacen(
+            r##"<lem wit="#vol1_1923_a #vol1_1923_b">magic</lem>"##,
+            r##"<lem wit="#vol1_1923_a #vol1_1923_b"><gap/></lem>"##,
+            1,
+        );
+        assert!(codes(&analyze(&bad_lem_gap).unwrap().outcome).contains(&"E_TEI_LEM".to_string()));
+    }
+
+    #[test]
+    fn project_refuses_overwriting_source_and_multiple_sibling_apps_indexed_linearly() {
+        let dir = std::env::temp_dir().join(format!("thorndike-tei-overwrite-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        fs::write(dir.join("v.xml"), SAMPLE).unwrap();
+        let err = run(
+            &TeiWhat::Project {
+                file: PathBuf::from("v.xml"),
+                out: PathBuf::from("./v.xml"),
+            },
+            &dir,
+        )
+        .unwrap_err();
+        assert_eq!(err.exit_code(), 3);
+        assert_eq!(fs::read_to_string(dir.join("v.xml")).unwrap(), SAMPLE);
+
+        let mut apps = String::from(
+            r#"<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader><encodingDesc><variantEncoding method="parallel-segmentation" location="internal"/></encodingDesc></teiHeader><text><body><listWit><witness xml:id="w1"/><witness xml:id="w2"/></listWit><p>"#,
+        );
+        for i in 1..=50 {
+            let vid = format!("v1-p1-{i:02}");
+            apps.push_str(&format!(r##"<app xml:id="{vid}" loc="v1-1-01" type="wording"><lem wit="#w1">a</lem><rdg wit="#w2">b</rdg></app>"##));
+        }
+        apps.push_str("</p></body></text></TEI>");
+        let analysis = analyze(&apps).unwrap();
+        assert!(analysis.outcome.is_ok(), "{:?}", analysis.outcome.errors);
+        assert_eq!(analysis.lines.len(), 50);
+        let last: Value = serde_json::from_str(analysis.lines.last().unwrap()).unwrap();
+        assert_eq!(last["tei_xpath"], "/TEI[1]/text[1]/body[1]/p[1]/app[50]");
+
+        let dtd_xml = r#"<!DOCTYPE TEI [ <!ENTITY x "y"> ]><TEI xmlns="http://www.tei-c.org/ns/1.0"/>"#;
+        assert_eq!(analyze(dtd_xml).unwrap_err().exit_code(), 3);
         let _ = fs::remove_dir_all(&dir);
     }
 }
