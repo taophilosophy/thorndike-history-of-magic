@@ -12,7 +12,7 @@
 ### Added
 
 * 审计与治理落点（2026-12-25）：`specs/083-full-audit-and-remediation/spec.md`、ADR-0154（全仓审计与规范化整改）、`specs/001-critical-en-base-text/contracts/rounds-jsonl.md`（补建悬空契约）；`thorndike-core` 新增 `util::read_text`（NotFound→2、其他→3）、统一 `util::write_atomic`、`same_file` 防覆盖。
-* 测试扩充（2026-12-25）：`thorndike-core` 库测试 228 → **249**，CLI 集成 6 → **7**，TEI 集成 2；覆盖新增假绿、退出码、路径围栏、DoS 界限、重复检测与 ALTO 转义分支。
+* 测试扩充（2026-12-25）：`thorndike-core` 库测试 228 → **249**，CLI 集成 6 → **7**，TEI 集成 2；覆盖新增假绿、退出码、路径围栏、DoS 界限、重复检测与 ALTO 转义分支。实测行覆盖：`thorndike-core` **91.59%**（13,281/14,500，较整改前 90.94% 提升）、`sep-core` **74.22%**（46,167/62,205）。
 
 * 001-L1 内容形态契约与工具（2026-12-24）：`specs/001-critical-en-base-text/contracts/content-forms.md`＋`content.schema.json`／`characters.schema.json`／`assets-manifest.schema.json`；`thorndike content check [--volume <1-8>]`（`content.rs`，禁 `unsafe`），校验内容台账、表格与 Markdown 守恒、码位、资产哈希／裁切框与 `en/` 禁止形态；合成夹具 `results/l1-trial/fixture-root/` 通过（真实页试金石待）。
 * 001-L1 收口（2026-12-24，D-20）：八卷 6,271 页三路普查未发现六类内容形态，逐卷记 `not_applicable`；L1 由 lane 前置门转为已收口，K2 门独立；L2–L4 无对象保留；节点 72、已完成 21；证据 `results/2026-12-24-l1-content-census.md`、`results/2026-12-24-l1-not-applicable.json`。

@@ -1,6 +1,6 @@
 # 083 — 全仓审计与规范化整改
 
-* 编号：`specs/083-full-audit-and-remediation`；立项：2026-12-25；状态：执行中（源码与安全整改完成，覆盖率复核与收尾中）
+* 编号：`specs/083-full-audit-and-remediation`；立项：2026-12-25；状态：**已完成（2026-12-25）**（源码、安全、仓库卫生与文档整改完成；markdownlint 存量治理按用户指示跳过）
 * 上位：`.specify/memory/constitution.md`、`rules/00-book-project.md`、`rules/05/rust-engineering.md`、`rules/06-governance.md`、`rules/08-intent-first.md`
 * 关联 ADR：**ADR-0154**（本规格的决策记录）；ADR-0141（前一次安全审计）、ADR-0142（质量债）、ADR-0153（并发会话的分语言 markdownlint 剖面）
 
@@ -54,7 +54,7 @@
 ## 4 残余与延后
 
 1. **markdownlint 历史债**：按用户指示跳过；默认规则面仍有 44,865 条历史问题（其中 42,880 条来自两个 `.tpl.md` 模板，已在审计中定位）。后续若重启，须先校准 `MD060 compact + aligned_delimiter` 的确切格式（等宽填充不是正确解），并区分 `.tpl.md` 模板作用域。
-2. **覆盖率复核与 CI 阈值上调**：本地实测完成后确定；并发会话正在改 `ci.yml`，阈值调整须在其落地后合并，避免覆盖。
+2. **覆盖率**：已完成实测——`thorndike-core` 行覆盖率 **91.59%**（13,281/14,500，较整改前基线 90.94% 提升 0.65 个百分点；最低三文件 `witness` 85.04%、`fb2` 85.53%、`rounds` 87.77%），`sep-core` **74.22%**（46,167/62,205）；CI 阈值维持 90%／60%（上调需在并发会话的 `ci.yml` 改动落地后单独提交，避免覆盖）。
 3. **`sep-core` 未适配方**：`BOOK-ADAPTATION.md` 已列明大量 SEP-CN 语料门在本书不适用；本规格仅修 `python-zero` 与 `--list-gates` 硬编码，其余保持“不适用／待适配”登记，不作为本书有效门禁。
 4. **低风险项**：`fb2` 副标题／链接／行内代码的 Markdown 转义；`content check` 无参时仅告警缺卷；`rounds alto` 缺输入仍为判据违例（1）而非输入缺失（2）；`witness` 对 `strip=no-op`／`text_layer=no` 与门槛字段的校验仍待细化；旧 `thorndike termbase` 过渡实现保留但不入门禁。
 5. **并发协调**：ADR-0153 会话负责分语言 markdownlint 剖面与 `ci.yml`／`format.yml`；其 `.markdownlint/` 目录须按 ADR-0153 登记到 `rules/layout.json` 与 `rules/01`，否则 `check junk` 会在其提交后变红。
@@ -65,7 +65,9 @@
 * `sep --json check python-zero`：`ok=true`、0 跟踪 Python；`thorndike --json check repo`：真实仓库通过（含新增 Git 索引门禁）。
 * SonarCloud：质量门 **OK**，未解决问题 **0**（原 14）。
 * GitHub：`main` ruleset 含 `non_fast_forward`；secret scanning push protection enabled；`cdcaf55`、`b27d890`、`e29d4a1` 等工作流运行 successful；历史失败提交（`69a1d44`／`edaf1d9`／`cf3b60f`）已由后续修复提交取代，最终 HEAD 验证以远端 Runs 为准。
-* 覆盖率：`script/audit-2026-12-25/cov-final.log`（thorndike-core／sep-core 阈值校验结果以该文件与 CI 日志为准）。
+* 覆盖率：`thorndike-core` **91.59%**（13,281/14,500，`--fail-under-lines 90` 通过；干净 worktree `e29d4a1` 实测，日志 `script/audit-2026-12-25/cov-thorndike-clean2.log`）、`sep-core` **74.22%**（46,167/62,205，阈值 60%；LCOV `target/llvm-cov/sep-final.info`）；CI 在 `09fd076` 的覆盖率步骤亦通过。
+* 安全扫描终态：GitHub 开放代码扫描告警 **0**、Dependabot 开放告警 **0**、密钥扫描开放告警 **0**；SonarCloud 未解决问题 **0**、质量门 **OK**。
+* 远端 CI：`09fd076` 的 CI、CodeQL、Markdown 格式（只读）、OpenSSF Scorecard **四类工作流全部 success**。
 
 ## 6 回退
 
