@@ -460,11 +460,11 @@ mod tests {
         let dir = temp_dir("same-file");
         let a = dir.join("a.pdf");
         fs::write(&a, b"pdf").unwrap();
+        fs::create_dir_all(dir.join("sub")).unwrap();
         assert!(same_file(&a, &dir.join("./a.pdf")));
         assert!(same_file(&a, &dir.join("sub/../a.pdf")));
         assert!(!same_file(&a, &dir.join("b.pdf")));
         assert!(same_file(&dir.join("b.pdf"), &dir.join("./b.pdf")));
-        assert!(same_file(&a, &dir.join("sub/../a.pdf")));
         let _ = fs::remove_dir_all(&dir);
     }
 }
