@@ -6,7 +6,7 @@
 - 单一 owner：本文件是 Rust 工程约束的**唯一正文**；其他文件只引用，不复制条文。预算数值的唯一正文是 ADR-0111 表 1；标准登记的唯一正文是 `rules/standards.json`。
 - 助动词：应／不应＝要求；宜／不宜＝推荐，偏离须留痕；可＝允许。
 
-> **本书适配注（ADR-0128／ADR-0131，2026-12-19）**：本文件正文继承自 SEP-CN（三次再基线 HEAD `46d855e93`）。本书实际工程为 `thorndike-core/`（二进制 `thorndike`）；正文中的 `sep-core`／`sep` 读作对应物，`sep golden`／`sep clean`／`sep sync` 等未实现子命令按 `rules/00-book-project.md` §8.3 读作待建或不适用。第七条“CI 第三方白名单”按 ADR-0128 增补构建支持四 action；第六条“清理”中 `sep clean` 本书待建。
+> **本书适配注（ADR-0128／ADR-0131，2026-12-19）**：本文件正文继承自 SEP-CN（三次再基线 HEAD `46d855e93`）。本书实际工程为 `thorndike-core/`（二进制 `thorndike`）；正文中的 `sep-core`／`sep` 读作对应物；`sep golden`／`sep clean`／`sep sync` 等子命令**已在 `sep-core/` 实现**（2026-12-25 二进制实测），按 `rules/00-book-project.md` §8.3 读作**本书不适用**而非“未实现”。第七条“CI 第三方白名单”按 ADR-0128 增补构建支持四 action；第六条“清理”的 `sep clean` 可用但不入本书门禁。
 
 ## 1 结构
 

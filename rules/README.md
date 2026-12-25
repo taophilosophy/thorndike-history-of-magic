@@ -194,6 +194,6 @@
 * 改站点构建 / 主题 / 搜索 → 本书无站点构建链（[05/site.md](05/site.md) 按 §8 不适用；`specs/072-zola-site` 属 SEP-CN 原项目）。
 * 标准化中文 markdown / 尾序·编号·H1·脚注位次 / 回退重走体例校 → 按 [04](04-translation-workflow.md) rv-01 双轴与 ADR-0063；体例判定表在 04，判定权与规则所有权在 [05](05/index.md)。
 * 改 `en/` 原文疑点 → 原书错字照录并登记 `baseline/errata/`；版本异文逐条裁定并入 `baseline/witnesses/`（`specs/001-critical-en-base-text/`）；不得静默改字，不适用 SEP-CN 的 `html/`／`baseline/en-patches/` 转换链（§8）。
-* 本书原文文字基准 → 八卷均为初版初印（ADR-0130）；`en/` 页锚 `<!-- p.N -->` 以初版初印印刷页为准（[00](00-book-project.md) §1.2、§2.4）。
-* 引入六轴／试金石 → 判据见 `specs/060-six-axis-quality-gates/checklists/`，制度见同目录 `trial.md`；六轴工具路线为移植 SEP-CN 的 Rust 实现（ADR-0132），当前尚未实施。
+* 本书原文文字基准 → **默认正确文本取各卷最新订正重印／再版读法**（ADR-0145）；初版初印为底本扫描记录与页锚基准，`en/` 页锚 `<!-- p.N -->` 以初版初印印刷页为准（[00](00-book-project.md) §1.2、§2.4）。
+* 引入六轴／试金石 → 判据见 `specs/060-six-axis-quality-gates/checklists/`，制度见同目录 `trial.md`；六轴工具已随 `sep-core/` 就位（ADR-0134），本书有效门禁以 `thorndike check repo` 与 `sep termbase` 六项为准，试金石待中译恢复后另批。
 * 规则再基线或修改继承规则 → 先读 [00](00-book-project.md) §8–§9 与 [adr/README.md](adr/README.md) 的编号分界；保留本书覆盖与适配注，上游新 ADR 不直接复制原号（ADR-0131）。

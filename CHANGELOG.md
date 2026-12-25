@@ -4,7 +4,15 @@
 
 ## [Unreleased]
 
+### Security
+
+* 全仓审计与仓库卫生（2026-12-25，ADR-0154／`specs/083`）：移出 61 项误入库文件（15 个 `specs/**/results/**/*.py`、40 个与 `baseline/witnesses/textlayer/` 重复的 `stage/` 文件、6 个 `.out/.err` 日志，本地文件保留）；新增 `thorndike check junk` Git 索引卫生门禁（控制字符／反斜杠／`..`／段尾空格或点号、`.py`、`.pdf`、>10 MiB、重复路径）；GitHub `main` ruleset 增 `non_fast_forward`，启用 secret scanning push protection；SonarCloud 质量门由 ERROR 恢复 **OK**、未解决问题 **14 → 0**。
+* 检查器安全加固：拒绝 `witness extract/strip` 与 `tei project` 覆盖源文件；`fb2`／`witness` registry 路径 canonicalize 围栏；CLI 参数错误改 `E_DATA`（退 3）并输出合法 JSON，消除 BrokenPipe 退 101。
+
 ### Added
+
+* 审计与治理落点（2026-12-25）：`specs/083-full-audit-and-remediation/spec.md`、ADR-0154（全仓审计与规范化整改）、`specs/001-critical-en-base-text/contracts/rounds-jsonl.md`（补建悬空契约）；`thorndike-core` 新增 `util::read_text`（NotFound→2、其他→3）、统一 `util::write_atomic`、`same_file` 防覆盖。
+* 测试扩充（2026-12-25）：`thorndike-core` 库测试 228 → **249**，CLI 集成 6 → **7**，TEI 集成 2；覆盖新增假绿、退出码、路径围栏、DoS 界限、重复检测与 ALTO 转义分支。
 
 * 001-L1 内容形态契约与工具（2026-12-24）：`specs/001-critical-en-base-text/contracts/content-forms.md`＋`content.schema.json`／`characters.schema.json`／`assets-manifest.schema.json`；`thorndike content check [--volume <1-8>]`（`content.rs`，禁 `unsafe`），校验内容台账、表格与 Markdown 守恒、码位、资产哈希／裁切框与 `en/` 禁止形态；合成夹具 `results/l1-trial/fixture-root/` 通过（真实页试金石待）。
 * 001-L1 收口（2026-12-24，D-20）：八卷 6,271 页三路普查未发现六类内容形态，逐卷记 `not_applicable`；L1 由 lane 前置门转为已收口，K2 门独立；L2–L4 无对象保留；节点 72、已完成 21；证据 `results/2026-12-24-l1-content-census.md`、`results/2026-12-24-l1-not-applicable.json`。
@@ -31,6 +39,11 @@
 
 ### Changed
 
+* 宪法 **v1.1.2**（2026-12-25，ADR-0154）：第 I 条文字基准同步 ADR-0145（默认正确文本取各卷最新订正重印／再版读法，初版初印保留为底本扫描记录与页锚基准）。
+* 文档口径同步（2026-12-25，ADR-0154）：`AGENTS.md` 文字基准行、`rules/00` §8.7（六轴工具已随 `sep-core/` 就位）、`rules/05/rust-engineering.md` 适配注（`sep sync|clean|golden` 已实现但本书不适用）、`rules/README.md` 快速判例；`thorndike-core/README.md` JSON 信封补 `failure` 字段并细化退出码语义。
+* `sep-core` 本书适配：`check python-zero` 在零跟踪 Python 时不再因冻结清单缺失伪报数据错误（`E_MANIFEST`）；`check --list-gates` 的 `run` 字段去除 `state/sep` 本地路径硬编码。
+* Markdownlint 存量治理按用户 2026-12-25「跳过 lint 项目」指示**暂停**；审计已定位 44,865 条中 42,880 条仅来自两个 `.tpl.md` 行模板、余量以 MD060 为主；不保留未完成的配置改动，根因与失败教训见 `specs/083` §2 与 ADR-0154。
+
 * 规范面四次再基线至 SEP-CN `9c61660f9`（ADR-0134）：同步 ADR 0116／0118 增补；`rules/00` §6.1（二 crate 工具链）、§8、§9；`rules/01` 与 `rules/layout.json` 新增 `sep-core`、`tools` 根级条目；`rules/05/ci-workflows.md` 更新 termbase 六项与覆盖率分 crate。
 * `ci.yml`：termbase 门禁改 `sep` 六项；覆盖率分 crate（thorndike-core ≥90%／sep-core ≥60%）。
 * `thorndike check quotes` 豁免两登记册装配产物（ADR-0135）。
@@ -45,6 +58,7 @@
 
 ### Fixed
 
+* 判据层审计整改（2026-12-25，ADR-0154）：`pages`／`summary`／`quotes` 空扫假绿与重复页锚／脚注定义漏检；`summary` 仅认 `*` 列表与空目标；`quotes` 4 空格伪围栏与引号逆序；`transcription` `footnote_columns as u8` 溢出（256→0 绕过）、`"\n[^fn"` 正文误截断、跨文件重页、缺 `layout.jsonl` 不报；TEI 命名空间／NCName／`variantEncoding` 父级与 `location`、`span_matches` 倒置与混前缀、`gap` 非空文本、`xpath` 平方复杂度；`errata` `2026-02-31` 等非法日期通过；`content` 超大 `rows/cols` 内存放大、`render_locator` 路径逃逸、列位置互换漏检；`fb2` 缺脚注定义伪造空定义、输出路径静默覆盖、清单字典序章序错误；`witness --pages 1-4000000000` 展开 OOM、共享 Form XObject 二次绘制漏抽、`q` 栈无上限、registry 路径越界与 `u32` 截断；`rounds` ALTO `OtherTag` 属性注入、目录符号链接环、重复轮号伪共识、block `order` 非严格递增；CLI 参数错误退 2 与 BrokenPipe panic。
 * H3（2026-12-23）：`sep check math-zh`／`style`／`pairs` 在缺输入、目录无 `.md`、`--all` 空扫时返回 `EXIT_INPUT_MISSING`（原为 0 文件绿灯）；`sep progress` 的 `load_baseline` 缺 `baseline/entries.json` 或损坏时返回 `EXIT_DATA_ERROR`（原静默按 0）。
 * `thorndike rounds compare` 的相对 `--out` 未按 `--root` 解析（写到进程 CWD）；已修正并加端到端测试。
 * clippy `-D warnings` 清理：`sep-core` `qchain.rs`／`termbase/audit.rs` 可折叠 `if` 与未用导入；`thorndike-core` `errata.rs`／`fb2.rs`／`rounds.rs` 的可折叠分支、`push_str` 单字符、冗余借用、`question_mark`、`if_same_then_else`。

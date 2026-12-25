@@ -8,7 +8,8 @@
 * **001** — [001-critical-en-base-text](001-critical-en-base-text/spec.md)：多版本直读转写、逐段校勘与 `en/` 学术底本建立（rev 9）。状态：B 组进行中（B6 首批 12 页为旧单轮流程）；A7、C1–C8、D、E、F 已批准（待执行）；C0／B0／H1–H6／I1／J1–J3 已完成；K1–K3、I2、J4 待执行；L1 完成（2026-12-24，D-20：契约／Schema／工具／夹具＋八卷 6,271 页普查，六类 `not_applicable`；L2–L4 无对象保留；细则见 `content-forms.md`，D-19／D-20）。
 * **060** — [060-six-axis-quality-gates](060-six-axis-quality-gates/spec.md)：六轴独立质量工序（引文、逻辑、语法、语域、计量、标点）判据与试金石制度（本书版）。状态：判据与制度就位；工具已随 `sep-core/` 全量就位（ADR-0134），沙盘见 081；试金石待中译恢复后另批。
 * **081** — [081-sep-cn-full-reuse-and-flow-rehearsal](081-sep-cn-full-reuse-and-flow-rehearsal/spec.md)：SEP-CN 全量复用与翻译流程预备（迁移总案；ADR-0134／0135／0136）。状态：迁移主体完成、只读沙盘已出；翻译试金石另批。
-* **082** — [082-quality-debt-remediation](082-quality-debt-remediation/spec.md)：质量债专项（Markdown 表格式与 `sep-core` 重复逻辑／路径适配；ADR-0142）。状态：planned（R11 立项，执行另批）。
+* **082** — [082-quality-debt-remediation](082-quality-debt-remediation/spec.md)：质量债专项（Markdown 表格式与 `sep-core` 重复逻辑／路径适配；ADR-0142）。状态：planned（R11 立项，执行另批；其中 markdownlint 存量治理经用户 2026-12-25 指示暂停）。
+* **083** — [083-full-audit-and-remediation](083-full-audit-and-remediation/spec.md)：全仓审计与规范化整改（源码、安全、仓库卫生、文档口径；ADR-0154）。状态：执行中（源码与安全整改完成，覆盖率复核与收尾中；lint 子项按用户指示跳过）。
 
 ## SEP-CN 流程规格复刻（参照文本；ADR-0136）
 

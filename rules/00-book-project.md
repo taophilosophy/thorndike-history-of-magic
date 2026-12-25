@@ -187,7 +187,7 @@ pending → cleared → ex-04_checked（源审计）→ tr-02_checked（初译�
 
 8.6 校验单一源：新增根级条目先登记 `rules/layout.json` 并走 ADR；`thorndike check junk` 直接读取之。任务记录协议见 `tasks/README.md`。
 
-8.7 试金石与六轴：本仓六轴判据表与试金石制度复刻自 SEP-CN `specs/060-six-axis-quality-gates/`（2026-12-17，2026-12-19 同步上游 T1 修订）；本书不沿用 SEP-CN 试金石条目，试金石名单待中文翻译恢复后自制。六轴工具路线为移植 SEP-CN 的 Rust 实现（ADR-0132），当前未实施。
+8.7 试金石与六轴：本仓六轴判据表与试金石制度复刻自 SEP-CN `specs/060-six-axis-quality-gates/`（2026-12-17，2026-12-19 同步上游 T1 修订）；本书不沿用 SEP-CN 试金石条目，试金石名单待中文翻译恢复后自制。六轴工具已随 `sep-core/` 全量就位（ADR-0134；`sep audit {cite,logic,grammar,register,measure,punct}` 与 `sep qchain` 沙盘见 `specs/081` results），本书有效门禁仍以 `thorndike check repo` 与 `sep termbase` 六项为准；试金石待中译恢复后另批（ADR-0154 同步口径）。
 
 ## 9 再基线与适配纪律（ADR-0131，2026-12-19）
 

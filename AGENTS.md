@@ -35,7 +35,7 @@
 | SEP-CN 只读 | 不得修改 `C:\Users\ykla\Documents\SEP-CN` 内任何文件；只读或复制到本仓库。 | 用户 2026-12-16 |
 | 零信任 | 不信任既有 OCR 或他人转录；不以 PG、IA/DLI 文本、既有译文作底稿。必须由当前模型直接读取扫描页图逐页转写。PG 文本仅作辅助见证本，差异登记 `baseline/witnesses/`。 | 用户 2026-12-16；`rules/00-book-project.md` §2 |
 | 底本图像 | 八卷扫描底本登记 `baseline/sources.json`；对校本登记 `baseline/alt-sources.json`（现 8＋50＝58 本；2026-12-22 卷 IV 收口，ADR-0144）；文件存 `_sources/`（gitignore，不入库）。 | `rules/00-book-project.md` §1.3、§2 |
-| 文字基准 | 八卷均为初版初印（I–II 1923、III–IV 1934、V–VI 1941、VII–VIII 1958）；1929 订正二印与后印次只作对校本／见证本，异文逐条裁定（ADR-0130）。 | `rules/00-book-project.md` §1.2；ADR-0130 |
+| 文字基准 | **默认正确文本取各卷已核验的最新订正重印／再版读法**（ADR-0145）；初版初印（I–II 1923、III–IV 1934、V–VI 1941、VII–VIII 1958）为底本扫描记录与页锚基准；1929 订正二印与后印次异文登记 `baseline/errata/` 并逐条裁定，不得自动取代默认读法。 | `rules/00-book-project.md` §1.2；ADR-0145 |
 | 页码 | `en/` 在原书页界处内联 `<!-- p.N -->`／`<!-- p.xii -->`／`<!-- scan.N -->`；`zh/` 在对应位置用脚注 `[^pgN]`，脚注文本为“原书第 N 页。”；不标译文页码。 | 用户 2026-12-16；`rules/00-book-project.md` §2.4、§4.2 |
 | 目录结构 | GitBook；`zh/SUMMARY.md` 唯一目录源；一册一个文件夹，文件夹名为英语卷名；章文件 `NN_English_Title.md`；`en/` 与 `zh/` 路径逐字镜像。 | 用户 2026-12-16；`rules/00-book-project.md` §3 |
 | 体例 | 沿用 SEP-CN `rules/02`：中文弯引号，禁止直角引号；中英文间半角空格；译者注入文末 `## 译者注释` 节（有需才设）。 | `rules/02-style.md` |
