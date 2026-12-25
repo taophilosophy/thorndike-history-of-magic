@@ -2,11 +2,16 @@
 
 use std::collections::BTreeSet;
 use std::fs;
-use std::io::Read;
+use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 
 use serde_json::Value;
 use sha2::{Digest, Sha256};
+
+use crate::outcome::AppError;
+
+static TMP_SEQ: AtomicU64 = AtomicU64::new(0);
 
 /// 遍历时跳过的目录名（版本库、构建产物、外部依赖、底本与运行态）。
 const SKIP_DIRS: &[&str] = &[".git", "target", "node_modules", "_sources", ".mimosa"];
@@ -71,6 +76,99 @@ pub fn rel(root: &Path, path: &Path) -> String {
         .unwrap_or(path)
         .to_string_lossy()
         .replace('\\', "/")
+}
+
+/// 读取 UTF-8 文本文件并区分退出码：`NotFound` 映射为输入缺失（2），非 UTF-8、权限或目录读取等映射为数据错误（3）。
+pub fn read_text(path: &Path, label: &str) -> Result<String, AppError> {
+    fs::read_to_string(path).map_err(|err| {
+        if err.kind() == io::ErrorKind::NotFound {
+            AppError::Missing(format!("缺少输入文件 {label}: {err}"))
+        } else {
+            AppError::Data(format!("无法读取文本文件 {label}: {err}"))
+        }
+    })
+}
+
+/// 原子替换写文件：同目录 `create_new` 唯一临时文件 → 写入并 fsync → 读回比对 → rename。
+///
+/// 不预先删除目标文件，也不跟随目标符号链接写入其指向的文件；失败时尽力清理临时文件并保留原目标。
+pub fn write_atomic(out: &Path, bytes: &[u8]) -> io::Result<()> {
+    let file_name = out.file_name().and_then(|n| n.to_str()).unwrap_or("output");
+    let stamp = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_nanos());
+    let mut attempts = 0u32;
+    let (tmp, mut file) = loop {
+        let seq = TMP_SEQ.fetch_add(1, Ordering::Relaxed);
+        let tmp = out.with_file_name(format!(".{file_name}.tmp-{}-{stamp}-{seq}", std::process::id()));
+        match fs::OpenOptions::new().write(true).create_new(true).open(&tmp) {
+            Ok(file) => break (tmp, file),
+            Err(err) if err.kind() == io::ErrorKind::AlreadyExists && attempts < 16 => {
+                attempts += 1;
+            }
+            Err(err) => return Err(err),
+        }
+    };
+    let mut fail: Option<io::Error> = None;
+    if let Err(err) = file.write_all(bytes) {
+        fail = Some(err);
+    }
+    if fail.is_none()
+        && let Err(err) = file.sync_all()
+    {
+        fail = Some(err);
+    }
+    drop(file);
+    if fail.is_none() {
+        match fs::read(&tmp) {
+            Ok(back) if back == bytes => {}
+            Ok(_) => fail = Some(io::Error::other("写入自校验失败：临时文件内容不符")),
+            Err(err) => fail = Some(err),
+        }
+    }
+    if fail.is_none()
+        && let Err(err) = fs::rename(&tmp, out)
+    {
+        fail = Some(err);
+    }
+    if let Some(err) = fail {
+        let _ = fs::remove_file(&tmp);
+        return Err(err);
+    }
+    Ok(())
+}
+
+fn normalized_existing_or_parent(path: &Path) -> PathBuf {
+    if let Ok(canonical) = fs::canonicalize(path) {
+        return canonical;
+    }
+    if let Some(parent) = path.parent()
+        && let Some(name) = path.file_name()
+        && let Ok(canonical_parent) = fs::canonicalize(parent)
+    {
+        return canonical_parent.join(name);
+    }
+    path.components().collect()
+}
+
+/// 判断两个路径是否指向同一文件（先 canonicalize 处理符号链接与 `..`，不存在时按父目录 canonicalize 归一）。
+///
+/// 用于写盘前拒绝 `--out` 与输入源文件指向同一位置。
+#[must_use]
+pub fn same_file(a: &Path, b: &Path) -> bool {
+    if let (Ok(ca), Ok(cb)) = (fs::canonicalize(a), fs::canonicalize(b)) {
+        return ca == cb;
+    }
+    let na = normalized_existing_or_parent(a);
+    let nb = normalized_existing_or_parent(b);
+    #[cfg(windows)]
+    {
+        return na.to_string_lossy().eq_ignore_ascii_case(&nb.to_string_lossy());
+    }
+    #[cfg(not(windows))]
+    {
+        na == nb
+    }
 }
 
 /// 读取 JSON 对象中的字符串字段（缺失或非字符串时为空串）。
@@ -310,5 +408,63 @@ mod tests {
         assert_eq!(json_str(&v, "missing"), "");
         assert_eq!(json_u64(&v, "n"), 3);
         assert_eq!(json_u64(&v, "s"), 0);
+    }
+
+    #[test]
+    fn read_text_distinguishes_missing_from_invalid_utf8() {
+        let dir = temp_dir("read-text");
+        let missing = read_text(&dir.join("absent.md"), "absent.md").unwrap_err();
+        assert_eq!(missing.exit_code(), 2);
+        let bad = dir.join("bad.md");
+        fs::write(&bad, [0xff, 0xfe, 0xfd]).unwrap();
+        let err = read_text(&bad, "bad.md").unwrap_err();
+        assert_eq!(err.exit_code(), 3);
+        fs::write(&bad, "中文 ok").unwrap();
+        assert_eq!(read_text(&bad, "bad.md").unwrap(), "中文 ok");
+        let dir_err = read_text(&dir, "dir-as-file").unwrap_err();
+        assert_eq!(dir_err.exit_code(), 3);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn write_atomic_replaces_and_cleans_up_on_failure() {
+        let dir = temp_dir("write-atomic");
+        let target = dir.join("out.jsonl");
+        write_atomic(&target, b"first\n").unwrap();
+        write_atomic(&target, b"second\n").unwrap();
+        assert_eq!(fs::read_to_string(&target).unwrap(), "second\n");
+        let leftover: Vec<_> = fs::read_dir(&dir)
+            .unwrap()
+            .flatten()
+            .filter(|e| e.file_name().to_string_lossy().contains(".tmp-"))
+            .collect();
+        assert!(leftover.is_empty(), "{leftover:?}");
+
+        let missing_parent = dir.join("no-such-dir").join("out.jsonl");
+        assert!(write_atomic(&missing_parent, b"x").is_err());
+
+        let existing_dir_target = dir.join("adir");
+        fs::create_dir_all(&existing_dir_target).unwrap();
+        assert!(write_atomic(&existing_dir_target, b"x").is_err());
+        let leftover: Vec<_> = fs::read_dir(&dir)
+            .unwrap()
+            .flatten()
+            .filter(|e| e.file_name().to_string_lossy().contains(".tmp-"))
+            .collect();
+        assert!(leftover.is_empty(), "{leftover:?}");
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn same_file_detects_aliases_and_distinct_paths() {
+        let dir = temp_dir("same-file");
+        let a = dir.join("a.pdf");
+        fs::write(&a, b"pdf").unwrap();
+        assert!(same_file(&a, &dir.join("./a.pdf")));
+        assert!(same_file(&a, &dir.join("sub/../a.pdf")));
+        assert!(!same_file(&a, &dir.join("b.pdf")));
+        assert!(same_file(&dir.join("b.pdf"), &dir.join("./b.pdf")));
+        assert!(same_file(&a, &dir.join("sub/../a.pdf")));
+        let _ = fs::remove_dir_all(&dir);
     }
 }

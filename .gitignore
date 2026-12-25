@@ -203,3 +203,9 @@ specs/001-critical-en-base-text/results/001-k1-tool/_probe_*.png
 # PDF 一律不入库（底本、对校、剥离副本、夹具均本地保留；底本与对校登记在 baseline/）
 *.pdf
 *.PDF
+
+# 本地 Python 草稿与中间运行产物不入库（R-14 不新增 Python；草稿放 script/ 或 state/，不入 specs/）
+specs/**/*.py
+specs/**/results/**/stage/
+specs/001-critical-en-base-text/results/**/*.out
+specs/001-critical-en-base-text/results/**/*.err

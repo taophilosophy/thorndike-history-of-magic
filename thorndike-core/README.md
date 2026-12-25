@@ -42,7 +42,7 @@ thorndike [--json] [--root <DIR>] check <WHAT>
 | `summary` | 核对 `zh/SUMMARY.md` 首行 `# Table of contents`、链接存在与目标 H1 一致 |
 | `quotes` | 检查 `zh/` 中禁止的引号、直引号、成对性（跳过围栏代码块） |
 | `doc-size` | 单体文档体积预算（ADR 与参考方法论豁免） |
-| `junk` | 根目录白名单（ADR-0023） |
+| `junk` | 根目录白名单（ADR-0023）＋ Git 索引卫生（无控制字符/反斜杠路径、禁 `.py`/`.pdf`、单文件 ≤10 MiB，存在 `.git` 时生效） |
 | `pages` | 核对 `en/` 页锚点与 `zh/` 页码脚注；`zh/` 骨架态不产生待译告警 |
 | `transcription` | 页级/版式台账、页锚点顺序、脚注配对、边注与分栏/续接一致性 |
 | `all` | 聚合全部七项（含 8 底本与 50 对校本哈希，58 本口径；需本地 `_sources/`，缺失即 `E_SOURCE_MISSING`） |
