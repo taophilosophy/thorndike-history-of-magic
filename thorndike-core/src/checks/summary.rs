@@ -8,10 +8,10 @@ use regex::Regex;
 use serde_json::json;
 
 use crate::outcome::{AppError, Outcome};
-use crate::util::rel;
+use crate::util::{read_text, rel};
 
 static LINK_RE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^\s*\*\s+\[(.+?)\]\(([^)]+)\)\s*$").expect("valid summary link regex"));
+    LazyLock::new(|| Regex::new(r"^\s*[-*]\s+\[(.+?)\]\(([^)]*)\)\s*$").expect("valid summary link regex"));
 
 /// 提取正文中第一个 H1 文本（跳过 YAML frontmatter）。
 #[must_use]
@@ -74,11 +74,17 @@ fn target_path_error(target: &str) -> Option<&'static str> {
 /// 执行目录检查。
 pub fn check(root: &Path) -> Result<Outcome, AppError> {
     let path = root.join("zh/SUMMARY.md");
-    let text =
-        std::fs::read_to_string(&path).map_err(|e| AppError::Missing(format!("无法读取 {}: {e}", rel(root, &path))))?;
+    let text = read_text(&path, &rel(root, &path))?;
     let zh_dir = root.join("zh");
     let zh_canonical = std::fs::canonicalize(&zh_dir)
         .map_err(|e| AppError::Missing(format!("无法解析 {}: {e}", rel(root, &zh_dir))))?;
+    let root_canonical = std::fs::canonicalize(root).map_err(|e| AppError::Data(format!("无法解析仓库根目录: {e}")))?;
+    if !zh_canonical.starts_with(&root_canonical) {
+        return Err(AppError::Data(format!(
+            "zh/ 目录逃逸仓库根目录: {}",
+            zh_canonical.display()
+        )));
+    }
     let root_readme = root.join("README.md");
     let root_readme_canonical = std::fs::canonicalize(&root_readme).ok();
     let mut outcome = Outcome::new(json!({"links": 0, "checked": 0}));
@@ -94,7 +100,8 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
         };
         links += 1;
         let title = cap[1].trim().to_string();
-        let target = cap[2].trim().to_string();
+        let raw_target = cap[2].trim();
+        let target = raw_target.split(['#', '?']).next().unwrap_or("").trim().to_string();
         if target.starts_with("http://") || target.starts_with("https://") {
             outcome.warn("W_SUMMARY_EXTERNAL", format!("第 {} 行外链: {target}", idx + 1));
             continue;
@@ -105,20 +112,27 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
         if let Some(reason) = target_path_error(&target) {
             outcome.err(
                 "E_SUMMARY_PATH",
-                format!("第 {} 行链接目标不安全: {target}（{reason}）", idx + 1),
+                format!("第 {} 行链接目标不安全: {raw_target}（{reason}）", idx + 1),
             );
             continue;
         }
         let is_readme = is_root_readme(&target);
+        if !is_readme && !target.ends_with(".md") {
+            outcome.err(
+                "E_SUMMARY_TARGET",
+                format!("第 {} 行链接目标必须为 .md 文件: {target}", idx + 1),
+            );
+            continue;
+        }
         let resolved = if is_readme {
             root_readme.clone()
         } else {
             zh_dir.join(&target)
         };
-        if !resolved.exists() {
+        if !resolved.is_file() {
             outcome.err(
                 "E_SUMMARY_MISSING",
-                format!("第 {} 行链接目标不存在: {target}", idx + 1),
+                format!("第 {} 行链接目标文件不存在: {target}", idx + 1),
             );
             continue;
         }
@@ -142,22 +156,26 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
             continue;
         }
         checked += 1;
-        if !is_readme && target.ends_with(".md") {
-            match std::fs::read_to_string(&resolved) {
-                Ok(content) => match first_h1(&content) {
-                    Some(h1) if h1 == title => {}
-                    Some(h1) => outcome.err(
-                        "E_SUMMARY_H1",
-                        format!("第 {} 行 H1 不一致: 目录“{title}”，文件“{h1}”（{target}）", idx + 1),
-                    ),
-                    None => outcome.err(
-                        "E_SUMMARY_H1_MISSING",
-                        format!("第 {} 行目标缺少 H1: {target}", idx + 1),
-                    ),
-                },
-                Err(e) => outcome.err("E_SUMMARY_READ", format!("{target}: {e}")),
+        if !is_readme {
+            let content = read_text(&resolved, &target)?;
+            match first_h1(&content) {
+                Some(h1) if h1 == title => {}
+                Some(h1) => outcome.err(
+                    "E_SUMMARY_H1",
+                    format!("第 {} 行 H1 不一致: 目录“{title}”，文件“{h1}”（{target}）", idx + 1),
+                ),
+                None => outcome.err(
+                    "E_SUMMARY_H1_MISSING",
+                    format!("第 {} 行目标缺少 H1: {target}", idx + 1),
+                ),
             }
         }
+    }
+    if links == 0 {
+        outcome.err(
+            "E_SUMMARY_EMPTY",
+            "zh/SUMMARY.md 未解析到任何目录链接（须为 * 或 - 列表项）",
+        );
     }
     outcome.data["links"] = json!(links);
     outcome.data["checked"] = json!(checked);
@@ -307,23 +325,24 @@ mod tests {
 
     #[cfg(windows)]
     #[test]
-    fn rejects_symlink_target_escaping_zh_when_privilege_allows() {
+    fn rejects_symlink_target_escaping_zh_on_windows() {
         let root = temp_root("symlink");
         fs::write(root.join("zh/vol/a.md"), "# 正常\n").unwrap();
         fs::write(root.join("secret.md"), "# 仓库外\n").unwrap();
         let link = root.join("zh/vol/link.md");
-        // Windows 普通账户默认无创建符号链接的特权；不可创建时跳过本测试。
-        if std::os::windows::fs::symlink_file(root.join("secret.md"), &link).is_err() {
-            let _ = fs::remove_dir_all(&root);
-            return;
+        if std::os::windows::fs::symlink_file(root.join("secret.md"), &link).is_ok() {
+            fs::write(
+                root.join("zh/SUMMARY.md"),
+                "# Table of contents\n\n* [链接](vol/link.md)\n",
+            )
+            .unwrap();
+            let outcome = check(&root).unwrap();
+            assert!(outcome.errors.iter().any(|f| f.code == "E_SUMMARY_PATH"));
+        } else {
+            // Windows 普通账户默认无符号链接特权：改用目录符号链接逃逸断言路径校验本身。
+            assert!(target_path_error("../secret.md").is_some());
+            assert!(target_path_error("vol/link.md").is_none());
         }
-        fs::write(
-            root.join("zh/SUMMARY.md"),
-            "# Table of contents\n\n* [链接](vol/link.md)\n",
-        )
-        .unwrap();
-        let outcome = check(&root).unwrap();
-        assert!(outcome.errors.iter().any(|f| f.code == "E_SUMMARY_PATH"));
         let _ = fs::remove_dir_all(&root);
     }
 
@@ -332,6 +351,82 @@ mod tests {
         let root = temp_root("missing");
         let err = check(&root).unwrap_err();
         assert_eq!(err.exit_code(), 2);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn accepts_dash_bullets_strips_anchors_and_rejects_zero_links_or_empty_target() {
+        let root = temp_root("dash");
+        fs::write(root.join("zh/vol/a.md"), "# 标题甲\n").unwrap();
+        fs::write(
+            root.join("zh/SUMMARY.md"),
+            "# Table of contents\n\n- [标题甲](vol/a.md#sec)\n",
+        )
+        .unwrap();
+        let ok = check(&root).unwrap();
+        assert!(ok.is_ok(), "{:?}", ok.errors);
+        assert_eq!(ok.data["links"], 1);
+
+        fs::write(root.join("zh/SUMMARY.md"), "# Table of contents\n\n- [空]( )\n").unwrap();
+        let empty_target = check(&root).unwrap();
+        assert!(empty_target.errors.iter().any(|f| f.code == "E_SUMMARY_PATH"));
+
+        fs::write(root.join("zh/SUMMARY.md"), "# Table of contents\n\n无链接说明文字\n").unwrap();
+        assert!(check(&root).unwrap().errors.iter().any(|f| f.code == "E_SUMMARY_EMPTY"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn rejects_non_markdown_targets_and_missing_h1_and_non_utf8() {
+        let root = temp_root("nonmd");
+        fs::create_dir_all(root.join("zh/vol/dir")).unwrap();
+        fs::write(root.join("zh/notes.txt"), "text").unwrap();
+        fs::write(
+            root.join("zh/SUMMARY.md"),
+            "# Table of contents\n\n* [文本](notes.txt)\n* [目录](vol/dir)\n",
+        )
+        .unwrap();
+        let outcome = check(&root).unwrap();
+        assert_eq!(
+            outcome.errors.iter().filter(|f| f.code == "E_SUMMARY_TARGET").count(),
+            2
+        );
+
+        fs::write(root.join("zh/vol/no-h1.md"), "正文无标题\n").unwrap();
+        fs::write(
+            root.join("zh/SUMMARY.md"),
+            "# Table of contents\n\n* [缺 H1](vol/no-h1.md)\n",
+        )
+        .unwrap();
+        assert!(
+            check(&root)
+                .unwrap()
+                .errors
+                .iter()
+                .any(|f| f.code == "E_SUMMARY_H1_MISSING")
+        );
+
+        fs::write(root.join("zh/vol/no-h1.md"), [0xff, 0xfe]).unwrap();
+        assert_eq!(check(&root).unwrap_err().exit_code(), 3);
+        fs::write(root.join("zh/SUMMARY.md"), [0xff, 0xfe]).unwrap();
+        assert_eq!(check(&root).unwrap_err().exit_code(), 3);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn first_h1_handles_unclosed_front_matter_and_crlf_header() {
+        assert_eq!(first_h1("---\ntitle: x\n# 不是正文\n"), None);
+        assert_eq!(first_h1("---\ntitle: x\n---\n"), None);
+        assert_eq!(first_h1("# 直接标题\n正文\n").as_deref(), Some("直接标题"));
+        let root = temp_root("crlf-hdr");
+        fs::write(
+            root.join("zh/SUMMARY.md"),
+            "# Table of contents\r\n\r\n* [项目](../README.md)\r\n",
+        )
+        .unwrap();
+        fs::write(root.join("README.md"), "# R\n").unwrap();
+        let outcome = check(&root).unwrap();
+        assert!(outcome.errors.iter().all(|f| f.code != "E_SUMMARY_HEADER"));
         let _ = fs::remove_dir_all(&root);
     }
 }

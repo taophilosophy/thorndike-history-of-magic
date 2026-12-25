@@ -7,8 +7,10 @@ use std::sync::LazyLock;
 use regex::Regex;
 use serde_json::json;
 
+use std::collections::BTreeMap;
+
 use crate::outcome::{AppError, Outcome};
-use crate::util::{collect_files, rel};
+use crate::util::{collect_files, read_text, rel};
 
 static MARKER_RE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"<!--\s*p\.([A-Za-z0-9-]+)\s*-->").expect("valid marker regex"));
@@ -22,20 +24,38 @@ static REF_RE: LazyLock<Regex> =
 pub fn check(root: &Path) -> Result<Outcome, AppError> {
     let en_dir = root.join("en");
     let zh_dir = root.join("zh");
+    if !en_dir.is_dir() {
+        return Err(AppError::Missing(format!("en/ 目录不存在: {}", rel(root, &en_dir))));
+    }
     let mut en_files = Vec::new();
     collect_files(&en_dir, "md", &mut en_files);
     en_files.sort();
+    if en_files.is_empty() {
+        return Err(AppError::Missing(format!(
+            "en/ 下无 Markdown 文件: {}",
+            rel(root, &en_dir)
+        )));
+    }
 
     let mut outcome = Outcome::new(json!({"en_files": en_files.len(), "markers": 0, "translated_markers": 0}));
     let mut total_markers = 0usize;
     let mut translated = 0usize;
     for en_file in &en_files {
         let rel_en = rel(root, en_file);
-        let Ok(en_text) = std::fs::read_to_string(en_file) else {
-            outcome.err("E_PAGES_READ", format!("读取失败: {rel_en}"));
-            continue;
-        };
-        let en_markers: BTreeSet<String> = MARKER_RE.captures_iter(&en_text).map(|c| c[1].to_string()).collect();
+        let en_text = read_text(en_file, &rel_en)?;
+        let mut en_counts: BTreeMap<String, usize> = BTreeMap::new();
+        for cap in MARKER_RE.captures_iter(&en_text) {
+            *en_counts.entry(cap[1].to_string()).or_insert(0) += 1;
+        }
+        for (label, count) in &en_counts {
+            if *count > 1 {
+                outcome.err(
+                    "E_PAGES_DUP_ANCHOR",
+                    format!("{rel_en}: 页锚点 <!-- p.{label} --> 重复出现 {count} 次"),
+                );
+            }
+        }
+        let en_markers: BTreeSet<String> = en_counts.into_keys().collect();
         total_markers += en_markers.len();
         let rel_zh = rel_en.strip_prefix("en/").unwrap_or(&rel_en);
         let zh_file = zh_dir.join(rel_zh);
@@ -45,13 +65,11 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
             }
             continue;
         }
-        let Ok(zh_text) = std::fs::read_to_string(&zh_file) else {
-            outcome.err("E_PAGES_READ", format!("读取失败: zh/{rel_zh}"));
-            continue;
-        };
+        let zh_text = read_text(&zh_file, &format!("zh/{rel_zh}"))?;
         let zh_content_lines = zh_text.lines().filter(|line| !line.trim().is_empty()).count();
         let mut refs = BTreeSet::new();
         let mut defs = BTreeSet::new();
+        let mut def_counts: BTreeMap<String, usize> = BTreeMap::new();
         for line in zh_text.lines() {
             if let Some(cap) = DEF_RE.captures(line) {
                 let key = cap[1].to_string();
@@ -62,11 +80,20 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
                         format!("zh/{rel_zh}: 脚注 pg{key} 的页码文本为“{value}”"),
                     );
                 }
+                *def_counts.entry(key.clone()).or_insert(0) += 1;
                 defs.insert(key);
             } else {
                 for cap in REF_RE.captures_iter(line) {
                     refs.insert(cap[1].to_string());
                 }
+            }
+        }
+        for (key, count) in &def_counts {
+            if *count > 1 {
+                outcome.err(
+                    "E_PAGES_DUP_DEF",
+                    format!("zh/{rel_zh}: 页码脚注定义 [^pg{key}] 重复 {count} 次"),
+                );
             }
         }
         for r in &refs {
@@ -185,6 +212,46 @@ mod tests {
         let codes: Vec<_> = outcome.errors.iter().map(|f| f.code.as_str()).collect();
         assert!(codes.contains(&"E_PAGES_REF"));
         assert!(codes.contains(&"E_PAGES_SET"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn missing_or_empty_en_is_input_missing_not_fake_green() {
+        let root = temp_root("empty-en");
+        fs::remove_dir_all(root.join("en")).unwrap();
+        assert_eq!(check(&root).unwrap_err().exit_code(), 2);
+        fs::create_dir_all(root.join("en")).unwrap();
+        assert_eq!(check(&root).unwrap_err().exit_code(), 2);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn flags_duplicate_en_anchors_and_duplicate_zh_definitions() {
+        let root = temp_root("dups");
+        fs::write(root.join("en/vol/a.md"), "# A\n\n<!-- p.1 -->\ntext\n<!-- p.1 -->\n").unwrap();
+        fs::write(
+            root.join("zh/vol/a.md"),
+            "# 甲\n\n正文[^pg1]\n\n[^pg1]: 原书第 1 页。\n[^pg1]: 原书第 1 页。\n",
+        )
+        .unwrap();
+        let outcome = check(&root).unwrap();
+        let codes: Vec<_> = outcome.errors.iter().map(|f| f.code.as_str()).collect();
+        assert!(codes.contains(&"E_PAGES_DUP_ANCHOR"), "{codes:?}");
+        assert!(codes.contains(&"E_PAGES_DUP_DEF"), "{codes:?}");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn missing_zh_mirror_warns_and_invalid_utf8_is_data_error() {
+        let root = temp_root("edges");
+        fs::write(root.join("en/vol/a.md"), "# A\n<!-- p.1 -->\n").unwrap();
+        let no_zh = check(&root).unwrap();
+        assert!(no_zh.is_ok());
+        assert!(no_zh.warnings.iter().any(|w| w.code == "W_PAGES_NO_ZH"));
+
+        fs::write(root.join("zh/vol/a.md"), [0xff, 0xfe]).unwrap();
+        let err = check(&root).unwrap_err();
+        assert_eq!(err.exit_code(), 3);
         let _ = fs::remove_dir_all(&root);
     }
 }

@@ -5,7 +5,7 @@ use std::path::Path;
 use serde_json::json;
 
 use crate::outcome::{AppError, Outcome};
-use crate::util::{collect_files, count_quote_marks, is_apostrophe, rel};
+use crate::util::{collect_files, count_quote_marks, is_apostrophe, read_text, rel};
 
 /// 围栏代码块的开闭状态（字符与围栏长度，闭合围栏不得短于开启围栏）。
 #[derive(Clone, Copy)]
@@ -14,9 +14,19 @@ struct Fence {
     len: usize,
 }
 
-/// 识别行首围栏代码块（允许前置缩进），支持 ``` 与 ~~~。
+/// 去除最多 3 个前导空格（CommonMark 围栏缩进上限；4 个及以上空格属于缩进代码块，不开围栏）。
+fn strip_fence_indent(line: &str) -> Option<&str> {
+    let trimmed = line.trim_start_matches(' ');
+    if line.len() - trimmed.len() > 3 {
+        None
+    } else {
+        Some(trimmed)
+    }
+}
+
+/// 识别行首围栏代码块（CommonMark 允许 0–3 个前导空格），支持 ``` 与 ~~~。
 fn opening_fence(line: &str) -> Option<Fence> {
-    let trimmed = line.trim_start();
+    let trimmed = strip_fence_indent(line)?;
     let marker = trimmed.chars().next()?;
     if !matches!(marker, '`' | '~') {
         return None;
@@ -32,9 +42,11 @@ fn opening_fence(line: &str) -> Option<Fence> {
     Some(Fence { marker, len })
 }
 
-/// 判断当前行是否闭合给定围栏（允许前置缩进与行末空白）。
+/// 判断当前行是否闭合给定围栏（0–3 个前导空格与行末空白）。
 fn closes_fence(line: &str, fence: Fence) -> bool {
-    let trimmed = line.trim_start();
+    let Some(trimmed) = strip_fence_indent(line) else {
+        return false;
+    };
     let len = trimmed.chars().take_while(|&ch| ch == fence.marker).count();
     len >= fence.len && trimmed.chars().skip(len).all(char::is_whitespace)
 }
@@ -112,8 +124,8 @@ fn is_generated_registry(relpath: &str) -> bool {
 /// 执行引号体例检查（跳过围栏代码块、行内代码与两登记册装配产物）。
 pub fn check(root: &Path) -> Result<Outcome, AppError> {
     let zh_dir = root.join("zh");
-    if !zh_dir.exists() {
-        return Err(AppError::Missing("zh/ 目录不存在".to_string()));
+    if !zh_dir.is_dir() {
+        return Err(AppError::Missing("zh/ 目录不存在或不是目录".to_string()));
     }
     let mut files = Vec::new();
     collect_files(&zh_dir, "md", &mut files);
@@ -127,10 +139,7 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
             continue;
         }
         checked += 1;
-        let Ok(text) = std::fs::read_to_string(file) else {
-            outcome.err("E_QUOTE_READ", format!("读取失败: {relpath}"));
-            continue;
-        };
+        let text = read_text(file, &relpath)?;
         let masked = mask_code_blocks(&text);
         let scan_text = masked.join("\n");
         for (lineno, line) in masked.iter().enumerate() {
@@ -155,13 +164,30 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
         }
         let d_open = count_quote_marks(&scan_text, '“');
         let d_close = count_quote_marks(&scan_text, '”');
-        if d_open != d_close {
+        let mut depth = 0usize;
+        let mut inverted = false;
+        for ch in scan_text.chars() {
+            match ch {
+                '“' => depth += 1,
+                '”' => {
+                    if depth == 0 {
+                        inverted = true;
+                    } else {
+                        depth -= 1;
+                    }
+                }
+                _ => {}
+            }
+        }
+        if d_open != d_close || inverted {
             issues += 1;
             outcome.err(
                 "E_QUOTE_PAIR",
-                format!("{relpath}: 双引号不成对（“={d_open}，”={d_close}）"),
+                format!("{relpath}: 双引号不成对或顺序颠倒（“={d_open}，”={d_close}，先闭后开={inverted}）"),
             );
         }
+        // 单引号保留计数配对：西文所有格后紧跟右双引号（如 Thorndike’s”）在标点归属上存在歧义，
+        // 严格栈配对会误报，而双引号无撇号歧义已做顺序检查。
         let s_open = count_quote_marks(&scan_text, '‘');
         let s_close = count_quote_marks(&scan_text, '’');
         if s_open != s_close {
@@ -171,6 +197,9 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
                 format!("{relpath}: 单引号不成对（‘={s_open}，’={s_close}）"),
             );
         }
+    }
+    if checked == 0 {
+        outcome.err("E_QUOTE_EMPTY", "zh/ 下没有可检查的非豁免 Markdown 文件");
     }
     outcome.data["files"] = json!(files.len());
     outcome.data["checked"] = json!(checked);
@@ -296,5 +325,65 @@ mod tests {
         assert_eq!(outcome.errors.len(), 2);
         assert!(outcome.errors.iter().all(|f| f.code == "E_QUOTE"));
         let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn empty_or_non_dir_zh_and_all_exempt_are_not_fake_green() {
+        let root = temp_zh("empty-zh");
+        assert!(check(&root).unwrap().errors.iter().any(|f| f.code == "E_QUOTE_EMPTY"));
+        fs::write(root.join("zh/shu-yu-biao.md"), "ok").unwrap();
+        assert!(check(&root).unwrap().errors.iter().any(|f| f.code == "E_QUOTE_EMPTY"));
+
+        fs::remove_dir_all(root.join("zh")).unwrap();
+        fs::write(root.join("zh"), "not a directory").unwrap();
+        assert_eq!(check(&root).unwrap_err().exit_code(), 2);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn four_space_indented_fence_does_not_mask_following_body() {
+        let root = temp_zh("indent4");
+        // 4 空格缩进的 ``` 在 CommonMark 中是缩进代码块文本，不能开启围栏掩蔽后续正文的禁引号。
+        fs::write(root.join("zh/a.md"), "    ```text\n正文出现直角引号「禁」与“未闭合\n").unwrap();
+        let outcome = check(&root).unwrap();
+        assert!(
+            outcome.errors.iter().any(|f| f.code == "E_QUOTE"),
+            "{:?}",
+            outcome.errors
+        );
+        assert!(outcome.errors.iter().any(|f| f.code == "E_QUOTE_PAIR"));
+
+        // 闭合围栏也不得带 4 个前导空格。
+        fs::write(
+            root.join("zh/a.md"),
+            "```text\n代码内 \"直引号\"\n    ```\n正文「直角」\n```\n",
+        )
+        .unwrap();
+        let masked_ok = check(&root).unwrap();
+        assert!(masked_ok.is_ok(), "{:?}", masked_ok.errors);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn detects_reversed_double_quotes_and_invalid_utf8() {
+        let root = temp_zh("reversed");
+        fs::write(root.join("zh/a.md"), "先闭后开 ”引号“ 测试。\n").unwrap();
+        assert!(check(&root).unwrap().errors.iter().any(|f| f.code == "E_QUOTE_PAIR"));
+
+        fs::write(root.join("zh/a.md"), [0xff, 0xfe]).unwrap();
+        assert_eq!(check(&root).unwrap_err().exit_code(), 3);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn fence_opening_rejects_backtick_in_info_and_mismatched_close_suffix() {
+        assert!(opening_fence("```rust`code").is_none());
+        assert!(opening_fence("  ```rust").is_some());
+        assert!(opening_fence("    ```rust").is_none());
+        let fence = opening_fence("````").unwrap();
+        assert!(closes_fence("````  ", fence));
+        assert!(!closes_fence("```", fence));
+        assert!(!closes_fence("```` extra", fence));
+        assert!(!closes_fence("    ````", fence));
     }
 }

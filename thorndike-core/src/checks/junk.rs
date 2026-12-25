@@ -199,25 +199,18 @@ fn check_tracked_git_entries(root: &Path, outcome: &mut Outcome) {
         }
     };
     let mut seen: BTreeSet<&str> = BTreeSet::new();
-    let mut tracked_py = 0usize;
-    let mut tracked_pdf = 0usize;
-    let mut path_issues = 0usize;
-    let mut oversize = 0usize;
     for p in &paths {
         if !seen.insert(p.as_str()) {
             outcome.err("E_GIT_DUP", format!("git 索引重复路径：{p}"));
         }
         if let Some(reason) = tracked_path_issue(p) {
-            path_issues += 1;
             outcome.err("E_GIT_PATH", format!("Git 索引路径违规（{reason}）：{p:?}"));
         }
         let lower = p.to_ascii_lowercase();
         if lower.ends_with(".py") {
-            tracked_py += 1;
             outcome.err("E_GIT_PY", format!("禁止入库 Python 脚本（R-14 / rules/05 R8.4）：{p}"));
         }
         if lower.ends_with(".pdf") {
-            tracked_pdf += 1;
             outcome.err("E_GIT_PDF", format!("PDF 文件禁止入库（应存本地 `_sources/`）：{p}"));
         }
         let full = root.join(PathBuf::from(p));
@@ -226,7 +219,6 @@ fn check_tracked_git_entries(root: &Path, outcome: &mut Outcome) {
             && !meta.file_type().is_symlink()
             && meta.len() > MAX_TRACKED_BYTES
         {
-            oversize += 1;
             outcome.err(
                 "E_GIT_SIZE",
                 format!(

@@ -91,8 +91,7 @@ fn stays_under(base: &Path, full: &Path) -> bool {
 /// 执行底本检查。
 pub fn check(root: &Path) -> Result<Outcome, AppError> {
     let path = root.join("baseline/sources.json");
-    let text =
-        std::fs::read_to_string(&path).map_err(|e| AppError::Missing(format!("无法读取 {}: {e}", rel(root, &path))))?;
+    let text = crate::util::read_text(&path, &rel(root, &path))?;
     let doc: Value =
         serde_json::from_str(&text).map_err(|e| AppError::Data(format!("{} 不是有效 JSON: {e}", rel(root, &path))))?;
     let volumes = doc
@@ -266,8 +265,7 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
         outcome.err("E_ALT_MANIFEST", message.clone());
         outcome.fail(AppError::Missing(message));
     } else {
-        let alt_text = std::fs::read_to_string(&alt_path)
-            .map_err(|e| AppError::Missing(format!("无法读取 {}: {e}", rel(root, &alt_path))))?;
+        let alt_text = crate::util::read_text(&alt_path, &rel(root, &alt_path))?;
         let alt_doc: Value = serde_json::from_str(&alt_text)
             .map_err(|e| AppError::Data(format!("{} 不是有效 JSON: {e}", rel(root, &alt_path))))?;
         let copies = alt_doc.get("copies").and_then(Value::as_array);
@@ -682,6 +680,18 @@ mod tests {
         let found = error_codes(&outcome);
         assert!(found.contains(&"E_SOURCE_FIELD"), "{found:?}");
         assert!(found.contains(&"E_SOURCE_VOLUME"), "{found:?}");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn non_utf8_manifests_return_data_error_not_missing() {
+        let root = valid_root("nonutf8");
+        fs::write(root.join("baseline/sources.json"), [0xff, 0xfe]).unwrap();
+        assert_eq!(check(&root).unwrap_err().exit_code(), 3);
+
+        let root = valid_root("alt-nonutf8");
+        fs::write(root.join("baseline/alt-sources.json"), [0xff, 0xfe]).unwrap();
+        assert_eq!(check(&root).unwrap_err().exit_code(), 3);
         let _ = fs::remove_dir_all(&root);
     }
 }

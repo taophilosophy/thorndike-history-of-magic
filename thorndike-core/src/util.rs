@@ -163,7 +163,7 @@ pub fn same_file(a: &Path, b: &Path) -> bool {
     let nb = normalized_existing_or_parent(b);
     #[cfg(windows)]
     {
-        return na.to_string_lossy().eq_ignore_ascii_case(&nb.to_string_lossy());
+        na.to_string_lossy().eq_ignore_ascii_case(&nb.to_string_lossy())
     }
     #[cfg(not(windows))]
     {
