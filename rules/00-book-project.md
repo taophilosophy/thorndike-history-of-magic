@@ -125,7 +125,7 @@ pending → cleared → ex-04_checked（源审计）→ tr-02_checked（初译�
 
 ## 6. 检查与工具
 
-6.1 本书 Rust 工具链含两个 crates（ADR-0134）：本书检查与工具内核 `thorndike-core/`（二进制 `thorndike`）与 SEP-CN Rust 内核的完全独立副本 `sep-core/`（二进制 `sep`，全量复用自 SEP-CN `9c61660f9`，无对 SEP-CN 路径的依赖）。二者同 workspace、均禁 `unsafe`，输出遵循同一 JSON 信封与退出码约定（0 成功、1 判据违例、2 输入缺失、3 数据/实现错误）。
+6.1 本书 Rust 工具链含两个 crates（ADR-0134）：本书检查与工具内核 `thorndike-core/`（二进制 `thorndike`）与 SEP-CN Rust 内核的完全独立副本 `sep-core/`（二进制 `sep`，全量复用自 SEP-CN `9c61660f9`，无对 SEP-CN 路径的依赖）。二者同 workspace、均禁 `unsafe`，输出遵循同一 JSON 信封与退出码约定（0 成功、1 判据违例、2 输入缺失、3 数据/实现错误）。**工具链铁律（ADR-0156，正文 `rules/05/rust-engineering.md` §11）**：全仓 LLVM 原生——Windows 宿主为 `x86_64-pc-windows-gnullvm`（llvm-mingw 的 clang／lld／llvm-ar 驱动＋Ninja），淘汰 MSVC 工具链通道，禁 GNU 工具；Linux 链接驱动为 clang（默认 lld）；CI 步骤脚本一律 pwsh；判定门禁为 `thorndike check toolchain`（并入 `repo`／`all`）。
 
 6.2 首批检查项：
 
@@ -135,10 +135,11 @@ pending → cleared → ex-04_checked（源审计）→ tr-02_checked（初译�
 * `thorndike check doc-size`：叙事/规则/规格文件超限检查；
 * `thorndike check junk`：根目录白名单与临时物检查；
 * `thorndike check pages`：`en/` 页锚点与 `zh/` 页脚注配对检查；
+* `thorndike check toolchain`：工具链铁律门禁（ADR-0156）：活体宿主三元组属 LLVM 原生宿主集、`.cargo/config.toml`／`rust-toolchain.toml`／`deny.toml`／`.github/workflows/*.yml` 无 MSVC／GNU 目标与工具、action 钉 SHA、默认 shell 为 pwsh；违例 `E_TOOLCHAIN_*`／`E_ACTION_UNPINNED`；
 * `thorndike check transcription`：页级台账与版式台账检查；
 * `thorndike errata check|render [--check]`：全局勘误表校验与生成（I 组，D-16／ADR-0145）；机器源 `baseline/errata/errata.jsonl`，人读册 `baseline/errata/errata.md` 由工具生成、禁手改；
 * `thorndike fb2 check|render [--check]`：俄语 FB2 → `ru/` GitBook 转换与 1:1 段落守恒（J 组，D-17／ADR-0146）；`rounds check|compare|alto`：多轮独立直读记录与 ALTO 4.4 导出（B0，D-14／ADR-0143）；
-* `thorndike check repo`／`all`：仓库门禁聚合（`all` 含 8 底本与 50 对校本哈希校验，58 本口径）；
+* `thorndike check repo`／`all`：仓库门禁聚合（`repo` 含 8 项、`all` 含 `sources` 共 8 底本与 50 对校本哈希校验，58 本口径）；
 * `sep termbase check|render|check-md`（及 `sep termbase` 其余子命令）：术语／人名 TBX 机器载体验证与 Markdown 装配（`sep-cn/term`／`sep-cn/person` 剖面；见 §3.6、§8；ADR-0135）；旧 `thorndike termbase` 仅留作旧 `thorndike/term` 剖面的过渡，不入本书门禁；
 * `sep-core/` 移植的其余检查与六轴工具（`axis`、`qchain`、`checks/*`）按本书数据适配与沙盘验证进度启用，清单与迁移矩阵见 `specs/081-sep-cn-full-reuse-and-flow-rehearsal/`（ADR-0134）；
 * `thorndike check junk` 的白名单由 `rules/layout.json` 单源生成（见 §8）。

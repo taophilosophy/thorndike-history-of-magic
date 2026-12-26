@@ -20,7 +20,7 @@
 
 ## 本地验证
 
-要求：Rust stable、`rustfmt`、`clippy`；无需 Node.js / Python / Bun。
+要求：Rust stable、`rustfmt`、`clippy`、`llvm-tools`；无需 Node.js / Python / Bun。工具链为 LLVM 原生（ADR-0156）：Windows 用 `x86_64-pc-windows-gnullvm` 宿主，并把 llvm-mingw 的 `bin`（`x86_64-w64-mingw32-clang`、`llvm-ar`）置于 PATH；Linux 链接驱动 clang（默认 lld）。
 
 ```sh
 cargo fmt --all -- --check
@@ -29,6 +29,7 @@ cargo test --locked
 cargo doc --no-deps --locked
 cargo deny check
 cargo llvm-cov --locked --workspace --summary-only
+./target/release/thorndike --json check toolchain
 # 仓库门禁（CI 同口径，不含底本 PDF 哈希）
 cargo run --locked --release -- check repo
 # 本地全量门禁（需 _sources/ 内八卷 PDF 在位）

@@ -20,7 +20,7 @@
 | `thorndike-core/` | 本书 Rust 检查与工具内核（二进制 `thorndike`，禁 `unsafe`） | 是 |
 | `sep-core/` | SEP-CN Rust 内核完全独立副本（二进制 `sep`；六轴、termbase 引擎、50+ 检查模块；全量复用自 SEP-CN `9c61660f9`，ADR-0134） | 是 |
 | `tools/` | 仅 `tools/data/*.json` 六轴数据表（8 件，随 `sep-core` 复用；无 Python 工具；ADR-0134 补记） | 是 |
-| `Cargo.toml`、`Cargo.lock`、`rust-toolchain.toml`、`rustfmt.toml`、`clippy.toml`、`deny.toml` | workspace、锁、工具链与 lint 配置 | 是 |
+| `Cargo.toml`、`Cargo.lock`、`rust-toolchain.toml`、`rustfmt.toml`、`clippy.toml`、`deny.toml`、`.cargo/` | workspace、锁、工具链与 lint 配置；`.cargo/config.toml` 为 LLVM 原生工具链声明（gnullvm／linux-gnu 链接器与 C 编译器、Ninja；ADR-0156） | 是 |
 | `rules/layout.json` | 根级布局唯一事实源 | 是 |
 | `.github/` | CI（`ci.yml`、`codeql.yml`、`scorecard.yml`、`links.yml`、`format.yml`）、`.github/codeql`、`.github/lychee.toml`、CODEOWNERS、PR 与 issue 模板、Dependabot | 是 |
 | `README.md`、`AGENTS.md`、`RIGHTS.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`CODE_OF_CONDUCT.md`、`CHANGELOG.md`、`SECURITY.md`、`NOTICE`、`LICENSE`、`CITATION.cff`、`DEPENDENCIES.md` | 叙事文档、治理与许可／依赖登记 | 是 |

@@ -10,6 +10,7 @@
 * **081** — [081-sep-cn-full-reuse-and-flow-rehearsal](081-sep-cn-full-reuse-and-flow-rehearsal/spec.md)：SEP-CN 全量复用与翻译流程预备（迁移总案；ADR-0134／0135／0136）。状态：迁移主体完成、只读沙盘已出；翻译试金石另批。
 * **082** — [082-quality-debt-remediation](082-quality-debt-remediation/spec.md)：质量债专项（Markdown 表格式与 `sep-core` 重复逻辑／路径适配；ADR-0142）。状态：planned（R11 立项，执行另批；其中 markdownlint 存量治理经用户 2026-12-25 指示暂停）。
 * **083** — [083-full-audit-and-remediation](083-full-audit-and-remediation/spec.md)：全仓审计与规范化整改（源码、安全、仓库卫生、文档口径；ADR-0154）。状态：**已完成（2026-12-25）**；`thorndike-core` 行覆盖 91.59%、`sep-core` 74.22%；lint 子项按用户指示跳过。
+* **085** — [085-toolchain-ironlaw](085-toolchain-ironlaw/spec.md)：工具链铁律与工具链／依赖升级（LLVM 原生、淘汰 MSVC 通道、禁 GNU；ADR-0156）。状态：**执行中**（工具链切换与门禁在 worktree 全绿；本机旧版卸载与 CI 实跑待用户确认）。
 
 ## SEP-CN 流程规格复刻（参照文本；ADR-0136）
 

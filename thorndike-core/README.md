@@ -18,7 +18,7 @@ thorndike-core/
   src/fb2.rs           俄语 FB2 → GitBook Markdown 转换与 1:1 段落清单（001-J1，D-17／ADR-0146）
   src/rounds.rs        多轮独立直读记录校验、比较与 ALTO 4.4 导出（001-B0，D-14／ADR-0143）
   src/util.rs          文件遍历、SHA-256、罗马数字、引号与 JSON 辅助
-  src/checks/          七项只读检查器
+  src/checks/          八项只读检查器
     sources.rs         底本与对校（alt）PDF SHA-256 / 字节数 / 登记完整性
     summary.rs         zh/SUMMARY.md 首行、链接与 H1 一致性
     quotes.rs          zh/ 禁止引号、直引号与配对
@@ -26,6 +26,7 @@ thorndike-core/
     junk.rs            根目录白名单（读 rules/layout.json 单源）
     pages.rs           en 页锚点与 zh 页码脚注配对（骨架态零告警）
     transcription.rs   页级台账、页锚点、脚注配对与版式台账
+    toolchain.rs       工具链铁律：活体宿主＋.cargo／rust-toolchain／deny／工作流（ADR-0156）
   tests/cli.rs         二进制级集成测试（退出码/信封/真实仓库门禁）
   tests/tei_cli.rs     tei 子命令二进制级集成测试（001-C0）
 ```
@@ -45,8 +46,9 @@ thorndike [--json] [--root <DIR>] check <WHAT>
 | `junk` | 根目录白名单（ADR-0023）＋ Git 索引卫生（无控制字符/反斜杠路径、禁 `.py`/`.pdf`、单文件 ≤10 MiB，存在 `.git` 时生效） |
 | `pages` | 核对 `en/` 页锚点与 `zh/` 页码脚注；`zh/` 骨架态不产生待译告警 |
 | `transcription` | 页级/版式台账、页锚点顺序、脚注配对、页边段落小标题与分栏/续接一致性 |
-| `all` | 聚合全部七项（含 8 底本与 50 对校本哈希，58 本口径；需本地 `_sources/`，缺失即 `E_SOURCE_MISSING`） |
-| `repo` | 聚合除 `sources` 外的六项（CI 用，无需 PDF） |
+| `toolchain` | 工具链铁律（ADR-0156）：活体宿主属 LLVM 原生宿主集；`.cargo/config.toml`／`rust-toolchain.toml`／`deny.toml`／`.github/workflows/*.yml` 无 MSVC／GNU 目标与工具、action 钉 SHA、默认 shell 为 pwsh；违例码 `E_TOOLCHAIN_*`／`E_ACTION_UNPINNED` |
+| `all` | 聚合全部八项（含 8 底本与 50 对校本哈希，58 本口径；需本地 `_sources/`，缺失即 `E_SOURCE_MISSING`） |
+| `repo` | 聚合除 `sources` 外的七项（CI 用，无需 PDF） |
 
 ```text
 thorndike [--json] [--root <DIR>] termbase check
@@ -146,11 +148,12 @@ cargo llvm-cov --locked -p sep-core --lcov --output-path target/llvm-cov/sep.inf
 ./target/release/sep --json termbase check --kind persons --idempotent
 ./target/release/sep --json termbase render --kind terms|persons --check
 ./target/release/sep --json termbase check-md --kind terms|persons
+./target/release/thorndike --json check toolchain
 cargo run --locked --release -- check repo
 cargo run --locked --release -- tei check <TEI>      # 001-C0；project 见上
 ```
 
-CI（`.github/workflows/ci.yml`）执行上述标准命令的 CI 可执行子集，另跑 `sep termbase` 六项、分 crate 覆盖率阈值（thorndike-core ≥90%／sep-core ≥60%）与 markdownlint 两步；thorndike-core 行覆盖率 **90.13%**（2026-12-24 本地实测，`--fail-under-lines 90` 通过；`content.rs` 97.61%，余债为 `witness` 81.95%／`fb2` 84.95%／`rounds` 86.60%），数值以 CI 日志为准。本地 `check all` 额外校验 `_sources/` 的 8 底本＋50 对校本（58 本口径）哈希。Dependabot 每周检查 Cargo 与 GitHub Actions 升级。依赖与替代方案见根目录 `DEPENDENCIES.md`。
+CI（`.github/workflows/ci.yml`，默认 shell pwsh）执行上述标准命令的 CI 可执行子集，另跑 `sep termbase` 六项、分 crate 覆盖率阈值（thorndike-core ≥90%／sep-core ≥60%）与 markdownlint 三条硬门；thorndike-core 行覆盖率 **91.38%**（14,340/15,693；2026-12-27 本地 gnullvm＋llvm-mingw 实测，`--fail-under-lines 90` 通过；sep-core 73.52%＝47,736/64,926），数值以 CI 日志为准。本地 `check all` 额外校验 `_sources/` 的 8 底本＋50 对校本（58 本口径）哈希。Dependabot 每周检查 Cargo 与 GitHub Actions 升级。依赖与替代方案见根目录 `DEPENDENCIES.md`；工具链为 LLVM 原生（`x86_64-pc-windows-gnullvm` 宿主＋llvm-mingw 的 clang／lld／llvm-ar，Linux 链接驱动 clang／默认 lld；铁律见 `rules/05/rust-engineering.md` §11）。
 
 ## 只读约束
 

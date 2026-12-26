@@ -6,7 +6,7 @@
 - 单一 owner：本文件是 Rust 工程约束的**唯一正文**；其他文件只引用，不复制条文。预算数值的唯一正文是 ADR-0111 表 1；标准登记的唯一正文是 `rules/standards.json`。
 - 助动词：应／不应＝要求；宜／不宜＝推荐，偏离须留痕；可＝允许。
 
-> **本书适配注（ADR-0128／ADR-0131，2026-12-19）**：本文件正文继承自 SEP-CN（三次再基线 HEAD `46d855e93`）。本书实际工程为 `thorndike-core/`（二进制 `thorndike`）；正文中的 `sep-core`／`sep` 读作对应物；`sep golden`／`sep clean`／`sep sync` 等子命令**已在 `sep-core/` 实现**（2026-12-25 二进制实测），按 `rules/00-book-project.md` §8.3 读作**本书不适用**而非“未实现”。第七条“CI 第三方白名单”按 ADR-0128 增补构建支持四 action；第六条“清理”的 `sep clean` 可用但不入本书门禁。
+> **本书适配注（ADR-0128／ADR-0131，2026-12-19；ADR-0156，2026-12-27）**：本文件正文继承自 SEP-CN（三次再基线 HEAD `46d855e93`）。本书实际工程为 `thorndike-core/`（二进制 `thorndike`）；正文中的 `sep-core`／`sep` 读作对应物；`sep golden`／`sep clean`／`sep sync` 等子命令**已在 `sep-core/` 实现**（2026-12-25 二进制实测），按 `rules/00-book-project.md` §8.3 读作**本书不适用**而非“未实现”。第七条“CI 第三方白名单”按 ADR-0128 增补构建支持四 action；第六条“清理”的 `sep clean` 可用但不入本书门禁。**§11 工具链铁律（ADR-0156）为本书新增，优先于继承正文中与 LLVM 原生冲突的表述**（如 R2.3 的 MSVC `/Brepro` 句已改）。
 
 ## 1 结构
 
@@ -20,7 +20,7 @@
 
 **R2.1** 工具链应滚动 latest stable；不应钉具体版本，不应承诺 MSRV。`rust-version` 不应作为兼容承诺。
 **R2.2** release note、SBOM 与 provenance 应记录 `rustc -V`、`cargo -V`、host triple。
-**R2.3** 可复现口径应限定为同一 `rustc` 版本内两次净构字节一致；跨版本不承诺。Windows MSVC 应使用 `/Brepro`；构建宜使用 `--remap-path-prefix` 与 `SOURCE_DATE_EPOCH`。
+**R2.3** 可复现口径应限定为同一 `rustc` 版本内两次净构字节一致；跨版本不承诺。Windows 通道链接器为 lld（llvm-mingw 驱动），lld 默认确定性输出、不写时间戳，**不应设 `/Brepro`**（R11）；release 应设 `[profile.release] trim-paths = "object"`（Cargo 1.101，RFC 3127）脱敏内嵌路径；构建宜以 `--remap-path-prefix` 与 `SOURCE_DATE_EPOCH` 辅助复核。
 **R2.4** stable 升级导致构建失败时，应按“工具链漂移”事件登记：升级前后 `rustc -V`、失败命令、最小复现、处置；不应静默回退。
 - owner：§2；判定器：`rustc -V`、两次净构 SHA-256、`results/t065-reproducibility.md`；偏离出口：漂移事件记录。
 
@@ -87,3 +87,14 @@
 **R10.3** 返工应按 R1 验收缺口／R2 手段先行／R3 基准漂移／R4 写入路径脱核／R5 证据推演登记；同一成因二次发案应升级防线。
 **R10.4** 本文件的修订应经 ADR；新增 `rules/12` 须 ADR；不应在多个文件复制同一约束正文。
 - owner：§10；判定器：`results/<task>-baseline.md`、ADR、独立复算记录；偏离出口：ADR。
+
+## 11 工具链铁律（LLVM 原生、淘汰 MSVC 通道、禁 GNU；ADR-0156）
+
+**R11.1（LLVM 原生）** Windows 构建链全部环节应只用 LLVM 系列工具：rustc 宿主与目标为 `x86_64-pc-windows-gnullvm`（宿主三元组应属 LLVM 原生宿主集：`*-windows-gnullvm`、`*-linux-gnu`、`*-linux-musl`、`*-apple-darwin`）；C／C++ 依赖编译器应取 llvm-mingw 带前缀驱动（`x86_64-w64-mingw32-clang`／`clang++`），链接器应取 llvm-mingw 驱动（lld），归档器应为 `llvm-ar`，构建驱动应为 `Ninja`。不应引入任何 GNU 构建工具（gcc／g++／ld／binutils／GNU Make）。
+**R11.2（淘汰 MSVC 工具链通道）** `.cargo/config.toml` 不应设 `*-windows-msvc`／`*-windows-gnu` 目标段；不应出现 `cl.exe`／`link.exe`／`lib.exe`／`MSBuild`／`nmake`／`vcvars*`／`dumpbin`／`clang-cl`／`lld-link` 或无歧义的 GNU 工具名。**库不是工具链**：取值含路径分隔符的载荷标识（如厂商预编译库目录名 `*-msvc`）不是目标配置，应放过。
+**R11.3（Linux 通道）** `[target.x86_64-unknown-linux-gnu] linker` 应为 `clang`（LLVM 驱动，不应为 `cc`／`gcc`）；该目标自 Rust 1.90 起默认 lld，不应写 `-C linker-features=-lld`；C 依赖 `CC`／`CXX`／`AR` 应为 `clang`／`clang++`／`llvm-ar`。
+**R11.4（工作流）** `.github/workflows/*.yml` 应声明 `defaults.run.shell: pwsh`（不以 GNU Bash 为默认 shell）；第三方 action 应钉 40 位提交 SHA（`docker://` 与本仓 `./` 动作豁免）；工具链安装／选择不应引用 msvc／gnu 宿主；`run:` 命令位置不应调用 MSVC／GNU 工具（GNU coreutils 别名在 pwsh 下是内建命令，仅在非 pwsh 时计违例；`grep`／`wc`／`sed`／`xargs` 等外部 GNU 程序在任何 shell 下均禁）。
+**R11.5（声明与依赖面）** `rust-toolchain.toml` `channel` 应为滚动 `stable`（R2.1 不变；gnullvm 宿主由机器级 `rustup override` 选择以保持可移植），`components` 应含 `rustfmt`／`clippy`／`llvm-tools`；`deny.toml` `[graph].targets` 应只列 `x86_64-unknown-linux-gnu` 与 `x86_64-pc-windows-gnullvm`。
+**R11.6（程序门禁）** `thorndike check toolchain` 应校验活体宿主与上述配置、工作流、`deny.toml`，并应并入 `check all`／`check repo`；违例码 `E_TOOLCHAIN_*`／`E_ACTION_UNPINNED`；不应以人工目测替代。
+**R11.7（本机清理）** 卸载 MSVC 构建工具（Build Tools／Windows SDK）、MSVC 与旧版本工具链、`llvm-shim` 兜底及旧 llvm-mingw 属机器级不可逆动作，应逐项取得用户确认后执行；执行后机器只保留 LLVM 原生工具链（`stable` 宿主为 `x86_64-pc-windows-gnullvm`、llvm-mingw `bin` 常驻 PATH）。
+- owner：§11；判定器：`thorndike --json check toolchain`、`cargo deny check`、`cargo clippy --all-targets --locked -- -D warnings -D unsafe_code`、两步 `cargo llvm-cov`、工作流 diff；偏离出口：ADR（须新号，注明承本铁律）。

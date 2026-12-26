@@ -185,6 +185,7 @@
 | [0151](0151-ADR-0150实施状态更新（witness已交付与落盘句失效）.md) | ADR-0150 实施状态更新（只追加）：witness 四命令与契约 `contracts/textlayer-witness.md`（47 条）已于 2026-12-23 交付验收、A 轨已可用；0150 条 4.1／4.7 的“待新增”与 0147–0150 文首“草案阶段不落 `rules/adr/`、不改索引”句失效；**只追加修订实施状态**，0150 的决策、门槛（含条 4.6 附表初值）与判据不变；八卷全量 A 轨实测与附表补值仍待 K2 | accepted（2026-12-24） |
 | [0152](0152-K2实测驱动的判据层与体积订正（新增L6归一层）.md) | K2 实测驱动的判据层与体积订正（新增 L6 归一层）：判据层由 L5 改 L6（引号旁空格／行末连字符／词界合并归一）、L5 降为观测；四行门槛 VI 0.990／I 对校 0.985／I 底本 0.985／II 0.985，第二波补 9 行数值门槛（III–VIII；IV 底本记 `deferred`，待 K3 修 `extract`）；`disputed` 触发线 `<0.95`→`<0.90`、0.90 至门槛记 minor；**修订 ADR-0150 条 4.5／4.6 判据层与附表、条 7.1 体积**（两波 49 本剥离副本实测 5.747 GiB，原“约 1.5 GB”偏低约 4 倍） | accepted（2026-12-24） |
 | [0153](0153-OCR产物即Markdown与分语言markdownlint剖面.md) | OCR 产物即 Markdown 与分语言 markdownlint 剖面：Markdown 为 en／ru／zh 正文正本，TEI P5／ALTO 4.4／JSONL 保留为审计证据层；所有 OCR 轮次与未终稿产物均须确定性转 Markdown 并过对应语言剖面；草稿落 `baseline/transcription/<vol>/md-draft/<lang>/`；共享核心＋ en／ru／zh 三剖面（继承 ADR-0121）；存量全量 retro 到 0；修订 ADR-0121／0143／0146 与 001 四件套 | accepted（2026-12-25） |
+| [0156](0156-工具链铁律LLVM原生与工具链依赖升级.md) | 工具链铁律（LLVM 原生、淘汰 MSVC 通道、禁 GNU）：gnullvm 宿主＋llvm-mingw 驱动（clang／lld／llvm-ar）＋Ninja；`.cargo/config.toml` 入库、`thorndike check toolchain` 程序门禁并入 `repo`／`all`；依赖升 fancy-regex 0.22、tokio 1.55；引入 `trim-paths = "object"`、`llvm-tools` 组件；CI 步骤脚本改 pwsh、Bun 1.5.0、markdownlint-cli2 0.25.0；宪法 v1.2.0 | accepted（2026-12-27） |
 
 ## 编号分界与上游 ADR 处置（ADR-0131，2026-12-19）
 
