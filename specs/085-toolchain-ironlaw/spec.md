@@ -1,6 +1,6 @@
 # 085 工具链铁律与工具链／依赖升级（ADR-0156）
 
-状态：执行中（工具链切换与门禁已在本机 worktree 全绿；本机清理与 CI 实跑待用户确认）
+状态：已完成（2026-12-27）：main 推送至 `1bb4ace`，GitHub Actions 四工作流全绿（CI 含 quality 与 windows-gnullvm 两作业）；本机切换与清理已执行，需提权的两项残余登记于下
 
 ## 方向声明（`rules/08-intent-first.md` §1）
 
@@ -24,17 +24,17 @@
 7. **完整门禁实测（2026-12-27 00:49，gnullvm 宿主＋llvm-mingw 20261104）**：`cargo fmt --all -- --check` rc=0；clippy rc=0；`cargo build --release --locked` rc=0；`cargo test --locked` 全绿（库 268／CLI 9／TEI 2／sep-core 1182 等）；doc rc=0；deny 四项 ok；`check toolchain` rc=0（host=`x86_64-pc-windows-gnullvm`，workflows=5，violations=0）；`check repo` rc=0；`cargo llvm-cov` 两步阈值门 rc=0——thorndike-core 行覆盖 **91.38%**（14,340/15,693）、sep-core **73.52%**（47,736/64,926）（lcov 复算）。
 8. **日志**：`target/gate-d.log`、`target/gnullvm-trial-build.log`（worktree 本地，不入库）；本文件为摘要凭证。
 
-## 本机清理方案（待用户逐项确认后执行）
+## 本机清理执行记录（用户 2026-12-27 批准“全部执行”）
 
-| 项 | 动作 | 影响与说明 |
+| 项 | 动作 | 结果（2026-12-27） |
 | -- | ---- | ---- |
-| rustup msvc 工具链 | `rustup toolchain uninstall stable-x86_64-pc-windows-msvc 1.100-x86_64-pc-windows-msvc 1.100.1-x86_64-pc-windows-msvc` | 释放约 2.7 GiB；SEP-CN（只读）若在该机构建、其 `rust-toolchain.toml` 为 `channel=stable`，rustup 可能自动重装 msvc 宿主——需对 SEP-CN 目录设 `rustup override` 或接受自动重装。 |
-| rustup 旧 gnullvm | `rustup toolchain uninstall 1.100.0-x86_64-pc-windows-gnullvm 1.100.1-x86_64-pc-windows-gnullvm` | 旧版 1.100.x；当前 1.101.0 已装。 |
-| rustup 默认与仓库选择 | `rustup default stable-x86_64-pc-windows-gnullvm`；在仓库目录 `rustup override set stable-x86_64-pc-windows-gnullvm` | 仓库 `rust-toolchain.toml` 保持 `channel="stable"` 可移植；本机以 override 选择 gnullvm 宿主。 |
-| llvm-mingw | 下载解包 20261215（SHA256 `3a8a99a5…a2797`）至 `C:\Users\ykla\llvm-toolcache\`，PATH 指向 20261215 `bin`，删 20261104（约 739 MB＋旧 zip） | 本机目前仅 20261104；20261215 归档由并发会话下载中（未完成）。 |
-| 独立 LLVM | `winget upgrade LLVM.LLVM`（23.1.7→23.1.8） | 本机 `C:\Program Files\LLVM` 约 3.0 GiB；Rust gnullvm 已自带 llvm-tools 23.1.8，独立 LLVM 仅作通用工具（clang／clang++／lld-link）。 |
-| CMake | `winget upgrade Kitware.CMake`（4.5.1→4.5.2） | 本机已装；`CMAKE_GENERATOR=Ninja` 固定生成器。 |
-| MSVC Build Tools＋Windows SDK＋`.llvm-shim` | `winget uninstall`（Visual Studio 生成工具 2026 LTSC 18.11、Windows SDK 10.0.26100／28000）；删除 `C:\Users\ykla\.llvm-shim` 及其 USER PATH 条目 | 不可逆；影响依赖 MSVC 构建的其他本地项目（如有）与 `.llvm-shim` 兜底。 |
+| rustup msvc 工具链 | `rustup toolchain uninstall` msvc 三套 | 已执行：`stable-x86_64-pc-windows-msvc`／`1.100-x86_64-pc-windows-msvc` 执行前已不在盘（先前已卸），`1.100.1-x86_64-pc-windows-msvc` 已卸载；现存仅 `stable-x86_64-pc-windows-gnullvm` 与 `1.101.0-x86_64-pc-windows-gnullvm`。 |
+| rustup 旧 gnullvm | 卸载 1.100.0／1.100.1 gnullvm | 执行前已不在盘（已清）。 |
+| rustup 默认与 override | default 与仓库 override → gnullvm；WHCode → `1.101.0-x86_64-pc-windows-gnullvm`；SEP-CN → `stable-x86_64-pc-windows-gnullvm`（只写 rustup 状态，不改 SEP-CN 文件） | 已执行；`rustup override list` 三条在案。 |
+| llvm-mingw | 20261215 解包至 `C:\Users\ykla\llvm-toolcache\`；`C:\Users\ykla\llvm-mingw` junction 指向 20261215；删 20261104 与残片 | 已执行：归档 SHA256 `3a8a99a5…a2797`＋190,743,735 字节校验通过；clang 23.1.8／llvm-ar 23.1.8；20261104 目录、zip、`.part` 与两处残片已删。 |
+| 独立 LLVM | winget 升 23.1.8 | `winget upgrade LLVM.LLVM` 报“找不到可用的升级”（winget 源最高 23.1.7）；官方 `llvmorg-23.1.8` 发布资产无 Windows x64 安装包（仅 Linux 与 woa64.msi）→ 保留 23.1.7（Windows x64 最新可得）。 |
+| CMake | `winget upgrade Kitware.CMake` | 已升 4.5.1→4.5.2。 |
+| MSVC Build Tools／Windows SDK／`.llvm-shim` | winget 卸载；删 `.llvm-shim` 与 PATH 条目 | Build Tools 2026 目录执行前已不存在；`Microsoft.WindowsSDK.10.0.28000` 主包已卸（`Windows Kits\10` 2.6 GiB→4.3 MiB）；`.llvm-shim` 已不存在且 USER PATH 已无该条；USER PATH 含 `C:\Users\ykla\llvm-mingw\bin`。**残余（需提权）**：`Windows SDK AddOn`（MSI `{13D2A7A2-1B42-4C03-8F0F-697991259AEE}`，msiexec 非管理员 rc=1603）、`Microsoft Visual Studio Installer`（`C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe /uninstall`）、`C:\Program Files (x86)\Microsoft Visual Studio` 残余 177 MiB 与 `Windows Kits` 残余 4.3 MiB；在管理员 PowerShell 执行即可收尾。 |
 
 ## 未引入的新功能（用户 2026-12-27 裁定暂不启用）
 
@@ -45,3 +45,11 @@
 ## 批准记录
 
 用户 2026-12-27 逐项批准：本机清理全部执行（卸载 MSVC Build Tools／Windows SDK／msvc 与 1.100.x 工具链／`.llvm-shim`／llvm-mingw 20261104；切 `rustup default` 与仓库 override 到 gnullvm；llvm-mingw 20261215 校验启用；winget 升 LLVM 23.1.8、CMake 4.5.2）；新增 windows-gnullvm CI 作业；Cargo 新特性“只加 `build.warnings = "deny"`”（不设冷却期）；worktree 成果立即合入 main 并推送。
+
+## 推送与 CI 实跑（2026-12-27）
+
+合并方式：用户批准“立即合入 main 并推送”。`toolchain-trial` 7 提交（`d00b436`…`4e9135c`）以快进方式落到 main；主工作树并发水印会话未提交的 29 行新增（AGENTS.md／RIGHTS.md／rules/adr/README.md／rules/layout.json 的 `.markdownlint`／specs/README.md／cli.rs／lib.rs／util.rs 与 `wm.rs` 等）在合并后原样保留在工作区未提交。
+
+* 首轮 CI（`4e9135c`，run 51991775540）：**windows-gnullvm 作业成功**（llvm-mingw 20261215 在真实 CI 构建／测试通过）；quality 作业失败于 attestation 步骤——Ubuntu runner 无 unversioned `llvm-ar`。修复：`ci.yml` quality 作业新增 “Expose toolchain llvm-tools on PATH” 步（`rustc --print sysroot`/`lib/rustlib/x86_64-unknown-linux-gnu/bin` 的 `llvm-ar` 加入 `GITHUB_PATH`），提交 `1bb4ace`。
+* 二轮 CI（`1bb4ace`，2026-12-27）：`CI`（quality＋windows-gnullvm）、`CodeQL`、`Markdown 格式（只读）`、`OpenSSF Scorecard` **全部成功**。
+* 本机 20261215 复验：`cargo check --locked --all-targets` rc=0；`checks::toolchain` 19 单测全过（llvm-mingw 20261215／clang 23.1.8 驱动）。

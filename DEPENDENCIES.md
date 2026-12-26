@@ -9,10 +9,10 @@
 | Rust stable | rustc 1.101.0（2026-12-22，LLVM 23.1.8）／cargo 1.101.0；`channel-rust-stable.toml` date 2026-12-24 | 滚动 latest stable（ADR-0109）；`rust-toolchain.toml` 只锁 `channel = "stable"` 与 components `rustfmt`／`clippy`／`llvm-tools` |
 | Windows 宿主 | `x86_64-pc-windows-gnullvm`（Tier 2 with Host Tools） | 仓库级可移植；本机以 `rustup override` 选择 gnullvm 宿主，不用 MSVC 通道 |
 | Linux CI 宿主 | `x86_64-unknown-linux-gnu`（ubuntu-latest，24.04：clang 16／17／18 默认 18、PowerShell 7.6.10） | 链接驱动 `clang`；该目标自 Rust 1.90 起默认 lld；C 依赖 clang／clang++／llvm-ar |
-| C／C++ 工具链（Windows） | llvm-mingw（UCRT，x86_64 宿主包）：20261215（SHA256 `3a8a99a53ba23f48e8f9c41214e3170a97aeb1b0b7d9dd2eb4e2c514669a2797`，190,743,735 字节）落 `bin` 前置于 PATH；2026-12-26／27 试金石以 20261104（LLVM clang 23.1.5）通过，20261215 切换待批 | 提供 `x86_64-w64-mingw32-clang`／`clang++`（LLVM 驱动）、lld、`llvm-ar` 与 mingw-w64 UCRT 头／导入库；不含 GCC／binutils。rustup 自带 `rust-mingw` 自含组件缺 `advapi32`／`ole32` 等导入库，不足以独立链接 |
-| 构建驱动 | CMake（4.5.x；本机 4.5.1，winget 最新 4.5.2）＋Ninja 1.13.2 | `.cargo/config.toml` 固定 `CMAKE_GENERATOR = "Ninja"`；aws-lc-sys 走 cc 构建器（不调 CMake），Ninja 仅防其他 C 依赖落回 GNU Make／MSBuild |
+| C／C++ 工具链（Windows） | llvm-mingw（UCRT，x86_64 宿主包）20261215（SHA256 `3a8a99a53ba23f48e8f9c41214e3170a97aeb1b0b7d9dd2eb4e2c514669a2797`，190,743,735 字节）已解包至 `C:\Users\ykla\llvm-toolcache\llvm-mingw-20261215-ucrt-x86_64`；`C:\Users\ykla\llvm-mingw` junction 指向其 `bin`（2026-12-27 起本机生效；20261104 已删） | 提供 `x86_64-w64-mingw32-clang`／`clang++`（LLVM clang 23.1.8）、lld、`llvm-ar` 与 mingw-w64 UCRT 头／导入库；不含 GCC／binutils。rustup 自带 `rust-mingw` 自含组件缺 `advapi32`／`ole32` 等导入库，不足以独立链接 |
+| 构建驱动 | CMake 4.5.2（2026-12-27 winget 升级）＋Ninja 1.13.2 | `.cargo/config.toml` 固定 `CMAKE_GENERATOR = "Ninja"`；aws-lc-sys 走 cc 构建器（不调 CMake），Ninja 仅防其他 C 依赖落回 GNU Make／MSBuild |
 | aws-lc-sys | 0.48.0（随 `ureq → rustls → aws-lc-rs`） | Windows x86_64 默认找 `nasm.exe`；`.cargo/config.toml` 设 `AWS_LC_SYS_PREBUILT_NASM = "1"` 使用 crate 自带预编译对象（仅未装 NASM 时生效） |
-| 独立 LLVM | 23.1.8（本机 23.1.7，winget 升级待批） | 仅作通用工具（`C:\Program Files\LLVM\bin`）；Rust 覆盖率工具用工具链自带 `llvm-tools`（同 LLVM 23.1.8） |
+| 独立 LLVM | 23.1.7（Windows x64 最新可得：`winget` 源最高 23.1.7；官方 `llvmorg-23.1.8` 仅发 Linux 与 woa64.msi，无 Windows x64 安装包；2026-12-27 核实） | 仅作通用工具（`C:\Program Files\LLVM\bin`）；Rust 覆盖率工具用工具链自带 `llvm-tools`（LLVM 23.1.8）；llvm-mingw 20261215 亦为 clang 23.1.8 |
 | 发布可复现 | `[profile.release] trim-paths = "object"`（Cargo 1.101，RFC 3127） | 脱敏产物内嵌路径；lld 默认确定性、不设 `/Brepro` |
 
 ## thorndike-core（二进制 `thorndike`）
