@@ -1,0 +1,37 @@
+# 构建工具链配置（ADR-0156 工具链铁律：全仓 LLVM 原生、淘汰 MSVC 通道、禁 GNU）。
+#
+# 本文件只声明 LLVM 系列工具：编译器 clang／clang++、链接器 lld（Windows 经 llvm-mingw
+# 驱动；Linux 经 clang 驱动调用 rustc 默认的 lld）、归档器 llvm-ar、构建驱动 Ninja。
+# 不得出现 MSVC 工具链（cl.exe／link.exe／lib.exe／MSBuild／nmake）与 GNU 工具链
+# （gcc／g++／ld／ar／GNU Make）。判定门禁：`thorndike check toolchain`。
+
+[target.x86_64-pc-windows-gnullvm]
+# gnullvm 的链接器取 llvm-mingw 驱动（LLVM clang＋lld，另带 mingw-w64 UCRT 头与全部
+# Windows 导入库）。rustup 自带的 rust-mingw 自包含组件缺 advapi32／ole32 等导入库与
+# mingw 头，不足以独立支撑链接，故显式声明；不设 `/Brepro`——lld 默认确定性输出。
+linker = "x86_64-w64-mingw32-clang"
+
+[target.x86_64-unknown-linux-gnu]
+# 链接驱动取 clang（LLVM）而不是 `cc`（GCC 驱动）。x86_64-unknown-linux-gnu 自 Rust 1.90
+# 起默认使用 lld（rustc 向驱动传 `-fuse-ld=lld` 并以 sysroot 内 rust-lld 自包含链接），
+# 故不写 `-C linker-features`（`+lld` 已是默认；写 `-lld` 才是显式退回，门禁禁止）。
+linker = "clang"
+
+[env]
+# C 依赖（ureq → rustls → aws-lc-rs → aws-lc-sys）的编译器与归档器固定为 LLVM 系；
+# 目标段变量只在该目标构建时生效，不影响其他宿主。
+# Windows 取 llvm-mingw 的带前缀驱动（只存在于 llvm-mingw，缺失即显式失败；裸名 `clang`
+# 在 PATH 顺序变化时会落到官方 LLVM 的 MSVC 目标版 clang），与链接器同一来源。
+CC_x86_64_pc_windows_gnullvm = "x86_64-w64-mingw32-clang"
+CXX_x86_64_pc_windows_gnullvm = "x86_64-w64-mingw32-clang++"
+AR_x86_64_pc_windows_gnullvm = "llvm-ar"
+CC_x86_64_unknown_linux_gnu = "clang"
+CXX_x86_64_unknown_linux_gnu = "clang++"
+AR_x86_64_unknown_linux_gnu = "llvm-ar"
+
+# aws-lc-sys 在 Windows x86_64 默认调用 nasm.exe 汇编优化代码；未安装 NASM 时使用该 crate
+# 自带的预编译目标对象（仅 target_os = windows 且 x86_64 且检测不到 NASM 时生效）。
+AWS_LC_SYS_PREBUILT_NASM = "1"
+
+# CMake 生成器固定为 Ninja（Apache-2.0）；不落回 Unix Makefiles（GNU Make）或 MSBuild。
+CMAKE_GENERATOR = "Ninja"

@@ -1,7 +1,8 @@
 [graph]
+# 工具链铁律（ADR-0156）：Windows 通道为 gnullvm（LLVM 原生），MSVC 与 MinGW GNU 通道已淘汰。
 targets = [
   { triple = "x86_64-unknown-linux-gnu" },
-  { triple = "x86_64-pc-windows-msvc" },
+  { triple = "x86_64-pc-windows-gnullvm" },
 ]
 
 [advisories]

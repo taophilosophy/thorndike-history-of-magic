@@ -1,4 +1,5 @@
 [toolchain]
 channel = "stable"
-components = ["rustfmt", "clippy"]
+# llvm-tools：随工具链分发的 llvm-profdata／llvm-cov（cargo-llvm-cov 用），与 rustc 内置 LLVM 同版本。
+components = ["rustfmt", "clippy", "llvm-tools"]
 profile = "minimal"
