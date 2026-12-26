@@ -945,7 +945,7 @@ mod tests {
         "page_number": "",
         "page_number_position": "",
         "columns": 1,
-        "margin_notes": [],
+        "margin_headings": [],
         "footnote_columns": 2,
         "notes": ""
       },

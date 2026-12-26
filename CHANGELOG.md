@@ -37,6 +37,7 @@
 * 治理文档：`GOVERNANCE.md`、`CHANGELOG.md`、`.github/CODEOWNERS`、PR 模板与 issue 模板（ADR-0133）。
 * `rules/adr/0131`–`0133` 与 `specs/001-critical-en-base-text` 文本同步记录。
 
+* OCR 产物即 Markdown 与分语言 markdownlint 剖面（2026-12-25，ADR-0153）：Markdown 为 en／ru／zh 正文正本，TEI P5／ALTO 4.4／JSONL 保留为审计证据层；新增 `.markdownlint/base.markdownlint.jsonc` 共享核心与 `en/`、`ru/`、`zh/` 目录级剖面；全部 OCR 轮次与草稿转 Markdown 后按语言剖面把关。
 ### Changed
 
 * 宪法 **v1.1.2**（2026-12-25，ADR-0154）：第 I 条文字基准同步 ADR-0145（默认正确文本取各卷最新订正重印／再版读法，初版初印保留为底本扫描记录与页锚基准）。
@@ -56,6 +57,7 @@
 * `rules/05/ci-workflows.md`：markdownlint 基线复测（2026-12-19），补新增工作流与第三方 action 说明。
 * 标准登记联网复核记录（2026-12-19，见评估记录；“待核”条目已更新状态、来源与检索日）。
 
+* 页边段落小标题重分类（2026-12-26，D-22）：本书页边与段首齐平的短文字不是注释，重定为页边段落小标题（side-head）；`layout.jsonl` `margin_notes`→`margin_headings`，`transcription.rs` 校验与测试同步；`en/` 保持段首加粗 run-in；证据 `results/2026-12-26-margin-headings-reclassification.md`。
 ### Fixed
 
 * 判据层审计整改（2026-12-25，ADR-0154）：`pages`／`summary`／`quotes` 空扫假绿与重复页锚／脚注定义漏检；`summary` 仅认 `*` 列表与空目标；`quotes` 4 空格伪围栏与引号逆序；`transcription` `footnote_columns as u8` 溢出（256→0 绕过）、`"\n[^fn"` 正文误截断、跨文件重页、缺 `layout.jsonl` 不报；TEI 命名空间／NCName／`variantEncoding` 父级与 `location`、`span_matches` 倒置与混前缀、`gap` 非空文本、`xpath` 平方复杂度；`errata` `2026-02-31` 等非法日期通过；`content` 超大 `rows/cols` 内存放大、`render_locator` 路径逃逸、列位置互换漏检；`fb2` 缺脚注定义伪造空定义、输出路径静默覆盖、清单字典序章序错误；`witness --pages 1-4000000000` 展开 OOM、共享 Form XObject 二次绘制漏抽、`q` 栈无上限、registry 路径越界与 `u32` 截断；`rounds` ALTO `OtherTag` 属性注入、目录符号链接环、重复轮号伪共识、block `order` 非严格递增；CLI 参数错误退 2 与 BrokenPipe panic。

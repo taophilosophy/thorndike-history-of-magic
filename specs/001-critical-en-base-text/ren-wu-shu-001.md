@@ -63,9 +63,9 @@
 | R-12 | **页数注释（页锚）**：`en/` 每个印刷页界使用 `rules/00-book-project.md` §2.4 规定的 `<!-- p.N -->`／`<!-- p.xii -->`／`<!-- scan.N -->`；以初版初印文字基准本的印刷页标签为准，不以 PDF 页序代替；未印页码页用 `scan.N`，推定标签只入 `notes` |
 | R-13 | **逐段比较**：C 组以段落为比较单元（保留页级对齐）；每段均有读数矩阵与差异记录；不得以页级汇总或抽样代替逐段比较 |
 | R-14 | **标准与工具纪律**：比较格式按 `spec.md` §3.5 标准矩阵执行；TEI P5 为校勘正本，JSONL 为投影；新增工具用 Rust（禁止 `unsafe`），不新增 Python，落点在 `thorndike-core/`（不改 `sep-core/` 上游独立副本，ADR-0134；2026-12-21 安全审计经用户批准 R6–R9／ADR-0141 的 `sep-core/` 本地安全补丁及 H3 余项除外）；不宣称虚假 ISO/GB 合规；不改 SEP-CN |
-| R-15 | **逐页结构分析先行**：每页转写前必须由会话模型直接看页图完成版式结构分析并写入 `layout.jsonl`；至少覆盖页眉／页脚、页码位置、正文栏数、段落缩进与分段标志、边注侧别与原折行、脚注分栏与续接、表格／图版、页界断句断词、空白页／非原书页；结构分析未完成的页不得标 `ok`，不得以正文转写代替结构核对 |
+| R-15 | **逐页结构分析先行**：每页转写前必须由会话模型直接看页图完成版式结构分析并写入 `layout.jsonl`；至少覆盖页眉／页脚、页码位置、正文栏数、段落缩进与分段标志、页边段落小标题侧别与原折行、脚注分栏与续接、表格／图版、页界断句断词、空白页／非原书页；结构分析未完成的页不得标 `ok`，不得以正文转写代替结构核对 |
 | R-16 | **结构记录标准格式（ALTO 4.4）**：每页结构分析除 `layout.jsonl` 外，须按 ALTO XML 4.4（Library of Congress，`alto-4-4.xsd`，命名空间 `http://www.loc.gov/standards/alto/ns-v4#`）落 `alto/<scan_page>.xml`：`Page` 的 `PHYSICAL_IMG_NR`、`PRINTED_IMG_NR`、`LANG`／`OTHERLANGS`，`TextBlock`／`TextLine`／`String` 的 `LANG`、`BASEDIRECTION`（RTL 用 `rtl`）与阅读顺序；坐标以像素记录并与页图尺寸一致；结构记录未完成者不得开始正文转写，不得标 `ok` |
-| R-17 | **每页 ≥3 轮独立直读**：每页文字辨读须由 ≥3 个相互独立的会话轮次完成；每轮须在新的独立会话／上下文中执行，不得读取、提示或复用其他轮次结果与既有转写；每轮独立完成结构分析＋全页转写（含脚注、边注、表格、图注、非原书页登记），结果按 `rounds/rNN/` 分开存储；每轮元数据须含 `copy_id`、`scan_page`、`printed_page`、`round`、`session_id`、`model`、起止时间（ISO 8601）、`image_sha256`、`layout_sha256`、`languages`、`scripts`、`output_sha256`、`status`。**自动加轮**：任两轮差异、`[unclear]`／`[?]`、结构不一致、语言／文字归属歧义、低清或非拉丁文字页，须自动追加轮次，不设固定上限，直至全部轮次一致或交用户裁定；≥3 轮一致或经用户裁定后方可标 `ok`。OCR／图片识别子代理调用按用户 2026-12-21 裁定（2026-12-31 前成对调用 OCR1／OCR2，至多 10 对、每对各不同任务，不成对余量给 OCR1；主代理通常不 OCR）；ADR-0034 子代理禁用对该项作为用户本轮明示例外的范围限于 OCR 轮次执行 |
+| R-17 | **每页 ≥3 轮独立直读**：每页文字辨读须由 ≥3 个相互独立的会话轮次完成；每轮须在新的独立会话／上下文中执行，不得读取、提示或复用其他轮次结果与既有转写；每轮独立完成结构分析＋全页转写（含脚注、页边段落小标题、表格、图注、非原书页登记），结果按 `rounds/rNN/` 分开存储；每轮元数据须含 `copy_id`、`scan_page`、`printed_page`、`round`、`session_id`、`model`、起止时间（ISO 8601）、`image_sha256`、`layout_sha256`、`languages`、`scripts`、`output_sha256`、`status`。**自动加轮**：任两轮差异、`[unclear]`／`[?]`、结构不一致、语言／文字归属歧义、低清或非拉丁文字页，须自动追加轮次，不设固定上限，直至全部轮次一致或交用户裁定；≥3 轮一致或经用户裁定后方可标 `ok`。OCR／图片识别子代理调用按用户 2026-12-21 裁定（2026-12-31 前成对调用 OCR1／OCR2，至多 10 对、每对各不同任务，不成对余量给 OCR1；主代理通常不 OCR）；ADR-0034 子代理禁用对该项作为用户本轮明示例外的范围限于 OCR 轮次执行 |
 | R-18 | **多语种与多文字标注**：语言不限于英语；每页、每 block、每行与必要词级均按 BCP 47（RFC 5646／RFC 4647）标注语言标签（如 `en`、`la`、`fr`、`de`、`it`、`grc`、`he`、`ar`、`syc`、`cop`、`hy`），以 ISO 639 代码（ISO 639:2023 及 ISO 639-3 代码）为语言子标签、ISO 15924:2022 四位字母为文字子标签（如 `grc-Grek`、`he-Hebr`、`ar-Arab`）；**原文文字为主、标准化转写为辅**：保留原文字符（希腊文、希伯来文、阿拉伯文、叙利亚文、科普特文、亚美尼亚文等），转写（ISO 9／233／259／843／15919 或 ALA-LC，按文种）仅作辅助字段，不得替代原文；RTL 文本按 Unicode UAX #9 处理并记 `BASEDIRECTION=rtl`；Unicode 未编码字符以 TEI `<g>`／`<charDecl>` 登记；不做不可逆归一化，原始串与规范化串并存 |
 | R-19 | **标准存储与比较**：逐页与逐轮结果按 **TEI P5 v4.12.0**（章 12 转写／章 13 校勘／章 15 表格·公式·图形／章 5 字符与字形）＋**ALTO XML 4.4**（版面结构与每轮）＋**JSONL（ISO/IEC 21778:2017）** 三件套存储；UTF-8、NFC 比较键（Unicode UAX #15）、UAX #29 词／字素边界、UTS #10 仅排序、ISO 8601-1:2019 时间、SHA-256 哈希；落点 `_sources/critical/ocr/<copy_id>/rounds/rNN/`（每轮 `alto.xml`、`round.jsonl`）、`rounds-compare.jsonl`（逐页逐轮差异与共识）、`recognition.tei.xml`（轮次校勘正本）；差异按 `layout`／`wording`／`punctuation`／`numeral`／`name`／`footnote`／`table`／`table_structure`／`figure`／`caption`／`formula`／`chemical`／`symbol`／`glyph`／`structure`／`script`／`language`／`transliteration`／`scan_artifact` 分类，原始层与规范化层分别计数，不得抹除原始串；比较由 Rust 工具机械执行，不承担辨字 |
 | R-20 | **内容形态先分类、全登记**：每页结构分析须同时登记 `content_types` 与 `content_regions`（表格、图版、地图、图表、图示、公式、化学式、符号串、乐谱、装饰、非原书页、其他）及区域坐标、阅读顺序、旋转与状态；不得把表格、图版、公式、符号串当普通正文静默带过；未分类者记 `other` 并停页请示 |
@@ -184,11 +184,11 @@
 * **输入**：该卷全部已登记副本 PDF；`rules/00-book-project.md` §2；本任务书 R-01–R-26 与 §1.1／`content-forms.md`；`spec.md` §2、§3.1–§3.5。
 * **任务**：
   1. 为每个副本建立 `copy_id` 与逐页页表：扫描页序、印刷页标签（无则 `scan.N`）、状态（`ok`／`unclear`／`missing`／`blank`）、页图来源参数；建立 `scan_page → printed_page` 对齐表。
-  2. **每页先做版式结构分析**（页眉／页脚、页码、栏数、段落缩进、边注侧别与折行、脚注分栏与续接、表格／图版、页界断句断词、空白页与非原书页），写入 `layout.jsonl` 与 ALTO 4.4 `alto/<scan_page>.xml`（R-16）；结构分析未完成者不得开始正文转写，不得标 `ok`，不得以正文转写代替结构核对。
+  2. **每页先做版式结构分析**（页眉／页脚、页码、栏数、段落缩进、页边段落小标题侧别与折行、脚注分栏与续接、表格／图版、页界断句断词、空白页与非原书页），写入 `layout.jsonl` 与 ALTO 4.4 `alto/<scan_page>.xml`（R-16）；结构分析未完成者不得开始正文转写，不得标 `ok`，不得以正文转写代替结构核对。
   3. **内容形态登记**（R-20）：同一次结构分析中登记 `content_types`／`content_regions`（坐标、阅读顺序、旋转、`content_ref`／`asset_ref`）与 `content_status`；含表格、图版、公式、化学式、符号串、乐谱、装饰、非原书页者，先建 `content.jsonl`／`characters.jsonl` 记录，未完成不得标 `ok`；未分类记 `other` 停页请示。
   4. **每页 ≥3 轮独立直读**（R-17）：每轮在新的独立会话／上下文中由会话模型直接读取页图，完成结构分析＋内容形态登记＋全页转写，不得参考其他轮次或既有转写；逐轮结果与元数据写入 `rounds/rNN/`；由 `thorndike rounds check`／`rounds compare` 比较并输出 `rounds-compare.jsonl`；任两轮差异、`[unclear]`／`[?]`、结构或内容形态不一致、语言／文字歧义、低清或非拉丁页面自动加轮（无固定上限），直至全部一致或用户裁定。OCR 子代理调用按用户 2026-12-21 裁定：2026-12-31 前成对调用 OCR1／OCR2（至多 10 对，每对各不同任务，不成对余量给 OCR1），主代理通常不 OCR。
   5. **多语种标注**（R-18）：逐页、逐 block、逐行按 BCP 47 标注语言（ISO 639 代码）与 ISO 15924 文字；原文文字为主，转写（ISO 9／233／259／843／15919 或 ALA-LC）仅作辅助；RTL 按 UAX #9，ALTO `BASEDIRECTION=rtl`；非 Unicode 字符以 TEI `<g>`／`<charDecl>` 登记。
-  6. **标准存储**（R-19）：每轮保留原始串、规范化串（NFC 比较键）与元数据（`session_id`、`model`、ISO 8601 时间、`image_sha256`、`layout_sha256`、`output_sha256`）；`recognition.tei.xml`（TEI P5 v4.12.0 章 5／12／13／15）为轮次校勘正本，`rounds-compare.jsonl`（ISO/IEC 21778）为机械投影；逐页文本可定位，包含脚注、边注、表格、图注、前置页与非原文页登记。
+  6. **标准存储**（R-19）：每轮保留原始串、规范化串（NFC 比较键）与元数据（`session_id`、`model`、ISO 8601 时间、`image_sha256`、`layout_sha256`、`output_sha256`）；`recognition.tei.xml`（TEI P5 v4.12.0 章 5／12／13／15）为轮次校勘正本，`rounds-compare.jsonl`（ISO/IEC 21778）为机械投影；逐页文本可定位，包含脚注、页边段落小标题、表格、图注、前置页与非原文页登记。
   7. 每页同时做段落切分：按 `spec.md` §3.1 生成 `paragraphs.jsonl`，保留跨页段落 `page_span`、语言／文字标签与继续标记；表格、图版、公式、化学式、符号串各按其 `kind` 建段；段落文本与页文本可互相追溯。
   8. **内容形态转写**：按 `content-forms.md` §2–§7 完成表格、图版、公式、化学式与特殊字符；表格一律 Markdown 表并记 `table_model`；图版裁原图并登记候选资产；公式／化学式记 `printed_form` 与 `figure_positions`；特殊字符逐码位入 `characters.jsonl`；未编码、无法保真或权利未决者挂起，不得静默替代。
   9. 每完成一本即做页数对账（已转写页数＝PDF 页数；异常页逐条说明）、结构记录对账、轮次共识对账（每页 ≥3 个独立 `ok` 轮次且一致或经裁定）、段落对账（无丢段、无无主段）与内容形态对账（页级 `content_types`＝`content.jsonl`＋`characters.jsonl`＋manifest；未分类 0、未解释符号 0）。
@@ -238,7 +238,7 @@
 
 * **状态**：已批准（2026-12-20，D-12）；待执行。
 * **对象**：`en/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/01_Introduction.md`（000 阶段印刷页 1–11 试点，115 行）与 `baseline/transcription/vol1/{pages,layout}.jsonl`（各 11 行）。
-* **任务**：按初版初印底本与 D-16 默认正确文本原则（ADR-0130／ADR-0145）及 rev 2／3 体例逐页核对上述试点：页锚、脚注键、边注、段落与 `pages/layout` 台账；列出差异与处置候选（保留／补改／按 E 流程重做／替换）；报用户逐项批准后实施；未获批前不得覆盖或重写既有文件与台账（§0.2 第 4 条）。
+* **任务**：按初版初印底本与 D-16 默认正确文本原则（ADR-0130／ADR-0145）及 rev 2／3 体例逐页核对上述试点：页锚、脚注键、页边段落小标题、段落与 `pages/layout` 台账；列出差异与处置候选（保留／补改／按 E 流程重做／替换）；报用户逐项批准后实施；未获批前不得覆盖或重写既有文件与台账（§0.2 第 4 条）。
 * **验收**：`results/e0-legacy-pilot-review.md` 含 11 页逐页核对表、差异计数、建议与批准记录；既有文件哈希前后对比；若重做则按 E1–E8 流程留证。
 * **证据**：上述报告、diff 与哈希、用户批准记录；未获批前零改动。
 
@@ -246,7 +246,7 @@
 
 * **输入**：D 组 `decided` 裁定、页级与段落台账、`content.jsonl`／`characters.jsonl`／资产候选、`rules/00-book-project.md` §2–§4、`content-forms.md`。
 * **任务**：
-  1. 按卷／章装配 `en/<Volume_Folder>/<NN>_<English_Title>.md`；仅使用已裁定读法；写页锚注释、脚注标记与定义、边注加粗短句、表格、图版链接与图注、公式与化学式。
+  1. 按卷／章装配 `en/<Volume_Folder>/<NN>_<English_Title>.md`；仅使用已裁定读法；写页锚注释、脚注标记与定义、页边段落小标题加粗短句、表格、图版链接与图注、公式与化学式。
   2. **页数注释**：每个印刷页界落 `<!-- p.N -->`／`<!-- p.xii -->`／`<!-- scan.N -->`；章／文件起始页页锚置于第一行文字之前；其余页界置于上一页最后文字与下一页第一字之间（必要时可置于词内，表格内置于跨页单元格词界）；以初版初印文字基准本印刷页为准，不标译文页码，不写页码猜测。
   3. **内容形态呈现**：表格按 `table_model` 装为 Markdown 表（空表头／扁平跨度／单表跨页）；图版裁图入 `en/assets/<volume>/` 并生成 `manifest.json`，`en/` 用 `../assets/<volume>/<file>` 链接与空 alt；公式与化学式按 `printed_form`，必要时用 `text` 围栏定宽块；不得插入 HTML、TeX 或未登记码位。
   4. 同步／补齐 `baseline/transcription/<volume>/pages.jsonl`、`layout.jsonl`、`content.jsonl`、`characters.jsonl`（字段按 `baseline/README.md` 与 `content-forms.md`）；页锚集合、台账印刷页集合、脚注键与内容记录一致。
@@ -275,13 +275,13 @@
 
 #### 001-H1 卷 I p.1–11 1923 底本溯源核订（对应审计 R4）
 
-* **状态**：**完成（2026-12-23）**。证据：`results/2026-12-21-vol1-p1-11-1923-provenance-review.md`（11 页页映表、结构核对全一致、36 脚注键与 14 边注一一对应、9 条异文候选移交 D 组）；直读证据 `state/audit-vol1-1923/`（OCR2 p.1–6、p.7–11 及独立复核、三轮定点精核；OCR1 通道故障留 `*.BLOCKED.md`）；未改 `en/` 正文。
+* **状态**：**完成（2026-12-23）**。证据：`results/2026-12-21-vol1-p1-11-1923-provenance-review.md`（11 页页映表、结构核对全一致、36 脚注键与 14 条页边段落小标题一一对应、9 条异文候选移交 D 组）；直读证据 `state/audit-vol1-1923/`（OCR2 p.1–6、p.7–11 及独立复核、三轮定点精核；OCR1 通道故障留 `*.BLOCKED.md`）；未改 `en/` 正文。
 * **任务**：
-  1. 以 `baseline/sources.json` 的卷 I 1923 初版初印底本为准，核对扫描页 47–57 ↔ 印刷页 1–11、`pages.jsonl` 源哈希、`layout.jsonl` 结构记录、`en/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/01_Introduction.md` 的页锚、边注、脚注键与正文。
+  1. 以 `baseline/sources.json` 的卷 I 1923 初版初印底本为准，核对扫描页 47–57 ↔ 印刷页 1–11、`pages.jsonl` 源哈希、`layout.jsonl` 结构记录、`en/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/01_Introduction.md` 的页锚、页边段落小标题、脚注键与正文。
   2. 将 1923 底本与现有 `en/` 文本逐页比对，逐条登记异文候选（页、段、footnote 键、1923 读法、现有读法、类型、证据页图位置）；不得以 1929 后印读法静默覆盖 1923 读法。
   3. 产出 `results/2026-12-21-vol1-p1-11-1923-provenance-review.md`：含方法、底本／页图哈希、页映表、结构核对表、异文候选与未决事项；`pages.jsonl` 仅按 D-13 已批准的源哈希更新，不声称正文已按 rev 5 重转；若需改说明字段须逐项列 diff。
   4. 正文异文一律移交 001 D 组（D1／D9／D10）逐条裁定，未裁定前不写入 `en/`；本任务只做溯源核订与证据固定。
-* **验收**：11 页逐页核对记录齐备；扫描页与印刷页映射、页锚、边注、脚注键、源哈希核对可复算；异文候选逐条有页图证据并标明待 D 组裁定；`en/` 无未裁定改动；报告与哈希落 `results/`。
+* **验收**：11 页逐页核对记录齐备；扫描页与印刷页映射、页锚、页边段落小标题、脚注键、源哈希核对可复算；异文候选逐条有页图证据并标明待 D 组裁定；`en/` 无未裁定改动；报告与哈希落 `results/`。
 * **证据**：`results/2026-12-21-vol1-p1-11-1923-provenance-review.md`；`state/audit-vol1-1923/` 页图与裁片（不入库，仅本机复核）；`_sources/vol1_1923_umich.pdf`（SHA-256 `c67286b4…d477`）。
 
 #### 001-H2 卷 VI 首批 12 页台账入库与机检（对应审计 R5）
@@ -409,7 +409,7 @@
 #### 001-K2 全量剥离、抽取、对拍、清洗、归一化
 
 * **任务**：按卷流水；卷 II／I／VI 先抽。剥离副本落 `_sources/critical/textfree/<copy_id>.pdf`（不入库）；页级见证落 `baseline/witnesses/textlayer/<copy_id>/pages.jsonl`（明文入库）；对拍账 `parity.jsonl`；差异账 `textlayer-diff/<vol>.jsonl`。
-* **清洗**：删扫描封面文字、馆藏印记／书 plate、条码、水印、ABBYY 垃圾层、与相邻页逐字相同的页眉页脚、控制字符与私用区字符；**不**删正文、边注、脚注、图题、印页数字；不删页、不改页序。
+* **清洗**：删扫描封面文字、馆藏印记／书 plate、条码、水印、ABBYY 垃圾层、与相邻页逐字相同的页眉页脚、控制字符与私用区字符；**不**删正文、页边段落小标题、脚注、图题、印页数字；不删页、不改页序。
 * **验收**：页数守恒；页图同哈希（每副本抽查 ≥20 页＋全部异常页）；**双轨词级 token 覆盖达该卷标定门槛**（ADR-0150 条 4.5／附表）；`disputed` 逐页有回看记录；`witness check` 全绿。某卷全绿即放行同名 lane。
 
 #### 001-K3 登记与门禁

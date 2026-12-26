@@ -22,7 +22,7 @@
 | `status` | string | 是 | `ok`／`unclear`／`missing`／`blank`／`unreadable` |
 | `languages` | string[] | `ok` 时必填 | BCP 47 形状的标签，非空 |
 | `scripts` | string[] | `ok` 时必填 | ISO 15924 形状的四字母代码，非空 |
-| `layout` | object | `ok` 时必填 | `running_head`（left／center／right 字符串）、`columns`（1–2）、`margin_notes`、`footnote_columns`（0–2）等 |
+| `layout` | object | `ok` 时必填 | `running_head`（left／center／right 字符串）、`columns`（1–2）、`margin_headings`（页边段落小标题）、`footnote_columns`（0–2）等 |
 | `blocks` | object[] | `ok` 时必填且非空 | 见 §3 |
 | `text` | string | `ok` 时必填 | 整页文本，须等于各 block `text` 以空行拼接 |
 

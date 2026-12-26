@@ -3,7 +3,7 @@
 //! 覆盖三类判据：
 //! 1. 页级台账（`pages.jsonl`）字段完整、无重页、源哈希与 `sources.json` 一致；
 //! 2. `en/` 页锚点顺序、脚注引用/定义配对、脚注键页码归属与正文页界对应；
-//! 3. 版式台账（`layout.jsonl`）与页级台账、`en/` 正文的边注、脚注分栏、
+//! 3. 版式台账（`layout.jsonl`）与页级台账、`en/` 正文的页边段落小标题、脚注分栏、
 //!    跨页续接一致性。
 
 use std::collections::{BTreeMap, BTreeSet};
@@ -26,9 +26,9 @@ static FN_KEY_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^fn(\d+)-(\d+)
 static BOLD_LINE_RE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?m)^\*\*([^*\n]+)\*\*").expect("valid bold line regex"));
 
-/// 版式台账中的边注。
+/// 版式台账中的页边段落小标题。
 #[derive(Debug, Clone)]
-struct MarginNote {
+struct MarginHeading {
     side: String,
     text: String,
     printed_lines: Vec<String>,
@@ -51,12 +51,12 @@ struct LayoutPage {
     scan_page: u64,
     printed_page: String,
     running_head: Option<(String, String, String)>,
-    margin_notes: Vec<MarginNote>,
+    margin_headings: Vec<MarginHeading>,
     footnote_columns: u8,
     footnotes: Vec<LayoutFootnote>,
 }
 
-/// 将按印刷行拆分的边注行拼接为完整词句（还原行末连字符断词）。
+/// 将按印刷行拆分的页边段落小标题行拼接为完整词句（还原行末连字符断词）。
 #[must_use]
 pub fn join_printed_lines(lines: &[String]) -> String {
     let mut out = String::new();
@@ -249,8 +249,8 @@ fn parse_layout_entry(value: &Value) -> Result<LayoutPage, String> {
         }
         Some(_) => return Err("running_head 只能为 null 或对象".to_string()),
     };
-    let mut margin_notes = Vec::new();
-    if let Some(arr) = value.get("margin_notes").and_then(Value::as_array) {
+    let mut margin_headings = Vec::new();
+    if let Some(arr) = value.get("margin_headings").and_then(Value::as_array) {
         for note in arr {
             let side = json_str(note, "side");
             let text = json_str(note, "text");
@@ -261,26 +261,26 @@ fn parse_layout_entry(value: &Value) -> Result<LayoutPage, String> {
                 .map(|a| a.iter().filter_map(Value::as_str).map(ToString::to_string).collect())
                 .unwrap_or_default();
             if !matches!(side.as_str(), "left" | "right") {
-                return Err(format!("margin_notes side 非法: {side}"));
+                return Err(format!("margin_headings side 非法: {side}"));
             }
             if text.is_empty() || anchor.is_empty() || printed_lines.is_empty() {
-                return Err("margin_notes 缺少 text/paragraph_anchor/printed_lines".to_string());
+                return Err("margin_headings 缺少 text/paragraph_anchor/printed_lines".to_string());
             }
             if join_printed_lines(&printed_lines) != text {
                 return Err(format!(
-                    "margin_notes printed_lines 拼接（{}）与 text（{text}）不一致",
+                    "margin_headings printed_lines 拼接（{}）与 text（{text}）不一致",
                     join_printed_lines(&printed_lines)
                 ));
             }
-            margin_notes.push(MarginNote {
+            margin_headings.push(MarginHeading {
                 side,
                 text,
                 printed_lines,
                 anchor,
             });
         }
-    } else if value.get("margin_notes").is_some() {
-        return Err("margin_notes 必须为数组".to_string());
+    } else if value.get("margin_headings").is_some() {
+        return Err("margin_headings 必须为数组".to_string());
     }
     let footnote_columns_raw = value
         .get("footnote_columns")
@@ -322,7 +322,7 @@ fn parse_layout_entry(value: &Value) -> Result<LayoutPage, String> {
         scan_page,
         printed_page,
         running_head,
-        margin_notes,
+        margin_headings,
         footnote_columns,
         footnotes,
     })
@@ -490,27 +490,33 @@ fn validate_layout_against_en(
             .captures_iter(slice)
             .map(|c| c[1].trim().to_string())
             .collect();
-        let layout_notes: BTreeSet<String> = page.margin_notes.iter().map(|n| n.text.clone()).collect();
+        let layout_notes: BTreeSet<String> = page.margin_headings.iter().map(|n| n.text.clone()).collect();
         if en_notes != layout_notes {
             let missing: Vec<_> = layout_notes.difference(&en_notes).cloned().collect();
             let extra: Vec<_> = en_notes.difference(&layout_notes).cloned().collect();
             outcome.err(
                 "E_LAYOUT_MARGIN",
                 format!(
-                    "p.{} 边注集合不一致：版式台账多 {missing:?}，en/ 多 {extra:?}",
+                    "p.{} 页边段落小标题集合不一致：版式台账多 {missing:?}，en/ 多 {extra:?}",
                     page.printed_page
                 ),
             );
         }
-        for note in &page.margin_notes {
+        for note in &page.margin_headings {
             if !slice.contains(&note.anchor) {
                 outcome.err(
                     "E_LAYOUT_ANCHOR",
-                    format!("p.{} 边注“{}”的段落锚点在 en/ 未找到", page.printed_page, note.text),
+                    format!(
+                        "p.{} 页边段落小标题“{}”的段落锚点在 en/ 未找到",
+                        page.printed_page, note.text
+                    ),
                 );
             }
             if !matches!(note.side.as_str(), "left" | "right") {
-                outcome.warn("W_LAYOUT_SIDE", format!("p.{} 边注侧别异常", page.printed_page));
+                outcome.warn(
+                    "W_LAYOUT_SIDE",
+                    format!("p.{} 页边段落小标题侧别异常", page.printed_page),
+                );
             }
             let _ = &note.printed_lines;
         }
@@ -593,7 +599,7 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
         "markers": 0,
         "footnote_refs": 0,
         "footnote_defs": 0,
-        "margin_notes": 0
+        "margin_headings": 0
     }));
     let registry = load_source_registry(root)?;
     let ledgers = parse_page_ledgers(root, &registry.hashes, &mut outcome)?;
@@ -607,7 +613,7 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
     let mut markers_total = 0usize;
     let mut refs_total = 0usize;
     let mut defs_total = 0usize;
-    let mut margin_notes = 0usize;
+    let mut margin_headings = 0usize;
     let mut markers_by_volume: BTreeMap<u64, BTreeSet<String>> = BTreeMap::new();
     let mut page_slices: BTreeMap<(u64, String), String> = BTreeMap::new();
 
@@ -681,7 +687,7 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
                 }
             }
         }
-        margin_notes += BOLD_LINE_RE.captures_iter(body).count();
+        margin_headings += BOLD_LINE_RE.captures_iter(body).count();
 
         let mut refs = BTreeSet::new();
         let mut defs = BTreeSet::new();
@@ -759,7 +765,7 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
     outcome.data["markers"] = json!(markers_total);
     outcome.data["footnote_refs"] = json!(refs_total);
     outcome.data["footnote_defs"] = json!(defs_total);
-    outcome.data["margin_notes"] = json!(margin_notes);
+    outcome.data["margin_headings"] = json!(margin_headings);
     Ok(outcome)
 }
 
@@ -792,8 +798,8 @@ mod tests {
         .join("\n");
         fs::write(root.join("baseline/transcription/vol1/pages.jsonl"), ledger + "\n").unwrap();
         let layout = [
-            r#"{"volume":1,"scan_page":1,"printed_page":"1","running_head":null,"margin_notes":[{"side":"right","text":"Aim of this book.","printed_lines":["Aim of","this book."],"paragraph_anchor":"This book aims"}],"footnote_columns":1,"footnotes":[{"key":"fn1-1","columns":["full"]}]}"#,
-            r#"{"volume":1,"scan_page":2,"printed_page":"2","running_head":{"left":"2","center":"TITLE","right":"CHAP."},"margin_notes":[{"side":"left","text":"Period covered.","printed_lines":["Period","covered."],"paragraph_anchor":"At first"}],"footnote_columns":2,"footnotes":[{"key":"fn2-1","columns":["left","right"]}]}"#,
+            r#"{"volume":1,"scan_page":1,"printed_page":"1","running_head":null,"margin_headings":[{"side":"right","text":"Aim of this book.","printed_lines":["Aim of","this book."],"paragraph_anchor":"This book aims"}],"footnote_columns":1,"footnotes":[{"key":"fn1-1","columns":["full"]}]}"#,
+            r#"{"volume":1,"scan_page":2,"printed_page":"2","running_head":{"left":"2","center":"TITLE","right":"CHAP."},"margin_headings":[{"side":"left","text":"Period covered.","printed_lines":["Period","covered."],"paragraph_anchor":"At first"}],"footnote_columns":2,"footnotes":[{"key":"fn2-1","columns":["left","right"]}]}"#,
         ]
         .join("\n");
         fs::write(root.join("baseline/transcription/vol1/layout.jsonl"), layout + "\n").unwrap();
@@ -819,7 +825,7 @@ mod tests {
         assert_eq!(outcome.data["layout_entries"], 2);
         assert_eq!(outcome.data["markers"], 2);
         assert_eq!(outcome.data["footnote_refs"], 2);
-        assert_eq!(outcome.data["margin_notes"], 2);
+        assert_eq!(outcome.data["margin_headings"], 2);
         let _ = fs::remove_dir_all(&root);
     }
 
@@ -862,7 +868,7 @@ mod tests {
         let root = temp_root("layoutbad");
         write_fixture(&root);
         let layout = [
-            r#"{"volume":1,"scan_page":1,"printed_page":"1","running_head":null,"margin_notes":[{"side":"right","text":"Wrong text.","printed_lines":["Wrong","text."],"paragraph_anchor":"missing anchor"}],"footnote_columns":1,"footnotes":[{"key":"fn1-9","columns":["full"]}]}"#,
+            r#"{"volume":1,"scan_page":1,"printed_page":"1","running_head":null,"margin_headings":[{"side":"right","text":"Wrong text.","printed_lines":["Wrong","text."],"paragraph_anchor":"missing anchor"}],"footnote_columns":1,"footnotes":[{"key":"fn1-9","columns":["full"]}]}"#,
         ]
         .join("\n");
         fs::write(root.join("baseline/transcription/vol1/layout.jsonl"), layout + "\n").unwrap();
@@ -880,8 +886,8 @@ mod tests {
         let root = temp_root("cont");
         write_fixture(&root);
         let layout = [
-            r#"{"volume":1,"scan_page":1,"printed_page":"1","running_head":null,"margin_notes":[],"footnote_columns":1,"footnotes":[{"key":"fn1-1","columns":["full"],"continues_on_next_page":true}]}"#,
-            r#"{"volume":1,"scan_page":2,"printed_page":"2","running_head":{"left":"2","center":"TITLE","right":"CHAP."},"margin_notes":[],"footnote_columns":2,"footnotes":[{"key":"fn2-1","columns":["left","right"]}]}"#,
+            r#"{"volume":1,"scan_page":1,"printed_page":"1","running_head":null,"margin_headings":[],"footnote_columns":1,"footnotes":[{"key":"fn1-1","columns":["full"],"continues_on_next_page":true}]}"#,
+            r#"{"volume":1,"scan_page":2,"printed_page":"2","running_head":{"left":"2","center":"TITLE","right":"CHAP."},"margin_headings":[],"footnote_columns":2,"footnotes":[{"key":"fn2-1","columns":["left","right"]}]}"#,
         ]
         .join("\n");
         fs::write(root.join("baseline/transcription/vol1/layout.jsonl"), layout + "\n").unwrap();
@@ -968,7 +974,7 @@ mod tests {
         );
         fs::write(root.join("baseline/transcription/vol1/pages.jsonl"), ledger + "\n").unwrap();
         let layout = format!(
-            r#"{{"volume":1,"scan_page":{},"printed_page":"1","running_head":null,"margin_notes":[],"footnote_columns":1,"footnotes":[{{"key":"fn1-1","columns":["full"],"continues_on_next_page":true}}]}}"#,
+            r#"{{"volume":1,"scan_page":{},"printed_page":"1","running_head":null,"margin_headings":[],"footnote_columns":1,"footnotes":[{{"key":"fn1-1","columns":["full"],"continues_on_next_page":true}}]}}"#,
             u64::MAX
         );
         fs::write(root.join("baseline/transcription/vol1/layout.jsonl"), layout + "\n").unwrap();
@@ -987,8 +993,8 @@ mod tests {
         let root = temp_root("layoutfields");
         write_fixture(&root);
         let layout = [
-            r#"{"volume":1,"scan_page":99,"printed_page":"99","running_head":{"left":"99"},"margin_notes":[{"side":"middle","text":"X","printed_lines":["Y"],"paragraph_anchor":"Z"}],"footnote_columns":3,"footnotes":[]}"#,
-            r#"{"volume":1,"scan_page":99,"printed_page":"2","running_head":{"left":"3","center":"TITLE","right":"CHAP."},"margin_notes":[{"side":"left","text":"Period covered.","printed_lines":["Period","covered."],"paragraph_anchor":"At first"}],"footnote_columns":2,"footnotes":[{"key":"bad","columns":["right","left"]},{"key":"fn2-1","columns":["middle"]}]}"#,
+            r#"{"volume":1,"scan_page":99,"printed_page":"99","running_head":{"left":"99"},"margin_headings":[{"side":"middle","text":"X","printed_lines":["Y"],"paragraph_anchor":"Z"}],"footnote_columns":3,"footnotes":[]}"#,
+            r#"{"volume":1,"scan_page":99,"printed_page":"2","running_head":{"left":"3","center":"TITLE","right":"CHAP."},"margin_headings":[{"side":"left","text":"Period covered.","printed_lines":["Period","covered."],"paragraph_anchor":"At first"}],"footnote_columns":2,"footnotes":[{"key":"bad","columns":["right","left"]},{"key":"fn2-1","columns":["middle"]}]}"#,
         ]
         .join("\n");
         fs::write(root.join("baseline/transcription/vol1/layout.jsonl"), layout + "\n").unwrap();
@@ -1038,8 +1044,8 @@ mod tests {
         .join("\n");
         fs::write(root.join("baseline/transcription/vol1/pages.jsonl"), ledger + "\n").unwrap();
         let layout = [
-            r#"{"volume":1,"scan_page":1,"printed_page":"1","running_head":null,"margin_notes":[{"side":"right","text":"Aim of this book.","printed_lines":["Aim of","this book."],"paragraph_anchor":"This book aims"}],"footnote_columns":1,"footnotes":[{"key":"fn1-1","columns":["full"]}]}"#,
-            r#"{"volume":1,"scan_page":2,"printed_page":"2","running_head":{"left":"NATURAL HISTORY","center":"","right":"2"},"margin_notes":[{"side":"left","text":"Period covered.","printed_lines":["Period","covered."],"paragraph_anchor":"At first"}],"footnote_columns":2,"footnotes":[{"key":"fn2-1","columns":["left","right"]}]}"#,
+            r#"{"volume":1,"scan_page":1,"printed_page":"1","running_head":null,"margin_headings":[{"side":"right","text":"Aim of this book.","printed_lines":["Aim of","this book."],"paragraph_anchor":"This book aims"}],"footnote_columns":1,"footnotes":[{"key":"fn1-1","columns":["full"]}]}"#,
+            r#"{"volume":1,"scan_page":2,"printed_page":"2","running_head":{"left":"NATURAL HISTORY","center":"","right":"2"},"margin_headings":[{"side":"left","text":"Period covered.","printed_lines":["Period","covered."],"paragraph_anchor":"At first"}],"footnote_columns":2,"footnotes":[{"key":"fn2-1","columns":["left","right"]}]}"#,
         ]
         .join("\n");
         fs::write(root.join("baseline/transcription/vol1/layout.jsonl"), layout + "\n").unwrap();

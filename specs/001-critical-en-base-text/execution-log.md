@@ -270,3 +270,11 @@
 * **状态**：L1 **完成**；节点仍 **72**、已完成 **21**；K1–K3、I2、J4 待执行；K2 门独立，未绿的卷仍不得开 lane。
 * **边界**：未写 `en/`／`zh/`／`baseline/transcription/`；未改 `rules/`、`sep-core/`、A4；不改写历史日志条目；合成夹具不冒充真实页试金石。
 * **证据**：`results/2026-12-24-l1-not-applicable.json`、`spec.md` §0.2 D-20、上述同步文件。
+
+## 2026-12-26（页边段落小标题身份纠正与 layout.jsonl 字段迁移）
+
+* **用户授权**：2026-12-25／26 批准所有建议：页边短文字不是注释（书内注释全部在页底、通常双栏），改称“页边段落小标题（side-head）”；`layout.jsonl` 字段由 `margin_notes` 迁移为 `margin_headings`。
+* **核对**：`vol1_1923_umich` 扫描页 47／54 原图：页底脚注区（页 54 双栏 7 条）与页边与段首齐平的小标题分属两类；扫描页 47 首段 `Aim of this book.` 位于右外缘。
+* **实现**：`thorndike-core/src/checks/transcription.rs` 改 `MarginHeading`、解析与输出 `margin_headings`、错误提示改“页边段落小标题”；`rounds.rs` 测试样本同步；`baseline/transcription/vol1|vol6/layout.jsonl` 字段迁移；`rules/00-book-project.md`、`spec.md`、`content-forms.md`、`ren-wu-shu-001.md`、`baseline/README.md`、`thorndike-core/README.md` 同步。
+* **实测**：`cargo fmt --all -- --check`、`cargo clippy -p thorndike-core --all-targets --locked -- -D warnings -D unsafe_code`、`cargo test -p thorndike-core --locked` 通过；`thorndike --json check transcription` exit 0（`margin_headings=14`、`ledger_entries=23`、`layout_entries=23`、`ebook_files` 等）；`thorndike --json check repo` exit 0。
+* **边界**：未改 `en/` 正文、脚注编号与栏流；历史 `results/b0-trial` 轮次样本保留原貌。证据 `results/2026-12-26-margin-headings-reclassification.md`。

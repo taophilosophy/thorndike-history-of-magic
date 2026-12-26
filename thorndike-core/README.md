@@ -44,7 +44,7 @@ thorndike [--json] [--root <DIR>] check <WHAT>
 | `doc-size` | 单体文档体积预算（ADR 与参考方法论豁免） |
 | `junk` | 根目录白名单（ADR-0023）＋ Git 索引卫生（无控制字符/反斜杠路径、禁 `.py`/`.pdf`、单文件 ≤10 MiB，存在 `.git` 时生效） |
 | `pages` | 核对 `en/` 页锚点与 `zh/` 页码脚注；`zh/` 骨架态不产生待译告警 |
-| `transcription` | 页级/版式台账、页锚点顺序、脚注配对、边注与分栏/续接一致性 |
+| `transcription` | 页级/版式台账、页锚点顺序、脚注配对、页边段落小标题与分栏/续接一致性 |
 | `all` | 聚合全部七项（含 8 底本与 50 对校本哈希，58 本口径；需本地 `_sources/`，缺失即 `E_SOURCE_MISSING`） |
 | `repo` | 聚合除 `sources` 外的六项（CI 用，无需 PDF） |
 
@@ -125,8 +125,8 @@ thorndike [--json] [--root <DIR>] content check [--volume <1-8>]
 
 1. 每条记录的 `volume/scan_page/printed_page` 与 `pages.jsonl` 一一对应，无孤儿、无缺失、无重复。
 2. `running_head` 为 `null` 或含至少一段非空 `left/center/right`（可缺省为空串），且至少一段包含印刷页标签（两段式页眉可记 `left` 空、`center` 题名、`right` 页码，或相应缺省）。
-3. `margin_notes`：`side ∈ {left,right}`；`printed_lines` 按行末连字符还原后必须等于 `text`；`paragraph_anchor` 必须出现在对应页 `en/` 正文中。
-4. 每页 `en/` 正文中以 `**…**` 开头的段落式边注集合必须与 `layout.jsonl` 完全一致。
+3. `margin_headings`（页边段落小标题，side-head，非注释）：`side ∈ {left,right}`；`printed_lines` 按行末连字符还原后必须等于 `text`；`paragraph_anchor` 必须出现在对应页 `en/` 正文中；原书脚注仍在 `footnote_columns`／`footnotes`。
+4. 每页 `en/` 正文中以 `**…**` 开头的段落式小标题集合必须与 `layout.jsonl` 的 `margin_headings` 完全一致。
 5. 每页脚注：单栏须 `["full"]`；双栏仅允许 `left`/`right`（可跨栏 `["left","right"]`）；键须符合 `fn<页>-<序号>` 且页号与印刷页一致（除非显式 `continued_from_previous_page`）。
 6. 页内 `en/` 脚注引用集合 = 版式记录中非续接条目的键集合；引用键页号前缀须与当前页号一致。
 7. 跨页续接必须成对：前页 `continues_on_next_page` ↔ 后页 `continued_from_previous_page`。
