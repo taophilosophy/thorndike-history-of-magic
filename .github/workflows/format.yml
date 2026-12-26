@@ -69,3 +69,9 @@ jobs:
 
       - name: markdownlint en（只读，硬门）
         run: bunx markdownlint-cli2@0.24.2 --config .markdownlint-cli2.jsonc --no-globs "en/**/*.md"
+
+      - name: markdownlint ru（只读，硬门）
+        run: bunx markdownlint-cli2@0.24.2 --config .markdownlint-cli2.jsonc --no-globs "ru/**/*.md"
+
+      - name: markdownlint zh（只读，硬门）
+        run: bunx markdownlint-cli2@0.24.2 --config .markdownlint-cli2.jsonc --no-globs "zh/**/*.md"

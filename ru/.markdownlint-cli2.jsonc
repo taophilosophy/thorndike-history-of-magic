@@ -1,0 +1,7 @@
+{
+  // ru 语言剖面（ADR-0153）：共享核心＋俄文目录范围。
+  // 禁对 ru 使用 --fix；保留俄文原排印。
+  "config": { "extends": "../.markdownlint/base.markdownlint.jsonc" },
+  "globs": ["**/*.md"],
+  "ignores": ["SUMMARY.md"]
+}

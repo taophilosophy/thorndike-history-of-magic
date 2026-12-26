@@ -57,6 +57,10 @@ jobs:
         run: bunx markdownlint-cli2@0.24.2 --config .markdownlint-cli2.jsonc
       - name: Markdownlint en (read-only, hard gate)
         run: bunx markdownlint-cli2@0.24.2 --config .markdownlint-cli2.jsonc --no-globs "en/**/*.md"
+      - name: Markdownlint ru (read-only, hard gate)
+        run: bunx markdownlint-cli2@0.24.2 --config .markdownlint-cli2.jsonc --no-globs "ru/**/*.md"
+      - name: Markdownlint zh (read-only, hard gate)
+        run: bunx markdownlint-cli2@0.24.2 --config .markdownlint-cli2.jsonc --no-globs "zh/**/*.md"
       - name: Rustdoc
         run: cargo doc --no-deps --locked
       - name: Install cargo-deny

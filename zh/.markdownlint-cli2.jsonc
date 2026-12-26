@@ -1,0 +1,7 @@
+{
+  // zh 语言剖面（ADR-0153）：共享核心＋中文目录范围。
+  // Markdown 结构 lint 与中文 md-padding／autocorrect 分步执行；修复只经生成器或人工审 diff。
+  "config": { "extends": "../.markdownlint/base.markdownlint.jsonc" },
+  "globs": ["**/*.md"],
+  "ignores": ["SUMMARY.md", "shu-yu-biao.md", "ren-ming-biao.md"]
+}

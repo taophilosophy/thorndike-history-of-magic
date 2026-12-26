@@ -1,0 +1,7 @@
+{
+  // en 语言剖面（ADR-0153）：共享核心＋英文目录范围。
+  // 禁对 en 使用 --fix；原文引号、斜体、拼写不因 lint 被改写。
+  "config": { "extends": "../.markdownlint/base.markdownlint.jsonc" },
+  "globs": ["**/*.md"],
+  "ignores": ["SUMMARY.md", "SUMMARY-en.md"]
+}
