@@ -106,6 +106,61 @@ jobs:
       - name: Repository governance checks
         run: ./target/release/thorndike --json check repo
 
+  windows-gnullvm:
+    name: Windows gnullvm (LLVM-native; ADR-0156)
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      RUSTUP_TOOLCHAIN: stable-x86_64-pc-windows-gnullvm
+      LLVM_MINGW_VERSION: "20261215"
+      LLVM_MINGW_SHA256: 3a8a99a53ba23f48e8f9c41214e3170a97aeb1b0b7d9dd2eb4e2c514669a2797
+      LLVM_MINGW_SIZE: "190743735"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install gnullvm Rust toolchain
+        run: rustup toolchain install stable-x86_64-pc-windows-gnullvm --profile minimal --component rustfmt --component clippy --component llvm-tools
+      - name: Install llvm-mingw (SHA256 + size verified)
+        run: |
+          $archive = "llvm-mingw-$env:LLVM_MINGW_VERSION-ucrt-x86_64.zip"
+          $url = "https://github.com/mstorsjo/llvm-mingw/releases/download/$env:LLVM_MINGW_VERSION/$archive"
+          $cache = Join-Path $env:RUNNER_TEMP "llvm-mingw"
+          New-Item -ItemType Directory -Force $cache | Out-Null
+          $zip = Join-Path $cache $archive
+          Invoke-WebRequest -Uri $url -OutFile $zip -MaximumRedirection 10
+          $hash = (Get-FileHash -Path $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          $size = (Get-Item $zip).Length
+          if ($hash -ne $env:LLVM_MINGW_SHA256 -or $size -ne [int64]$env:LLVM_MINGW_SIZE) {
+            throw "llvm-mingw archive digest mismatch: $hash ($size bytes)"
+          }
+          Expand-Archive -Path $zip -DestinationPath $cache -Force
+          $bin = Join-Path $cache "llvm-mingw-$env:LLVM_MINGW_VERSION-ucrt-x86_64/bin"
+          if (-not (Test-Path (Join-Path $bin "x86_64-w64-mingw32-clang.exe"))) {
+            throw "llvm-mingw driver missing: $bin"
+          }
+          $bin | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3 (peeled commit)
+        with:
+          key: ${{ runner.os }}-gnullvm-${{ hashFiles('Cargo.lock') }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Toolchain attestation (LLVM-native; ADR-0156)
+        run: |
+          rustc -vV
+          cargo -V
+          x86_64-w64-mingw32-clang --version
+          llvm-ar --version
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --all-targets --locked -- -D warnings -D unsafe_code
+      - name: Build release
+        run: cargo build --release --locked
+      - name: Test
+        run: cargo test --locked
+      - name: Toolchain iron rule (LLVM only; ADR-0156)
+        run: ./target/release/thorndike.exe --json check toolchain
+
   dependency-review:
     name: Dependency review (pull request)
     if: github.event_name == 'pull_request'

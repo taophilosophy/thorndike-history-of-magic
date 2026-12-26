@@ -18,8 +18,8 @@
 1. **工具链**：`rustup toolchain install stable-x86_64-pc-windows-gnullvm`（rustc 1.101.0 2026-12-22／LLVM 23.1.8；与 `channel-rust-stable.toml` date 2026-12-24 一致）；`llvm-tools` 组件已装（`llvm-cov` 23.1.8-rust-1.101.0-stable）。
 2. **试金石（≥3 件）**：① `cargo build --locked --workspace` gnullvm 宿主 rc=0（日志 `target/gnullvm-trial-build.log`）；② 产物 `thorndike.exe`／`sep.exe` PE 导入仅系统 DLL 与 UCRT API set（无 vcruntime）；③ aws-lc-sys 0.48.0 自报 `CC_x86_64_pc_windows_gnullvm = Some(x86_64-w64-mingw32-clang)`、`AR_… = Some(llvm-ar)`；④ `cargo test --locked` 全绿（thorndike-core 库 268／CLI 集成 9／sep-core 1182）；⑤ `cargo deny check` 四项 ok；⑥ `check toolchain` rc=0。
 3. **依赖升级（`Cargo.lock`）**：fancy-regex 0.21.0→0.22.0、tokio 1.54.2→1.55.0、cc 1.15.0→1.16.0、libc 0.2.191→0.2.192、proc-macro2 1.0.107→1.0.109、rustix 1.1.6→1.1.7；其余直接依赖经 crates.io API 逐一核对已是最新稳定。
-4. **配置**：`.cargo/config.toml`（gnullvm linker＝llvm-mingw 驱动；linux-gnu linker＝clang，rustc 默认 lld；`[env]` 两目标 CC／CXX／AR、`AWS_LC_SYS_PREBUILT_NASM=1`、`CMAKE_GENERATOR=Ninja`）；`[profile.release] trim-paths = "object"`；`rust-toolchain.toml` 加 `llvm-tools`；`deny.toml` targets 改 gnullvm；`rules/layout.json` 登记 `.cargo`。
-5. **CI**：`ci.yml`／`format.yml`／`codeql.yml` 默认 shell `pwsh`，脚本 PowerShell 化；Bun 1.5.0、markdownlint-cli2 0.25.0；`components` 加 `llvm-tools`；新增 Toolchain attestation 与 `check toolchain` 步。
+4. **配置**：`.cargo/config.toml`（gnullvm linker＝llvm-mingw 驱动；linux-gnu linker＝clang，rustc 默认 lld；`[env]` 两目标 CC／CXX／AR、`AWS_LC_SYS_PREBUILT_NASM=1`、`CMAKE_GENERATOR=Ninja`；`[build] warnings = "deny"`）；`[profile.release] trim-paths = "object"`；`[workspace.lints.cargo] unused_dependencies = "deny"`；`rust-toolchain.toml` 加 `llvm-tools`；`deny.toml` targets 改 gnullvm；`rules/layout.json` 登记 `.cargo`。
+5. **CI**：`ci.yml`／`format.yml`／`codeql.yml` 默认 shell `pwsh`，脚本 PowerShell 化；Bun 1.5.0、markdownlint-cli2 0.25.0；`components` 加 `llvm-tools`；新增 Toolchain attestation 与 `check toolchain` 步；`ci.yml` 增 `windows-gnullvm` 作业（windows-latest：gnullvm 工具链＋llvm-mingw 20261215 双因子校验解包＋fmt／clippy／build／test／check toolchain）。
 6. **门禁**：`thorndike-core/src/checks/toolchain.rs`（19 项单测；`CheckWhat::Toolchain` 并入 `all`／`repo`；`tests/cli.rs` 增 2 例 + 夹具补 `.cargo`／`.github`／`rust-toolchain.toml`）。
 7. **完整门禁实测（2026-12-27 00:49，gnullvm 宿主＋llvm-mingw 20261104）**：`cargo fmt --all -- --check` rc=0；clippy rc=0；`cargo build --release --locked` rc=0；`cargo test --locked` 全绿（库 268／CLI 9／TEI 2／sep-core 1182 等）；doc rc=0；deny 四项 ok；`check toolchain` rc=0（host=`x86_64-pc-windows-gnullvm`，workflows=5，violations=0）；`check repo` rc=0；`cargo llvm-cov` 两步阈值门 rc=0——thorndike-core 行覆盖 **91.38%**（14,340/15,693）、sep-core **73.52%**（47,736/64,926）（lcov 复算）。
 8. **日志**：`target/gate-d.log`、`target/gnullvm-trial-build.log`（worktree 本地，不入库）；本文件为摘要凭证。
@@ -36,10 +36,12 @@
 | CMake | `winget upgrade Kitware.CMake`（4.5.1→4.5.2） | 本机已装；`CMAKE_GENERATOR=Ninja` 固定生成器。 |
 | MSVC Build Tools＋Windows SDK＋`.llvm-shim` | `winget uninstall`（Visual Studio 生成工具 2026 LTSC 18.11、Windows SDK 10.0.26100／28000）；删除 `C:\Users\ykla\.llvm-shim` 及其 USER PATH 条目 | 不可逆；影响依赖 MSVC 构建的其他本地项目（如有）与 `.llvm-shim` 兜底。 |
 
-## 未引入的新功能（供后续决策）
+## 未引入的新功能（用户 2026-12-27 裁定暂不启用）
 
-* `registry.global-min-publish-age`（依赖冷却期，RFC 3923；1.100+）——可防新发布恶意版本，代价是升级滞后 N 天。
-* `build.warnings = "deny"`（Cargo 1.97；与 CI `-D warnings` 等效的 Cargo 侧开关）。
-* Windows gnullvm CI lane（`windows-latest` 装 gnullvm 宿主＋llvm-mingw 归档双因子校验，`Expand-Archive` 解包）——真实 CI 上的 LLVM 原生实证。
+* `registry.global-min-publish-age`（依赖冷却期，RFC 3923；1.100+）——可防新发布恶意版本，代价是升级滞后 N 天；用户选择“只加 warnings=deny”，冷却期不启用。
 
-已引入：`[workspace.lints.cargo] unused_dependencies = "deny"`（Cargo 1.100；`cargo check --locked --all-targets` 零未用依赖，2026-12-27 实测）。
+已引入：`[workspace.lints.cargo] unused_dependencies = "deny"`（Cargo 1.100；`cargo check --locked --all-targets` 零未用依赖，2026-12-27 实测）；`[build] warnings = "deny"`（Cargo 1.97；2026-12-27 用户批准）；`windows-gnullvm` CI 作业（2026-12-27 用户批准）。
+
+## 批准记录
+
+用户 2026-12-27 逐项批准：本机清理全部执行（卸载 MSVC Build Tools／Windows SDK／msvc 与 1.100.x 工具链／`.llvm-shim`／llvm-mingw 20261104；切 `rustup default` 与仓库 override 到 gnullvm；llvm-mingw 20261215 校验启用；winget 升 LLVM 23.1.8、CMake 4.5.2）；新增 windows-gnullvm CI 作业；Cargo 新特性“只加 `build.warnings = "deny"`”（不设冷却期）；worktree 成果立即合入 main 并推送。
