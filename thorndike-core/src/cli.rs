@@ -107,6 +107,8 @@ pub enum CheckWhat {
     Pages,
     /// 检查原文转写：页锚点、脚注配对、页级与版式台账
     Transcription,
+    /// 检查工具链铁律：LLVM 原生、淘汰 MSVC 通道、禁 GNU（ADR-0156）
+    Toolchain,
     /// 运行全部检查（含底本 PDF 哈希，本地/打包环境用）
     All,
     /// 运行不含底本 PDF 哈希的全部仓库检查（CI 用）
@@ -124,7 +126,7 @@ pub struct CliOutput {
     pub stderr: String,
 }
 
-/// 按检查项分派；`All` 聚合七项检查。
+/// 按检查项分派；`All` 聚合八项检查。
 pub fn run(what: CheckWhat, root: &Path) -> Result<Outcome, AppError> {
     match what {
         CheckWhat::Sources => checks::sources::check(root),
@@ -134,6 +136,7 @@ pub fn run(what: CheckWhat, root: &Path) -> Result<Outcome, AppError> {
         CheckWhat::Junk => checks::junk::check(root),
         CheckWhat::Pages => checks::pages::check(root),
         CheckWhat::Transcription => checks::transcription::check(root),
+        CheckWhat::Toolchain => checks::toolchain::check(root),
         CheckWhat::All => aggregate(
             root,
             &[
@@ -144,6 +147,7 @@ pub fn run(what: CheckWhat, root: &Path) -> Result<Outcome, AppError> {
                 ("junk", CheckWhat::Junk),
                 ("pages", CheckWhat::Pages),
                 ("transcription", CheckWhat::Transcription),
+                ("toolchain", CheckWhat::Toolchain),
             ],
         ),
         CheckWhat::Repo => aggregate(
@@ -155,6 +159,7 @@ pub fn run(what: CheckWhat, root: &Path) -> Result<Outcome, AppError> {
                 ("junk", CheckWhat::Junk),
                 ("pages", CheckWhat::Pages),
                 ("transcription", CheckWhat::Transcription),
+                ("toolchain", CheckWhat::Toolchain),
             ],
         ),
     }
@@ -303,6 +308,7 @@ mod tests {
             ("junk", CheckWhat::Junk),
             ("pages", CheckWhat::Pages),
             ("transcription", CheckWhat::Transcription),
+            ("toolchain", CheckWhat::Toolchain),
             ("all", CheckWhat::All),
             ("repo", CheckWhat::Repo),
         ] {

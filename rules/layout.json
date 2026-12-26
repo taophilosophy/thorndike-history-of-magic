@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updated": "2026-12-22",
+ "updated": "2026-12-27",
  "adr": "ADR-0067（继承）；ADR-0127（本书布局适配）",
  "note": "本书项目根级条目的唯一事实源。thorndike check junk 的根目录白名单由此生成（单一事实源）；rules/01 的根级表须与本文件同源。新增条目须先在此登记并走 ADR。",
  "fields": [
@@ -46,6 +46,13 @@
    "desc": "GitBook 配置（summary: zh/SUMMARY.md）"
   },
   {
+   "path": ".cargo",
+   "domain": "build",
+   "role": "config",
+   "tracked": true,
+   "desc": "Cargo 构建工具链配置（config.toml：gnullvm／linux-gnu 链接器与 LLVM 系 C 编译器；ADR-0156）"
+  },
+  {
    "path": ".editorconfig",
    "domain": "build",
    "role": "config",
@@ -79,6 +86,13 @@
    "role": "constitution",
    "tracked": true,
    "desc": "项目宪法、spec-kit 记忆与中文规格模板（.specify/memory/constitution.md、.specify/templates/）"
+  },
+  {
+   "path": ".markdownlint",
+   "domain": "build",
+   "role": "config",
+   "tracked": true,
+   "desc": "分语言 markdownlint 共享核心剖面配置（ADR-0153；base.markdownlint.jsonc 与 en／ru／zh 目录级配置）"
   },
   {
    "path": ".mimosa",

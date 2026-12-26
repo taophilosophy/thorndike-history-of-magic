@@ -66,6 +66,8 @@ fn temp_root(tag: &str) -> PathBuf {
     fs::create_dir_all(dir.join("baseline")).unwrap();
     fs::create_dir_all(dir.join("rules")).unwrap();
     fs::create_dir_all(dir.join("_sources")).unwrap();
+    fs::create_dir_all(dir.join(".cargo")).unwrap();
+    fs::create_dir_all(dir.join(".github/workflows")).unwrap();
     fs::write(
         dir.join("rules/layout.json"),
         r#"{"entries":[
@@ -74,8 +76,37 @@ fn temp_root(tag: &str) -> PathBuf {
             {"path":"en","tracked":true},
             {"path":"baseline","tracked":true},
             {"path":"rules","tracked":true},
-            {"path":"_sources","tracked":false}
+            {"path":"_sources","tracked":false},
+            {"path":".cargo","tracked":true},
+            {"path":".github","tracked":true},
+            {"path":"rust-toolchain.toml","tracked":true}
         ]}"#,
+    )
+    .unwrap();
+    // 工具链铁律夹具（ADR-0156）：LLVM 原生配置，`check toolchain` 须全绿。
+    fs::write(
+        dir.join(".cargo/config.toml"),
+        r#"[target.x86_64-pc-windows-gnullvm]
+linker = "x86_64-w64-mingw32-clang"
+
+[target.x86_64-unknown-linux-gnu]
+linker = "clang"
+
+[env]
+CC_x86_64_pc_windows_gnullvm = "x86_64-w64-mingw32-clang"
+AR_x86_64_unknown_linux_gnu = "llvm-ar"
+CMAKE_GENERATOR = "Ninja"
+"#,
+    )
+    .unwrap();
+    fs::write(
+        dir.join("rust-toolchain.toml"),
+        "[toolchain]\nchannel = \"stable\"\ncomponents = [\"rustfmt\", \"clippy\", \"llvm-tools\"]\nprofile = \"minimal\"\n",
+    )
+    .unwrap();
+    fs::write(
+        dir.join(".github/workflows/ci.yml"),
+        "defaults:\n  run:\n    shell: pwsh\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1\n      - run: cargo test --locked\n",
     )
     .unwrap();
     fs::write(dir.join("README.md"), "# 项目\n").unwrap();
@@ -102,7 +133,12 @@ fn parse_json(output: &Output) -> Value {
 fn all_checks_pass_on_minimal_fixture_in_json_mode() {
     let root = temp_root("ok");
     let out = run(&["--json", "--root", root.to_str().unwrap(), "check", "all"]);
-    assert_eq!(out.status.code(), Some(0));
+    assert_eq!(
+        out.status.code(),
+        Some(0),
+        "check all failed: {}",
+        String::from_utf8_lossy(&out.stdout)
+    );
     let value = parse_json(&out);
     assert_eq!(value["ok"], true);
     assert_eq!(value["exit_code"], 0);
@@ -115,8 +151,69 @@ fn all_checks_pass_on_minimal_fixture_in_json_mode() {
     assert_eq!(value["data"]["sources"]["alt_files"], 50);
     assert_eq!(value["data"]["sources"]["alt_checked"], 50);
     assert_eq!(value["data"]["sources"]["total"], 58);
+    assert_eq!(value["data"]["toolchain"]["workflows"], 1);
+    assert_eq!(value["data"]["toolchain"]["violations"], 0);
     assert!(out.stderr.is_empty());
     let _ = fs::remove_dir_all(&root);
+}
+
+#[test]
+fn toolchain_check_flags_retired_channels_in_config_and_workflow() {
+    let root = temp_root("toolchain");
+    fs::write(
+        root.join(".cargo/config.toml"),
+        "[target.x86_64-pc-windows-msvc]\nrustflags = [\"/Brepro\"]\n",
+    )
+    .unwrap();
+    fs::write(
+        root.join(".github/workflows/ci.yml"),
+        "jobs:\n  build:\n    steps:\n      - uses: actions/checkout@v4\n      - run: |\n          gcc -O2 a.c\n          mkdir -p out\n",
+    )
+    .unwrap();
+    let out = run(&["--json", "--root", root.to_str().unwrap(), "check", "toolchain"]);
+    assert_eq!(out.status.code(), Some(1));
+    let value = parse_json(&out);
+    let codes: Vec<&str> = value["errors"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|item| item["code"].as_str().unwrap())
+        .collect();
+    for expected in [
+        "E_TOOLCHAIN_MSVC_TARGET",
+        "E_TOOLCHAIN_LINKER",
+        "E_TOOLCHAIN_CMAKE",
+        "E_ACTION_UNPINNED",
+        "E_TOOLCHAIN_TOOL",
+        "E_TOOLCHAIN_SHELL",
+    ] {
+        assert!(codes.contains(&expected), "{expected} 未报出：{codes:?}");
+    }
+    let messages = String::from_utf8_lossy(&out.stdout);
+    assert!(messages.contains(".cargo/config.toml:1"), "{messages}");
+    assert!(messages.contains("命令 `gcc`"), "{messages}");
+    assert!(messages.contains("命令 `mkdir`"), "{messages}");
+    let _ = fs::remove_dir_all(&root);
+}
+
+#[test]
+fn toolchain_check_on_real_repository_only_reflects_host() {
+    // 真实仓库的工具链配置须全绿；唯一允许的差异是运行测试的宿主尚未切到 gnullvm。
+    let repo = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+    let out = run(&["--json", "--root", repo.to_str().unwrap(), "check", "toolchain"]);
+    let value = parse_json(&out);
+    let codes: Vec<&str> = value["errors"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|item| item["code"].as_str().unwrap())
+        .collect();
+    let non_host: Vec<&&str> = codes.iter().filter(|code| **code != "E_TOOLCHAIN_HOST").collect();
+    assert!(non_host.is_empty(), "真实仓库的工具链配置须合规：{non_host:?}");
+    let host = value["data"]["host"].as_str().unwrap();
+    let retired = host.contains("-windows-msvc") || host.ends_with("-windows-gnu");
+    assert_eq!(value["exit_code"], if retired { 1 } else { 0 }, "{value}");
+    assert_eq!(codes.contains(&"E_TOOLCHAIN_HOST"), retired);
 }
 
 #[test]
