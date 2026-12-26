@@ -35,3 +35,7 @@ AWS_LC_SYS_PREBUILT_NASM = "1"
 
 # CMake 生成器固定为 Ninja（Apache-2.0）；不落回 Unix Makefiles（GNU Make）或 MSBuild。
 CMAKE_GENERATOR = "Ninja"
+
+[build]
+# Cargo 1.97 `build.warnings`：本地包 lint 警告即构建失败（与 CI 的 `-D warnings` 对齐；ADR-0156）。
+warnings = "deny"
