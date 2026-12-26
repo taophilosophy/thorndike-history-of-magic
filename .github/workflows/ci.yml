@@ -48,6 +48,11 @@ jobs:
         with:
           key: ${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
           save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Expose toolchain llvm-tools on PATH (llvm-ar; ADR-0156)
+        run: |
+          $bin = Join-Path (& rustc --print sysroot).Trim() "lib/rustlib/x86_64-unknown-linux-gnu/bin"
+          if (-not (Test-Path (Join-Path $bin "llvm-ar"))) { throw "llvm-ar missing under $bin" }
+          $bin | Add-Content -Path $env:GITHUB_PATH
       - name: Toolchain attestation (LLVM-native; ADR-0156)
         run: |
           rustc -vV
