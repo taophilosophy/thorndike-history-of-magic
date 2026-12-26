@@ -38,11 +38,12 @@
 * 复用 SEP-CN 的规则、ADR 与工具链代码依 BSD-2-Clause 许可，归属见 `NOTICE`。
 * 全库级破坏性动作必须先满足：底本与转写基线已登记且可由版本历史回溯。
 * `C:\Users\ykla\Documents\SEP-CN` 目录只读；任何会话不得改写。
+* **工具链铁律（ADR-0156）**：全仓 LLVM 原生、淘汰 MSVC 工具链通道、禁 GNU 构建工具；Windows 宿主为 `x86_64-pc-windows-gnullvm`，C 依赖与链接取 llvm-mingw 的 clang／lld／llvm-ar，构建驱动 Ninja；CI 步骤脚本一律 pwsh；程序门禁为 `thorndike check toolchain`（并入 `check repo`／`all`）。
 
 ## Governance
 
 宪法优先于其他一切实践规范；修订须在提交信息中注明“修订宪法 vX.Y”并说明理由。运行期开发指引见 `AGENTS.md`、`rules/00-book-project.md` 与各工程规格。
 
-**Version**: 1.1.2 | **Ratified**: 2026-12-16 | **Last Amended**: 2026-12-25
+**Version**: 1.2.0 | **Ratified**: 2026-12-16 | **Last Amended**: 2026-12-27
 
-修订记录：v1.1.0（2026-12-19，ADR-0131）：第 I 条补八卷初版初印文字基准与扫描底本分离（ADR-0130）；第 III 条改为 TBX 唯一机器源、两 Markdown 登记册为渲染装配产物。v1.1.1（2026-12-20，ADR-0135）：第 III 条登记册渲染命令改为 `sep termbase render`（术语人名库为 SEP-CN `sep-cn` 剖面快照，两 MD 禁手改不变）。v1.1.2（2026-12-25，ADR-0154）：第 I 条文字基准部分同步 ADR-0145（默认正确文本改为各卷最新订正重印／再版读法，初版初印保留为底本扫描记录与页锚基准；所有差异登记并逐条裁定）。
+修订记录：v1.1.0（2026-12-19，ADR-0131）：第 I 条补八卷初版初印文字基准与扫描底本分离（ADR-0130）；第 III 条改为 TBX 唯一机器源、两 Markdown 登记册为渲染装配产物。v1.1.1（2026-12-20，ADR-0135）：第 III 条登记册渲染命令改为 `sep termbase render`（术语人名库为 SEP-CN `sep-cn` 剖面快照，两 MD 禁手改不变）。v1.1.2（2026-12-25，ADR-0154）：第 I 条文字基准部分同步 ADR-0145（默认正确文本改为各卷最新订正重印／再版读法，初版初印保留为底本扫描记录与页锚基准；所有差异登记并逐条裁定）。v1.2.0（2026-12-27，ADR-0156）：附加约束增工具链铁律条（全仓 LLVM 原生、淘汰 MSVC 工具链通道、禁 GNU 构建工具；正文见 `rules/05/rust-engineering.md` §11）。
