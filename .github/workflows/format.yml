@@ -1,6 +1,7 @@
 name: Markdown 格式（只读）
 
 # 最小权限；只读检查、不提供 --fix 自动改写 PR（避免机械改写；ADR-0133）。
+# 工具链铁律（ADR-0156）：步骤脚本一律 pwsh，不以 GNU Bash 为默认 shell。
 permissions:
   contents: read
 
@@ -10,9 +11,17 @@ on:
     branches: [main]
   workflow_dispatch:
 
+defaults:
+  run:
+    shell: pwsh
+
 concurrency:
   group: format-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
+
+env:
+  MARKDOWNLINT_CLI2_VERSION: 0.25.0
+  BUN_VERSION: "1.5.0"
 
 jobs:
   lint-pr:
@@ -29,24 +38,25 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: "1.4.5"
+          bun-version: ${{ env.BUN_VERSION }}
 
       - name: Collect changed markdown
         id: changed
         env:
           BASE_REF: ${{ github.base_ref }}
         run: |
-          git fetch --no-tags origin "$BASE_REF"
-          git diff --name-only "origin/$BASE_REF...HEAD" -- '*.md' \
-            | grep -Ev '^(en|_sources|script|state|target|\.zcode|\.specify|\.github)/|^zh/shu-yu-biao\.md$|^zh/ren-ming-biao\.md$' \
-            > "$RUNNER_TEMP/lint-files.txt" || true
-          echo "count=$(wc -l < "$RUNNER_TEMP/lint-files.txt")" >> "$GITHUB_OUTPUT"
+          git fetch --no-tags origin "$env:BASE_REF"
+          $excluded = '^(en|_sources|script|state|target|\.zcode|\.specify|\.github)/|^zh/shu-yu-biao\.md$|^zh/ren-ming-biao\.md$'
+          $files = @(git -c core.quotepath=false diff --name-only "origin/$env:BASE_REF...HEAD" -- '*.md' | Where-Object { $_ -notmatch $excluded })
+          [System.IO.File]::WriteAllLines("$env:RUNNER_TEMP/lint-files.txt", [string[]]$files)
+          "count=$($files.Count)" | Add-Content -Path $env:GITHUB_OUTPUT
 
       - name: markdownlint（只读，告警级）
         if: steps.changed.outputs.count != '0'
         continue-on-error: true
         run: |
-          xargs -r -d '\n' bunx markdownlint-cli2@0.24.2 --config .markdownlint-cli2.jsonc -- < "$RUNNER_TEMP/lint-files.txt"
+          $files = @(Get-Content -LiteralPath "$env:RUNNER_TEMP/lint-files.txt" | Where-Object { $_ -ne '' })
+          bunx "markdownlint-cli2@$env:MARKDOWNLINT_CLI2_VERSION" --config .markdownlint-cli2.jsonc -- @files
 
   lint-full:
     if: github.event_name != 'pull_request'
@@ -61,17 +71,17 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: "1.4.5"
+          bun-version: ${{ env.BUN_VERSION }}
 
       - name: markdownlint（默认规则面，只读，告警级）
         continue-on-error: true
-        run: bunx markdownlint-cli2@0.24.2 --config .markdownlint-cli2.jsonc
+        run: bunx "markdownlint-cli2@$env:MARKDOWNLINT_CLI2_VERSION" --config .markdownlint-cli2.jsonc
 
       - name: markdownlint en（只读，硬门）
-        run: bunx markdownlint-cli2@0.24.2 --config .markdownlint-cli2.jsonc --no-globs "en/**/*.md"
+        run: bunx "markdownlint-cli2@$env:MARKDOWNLINT_CLI2_VERSION" --config .markdownlint-cli2.jsonc --no-globs "en/**/*.md"
 
       - name: markdownlint ru（只读，硬门）
-        run: bunx markdownlint-cli2@0.24.2 --config .markdownlint-cli2.jsonc --no-globs "ru/**/*.md"
+        run: bunx "markdownlint-cli2@$env:MARKDOWNLINT_CLI2_VERSION" --config .markdownlint-cli2.jsonc --no-globs "ru/**/*.md"
 
       - name: markdownlint zh（只读，硬门）
-        run: bunx markdownlint-cli2@0.24.2 --config .markdownlint-cli2.jsonc --no-globs "zh/**/*.md"
+        run: bunx "markdownlint-cli2@$env:MARKDOWNLINT_CLI2_VERSION" --config .markdownlint-cli2.jsonc --no-globs "zh/**/*.md"

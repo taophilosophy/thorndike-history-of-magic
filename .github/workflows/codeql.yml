@@ -18,6 +18,11 @@ concurrency:
   group: codeql-${{ github.ref }}
   cancel-in-progress: true
 
+# 工具链铁律（ADR-0156）：步骤脚本一律 pwsh，不以 GNU Bash 为默认 shell。
+defaults:
+  run:
+    shell: pwsh
+
 jobs:
   detect:
     name: Detect languages
@@ -32,10 +37,9 @@ jobs:
 
       - name: Build language matrix
         id: set
-        shell: bash
         run: |
-          matrix='{"include":[{"language":"actions"},{"language":"rust"}]}'
-          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          $matrix = '{"include":[{"language":"actions"},{"language":"rust"}]}'
+          "matrix=$matrix" | Add-Content -Path $env:GITHUB_OUTPUT
 
   analyze:
     name: Analyze (${{ matrix.language }})
