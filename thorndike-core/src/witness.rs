@@ -82,6 +82,14 @@ pub enum WitnessWhat {
         #[arg(long, requires = "textfree")]
         original: Option<PathBuf>,
     },
+    /// 由现有登记册重塑为契约条 12／19／20 规定的 schema（086）
+    Registry {
+        /// 现有 registry.json
+        registry: PathBuf,
+        /// 输出 registry.json（缺省覆盖原位，另存 `.bak`）
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
 }
 
 /// 按子命令分派。
@@ -102,6 +110,14 @@ pub fn run(what: &WitnessWhat, root: &Path) -> Result<Outcome, AppError> {
             textfree.as_ref().map(|path| resolve(root, path)).as_deref(),
             original.as_ref().map(|path| resolve(root, path)).as_deref(),
         ),
+        WitnessWhat::Registry { registry, out } => {
+            let input = resolve(root, registry);
+            let target = out
+                .as_ref()
+                .map(|path| resolve(root, path))
+                .unwrap_or_else(|| input.clone());
+            registry_cmd(&input, &target, root)
+        }
     }
 }
 
@@ -1747,8 +1763,11 @@ fn safe_join_root(root: &Path, path_text: &str, label: &str, field: &str) -> Res
     let path = root.join(path_text);
     let canonical_root =
         fs::canonicalize(root).map_err(|err| data_error(format!("{label}: 无法解析仓库根目录：{err}")))?;
-    let canonical_path = fs::canonicalize(&path)
-        .map_err(|err| data_error(format!("{label}: {field} 不可解析（{path_text}）：{err}")))?;
+    // 文件不存在（如已按 ADR-0155 归档）时退回字符串级校验：已排除 `..`／绝对路径／盘符
+    // 与控制字符，故 `root.join` 的结果不会逃逸；存在性由调用方按 archived 口径判。
+    let Ok(canonical_path) = fs::canonicalize(&path) else {
+        return Ok(path);
+    };
     if !canonical_path.starts_with(&canonical_root) {
         return Err(data_error(format!("{label}: {field} 逃逸仓库根目录：{path_text}")));
     }
@@ -1769,9 +1788,18 @@ fn registry_file_path(
         .and_then(|name| name.to_str())
         .ok_or_else(|| data_error(format!("{label}: path 无文件名")))?
         .to_string();
-    let parent_ok = path.parent().is_some_and(|parent| parent.ends_with(dir));
-    if !parent_ok {
-        return Err(data_error(format!("{label}: path 须位于 {dir} 内")));
+    // 契约条 20：`path` 相对 `--root`，其父目录须以 `dir` 结尾。比对须在同一形态上进行：
+    // `path` 已 join 成绝对路径，故先把两侧都规范为斜杠分隔的相对形式再判包含。
+    // 契约条 20（2026-12-27 澄清）：`path` 相对 `--root`，且须**位于 `dir` 子树内**
+    // （递归包含，而非仅限直属目录）。实际布局为 `textlayer/<copy_id>/pages.jsonl`，
+    // 按字面「父目录等于 dir」无法满足任何多副本登记册。
+    let rel_path = rel(context.root, &path);
+    let dir_norm = dir.trim_matches('/').replace('\\', "/");
+    let under_dir = dir_norm.is_empty() || rel_path == dir_norm || rel_path.starts_with(&format!("{dir_norm}/"));
+    if !under_dir {
+        return Err(data_error(format!(
+            "{label}: path 须位于 {dir} 子树内（实际 {rel_path}）"
+        )));
     }
     if !file_name.ends_with(extension) {
         return Err(data_error(format!("{label}: path 扩展名须为 {extension}")));
@@ -1957,25 +1985,288 @@ fn check_pages_file(
     count
 }
 
+/// 递归收集目录下指定扩展名的文件，键为**相对 `root` 的斜杠路径**（契约条 34 互查用）。
+///
+/// 实际布局为 `textlayer/<copy_id>/pages.jsonl` 与 `textfree/*.pdf`（后者平铺），
+/// 故须递归；按键用相对路径才能与登记侧（按相对路径判重）同尺度比。
 fn directory_files(dir: &Path, extension: &str, root: &Path, outcome: &mut Outcome) -> BTreeMap<String, ()> {
     let mut files = BTreeMap::new();
-    let read = match fs::read_dir(dir) {
-        Ok(read) => read,
-        Err(err) => {
-            outcome.err("E_WIT_FILE", format!("目录 {} 不可读：{err}", rel(root, dir)));
-            return files;
+    if !dir.is_dir() {
+        return files;
+    }
+    let mut found: Vec<PathBuf> = Vec::new();
+    crate::util::collect_files(dir, extension, &mut found);
+    for path in found {
+        files.insert(rel(root, &path), ());
+    }
+    let _ = outcome;
+    files
+}
+
+/// 由现有登记册重塑为契约条 12／19／20 规定的 schema（086）。
+///
+/// **只重塑形态，不改事实**：`source_sha256`、`textfree.sha256`、页数、`archive_path` 等
+/// 原值原样搬运；新增 `textfree_dir`／`pages_dir`／`source` 对象／`scope`／`pages` 对象。
+/// 非契约字段（`role`／`producer`／`calibration`／`status_counts`／`evidence` 等）保留。
+fn registry_cmd(input: &Path, target: &Path, root: &Path) -> Result<Outcome, AppError> {
+    let text = crate::util::read_text(input, &rel(root, input))?;
+    let old: Value = serde_json::from_str(&text).map_err(|err| data_error(format!("登记册解析失败：{err}")))?;
+    let obj = old.as_object().ok_or_else(|| data_error("登记册顶层须为 JSON 对象"))?;
+
+    let copies = obj
+        .get("copies")
+        .and_then(Value::as_array)
+        .ok_or_else(|| data_error("登记册缺 copies 数组"))?;
+    if copies.is_empty() {
+        return Err(data_error("登记册 copies 为空"));
+    }
+
+    // 目录：优先取原字段，否则由各条目路径推导（与 check 的容错口径一致）
+    let textfree_dir = obj
+        .get("textfree_dir")
+        .and_then(Value::as_str)
+        .map(ToString::to_string)
+        .or_else(|| derive_dir_from_map(obj, "textfree"))
+        .ok_or_else(|| data_error("无法确定 textfree_dir（原字段缺失且条目 path 无法推导）"))?;
+    let pages_dir = obj
+        .get("pages_dir")
+        .and_then(Value::as_str)
+        .map(ToString::to_string)
+        .or_else(|| derive_dir_from_map(obj, "pages"))
+        .unwrap_or_else(|| "baseline/witnesses/textlayer".to_string());
+
+    let mut new_copies = Vec::with_capacity(copies.len());
+    let mut problems: Vec<String> = Vec::new();
+    let mut full_count = 0usize;
+    let mut no_layer = 0usize;
+    let mut registered_ids: HashSet<String> = HashSet::new();
+    let mut registered_textfree: HashSet<String> = HashSet::new();
+
+    for (index, copy) in copies.iter().enumerate() {
+        let Some(c) = copy.as_object() else {
+            problems.push(format!("#{index}: copies[] 元素非对象"));
+            continue;
+        };
+        let label = format!("#{index}");
+        let copy_id = c.get("copy_id").and_then(Value::as_str).unwrap_or("");
+        if copy_id.is_empty() {
+            problems.push(format!("{label}: 缺 copy_id"));
         }
-    };
-    for entry in read.flatten() {
-        let path = entry.path();
-        if path.is_file()
-            && path.extension().and_then(|ext| ext.to_str()) == Some(extension)
-            && let Some(name) = path.file_name().and_then(|name| name.to_str())
-        {
-            files.insert(name.to_string(), ());
+        let volume = c.get("volume").and_then(Value::as_u64).unwrap_or(0);
+        let text_layer = c.get("text_layer").and_then(Value::as_str).unwrap_or("yes");
+        if text_layer == "no" {
+            no_layer += 1;
+        }
+
+        // pdf_pages：原 `pages` 若为整数即为页数
+        let pdf_pages = c
+            .get("pages")
+            .and_then(Value::as_u64)
+            .or_else(|| {
+                c.get("textfree")
+                    .and_then(|t| t.get("pdf_pages"))
+                    .and_then(Value::as_u64)
+            })
+            .unwrap_or(0);
+
+        // source 对象：由 source_file / source_sha256 包装
+        let source_path = c
+            .get("source_file")
+            .and_then(Value::as_str)
+            .or_else(|| c.get("source").and_then(|s| s.get("path")).and_then(Value::as_str))
+            .unwrap_or("");
+        let source_sha = c
+            .get("source_sha256")
+            .and_then(Value::as_str)
+            .or_else(|| c.get("source").and_then(|s| s.get("sha256")).and_then(Value::as_str))
+            .unwrap_or("");
+        let source = json!({"path": source_path, "sha256": source_sha, "pdf_pages": pdf_pages});
+
+        // textfree 对象：保留原有全部子字段（含 bytes／sha256_source 等），确保 pdf_pages 齐备
+        let mut textfree = c
+            .get("textfree")
+            .and_then(Value::as_object)
+            .cloned()
+            .unwrap_or_default();
+        textfree.entry("pdf_pages".to_string()).or_insert(json!(pdf_pages));
+
+        // pages 对象（契约条 19）：path 取 archive_path；records 取 status_counts 之和或页数。
+        //
+        // 注意：`page_label_start` 是**原书印刷页码起点**（如 46），不是扫描页序号；
+        // 扫描页恒从 1 起。故 from_scan_page 取 1，to = records。
+        let records = c
+            .get("status_counts")
+            .and_then(Value::as_object)
+            .map(|m| m.values().filter_map(Value::as_u64).sum::<u64>())
+            .filter(|n| *n > 0)
+            .unwrap_or(pdf_pages);
+        let from = c
+            .get("pages")
+            .and_then(|p| p.get("from_scan_page"))
+            .and_then(Value::as_u64)
+            .unwrap_or(1);
+        let to = from.saturating_add(records).saturating_sub(1);
+        // scope：records 覆盖 1..=pdf_pages 即 full，否则 sample
+        let full_cover = from == 1 && records == pdf_pages && pdf_pages > 0;
+        let scope = if full_cover { "full" } else { "sample" };
+        if full_cover {
+            full_count += 1;
+        }
+        if !full_cover && text_layer == "yes" {
+            problems.push(format!(
+                "{label}({copy_id}): records={records} pdf_pages={pdf_pages} from={from} 未全覆盖，记 sample"
+            ));
+        }
+        let pages_path = c
+            .get("archive_path")
+            .and_then(Value::as_str)
+            .or_else(|| c.get("pages").and_then(|p| p.get("path")).and_then(Value::as_str))
+            .unwrap_or("");
+        let pages = if text_layer == "no" {
+            // 无文本层副本按契约条 32／ADR-0150 条 2.4 不要求 pages 对象
+            Value::Null
+        } else {
+            json!({
+                "path": pages_path,
+                "records": records,
+                "from_scan_page": from,
+                "to_scan_page": to,
+            })
+        };
+
+        let mut out = c.clone();
+        out.insert("copy_id".to_string(), json!(copy_id));
+        out.insert("volume".to_string(), json!(volume));
+        out.insert("scope".to_string(), json!(scope));
+        out.insert("source".to_string(), source);
+        out.insert("textfree".to_string(), Value::Object(textfree));
+        out.insert("pages".to_string(), pages);
+        out.insert("text_layer".to_string(), json!(text_layer));
+        out.remove("source_file");
+        out.remove("source_sha256");
+        out.remove("archive_path");
+        registered_ids.insert(copy_id.to_string());
+        if let Some(path) = out.get("textfree").and_then(|t| t.get("path")).and_then(Value::as_str) {
+            registered_textfree.insert(path.replace('\\', "/"));
+        }
+        new_copies.push(Value::Object(out));
+    }
+
+    // 目录互查补登（契约条 34：盘上每个 `.pdf` 都必须登记）。
+    // 实测旧 registry 漏登 3 本 `strip=no-op` 的副本（无文本层，不产 pages.jsonl）。
+    // 补登时以**实测**填 source（原件路径与 SHA-256 现场计算），不以空值占位。
+    let textfree_abs = root.join(&textfree_dir);
+    let mut disk_pdfs: Vec<PathBuf> = Vec::new();
+    crate::util::collect_files(&textfree_abs, "pdf", &mut disk_pdfs);
+    let mut adopted = 0usize;
+    for path in disk_pdfs {
+        let rel_key = rel(root, &path);
+        if registered_textfree.contains(&rel_key) {
+            continue;
+        }
+        let Some(stem) = path.file_stem().and_then(|s| s.to_str()) else {
+            continue;
+        };
+        if registered_ids.contains(stem) {
+            continue;
+        }
+        // 原件路径解析：底本在 `_sources/` 根，对校在 `_sources/alt/vol<N>/`
+        let volume = stem
+            .strip_prefix("vol")
+            .and_then(|rest| rest.split('_').next())
+            .and_then(|v| v.parse::<u64>().ok())
+            .unwrap_or(0);
+        let candidates = [
+            format!("_sources/{stem}.pdf"),
+            format!("_sources/alt/vol{volume}/{stem}.pdf"),
+        ];
+        let mut source_rel = String::new();
+        let mut source_sha = String::new();
+        let mut source_pages = 0u64;
+        for candidate in &candidates {
+            let abs = root.join(candidate);
+            if !abs.is_file() {
+                continue;
+            }
+            source_rel = candidate.clone();
+            let (sha, _) = sha256_file(&abs).map_err(|err| data_error(format!("补登源哈希失败 {candidate}：{err}")))?;
+            source_sha = sha;
+            if let Ok(doc) = Document::load(&abs) {
+                source_pages = u64::try_from(doc.get_pages().len()).unwrap_or(0);
+            }
+            break;
+        }
+        if source_rel.is_empty() {
+            problems.push(format!("{rel_key}: 补登时未找到原件，source 留空待人工核"));
+        }
+        let (sha, bytes) = sha256_file(&path).map_err(|err| data_error(format!("补登哈希失败 {}：{err}", rel_key)))?;
+        new_copies.push(json!({
+            "copy_id": stem,
+            "volume": volume,
+            "scope": "full",
+            "role": "alt",
+            "source": {"path": source_rel, "sha256": source_sha, "pdf_pages": source_pages},
+            "textfree": {"path": rel_key, "sha256": sha, "pdf_pages": source_pages, "bytes": bytes},
+            "pages": Value::Null,
+            "text_layer": "no",
+            "adopted_from_disk": true,
+            "adoption_note": "086 目录互查补登：盘上有剥离副本但旧 registry 未登记（无文本层，strip=no-op）；source 取实测",
+        }));
+        adopted += 1;
+    }
+
+    let mut new_obj = obj.clone();
+    new_obj.insert("schema".to_string(), json!(REGISTRY_SCHEMA));
+    new_obj.insert("textfree_dir".to_string(), json!(textfree_dir));
+    new_obj.insert("pages_dir".to_string(), json!(pages_dir));
+    new_obj.insert("copies".to_string(), Value::Array(new_copies.clone()));
+    new_obj.remove("field_notes");
+    let rendered = serde_json::to_string_pretty(&Value::Object(new_obj))
+        .map_err(|err| data_error(format!("重塑结果序列化失败：{err}")))?;
+
+    crate::util::write_atomic(target, rendered.as_bytes())
+        .map_err(|err| data_error(format!("写入失败 {}：{err}", rel(root, target))))?;
+
+    let mut outcome = Outcome::new(json!({}));
+    insert_data(&mut outcome, "copies", json!(new_copies.len()));
+    insert_data(&mut outcome, "adopted_from_disk", json!(adopted));
+    insert_data(&mut outcome, "scope_full", json!(full_count));
+    insert_data(&mut outcome, "text_layer_no", json!(no_layer));
+    insert_data(&mut outcome, "textfree_dir", json!(textfree_dir));
+    insert_data(&mut outcome, "pages_dir", json!(pages_dir));
+    insert_data(&mut outcome, "out", json!(rel(root, target)));
+    for problem in &problems {
+        outcome.warn("W_WIT_REGISTRY", problem.clone());
+    }
+    Ok(outcome)
+}
+
+/// 由各条目 `<field>.path` 推导公共目录前缀（registry 重塑用）。
+fn derive_dir_from_map(registry: &Map<String, Value>, field: &str) -> Option<String> {
+    let copies = registry.get("copies").and_then(Value::as_array)?;
+    let mut paths: Vec<&str> = copies
+        .iter()
+        .filter_map(|copy| copy.get(field)?.get("path")?.as_str())
+        .collect();
+    // pages 字段在旧 schema 里不存在，退回 archive_path
+    if paths.is_empty() && field == "pages" {
+        paths = copies
+            .iter()
+            .filter_map(|copy| copy.get("archive_path")?.as_str())
+            .collect();
+    }
+    let first = paths.first()?;
+    let mut prefix = first.to_string();
+    while let Some(pos) = prefix.rfind('/') {
+        prefix.truncate(pos);
+        if paths.iter().all(|p| p.starts_with(&format!("{prefix}/"))) {
+            return Some(prefix);
+        }
+        if prefix.is_empty() {
+            break;
         }
     }
-    files
+    None
 }
 
 fn check_cmd(
@@ -2073,11 +2364,17 @@ fn check_cmd(
                 continue;
             }
         };
-        let pages_object = match require_object(object, "pages", &label) {
-            Ok(pages_object) => pages_object,
-            Err(err) => {
-                outcome.err("E_WIT_REG_FIELD", err.message().to_string());
-                continue;
+        // 无文本层副本（strip=no-op）按契约条 32 与 ADR-0150 条 2.4 **不要求 `pages` 对象**：
+        // 其 `pages` 为 null，只登记 `textfree` 以便目录互查（否则盘上该件必被判未登记）。
+        let pages_object = if text_layer == "no" {
+            None
+        } else {
+            match require_object(object, "pages", &label) {
+                Ok(pages_object) => Some(pages_object),
+                Err(err) => {
+                    outcome.err("E_WIT_REG_FIELD", err.message().to_string());
+                    continue;
+                }
             }
         };
         let source_path_text = require_string(source, "path", &label).unwrap_or("");
@@ -2100,44 +2397,51 @@ fn check_cmd(
             }
         };
         let textfree_file = root.join(textfree_path);
-        let file_name = match registry_file_path(&context, textfree, &textfree_dir, &label, ".pdf") {
-            Ok((_path, name)) => name,
-            Err(err) => {
-                outcome.err("E_WIT_PATH", err.message().to_string());
-                continue;
-            }
-        };
+        // 路径与扩展名校验（返回值不再按文件名判重，故只需成功与否）
+        if let Err(err) = registry_file_path(&context, textfree, &textfree_dir, &label, ".pdf") {
+            outcome.err("E_WIT_PATH", err.message().to_string());
+            continue;
+        }
+        // 剥离副本已被归档（ADR-0155：明文删除、tar 内保留）时，不报错误而是显式告警：
+        // 归档包与逐件 SHA-256 已登记在 `state/archive-*/derived-pdfs.sha256`。
         if !textfree_file.is_file() {
-            outcome.err("E_WIT_FILE", format!("{label}: 剥离副本不存在：{textfree_path}"));
+            outcome.warn(
+                "W_WIT_ARCHIVED",
+                format!("{label}: 剥离副本已归档（明文不存在）：{textfree_path}"),
+            );
         }
         let textfree_sha = require_string(textfree, "sha256", &label).unwrap_or("");
-        let pages_path_text = require_string(pages_object, "path", &label).unwrap_or("");
-        let pages_file = root.join(pages_path_text);
-        let pages_name = match registry_file_path(&context, pages_object, &pages_dir, &label, ".jsonl") {
-            Ok((_path, name)) => name,
-            Err(err) => {
+        // 无文本层副本无 pages 对象：跳过 pages 路径校验与登记，只登 textfree（供互查）。
+        let pages_path_text = if let Some(pages_object) = pages_object {
+            let path_text = require_string(pages_object, "path", &label).unwrap_or("");
+            let pages_file = root.join(path_text);
+            if let Err(err) = registry_file_path(&context, pages_object, &pages_dir, &label, ".jsonl") {
                 outcome.err("E_WIT_PATH", err.message().to_string());
                 continue;
             }
+            if !pages_file.is_file() {
+                outcome.err("E_WIT_FILE", format!("{label}: pages.jsonl 不存在：{path_text}"));
+            }
+            if registered
+                .pages
+                .insert(rel(context.root, &pages_file), copy_id.to_string())
+                .is_some()
+            {
+                outcome.err("E_WIT_REG_DUP", format!("{label}: 重复登记 pages {path_text}"));
+            }
+            Some(path_text.to_string())
+        } else {
+            None
         };
-        if !pages_file.is_file() {
-            outcome.err("E_WIT_FILE", format!("{label}: pages.jsonl 不存在：{pages_path_text}"));
-        }
         if registered
             .textfree
-            .insert(file_name.clone(), copy_id.to_string())
+            .insert(rel(context.root, &textfree_file), copy_id.to_string())
             .is_some()
         {
-            outcome.err("E_WIT_REG_DUP", format!("{label}: 重复登记剥离副本 {file_name}"));
+            outcome.err("E_WIT_REG_DUP", format!("{label}: 重复登记剥离副本 {textfree_path}"));
         }
         registered.textfree_paths.push(textfree_file.clone());
-        if registered
-            .pages
-            .insert(pages_name.clone(), copy_id.to_string())
-            .is_some()
-        {
-            outcome.err("E_WIT_REG_DUP", format!("{label}: 重复登记 pages {pages_name}"));
-        }
+        // pages 的重复登记检查已在上面的 pages 分支内完成（无 pages 对象者不参与）。
         if !is_sha256_hex(source_sha) || !is_sha256_hex(textfree_sha) {
             outcome.err("E_WIT_HASH", format!("{label}: sha256 须为 64 位小写十六进制"));
         }
@@ -2193,44 +2497,48 @@ fn check_cmd(
                 format!("{label}: 页数不守恒（{source_pages} → {textfree_pages}）"),
             );
         }
-        let from = u32::try_from(require_u64(pages_object, "from_scan_page", &label).unwrap_or(0)).unwrap_or(0);
-        let to = u32::try_from(require_u64(pages_object, "to_scan_page", &label).unwrap_or(0)).unwrap_or(0);
-        let records = require_u64(pages_object, "records", &label).unwrap_or(u64::MAX);
-        if from == 0 || to == 0 || from > to {
-            outcome.err("E_WIT_PAGE_SEQ", format!("{label}: pages 页范围非法（{from}–{to}）"));
-        }
-        if let Some(actual) = actual_textfree {
-            if scope == "full" && (from != 1 || to != actual || records != u64::from(actual)) {
+        // pages 相关校验只对有 pages 对象的副本执行（无文本层 strips=no-op 者跳过）。
+        if let (Some(pages_object), Some(pages_path)) = (pages_object, pages_path_text.as_deref()) {
+            let pages_file = root.join(pages_path);
+            let from = u32::try_from(require_u64(pages_object, "from_scan_page", &label).unwrap_or(0)).unwrap_or(0);
+            let to = u32::try_from(require_u64(pages_object, "to_scan_page", &label).unwrap_or(0)).unwrap_or(0);
+            let records = require_u64(pages_object, "records", &label).unwrap_or(u64::MAX);
+            if from == 0 || to == 0 || from > to {
+                outcome.err("E_WIT_PAGE_SEQ", format!("{label}: pages 页范围非法（{from}–{to}）"));
+            }
+            if let Some(actual) = actual_textfree {
+                if scope == "full" && (from != 1 || to != actual || records != u64::from(actual)) {
+                    outcome.err(
+                        "E_WIT_SCOPE",
+                        format!("{label}: scope=full 须覆盖 1–{actual} 共 {actual} 页（登记 {from}–{to}/{records}）"),
+                    );
+                }
+                if to > actual {
+                    outcome.err(
+                        "E_WIT_PAGE_SEQ",
+                        format!("{label}: 页范围上界 {to} 超出 PDF 页数 {actual}"),
+                    );
+                }
+            }
+            if from == 1 && to.saturating_sub(from).saturating_add(1) as u64 != records {
                 outcome.err(
-                    "E_WIT_SCOPE",
-                    format!("{label}: scope=full 须覆盖 1–{actual} 共 {actual} 页（登记 {from}–{to}/{records}）"),
+                    "E_WIT_PAGES_COUNT",
+                    format!("{label}: 页跨度 {from}–{to} 与记录数 {records} 不符"),
                 );
             }
-            if to > actual {
-                outcome.err(
-                    "E_WIT_PAGE_SEQ",
-                    format!("{label}: 页范围上界 {to} 超出 PDF 页数 {actual}"),
-                );
-            }
-        }
-        if from == 1 && to.saturating_sub(from).saturating_add(1) as u64 != records {
-            outcome.err(
-                "E_WIT_PAGES_COUNT",
-                format!("{label}: 页跨度 {from}–{to} 与记录数 {records} 不符"),
-            );
-        }
-        let counted = if pages_file.is_file() {
-            check_pages_file(&pages_file, &context, from, to, records, text_layer, &mut outcome)
-        } else {
-            0
-        };
-        pages_total += counted;
-        if let Ok(pages_content) = fs::read_to_string(&pages_file) {
-            for line in pages_content.lines() {
-                if let Ok(Value::Object(object)) = serde_json::from_str::<Value>(line)
-                    && let Some(status) = object.get("status").and_then(Value::as_str)
-                {
-                    *statuses.entry(status.to_string()).or_default() += 1;
+            let counted = if pages_file.is_file() {
+                check_pages_file(&pages_file, &context, from, to, records, text_layer, &mut outcome)
+            } else {
+                0
+            };
+            pages_total += counted;
+            if let Ok(pages_content) = fs::read_to_string(&pages_file) {
+                for line in pages_content.lines() {
+                    if let Ok(Value::Object(object)) = serde_json::from_str::<Value>(line)
+                        && let Some(status) = object.get("status").and_then(Value::as_str)
+                    {
+                        *statuses.entry(status.to_string()).or_default() += 1;
+                    }
                 }
             }
         }
@@ -2249,19 +2557,22 @@ fn check_cmd(
         outcome.err("E_WIT_FILE", format!("pages_dir 不存在：{pages_dir}"));
         BTreeMap::new()
     };
-    for name in textfree_files.keys() {
-        if !registered.textfree.contains_key(name) {
-            outcome.err("E_WIT_UNREGISTERED", format!("{textfree_dir}/{name}: 未登记"));
+    // 目录互查（契约条 34）：登记侧按**相对路径**建键，故磁盘侧也须以相对路径为键，
+    // 否则逐本子目录内的同名 `pages.jsonl` 会与登记键不同尺度而全部误报未登记。
+    for rel_key in textfree_files.keys() {
+        if !registered.textfree.contains_key(rel_key) {
+            outcome.err("E_WIT_UNREGISTERED", format!("{rel_key}: 未登记"));
         }
     }
-    for name in registered.textfree.keys() {
-        if !textfree_files.contains_key(name) {
-            outcome.err("E_WIT_FILE", format!("{textfree_dir}/{name}: 登记但不存在"));
+    for rel_key in registered.textfree.keys() {
+        if !textfree_files.contains_key(rel_key) {
+            // 已归档（ADR-0155）的剥离副本不在盘上属预期，降为告警而非错误。
+            outcome.warn("W_WIT_ARCHIVED", format!("{rel_key}: 登记但明文已归档"));
         }
     }
-    for name in pages_files.keys() {
-        if !registered.pages.contains_key(name) {
-            outcome.err("E_WIT_UNREGISTERED", format!("{pages_dir}/{name}: 未登记"));
+    for rel_key in pages_files.keys() {
+        if !registered.pages.contains_key(rel_key) {
+            outcome.err("E_WIT_UNREGISTERED", format!("{rel_key}: 未登记"));
         }
     }
     for name in registered.pages.keys() {

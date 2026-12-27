@@ -5,19 +5,7 @@
   "generator": "specs/001-critical-en-base-text/results/001-k3/build_registry.py（Python 3；读数自 K1 探测表与 K2 registry／parity summary，pages.jsonl 字节复制，不重抽）",
   "witness_root": "baseline/witnesses/textlayer",
   "text_layer_source": "probe-2026-12-23",
-  "field_notes": {
-    "source_sha256": "原件 PDF 的 SHA-256，取自 baseline/sources.json 的 witness.sha256 或 baseline/alt-sources.json 的 copies[].sha256；本轮不对 PDF 重算",
-    "nfc_sha256": "pages.jsonl 文件本身的 SHA-256（UTF-8、无 BOM、LF），非单页 text 的 nfc_sha256；逐页 text 哈希仍在每行记录的 nfc_sha256 字段内",
-    "pages": "pages.jsonl 非空行数＝源 PDF 物理页数",
-    "chars": "各页 text 的 Unicode 标量数之和",
-    "status_counts": "pages.jsonl 中 status 的 ok／empty／garbage 计数",
-    "producer": "PDF 生产器（取自 K1 探测表，用于 ADR-0150 条 4.5 的族差归因）",
-    "page_label_start": "承载印页 1 的 PDF 物理页号（0-based，与 PyMuPDF page-label 的 startpage 同义；取自 K1 探测表，null 表示无页标签证据）",
-    "page_label_source": "页标签证据来源（K1 探测表的 ocr(n/m) 判据、交叉核对或 none）",
-    "strip": "剥离副本状态：ok＝_sources/critical/textfree/ 下有该件（K2 产）；no-op 副本不入本册（无文本层）",
-    "textfree": "剥离副本登记（ADR-0150 条 2.2 的「副本哈希」）：path／sha256／pdf_pages／bytes 取自 K2 registry，sha256_source 已注来源",
-    "calibration": "pass＝ADR-0152 条 3.4 附表数值行（主见证本，判绿为 L6 代理）；uncalibrated＝只记观测；not_used＝附表判不作见证"
-  },
+  "pages_dir": "baseline/witnesses/textlayer",
   "counts": {
     "probe_total": 58,
     "text_layer_yes": 46,
@@ -123,13 +111,22 @@
       "copy_id": "vol1_1923_umich",
       "volume": 1,
       "role": "base",
-      "source_file": "_sources/vol1_1923_umich.pdf",
-      "source_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477",
+      "source": {
+        "path": "_sources/vol1_1923_umich.pdf",
+        "sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477",
+        "pdf_pages": 886
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "PDFKit",
       "page_label_start": 46,
       "page_label_source": "ocr(6/8)",
-      "pages": 886,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol1_1923_umich/pages.jsonl",
+        "records": 886,
+        "from_scan_page": 1,
+        "to_scan_page": 886
+      },
       "chars": 1655089,
       "status_counts": {
         "ok": 740,
@@ -167,20 +164,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol1_1923_umich/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol1_1923_umich/pages.jsonl",
       "source_sha256_note": "本底本为本地重包件，sha256 为派生字节而非上游原始下载字节（ADR-0150 条 3.5）"
     },
     {
       "copy_id": "vol1_1923_bedrosian",
       "volume": 1,
       "role": "alt",
-      "source_file": "_sources/alt/vol1/vol1_1923_bedrosian.pdf",
-      "source_sha256": "9786418c082ad0ec1f0e3d293a9ec8c582cf3d9a18f2c32e8b7f7b6f1d4ba708",
+      "source": {
+        "path": "_sources/alt/vol1/vol1_1923_bedrosian.pdf",
+        "sha256": "9786418c082ad0ec1f0e3d293a9ec8c582cf3d9a18f2c32e8b7f7b6f1d4ba708",
+        "pdf_pages": 868
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Google Books PDF Converter (rel 3 12/12/14)",
       "page_label_start": 35,
       "page_label_source": "ocr(6/8)",
-      "pages": 868,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol1_1923_bedrosian/pages.jsonl",
+        "records": 868,
+        "from_scan_page": 1,
+        "to_scan_page": 868
+      },
       "chars": 1944122,
       "status_counts": {
         "ok": 868,
@@ -208,20 +213,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol1_1923_bedrosian/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol1_1923_bedrosian/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol1_1923_umich）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol1_1923_bwb-c0abp560",
       "volume": 1,
       "role": "alt",
-      "source_file": "_sources/alt/vol1/vol1_1923_bwb-c0abp560.pdf",
-      "source_sha256": "a4a0b67d5364444858937c02f65fec89ef6ed871f0c3e3a0939928f7d66bfaff",
+      "source": {
+        "path": "_sources/alt/vol1/vol1_1923_bwb-c0abp560.pdf",
+        "sha256": "a4a0b67d5364444858937c02f65fec89ef6ed871f0c3e3a0939928f7d66bfaff",
+        "pdf_pages": 888
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.25; including mupdf and pymupdf/skimage",
       "page_label_start": 46,
       "page_label_source": "label",
-      "pages": 888,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol1_1923_bwb-c0abp560/pages.jsonl",
+        "records": 888,
+        "from_scan_page": 1,
+        "to_scan_page": 888
+      },
       "chars": 1937777,
       "status_counts": {
         "ok": 877,
@@ -258,20 +271,28 @@
         "probe": "specs/001-critical-en-base-text/results/001-k1/2026-12-23-textlayer-probe.json",
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol1_1923_bwb-c0abp560/pages.jsonl"
-      },
-      "archive_path": "baseline/witnesses/textlayer/vol1_1923_bwb-c0abp560/pages.jsonl"
+      }
     },
     {
       "copy_id": "vol1_1923_northeastern",
       "volume": 1,
       "role": "alt",
-      "source_file": "_sources/alt/vol1/vol1_1923_northeastern.pdf",
-      "source_sha256": "130a7206ff4870737652486178e65bba9df1fade2d3f315de5610270d135e209",
+      "source": {
+        "path": "_sources/alt/vol1/vol1_1923_northeastern.pdf",
+        "sha256": "130a7206ff4870737652486178e65bba9df1fade2d3f315de5610270d135e209",
+        "pdf_pages": 888
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.25; including mupdf and pymupdf/skimage",
       "page_label_start": 48,
       "page_label_source": "label",
-      "pages": 888,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol1_1923_northeastern/pages.jsonl",
+        "records": 888,
+        "from_scan_page": 1,
+        "to_scan_page": 888
+      },
       "chars": 1935392,
       "status_counts": {
         "ok": 872,
@@ -299,20 +320,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol1_1923_northeastern/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol1_1923_northeastern/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol1_1923_umich）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol1_1923_princeton",
       "volume": 1,
       "role": "alt",
-      "source_file": "_sources/alt/vol1/vol1_1923_princeton.pdf",
-      "source_sha256": "a473950937f672b3f0a8cdcf8c310f190f8aeba033a47b51d118c6ed400b3f6e",
+      "source": {
+        "path": "_sources/alt/vol1/vol1_1923_princeton.pdf",
+        "sha256": "a473950937f672b3f0a8cdcf8c310f190f8aeba033a47b51d118c6ed400b3f6e",
+        "pdf_pages": 886
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.25; including mupdf and pymupdf/skimage",
       "page_label_start": 46,
       "page_label_source": "label",
-      "pages": 886,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol1_1923_princeton/pages.jsonl",
+        "records": 886,
+        "from_scan_page": 1,
+        "to_scan_page": 886
+      },
       "chars": 1942980,
       "status_counts": {
         "ok": 877,
@@ -340,20 +369,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol1_1923_princeton/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol1_1923_princeton/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol1_1923_umich）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol1_1923_umich-39015004052919",
       "volume": 1,
       "role": "alt",
-      "source_file": "_sources/alt/vol1/vol1_1923_umich-39015004052919.pdf",
-      "source_sha256": "fb3b7a05221f5dd9b218a936882415e027584d80b5d9b5402d4da648a6717791",
+      "source": {
+        "path": "_sources/alt/vol1/vol1_1923_umich-39015004052919.pdf",
+        "sha256": "fb3b7a05221f5dd9b218a936882415e027584d80b5d9b5402d4da648a6717791",
+        "pdf_pages": 882
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "PDFKit",
       "page_label_start": 44,
       "page_label_source": "ocr(4/8)",
-      "pages": 882,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol1_1923_umich-39015004052919/pages.jsonl",
+        "records": 882,
+        "from_scan_page": 1,
+        "to_scan_page": 882
+      },
       "chars": 1554709,
       "status_counts": {
         "ok": 701,
@@ -381,20 +418,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol1_1923_umich-39015004052919/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol1_1923_umich-39015004052919/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol1_1923_umich）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol1_1923_umich-39015019194565",
       "volume": 1,
       "role": "alt",
-      "source_file": "_sources/alt/vol1/vol1_1923_umich-39015019194565.pdf",
-      "source_sha256": "a0d5e2db664a9cfebfe48f69d130a0bbc1d2e7085fe021be3ae5bdb9c4bc8fe0",
+      "source": {
+        "path": "_sources/alt/vol1/vol1_1923_umich-39015019194565.pdf",
+        "sha256": "a0d5e2db664a9cfebfe48f69d130a0bbc1d2e7085fe021be3ae5bdb9c4bc8fe0",
+        "pdf_pages": 894
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "PDFKit",
       "page_label_start": 54,
       "page_label_source": "ocr(5/8)",
-      "pages": 894,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol1_1923_umich-39015019194565/pages.jsonl",
+        "records": 894,
+        "from_scan_page": 1,
+        "to_scan_page": 894
+      },
       "chars": 1626334,
       "status_counts": {
         "ok": 747,
@@ -422,20 +467,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol1_1923_umich-39015019194565/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol1_1923_umich-39015019194565/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol1_1923_umich）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol1_1923_zl-71cc84ad",
       "volume": 1,
       "role": "alt",
-      "source_file": "_sources/alt/vol1/vol1_1923_zl-71cc84ad.pdf",
-      "source_sha256": "71cc84adc5498e39b90228811c1be8de6a593cddee083a19e7c6d478ebc7ef6f",
+      "source": {
+        "path": "_sources/alt/vol1/vol1_1923_zl-71cc84ad.pdf",
+        "sha256": "71cc84adc5498e39b90228811c1be8de6a593cddee083a19e7c6d478ebc7ef6f",
+        "pdf_pages": 888
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.24; including mupdf and pymupdf/skimage",
       "page_label_start": 48,
       "page_label_source": "label",
-      "pages": 888,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol1_1923_zl-71cc84ad/pages.jsonl",
+        "records": 888,
+        "from_scan_page": 1,
+        "to_scan_page": 888
+      },
       "chars": 1940100,
       "status_counts": {
         "ok": 883,
@@ -463,20 +516,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol1_1923_zl-71cc84ad/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol1_1923_zl-71cc84ad/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol1_1923_umich）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol1_1929_zl-a67d0506",
       "volume": 1,
       "role": "alt",
-      "source_file": "_sources/alt/vol1/vol1_1929_zl-a67d0506.pdf",
-      "source_sha256": "a67d05064443969e13ec8804b72b6a75dd1d07d05d5125725b931df5e498b2d6",
+      "source": {
+        "path": "_sources/alt/vol1/vol1_1929_zl-a67d0506.pdf",
+        "sha256": "a67d05064443969e13ec8804b72b6a75dd1d07d05d5125725b931df5e498b2d6",
+        "pdf_pages": 888
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.12; including mupdf and pymupdf/skimage",
       "page_label_start": 46,
       "page_label_source": "label",
-      "pages": 888,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol1_1929_zl-a67d0506/pages.jsonl",
+        "records": 888,
+        "from_scan_page": 1,
+        "to_scan_page": 888
+      },
       "chars": 1937960,
       "status_counts": {
         "ok": 877,
@@ -504,20 +565,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol1_1929_zl-a67d0506/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol1_1929_zl-a67d0506/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol1_1923_umich）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol2_1923_bedrosian",
       "volume": 2,
       "role": "alt",
-      "source_file": "_sources/alt/vol2/vol2_1923_bedrosian.pdf",
-      "source_sha256": "e550ddbc875a0520965140974849a6d509c77098c848d69878d6328990b53996",
+      "source": {
+        "path": "_sources/alt/vol2/vol2_1923_bedrosian.pdf",
+        "sha256": "e550ddbc875a0520965140974849a6d509c77098c848d69878d6328990b53996",
+        "pdf_pages": 1044
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Google Books PDF Converter (rel 3 12/12/14)",
       "page_label_start": 5,
       "page_label_source": "ocr(8/8)",
-      "pages": 1044,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol2_1923_bedrosian/pages.jsonl",
+        "records": 1044,
+        "from_scan_page": 1,
+        "to_scan_page": 1044
+      },
       "chars": 2352670,
       "status_counts": {
         "ok": 1042,
@@ -545,20 +614,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol2_1923_bedrosian/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol2_1923_bedrosian/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol2_1923_zl-8630a075）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol2_1923_bwb-c0abp563",
       "volume": 2,
       "role": "alt",
-      "source_file": "_sources/alt/vol2/vol2_1923_bwb-c0abp563.pdf",
-      "source_sha256": "1d32fb7082f4d4ca0486d49d4bdf63fc23d753d8ca0c672262e4d315e6b418c7",
+      "source": {
+        "path": "_sources/alt/vol2/vol2_1923_bwb-c0abp563.pdf",
+        "sha256": "1d32fb7082f4d4ca0486d49d4bdf63fc23d753d8ca0c672262e4d315e6b418c7",
+        "pdf_pages": 1052
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.25; including mupdf and pymupdf/skimage",
       "page_label_start": 12,
       "page_label_source": "label",
-      "pages": 1052,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol2_1923_bwb-c0abp563/pages.jsonl",
+        "records": 1052,
+        "from_scan_page": 1,
+        "to_scan_page": 1052
+      },
       "chars": 2341113,
       "status_counts": {
         "ok": 1048,
@@ -586,20 +663,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol2_1923_bwb-c0abp563/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol2_1923_bwb-c0abp563/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol2_1923_zl-8630a075）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol2_1923_bwb-s0bfn076",
       "volume": 2,
       "role": "alt",
-      "source_file": "_sources/alt/vol2/vol2_1923_bwb-s0bfn076.pdf",
-      "source_sha256": "757e71fa009e348070526627e13e7e96da3a0fcc38481e0d15b94e43f8653102",
+      "source": {
+        "path": "_sources/alt/vol2/vol2_1923_bwb-s0bfn076.pdf",
+        "sha256": "757e71fa009e348070526627e13e7e96da3a0fcc38481e0d15b94e43f8653102",
+        "pdf_pages": 1052
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.25; including mupdf and pymupdf/skimage",
       "page_label_start": 12,
       "page_label_source": "label",
-      "pages": 1052,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol2_1923_bwb-s0bfn076/pages.jsonl",
+        "records": 1052,
+        "from_scan_page": 1,
+        "to_scan_page": 1052
+      },
       "chars": 2338962,
       "status_counts": {
         "ok": 1047,
@@ -627,20 +712,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol2_1923_bwb-s0bfn076/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol2_1923_bwb-s0bfn076/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol2_1923_zl-8630a075）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol2_1923_bwb-y0eby618",
       "volume": 2,
       "role": "alt",
-      "source_file": "_sources/alt/vol2/vol2_1923_bwb-y0eby618.pdf",
-      "source_sha256": "af146ae9732244f815cd8698e34c79f597b0d0c83d6d0e9376736f4dd4c48c58",
+      "source": {
+        "path": "_sources/alt/vol2/vol2_1923_bwb-y0eby618.pdf",
+        "sha256": "af146ae9732244f815cd8698e34c79f597b0d0c83d6d0e9376736f4dd4c48c58",
+        "pdf_pages": 1054
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.25; including mupdf and pymupdf/skimage",
       "page_label_start": 14,
       "page_label_source": "label",
-      "pages": 1054,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol2_1923_bwb-y0eby618/pages.jsonl",
+        "records": 1054,
+        "from_scan_page": 1,
+        "to_scan_page": 1054
+      },
       "chars": 2337108,
       "status_counts": {
         "ok": 1049,
@@ -668,20 +761,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol2_1923_bwb-y0eby618/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol2_1923_bwb-y0eby618/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol2_1923_zl-8630a075）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol2_1923_ia-historyofmagicex0002unse",
       "volume": 2,
       "role": "alt",
-      "source_file": "_sources/alt/vol2/vol2_1923_ia-historyofmagicex0002unse.pdf",
-      "source_sha256": "8b007d16fdb85a42279961e495845a9bfcacb7229573a4b5cef514e902c063a7",
+      "source": {
+        "path": "_sources/alt/vol2/vol2_1923_ia-historyofmagicex0002unse.pdf",
+        "sha256": "8b007d16fdb85a42279961e495845a9bfcacb7229573a4b5cef514e902c063a7",
+        "pdf_pages": 1056
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF creator and recoder 0.0.1; https://git.archive.org/merlijn/archive-pdf-tools; written by Merlijn B. W. Wajer. Powered by Tesseract, mupdf and Python (pymupdf/skimage).",
       "page_label_start": 14,
       "page_label_source": "label",
-      "pages": 1056,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol2_1923_ia-historyofmagicex0002unse/pages.jsonl",
+        "records": 1056,
+        "from_scan_page": 1,
+        "to_scan_page": 1056
+      },
       "chars": 2343299,
       "status_counts": {
         "ok": 1047,
@@ -709,20 +810,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol2_1923_ia-historyofmagicex0002unse/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol2_1923_ia-historyofmagicex0002unse/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol2_1923_zl-8630a075）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol2_1923_northeastern",
       "volume": 2,
       "role": "alt",
-      "source_file": "_sources/alt/vol2/vol2_1923_northeastern.pdf",
-      "source_sha256": "6da42e8482b654f79dbb66669380f379faf9f9aa97c2240ed1e3802add47d57b",
+      "source": {
+        "path": "_sources/alt/vol2/vol2_1923_northeastern.pdf",
+        "sha256": "6da42e8482b654f79dbb66669380f379faf9f9aa97c2240ed1e3802add47d57b",
+        "pdf_pages": 1054
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.25; including mupdf and pymupdf/skimage",
       "page_label_start": 14,
       "page_label_source": "label",
-      "pages": 1054,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol2_1923_northeastern/pages.jsonl",
+        "records": 1054,
+        "from_scan_page": 1,
+        "to_scan_page": 1054
+      },
       "chars": 2342449,
       "status_counts": {
         "ok": 1043,
@@ -750,20 +859,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol2_1923_northeastern/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol2_1923_northeastern/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol2_1923_zl-8630a075）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol2_1923_princeton",
       "volume": 2,
       "role": "alt",
-      "source_file": "_sources/alt/vol2/vol2_1923_princeton.pdf",
-      "source_sha256": "5a3262809b98ce5b63bd502e72778eba97c0e8128f416248249a936086cca588",
+      "source": {
+        "path": "_sources/alt/vol2/vol2_1923_princeton.pdf",
+        "sha256": "5a3262809b98ce5b63bd502e72778eba97c0e8128f416248249a936086cca588",
+        "pdf_pages": 1054
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Recoded by LuraDocument PDF v2.68",
       "page_label_start": 14,
       "page_label_source": "label",
-      "pages": 1054,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol2_1923_princeton/pages.jsonl",
+        "records": 1054,
+        "from_scan_page": 1,
+        "to_scan_page": 1054
+      },
       "chars": 2347593,
       "status_counts": {
         "ok": 1046,
@@ -791,20 +908,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol2_1923_princeton/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol2_1923_princeton/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol2_1923_zl-8630a075）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol2_1923_umich-39015019175507",
       "volume": 2,
       "role": "alt",
-      "source_file": "_sources/alt/vol2/vol2_1923_umich-39015019175507.pdf",
-      "source_sha256": "87833f4d830a12fbb5a1ae552ecb3c11c030711c1e213e9d6d67cdcf0999e3fb",
+      "source": {
+        "path": "_sources/alt/vol2/vol2_1923_umich-39015019175507.pdf",
+        "sha256": "87833f4d830a12fbb5a1ae552ecb3c11c030711c1e213e9d6d67cdcf0999e3fb",
+        "pdf_pages": 1056
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "PDFKit",
       "page_label_start": 16,
       "page_label_source": "ocr(7/8)",
-      "pages": 1056,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol2_1923_umich-39015019175507/pages.jsonl",
+        "records": 1056,
+        "from_scan_page": 1,
+        "to_scan_page": 1056
+      },
       "chars": 1925214,
       "status_counts": {
         "ok": 855,
@@ -832,20 +957,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol2_1923_umich-39015019175507/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol2_1923_umich-39015019175507/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol2_1923_zl-8630a075）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol2_1923_zl-41d3531f",
       "volume": 2,
       "role": "alt",
-      "source_file": "_sources/alt/vol2/vol2_1923_zl-41d3531f.pdf",
-      "source_sha256": "41d3531fd4ffb6e002be845a1c4181909e44068b415b06042dab8675edbe2db9",
+      "source": {
+        "path": "_sources/alt/vol2/vol2_1923_zl-41d3531f.pdf",
+        "sha256": "41d3531fd4ffb6e002be845a1c4181909e44068b415b06042dab8675edbe2db9",
+        "pdf_pages": 1056
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.18; including mupdf and pymupdf/skimage",
       "page_label_start": 14,
       "page_label_source": "label",
-      "pages": 1056,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol2_1923_zl-41d3531f/pages.jsonl",
+        "records": 1056,
+        "from_scan_page": 1,
+        "to_scan_page": 1056
+      },
       "chars": 2338658,
       "status_counts": {
         "ok": 1046,
@@ -873,20 +1006,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol2_1923_zl-41d3531f/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol2_1923_zl-41d3531f/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol2_1923_zl-8630a075）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol2_1923_zl-8630a075",
       "volume": 2,
       "role": "alt",
-      "source_file": "_sources/alt/vol2/vol2_1923_zl-8630a075.pdf",
-      "source_sha256": "8630a075915d7d29ad099f842e3ba513f15922383ac1dc6ddf463bcf2aa78daf",
+      "source": {
+        "path": "_sources/alt/vol2/vol2_1923_zl-8630a075.pdf",
+        "sha256": "8630a075915d7d29ad099f842e3ba513f15922383ac1dc6ddf463bcf2aa78daf",
+        "pdf_pages": 1056
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.22; including mupdf and pymupdf/skimage",
       "page_label_start": 14,
       "page_label_source": "label",
-      "pages": 1056,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol2_1923_zl-8630a075/pages.jsonl",
+        "records": 1056,
+        "from_scan_page": 1,
+        "to_scan_page": 1056
+      },
       "chars": 2338127,
       "status_counts": {
         "ok": 1048,
@@ -923,20 +1064,28 @@
         "probe": "specs/001-critical-en-base-text/results/001-k1/2026-12-23-textlayer-probe.json",
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol2_1923_zl-8630a075/pages.jsonl"
-      },
-      "archive_path": "baseline/witnesses/textlayer/vol2_1923_zl-8630a075/pages.jsonl"
+      }
     },
     {
       "copy_id": "vol2_1923_zl-c28b08ae",
       "volume": 2,
       "role": "alt",
-      "source_file": "_sources/alt/vol2/vol2_1923_zl-c28b08ae.pdf",
-      "source_sha256": "c28b08aee426649fff15b5aa6a668b2ed6cfb5f1f3e8388cfb647280ecce2f7e",
+      "source": {
+        "path": "_sources/alt/vol2/vol2_1923_zl-c28b08ae.pdf",
+        "sha256": "c28b08aee426649fff15b5aa6a668b2ed6cfb5f1f3e8388cfb647280ecce2f7e",
+        "pdf_pages": 1056
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.2.2; including mupdf and pymupdf/skimage",
       "page_label_start": 14,
       "page_label_source": "label",
-      "pages": 1056,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol2_1923_zl-c28b08ae/pages.jsonl",
+        "records": 1056,
+        "from_scan_page": 1,
+        "to_scan_page": 1056
+      },
       "chars": 2341275,
       "status_counts": {
         "ok": 1049,
@@ -964,20 +1113,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol2_1923_zl-c28b08ae/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol2_1923_zl-c28b08ae/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol2_1923_zl-8630a075）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol2_1923_zl-f79b2d45",
       "volume": 2,
       "role": "alt",
-      "source_file": "_sources/alt/vol2/vol2_1923_zl-f79b2d45.pdf",
-      "source_sha256": "f79b2d457e3a7c55165fa12042914d804b8046d536a00a480d9331bf38937b0b",
+      "source": {
+        "path": "_sources/alt/vol2/vol2_1923_zl-f79b2d45.pdf",
+        "sha256": "f79b2d457e3a7c55165fa12042914d804b8046d536a00a480d9331bf38937b0b",
+        "pdf_pages": 1054
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Recoded by LuraDocument PDF v2.28",
       "page_label_start": 14,
       "page_label_source": "ocr(5/8)",
-      "pages": 1054,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol2_1923_zl-f79b2d45/pages.jsonl",
+        "records": 1054,
+        "from_scan_page": 1,
+        "to_scan_page": 1054
+      },
       "chars": 2342126,
       "status_counts": {
         "ok": 1042,
@@ -1005,20 +1162,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol2_1923_zl-f79b2d45/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol2_1923_zl-f79b2d45/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol2_1923_zl-8630a075）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol3_1934_osu",
       "volume": 3,
       "role": "base",
-      "source_file": "_sources/vol3_1934_osu.pdf",
-      "source_sha256": "372b5495101406456cd73be5130291010b150b1901d22765f3f49cb2068a530b",
+      "source": {
+        "path": "_sources/vol3_1934_osu.pdf",
+        "sha256": "372b5495101406456cd73be5130291010b150b1901d22765f3f49cb2068a530b",
+        "pdf_pages": 870
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "PDFKit",
       "page_label_start": 32,
       "page_label_source": "ocr(4/8)",
-      "pages": 870,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol3_1934_osu/pages.jsonl",
+        "records": 870,
+        "from_scan_page": 1,
+        "to_scan_page": 870
+      },
       "chars": 1665281,
       "status_counts": {
         "ok": 707,
@@ -1056,20 +1221,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol3_1934_osu/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol3_1934_osu/pages.jsonl",
       "source_sha256_note": "本底本为本地重包件，sha256 为派生字节而非上游原始下载字节（ADR-0150 条 3.5）"
     },
     {
       "copy_id": "vol3_1934_zl-28b2561b",
       "volume": 3,
       "role": "alt",
-      "source_file": "_sources/alt/vol3/vol3_1934_zl-28b2561b.pdf",
-      "source_sha256": "28b2561b39879244224244fd9108bdab4bddb29c19bb734dfcf458327d1910a2",
+      "source": {
+        "path": "_sources/alt/vol3/vol3_1934_zl-28b2561b.pdf",
+        "sha256": "28b2561b39879244224244fd9108bdab4bddb29c19bb734dfcf458327d1910a2",
+        "pdf_pages": 864
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.22; including mupdf and pymupdf/skimage",
       "page_label_start": 30,
       "page_label_source": "label",
-      "pages": 864,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol3_1934_zl-28b2561b/pages.jsonl",
+        "records": 864,
+        "from_scan_page": 1,
+        "to_scan_page": 864
+      },
       "chars": 2037231,
       "status_counts": {
         "ok": 855,
@@ -1097,20 +1270,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol3_1934_zl-28b2561b/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol3_1934_zl-28b2561b/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol3_1934_osu）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol3_1934_zl-5c157f2b",
       "volume": 3,
       "role": "alt",
-      "source_file": "_sources/alt/vol3/vol3_1934_zl-5c157f2b.pdf",
-      "source_sha256": "5c157f2bc6b0a3b1113ab1124961768fa6e26a4f46999f8a6bd5b590b4654a3d",
+      "source": {
+        "path": "_sources/alt/vol3/vol3_1934_zl-5c157f2b.pdf",
+        "sha256": "5c157f2bc6b0a3b1113ab1124961768fa6e26a4f46999f8a6bd5b590b4654a3d",
+        "pdf_pages": 864
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.2.2; including mupdf and pymupdf/skimage",
       "page_label_start": 30,
       "page_label_source": "label",
-      "pages": 864,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol3_1934_zl-5c157f2b/pages.jsonl",
+        "records": 864,
+        "from_scan_page": 1,
+        "to_scan_page": 864
+      },
       "chars": 2041669,
       "status_counts": {
         "ok": 858,
@@ -1138,20 +1319,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol3_1934_zl-5c157f2b/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol3_1934_zl-5c157f2b/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol3_1934_osu）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol3_1934_zl-804aec2b",
       "volume": 3,
       "role": "alt",
-      "source_file": "_sources/alt/vol3/vol3_1934_zl-804aec2b.pdf",
-      "source_sha256": "804aec2b079f8b16cb4b8deeb80dfb6254f3bacba12d9372b6612104d356b444",
+      "source": {
+        "path": "_sources/alt/vol3/vol3_1934_zl-804aec2b.pdf",
+        "sha256": "804aec2b079f8b16cb4b8deeb80dfb6254f3bacba12d9372b6612104d356b444",
+        "pdf_pages": 870
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Recoded by LuraDocument PDF v2.68",
       "page_label_start": 32,
       "page_label_source": "label",
-      "pages": 870,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol3_1934_zl-804aec2b/pages.jsonl",
+        "records": 870,
+        "from_scan_page": 1,
+        "to_scan_page": 870
+      },
       "chars": 2015937,
       "status_counts": {
         "ok": 854,
@@ -1188,20 +1377,28 @@
         "probe": "specs/001-critical-en-base-text/results/001-k1/2026-12-23-textlayer-probe.json",
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol3_1934_zl-804aec2b/pages.jsonl"
-      },
-      "archive_path": "baseline/witnesses/textlayer/vol3_1934_zl-804aec2b/pages.jsonl"
+      }
     },
     {
       "copy_id": "vol4_1934_zl-64265af4",
       "volume": 4,
       "role": "alt",
-      "source_file": "_sources/alt/vol4/vol4_1934_zl-64265af4.pdf",
-      "source_sha256": "64265af46211b0925d71367617c14d097f435412e3eb15c4dc00576eb37c68ae",
+      "source": {
+        "path": "_sources/alt/vol4/vol4_1934_zl-64265af4.pdf",
+        "sha256": "64265af46211b0925d71367617c14d097f435412e3eb15c4dc00576eb37c68ae",
+        "pdf_pages": 796
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.22; including mupdf and pymupdf/skimage",
       "page_label_start": 22,
       "page_label_source": "label",
-      "pages": 796,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol4_1934_zl-64265af4/pages.jsonl",
+        "records": 796,
+        "from_scan_page": 1,
+        "to_scan_page": 796
+      },
       "chars": 1821955,
       "status_counts": {
         "ok": 783,
@@ -1238,20 +1435,28 @@
         "probe": "specs/001-critical-en-base-text/results/001-k1/2026-12-23-textlayer-probe.json",
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol4_1934_zl-64265af4/pages.jsonl"
-      },
-      "archive_path": "baseline/witnesses/textlayer/vol4_1934_zl-64265af4/pages.jsonl"
+      }
     },
     {
       "copy_id": "vol4_1934_zl-6770f786",
       "volume": 4,
       "role": "alt",
-      "source_file": "_sources/alt/vol4/vol4_1934_zl-6770f786.pdf",
-      "source_sha256": "6770f786eea8b46c35619e7594e75de2b30cfce79c150c18781cd68ed51f7825",
+      "source": {
+        "path": "_sources/alt/vol4/vol4_1934_zl-6770f786.pdf",
+        "sha256": "6770f786eea8b46c35619e7594e75de2b30cfce79c150c18781cd68ed51f7825",
+        "pdf_pages": 796
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.13; including mupdf and pymupdf/skimage",
       "page_label_start": 22,
       "page_label_source": "label",
-      "pages": 796,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol4_1934_zl-6770f786/pages.jsonl",
+        "records": 796,
+        "from_scan_page": 1,
+        "to_scan_page": 796
+      },
       "chars": 1822567,
       "status_counts": {
         "ok": 787,
@@ -1279,20 +1484,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol4_1934_zl-6770f786/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol4_1934_zl-6770f786/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol4_1934_zl-64265af4）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol5_1941_osu",
       "volume": 5,
       "role": "base",
-      "source_file": "_sources/vol5_1941_osu.pdf",
-      "source_sha256": "50a35426fe0321c4aa2f512e99fe90c560f814522ae79c8331ba2ef170fd0073",
+      "source": {
+        "path": "_sources/vol5_1941_osu.pdf",
+        "sha256": "50a35426fe0321c4aa2f512e99fe90c560f814522ae79c8331ba2ef170fd0073",
+        "pdf_pages": 728
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "PDFKit",
       "page_label_start": 28,
       "page_label_source": "ocr(3/8)",
-      "pages": 728,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol5_1941_osu/pages.jsonl",
+        "records": 728,
+        "from_scan_page": 1,
+        "to_scan_page": 728
+      },
       "chars": 1470788,
       "status_counts": {
         "ok": 647,
@@ -1330,20 +1543,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol5_1941_osu/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol5_1941_osu/pages.jsonl",
       "source_sha256_note": "本底本为本地重包件，sha256 为派生字节而非上游原始下载字节（ADR-0150 条 3.5）"
     },
     {
       "copy_id": "vol5_1941_zl-0e7c0126",
       "volume": 5,
       "role": "alt",
-      "source_file": "_sources/alt/vol5/vol5_1941_zl-0e7c0126.pdf",
-      "source_sha256": "0e7c0126095d77911d4b79b1671191c645c4363b71d07bf9359980d10e7332d3",
+      "source": {
+        "path": "_sources/alt/vol5/vol5_1941_zl-0e7c0126.pdf",
+        "sha256": "0e7c0126095d77911d4b79b1671191c645c4363b71d07bf9359980d10e7332d3",
+        "pdf_pages": 728
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.24; including mupdf and pymupdf/skimage",
       "page_label_start": 28,
       "page_label_source": "label",
-      "pages": 728,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol5_1941_zl-0e7c0126/pages.jsonl",
+        "records": 728,
+        "from_scan_page": 1,
+        "to_scan_page": 728
+      },
       "chars": 1617061,
       "status_counts": {
         "ok": 722,
@@ -1380,20 +1601,28 @@
         "probe": "specs/001-critical-en-base-text/results/001-k1/2026-12-23-textlayer-probe.json",
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol5_1941_zl-0e7c0126/pages.jsonl"
-      },
-      "archive_path": "baseline/witnesses/textlayer/vol5_1941_zl-0e7c0126/pages.jsonl"
+      }
     },
     {
       "copy_id": "vol5_1941_zl-2fe8da3e",
       "volume": 5,
       "role": "alt",
-      "source_file": "_sources/alt/vol5/vol5_1941_zl-2fe8da3e.pdf",
-      "source_sha256": "2fe8da3eb6ea513ae68df569556e23086f229409b62546a175a7296fa292edb8",
+      "source": {
+        "path": "_sources/alt/vol5/vol5_1941_zl-2fe8da3e.pdf",
+        "sha256": "2fe8da3eb6ea513ae68df569556e23086f229409b62546a175a7296fa292edb8",
+        "pdf_pages": 730
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.24; including mupdf and pymupdf/skimage",
       "page_label_start": 28,
       "page_label_source": "label",
-      "pages": 730,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol5_1941_zl-2fe8da3e/pages.jsonl",
+        "records": 730,
+        "from_scan_page": 1,
+        "to_scan_page": 730
+      },
       "chars": 1617436,
       "status_counts": {
         "ok": 723,
@@ -1421,20 +1650,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol5_1941_zl-2fe8da3e/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol5_1941_zl-2fe8da3e/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol5_1941_osu）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol6_1941_osu-32435027039791",
       "volume": 6,
       "role": "alt",
-      "source_file": "_sources/alt/vol6/vol6_1941_osu-32435027039791.pdf",
-      "source_sha256": "961a14ed4d00208283b98ee0b498e4f1f2bc868fbb0b57dc5ae50b02734d02a2",
+      "source": {
+        "path": "_sources/alt/vol6/vol6_1941_osu-32435027039791.pdf",
+        "sha256": "961a14ed4d00208283b98ee0b498e4f1f2bc868fbb0b57dc5ae50b02734d02a2",
+        "pdf_pages": 796
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "PDFKit",
       "page_label_start": 24,
       "page_label_source": "ocr(4/8)",
-      "pages": 796,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol6_1941_osu-32435027039791/pages.jsonl",
+        "records": 796,
+        "from_scan_page": 1,
+        "to_scan_page": 796
+      },
       "chars": 1413510,
       "status_counts": {
         "ok": 584,
@@ -1462,20 +1699,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol6_1941_osu-32435027039791/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol6_1941_osu-32435027039791/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol6_1941_zl-f53c1ccb）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol6_1941_zl-3b0ba1ff",
       "volume": 6,
       "role": "alt",
-      "source_file": "_sources/alt/vol6/vol6_1941_zl-3b0ba1ff.pdf",
-      "source_sha256": "3b0ba1fff5ed8599ee1acf865d0b96b721c3d9b175a9b3dd9bf2d77346c11e10",
+      "source": {
+        "path": "_sources/alt/vol6/vol6_1941_zl-3b0ba1ff.pdf",
+        "sha256": "3b0ba1fff5ed8599ee1acf865d0b96b721c3d9b175a9b3dd9bf2d77346c11e10",
+        "pdf_pages": 798
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.24; including mupdf and pymupdf/skimage",
       "page_label_start": 26,
       "page_label_source": "label",
-      "pages": 798,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol6_1941_zl-3b0ba1ff/pages.jsonl",
+        "records": 798,
+        "from_scan_page": 1,
+        "to_scan_page": 798
+      },
       "chars": 1921367,
       "status_counts": {
         "ok": 788,
@@ -1503,20 +1748,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol6_1941_zl-3b0ba1ff/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol6_1941_zl-3b0ba1ff/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol6_1941_zl-f53c1ccb）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol6_1941_zl-effb2b4e",
       "volume": 6,
       "role": "alt",
-      "source_file": "_sources/alt/vol6/vol6_1941_zl-effb2b4e.pdf",
-      "source_sha256": "effb2b4e7fc688d3a303dfce93906329cf8d57fba1e5fde75c4fd7a48ecce14f",
+      "source": {
+        "path": "_sources/alt/vol6/vol6_1941_zl-effb2b4e.pdf",
+        "sha256": "effb2b4e7fc688d3a303dfce93906329cf8d57fba1e5fde75c4fd7a48ecce14f",
+        "pdf_pages": 792
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.16; including mupdf and pymupdf/skimage",
       "page_label_start": 22,
       "page_label_source": "label",
-      "pages": 792,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol6_1941_zl-effb2b4e/pages.jsonl",
+        "records": 792,
+        "from_scan_page": 1,
+        "to_scan_page": 792
+      },
       "chars": 1922311,
       "status_counts": {
         "ok": 788,
@@ -1544,20 +1797,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol6_1941_zl-effb2b4e/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol6_1941_zl-effb2b4e/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol6_1941_zl-f53c1ccb）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol6_1941_zl-f53c1ccb",
       "volume": 6,
       "role": "alt",
-      "source_file": "_sources/alt/vol6/vol6_1941_zl-f53c1ccb.pdf",
-      "source_sha256": "f53c1ccb3c834d2a99d23d7949b4b57075ebafa00facb6aa242fd645589e683c",
+      "source": {
+        "path": "_sources/alt/vol6/vol6_1941_zl-f53c1ccb.pdf",
+        "sha256": "f53c1ccb3c834d2a99d23d7949b4b57075ebafa00facb6aa242fd645589e683c",
+        "pdf_pages": 790
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.2.2; including mupdf and pymupdf/skimage",
       "page_label_start": 22,
       "page_label_source": "label",
-      "pages": 790,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol6_1941_zl-f53c1ccb/pages.jsonl",
+        "records": 790,
+        "from_scan_page": 1,
+        "to_scan_page": 790
+      },
       "chars": 1921218,
       "status_counts": {
         "ok": 784,
@@ -1594,20 +1855,28 @@
         "probe": "specs/001-critical-en-base-text/results/001-k1/2026-12-23-textlayer-probe.json",
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol6_1941_zl-f53c1ccb/pages.jsonl"
-      },
-      "archive_path": "baseline/witnesses/textlayer/vol6_1941_zl-f53c1ccb/pages.jsonl"
+      }
     },
     {
       "copy_id": "vol6_1941_zl-fda0694d",
       "volume": 6,
       "role": "alt",
-      "source_file": "_sources/alt/vol6/vol6_1941_zl-fda0694d.pdf",
-      "source_sha256": "fda0694da2e38d3f28fce65f44ad2c61bd3f7495fc05d5986c7bf4bcb71a738d",
+      "source": {
+        "path": "_sources/alt/vol6/vol6_1941_zl-fda0694d.pdf",
+        "sha256": "fda0694da2e38d3f28fce65f44ad2c61bd3f7495fc05d5986c7bf4bcb71a738d",
+        "pdf_pages": 794
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.16; including mupdf and pymupdf/skimage",
       "page_label_start": 22,
       "page_label_source": "label",
-      "pages": 794,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol6_1941_zl-fda0694d/pages.jsonl",
+        "records": 794,
+        "from_scan_page": 1,
+        "to_scan_page": 794
+      },
       "chars": 1920282,
       "status_counts": {
         "ok": 785,
@@ -1635,20 +1904,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol6_1941_zl-fda0694d/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol6_1941_zl-fda0694d/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol6_1941_zl-f53c1ccb）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol7_1958_osu",
       "volume": 7,
       "role": "base",
-      "source_file": "_sources/vol7_1958_osu.pdf",
-      "source_sha256": "5c7066f24dfddb34874d8a1b2c280bd3e6fc656fd303d07d1c22c9b3457e3f48",
+      "source": {
+        "path": "_sources/vol7_1958_osu.pdf",
+        "sha256": "5c7066f24dfddb34874d8a1b2c280bd3e6fc656fd303d07d1c22c9b3457e3f48",
+        "pdf_pages": 720
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "PDFKit",
       "page_label_start": 16,
       "page_label_source": "ocr 2/8；另与 alt vol7_1958_zl-31471eed 的 page label start=18/first=3 交叉一致",
-      "pages": 720,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol7_1958_osu/pages.jsonl",
+        "records": 720,
+        "from_scan_page": 1,
+        "to_scan_page": 720
+      },
       "chars": 1480890,
       "status_counts": {
         "ok": 633,
@@ -1686,20 +1963,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol7_1958_osu/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol7_1958_osu/pages.jsonl",
       "source_sha256_note": "本底本为本地重包件，sha256 为派生字节而非上游原始下载字节（ADR-0150 条 3.5）"
     },
     {
       "copy_id": "vol7_1958_zl-31471eed",
       "volume": 7,
       "role": "alt",
-      "source_file": "_sources/alt/vol7/vol7_1958_zl-31471eed.pdf",
-      "source_sha256": "31471eed39ac8cca0eeb652c5ede5c5954d5d142253333cf1547984f020f56fe",
+      "source": {
+        "path": "_sources/alt/vol7/vol7_1958_zl-31471eed.pdf",
+        "sha256": "31471eed39ac8cca0eeb652c5ede5c5954d5d142253333cf1547984f020f56fe",
+        "pdf_pages": 720
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Recoded by LuraDocument PDF v2.68",
       "page_label_start": 16,
       "page_label_source": "label",
-      "pages": 720,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol7_1958_zl-31471eed/pages.jsonl",
+        "records": 720,
+        "from_scan_page": 1,
+        "to_scan_page": 720
+      },
       "chars": 1654274,
       "status_counts": {
         "ok": 708,
@@ -1727,20 +2012,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol7_1958_zl-31471eed/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol7_1958_zl-31471eed/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol7_1958_osu）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol7_1958_zl-4839cbdb",
       "volume": 7,
       "role": "alt",
-      "source_file": "_sources/alt/vol7/vol7_1958_zl-4839cbdb.pdf",
-      "source_sha256": "4839cbdb859f5e3ca49315ddde2ce0304ea3bd9df8efd60a6f3a6996f20fc766",
+      "source": {
+        "path": "_sources/alt/vol7/vol7_1958_zl-4839cbdb.pdf",
+        "sha256": "4839cbdb859f5e3ca49315ddde2ce0304ea3bd9df8efd60a6f3a6996f20fc766",
+        "pdf_pages": 720
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.12; including mupdf and pymupdf/skimage",
       "page_label_start": 16,
       "page_label_source": "label",
-      "pages": 720,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol7_1958_zl-4839cbdb/pages.jsonl",
+        "records": 720,
+        "from_scan_page": 1,
+        "to_scan_page": 720
+      },
       "chars": 1650204,
       "status_counts": {
         "ok": 709,
@@ -1777,20 +2070,28 @@
         "probe": "specs/001-critical-en-base-text/results/001-k1/2026-12-23-textlayer-probe.json",
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol7_1958_zl-4839cbdb/pages.jsonl"
-      },
-      "archive_path": "baseline/witnesses/textlayer/vol7_1958_zl-4839cbdb/pages.jsonl"
+      }
     },
     {
       "copy_id": "vol7_1958_zl-59e7c4ca",
       "volume": 7,
       "role": "alt",
-      "source_file": "_sources/alt/vol7/vol7_1958_zl-59e7c4ca.pdf",
-      "source_sha256": "59e7c4ca43867321bfdfcf3b3a6282c8cb2d257021bb8b5968739ebab1a0adcd",
+      "source": {
+        "path": "_sources/alt/vol7/vol7_1958_zl-59e7c4ca.pdf",
+        "sha256": "59e7c4ca43867321bfdfcf3b3a6282c8cb2d257021bb8b5968739ebab1a0adcd",
+        "pdf_pages": 720
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.24; including mupdf and pymupdf/skimage",
       "page_label_start": 16,
       "page_label_source": "label",
-      "pages": 720,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol7_1958_zl-59e7c4ca/pages.jsonl",
+        "records": 720,
+        "from_scan_page": 1,
+        "to_scan_page": 720
+      },
       "chars": 1645688,
       "status_counts": {
         "ok": 709,
@@ -1818,20 +2119,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol7_1958_zl-59e7c4ca/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol7_1958_zl-59e7c4ca/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol7_1958_osu）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol7_1958_zl-74cf406c",
       "volume": 7,
       "role": "alt",
-      "source_file": "_sources/alt/vol7/vol7_1958_zl-74cf406c.pdf",
-      "source_sha256": "74cf406c9d364ae6c7f09b5e2390ea47ff2e17ae48f41559b9d3f836a26d9b64",
+      "source": {
+        "path": "_sources/alt/vol7/vol7_1958_zl-74cf406c.pdf",
+        "sha256": "74cf406c9d364ae6c7f09b5e2390ea47ff2e17ae48f41559b9d3f836a26d9b64",
+        "pdf_pages": 720
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.22; including mupdf and pymupdf/skimage",
       "page_label_start": 16,
       "page_label_source": "label",
-      "pages": 720,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol7_1958_zl-74cf406c/pages.jsonl",
+        "records": 720,
+        "from_scan_page": 1,
+        "to_scan_page": 720
+      },
       "chars": 1648714,
       "status_counts": {
         "ok": 706,
@@ -1859,20 +2168,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol7_1958_zl-74cf406c/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol7_1958_zl-74cf406c/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol7_1958_osu）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol7_1958_zl-b6d05d67",
       "volume": 7,
       "role": "alt",
-      "source_file": "_sources/alt/vol7/vol7_1958_zl-b6d05d67.pdf",
-      "source_sha256": "b6d05d67e3db2a8e55bdae937f659a6cded054d549aadbc67d5ece2b3902afb8",
+      "source": {
+        "path": "_sources/alt/vol7/vol7_1958_zl-b6d05d67.pdf",
+        "sha256": "b6d05d67e3db2a8e55bdae937f659a6cded054d549aadbc67d5ece2b3902afb8",
+        "pdf_pages": 720
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.2.2; including mupdf and pymupdf/skimage",
       "page_label_start": 16,
       "page_label_source": "label",
-      "pages": 720,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol7_1958_zl-b6d05d67/pages.jsonl",
+        "records": 720,
+        "from_scan_page": 1,
+        "to_scan_page": 720
+      },
       "chars": 1649303,
       "status_counts": {
         "ok": 707,
@@ -1900,20 +2217,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol7_1958_zl-b6d05d67/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol7_1958_zl-b6d05d67/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol7_1958_osu）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol8_1958_osu",
       "volume": 8,
       "role": "base",
-      "source_file": "_sources/vol8_1958_osu.pdf",
-      "source_sha256": "dede59fa2af0794d1eb8a3c61f2f4381e192db5ee74a2cdfc527dbacfd9f7bd5",
+      "source": {
+        "path": "_sources/vol8_1958_osu.pdf",
+        "sha256": "dede59fa2af0794d1eb8a3c61f2f4381e192db5ee74a2cdfc527dbacfd9f7bd5",
+        "pdf_pages": 824
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "PDFKit",
       "page_label_start": 12,
       "page_label_source": "ocr(3/8)",
-      "pages": 824,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol8_1958_osu/pages.jsonl",
+        "records": 824,
+        "from_scan_page": 1,
+        "to_scan_page": 824
+      },
       "chars": 1497651,
       "status_counts": {
         "ok": 612,
@@ -1951,20 +2276,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol8_1958_osu/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol8_1958_osu/pages.jsonl",
       "source_sha256_note": "本底本为本地重包件，sha256 为派生字节而非上游原始下载字节（ADR-0150 条 3.5）"
     },
     {
       "copy_id": "vol8_1958_zl-50e12d2c",
       "volume": 8,
       "role": "alt",
-      "source_file": "_sources/alt/vol8/vol8_1958_zl-50e12d2c.pdf",
-      "source_sha256": "50e12d2cbb31d96019f1fc10c80f7dac5be6ca6b5e56f492dd3e0bce1ce0bb54",
+      "source": {
+        "path": "_sources/alt/vol8/vol8_1958_zl-50e12d2c.pdf",
+        "sha256": "50e12d2cbb31d96019f1fc10c80f7dac5be6ca6b5e56f492dd3e0bce1ce0bb54",
+        "pdf_pages": 824
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.2.2; including mupdf and pymupdf/skimage",
       "page_label_start": 12,
       "page_label_source": "label",
-      "pages": 824,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol8_1958_zl-50e12d2c/pages.jsonl",
+        "records": 824,
+        "from_scan_page": 1,
+        "to_scan_page": 824
+      },
       "chars": 2010562,
       "status_counts": {
         "ok": 821,
@@ -1992,20 +2325,28 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol8_1958_zl-50e12d2c/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol8_1958_zl-50e12d2c/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol8_1958_osu）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
     },
     {
       "copy_id": "vol8_1958_zl-611995c7",
       "volume": 8,
       "role": "alt",
-      "source_file": "_sources/alt/vol8/vol8_1958_zl-611995c7.pdf",
-      "source_sha256": "611995c76a4bdb39ea62d22360538d14a13c9d4254cd0e5f8b5b57dc35901239",
+      "source": {
+        "path": "_sources/alt/vol8/vol8_1958_zl-611995c7.pdf",
+        "sha256": "611995c76a4bdb39ea62d22360538d14a13c9d4254cd0e5f8b5b57dc35901239",
+        "pdf_pages": 824
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Recoded by LuraDocument PDF v2.68",
       "page_label_start": 12,
       "page_label_source": "label",
-      "pages": 824,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol8_1958_zl-611995c7/pages.jsonl",
+        "records": 824,
+        "from_scan_page": 1,
+        "to_scan_page": 824
+      },
       "chars": 2005214,
       "status_counts": {
         "ok": 818,
@@ -2042,20 +2383,28 @@
         "probe": "specs/001-critical-en-base-text/results/001-k1/2026-12-23-textlayer-probe.json",
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol8_1958_zl-611995c7/pages.jsonl"
-      },
-      "archive_path": "baseline/witnesses/textlayer/vol8_1958_zl-611995c7/pages.jsonl"
+      }
     },
     {
       "copy_id": "vol8_1958_zl-b3ff962c",
       "volume": 8,
       "role": "alt",
-      "source_file": "_sources/alt/vol8/vol8_1958_zl-b3ff962c.pdf",
-      "source_sha256": "b3ff962cf6cee3fbebf26d2e3d14bd4da264e1c6c220c2a37e77b328d511892c",
+      "source": {
+        "path": "_sources/alt/vol8/vol8_1958_zl-b3ff962c.pdf",
+        "sha256": "b3ff962cf6cee3fbebf26d2e3d14bd4da264e1c6c220c2a37e77b328d511892c",
+        "pdf_pages": 824
+      },
+      "scope": "full",
       "text_layer": "yes",
       "producer": "Internet Archive PDF 1.4.24; including mupdf and pymupdf/skimage",
       "page_label_start": 12,
       "page_label_source": "label",
-      "pages": 824,
+      "pages": {
+        "path": "baseline/witnesses/textlayer/vol8_1958_zl-b3ff962c/pages.jsonl",
+        "records": 824,
+        "from_scan_page": 1,
+        "to_scan_page": 824
+      },
       "chars": 2008458,
       "status_counts": {
         "ok": 816,
@@ -2083,8 +2432,70 @@
         "probe_text_layer": "yes",
         "source_pages_jsonl": "_sources/critical/textlayer_a/vol8_1958_zl-b3ff962c/pages.jsonl"
       },
-      "archive_path": "baseline/witnesses/textlayer/vol8_1958_zl-b3ff962c/pages.jsonl",
       "calibration_note": "本卷已按 ADR-0152 条 3.4 附表定档（主见证本 vol8_1958_osu）；本副本按 ADR-0150 条 4.5 只记覆盖率观测、不作放行判据，故不单列标定"
+    },
+    {
+      "copy_id": "vol1_1929_dli",
+      "volume": 1,
+      "scope": "full",
+      "role": "alt",
+      "source": {
+        "path": "_sources/alt/vol1/vol1_1929_dli.pdf",
+        "sha256": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2",
+        "pdf_pages": 894
+      },
+      "textfree": {
+        "path": "_sources/critical/textfree/vol1_1929_dli.pdf",
+        "sha256": "856f8a4fe5b5c876efb2c023ca4f09b986e70c9c57a8dc9c8577bd43e26c84b5",
+        "pdf_pages": 894,
+        "bytes": 80002371
+      },
+      "pages": null,
+      "text_layer": "no",
+      "adopted_from_disk": true,
+      "adoption_note": "086 目录互查补登：盘上有剥离副本但旧 registry 未登记（无文本层，strip=no-op）；source 取实测"
+    },
+    {
+      "copy_id": "vol4_1934_spread",
+      "volume": 4,
+      "scope": "full",
+      "role": "alt",
+      "source": {
+        "path": "_sources/vol4_1934_spread.pdf",
+        "sha256": "3bcf4631bd6d2932d72e2c4a095f59f8ba8325f3500f2ec6a2419a85bed779e3",
+        "pdf_pages": 393
+      },
+      "textfree": {
+        "path": "_sources/critical/textfree/vol4_1934_spread.pdf",
+        "sha256": "775c5b68166cad8242444f6f4f72844584f7a70f5c1736280229271a3bc65dbd",
+        "pdf_pages": 393,
+        "bytes": 66368108
+      },
+      "pages": null,
+      "text_layer": "no",
+      "adopted_from_disk": true,
+      "adoption_note": "086 目录互查补登：盘上有剥离副本但旧 registry 未登记（无文本层，strip=no-op）；source 取实测"
+    },
+    {
+      "copy_id": "vol6_1941_ignca38123",
+      "volume": 6,
+      "scope": "full",
+      "role": "alt",
+      "source": {
+        "path": "_sources/alt/vol6/vol6_1941_ignca38123.pdf",
+        "sha256": "d700145a3d7b1f16750e2d877e2c2471d6fb858bfd4401109bb26cd92585e552",
+        "pdf_pages": 788
+      },
+      "textfree": {
+        "path": "_sources/critical/textfree/vol6_1941_ignca38123.pdf",
+        "sha256": "f78a2e2d1515aed16ce11b281500e228601cdf7770ffb8bfc0ccd448a921c38a",
+        "pdf_pages": 788,
+        "bytes": 90098919
+      },
+      "pages": null,
+      "text_layer": "no",
+      "adopted_from_disk": true,
+      "adoption_note": "086 目录互查补登：盘上有剥离副本但旧 registry 未登记（无文本层，strip=no-op）；source 取实测"
     }
   ],
   "excluded": [
@@ -2113,5 +2524,6 @@
       }
     }
   ],
-  "skipped": []
+  "skipped": [],
+  "textfree_dir": "_sources/critical/textfree"
 }

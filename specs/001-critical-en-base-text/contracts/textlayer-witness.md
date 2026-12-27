@@ -125,7 +125,9 @@
 
 **条 19** `copies[]` 字段：`copy_id`（非空、唯一，工具不校验命名规范）、`volume`（1–8）、`scope`（`full`／`sample`）、`source`（`path`／`sha256`／`pdf_pages`）、`textfree`（`path`／`sha256`／`pdf_pages`）、`pages`（`path`／`records`／`from_scan_page`／`to_scan_page`）、`text_layer`（`yes`／`no`）；`producer`、`tool` 等其余字段工具**忽略不校验**（ADR-0150 条 2.2 的 `strip` 状态、覆盖率、标定、`cross_witness` 尚未纳入 v1）。
 
-**条 20** 路径规则：所有 `path` 相对 `--root`（非相对登记册所在目录）；`textfree.path` 的父目录须以 `textfree_dir` 结尾且扩展名 `.pdf`，`pages.path` 同理为 `.jsonl`；登记以**文件名**判重与目录互查，故同目录内重名即冲突。
+**条 20** 路径规则：所有 `path` 相对 `--root`（非相对登记册所在目录）；`textfree.path` 须**位于 `textfree_dir` 子树内**且扩展名 `.pdf`，`pages.path` 须**位于 `pages_dir` 子树内**且为 `.jsonl`；登记以**相对路径**判重与目录互查（相对路径唯一即不冲突）。
+
+> **2026-12-27 修订（086）**：原句为「父目录须以 `textfree_dir` 结尾」＋「以文件名判重」。二者与本仓实际布局冲突：①`pages.jsonl` 按副本分目录存放（`baseline/witnesses/textlayer/<copy_id>/pages.jsonl`），其父目录是逐本子目录而非 `pages_dir` 本身，「父目录等于 `dir`」无法满足任何多副本登记册；②45 个副本的 `pages.jsonl` 全部同名，按文件名判重必然误报冲突。故改为**子树包含**与**相对路径判重**（用户 2026-12-27 裁定）。`witness check` 与 `witness registry` 均按本修订实现。
 
 ## 5 `strip` 保证
 
