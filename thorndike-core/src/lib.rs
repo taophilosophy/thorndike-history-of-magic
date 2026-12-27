@@ -7,6 +7,7 @@
 //! * [`outcome`]：统一的结果、发现与 JSON 信封模型。
 //! * [`cli`]：`clap` 命令面与文本渲染；二进制入口仅作薄壳。
 //! * [`witness`]：PDF 文本层的抽取、剥离、流式投影与登记校验（001-K1）。
+//! * [`wm`]：扫描件水印的文件层清洗与复算（084-W／ADR-0155）。
 //!
 //! 约束：crate 级 `#![forbid(unsafe_code)]`；检查器只读，不写入仓库。
 
@@ -24,6 +25,7 @@ pub mod tei;
 pub mod termbase;
 pub mod util;
 pub mod witness;
+pub mod wm;
 
 use std::path::Path;
 

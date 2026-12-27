@@ -206,6 +206,20 @@ pub fn sha256_file(path: &Path) -> std::io::Result<(String, u64)> {
     Ok((hex, total))
 }
 
+/// 计算内存字节的 SHA-256 与字节数。
+#[must_use]
+pub fn sha256_bytes(bytes: &[u8]) -> (String, u64) {
+    let mut hasher = Sha256::new();
+    hasher.update(bytes);
+    let digest = hasher.finalize();
+    let mut hex = String::with_capacity(digest.len() * 2);
+    for b in digest {
+        use std::fmt::Write as _;
+        let _ = write!(hex, "{b:02x}");
+    }
+    (hex, bytes.len() as u64)
+}
+
 /// 罗马数字转整数（仅接受小写/大写 `i v x l c d m`，溢出返回 `None`）。
 #[must_use]
 pub fn roman_to_int(value: &str) -> Option<u32> {

@@ -79,6 +79,12 @@ pub enum Command {
         #[command(subcommand)]
         what: crate::content::ContentWhat,
     },
+    /// 扫描件水印的文件层清洗与复算（084-W）
+    Wm {
+        /// 要执行的子命令
+        #[command(subcommand)]
+        what: crate::wm::WmWhat,
+    },
 }
 
 /// `termbase` 子命令。
@@ -217,6 +223,7 @@ pub fn execute(cli: &Cli) -> CliOutput {
         Command::Fb2 { what } => crate::fb2::run(what, &cli.root),
         Command::Witness { what } => crate::witness::run(what, &cli.root),
         Command::Content { what } => crate::content::run(what, &cli.root),
+        Command::Wm { what } => crate::wm::run(what, &cli.root),
     };
     match result {
         Ok(outcome) => {
