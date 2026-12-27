@@ -49,6 +49,8 @@
 
 ## 当前阶段
 
+* **084-W 扫描件水印的文件层清洗**（`specs/084-watermark-clean/`，ADR-0155）：58 本登记扫描件／49,859 页按四类载体分级处置。工具 `thorndike wm`（`census`／`extract`／`clean`／`verify`，纯 Rust、禁 `unsafe`）已落地，单测 19 项通过。对象类 2 本 bedrosian（1,910 页）已清洗并经 PyMuPDF 独立复算零残留；烘焙类 11 本／9,506 页（含底本卷 I、III、V、VI、VII、VIII）清洗中，卷 I `vol1_1923_umich` 已完成全页复算（884 页已清页底带外逐像素零差异、底带非二值归零、Xpdf 文本层逐字节相同；2 页 JPEG 封面／书票按裁定标 `non_cleanable` 未硬清）。清洗副本落 `_sources/critical/wmfree/`，**不入库、不外发**，仅作本地转写渲染源（HathiTrust 条款见 `RIGHTS.md`）。
+* **派生件已归档**（2026-12-26）：`state/archive-2026-12-26/derived-pdfs.tar`（5.935 GiB、101 个 PDF、逐件哈希 101/101 一致）；`wcheck`／`reference/abbyy`／`witnesses/ebook` 明文已删；`textfree`（5.8 GiB）暂留，待 `wmfree` 全量验收后删并改 `witness check` 支持从归档校验。
 * 八卷扫描底本（8）与对校本（50）共 58 本已登记哈希（`baseline/sources.json`、`baseline/alt-sources.json`）；翻译流程暂停，`zh/` 仅保留骨架；`ru/` 为俄语出版译本对照（J 组，D-17／ADR-0146），全局勘误表在 `baseline/errata/`（I 组，D-16／ADR-0145）。
 * `en/` 原文逐页转写与原文治理进行中（`specs/001-critical-en-base-text/`，rev 10，2026-12-24 进度；72 节点已完成 21）：
   * A1–A6、C0、B0、G1、G3 已完成；A5 三页试金石（卷 I p.12、卷 III p.5、卷 VIII p.5）另计；

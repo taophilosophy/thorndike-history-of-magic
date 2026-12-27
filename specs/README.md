@@ -10,7 +10,9 @@
 * **081** — [081-sep-cn-full-reuse-and-flow-rehearsal](081-sep-cn-full-reuse-and-flow-rehearsal/spec.md)：SEP-CN 全量复用与翻译流程预备（迁移总案；ADR-0134／0135／0136）。状态：迁移主体完成、只读沙盘已出；翻译试金石另批。
 * **082** — [082-quality-debt-remediation](082-quality-debt-remediation/spec.md)：质量债专项（Markdown 表格式与 `sep-core` 重复逻辑／路径适配；ADR-0142）。状态：planned（R11 立项，执行另批；其中 markdownlint 存量治理经用户 2026-12-25 指示暂停）。
 * **083** — [083-full-audit-and-remediation](083-full-audit-and-remediation/spec.md)：全仓审计与规范化整改（源码、安全、仓库卫生、文档口径；ADR-0154）。状态：**已完成（2026-12-25）**；`thorndike-core` 行覆盖 91.59%、`sep-core` 74.22%；lint 子项按用户指示跳过。
+* **084** — [084-watermark-clean](084-watermark-clean/spec.md)：扫描件水印的文件层清洗（W 组；ADR-0155）。范围 58 本登记扫描件／49,859 页，四类载体分级处置（对象剥离／合成方程逐像素反解／MRC 全量三重核验／零改动），清洗副本落 `_sources/critical/wmfree/` 不入库不外发。状态：**已完成（2026-12-27）**；13 本／11,418 页清洗并经独立复算全绿（`bad=0`、文本层 13/13 逐字节相同），45 本／38,441 页零载体登记，页数合计 49,859 与普查一致；证据 `results/2026-12-27-baked-object-acceptance.md`。
 * **085** — [085-toolchain-ironlaw](085-toolchain-ironlaw/spec.md)：工具链铁律与工具链／依赖升级（LLVM 原生、淘汰 MSVC 通道、禁 GNU；ADR-0156）。状态：**执行中**（工具链切换与门禁在 worktree 全绿；本机旧版卸载与 CI 实跑待用户确认）。
+* **086** — [086-witness-registry-align](086-witness-registry-align/spec.md)：witness 登记册与检查器契约对齐（K 组补正）。根因三重：registry 生成器（Python）违约、契约条 20 路径与判重规则不兼容逐本子目录布局、registry 漏登 3 本 `strip=no-op` 副本。以 `thorndike witness registry` 重塑 48 条＋澄清契约条 20＋修正检查器四处口径。状态：**已完成（2026-12-27）**；`witness check` 首次跑绿（0 error、22 `W_WIT_ARCHIVED` 告警）。
 
 ## SEP-CN 流程规格复刻（参照文本；ADR-0136）
 
