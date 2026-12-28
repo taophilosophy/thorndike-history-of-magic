@@ -305,3 +305,12 @@
 * **087 T-6 收口**：`087 tasks.md` T-6 改 done；`087 spec.md` 与 `specs/README.md` 087 行去掉“CI 红”表述并记 CI 52288164015 全绿。
 * **001 rev 标签统一**：`tasks.md` 标题改 rev 11；`specs/README.md` 001 行改 rev 11；`ren-wu-shu-001.md` 头部与版本表补 rev 11（D-22 页边段落小标题重分类与 `margin_headings`，2026-12-26，不执行新任务）。
 * **边界**：未改 `en/`、`zh/`、`ru/`、`rules/`、Rust 工具与 `baseline/toc.json`（TOC 五项按用户裁定全部暂缓）。
+
+## 2026-12-28（K2 收口：disputed 页分类回写、unclear 复核与 2 处另案销案）
+
+* **用户授权**：2026-12-28 “批准”（复核清单第 4 条：下批开工 K2 收口余项）。
+* **产出**：`results/001-k2/2026-12-28-disputed-disposition.jsonl`（259 行；字段 `copy_id`／`scan_page`／`score`／`parity_chars`／`tags`／`page_status`／`page_chars`／`disposition`／`kind`／`note`）与 `2026-12-28-disputed-disposition.md`；`2026-12-25-disputed-visual-review.md` 追加补记。
+* **分类**：`disputed_reviewed_no_missing` 122、`layout_complex_index` 71、`not_applicable` 64（`blank_leaf` 8、`blank_leaf_gray` 1、`blank_leaf_showthrough` 1、`cover_plate` 11、`back_cover` 3、`blank_or_noise` 19、`library_card_pocket` 6、`library_catalog_card` 5、`library_plate` 2、`library_mark_or_plate` 8）、`layout_special` 2；无 `missing_line` 核定例。
+* **4 处 unclear／另案**：`vol3_1934_zl-5c157f2b` p0802 页图倾斜透印、对校本 `vol3_1934_osu` 同页 `APPENDICES` 2039 字 → 附录结构单列（`layout_special`）；`vol4_1934_zl-6770f786` p0283 为 90° 旋转拉丁表 `TABULA DE PROPORTIONE ORDINIS UNIVERSORUM`（对校本同）→ 表结构单列（`layout_special`）；`vol4_1934_zl-6770f786` p0006 镜像透印无正文（他本 empty）→ `blank_leaf_showthrough`；`vol8_1958_zl-611995c7` p0006 灰底无正文（他本 empty）→ `blank_leaf_gray`。
+* **状态**：K2 完成；节点 72、已完成 **24**（K1、K2、K3 计入）；同步 `tasks.md`、`ren-wu-shu-001.md`、`spec.md`、`plan.md`、`specs/README.md`、`AGENTS.md`。
+* **边界**：未改 `pages.jsonl`、`registry.json`、`en/`、`zh/`、`ru/`、`rules/`、Rust 工具；未改 `baseline/toc.json`（TOC 五项仍暂缓）。

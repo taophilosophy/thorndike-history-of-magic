@@ -40,3 +40,7 @@
 * 本复核为**页图目视裁定**，不是逐字转写，也不是文本层比对；判断的是版式与可见版面结构，不替代两轨文本级对拍。
 * 逐页判定来源为分批 OCR 子代理回报；部分批次因渲染质量（均匀灰底、透印）只能标 `unclear`，未强行下结论。
 * 本文件为 K2 复核记录，不构成对 ADR-0152、`en/` 正本或任何译文的正本修改。
+
+## 2026-12-28 补记（分类回写与销案）
+
+* 上述 3 项后续动作已执行：`2026-12-28-disputed-disposition.jsonl`（259 行）与 `2026-12-28-disputed-disposition.md`；分类 122 `disputed_reviewed_no_missing`、71 `layout_complex_index`、64 `not_applicable`、2 `layout_special`；4 处 unclear／另案页（`vol3_1934_zl-5c157f2b` p0802、`vol4_1934_zl-6770f786` p0283／p0006、`vol8_1958_zl-611995c7` p0006）已回页图与对校本同页文本核对销案；不修改 `pages.jsonl`／`en/`。
