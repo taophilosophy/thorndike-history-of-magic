@@ -1,4 +1,4 @@
-# 001 任务书：多版本直读转写、逐段校勘与 `en/` 学术底本建立（rev 9）
+# 001 任务书：多版本直读转写、逐段校勘与 `en/` 学术底本建立（rev 11）
 
 * 出单：2026-12-16（用户指令）；**rev 2 重写：2026-12-18**（适配 ADR-0127–0130 与规则再基线）；2026-12-19 文本同步（ADR-0131／0132，不执行任务）；**rev 3 全量复核补遗修订：2026-12-20（不执行任务）**；**rev 4 底本升级：2026-12-21（D-13／ADR-0138／0140）**；**rev 5 多轮独立直读与多语种结构存储修订：2026-12-21（D-14；同步 D-13 的 57 本口径）**；**rev 6 审计整改剩余任务编入：2026-12-21（D-15；新增 H 组 H1–H6，不执行新任务）**；**rev 7 全局勘误表、默认正确文本原则与俄语译本对照：2026-12-22（D-16／D-17／D-18；新增 I、J 组；修订 R-07／R-08；卷 IV 收口 8＋50＝58）**；**rev 8 八路并行与文本层见证：2026-12-23（ADR-0147～0150；平衡八路 lane；新增 K 组 K1–K3；节点 65→68；卷 IV 改印页当量）**；**rev 9 内容形态适配：2026-12-23（D-19；新增 R-20–R-26、§1.1（细则全文 `content-forms.md`）与 L 组 L1–L4；节点 68→72；不执行任务）**；**rev 10 L1 收口：2026-12-24（D-20；八卷普查六类 `not_applicable`；节点 72、已完成 21；不执行新任务）**；**rev 11 页边段落小标题重分类与字段迁移：2026-12-26（D-22；页边短文字不是注释；`layout.jsonl` `margin_notes`→`margin_headings`，`en/` 保持段首加粗 run-in；不执行新任务）**；编号：`specs/001-critical-en-base-text`
 * **状态**：A1–A6 已完成（A1 随 rev 2、rev 3、rev 5、rev 6、rev 7、rev 8、rev 9 更新）；A5 试金石已完成；B6 卷 VI 首批（扫描页 1–12）已完成（单轮直读；rev 5 起须按新流程补足结构＋≥3 轮独立直读）；B 组其余批次进行中／已批准（待执行）；A7、C1–C8、D1–D10、E0／E1–E9、F1–F5 于 2026-12-20 经用户全部批准（D-12），转**已批准（待执行）**；**C0 已于 2026-12-21 完成**；**B0 多轮工具链随 rev 5 执行（2026-12-21，试金石完成，证据补齐 2026-12-22）**；G1 已随 000 复核完成，G2 部分完成、G3 完成；**H 组：H1（2026-12-23）、H2（2026-12-22）、H3（2026-12-23）、H4–H6（2026-12-23）完成**；**rev 7 新增 I 组（全局勘误表）与 J 组（俄语译本对照）：I1、J1–J3 完成（2026-12-22），I2、J4 待执行**；**rev 9 新增 L 组（内容形态适配）：L1 已完成（2026-12-24，D-20：契约／Schema／工具／夹具＋八卷普查，六类 `not_applicable`），L2–L4 无对象保留**；节点 **72**、已完成 **24**；B1–B8 改由平衡八路 lane（V1.1／V1.2、V2.1／V2.2、V3+4、V5+8、V6、V7）承接（rev 8）；K1 已完成（2026-12-23）；K2／K3 已完成（2026-12-28）；L1 门已解除
@@ -441,21 +441,21 @@
 
 #### 001-L2 随 B lane 的内容形态登记与转写
 
-* **状态**：待执行（随 B1–B8／lane V1.1–V7；每卷 C 前完成）。
+* **状态**：不适用（无对象；保留；D-20 八卷普查六类 `not_applicable`；原随 B1–B8／lane V1.1–V7，每卷 C 前完成）。
 * **任务**：按 `content-forms.md` §1–§7，在各卷逐页结构分析中登记 `content_types`／`content_regions`／`content_status`；生成逐副本与逐卷 `content.jsonl`／`characters.jsonl` 与图版裁切候选；表格记 `table_model`，图版记 `figure_model` 与候选资产，公式／化学式记 `printed_form` 与 `figure_positions`，符号逐码位登记；未编码、无法保真、权利未决者挂起并记原因；不写 `en/`、`zh/`。
 * **验收**：该卷内容页覆盖率 100%；`other` 为 0 或经批准；表格、图版、公式、符号均有台账；未解释符号 0；`content check` 对本卷 0 error；与 `layout.jsonl`、`paragraphs.jsonl` 对账一致。
 * **证据**：`_sources/ocr/<copy_id>/{content,characters}.jsonl`、`assets/`、`baseline/transcription/<vol>/{content,characters}.jsonl`、`results/l2-vol<N>.json`。
 
 #### 001-L3 随 E 的内容形态装配与资产入库
 
-* **状态**：待执行（随 E1–E9；E9 前完成）。
+* **状态**：不适用（无对象；保留；D-20 八卷普查六类 `not_applicable`；原随 E1–E9，E9 前完成）。
 * **任务**：按 `table_model` 装 Markdown 表；按 `figure_model` 裁图入 `en/assets/<volume>/` 并生成 `manifest.json`，`en/` 用 `../assets/<volume>/<file>` 链接与空 alt；公式／化学式按 `printed_form`，必要时用 `text` 围栏定宽块；同步 `baseline/transcription/<vol>/{layout,content,characters}.jsonl`；图版权利状态同步 `RIGHTS.md` 与 manifest；不写 `zh/`。
 * **验收**：`en/` 表格单元格、图版 manifest、公式／符号呈现与台账守恒；markdownlint 0 error；`content check` 0 error；无 HTML／TeX／PUA／控制字符；页锚与台账守恒。
 * **证据**：`en/` 文件、`en/assets/<volume>/`、`manifest.json`、`results/e*-content.txt`。
 
 #### 001-L4 随 F 的内容形态门禁与独立复算
 
-* **状态**：待执行（随 F1–F5；F5 前完成）。
+* **状态**：不适用（无对象；保留；D-20 八卷普查六类 `not_applicable`；原随 F1–F5，F5 前完成）。
 * **任务**：独立复算内容页覆盖率、表格单元格守恒、图版 manifest 哈希与裁切框、公式／化学式 `printed_form` 覆盖、`characters.jsonl` 未解释符号与未编码项、`en/` 禁止形态；核对 `other`、`withheld`、挂起项均有批准或记录；结果并入 `results/001-final-report.md`。
 * **验收**：内容页覆盖率 100%；表格单元格守恒；资产哈希 0 差；未解释符号 0；`other`／未编码项为 0 或经批准；复算差异均有归因。
 * **证据**：`results/l4-content-recount.json`、`results/001-final-report.md`、F 组命令输出。

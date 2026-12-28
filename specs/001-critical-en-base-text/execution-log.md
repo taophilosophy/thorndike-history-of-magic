@@ -314,3 +314,10 @@
 * **4 处 unclear／另案**：`vol3_1934_zl-5c157f2b` p0802 页图倾斜透印、对校本 `vol3_1934_osu` 同页 `APPENDICES` 2039 字 → 附录结构单列（`layout_special`）；`vol4_1934_zl-6770f786` p0283 为 90° 旋转拉丁表 `TABULA DE PROPORTIONE ORDINIS UNIVERSORUM`（对校本同）→ 表结构单列（`layout_special`）；`vol4_1934_zl-6770f786` p0006 镜像透印无正文（他本 empty）→ `blank_leaf_showthrough`；`vol8_1958_zl-611995c7` p0006 灰底无正文（他本 empty）→ `blank_leaf_gray`。
 * **状态**：K2 完成；节点 72、已完成 **24**（K1、K2、K3 计入）；同步 `tasks.md`、`ren-wu-shu-001.md`、`spec.md`、`plan.md`、`specs/README.md`、`AGENTS.md`。
 * **边界**：未改 `pages.jsonl`、`registry.json`、`en/`、`zh/`、`ru/`、`rules/`、Rust 工具；未改 `baseline/toc.json`（TOC 五项仍暂缓）。
+
+## 2026-12-29（001 进度复核与口径补遗，不执行任务）
+
+* **用户授权**：用户 2026-12-29 “复核后全部批准”，对应 2026-12-29 001 进度复核的 7 条建议。
+* **复核结论**：节点 **72**、已完成 **24**（33.3%；剔除 L2–L4 不适用 3 项后 24／69＝34.8%）；进行中／部分完成 9（B1–B8、G2）；已批准待执行 34；待执行 2（I2、J4）；不适用 3（L2–L4）。B 组页覆盖 12／50,252＝0.0239%（页图 12／49,859＝0.0241%；rev 5 合规 0 页）；卷 VI 底本 12／796＝1.51%；24 个完成节点关键证据文件均存在，`thorndike check repo` 退出 0。
+* **口径修正**：① `ren-wu-shu-001.md` 标题 rev 9→rev 11；② 同文件 L2–L4 状态改为“不适用（无对象；保留）”，与 `tasks.md` 对齐；③ `tasks.md` H1 证据“报告（待生成）”改列既有报告路径，H3 与 H4 证据路径 2026-12-21→2026-12-23；④ `AGENTS.md` 与 `README.md` 的 B 组覆盖率改现行 58 本口径（12／50,252＝0.0239%；旧 36,525 注为历史口径）；⑤ `spec.md` 与 `specs/README.md` 已完成枚举计入 L1，并注明 B6 首批旧单轮不计节点完成（A5 试金石计入 A5）；⑥ `results/001-lane-INDEX.md` 加注 2026-12-24 快照已过时，现状以 spec／plan／tasks 为准；⑦ `plan.md` 标题与头部补 rev 11 注（不改变阶段与门）。
+* **边界**：不改写历史记录；未改 `en/`、`zh/`、`ru/`、`rules/`、Rust 工具与 `baseline/toc.json`；未执行任何 001 任务。
