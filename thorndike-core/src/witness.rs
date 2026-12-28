@@ -12,7 +12,8 @@
 //! * `witness check`：校验登记册与文件一一对应、页序连续、文本无控制字符／私用区字符；
 //!   `--textfree` 另做剥离后残留审计（重抽文字、页面注释、嵌入附件、`/ActualText` 标记内容，
 //!   `--original` 逐页比对页框）；`--archive` 在剥离副本明文已归档（tar 包）时从包内
-//!   逐件校验 SHA-256（ADR-0155 归档，2026-12-26 裁定）。
+//!   逐件校验 SHA-256（ADR-0155 归档，2026-12-26 裁定）；`--originals` 在正本 PDF 明文
+//!   已归档时从包内校验 `source.sha256`（成员为文件名）。
 //!
 //! 工具只读 PDF 与登记文件；不承担 OCR 辨字（001 R-02／R-03）。
 
@@ -86,6 +87,9 @@ pub enum WitnessWhat {
         /// `textfree.path` 去掉 `_sources/` 前缀）；给出后不再对已归档条目告警
         #[arg(long)]
         archive: Option<PathBuf>,
+        /// 正本归档 tar 包：`source.path` 明文不存在时，从归档包内逐件校验 SHA-256（成员为文件名）
+        #[arg(long)]
+        originals: Option<PathBuf>,
     },
     /// 由现有登记册重塑为契约条 12／19／20 规定的 schema（086）
     Registry {
@@ -110,12 +114,14 @@ pub fn run(what: &WitnessWhat, root: &Path) -> Result<Outcome, AppError> {
             textfree,
             original,
             archive,
+            originals,
         } => check_cmd(
             &resolve(root, registry),
             root,
             textfree.as_ref().map(|path| resolve(root, path)).as_deref(),
             original.as_ref().map(|path| resolve(root, path)).as_deref(),
             archive.as_ref().map(|path| resolve(root, path)).as_deref(),
+            originals.as_ref().map(|path| resolve(root, path)).as_deref(),
         ),
         WitnessWhat::Registry { registry, out } => {
             let input = resolve(root, registry);
@@ -2282,6 +2288,11 @@ fn archive_member_path(path_text: &str) -> String {
     normalized.strip_prefix("_sources/").unwrap_or(&normalized).to_string()
 }
 
+/// `source.path` → 正本归档 tar 成员名（归档按文件名平铺）。
+fn original_member_path(path_text: &str) -> String {
+    path_text.rsplit(['/', '\\']).next().unwrap_or(path_text).to_string()
+}
+
 fn tar_field_string(field: &[u8]) -> String {
     let end = field.iter().position(|b| *b == 0).unwrap_or(field.len());
     String::from_utf8_lossy(&field[..end]).into_owned()
@@ -2324,7 +2335,10 @@ fn skip_archive_bytes(reader: &mut BufReader<File>, count: u64) -> Result<(), St
 ///
 /// 支持 POSIX ustar（含 prefix）、GNU 长文件名（`L`）与 PAX 头（`x`／`g`，跳过数据）；
 /// 校验头校验和（无符号或带符号两种口径），截断或字段非法一律报错。
-fn tar_member_sha256(path: &Path, wanted: &HashSet<String>) -> Result<HashMap<String, (String, u64)>, String> {
+pub(crate) fn tar_member_sha256(
+    path: &Path,
+    wanted: &HashSet<String>,
+) -> Result<HashMap<String, (String, u64)>, String> {
     use sha2::{Digest, Sha256};
     let file = File::open(path).map_err(|err| format!("无法打开：{err}"))?;
     let total = file.metadata().map_err(|err| format!("无法读取元数据：{err}"))?.len();
@@ -2414,6 +2428,7 @@ fn check_cmd(
     textfree_audit: Option<&Path>,
     original: Option<&Path>,
     archive: Option<&Path>,
+    originals_archive: Option<&Path>,
 ) -> Result<Outcome, AppError> {
     if !registry_path.is_file() {
         return Err(AppError::Missing(format!("登记册不存在：{}", rel(root, registry_path))));
@@ -2432,6 +2447,11 @@ fn check_cmd(
         && !path.is_file()
     {
         return Err(AppError::Missing(format!("归档包不存在：{}", rel(root, path))));
+    }
+    if let Some(path) = originals_archive
+        && !path.is_file()
+    {
+        return Err(AppError::Missing(format!("正本归档包不存在：{}", rel(root, path))));
     }
     if original.is_some() && textfree_audit.is_none() {
         return Err(data_error("--original 须与 --textfree 同用：页框比对以抽检副本为对象"));
@@ -2483,6 +2503,32 @@ fn check_cmd(
         None => None,
     };
     let mut archive_verified = 0usize;
+    let originals_index: Option<HashMap<String, (String, u64)>> = match originals_archive {
+        Some(path) => {
+            let mut wanted = HashSet::new();
+            for copy in copies {
+                let Some(object) = copy.as_object() else {
+                    continue;
+                };
+                let Some(path_text) = object
+                    .get("source")
+                    .and_then(Value::as_object)
+                    .and_then(|source| source.get("path"))
+                    .and_then(Value::as_str)
+                else {
+                    continue;
+                };
+                if !root.join(path_text).is_file() {
+                    wanted.insert(original_member_path(path_text));
+                }
+            }
+            let index = tar_member_sha256(path, &wanted)
+                .map_err(|err| data_error(format!("正本归档包读取失败（{}）：{err}", rel(root, path))))?;
+            Some(index)
+        }
+        None => None,
+    };
+    let mut originals_verified = 0usize;
     let context = RegistryContext { root };
     let mut outcome = Outcome::new(json!({}));
     let mut registered = RegisteredFiles {
@@ -2557,10 +2603,27 @@ fn check_cmd(
                 continue;
             }
         };
-        if !source_path.is_file() {
-            outcome.err("E_WIT_FILE", format!("{label}: 源 PDF 不存在：{source_path_text}"));
-        }
         let source_sha = require_string(source, "sha256", &label).unwrap_or("");
+        if !source_path.is_file() {
+            if let Some(index) = &originals_index {
+                let member = original_member_path(source_path_text);
+                match index.get(&member) {
+                    Some((sha, bytes)) => {
+                        if sha != source_sha {
+                            outcome.err(
+                                "E_WIT_SHA",
+                                format!("{label}: 正本归档成员 source.sha256 与实测不符（{member}，{bytes} 字节）"),
+                            );
+                        } else {
+                            originals_verified += 1;
+                        }
+                    }
+                    None => outcome.err("E_WIT_FILE", format!("{label}: 正本归档包缺成员 {member}")),
+                }
+            } else {
+                outcome.err("E_WIT_FILE", format!("{label}: 源 PDF 不存在：{source_path_text}"));
+            }
+        }
         let textfree_path = match require_string(textfree, "path", &label) {
             Ok(path) => path,
             Err(_) => {
@@ -2782,6 +2845,10 @@ fn check_cmd(
     insert_data(&mut outcome, "archive_verified", json!(archive_verified));
     if let Some(path) = archive {
         insert_data(&mut outcome, "archive", json!(rel(root, path)));
+    }
+    insert_data(&mut outcome, "originals_verified", json!(originals_verified));
+    if let Some(path) = originals_archive {
+        insert_data(&mut outcome, "originals_archive", json!(rel(root, path)));
     }
     insert_data(&mut outcome, "pages_files", json!(pages_files.len()));
     insert_data(&mut outcome, "pages", json!(pages_total));
@@ -3931,6 +3998,7 @@ mod tests {
                     textfree: None,
                     original: None,
                     archive: archive.map(Path::to_path_buf),
+                    originals: None,
                 },
                 &root,
             )
@@ -3977,6 +4045,7 @@ mod tests {
                 textfree: None,
                 original: None,
                 archive: Some(root.join("nope.tar")),
+                originals: None,
             },
             &root,
         )
@@ -4007,12 +4076,68 @@ mod tests {
                 textfree: None,
                 original: None,
                 archive: Some(tar),
+                originals: None,
             },
             &root,
         )
         .unwrap();
         assert!(ok.is_ok(), "{:?}", ok.errors);
         assert_eq!(ok.data["archive_verified"], 1);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn check_verifies_archived_source_from_originals_tar() {
+        let root = temp_dir("check-originals");
+        fs::create_dir_all(root.join("textfree")).unwrap();
+        fs::create_dir_all(root.join("pages")).unwrap();
+        let source = root.join("source.pdf");
+        build_pdf(&source, true, false);
+        let textfree = root.join("textfree/copy.pdf");
+        fs::copy(&source, &textfree).unwrap();
+        let pages = root.join("pages/copy.jsonl");
+        write_pages_jsonl(&pages, "Hello witness");
+        let registry = write_registry(&root, &source, &textfree, &pages, 1);
+        let originals = root.join("originals.tar");
+        let bytes = fs::read(&source).unwrap();
+        write_tar(&originals, &[("source.pdf", &bytes)]);
+        fs::remove_file(&source).unwrap();
+
+        let check = |archive: Option<&Path>| {
+            run(
+                &WitnessWhat::Check {
+                    registry: registry.clone(),
+                    textfree: None,
+                    original: None,
+                    archive: None,
+                    originals: archive.map(Path::to_path_buf),
+                },
+                &root,
+            )
+            .unwrap()
+        };
+
+        // 未给 --originals：源 PDF 缺失仍报错。
+        let missing = check(None);
+        assert_eq!(missing.exit_code(), 1);
+        assert!(missing.errors.iter().any(|finding| finding.code == "E_WIT_FILE"));
+
+        // 给 --originals：从 tar 内校验 source.sha256，0 error。
+        let ok = check(Some(&originals));
+        assert!(ok.is_ok(), "{:?}", ok.errors);
+        assert_eq!(ok.data["originals_verified"], 1);
+        assert_eq!(ok.data["originals_archive"], "originals.tar");
+
+        // 归档包缺成员 → E_WIT_FILE。
+        let partial = root.join("partial-originals.tar");
+        write_tar(&partial, &[("other.pdf", &bytes)]);
+        let bad = check(Some(&partial));
+        assert_eq!(bad.exit_code(), 1);
+        assert!(
+            bad.errors
+                .iter()
+                .any(|finding| finding.code == "E_WIT_FILE" && finding.message.contains("正本归档包缺成员"))
+        );
         let _ = fs::remove_dir_all(&root);
     }
 
@@ -4041,6 +4166,7 @@ mod tests {
                 textfree: None,
                 original: None,
                 archive: None,
+                originals: None,
             },
             &root,
         )
@@ -4056,6 +4182,7 @@ mod tests {
                 textfree: None,
                 original: None,
                 archive: None,
+                originals: None,
             },
             &root,
         )
@@ -4069,6 +4196,7 @@ mod tests {
                 textfree: None,
                 original: None,
                 archive: None,
+                originals: None,
             },
             &root,
         )
@@ -4083,6 +4211,7 @@ mod tests {
                 textfree: None,
                 original: None,
                 archive: None,
+                originals: None,
             },
             &root,
         )
@@ -4116,6 +4245,7 @@ mod tests {
                 textfree: None,
                 original: None,
                 archive: None,
+                originals: None,
             },
             &root,
         )
@@ -4138,6 +4268,7 @@ mod tests {
                 textfree: None,
                 original: None,
                 archive: None,
+                originals: None,
             },
             &root,
         )
@@ -4186,6 +4317,7 @@ mod tests {
                 textfree: None,
                 original: None,
                 archive: None,
+                originals: None,
             },
             &root,
         )
@@ -4224,6 +4356,7 @@ mod tests {
                 textfree: Some(stripped),
                 original: None,
                 archive: None,
+                originals: None,
             },
             &root,
         )
@@ -4247,6 +4380,7 @@ mod tests {
                 textfree: Some(with_text),
                 original: None,
                 archive: None,
+                originals: None,
             },
             &root,
         )
@@ -4286,6 +4420,7 @@ mod tests {
                 textfree: None,
                 original: None,
                 archive: None,
+                originals: None,
             },
             &root,
         )
@@ -4301,6 +4436,7 @@ mod tests {
                 textfree: Some(stray),
                 original: None,
                 archive: None,
+                originals: None,
             },
             &root,
         )
@@ -4322,6 +4458,7 @@ mod tests {
                 textfree: Some(root.join("nope.pdf")),
                 original: None,
                 archive: None,
+                originals: None,
             },
             &root,
         )
@@ -4438,6 +4575,7 @@ mod tests {
                 textfree: Some(textfree.clone()),
                 original: None,
                 archive: None,
+                originals: None,
             },
             &root,
         )
@@ -4472,6 +4610,7 @@ mod tests {
                 textfree: Some(textfree.clone()),
                 original: None,
                 archive: None,
+                originals: None,
             },
             &root,
         )
@@ -4514,6 +4653,7 @@ mod tests {
                 textfree: Some(textfree.clone()),
                 original: None,
                 archive: None,
+                originals: None,
             },
             &root,
         )
@@ -4547,6 +4687,7 @@ mod tests {
                 textfree: Some(textfree.clone()),
                 original: None,
                 archive: None,
+                originals: None,
             },
             &root,
         )
@@ -4562,6 +4703,7 @@ mod tests {
                 textfree: Some(textfree.clone()),
                 original: Some(source.clone()),
                 archive: None,
+                originals: None,
             },
             &root,
         )
@@ -4580,6 +4722,7 @@ mod tests {
                 textfree: Some(textfree.clone()),
                 original: Some(source.clone()),
                 archive: None,
+                originals: None,
             },
             &root,
         )
@@ -4603,6 +4746,7 @@ mod tests {
                 textfree: None,
                 original: Some(source),
                 archive: None,
+                originals: None,
             },
             &root,
         )
@@ -4638,6 +4782,8 @@ mod tests {
             "sources/original.pdf",
             "--archive",
             "archive.tar",
+            "--originals",
+            "originals.tar",
         ])
         .unwrap();
         match cli.command {
@@ -4647,12 +4793,14 @@ mod tests {
                         textfree,
                         original,
                         archive,
+                        originals,
                         ..
                     },
             } => {
                 assert_eq!(textfree, Some(PathBuf::from("textfree/copy.pdf")));
                 assert_eq!(original, Some(PathBuf::from("sources/original.pdf")));
                 assert_eq!(archive, Some(PathBuf::from("archive.tar")));
+                assert_eq!(originals, Some(PathBuf::from("originals.tar")));
             }
             _ => panic!("witness check 未注册"),
         }

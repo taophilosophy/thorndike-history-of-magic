@@ -25,7 +25,7 @@
 | `witness extract` | `<pdf>` | `--out <jsonl>`（必填）、`--pages <spec>`（选填） | `pdf`、`out`、`pdf_pages`、`pages`、`statuses`、`written`、`bytes` |
 | `witness strip` | `<pdf>` | `--out <pdf>`（必填） | `pdf`、`out`、`pdf_pages`、`text_ops_removed`、`images`、`boxes_preserved`、`objects_pruned`、`residual_text_ops`、`sha256`、`bytes` |
 | `witness project` | `<pages.jsonl>` | `--out <jsonl>`（必填） | `pages`、`records`、`out`、`written`、`bytes` |
-| `witness check` | `<registry.json>` | `--textfree <pdf>`（选填）、`--original <pdf>`（选填，须与 `--textfree` 同用）、`--archive <tar>`（选填） | `registry`、`copies`、`textfree_files`、`archive_verified`、`archive`（仅给 `--archive` 时）、`pages_files`、`pages`、`statuses`、`textfree_audit`（仅给 `--textfree` 时：`path`、`registered`、`audited`、`original`、`pdf_pages`、`pages`、`annots`、`embedded_files`、`actualtext`、`boxes_match`、`box_check`、`residual_pages`、`residual_chars`、`undecoded_pages`） |
+| `witness check` | `<registry.json>` | `--textfree <pdf>`（选填）、`--original <pdf>`（选填，须与 `--textfree` 同用）、`--archive <tar>`（选填）、`--originals <tar>`（选填） | `registry`、`copies`、`textfree_files`、`archive_verified`、`archive`（仅给 `--archive` 时）、`originals_verified`、`originals_archive`（仅给 `--originals` 时）、`pages_files`、`pages`、`statuses`、`textfree_audit`（仅给 `--textfree` 时：`path`、`registered`、`audited`、`original`、`pdf_pages`、`pages`、`annots`、`embedded_files`、`actualtext`、`boxes_match`、`box_check`、`residual_pages`、`residual_chars`、`undecoded_pages`） |
 
 **条 6** 退出码四级（`outcome.rs`）：
 
@@ -33,7 +33,7 @@
 | ---: | --- | --- |
 | 0 | 通过（可有告警，告警不改码） | 全部子命令；`check` 无 error、`project` 无断页、抽检无残留 |
 | 1 | 判据违例 | 仅 `check` 的 `E_WIT_*` 发现、`check --textfree` 的抽检发现、`project` 的 `E_WIT_PAGE_SEQ` |
-| 2 | 输入缺失（`E_INPUT`） | `extract`／`strip` 的 `<pdf>` 不存在；`project` 的 pages.jsonl 不存在；`check` 的 registry.json 不存在；`--textfree`、`--original` 或 `--archive` 指定文件不存在 |
+| 2 | 输入缺失（`E_INPUT`） | `extract`／`strip` 的 `<pdf>` 不存在；`project` 的 pages.jsonl 不存在；`check` 的 registry.json 不存在；`--textfree`、`--original`、`--archive` 或 `--originals` 指定文件不存在 |
 | 3 | 数据／实现错误（`E_DATA`） | PDF 载入失败、内容流解析／解压失败、页范围非法、`strip` 守恒违例、写盘失败、`project` 行级错误或重复页号、登记册顶层 JSON／schema／必填目录错误 |
 
 `extract` 不因页状态为 `garbage` 判违例：全部页 `garbage` 仍退出 0 并写文件（`statuses` 反映事实，是否放行由调用方按 ADR-0150 判）。
@@ -43,10 +43,10 @@
 
 | 码 | 触发（实现位置） |
 | --- | --- |
-| `E_WIT_FILE` | 文件不存在／不可读／登记但磁盘缺件／哈希计算 IO 失败／目录不可读／归档包缺登记成员（`check_cmd`、`directory_files`） |
+| `E_WIT_FILE` | 文件不存在／不可读／登记但磁盘缺件／哈希计算 IO 失败／目录不可读／归档包或正本归档包缺登记成员（`check_cmd`、`directory_files`） |
 | `E_WIT_PATH` | `textfree` 或 `pages` 的 `path` 不在登记目录内、无文件名、扩展名不是 `.pdf`／`.jsonl`（`registry_file_path`） |
 | `E_WIT_PDF_LOAD` | 登记 PDF 无法 `Document::load`（`load_pdf_pages`）；`--textfree` 抽检对象与 `--original` 对照原件同理 |
-| `E_WIT_SHA` | `source.sha256` 或 `textfree.sha256` 与实测不符（`textfree` 明文不在盘上而给 `--archive` 时以归档成员实测代替） |
+| `E_WIT_SHA` | `source.sha256` 或 `textfree.sha256` 与实测不符（`textfree` 明文不在盘上而给 `--archive` 时以归档成员实测代替；`source` 明文不在盘上而给 `--originals` 时以正本归档成员实测代替） |
 | `E_WIT_HASH` | 哈希串不是 64 位小写十六进制；`nfc_sha256` 与 `text` 重算不符 |
 | `E_WIT_PAGES_COUNT` | `source.pdf_pages`／`textfree.pdf_pages` 与实测页数不符；两处页数不守恒；`pages.jsonl` 非空行数≠登记 `records`；`from=1` 时页跨度与 `records` 不符 |
 | `E_WIT_PAGE_SEQ` | 页序不连续（期望 N 实际 M）、页号超过 `to`、`from/to` 为 0 或倒置、`to` 超出 PDF 页数、末尾未覆盖 `from–to`（`check_pages_file`）；**`project` 的输入断页亦用此码** |
@@ -83,7 +83,7 @@
 
 **条 11** `project` 入参：文件须存在（否则退出 2）；逐非空行解析，缺 `scan_page`／`status`／`text`、`scan_page=0`、状态越界、非法 JSON、整文件无记录 → `E_DATA`（退出 3）；重复 `scan_page` 亦为 `E_DATA`（**不是** `E_WIT_PAGE_SEQ`）。`pages`＝输入记录数，`records`＝输出流条数。
 
-**条 12** `check` 入参：`registry.json` 顶层须为 JSON 对象且 `schema`＝`thorndike-textlayer-registry/v1`、`textfree_dir`／`pages_dir` 为字符串、`copies` 非空数组；否则 `E_DATA`（退出 3）。`--textfree` 可选，语义见条 35；`--original` 亦可选，但**必须**与 `--textfree` 同用（只给 `--original` 报 `E_DATA`、退出 3）。`--archive` 可选，语义见条 34：给出后对明文不在盘上的 `textfree` 条目从归档 tar 包内校验 SHA-256。
+**条 12** `check` 入参：`registry.json` 顶层须为 JSON 对象且 `schema`＝`thorndike-textlayer-registry/v1`、`textfree_dir`／`pages_dir` 为字符串、`copies` 非空数组；否则 `E_DATA`（退出 3）。`--textfree` 可选，语义见条 35；`--original` 亦可选，但**必须**与 `--textfree` 同用（只给 `--original` 报 `E_DATA`、退出 3）。`--archive` 可选，语义见条 34：给出后对明文不在盘上的 `textfree` 条目从归档 tar 包内校验 SHA-256。`--originals` 可选，语义见条 34：给出后对明文不在盘上的 `source` 条目从正本归档 tar 包内校验 SHA-256（成员为文件名）。
 
 **条 13** 写盘：`extract`／`project` 用 `write_atomic`——临时文件 `.<名>.tmp-<pid>-<纳秒>` 以 `create_new` 打开、写完 `sync_all`、**回读比对字节**、再 `rename`；失败即删临时文件并报 `E_DATA`。二者不创建父目录（父目录缺失即失败）；`strip` 另走 `.<名>.tmp-<pid>`，先建父目录、`save` 后重载校验，通过才 `rename`。
 
@@ -164,11 +164,15 @@
 
 **条 34** 目录互查：`textfree_dir`／`pages_dir` 必须存在可读；目录内每个 `.pdf`／`.jsonl` 都必须登记（否则 `E_WIT_UNREGISTERED`），每个登记项都必须在磁盘（否则 `E_WIT_FILE`）。非 `.pdf`／`.jsonl` 文件不参与互查。
 
-> **2026-12-28 修订（归档校验）**：`textfree` 明文已删并归档到 tar 包（`state/archive-2026-12-26/derived-pdfs.tar`，`_sources/` 下明文不再存在）时，须给 `--archive <tar>`：
+> **2026-12-28 修订（归档校验）**：`textfree` 明文已删并归档到 tar 包（`_sources/archive/derived-pdfs.tar`，`_sources/` 下明文不再存在）时，须给 `--archive <tar>`：
 > * tar 成员路径＝`textfree.path` 去掉 `_sources/` 前缀并统一 `/`；顺序扫描一次 tar（支持 POSIX ustar／GNU 长名 `L`／跳过 PAX 头，校验头校验和与截断），只对明文不在盘上的登记项流式算 SHA-256，比对 `textfree.sha256`；不符报 `E_WIT_SHA`，缺成员报 `E_WIT_FILE`；账号入 `data.archive_verified`。
 > * 给出 `--archive` 时 `textfree_dir` 可以不存在；已归档条目不再报 `W_WIT_ARCHIVED`，目录互查亦不因明文缺件报错（由逐条归档校验替代）。未给 `--archive` 时维持旧口径：明文缺件只告警 `W_WIT_ARCHIVED`、目录缺省报 `E_WIT_FILE`。
 > * 归档成员只校验 SHA-256 与成员存在性：**不**读回 PDF 核对页数（故 `textfree.pdf_pages` 实测比对与 `--textfree` 残留审计仍只对盘上明文生效；对已归档件做 `--textfree` 抽检须先从 tar 取回明文）。
 > * `data.archive` 为归档包相对 `--root` 路径，仅给出 `--archive` 时出现；`data.archive_verified` 恒出现（未给时 0）。
+>
+> **2026-12-28 修订（正本归档校验）**：原始正本已按文件名平铺归档到 `_sources/archive/originals.tar`（不压缩）并删除散落原件后，须给 `--originals <tar>`：
+> * 成员名＝`source.path` 的最后一个路径段（文件名）；只对明文不在盘上的 `source` 条目流式计算 SHA-256，比对 `source.sha256`；不符报 `E_WIT_SHA`，缺成员报 `E_WIT_FILE`；计数入 `data.originals_verified`，路径入 `data.originals_archive`（仅给 `--originals` 时出现）。
+> * 给出 `--originals` 时不要求原件在盘上，也不读回 PDF 核对 `source.pdf_pages`（页数守恒仍按登记的 `source.pdf_pages` 与 `textfree.pdf_pages` 比对）；未给 `--originals` 时原件缺失仍报 `E_WIT_FILE`。
 
 **条 35** `--textfree <pdf>` 剥离后残留审计（本契约 2026-12-24 新增，同日扩为五类谓词）：目标须存在（否则退出 2；已归档明文须先取回，`--archive` 不代替抽检对象）且必须是登记册中**任一** `textfree` 条目（以规范化路径比较）；未登记即 `E_WIT_UNREGISTERED`、退出 1、不跑任何谓词。已登记者对**副本本身**判五类，逐类独立报错、不短路：
 
@@ -184,7 +188,7 @@
 
 `data.textfree_audit`＝`{path,registered,audited,original,pdf_pages,pages,annots,embedded_files,actualtext,boxes_match,box_check,residual_pages,residual_chars,undecoded_pages}`：`pages`＝`pdf_pages`＝副本页数，`annots`／`embedded_files`／`actualtext` 为计数，`boxes_match` 为 `true`／`false`／`null`，`residual_pages`／`residual_chars` 为残留文本页数与字符数，`undecoded_pages` 为 `garbage` 空文本页数，`original` 为对照原件路径（相对 `--root`，缺省 `null`）。未登记或副本载入失败时只回 `{path,registered,audited:false}`，其余字段不出现。
 
-**条 36** 明示**不**校验（调用方不得据此推定）：① 不重抽 `textfree` 内容（除非给 `--textfree`），故「含文字的 PDF 连同其哈希登记」可蒙过不带抽检的 `check`；`--archive` 只验归档成员 SHA-256，不重读 PDF；② 不核对图像、字体、页内容的任何结构（唯一例外：`check --textfree --original` 逐页比对页框直接值）；③ 不校验登记册是否覆盖某卷或全部应有副本（无期望清单，`copies` 可为任意子集）；④ 不校验 ADR-0150 条 2.2 的 `strip` 状态、词级覆盖率、标定状态、`cross_witness`、producer 族（v1 无这些字段）；⑤ `raw_sha256` 只验格式；⑥ `notes` 只要求 `garbage` 非空，不验内容；⑦ `copy_id` 只要求非空唯一；⑧ 不校验产物由哪一版工具生成（无工具版本字段）；⑨ 不探原件字体数以核对 `text_layer=yes/no` 的登记真伪；⑩ `from>1` 时不比对「`to-from+1` 与 `records`」（只比非空行数＝`records`），故 5–9 只写 5 行也能通过；⑪ 不查 `_sources/` 原件 mtime、是否入库（W7 属 K3）；⑫ 不查加密标记、不查 PDF 线性化或对象流形式；⑬ `--original` 只比页框，不比注记、附件、`/ActualText`、图像或字体（要判这些须对副本本身跑第 2–4 类谓词，见条 35）。
+**条 36** 明示**不**校验（调用方不得据此推定）：① 不重抽 `textfree` 内容（除非给 `--textfree`），故「含文字的 PDF 连同其哈希登记」可蒙过不带抽检的 `check`；`--archive`／`--originals` 只验归档成员 SHA-256，不重读 PDF；② 不核对图像、字体、页内容的任何结构（唯一例外：`check --textfree --original` 逐页比对页框直接值）；③ 不校验登记册是否覆盖某卷或全部应有副本（无期望清单，`copies` 可为任意子集）；④ 不校验 ADR-0150 条 2.2 的 `strip` 状态、词级覆盖率、标定状态、`cross_witness`、producer 族（v1 无这些字段）；⑤ `raw_sha256` 只验格式；⑥ `notes` 只要求 `garbage` 非空，不验内容；⑦ `copy_id` 只要求非空唯一；⑧ 不校验产物由哪一版工具生成（无工具版本字段）；⑨ 不探原件字体数以核对 `text_layer=yes/no` 的登记真伪；⑩ `from>1` 时不比对「`to-from+1` 与 `records`」（只比非空行数＝`records`），故 5–9 只写 5 行也能通过；⑪ 不查 `_sources/` 原件 mtime、是否入库（W7 属 K3）；⑫ 不查加密标记、不查 PDF 线性化或对象流形式；⑬ `--original` 只比页框，不比注记、附件、`/ActualText`、图像或字体（要判这些须对副本本身跑第 2–4 类谓词，见条 35）。
 
 ## 8 已知边界（照实列，均为未覆盖项）
 
@@ -215,7 +219,7 @@
 ## 10 关联
 
 * `rules/00-book-project.md` §2.1（文本层禁作底稿）、§2.2（第二见证）；ADR-0150 条 4.1（A 轨命令）、条 6（归一化）、条 7（体积）、条 8.3（门禁）、条 9（回退）。
-* 产物与登记：`baseline/witnesses/textlayer/`（`pages.jsonl`＋`registry.json`，K2／K3 落位）；剥离副本原在 `_sources/critical/textfree/`，**2026-12-28 起明文已删**，归档于 `state/archive-2026-12-26/derived-pdfs.tar`（tar 成员 `critical/textfree/<名>`，本地 gitignore；`--archive` 校验）。
+* 产物与登记：`baseline/witnesses/textlayer/`（`pages.jsonl`＋`registry.json`，K2／K3 落位）；剥离副本原在 `_sources/critical/textfree/`，**2026-12-28 起明文已删**，归档于 `_sources/archive/derived-pdfs.tar`（tar 成员 `critical/textfree/<名>`，本地 gitignore；`--archive` 校验）；原始正本归档于 `_sources/archive/originals.tar`（成员为文件名；`--originals` 校验）；活动渲染正本在 `_sources/clean/`（58 本，ADR-0158）。
 * 复现门禁：`cargo fmt --check`；`cargo clippy -p thorndike-core --all-targets --locked -- -D warnings -D unsafe_code`；`cargo test -p thorndike-core --locked`；`cargo deny check`。
 
 ## 变更记录
@@ -223,3 +227,4 @@
 * 2026-12-24：首版。按 `witness.rs` 实际行为落文（含 `notes` 字段、`garbage` 可带文本、`strip` 违例走退出 3、`project` 重复页号走退出 3）。新增两条加固并入本文：`check --textfree` 抽检（条 35、`E_WIT_RESIDUAL_TEXT`）、`project` 断页报 `E_WIT_PAGE_SEQ`（条 28）。已知边界 37–46 按实测照录，未修项不写成承诺。
 * 2026-12-24（二次）：`check --textfree` 扩为**五类谓词**——新增 4 个错误码（`E_WIT_TEXTFREE_ANNOT`／`_EMBED`／`_ACTUALTEXT`／`_BOX`）与 1 个告警（`W_WIT_TEXTFREE_SCAN`）、`--original` 参数（须与 `--textfree` 同用）；条 5、6、7、12、35、36（②→并入例外、新增⑬）、38、46 相应改写。条数仍 47（不新增条，避免连带改号；新增内容并入条 35）。原条 35 的「只判抽得出非空文字」不再是完整口径。
 * 2026-12-28（归档校验）：新增 `check --archive <tar>`（F4 收口，ADR-0155）：明文已归档时从 tar 流式校验 `textfree.sha256` 与成员存在性；补齐 `W_WIT_ARCHIVED` 告警条目；条 5、6、7、12、18、34、35、36、10 相应改写。条数仍 47。
+* 2026-12-28（正本归档校验，ADR-0158）：新增 `check --originals <tar>`：正本归档后从平铺 tar 校验 `source.sha256`；`data` 增 `originals_verified`／`originals_archive`；条 5、6、7、12、34、36、10 相应改写。条数仍 47。

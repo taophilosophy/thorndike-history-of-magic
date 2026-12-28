@@ -56,7 +56,7 @@
 
 ## 对校本登记（`alt-sources.json`）
 
-* 49 个副本由 `_sources/alt/manifest.json` 机械转装；`file` 相对 `_sources/`，`sha256`／`bytes`／`pages` 为登记字段；`check sources` 校验文件存在、哈希／字节数与字段类型，页数由 2026-12-16 外部审计另核（机检当前不解析 PDF 页树）。
+* 50 个副本由 `_sources/audit/alt-manifest.json` 机械转装（2026-12-28 前为 `_sources/alt/manifest.json`）；`file` 为历史逻辑路径（相对 `_sources/`），`sha256`／`bytes`／`pages` 为登记字段；`check sources` 校验文件存在、哈希／字节数与字段类型，页数由 2026-12-16 外部审计另核（机检当前不解析 PDF 页树）。2026-12-28 起 58 本正本归档于 `_sources/archive/originals.tar`（`originals_archive` 字段），`check sources` 对归档成员核对 SHA-256 与字节数；活动渲染本见 `_sources/clean/`（ADR-0158）。
 * `printing_year` 是**清单著录值，不是经过页图核验的印次结论**。卷四、卷五的 IGNCA 副本存在疑点：
   * 2026-12-21 已对全部 41 本历史对校本逐页图 OCR 复核版权页并更正 `printing_year`／`source_note`（见 `_sources/audit/alt_printing_corrections-2026-12-21.md`、`state/historical_screening.md`）；其中 `vol4_1934_zl-64265af4.pdf` 为现代重印（`"later"`），`vol4_1934_ignca38121.pdf` 版权页列 1934/1953/1960、实际印次待核（`"later"`）。
   * 用户 2026-12-21 裁定：历史对校本仅删除缺陷副本 `vol1_1923_duxiu.pdf`（缺版权页），其余 40 本全部保留作比较（不计成本，力求最佳）；文字基准依 ADR-0130（2026-12-18）统一为八卷初版初印，各卷后印次与 1929 订正二印均作对校本／见证本，异文按 `specs/001` 逐条裁定。

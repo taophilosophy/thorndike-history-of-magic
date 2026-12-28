@@ -167,8 +167,8 @@
 * **执行覆盖层**：平衡八路；`V2`／`V1` 各切两段（两卷合计 47.0%），`III＋IV`、`V＋VIII` 各并一路（单卷仅 7.2–8.2%）；lane 不改任务节点定义，只改执行主体与写域。
 * **并路规则**：`V3+4`、`V5+8` 卷内按序推进，**卷间不混写**；C／D／E 的汇合点仍按卷唯一。
 * **页当量**：卷 IV 对开 393 图按 786 印页计（§1.1 表）；上表已折算。
-* **放行门**：每卷须 K2 全绿（页数守恒、页图同哈希、双轨**词级 token 覆盖达该卷标定门槛**，见 ADR-0150 附表：卷 VI 0.99，卷 I／II 按实测降标）方可开该卷 lane；L1 已于 2026-12-24 按 D-20 收口（八卷普查未发现六类内容形态，逐卷记 `not_applicable`），不再单列内容形态试金石门；渲染源只许 `_sources/critical/textfree/`（ADR-0150）。卷 II／VI 底本无文本层，其见证本取自对校**多本交叉**（≥2 本、producer 不同），底本剥离记 no-op。
-* **写域**：lane 只写本卷 `_sources/critical/<copy_id>/`、`baseline/transcription/<vol>/`、`baseline/witnesses/<vol>/`、`baseline/errata/shards/errata-vol<NN>.jsonl`、`results/001-lane-V<n>/`；`en/`、`thorndike-core/`、`errata.jsonl`、两份登记与四件套由主会话单点（ADR-0147）。
+* **放行门**：每卷须 K2 全绿（页数守恒、页图同哈希、双轨**词级 token 覆盖达该卷标定门槛**，见 ADR-0150 附表：卷 VI 0.99，卷 I／II 按实测降标）方可开该卷 lane；L1 已于 2026-12-24 按 D-20 收口（八卷普查未发现六类内容形态，逐卷记 `not_applicable`），不再单列内容形态试金石门；渲染源只许 `_sources/clean/`（ADR-0150）。卷 II／VI 底本无文本层，其见证本取自对校**多本交叉**（≥2 本、producer 不同），底本剥离记 no-op。
+* **写域**：lane 只写本卷 `_sources/ocr/<copy_id>/`、`baseline/transcription/<vol>/`、`baseline/witnesses/<vol>/`、`baseline/errata/shards/errata-vol<NN>.jsonl`、`results/001-lane-V<n>/`；`en/`、`thorndike-core/`、`errata.jsonl`、两份登记与四件套由主会话单点（ADR-0147）。
 * **关键路径**：最长段 16.5%（V3+4），B 段加速上限 150,756／24,882＝**6.1×**；按卷整包八路仅 3.41×。
 * **冻结**：拆分期间冻结 `rules/`、两份 sources 登记与 lint 配置；变更须 ADR 并广播全部 lane。
 
@@ -187,7 +187,7 @@
 ### 2.2 副本标识与中间产物布局
 
 * 副本标识 `copy_id`＝PDF 文件名去扩展名（如 `vol1_1929_dli`），58 本内唯一；新增副本不得复用旧 `copy_id`。
-* 逐副本中间产物（**不入 Git**）位于 `_sources/critical/ocr/<copy_id>/`：
+* 逐副本中间产物（**不入 Git**）位于 `_sources/ocr/<copy_id>/`：
   * `pages.md`：逐页转写文本（保留页界与结构）；
   * `pages.jsonl`：页级记录，字段沿用 `baseline/README.md` 的 `pages.jsonl` 约定（`volume`、`scan_page`、`printed_page`、`status`、`notes`、`source_sha256`），另加 `copy_id`；
   * `layout.jsonl`：版式记录，字段沿用 `baseline/README.md` 的 `layout.jsonl` 约定（`running_head` 支持可选段、`margin_headings`（页边段落小标题）、`footnote_columns`、`footnotes`、`notes`），另加 `copy_id`；
@@ -200,7 +200,7 @@
   * `characters.jsonl`：字符台账（rev 9）；每卷每个非 ASCII／符号／合字／缩写符／组合标记码位一条，含码位、Unicode 名称、区块、字形变体、出现位置、是否编码与 TEI `<g>`／`<charDecl>` id。
   * `assets/<asset_id>/`：内容性图版的裁切候选与裁切框记录（rev 9；最终裁图入 `en/assets/<volume>/`，中间候选不入 Git）。
 * 逐副本转写以页为单位，但段落记录跨页合并；页图由 PDF 按原生分辨率渲染后直接交会话模型读取；**不得**开启或读取 PDF 文本层辅助辨识。渲染参数（DPI／矩阵）与来源页索引记入批次日志。
-* **与 `rules/00-book-project.md` §2.5 的衔接**（rev 3 补）：B 组逐副本中间台账写在 `_sources/critical/ocr/<copy_id>/{pages,layout,paragraphs,content,characters}.jsonl`（不入 Git，字段同 `baseline/README.md`）；`baseline/transcription/<volume>/{pages,layout,content,characters}.jsonl` 是 E 组装时按文字基准本（初版初印）生成的最终台账，字段同构且与 `en/` 页锚一一对应；B／C／D 阶段不写 `baseline/transcription/`。`en/assets/<volume>/manifest.json` 为公开资产台账，随 E 组装配生成（rev 9）。
+* **与 `rules/00-book-project.md` §2.5 的衔接**（rev 3 补）：B 组逐副本中间台账写在 `_sources/ocr/<copy_id>/{pages,layout,paragraphs,content,characters}.jsonl`（不入 Git，字段同 `baseline/README.md`）；`baseline/transcription/<volume>/{pages,layout,content,characters}.jsonl` 是 E 组装时按文字基准本（初版初印）生成的最终台账，字段同构且与 `en/` 页锚一一对应；B／C／D 阶段不写 `baseline/transcription/`。`en/assets/<volume>/manifest.json` 为公开资产台账，随 E 组装配生成（rev 9）。
 
 ### 2.3 逐页转写内容范围
 

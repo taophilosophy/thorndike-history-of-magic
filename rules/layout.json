@@ -328,8 +328,8 @@
    "domain": "runtime",
    "role": "local-sources",
    "tracked": false,
-   "retention": "底本与页图（ADR-0027 本书裁量：不入库）；只读",
-   "desc": "本地扫描底本、对校本、页图与核验记录（gitignore）"
+   "retention": "活动渲染本与归档（ADR-0027 本书裁量：不入库）；只读",
+   "desc": "本地活动渲染正本（clean/）、正本与派生归档（archive/）、页图、对校清单与核验记录（gitignore）"
   },
   {
    "path": "thorndike-core",

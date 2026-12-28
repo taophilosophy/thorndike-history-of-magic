@@ -1,9 +1,9 @@
 {
   "schema": "thorndike-alt-sources/v1",
-  "source": "_sources/alt/manifest.json",
+  "source": "_sources/audit/alt-manifest.json",
   "retrieved_at": "2026-12-16",
-  "updated_at": "2026-12-22",
-  "note": "50 个对校本清单（对账用，不计入底本文本；底本见 baseline/sources.json）。由 _sources/alt/manifest.json 机械转装；文件相对 _sources/。2026-12-22 起卷 IV 1960 三印本（vol4_1960_dli.pdf）由底本降为对校本，总数 8＋50＝58。",
+  "updated_at": "2026-12-28",
+  "note": "50 个对校本清单（对账用，不计入底本文本；底本见 baseline/sources.json）。由 _sources/audit/alt-manifest.json 机械转装；文件相对 _sources/。2026-12-22 起卷 IV 1960 三印本（vol4_1960_dli.pdf）由底本降为对校本，总数 8＋50＝58。 2026-12-28 起 50 本 PDF 正本归档于 _sources/archive/originals.tar（不压缩 tar，成员为文件名），活动渲染本为 _sources/clean/。",
   "copies_expected": 50,
   "copies": [
     {
@@ -556,5 +556,6 @@
       "text_layer": "yes",
       "source_note": "现代重印（版权页：PUBLISHED 1958, COLUMBIA UNIVERSITY PRESS / ISBN 0-231-08801-9 / 10 9 8 7 6 5 4；IA 派生 PDF 2023；2026-12-21 页图复核）"
     }
-  ]
+  ],
+  "originals_archive": "_sources/archive/originals.tar"
 }

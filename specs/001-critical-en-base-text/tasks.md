@@ -11,7 +11,7 @@
 | A2 Lean 4 形式化证明 | 完成 | Lean 4.37.0 编译 exit 0、无 `sorryAx`、无 Mathlib | `bin/lean/Thorndike001.lean`、`results/lean-check.txt` |
 | A3 立项包机检 | 完成（2026-12-18 复核） | doc-size 通过；新增 md markdownlint 0 error；新增文件不产生 repo 错误 | `results/a3-checks.txt`、rev 2 门禁输出 |
 | A4 副本基线登记 | 完成（2026-12-18 补遗；**不得重做或覆盖**） | 43 行无缺无重、哈希对账 0 差 | `results/copy-registry.json`（`aea189ff…`）、`results/2026-12-18-a4-check.txt` |
-| A5 三页试金石 | 完成（2026-12-18） | 卷 I p.12、卷 III p.5、卷 VIII p.5 直读转写；台账、版式与 lint 通过 | `results/2026-12-18-trial-stones.md`；`_sources/critical/ocr/<copy_id>/` |
+| A5 三页试金石 | 完成（2026-12-18） | 卷 I p.12、卷 III p.5、卷 VIII p.5 直读转写；台账、版式与 lint 通过 | `results/2026-12-18-trial-stones.md`；`_sources/ocr/<copy_id>/` |
 | A6 PDF 候选检索与清单 | 完成（2026-12-18；只查不下载） | 额外候选与高清升级候选清单留档；标明可得性、页数、ppi、印次线索；未下载 | `results/2026-12-18-pdf-candidates.md`；`execution-log.md` |
 | A7 候选取用、下载／借阅与登记 | 已批准（待执行；2026-12-20 D-12） | 批准记录；新文件哈希／页数／印次核验；`check sources`／`check all` 通过；A4 不覆盖；各卷初版初印转写本清单明确 | 待执行；依据 `2026-12-18-pdf-candidates.md` |
 
@@ -68,7 +68,7 @@
 | 任务 | 状态 | 范围／验收要点 | 证据 |
 | ---- | ---- | -------------- | ---- |
 | H1 卷 I p.1–11 1923 底本溯源核订（R4） | **完成（2026-12-23）** | 新底本 `_sources/vol1_1923_umich.pdf` 扫描页 47–57 ↔ 印刷页 1–11；页锚／边注／脚注键／源哈希／layout 核对；异文候选逐条登记交 D 组；产出 `results/2026-12-21-vol1-p1-11-1923-provenance-review.md`；不静默覆盖 1923 读法 | 报告（待生成）、`state/audit-vol1-1923/`（不入库）、`baseline/transcription/vol1/{pages,layout}.jsonl` |
-| H2 卷 VI 首批 12 页台账入库与机检（R5） | **完成（2026-12-22）** | 迁入 `_sources/critical/ocr/vol6_arlima/{pages,layout}.jsonl` → `baseline/transcription/vol6/`（各 12 条）；按 `pages.md` 装配 `en/Volume_VI.../00_Front_Matter.md` 的 `scan.1–6`／`p.i–vi` 页锚；`check transcription`、`check repo`、en lint 通过；注明 B6 旧单轮缺口，不追认为 rev 5 合规 | `results/2026-12-21-vol6-ledger-migration.md`、台账与 en 文件 |
+| H2 卷 VI 首批 12 页台账入库与机检（R5） | **完成（2026-12-22）** | 迁入 `_sources/ocr/vol6_arlima/{pages,layout}.jsonl` → `baseline/transcription/vol6/`（各 12 条）；按 `pages.md` 装配 `en/Volume_VI.../00_Front_Matter.md` 的 `scan.1–6`／`p.i–vi` 页锚；`check transcription`、`check repo`、en lint 通过；注明 B6 旧单轮缺口，不追认为 rev 5 合规 | `results/2026-12-21-vol6-ledger-migration.md`、台账与 en 文件 |
 | H3 sep-core 假绿与健壮性余项清点处置（R9 余项） | **完成（2026-12-23）** | 核查 `math_zh`／`style`（pairs）／`terms` 缺输入与旧报告、五轴 gate 旧报告、`progress`／`stage_of`／`replay_state`、`catalog`／`stages` 排序；可修则修并补测，否则登记 `BOOK-ADAPTATION.md` §3／`specs/082`；无空跑绿；不以 `sep check --all` 作本书门禁 | `results/2026-12-21-r9-residual-review.md`、`BOOK-ADAPTATION.md`、`specs/082` |
 | H4 全量门禁复验与覆盖率实测 | **完成（2026-12-23）** | 跑齐 fmt／clippy／test／doc／deny／分 crate 覆盖率（thorndike ≥90%、sep ≥60%）／`sep termbase` 六项／`check repo`／`check all`（58）／en 只读 markdownlint 与默认面基线；核对 `zh/` 未改、无 `_sources/`／`state/` 入库、无 unsafe／新增 Python；输出 `results/2026-12-21-audit-gates.txt` | 命令输出、测试与覆盖率数字 |
 | H5 文档与治理收口 | **完成（2026-12-23）** | `CHANGELOG.md` 审计条目；ADR-0141 追加验证结果；清理 `60`／`52`／`35`／`43` 活跃漂移（历史注记不改写）；更新 `BOOK-ADAPTATION.md` 测试计数、`thorndike-core/README.md` 覆盖率、`execution-log.md` 历史 60 口径勘误；核对 082／ADR-0142 与各安全文档一致 | 文档 diff、H4 输出、日志追加 |

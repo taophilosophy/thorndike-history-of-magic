@@ -4,7 +4,7 @@
 //! 合计 58 本。底本与对校本均须位于 `_sources/` 下；本检查不解析 PDF 页树，
 //! 仅校验 `pdf_pages` 字段为正整数，不宣称已核对实际页数。
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::path::Path;
 
 use serde_json::{Value, json};
@@ -45,6 +45,11 @@ fn validate_relative(path: &str) -> Result<(), String> {
         }
     }
     Ok(())
+}
+
+/// 归档成员名（归档按文件名平铺）。
+fn archive_member_name(path: &str) -> String {
+    path.rsplit(['/', '\\']).next().unwrap_or(path).to_string()
 }
 
 /// 校验底本路径位于 `_sources/` 下。
@@ -98,13 +103,76 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
         .get("volumes")
         .and_then(Value::as_array)
         .ok_or_else(|| AppError::Data("sources.json 缺少 volumes 数组".to_string()))?;
-
+    // 提前读取 alt-sources 以便一次扫描正本归档包（后续仍按原流程校验其完整性）。
+    let alt_early: Option<Value> = {
+        let alt_path = root.join("baseline/alt-sources.json");
+        if alt_path.exists() {
+            let alt_text = crate::util::read_text(&alt_path, &rel(root, &alt_path))?;
+            Some(
+                serde_json::from_str(&alt_text)
+                    .map_err(|e| AppError::Data(format!("{} 不是有效 JSON: {e}", rel(root, &alt_path))))?,
+            )
+        } else {
+            None
+        }
+    };
     let mut outcome = Outcome::new(json!({
         "checked": 0,
         "verified": 0,
         "volumes": [],
         "pdf_pages_verified": false,
     }));
+    let mut archive_verified = 0usize;
+    let mut archive_used: Option<String> = None;
+    let mut archive_index: Option<HashMap<String, (String, u64)>> = None;
+    if let Some(archive_rel) = doc.get("originals_archive").and_then(Value::as_str) {
+        if let Err(reason) = validate_source_path(archive_rel) {
+            outcome.err(
+                "E_SOURCE_ARCHIVE",
+                format!("正本归档路径非法（{reason}）: {archive_rel}"),
+            );
+        } else {
+            let full_archive = root.join(archive_rel);
+            if !full_archive.is_file() {
+                outcome.err("E_SOURCE_ARCHIVE", format!("正本归档包不存在: {archive_rel}"));
+            } else {
+                let mut wanted = HashSet::new();
+                for vol in volumes {
+                    if let Some(file) = vol
+                        .get("witness")
+                        .and_then(|witness| witness.get("file"))
+                        .and_then(Value::as_str)
+                        && file.starts_with("_sources/")
+                        && !root.join(file).exists()
+                    {
+                        wanted.insert(archive_member_name(file));
+                    }
+                }
+                if let Some(alt_doc) = &alt_early
+                    && let Some(copies) = alt_doc.get("copies").and_then(Value::as_array)
+                {
+                    for copy in copies {
+                        if let Some(file) = copy.get("file").and_then(Value::as_str)
+                            && !root.join("_sources").join(file).exists()
+                        {
+                            wanted.insert(archive_member_name(file));
+                        }
+                    }
+                }
+                match crate::witness::tar_member_sha256(&full_archive, &wanted) {
+                    Ok(index) => {
+                        archive_used = Some(archive_rel.to_string());
+                        archive_index = Some(index);
+                    }
+                    Err(err) => outcome.err(
+                        "E_SOURCE_ARCHIVE",
+                        format!("正本归档包读取失败（{archive_rel}）：{err}"),
+                    ),
+                }
+            }
+        }
+    }
+
     let book_volumes = doc
         .get("book")
         .and_then(|book| book.get("volumes"))
@@ -192,7 +260,48 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
         }
         let full = root.join(&file);
         if !full.exists() {
-            outcome.err("E_SOURCE_MISSING", format!("第 {volume} 卷底本缺失: {file}"));
+            if let Some(index) = &archive_index {
+                let member = archive_member_name(&file);
+                match index.get(&member) {
+                    Some((actual, bytes)) => {
+                        let mut ok = true;
+                        if actual != &expected {
+                            outcome.err(
+                                "E_SOURCE_SHA256",
+                                format!(
+                                    "第 {volume} 卷归档成员 SHA-256 不符（{member}）: 期望 {expected}，实际 {actual}"
+                                ),
+                            );
+                            ok = false;
+                        }
+                        if *bytes != expected_bytes {
+                            outcome.err(
+                                "E_SOURCE_BYTES",
+                                format!(
+                                    "第 {volume} 卷归档成员字节数不符（{member}）: 期望 {expected_bytes}，实际 {bytes}"
+                                ),
+                            );
+                            ok = false;
+                        }
+                        if ok {
+                            verified += 1;
+                            archive_verified += 1;
+                        }
+                        detail["archived"] = json!(true);
+                        detail["actual_sha256"] = json!(actual);
+                        detail["actual_bytes"] = json!(bytes);
+                        detail["ok"] = json!(ok);
+                        details.push(detail);
+                        continue;
+                    }
+                    None => outcome.err(
+                        "E_SOURCE_MISSING",
+                        format!("第 {volume} 卷底本不在磁盘且正本归档缺成员 {member}: {file}"),
+                    ),
+                }
+            } else {
+                outcome.err("E_SOURCE_MISSING", format!("第 {volume} 卷底本缺失: {file}"));
+            }
             detail["ok"] = json!(false);
             details.push(detail);
             continue;
@@ -339,8 +448,48 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
                 );
             }
             let full = root.join("_sources").join(&file);
+            let metadata_ok = positive_integer(copy, "pages")
+                && valid_printing_year(copy)
+                && positive_integer(copy, "image_px_width")
+                && valid_text_layer(copy);
             if !full.exists() {
-                outcome.err("E_ALT_MISSING", format!("对校本缺失: _sources/{file}"));
+                if let Some(index) = &archive_index {
+                    let member = archive_member_name(&file);
+                    match index.get(&member) {
+                        Some((actual, bytes)) => {
+                            let mut ok = true;
+                            if actual != &expected {
+                                outcome.err(
+                                    "E_ALT_SHA256",
+                                    format!("对校本归档成员 SHA-256 不符（{member}）: 期望 {expected}，实际 {actual}"),
+                                );
+                                ok = false;
+                            }
+                            if *bytes != expected_bytes {
+                                outcome.err(
+                                    "E_ALT_BYTES",
+                                    format!(
+                                        "对校本归档成员字节数不符（{member}）: 期望 {expected_bytes}，实际 {bytes}"
+                                    ),
+                                );
+                                ok = false;
+                            }
+                            if ok {
+                                archive_verified += 1;
+                                if metadata_ok {
+                                    alt_checked += 1;
+                                }
+                            }
+                            continue;
+                        }
+                        None => outcome.err(
+                            "E_ALT_MISSING",
+                            format!("对校本不在磁盘且正本归档缺成员 {member}: _sources/{file}"),
+                        ),
+                    }
+                } else {
+                    outcome.err("E_ALT_MISSING", format!("对校本缺失: _sources/{file}"));
+                }
                 continue;
             }
             if !stays_under(&alt_base, &full) {
@@ -364,10 +513,6 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
                         );
                         ok = false;
                     }
-                    let metadata_ok = positive_integer(copy, "pages")
-                        && valid_printing_year(copy)
-                        && positive_integer(copy, "image_px_width")
-                        && valid_text_layer(copy);
                     if ok && metadata_ok {
                         alt_checked += 1;
                     }
@@ -379,6 +524,8 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
     outcome.data["alt_files"] = json!(alt_files);
     outcome.data["alt_checked"] = json!(alt_checked);
     outcome.data["alt_expected"] = json!(alt_expected);
+    outcome.data["archive"] = json!(archive_used);
+    outcome.data["archive_verified"] = json!(archive_verified);
     outcome.data["total"] = json!(EXPECTED_TOTAL);
     Ok(outcome)
 }
@@ -692,6 +839,77 @@ mod tests {
         let root = valid_root("alt-nonutf8");
         fs::write(root.join("baseline/alt-sources.json"), [0xff, 0xfe]).unwrap();
         assert_eq!(check(&root).unwrap_err().exit_code(), 3);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    fn write_flat_tar(path: &Path, entries: &[(String, Vec<u8>)]) {
+        let mut bytes = Vec::new();
+        for (name, data) in entries {
+            let mut header = [0u8; 512];
+            let name_bytes = name.as_bytes();
+            assert!(name_bytes.len() <= 100);
+            header[..name_bytes.len()].copy_from_slice(name_bytes);
+            header[100..108].copy_from_slice(b"0000644\0");
+            header[108..116].copy_from_slice(b"0000000\0");
+            header[116..124].copy_from_slice(b"0000000\0");
+            let size_octal = format!("{:011o}\0", data.len());
+            header[124..136].copy_from_slice(size_octal.as_bytes());
+            header[136..148].copy_from_slice(b"00000000000\0");
+            for byte in &mut header[148..156] {
+                *byte = b' ';
+            }
+            header[156] = b'0';
+            header[257..263].copy_from_slice(b"ustar\0");
+            header[263..265].copy_from_slice(b"00");
+            let sum: u32 = header.iter().map(|byte| u32::from(*byte)).sum();
+            let checksum = format!("{sum:06o}\0 ");
+            header[148..156].copy_from_slice(checksum.as_bytes());
+            bytes.extend_from_slice(&header);
+            bytes.extend_from_slice(data);
+            let pad = (512 - data.len() % 512) % 512;
+            bytes.extend(std::iter::repeat_n(0u8, pad));
+        }
+        bytes.extend_from_slice(&[0u8; 1024]);
+        fs::write(path, bytes).unwrap();
+    }
+
+    #[test]
+    fn verifies_sources_from_originals_archive() {
+        let root = valid_root("originals-archive");
+        let sources_text = fs::read_to_string(root.join("baseline/sources.json")).unwrap();
+        let alt_text = fs::read_to_string(root.join("baseline/alt-sources.json")).unwrap();
+        let sources: Value = serde_json::from_str(&sources_text).unwrap();
+        let alt: Value = serde_json::from_str(&alt_text).unwrap();
+        let mut entries = Vec::new();
+        for vol in sources["volumes"].as_array().unwrap() {
+            let file = vol["witness"]["file"].as_str().unwrap();
+            let full = root.join(file);
+            let data = fs::read(&full).unwrap();
+            let name = archive_member_name(file);
+            entries.push((name, data));
+            fs::remove_file(full).unwrap();
+        }
+        for copy in alt["copies"].as_array().unwrap() {
+            let file = copy["file"].as_str().unwrap();
+            let full = root.join("_sources").join(file);
+            let data = fs::read(&full).unwrap();
+            let name = archive_member_name(file);
+            entries.push((name, data));
+            fs::remove_file(full).unwrap();
+        }
+        fs::create_dir_all(root.join("_sources/archive")).unwrap();
+        write_flat_tar(&root.join("_sources/archive/originals.tar"), &entries);
+        let mut doc = sources;
+        doc["originals_archive"] = json!("_sources/archive/originals.tar");
+        write_json(&root, "baseline/sources.json", &doc);
+
+        let outcome = check(&root).unwrap();
+        assert!(outcome.is_ok(), "{:?}", outcome.errors);
+        assert_eq!(outcome.data["verified"], EXPECTED_VOLUMES);
+        assert_eq!(outcome.data["alt_checked"], EXPECTED_COPIES);
+        assert_eq!(outcome.data["archive_verified"], EXPECTED_TOTAL);
+        assert_eq!(outcome.data["archive"], "_sources/archive/originals.tar");
+        assert_eq!(outcome.data["volumes"][0]["archived"], true);
         let _ = fs::remove_dir_all(&root);
     }
 }
