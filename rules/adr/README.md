@@ -188,6 +188,7 @@
 | [0154](0154-全仓审计与规范化整改.md) | 全仓审计与规范化整改（源码、安全、仓库卫生与文档口径）：判据层加固（空扫假绿、路径穿越、OOM／panic、语义漏检）、Git 索引卫生谓词、`non_fast_forward` ruleset 与 secret scanning、宪法 v1.1.2 同步 ADR-0145 | accepted（2026-12-25） |
 | [0155](0155-扫描件水印的文件层清洗.md) | 扫描件水印的文件层清洗（W 组与 `thorndike wm` 工具）：58 本登记扫描件四类载体分级处置（对象剥离／模板配准反解／MRC 全量补扫／零改动）、禁用裁剪与掩码遮盖（ISO 32000-1 §12.5.6.23）、`non_cleanable` 显式登记、清洗副本落 `_sources/critical/wmfree/` 不入库不外发、扩展 ADR-0150 渲染源允许集合（不放宽见证口径） | accepted（2026-12-26） |
 | [0156](0156-工具链铁律LLVM原生与工具链依赖升级.md) | 工具链铁律（LLVM 原生、淘汰 MSVC 通道、禁 GNU）：gnullvm 宿主＋llvm-mingw 驱动（clang／lld／llvm-ar）＋Ninja；`.cargo/config.toml` 入库、`thorndike check toolchain` 程序门禁并入 `repo`／`all`；依赖升 fancy-regex 0.22、tokio 1.55；引入 `trim-paths = "object"`、`llvm-tools` 组件；CI 步骤脚本改 pwsh、Bun 1.5.0、markdownlint-cli2 0.25.0；宪法 v1.2.0 | accepted（2026-12-27） |
+| [0157](0157-五次再基线与书籍版去欧化账本落地.md) | 五次再基线至 SEP-CN `8428aacd`（去欧化 D-1…D-16 核对单、JSONL 分治账本、参考方法论 v2.1.0）；书籍版 LLM 初译提示词与账本规范（`specs/087`）；`sep-core` 移植账本与门禁强校验（保留本书本地补丁）；试金石与六轴硬门待中译恢复另批 | accepted（2026-12-28） |
 
 ## 编号分界与上游 ADR 处置（ADR-0131，2026-12-19）
 
