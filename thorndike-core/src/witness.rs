@@ -4814,4 +4814,317 @@ mod tests {
         ]);
         assert!(missing.is_err(), "--original 须与 --textfree 同用");
     }
+
+    #[test]
+    fn registry_reshapes_legacy_registry_derives_dirs_and_adopts_disk_pdfs() {
+        let root = temp_dir("registry-reshape");
+        fs::create_dir_all(root.join("_sources")).unwrap();
+        fs::create_dir_all(root.join("textfree")).unwrap();
+        let source = root.join("_sources/vol1_sample.pdf");
+        build_pdf(&source, true, false);
+        let extra_source = root.join("_sources/vol1_extra.pdf");
+        build_pdf(&extra_source, true, false);
+        let copy = root.join("textfree/copy_main.pdf");
+        build_pdf(&copy, false, false);
+        let extra_copy = root.join("textfree/vol1_extra.pdf");
+        build_pdf(&extra_copy, false, false);
+        let orphan_copy = root.join("textfree/vol2_orphan.pdf");
+        build_pdf(&orphan_copy, false, false);
+        let (copy_sha, copy_bytes) = sha256_file(&copy).unwrap();
+        let hex_aa = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+        let hex_bb = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
+        let hex_cc = "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc";
+        let legay = json!({
+            "copies": [
+                "not-an-object",
+                {
+                    "copy_id": "vol1_sample",
+                    "volume": 1,
+                    "pages": 1,
+                    "source_file": "_sources/vol1_sample.pdf",
+                    "source_sha256": hex_aa,
+                    "textfree": {"path": "textfree/copy_main.pdf", "sha256": copy_sha, "bytes": copy_bytes, "pdf_pages": 1},
+                    "archive_path": "pages/vol1_sample.jsonl",
+                    "status_counts": {"ok": 1},
+                    "role": "base",
+                    "producer": "unit-test",
+                },
+                {
+                    "copy_id": "vol1_sample_parcial",
+                    "volume": 1,
+                    "pages": 2,
+                    "textfree": {"path": "textfree/other.pdf", "sha256": hex_bb, "pdf_pages": 2},
+                    "archive_path": "pages/other.jsonl",
+                    "status_counts": {"ok": 1},
+                    "text_layer": "yes",
+                },
+                {
+                    "copy_id": "vol2_nolayer",
+                    "volume": 2,
+                    "text_layer": "no",
+                    "textfree": {"path": "textfree/nolayer.pdf", "sha256": hex_cc, "pdf_pages": 1},
+                },
+                {
+                    "volume": 3,
+                    "pages": 1,
+                    "textfree": {"path": "textfree/missing-id.pdf", "sha256": hex_cc, "pdf_pages": 1},
+                },
+            ],
+        });
+        let input = root.join("registry-old.json");
+        fs::write(&input, serde_json::to_string_pretty(&legay).unwrap()).unwrap();
+        let output = root.join("registry-new.json");
+        let outcome = run(
+            &WitnessWhat::Registry {
+                registry: input,
+                out: Some(output.clone()),
+            },
+            &root,
+        )
+        .unwrap();
+        assert_eq!(outcome.exit_code(), 0);
+        assert_eq!(outcome.data["copies"], 6);
+        assert_eq!(outcome.data["adopted_from_disk"], 2);
+        assert_eq!(outcome.data["scope_full"], 3);
+        assert_eq!(outcome.data["text_layer_no"], 1);
+        assert_eq!(outcome.data["textfree_dir"], "textfree");
+        assert_eq!(outcome.data["pages_dir"], "pages");
+        assert!(
+            outcome
+                .warnings
+                .iter()
+                .filter(|finding| finding.code == "W_WIT_REGISTRY")
+                .count()
+                >= 4,
+            "{:?}",
+            outcome.warnings
+        );
+        assert!(
+            outcome
+                .warnings
+                .iter()
+                .any(|finding| finding.code == "W_WIT_REGISTRY" && finding.message.contains("补登时未找到原件")),
+            "{:?}",
+            outcome.warnings
+        );
+
+        let new_text = fs::read_to_string(&output).unwrap();
+        let new_value: Value = serde_json::from_str::<Value>(&new_text).unwrap();
+        assert_eq!(new_value["schema"], REGISTRY_SCHEMA);
+        assert_eq!(new_value["textfree_dir"], "textfree");
+        assert_eq!(new_value["pages_dir"], "pages");
+        let new_copies = new_value["copies"].as_array().unwrap();
+        assert_eq!(new_copies.len(), 6);
+        for (index, entry) in new_copies.iter().enumerate() {
+            match index {
+                0 => {
+                    assert_eq!(entry["copy_id"], "vol1_sample");
+                    assert_eq!(entry["scope"], "full");
+                    assert_eq!(entry["source"]["path"], "_sources/vol1_sample.pdf");
+                    assert_eq!(entry["source"]["sha256"], hex_aa);
+                    assert_eq!(entry["pages"]["path"], "pages/vol1_sample.jsonl");
+                    assert_eq!(entry["pages"]["records"], 1);
+                    assert_eq!(entry["pages"]["from_scan_page"], 1);
+                    assert_eq!(entry["pages"]["to_scan_page"], 1);
+                    assert_eq!(entry["role"], "base");
+                }
+                1 => {
+                    assert_eq!(entry["copy_id"], "vol1_sample_parcial");
+                    assert_eq!(entry["scope"], "sample");
+                    assert_eq!(entry["pages"]["records"], 1);
+                }
+                2 => {
+                    assert_eq!(entry["copy_id"], "vol2_nolayer");
+                    assert_eq!(entry["text_layer"], "no");
+                    assert!(entry["pages"].is_null(), "无文本层不要求 pages 对象");
+                }
+                3 => {
+                    assert_eq!(entry["copy_id"], "");
+                    assert_eq!(entry["scope"], "full");
+                }
+                4 => {
+                    assert_eq!(entry["copy_id"], "vol1_extra");
+                    assert_eq!(entry["adopted_from_disk"], true);
+                    assert_eq!(entry["volume"], 1);
+                    assert_eq!(entry["text_layer"], "no");
+                    assert_eq!(entry["source"]["path"], "_sources/vol1_extra.pdf");
+                    assert_eq!(entry["source"]["pdf_pages"], 1);
+                }
+                5 => {
+                    assert_eq!(entry["copy_id"], "vol2_orphan");
+                    assert_eq!(entry["adopted_from_disk"], true);
+                    assert_eq!(entry["source"]["path"], "");
+                    assert_eq!(entry["source"]["pdf_pages"], 0);
+                }
+                _ => panic!("多余的登记条目"),
+            }
+        }
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn registry_rejects_malfolmed_inputs() {
+        let root = temp_dir("registry-errors");
+        let cases = [
+            ("not-object", "[1, 2]"),
+            ("missing-copies", "{}"),
+            ("empty-copies", "{\"copies\": []}"),
+            ("undirivable-textfree-dir", "{\"copies\": [{\"copy_id\": \"x\"}]}"),
+        ];
+        for (tag, content) in cases {
+            let input = root.join(format!("{tag}.json"));
+            fs::write(&input, content).unwrap();
+            let output = root.join(format!("{tag}-out.json"));
+            let err = run(
+                &WitnessWhat::Registry {
+                    registry: input,
+                    out: Some(output),
+                },
+                &root,
+            )
+            .unwrap_err();
+            assert_eq!(err.exit_code(), 3);
+        }
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn check_pages_file_flags_all_malfolmed_records() {
+        let root = audit_root("check-bad-pages");
+        let source = root.join("source.pdf");
+        build_pdf(&source, true, false);
+        let textfree = root.join("textfree/copy.pdf");
+        build_pdf(&textfree, false, false);
+        let pages = root.join("pages/bad.jsonl");
+        let mut content = String::new();
+        content.push_str("{bad\n");
+        content.push_str("[1, 2]\n");
+        content.push_str("{\"status\": \"ok\"}\n");
+        content.push_str("{\"scan_page\": 5000000000, \"status\": \"ok\"}\n");
+        let page1 = json!({
+            "scan_page": 1,
+            "chars": 5,
+            "lines": 1,
+            "text": "Hello",
+            "raw_sha256": sha256_text("Hello"),
+            "nfc_sha256": sha256_text("Hello"),
+            "status": "ok",
+            "notes": "",
+        });
+        content.push_str(&page1.to_string());
+        content.push('\n');
+        let crinkled_text = "e\u{301}\u{0}\u{E000}end\n";
+        let page2 = json!({
+            "scan_page": 2,
+            "chars": 999,
+            "lines": 999,
+            "text": crinkled_text,
+            "raw_sha256": "xy",
+            "nfc_sha256": "xy",
+            "status": "weird",
+            "notes": "",
+        });
+        content.push_str(&page2.to_string());
+        content.push('\n');
+        let page3 = json!({
+            "scan_page": 3,
+            "chars": 0,
+            "lines": 0,
+            "text": "",
+            "raw_sha256": sha256_text(""),
+            "nfc_sha256": sha256_text(""),
+            "status": "ok",
+            "notes": "",
+        });
+        content.push_str(&page3.to_string());
+        content.push('\n');
+        let page4 = json!({
+            "scan_page": 4,
+            "chars": 1,
+            "lines": 1,
+            "text": "x",
+            "raw_sha256": sha256_text("x"),
+            "nfc_sha256": sha256_text("x"),
+            "status": "empty",
+            "notes": "",
+        });
+        content.push_str(&page4.to_string());
+        content.push('\n');
+        let page5 = json!({
+            "scan_page": 5,
+            "chars": 1,
+            "lines": 1,
+            "text": "g",
+            "raw_sha256": sha256_text("g"),
+            "nfc_sha256": sha256_text("g"),
+            "status": "garbage",
+            "notes": "",
+        });
+        content.push_str(&page5.to_string());
+        content.push('\n');
+        let page6 = json!({
+            "scan_page": 6,
+            "chars": 2,
+            "lines": 1,
+            "text": "ok",
+            "raw_sha256": sha256_text("ok"),
+            "nfc_sha256": sha256_text("ok"),
+            "status": "ok",
+            "notes": "",
+        });
+        content.push_str(&page6.to_string());
+        content.push('\n');
+        fs::write(&pages, content).unwrap();
+
+        let (source_sha, _) = sha256_file(&source).unwrap();
+        let (textfree_sha, _) = sha256_file(&textfree).unwrap();
+        let value = json!({
+            "schema": REGISTRY_SCHEMA,
+            "textfree_dir": "textfree",
+            "pages_dir": "pages",
+            "copies": [{
+                "copy_id": "crinkled",
+                "volume": 1,
+                "scope": "full",
+                "source": {"path": "source.pdf", "sha256": source_sha, "pdf_pages": 1},
+                "textfree": {"path": "textfree/copy.pdf", "sha256": textfree_sha, "pdf_pages": 1},
+                "pages": {"path": "pages/bad.jsonl", "records": 6, "from_scan_page": 1, "to_scan_page": 6},
+                "text_layer": "yes",
+            }],
+        });
+        let registry = root.join("registry.json");
+        fs::write(&registry, serde_json::to_string_pretty(&value).unwrap()).unwrap();
+        let outcome = run(
+            &WitnessWhat::Check {
+                registry,
+                textfree: None,
+                original: None,
+                archive: None,
+                originals: None,
+            },
+            &root,
+        )
+        .unwrap();
+        assert_eq!(outcome.exit_code(), 1);
+        for code in [
+            "E_WIT_PAGE_JSON",
+            "E_WIT_PAGE_FIELD",
+            "E_WIT_PAGE_SEQ",
+            "E_WIT_STATUS",
+            "E_WIT_HASH",
+            "E_WIT_CHARS",
+            "E_WIT_LINES",
+            "E_WIT_NFC",
+            "E_WIT_CONTROL",
+            "E_WIT_PUA",
+            "E_WIT_PAGES_COUNT",
+        ] {
+            assert!(
+                outcome.errors.iter().any(|finding| finding.code == code),
+                "缺 {code}：{:?}",
+                outcome.errors
+            );
+        }
+        let _ = fs::remove_dir_all(&root);
+    }
 }
