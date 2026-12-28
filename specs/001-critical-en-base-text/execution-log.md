@@ -296,3 +296,12 @@
 * **实测**：`./target/release/thorndike.exe --json witness check baseline/witnesses/textlayer/registry.json --archive _sources/archive/derived-pdfs.tar --originals _sources/archive/originals.tar` 退出 0、0 error、0 warning（`copies=48`、`archive_verified=48`、`originals_verified=48`、`pages_files=45`、`pages=39444`）；`git ls-files '_sources/**'` 0 行；`thorndike --json check repo` 退出 0。证据 `results/2026-12-28-k3-f4-witness-gate.md`。
 * **状态**：K3 完成；节点 72、已完成 **23**（K1、K3 计入）；同步 `tasks.md`、`ren-wu-shu-001.md`、`spec.md`、`plan.md`、`specs/README.md`、`AGENTS.md`。
 * **边界**：未改 `en/`、`zh/`、`ru/`、`rules/`、`baseline/toc.json`；F4 整体执行随 F 组。
+
+## 2026-12-28（复核补遗：CI 回绿、084／086 状态对齐、001 版本标签与 087 T-6 收口）
+
+* **用户授权**：2026-12-28 “批准”，对应 2026-12-28 复核清单第 1–3 条（084／086 状态补遗、087 T-6 收口、001 rev 标签统一）。
+* **CI 回绿**：推送 `81c7d71` 后 CI run 52288164015 全绿——`Rust quality, tests & coverage` 全部步骤通过（含 `Coverage thorndike-core (lines >= 90%)`）与 `Windows gnullvm` 作业通过；覆盖率修复提交 `3e613ad`（补 `witness` 单测 3 项，thorndike-core 行覆盖 88.86%→90.48%，DA 行口径 91.12%）。
+* **084／086 状态对齐**：`specs/084-watermark-clean/spec.md` 状态行改“已完成（2026-12-28 复验收口）”；`specs/086-witness-registry-align/spec.md` 改“已完成（2026-12-27；2026-12-28 续 `--archive` 收口）”；086 `tasks.md` T-23 与 `plan.md` 阶段 3／4／5 改 done 并补证据指针。
+* **087 T-6 收口**：`087 tasks.md` T-6 改 done；`087 spec.md` 与 `specs/README.md` 087 行去掉“CI 红”表述并记 CI 52288164015 全绿。
+* **001 rev 标签统一**：`tasks.md` 标题改 rev 11；`specs/README.md` 001 行改 rev 11；`ren-wu-shu-001.md` 头部与版本表补 rev 11（D-22 页边段落小标题重分类与 `margin_headings`，2026-12-26，不执行新任务）。
+* **边界**：未改 `en/`、`zh/`、`ru/`、`rules/`、Rust 工具与 `baseline/toc.json`（TOC 五项按用户裁定全部暂缓）。

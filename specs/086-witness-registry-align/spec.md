@@ -1,6 +1,6 @@
 # 规格：witness 登记册与检查器契约对齐（K 组补正）
 
-**Spec ID**：`086-witness-registry-align`｜**日期**：2026-12-27｜**状态**：执行中（2026-12-27 用户裁定“Rust 重建 registry 向契约对齐”）
+**Spec ID**：`086-witness-registry-align`｜**日期**：2026-12-27｜**状态**：**已完成（2026-12-27；2026-12-28 续 `--archive` 收口）**（2026-12-27 用户裁定“Rust 重建 registry 向契约对齐”）
 
 ## 0 方向声明
 

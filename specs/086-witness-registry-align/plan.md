@@ -20,9 +20,9 @@
 | 0 根因查证 | 契约 vs 实现 vs registry 三方比对 | 根因结论可复述（已完成：registry 生成器违约） | done |
 | 1 重塑实现 | `witness registry` 子命令 | 输出 45→48 条、`scope_full=45`、补登 3 | done |
 | 2 检查器口径修正 | 路径子树包含、相对路径判重、archived 容错、递归互查 | `witness` 单测 25/25 | done |
-| 3 全绿收口 | `witness check` 退出 0 | AC-01／AC-03／AC-04 | 进行中 |
-| 4 生成器退役 | Python 脚本移入 `state/` | AC-06 | 待执行 |
-| 5 门禁与提交 | 全量门禁 | AC-07 | 待执行 |
+| 3 全绿收口 | `witness check` 退出 0 | AC-01／AC-03／AC-04 | done（2026-12-27；2026-12-28 `--archive` 0 error／0 warning） |
+| 4 生成器退役 | Python 脚本移入 `state/` | AC-06 | done（契约谓词达成：`git ls-files 'specs/**/*.py'`＝0、`.gitignore` 覆盖；物理移动因写盘门禁阻止且非必要，见 exec log） |
+| 5 门禁与提交 | 全量门禁 | AC-07 | done（2026-12-27 提交推送；2026-12-28 CI 52288164015 全绿） |
 
 ## 3 执行顺序与并行性
 

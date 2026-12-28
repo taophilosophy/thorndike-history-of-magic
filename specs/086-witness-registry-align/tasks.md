@@ -30,7 +30,7 @@
 | T-20 | `witness check` 全绿 | `state/wm-084/wcheck6.txt` | `ok`、0 error、22 archived 告警 | done |
 | T-21 | `witness` 单测 | `cargo test` | 25 通过／1 ignored | done |
 | T-22 | Python 生成器不入库确认 | `git ls-files` | `specs/**/*.py`＝0；`.gitignore` 已覆盖 | done |
-| T-23 | 门禁全跑（fmt／clippy／test／deny／check repo） | 日志 | 全绿 | pending |
+| T-23 | 门禁全跑（fmt／clippy／test／deny／check repo） | `execution-log.md` 2026-12-27／28 条；CI 52288164015 | 全绿 | done（2026-12-27 本地全量门禁；2026-12-28 `--archive` 复验与 CI 全绿） |
 
 ## 计数与口径
 
