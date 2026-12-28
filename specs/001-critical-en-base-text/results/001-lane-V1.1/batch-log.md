@@ -97,3 +97,4 @@
 
 * 用户 2026-12-29 批准四项建议；其中本批 B0 第三读裁定**全部批准**（`2026-12-29-b0-third-read-adjudication.json` 状态 → `approved-user-ratification`）。
 * 下一批执行事项：本批 11 页标 `ok`（scan 50 已机检共识、其余 10 页经用户批准）；按不覆盖旧 11 行原则落 `baseline/transcription/vol1/` 台账；生成 ALTO 4.4 与轮次 Markdown 草稿并过 en 剖面 lint；再滚下一批 B1（建议底本 `vol1_1923_umich` 扫描页 58–72），并与 V1.2 6 任务链路试金石并行。
+* **用户裁定（2026-12-29，B0 台账归并）**：B0 获批结果留 `_sources/ocr/vol1_1923_umich/`（`pages.jsonl`／`layout.jsonl`／`alto/`／`rounds/`）与 `results/001-lane-V1.1/`；**不动 `baseline/transcription/vol1/` 旧 11 行与 `en/…/01_Introduction.md`**（000 试点，E0 待执行），留 E0 启动时按 B0 获批读法归并替换，并一并修 `fn11-cont` 键、p.7 脚注集合与 p.10／11 续接（干测曾被 `check transcription` 拦 3 类错）；本批 B0 以 lane 级证据收口。
