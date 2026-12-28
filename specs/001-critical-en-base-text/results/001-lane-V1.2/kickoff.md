@@ -5,7 +5,7 @@
 | lane | `V1.2` |
 | 版本 | 卡 rev 0（2026-12-24；随 001 rev 9，依 `spec.md` §1.4、`plan.md` §9、ADR-0147 条 1.3／条 2.1、ADR-0150 条 4.5） |
 | 日期 | 2026-12-24 |
-| 状态 | **待开**（双前置门未过：本卷 K2 未执行、L1 试金石未过） |
+| 状态 | **已开（2026-12-29）** — 双前置门已过：门 A 卷 I K2 全绿（`results/001-k2/2026-12-24-k2-vi-i-ii.md`：底本 0.9564≥0.95／对校 0.9946≥0.99）；门 B L1 按 D-20 收口（2026-12-24）。执行口径见 `transcription-plan.md`、调用台账见 `batch-log.md`。下表“未开”字样为 2026-12-24 写卡时原貌，不改写。 |
 
 ## 1 承接卷与副本清单
 
@@ -53,7 +53,8 @@
 | 契约／Schema／`content check` | 已落 |
 | ≥4 页试金石 | 写卡时（02:44）无此目录；02:57 后落 `specs/001-critical-en-base-text/results/l1-trial/`（仅 README＋合成夹具＋工具日志，真实页试金石未交），L1 仍标“待执行” → **未过** |
 
-**结论**：门 A 未测、门 B 未过 → 不得开工；本卡不构成放行凭据。
+**结论（写卡时 2026-12-24）**：门 A 未测、门 B 未过 → 不得开工；本卡不构成放行凭据。
+**2026-12-29 追记**：两门均已过（见头部状态行证据）；本段按用户 2026-12-29 批准开批。
 
 ## 4 写域
 
@@ -68,6 +69,11 @@
 | `baseline/errata/shards/errata-vol01.jsonl` | **禁写** | 候选记录交 V1.1 汇合 |
 | `en/`、`thorndike-core/`、`errata.jsonl`、`errata.md`、两份登记、001 四件套 | **禁写** | 主会话单点 |
 | `rules/`、`zh/`、`sep-core/` | **禁写** | 冻结／无人写 |
+
+### 4.1 2026-12-29 用户批准的两处写域修正
+
+1. **渲染源统一**：`_sources/critical/**` 已随 ADR-0158 不存；渲染源改 `_sources/clean/<copy_id>.pdf`（唯一活动渲染正本），转写中间物落 `_sources/ocr/<copy_id>/`。上表 `_sources/critical/ocr/<copy_id>/` 读作 `_sources/ocr/<copy_id>/`。
+2. **开轮次草稿子目录**：`baseline/transcription/vol1/md-draft/en/_rounds/<本 lane 5 个 copy_id>/**` 由**主会话**（非子代理）写，用于 ADR-0153 修订注要求的每轮 Markdown；`baseline/transcription/vol1/` 根下既有 `pages.jsonl`／`layout.jsonl` 仍**只读**，副责无卷级台账写权不变。
 
 ## 5 汇合点与角色
 

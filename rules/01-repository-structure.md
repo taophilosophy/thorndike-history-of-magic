@@ -101,6 +101,8 @@
 
 ## zh/SUMMARY.md 规则
 
+> **本书覆盖（ADR-0161，2026-12-29）**：本书的 `en/SUMMARY.md`、`zh/SUMMARY.md`、`ru/SUMMARY.md` 均由 `baseline/toc.json` 经脚本生成，禁手改；行形态三分（链接行／分组行／注记行），链接行可带原书页码尾缀，`thorndike check summary` 验 `zh/SUMMARY.md`（链接文字 == H1 或 H1＋空格＋页码）；`zh/SUMMARY.md` 仍为 GitBook 目录唯一源（`.gitbook.yaml`）。下述 SEP-CN 词条 SUMMARY 规则仅作参照，不适用本书。
+
 * 第一行 `# Table of contents` 绝对不能变更，否则 GitBook 同步失效。
 * 条目格式 `* [标题](路径)`，嵌套子条目缩进两格。
 * **无链接行**两类，**都不指向任何文件**：①**分组行**（集群占位母行）写作 `* \*分类名`，必须带子条目（空分组行是硬错误，`sep check summary` 实拦）；②**别名行**（标题含“——见 / — see”的 SEP 索引名）写作 `* \*X——见Y`，可无子条目。GitBook 要求一文件一页：分组行指向 `README.md`、别名行指向目标词条，都会让导入报 `multiple entries referencing`（ADR-0057、ADR-0060）。行首裸 `*` 须转义为 `\*`。

@@ -1,0 +1,644 @@
+{
+  "schema": "thorndike-v11-b0-adjudication/v1",
+  "date": "2026-12-29",
+  "lane": "V1.1",
+  "batch": "B0",
+  "copy_id": "vol1_1923_umich",
+  "rounds_compared": [
+    "r04",
+    "r05",
+    "r06"
+  ],
+  "rounds_archived_pilot": [
+    "r01",
+    "r02",
+    "r03"
+  ],
+  "rounds_compare": {
+    "pages": 11,
+    "consensus_pages": 1,
+    "consensus_scan_pages": [
+      50
+    ],
+    "needs_extra_round_pages": [
+      47,
+      48,
+      49,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57
+    ]
+  },
+  "adjudicator": "main session third read (page-image crops)",
+  "status": "approved-user-ratification",
+  "pages": [
+    {
+      "scan_page": 47,
+      "printed_page": "1",
+      "items": [
+        {
+          "locus": "body first word",
+          "readings": {
+            "r4": "THIS",
+            "r5": "This",
+            "r6": "THIS"
+          },
+          "ruling": "THIS",
+          "evidence": "state/001-lane-V1.1/crops/p0047_76_98.png"
+        },
+        {
+          "locus": "Archi-medes",
+          "readings": {
+            "r4": "meles",
+            "r5": "meles",
+            "r6": "medes"
+          },
+          "ruling": "medes",
+          "evidence": "state/001-lane-V1.1/crops/p0047_60_78.png"
+        }
+      ]
+    },
+    {
+      "scan_page": 48,
+      "printed_page": "2",
+      "items": [
+        {
+          "locus": "languages",
+          "readings": {
+            "r4": [
+              "en",
+              "de",
+              "la"
+            ],
+            "r5": [
+              "en",
+              "de"
+            ],
+            "r6": [
+              "en",
+              "la",
+              "de"
+            ]
+          },
+          "ruling": [
+            "en",
+            "de"
+          ],
+          "evidence": "text: German title 'Zauberwahn, Inquisition und Hexenprocess im Mittelalter'; no Latin text"
+        },
+        {
+          "locus": "layout.running_head.left",
+          "readings": {
+            "r4": "",
+            "r5": "",
+            "r6": ""
+          },
+          "ruling": "2",
+          "evidence": "state/001-lane-V1.1/crops/p0048_header.png"
+        }
+      ]
+    },
+    {
+      "scan_page": 49,
+      "printed_page": "3",
+      "items": [
+        {
+          "locus": "layout.running_head.right",
+          "readings": {
+            "r4": "3",
+            "r5": "3",
+            "r6": ""
+          },
+          "ruling": "3",
+          "evidence": "state/001-lane-V1.1/crops/p0049_header.png"
+        }
+      ]
+    },
+    {
+      "scan_page": 50,
+      "printed_page": "4",
+      "items": [
+        {
+          "locus": "layout.running_head.left",
+          "readings": {
+            "r4": "",
+            "r5": "",
+            "r6": ""
+          },
+          "ruling": "4",
+          "evidence": "state/001-lane-V1.1/crops/p0050_header.png",
+          "note": "rounds compare consensus=true; text unchanged"
+        }
+      ]
+    },
+    {
+      "scan_page": 51,
+      "printed_page": "5",
+      "items": [
+        {
+          "locus": "infancy—for",
+          "readings": {
+            "r4": "infancy—for",
+            "r5": "infancy—for",
+            "r6": "entirety—for"
+          },
+          "ruling": "infancy—for",
+          "evidence": "state/001-lane-V1.1/crops/p0051_26_42.png"
+        },
+        {
+          "locus": "page citation 337",
+          "readings": {
+            "r4": "337",
+            "r5": "337",
+            "r6": "332"
+          },
+          "ruling": "337",
+          "evidence": "state/001-lane-V1.1/crops/p0051_fn_left.png"
+        },
+        {
+          "locus": "ideal distinction quotes",
+          "readings": {
+            "r4": "ideal",
+            "r5": "ideal",
+            "r6": "“ideal”"
+          },
+          "ruling": "ideal",
+          "evidence": "state/001-lane-V1.1/crops/p0051_72_90.png"
+        },
+        {
+          "locus": "281-303) punctuation",
+          "readings": {
+            "r4": "281-303)",
+            "r5": "281-303)",
+            "r6": "281-303),"
+          },
+          "ruling": "281-303),",
+          "evidence": "state/001-lane-V1.1/crops/p0051_fn_right.png"
+        },
+        {
+          "locus": "line break of the Medicine-Man",
+          "readings": {
+            "r4": "of the\\nMedicine-Man",
+            "r5": "of the\\nMedicine-Man",
+            "r6": "of\\nthe Medicine-Man"
+          },
+          "ruling": "of\\nthe Medicine-Man",
+          "evidence": "state/001-lane-V1.1/crops/p0051_fn_left.png"
+        },
+        {
+          "locus": "footnote structure/count",
+          "readings": {
+            "r4": "4 blocks (fn5-1..4; fn5-3 Golden Bough + W.I. Thomas; fn5-4 ⁴Chaldean)",
+            "r5": "5 blocks (split Golden Bough/Thomas/Chaldean; ⁵Chaldean)",
+            "r6": "4 blocks (same as r4)"
+          },
+          "ruling": "4 blocks fn5-1..fn5-4; fn5-3 spans left→right; fn5-4 = ⁴Chaldean Magic and Sorcery, 1878, p. 70.",
+          "evidence": "state/001-lane-V1.1/crops/p0051_fn_left.png; p0051_fn_right.png; p0051_fn_zoom_right2.png"
+        },
+        {
+          "locus": "body superscript markers",
+          "readings": {
+            "r4": "exists.”³ / Sorcery⁴",
+            "r5": "exists.”³,⁴ / Sorcery⁵",
+            "r6": "exists.”³ / Sorcery⁴"
+          },
+          "ruling": "exists.”³ / Sorcery⁴",
+          "evidence": "state/001-lane-V1.1/crops/p0051_body_markers2.png; p0051_chaldean_marker.png"
+        }
+      ]
+    },
+    {
+      "scan_page": 52,
+      "printed_page": "6",
+      "items": [
+        {
+          "locus": "Paul Huvelin",
+          "readings": {
+            "r4": "Havelin",
+            "r5": "Huvelin",
+            "r6": "Havelin"
+          },
+          "ruling": "Huvelin",
+          "evidence": "state/001-lane-V1.1/crops/p0052_28_44.png"
+        },
+        {
+          "locus": "Mâcon imprint",
+          "readings": {
+            "r4": "Macon",
+            "r5": "Maçon",
+            "r6": "Mâcon"
+          },
+          "ruling": "Mâcon",
+          "evidence": "state/001-lane-V1.1/crops/p0052_82_100.png"
+        },
+        {
+          "locus": "languages",
+          "readings": {
+            "r4": [
+              "en",
+              "fr"
+            ],
+            "r5": [
+              "en"
+            ],
+            "r6": [
+              "en",
+              "fr"
+            ]
+          },
+          "ruling": [
+            "en",
+            "fr"
+          ],
+          "evidence": "text: French titles ('Magie et droit individuel', 'Magie et religion')"
+        },
+        {
+          "locus": "layout.running_head.left",
+          "readings": {
+            "r4": "",
+            "r5": "",
+            "r6": "6"
+          },
+          "ruling": "6",
+          "evidence": "state/001-lane-V1.1/crops/p0052_header.png"
+        },
+        {
+          "locus": "layout.margin_headings.text",
+          "readings": {
+            "r4": "Divination in early China.",
+            "r5": "Divina-\\ntion in early China.",
+            "r6": "Divina-tion in early China."
+          },
+          "ruling": "Divination in early China. (printed_lines: Divina- / tion in / early / China.)",
+          "evidence": "state/001-lane-V1.1/crops/p0052_57_74.png"
+        }
+      ]
+    },
+    {
+      "scan_page": 53,
+      "printed_page": "7",
+      "items": [
+        {
+          "locus": "pp. 29-51",
+          "readings": {
+            "r4": "20-51",
+            "r5": "20-51",
+            "r6": "20-51"
+          },
+          "ruling": "29-51",
+          "evidence": "state/001-lane-V1.1/crops/p0053_ppnum_zoom.png",
+          "note": "third-read correction; all three rounds misread"
+        },
+        {
+          "locus": "Catho-/liques hyphenation",
+          "readings": {
+            "r4": "Catho-",
+            "r5": "Catholi-",
+            "r6": "Catho-"
+          },
+          "ruling": "Catho- / liques",
+          "evidence": "state/001-lane-V1.1/crops/p0053_70_100.png"
+        },
+        {
+          "locus": "footnote 2 existence",
+          "readings": {
+            "r4": "merged into fn7-1",
+            "r5": "separate fn7-2",
+            "r6": "separate fn7-2"
+          },
+          "ruling": "2 footnotes (fn7-1, fn7-2)",
+          "evidence": "state/001-lane-V1.1/crops/p0053_70_100.png"
+        },
+        {
+          "locus": "Magie und Zauberei",
+          "readings": {
+            "r4": "Magic",
+            "r5": "Magie",
+            "r6": "Magie"
+          },
+          "ruling": "Magie",
+          "evidence": "state/001-lane-V1.1/crops/p0053_70_100.png"
+        },
+        {
+          "locus": "l’Égypte",
+          "readings": {
+            "r4": "l’Égypte",
+            "r5": "l’Égypte",
+            "r6": "l’Egypte"
+          },
+          "ruling": "l’Égypte",
+          "evidence": "state/001-lane-V1.1/crops/p0053_70_100.png"
+        },
+        {
+          "locus": "layout.running_head",
+          "readings": {
+            "r4": "I|INTRODUCTION|",
+            "r5": "1|INTRODUCTION|",
+            "r6": "I|INTRODUCTION|7"
+          },
+          "ruling": "I|INTRODUCTION|7",
+          "evidence": "state/001-lane-V1.1/crops/p0053_header.png"
+        }
+      ]
+    },
+    {
+      "scan_page": 54,
+      "printed_page": "8",
+      "items": [
+        {
+          "locus": "whom the tale is told",
+          "readings": {
+            "r4": "whom",
+            "r5": "whom",
+            "r6": "whom,"
+          },
+          "ruling": "whom",
+          "evidence": "state/001-lane-V1.1/crops/p0054_68_84.png"
+        },
+        {
+          "locus": "pp. xiii-xiv.",
+          "readings": {
+            "r4": "xiii-xiv.",
+            "r5": "xxiii-xiv.",
+            "r6": "xiii-xiv."
+          },
+          "ruling": "xiii-xiv.",
+          "evidence": "state/001-lane-V1.1/crops/p0054_82_100.png"
+        },
+        {
+          "locus": "p. 233 et seq.",
+          "readings": {
+            "r4": "253",
+            "r5": "233",
+            "r6": "233"
+          },
+          "ruling": "233",
+          "evidence": "state/001-lane-V1.1/crops/p0054_68_84.png"
+        },
+        {
+          "locus": "Chaldean Magic",
+          "readings": {
+            "r4": "Chaldean",
+            "r5": "Chaldæan",
+            "r6": "Chaldæan"
+          },
+          "ruling": "Chaldean",
+          "evidence": "state/001-lane-V1.1/crops/p0054_82_100.png"
+        },
+        {
+          "locus": "layout.running_head.left",
+          "readings": {
+            "r4": "",
+            "r5": "",
+            "r6": ""
+          },
+          "ruling": "8",
+          "evidence": "state/001-lane-V1.1/crops/p0054_header.png"
+        }
+      ]
+    },
+    {
+      "scan_page": 55,
+      "printed_page": "9",
+      "items": [
+        {
+          "locus": "Die Altaegypti-schen Pyramidentexte",
+          "readings": {
+            "r4": "Altaegypti-",
+            "r5": "Aeltägyp-",
+            "r6": "Altägypti-"
+          },
+          "ruling": "Altaegypti- / schen",
+          "evidence": "state/001-lane-V1.1/crops/p0055_70_86.png"
+        },
+        {
+          "locus": "pp. 249-50",
+          "readings": {
+            "r4": "249-50",
+            "r5": "249-50",
+            "r6": "240-50"
+          },
+          "ruling": "249-50",
+          "evidence": "state/001-lane-V1.1/crops/p0055_70_86.png"
+        },
+        {
+          "locus": "languages",
+          "readings": {
+            "r4": [
+              "en",
+              "de"
+            ],
+            "r5": [
+              "en"
+            ],
+            "r6": [
+              "en",
+              "de"
+            ]
+          },
+          "ruling": [
+            "en",
+            "de"
+          ],
+          "evidence": "text: German title in footnote 1"
+        },
+        {
+          "locus": "layout.running_head.right",
+          "readings": {
+            "r4": "",
+            "r5": "9",
+            "r6": ""
+          },
+          "ruling": "9",
+          "evidence": "state/001-lane-V1.1/crops/p0055_header.png"
+        }
+      ]
+    },
+    {
+      "scan_page": 56,
+      "printed_page": "10",
+      "items": [
+        {
+          "locus": "therapeusis",
+          "readings": {
+            "r4": "therapeutics",
+            "r5": "therapeutics",
+            "r6": "therapeusis"
+          },
+          "ruling": "therapeusis",
+          "evidence": "state/001-lane-V1.1/crops/p0056_50_68.png"
+        },
+        {
+          "locus": "Breasted",
+          "readings": {
+            "r4": "Brested",
+            "r5": "Brested",
+            "r6": "Breasted"
+          },
+          "ruling": "Breasted",
+          "evidence": "state/001-lane-V1.1/crops/p0056_72_90.png"
+        },
+        {
+          "locus": "Holmès",
+          "readings": {
+            "r4": "Holmès",
+            "r5": "Holmes",
+            "r6": "Holmes"
+          },
+          "ruling": "Holmès",
+          "evidence": "state/001-lane-V1.1/crops/p0056_72_90.png"
+        },
+        {
+          "locus": "Egypt; the Hieratic Material.",
+          "readings": {
+            "r4": "Egypt:",
+            "r5": "Egypt;",
+            "r6": "Egypt:"
+          },
+          "ruling": "Egypt;",
+          "evidence": "state/001-lane-V1.1/crops/p0056_72_90.png"
+        },
+        {
+          "locus": "Lüring",
+          "readings": {
+            "r4": "Lüring",
+            "r5": "Luring",
+            "r6": "Luring"
+          },
+          "ruling": "Lüring",
+          "evidence": "state/001-lane-V1.1/crops/p0056_72_90.png"
+        },
+        {
+          "locus": "Aegypter",
+          "readings": {
+            "r4": "Aegypter",
+            "r5": "Aegyptier",
+            "r6": "Aegypter"
+          },
+          "ruling": "Aegypter",
+          "evidence": "state/001-lane-V1.1/crops/p0056_86_100.png"
+        },
+        {
+          "locus": "Material. / 1914.",
+          "readings": {
+            "r4": "Material. / 1914.",
+            "r5": "Material, / 1914,",
+            "r6": "Material / 1914,"
+          },
+          "ruling": "Material. / 1914.",
+          "evidence": "state/001-lane-V1.1/crops/p0056_72_90.png"
+        },
+        {
+          "locus": "footnotes 1-7",
+          "readings": {
+            "r4": "6 blocks, missing ²; numbering ¹ ² ³ ⁴ ⁵ ⁷",
+            "r5": "6 blocks, missing ²; numbering ¹ ² ³ ⁴ ⁵ ⁶",
+            "r6": "6 blocks, missing ²; numbering ¹ ² ³ ⁴ ⁵ ⁷"
+          },
+          "ruling": "7 blocks fn10-1..fn10-7: ¹Breasted (1912), pp. 290-1. / ²Budge, pp. xi, 170-1. / ³Budge, p. 4. / ⁴Budge, pp. 67-70, 73, 77. / ⁵Budge, pp. 27-28, 41, 60. / ⁶From the abstract … The Lancet-Clinic. / ⁷See H. L. Lüring …",
+          "evidence": "state/001-lane-V1.1/crops/p0056_72_90.png",
+          "note": "third-read correction: all three rounds omitted footnote ²"
+        },
+        {
+          "locus": "double spaces",
+          "readings": {
+            "r4": "8 double spaces",
+            "r5": "single",
+            "r6": "single"
+          },
+          "ruling": "single space per fixed convention",
+          "evidence": "transcription-plan.md §3.2 item 3"
+        },
+        {
+          "locus": "layout.running_head.left",
+          "readings": {
+            "r4": "10",
+            "r5": "10",
+            "r6": ""
+          },
+          "ruling": "10",
+          "evidence": "state/001-lane-V1.1/crops/p0056_header.png"
+        }
+      ]
+    },
+    {
+      "scan_page": 57,
+      "printed_page": "11",
+      "items": [
+        {
+          "locus": "vergleichen",
+          "readings": {
+            "r4": "vergleichen",
+            "r5": "vergleichen",
+            "r6": "verglichen"
+          },
+          "ruling": "vergleichen",
+          "evidence": "state/001-lane-V1.1/crops/p0057_78_100.png"
+        },
+        {
+          "locus": "Ein Ky-phirecept",
+          "readings": {
+            "r4": "phi recept",
+            "r5": "phi-Excerpt",
+            "r6": "phirecept"
+          },
+          "ruling": "Ky- / phirecept",
+          "evidence": "state/001-lane-V1.1/crops/p0057_78_100.png"
+        },
+        {
+          "locus": "footnote numbering and Ibid.",
+          "readings": {
+            "r4": "²History / ³Ibid., / ⁴Budge",
+            "r5": "¹History / ²Ibid. / ³Budge",
+            "r6": "¹History / ²Ibid. p. 102. / ³Budge"
+          },
+          "ruling": "¹History of Egypt, p. 101. / ²Ibid. p. 102. / ³Budge, p. 206.",
+          "evidence": "state/001-lane-V1.1/crops/p0057_78_100.png"
+        },
+        {
+          "locus": "languages",
+          "readings": {
+            "r4": [
+              "en",
+              "de",
+              "la"
+            ],
+            "r5": [
+              "en",
+              "de",
+              "la"
+            ],
+            "r6": [
+              "en",
+              "de"
+            ]
+          },
+          "ruling": [
+            "en",
+            "de"
+          ],
+          "evidence": "text: German footnote continuation; no Latin text"
+        },
+        {
+          "locus": "layout.running_head.left",
+          "readings": {
+            "r4": "1",
+            "r5": "1",
+            "r6": "1"
+          },
+          "ruling": "I",
+          "evidence": "state/001-lane-V1.1/crops/p0057_header.png"
+        }
+      ]
+    }
+  ],
+  "user_ratification": {
+    "at": "2026-12-29",
+    "by": "user",
+    "scope": "全部批准 B0 第三读裁定"
+  }
+}
