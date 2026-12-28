@@ -79,3 +79,7 @@
 * `rules/02-style.md`、`rules/01-repository-structure.md`、`rules/05/ci-workflows.md`、`rules/05/tools.md`
 * `specs/001-critical-en-base-text/spec.md`、`plan.md`、`ren-wu-shu-001.md`、`tasks.md`
 * `rules/adr/0121-*`、`rules/adr/0143-*`、`rules/adr/0146-*`（引用本 ADR 的修订说明）
+
+## 修订注（2026-12-29）
+
+* 用户 2026-12-29 批准轮次草稿分层：终稿按 `baseline/toc.json` 的 310 个结构文件／语言拆分（ADR-0160）；章级草稿落 `baseline/transcription/<vol>/md-draft/<lang>/<卷内章路径>`（镜像卷内相对路径）；**轮次 Markdown** 落 `baseline/transcription/<vol>/md-draft/<lang>/_rounds/<copy_id>/rNN/<scan_page>.md`；每轮仍须过对应语言 markdownlint 剖面；≥3 轮共识后由确定性工具装配为章级草稿，通过内容验收后才提升到 `en/`／`zh/`。
