@@ -1,1 +1,1 @@
-# 第二十七章 三位技术论者：泰斯尼耶、贝松与帕利西 THREE TECHNOLOGISTS: TAISNIER, BESSON, AND PALISSY
+# 第二十七章 三位技术论者：泰斯尼耶、贝松与帕利西

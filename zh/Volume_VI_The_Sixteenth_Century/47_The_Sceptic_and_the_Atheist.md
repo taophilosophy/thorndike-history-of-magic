@@ -1,1 +1,1 @@
-# 第四十七章 怀疑者与无神者：弗朗切斯科·桑切斯与卢奇利奥·瓦尼尼 THE SCEPTIC AND THE ATHEIST: FRANCESCO SANCHEZ AND LUCILIO VANINI
+# 第四十七章 怀疑者与无神者：弗朗切斯科·桑切斯与卢奇利奥·瓦尼尼

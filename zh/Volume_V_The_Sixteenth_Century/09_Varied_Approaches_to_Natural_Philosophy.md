@@ -1,1 +1,1 @@
-# 第九章 自然哲学的各种进路 VARIED APPROACHES TO NATURAL PHILOSOPHY
+# 第九章 自然哲学的各种进路

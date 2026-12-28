@@ -1,1 +1,1 @@
-# 第二十九章 实验的其他代表 OTHER EXPONENTS OF EXPERIMENTATION
+# 第二十九章 实验的其他代表

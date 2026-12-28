@@ -1,4 +1,7 @@
 //! `check summary`：核对 `zh/SUMMARY.md` 链接与目标页面 H1 一致性。
+//!
+//! ADR-0161：链接文字允许带原书印刷页码尾缀（`题 41`、`序言 ix`）；比对时接受
+//! “H1” 或 “H1 + 空格 + 页码”两形态，页码限阿拉伯数字或罗马数字。
 
 use std::collections::BTreeSet;
 use std::path::Path;
@@ -12,6 +15,21 @@ use crate::util::{read_text, rel};
 
 static LINK_RE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^\s*[-*]\s+\[(.+?)\]\(([^)]*)\)\s*$").expect("valid summary link regex"));
+
+/// 印刷页码尾缀：阿拉伯数字或罗马数字（ADR-0161）。
+static PAGE_SUFFIX_RE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^(?:[0-9]+|[ivxlcdm]+)$").expect("valid page suffix regex"));
+
+/// 目录文字与页面 H1 是否一致；允许 `<H1> <页码>` 尾缀（ADR-0161）。
+fn title_matches(title: &str, h1: &str) -> bool {
+    if title == h1 {
+        return true;
+    }
+    title
+        .strip_prefix(h1)
+        .and_then(|rest| rest.strip_prefix(' '))
+        .is_some_and(|suffix| PAGE_SUFFIX_RE.is_match(suffix))
+}
 
 /// 提取正文中第一个 H1 文本（跳过 YAML frontmatter）。
 #[must_use]
@@ -159,7 +177,7 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
         if !is_readme {
             let content = read_text(&resolved, &target)?;
             match first_h1(&content) {
-                Some(h1) if h1 == title => {}
+                Some(h1) if title_matches(&title, &h1) => {}
                 Some(h1) => outcome.err(
                     "E_SUMMARY_H1",
                     format!("第 {} 行 H1 不一致: 目录“{title}”，文件“{h1}”（{target}）", idx + 1),
@@ -427,6 +445,33 @@ mod tests {
         fs::write(root.join("README.md"), "# R\n").unwrap();
         let outcome = check(&root).unwrap();
         assert!(outcome.errors.iter().all(|f| f.code != "E_SUMMARY_HEADER"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn title_matches_accepts_page_suffix_only() {
+        assert!(title_matches("第二章 普林尼的《自然史》 41", "第二章 普林尼的《自然史》"));
+        assert!(title_matches("序言 ix", "序言"));
+        assert!(title_matches("第二章 普林尼的《自然史》", "第二章 普林尼的《自然史》"));
+        assert!(title_matches("第二章 普林尼的《自然史》 xli", "第二章 普林尼的《自然史》"));
+        assert!(!title_matches("第二章 普林尼的《自然史》 abc", "第二章 普林尼的《自然史》"));
+        assert!(!title_matches("第二章 普林尼的《自然史》 41a", "第二章 普林尼的《自然史》"));
+        assert!(!title_matches("第二章 普林尼的《自然史》41", "第二章 普林尼的《自然史》"));
+        assert!(!title_matches("第二章 普林尼的《自然史》 41 页", "第二章 普林尼的《自然史》"));
+        assert!(!title_matches("第一章 导论 INTRODUCTION", "第一章 导论"));
+    }
+
+    #[test]
+    fn check_summary_accepts_page_suffix_in_link_text() {
+        let root = temp_root("page-suffix");
+        fs::write(root.join("zh/vol/a.md"), "# 第二章 普林尼的《自然史》\n").unwrap();
+        fs::write(
+            root.join("zh/SUMMARY.md"),
+            "# Table of contents\n\n* [第二章 普林尼的《自然史》 41](vol/a.md)\n",
+        )
+        .unwrap();
+        let outcome = check(&root).unwrap();
+        assert!(outcome.is_ok(), "{:?}", outcome.errors);
         let _ = fs::remove_dir_all(&root);
     }
 }

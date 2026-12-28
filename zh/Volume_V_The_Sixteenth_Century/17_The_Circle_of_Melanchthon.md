@@ -1,1 +1,1 @@
-# 第十七章 梅兰希顿的圈子 THE CIRCLE OF MELANCHTHON
+# 第十七章 梅兰希顿的圈子

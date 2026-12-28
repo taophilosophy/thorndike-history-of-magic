@@ -1,1 +1,1 @@
-# 第三十八章 十二世纪若干译者，主要是从阿拉伯文转译占星术者 SOME TWELFTH CENTURY TRANSLATORS, CHIEFLY OF ASTROLOGY FROM THE ARABIC
+# 第三十八章 十二世纪若干译者，主要是从阿拉伯文转译占星术者

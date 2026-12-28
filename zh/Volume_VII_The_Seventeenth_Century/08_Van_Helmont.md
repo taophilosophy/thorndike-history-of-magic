@@ -1,1 +1,1 @@
-# 第八章 范·赫尔蒙特：灵性科学与秘教医学 VAN HELMONT: SPIRITUAL SCIENCE AND MYSTIC MEDICINE
+# 第八章 范·赫尔蒙特：灵性科学与秘教医学

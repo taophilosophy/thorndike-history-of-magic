@@ -1,1 +1,1 @@
-# 第十四章 梅森与伽桑狄 MERSENNE AND GASSENDI
+# 第十四章 梅森与伽桑狄

@@ -1,1 +1,1 @@
-# 第二十七章 化学课程与手册 CHEMICAL COURSES AND MANUALS
+# 第二十七章 化学课程与手册

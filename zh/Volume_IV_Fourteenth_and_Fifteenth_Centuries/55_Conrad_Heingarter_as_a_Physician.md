@@ -1,1 +1,1 @@
-# 第五十五章 康拉德·海因加特作为医者 CONRAD HEINGARTER AS A PHYSICIAN
+# 第五十五章 康拉德·海因加特作为医者

@@ -1,1 +1,1 @@
-# 第五十章 神学与占星术 THEOLOGY AND ASTROLOGY
+# 第五十章 神学与占星术

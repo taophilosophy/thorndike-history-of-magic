@@ -1,1 +1,1 @@
-# 第十章 世纪早期的占星术 ASTROLOGY OF THE EARLY CENTURY
+# 第十章 世纪早期的占星术

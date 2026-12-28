@@ -1,1 +1,1 @@
-# 第四十三章 让·热尔松：改教前的清教者 JEAN GERSON: A PRE-REFORMATION PURITAN
+# 第四十三章 让·热尔松：改教前的清教者

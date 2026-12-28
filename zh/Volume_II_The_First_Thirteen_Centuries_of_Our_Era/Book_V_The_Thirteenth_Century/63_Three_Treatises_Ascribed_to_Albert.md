@@ -1,1 +1,1 @@
-# 第六十三章 归于阿尔伯特的三种论集 THREE TREATISES ASCRIBED TO ALBERT
+# 第六十三章 归于阿尔伯特的三种论集

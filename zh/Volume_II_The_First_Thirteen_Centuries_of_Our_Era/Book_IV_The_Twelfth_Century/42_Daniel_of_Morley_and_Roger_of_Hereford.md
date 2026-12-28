@@ -1,1 +1,1 @@
-# 第四十二章 莫利的丹尼尔与赫里福德的罗吉尔 DANIEL OF MORLEY AND ROGER OF HEREFORD
+# 第四十二章 莫利的丹尼尔与赫里福德的罗吉尔

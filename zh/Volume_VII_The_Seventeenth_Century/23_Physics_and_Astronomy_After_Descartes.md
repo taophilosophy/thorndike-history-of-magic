@@ -1,1 +1,1 @@
-# 第二十三章 笛卡尔以后的物理学与天文学 PHYSICS AND ASTRONOMY AFTER DESCARTES
+# 第二十三章 笛卡尔以后的物理学与天文学

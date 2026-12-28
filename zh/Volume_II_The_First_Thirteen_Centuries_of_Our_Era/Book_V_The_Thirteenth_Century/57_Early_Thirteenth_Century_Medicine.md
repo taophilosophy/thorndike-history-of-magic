@@ -1,1 +1,1 @@
-# 第五十七章 十三世纪早期医学：英格兰的吉尔伯特与英格兰的威廉 EARLY THIRTEENTH CENTURY MEDICINE: GILBERT OF ENGLAND AND WILLIAM OF ENGLAND
+# 第五十七章 十三世纪早期医学：英格兰的吉尔伯特与英格兰的威廉

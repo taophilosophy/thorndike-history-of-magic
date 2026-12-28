@@ -1,1 +1,1 @@
-# 第三十五章 占星术的敌手 ADVERSARIES OF ASTROLOGY
+# 第三十五章 占星术的敌手

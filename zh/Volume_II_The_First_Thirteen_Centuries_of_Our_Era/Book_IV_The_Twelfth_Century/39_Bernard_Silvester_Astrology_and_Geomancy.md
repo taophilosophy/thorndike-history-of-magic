@@ -1,1 +1,1 @@
-# 第三十九章 贝尔纳·西尔维斯忒；占星术与地占术 BERNARD SILVESTER; ASTROLOGY AND GEOMANCY
+# 第三十九章 贝尔纳·西尔维斯忒；占星术与地占术

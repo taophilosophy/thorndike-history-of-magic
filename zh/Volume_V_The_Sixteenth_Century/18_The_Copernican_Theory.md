@@ -1,1 +1,1 @@
-# 第十八章 哥白尼理论 THE COPERNICAN THEORY
+# 第十八章 哥白尼理论

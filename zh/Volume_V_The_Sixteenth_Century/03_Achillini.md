@@ -1,1 +1,1 @@
-# 第三章 阿基利尼：亚里士多德派与解剖学者 ACHILLINI: ARISTOTELIAN AND ANATOMIST
+# 第三章 阿基利尼：亚里士多德派与解剖学者

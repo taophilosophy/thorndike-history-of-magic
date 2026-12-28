@@ -1,1 +1,1 @@
-# 第三十四章 天主教反动：禁书目录、究问与教宗诏书 THE CATHOLIC REACTION: INDEX, INQUISITION AND PAPAL BULLS
+# 第三十四章 天主教反动：禁书目录、究问与教宗诏书

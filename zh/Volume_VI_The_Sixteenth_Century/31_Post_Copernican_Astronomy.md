@@ -1,1 +1,1 @@
-# 第三十一章 哥白尼以后的天文学 POST-COPERNICAN ASTRONOMY
+# 第三十一章 哥白尼以后的天文学

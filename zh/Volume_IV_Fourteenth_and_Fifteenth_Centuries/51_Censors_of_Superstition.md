@@ -1,1 +1,1 @@
-# 第五十一章 迷信的审查者 CENSORS OF SUPERSTITION
+# 第五十一章 迷信的审查者

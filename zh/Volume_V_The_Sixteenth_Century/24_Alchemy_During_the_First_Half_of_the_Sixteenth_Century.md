@@ -1,1 +1,1 @@
-# 第二十四章 十六世纪前半期的炼金术 ALCHEMY DURING THE FIRST HALF OF THE SIXTEENTH CENTURY
+# 第二十四章 十六世纪前半期的炼金术

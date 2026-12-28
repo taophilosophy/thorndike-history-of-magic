@@ -1,1 +1,1 @@
-# 第五十六章 博韦的樊尚 VINCENT OF BEAUVAIS
+# 第五十六章 博韦的樊尚

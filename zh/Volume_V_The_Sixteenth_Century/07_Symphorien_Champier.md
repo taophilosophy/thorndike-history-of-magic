@@ -1,1 +1,1 @@
-# 第七章 辛福里恩·尚皮耶 SYMPHORIEN CHAMPIER
+# 第七章 辛福里恩·尚皮耶

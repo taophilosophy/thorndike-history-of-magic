@@ -80,6 +80,8 @@ pub enum Fb2What {
 struct ChapterSpec {
     chapter: u32,
     file: String,
+    /// 卷内子目录（ADR-0161：如 `Book_I_The_Roman_Empire`）；空串表示卷根。
+    dir: String,
 }
 
 #[derive(Debug, Clone)]
@@ -191,10 +193,11 @@ fn load_registry(path: &Path, root: &Path) -> Result<Registry, AppError> {
             let _ = required_str(c, "title_en", "chapters[]")?;
             let file = required_str(c, "file", "chapters[]")?;
             safe_bare_filename(&file, "chapters[].file")?;
-            chapters.push(ChapterSpec {
-                chapter: c.get("chapter").and_then(Value::as_u64).unwrap_or(0) as u32,
-                file,
-            });
+            let dir = c.get("dir").and_then(Value::as_str).unwrap_or("").to_string();
+            if !dir.is_empty() {
+                safe_registry_path(&dir, "chapters[].dir")?;
+            }
+            chapters.push(ChapterSpec { chapter: c.get("chapter").and_then(Value::as_u64).unwrap_or(0) as u32, file, dir });
         }
         let source = required_str(b, "source", &format!("books[book={book}]"))?;
         let foreword_file = required_str(b, "foreword_file", &format!("books[book={book}]"))?;
@@ -711,6 +714,31 @@ fn join_parts(parts: &[String]) -> String {
     out
 }
 
+/// 章文件在卷内的相对路径（含子目录；ADR-0161）。
+fn chapter_rel_path(spec: &ChapterSpec) -> String {
+    if spec.dir.is_empty() {
+        spec.file.clone()
+    } else {
+        format!("{}/{}", spec.dir, spec.file)
+    }
+}
+
+/// 章文件相对仓库根的完整路径。
+fn chapter_path(volume_dir: &str, spec: &ChapterSpec) -> String {
+    format!("{volume_dir}/{}", chapter_rel_path(spec))
+}
+
+impl BookSpec {
+    /// 前言文件在卷内的相对路径（与首章同目录；无章时置卷根）。
+    fn foreword_path(&self) -> String {
+        // 前言随本编所在目录：取首个带子目录的章；卷级章（dir 为空）不参与。
+        match self.chapters.iter().find(|c| !c.dir.is_empty()) {
+            Some(first) => format!("{}/{}", first.dir, self.foreword_file),
+            None => self.foreword_file.clone(),
+        }
+    }
+}
+
 fn render_book(spec: &BookSpec, text: &str, volume_dir: &str) -> Result<BookRendered, String> {
     let doc = Document::parse(text).map_err(|e| format!("FB2 解析失败: {e}"))?;
     let root = doc.root_element();
@@ -766,7 +794,7 @@ fn render_book(spec: &BookSpec, text: &str, volume_dir: &str) -> Result<BookRend
         append_notes(&mut parts, &mut blocks, &ctx.refs, &notes, &mut errors);
         let content = join_parts(&parts) + "\n";
         rendered_files.push(RenderedFile {
-            path: format!("{volume_dir}/{}", spec_ch.file),
+            path: chapter_path(volume_dir, spec_ch),
             heading: ch.title.clone(),
             chapter: spec_ch.chapter,
             content,
@@ -801,7 +829,7 @@ fn render_book(spec: &BookSpec, text: &str, volume_dir: &str) -> Result<BookRend
     append_notes(&mut parts, &mut blocks, &ctx.refs, &notes, &mut errors);
     let fw_content = join_parts(&parts) + "\n";
     rendered_files.push(RenderedFile {
-        path: format!("{volume_dir}/{}", spec.foreword_file),
+        path: format!("{}/{}", volume_dir, spec.foreword_path()),
         heading: fw_title.unwrap_or_else(|| spec.foreword_label.clone()),
         chapter: 0,
         content: fw_content,
@@ -815,9 +843,9 @@ fn render_book(spec: &BookSpec, text: &str, volume_dir: &str) -> Result<BookRend
     let mut order = Vec::new();
     for n in &found.order {
         if *n == 0 {
-            order.push(format!("{volume_dir}/{}", spec.foreword_file));
+            order.push(format!("{}/{}", volume_dir, spec.foreword_path()));
         } else if let Some(c) = spec.chapters.iter().find(|c| c.chapter == *n) {
-            order.push(format!("{volume_dir}/{}", c.file));
+            order.push(format!("{}/{}", volume_dir, chapter_rel_path(c)));
         }
     }
     Ok(BookRendered {
@@ -1004,26 +1032,6 @@ fn render_front_matter(reg: &Registry) -> String {
     out
 }
 
-fn render_summary(reg: &Registry, books: &[BookRendered]) -> String {
-    let mut out = String::new();
-    out.push_str("# Table of contents\n\n");
-    out.push_str(&format!(
-        "* [第一卷 公元最初十三个世纪（上） Volume I: During the First Thirteen Centuries of Our Era]({}/{})\n",
-        reg.volume_dir, reg.front_matter_file
-    ));
-    for (spec, rendered) in reg.books.iter().zip(books) {
-        out.push_str(&format!("\n## {}\n\n", spec.book_title));
-        for path in &rendered.order {
-            let Some(file) = rendered.files.iter().find(|f| &f.path == path) else {
-                continue;
-            };
-            let link = path.strip_prefix(&format!("{}/", reg.output_dir)).unwrap_or(path);
-            out.push_str(&format!("* [{}]({link})\n", file.heading));
-        }
-    }
-    out
-}
-
 fn build_manifest(books: &[BookRendered]) -> String {
     let mut records = Vec::new();
     for rendered in books {
@@ -1104,12 +1112,8 @@ fn render_all(reg: &Registry, root: &Path) -> Result<(Vec<(String, String)>, Str
     if files.insert(front_path.clone(), render_front_matter(reg)).is_some() {
         return Err(AppError::Data(format!("生成文件路径重复：{front_path}")));
     }
-    if files
-        .insert(reg.summary_file.clone(), render_summary(reg, &rendered_books))
-        .is_some()
-    {
-        return Err(AppError::Data(format!("生成文件路径重复：{}", reg.summary_file)));
-    }
+    // `ru/SUMMARY.md` 自 ADR-0161 起由 `baseline/toc.json` 生成（script/build_summaries.py，
+    // 1:1 复刻原书目录，含编／节标题／提要／页码尾缀）；本工具不再写 SUMMARY，避免覆盖。
     let manifest = build_manifest(&rendered_books);
     Ok((files.into_iter().collect(), manifest))
 }
@@ -1310,6 +1314,7 @@ mod tests {
             chapters: vec![ChapterSpec {
                 chapter: 1,
                 file: "01_Introduction.md".to_string(),
+                dir: String::new(),
             }],
         };
         let rendered = render_book(&spec, &text, "ru/Vol").unwrap();
@@ -1502,6 +1507,7 @@ mod tests {
                 chapters: vec![ChapterSpec {
                     chapter: 1,
                     file: "01_Intro.md".to_string(),
+                    dir: String::new(),
                 }],
             }],
         };
@@ -1509,7 +1515,8 @@ mod tests {
         assert!(front.contains("First Thirteen Centuries"));
         assert!(front.contains("Книга 1"));
         assert!(front.contains("1.fb2"));
-        let rendered = BookRendered {
+        // ADR-0161：SUMMARY 不再由 fb2 render 生成（改由 toc.json 脚本生成 1:1 目录）。
+        let rendered_books = [BookRendered {
             book: 1,
             order: vec!["ru/Volume_I_Test/01_Intro.md".to_string()],
             files: vec![RenderedFile {
@@ -1519,11 +1526,8 @@ mod tests {
                 content: "# 1. ВВЕДЕНИЕ\n".to_string(),
                 blocks: Vec::new(),
             }],
-        };
-        let summary = render_summary(&reg, &[rendered]);
-        assert!(summary.contains("Table of contents"));
-        assert!(summary.contains("00_Front_Matter.md"));
-        assert!(summary.contains("1. ВВЕДЕНИЕ"));
-        assert!(summary.contains("(Volume_I_Test/01_Intro.md)"));
+        }];
+        let manifest = build_manifest(&rendered_books);
+        assert!(manifest.contains("ru-b1-c01-p0001"));
     }
 }

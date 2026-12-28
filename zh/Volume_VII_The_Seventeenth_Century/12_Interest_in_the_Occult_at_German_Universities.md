@@ -1,1 +1,1 @@
-# 第十二章 日耳曼诸大学对秘术的兴趣 INTEREST IN THE OCCULT AT GERMAN UNIVERSITIES.
+# 第十二章 日耳曼诸大学对秘术的兴趣

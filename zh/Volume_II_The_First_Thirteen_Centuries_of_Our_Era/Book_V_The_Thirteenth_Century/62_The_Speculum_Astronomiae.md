@@ -1,1 +1,1 @@
-# 第六十二章 《占星术之镜》 THE SPECULUM ASTRONOMIAE
+# 第六十二章 《占星术之镜》

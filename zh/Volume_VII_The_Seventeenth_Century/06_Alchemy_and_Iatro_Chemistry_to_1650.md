@@ -1,1 +1,1 @@
-# 第六章 至1650年的炼金术与医化学 ALCHEMY AND IATRO-CHEMISTRY TO 1650
+# 第六章 至1650年的炼金术与医化学

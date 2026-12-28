@@ -1,1 +1,1 @@
-# 第三十八章 十六世纪的自然论者 THE SIXTEENTH CENTURY NATURALISTS
+# 第三十八章 十六世纪的自然论者

@@ -1,1 +1,1 @@
-# 第三十章 学园与科学社团 ACADEMIES AND SCIENTIFIC SOCIETIES
+# 第三十章 学园与科学社团

@@ -1,1 +1,1 @@
-# 第三十五章 早期经院学：彼得·阿伯拉尔与圣维克多的休格 THE EARLY SCHOLASTICS: PETER ABELARD AND HUGH OF ST. VICTOR
+# 第三十五章 早期经院学：彼得·阿伯拉尔与圣维克多的休格
