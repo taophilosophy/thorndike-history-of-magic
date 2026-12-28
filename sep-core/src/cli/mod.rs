@@ -203,6 +203,11 @@ pub enum Command {
         #[command(subcommand)]
         command: TaskCommand,
     },
+    /// LLM 初译 JSONL 账本（承 SEP-CN ADR-0140）
+    Ledger {
+        #[command(subcommand)]
+        command: crate::ledger::LedgerCommand,
+    },
     /// 双机同步护栏（T068）
     Sync {
         #[command(subcommand)]
@@ -407,6 +412,7 @@ pub(crate) fn dispatch(command: Command, root: &Path) -> Envelope {
         Command::Termbase { .. } | Command::Merkle { .. } | Command::Registry { .. } => term::dispatch(command, root),
         Command::Catalog { .. } | Command::Specs { .. } | Command::Convert { .. } => catalog::dispatch(command, root),
         Command::Journal { .. } => journal::dispatch(command, root),
+        Command::Ledger { command } => crate::ledger::run(root, command.clone()),
         Command::Clean { .. }
         | Command::Selftest
         | Command::Assemble { .. }

@@ -29,6 +29,7 @@ mod http;
 mod journal;
 mod journal_migrate;
 mod journal_view;
+mod ledger;
 mod mech_audit;
 pub mod merkle;
 mod parser;
