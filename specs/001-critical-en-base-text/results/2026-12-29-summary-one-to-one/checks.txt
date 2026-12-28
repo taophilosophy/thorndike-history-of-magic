@@ -1,15 +1,18 @@
-# SUMMARY 1:1 校验输出
+# SUMMARY 1:1 校验输出（终版）
 
-baseline/toc.json	bytes=340203	sha256=8c6e150a901247842d5b703370569d2d6fd7c764276932716bbf71c03d7313ed
+baseline/toc.json	bytes=371320	sha256=825e790646ae1e87d989498fa7e39952c08f6d2f246eb7cfcde12c58590f5bb7
 en/SUMMARY.md	bytes=116244	sha256=fb299ff856ac864d1831f12b073faf996f3089c7ea59da527a4d27dbb2a58c9d
 zh/SUMMARY.md	bytes=116589	sha256=75d8b166cda83ad0246147244cc0d5cdeebed840819e07b813acdfc00ba4e0c4
 ru/SUMMARY.md	bytes=4753	sha256=a8592f2f04271faee613d0c90bab1b208b18a1f8deb5a5acd1d38ec6f05f34a1
 baseline/ru-sources.json	bytes=6302	sha256=e718057a0b4aea7f9e7e2812851e8a18dbcea2f7a6e4771ea00aaef262b9705b
 baseline/ru-paragraphs.jsonl	bytes=598558	sha256=9e59903ebf4d20203473bea4f766eee88083c797191b83a55e1acb5109509ab9
 
-en: lines=503 links=319 groups=19 notes=150
-zh: lines=503 links=319 groups=19 notes=150
-ru: lines=45 links=27 groups=4 notes=12
-
-zh_title: 242
-zh_synopsis: 114
+门禁（2026-12-29）：
+thorndike check summary: links=319 checked=319 errors=0
+thorndike check all: ok exit 0
+thorndike fb2 render --check: ok
+cargo test -p thorndike-core: 303 passed（lib）+9（CLI）+2（TEI）
+cargo clippy -D warnings -D unsafe_code: ok
+cargo fmt --check: ok
+markdownlint en/zh 目录级剖面 各319 文件：0 issues
+sep termbase render terms/persons --check: ok
