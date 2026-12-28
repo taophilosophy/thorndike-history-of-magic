@@ -36,6 +36,34 @@ const BAND_FRACTION: f64 = 0.08;
 /// 底带最小行数。
 const BAND_MIN_ROWS: usize = 200;
 
+/// 水印 “Google” 字标区：字标为黑色油墨，观测值域 9..255。
+///
+/// 与 “Digitized by … / Original from …” 文本（灰阶 151）不同，字标是**黑色油墨**：
+/// 若沿用 `v<151 → 底黑` 的判据会把字标误判为“黑底页内容”而保留为纯黑。
+/// 全量扫描（11 本烘焙类、9,460 页）实测两套字标尺度：
+/// * 标准：356×121 px，水平起点 ≈ 0.2853×页宽，距底 42..162；墨色最小 49；
+/// * 放大：约 446×152 px（≈1.25×），起点 ≈ 0.283×页宽，距底 51..202；墨色最小 9（108 页）。
+///
+/// 统一按「字标区」判：水平 0.25–0.45×页宽、距底 ≤ 220 px，区内阈值 9（取两者较小墨色）。
+const WM_LOGO_ZONE_X0_RATIO: f64 = 0.25;
+/// 字标区右界比例（×页宽）。
+const WM_LOGO_ZONE_X1_RATIO: f64 = 0.45;
+/// 字标区上界（距图底 px）。
+const WM_LOGO_ZONE_Y_MAX_FROM_BOTTOM: usize = 220;
+/// 字标墨色最小值：区内观测值 ≥ 此值判为“白底上的字标”，低于此值判为黑底。
+const WM_LOGO_INK: u8 = 9;
+
+/// 该像素是否落在 “Google” 字标区内（底带行号 `row`、列 `x`）。
+fn in_logo_box(width: usize, band_h: usize, row: usize, x: usize) -> bool {
+    let lo = (width as f64 * WM_LOGO_ZONE_X0_RATIO) as usize;
+    let hi = ((width as f64) * WM_LOGO_ZONE_X1_RATIO).ceil() as usize;
+    if x < lo || x >= hi {
+        return false;
+    }
+    let yfb = band_h - 1 - row;
+    yfb <= WM_LOGO_ZONE_Y_MAX_FROM_BOTTOM
+}
+
 /// `wm` 子命令。
 #[derive(Debug, clap::Subcommand)]
 pub enum WmWhat {
@@ -531,6 +559,8 @@ struct InvertStats {
     high: usize,
     /// 恰等于油墨的奇异点。
     singular: usize,
+    /// 落在“Google” 字标框内的像素数（走字标墨色 49 判据）。
+    logo_pixels: usize,
     /// 奇异点由邻域投票解决的数量。
     vote_resolved: usize,
     /// 奇异点无法判定（邻域全为奇异点或越界）的数量。
@@ -668,6 +698,18 @@ fn invert_baked_band(samples: &mut [u8], width: usize, band_top: usize, band_h: 
                 continue;
             }
             stats.nonbinary += 1;
+            if in_logo_box(width, band_h, row, x) {
+                // “Google” 字标：黑色油墨（观测值 49..255）。≥49 → 白底；<49 → 黑底。
+                stats.logo_pixels += 1;
+                if v >= WM_LOGO_INK {
+                    decided[row * width + x] = Some(255);
+                    stats.high += 1;
+                } else {
+                    decided[row * width + x] = Some(0);
+                    stats.low += 1;
+                }
+                continue;
+            }
             if v < WM_INK_MODE {
                 decided[row * width + x] = Some(0);
                 stats.low += 1;
@@ -850,6 +892,7 @@ fn clean_baked(pdf: &Path, out: &Path, stats: &Path, root: &Path) -> Result<Outc
             "nonbinary_after": invert.residual_nonbinary,
             "low": invert.low, "high": invert.high,
             "singular": invert.singular,
+            "logo_pixels": invert.logo_pixels,
             "vote_resolved": invert.vote_resolved,
             "vote_failed": invert.vote_failed,
         }));
@@ -1355,6 +1398,8 @@ fn verify_cmd(pdf: &Path, cleaned: &Path, out: &Path, root: &Path) -> Result<Out
     let mut baked_pages_checked = 0usize;
     let mut outside_diff_total = 0usize;
     let mut band_nonbinary_after = 0usize;
+    let mut logo_dark_after_total = 0usize;
+    let mut logo_dark_source_total = 0usize;
     for page_id in target_pages.values() {
         let Ok(Some(src_main)) = main_image_of(&source, *page_id) else {
             continue;
@@ -1393,16 +1438,30 @@ fn verify_cmd(pdf: &Path, cleaned: &Path, out: &Path, root: &Path) -> Result<Out
             }
         }
         outside_diff_total += diff;
+        let band_h_here = h - band_top;
         let mut nonbinary = 0usize;
+        let mut logo_dark_after = 0usize;
+        let mut logo_dark_source = 0usize;
         for row in band_top..h {
             for x in 0..w {
                 let v = dst_px[row * w + x];
                 if v != 0 && v != 255 {
                     nonbinary += 1;
                 }
+                // 字标框内：清洗后不应残留深色（<151），除非源本就在此有黑内容（<49）。
+                if in_logo_box(w, band_h_here, row - band_top, x) {
+                    if v < WM_INK_MODE {
+                        logo_dark_after += 1;
+                    }
+                    if src_px[row * w + x] < WM_LOGO_INK {
+                        logo_dark_source += 1;
+                    }
+                }
             }
         }
         band_nonbinary_after += nonbinary;
+        logo_dark_after_total += logo_dark_after;
+        logo_dark_source_total += logo_dark_source;
         baked_pages_checked += 1;
     }
     if outside_diff_total > 0 {
@@ -1412,6 +1471,11 @@ fn verify_cmd(pdf: &Path, cleaned: &Path, out: &Path, root: &Path) -> Result<Out
     }
     if band_nonbinary_after > 0 {
         problems.push(format!("清洗后底带仍有 {band_nonbinary_after} 个非二值像素"));
+    }
+    if logo_dark_after_total > logo_dark_source_total {
+        problems.push(format!(
+            "字标框内仍有深色残留：清洗后 {logo_dark_after_total} 处 <151，源仅 {logo_dark_source_total} 处 <49（疑深色字标未清）"
+        ));
     }
 
     // 残留水印图像对象总数（全文件扫描，不只看页面资源）：
@@ -1831,6 +1895,53 @@ mod tests {
         let after_255 = px.iter().filter(|v| **v == 255).count();
         assert!(after_zero >= before_zero);
         assert!(after_255 >= before_255);
+    }
+
+    #[test]
+    fn logo_dark_ink_pixels_in_logo_zone_become_white() {
+        // 模拟字标：黑色油墨（标准墨色 49 与放大变体 9）在字标区内 → 应判白底 → 255；
+        // 区内原 0（页内容）保留 0。
+        let (w, h) = (4000usize, 600usize);
+        let mut px = vec![255u8; w * h];
+        let top = h - band_rows(h);
+        let band_h = band_rows(h);
+        let lo = (w as f64 * WM_LOGO_ZONE_X0_RATIO) as usize;
+        let hi = (w as f64 * WM_LOGO_ZONE_X1_RATIO).ceil() as usize;
+        let mut dark_seeded = 0usize;
+        let mut black_seeded = 0usize;
+        for row in 0..band_h {
+            let yfb = band_h - 1 - row;
+            if yfb > WM_LOGO_ZONE_Y_MAX_FROM_BOTTOM {
+                continue;
+            }
+            for x in lo..hi {
+                match x % 5 {
+                    0 => {
+                        px[(top + row) * w + x] = 70; // 字标深色（over white）
+                        dark_seeded += 1;
+                    }
+                    1 => {
+                        px[(top + row) * w + x] = 49; // 标准变体墨色
+                        dark_seeded += 1;
+                    }
+                    2 => {
+                        px[(top + row) * w + x] = 9; // 放大变体墨色
+                        dark_seeded += 1;
+                    }
+                    3 => {
+                        px[(top + row) * w + x] = 0; // 页内容纯黑
+                        black_seeded += 1;
+                    }
+                    _ => {}
+                }
+            }
+        }
+        assert!(dark_seeded > 0 && black_seeded > 0);
+        let stats = invert_baked_band(&mut px, w, top, band_h);
+        assert!(stats.logo_pixels > 0, "应识别字标区内非二值像素");
+        let dark_left = px.iter().filter(|v| **v < 151).count();
+        assert_eq!(dark_left, black_seeded, "字标深色应全转白、仅保留原纯黑");
+        assert_eq!(stats.residual_nonbinary, 0);
     }
 
     #[test]

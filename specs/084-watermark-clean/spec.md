@@ -56,7 +56,7 @@
 | ---- | ---- | ---- |
 | FR-01 | 应提供纯 Rust 清洗入口 `thorndike wm`，子命令至少含 `census`（普查／补扫）、`clean`（清洗）、`verify`（复算）、`extract`（水印模板抽取）；crate 级 `#![forbid(unsafe_code)]`。 | `cargo clippy --all-targets --locked -- -D warnings -D unsafe_code` 零告警；`thorndike --help` 列出子命令。 |
 | FR-02 | `wm clean --kind object` 应只删内容流中定位到的水印 `Do` 算子与资源字典项，并全量重写（`prune_objects`，不保留增量链）；页框、图形状态配对、书签、元数据不动。 | 对两本 bedrosian 复算：`/Wm` 资源键 0 页、`/Wm Do` 0 页、页数／页框／书签一致。 |
-| FR-03 | `wm clean --kind baked` 应逐页读取主图样本（须反演 `/DecodeParms /Predictor 10–15`），按合成方程 `v = b*(1-α) + 151*α`（`b∈{0,255}`）逐像素反解底带：`v<151→b=0`、`v>151→b=255`、`v=151→邻域投票多数决；写回时重编码预测器并清空 `/DecodeParms`，保持 `Width`／`Height`／`ColorSpace`／`BitsPerComponent` 不变。**不修改任何原有 0／255 像素，不修改底带外像素**。 | ≥3 真实页试金石（含 1 灰阶照片页、1 深色封面页、1 反白水印页）：原 0／255 像素改动数＝0，水印框外改动＝0，清洗后非二值残留＝0。 |
+| FR-03 | `wm clean --kind baked` 应逐页读取主图样本（须反演 `/DecodeParms /Predictor 10–15`），按合成方程 `v = b*(1-α) + 151*α`（`b∈{0,255}`）逐像素反解底带：`v<151→b=0`、`v>151→b=255`、`v=151→邻域投票多数决；**“Google” 字标为黑色油墨（观测值 49..255），字标框内改用阈值 49：`v≥49→255`、`v<49→0`**（框：宽 356 px、高 121 px、x₀=0.2853×页宽、距底 42..162，容差 4 px）。写回时重编码预测器并清空 `/DecodeParms`，保持 `Width`／`Height`／`ColorSpace`／`BitsPerComponent` 不变。**不修改任何原有 0／255 像素，不修改底带外像素**。 | ≥3 真实页试金石（含 1 灰阶照片页、1 深色封面页、1 反白水印页）：原 0／255 像素改动数＝0，水印框外改动＝0，清洗后非二值残留＝0，**字标框内无深色残留（<151 像素不多于源中 <49）**。 |
 | FR-04 | 无法无损分离的页（水印压在不透明灰阶照片／图案上）应标 `non_cleanable` 并跳过，不硬清、不近似，台账逐页登记。 | 台账 `non_cleanable` 页与目视核对一致；报告单列。 |
 | FR-05 | `wm census --kind mrc` 应对 34 本 MRC 全量解码 `/SMask` 与前景层（不再抽样），任一层检出即标阳性。 | 34 本 × 全部页 `sm_done=true`、`fg_sampled=true`；`bg_dec_mode` 逐页登记。 |
 | FR-06 | 应输出旁车清单：源路径与 SHA-256、清洗输出 SHA-256、逐页改动统计、载体类别、`non_cleanable` 页清单、工具版本与 `rustc -V`。 | 清单文件逐本存在，哈希可独立复算一致。 |
