@@ -288,3 +288,11 @@
 * **12-27／28 汇总（指向各规格证据）**：085 工具链铁律完成（2026-12-27，ADR-0156，main `1bb4ace`）；086 witness 登记册对齐收口（2026-12-27 `witness check` 0 error／22 `W_WIT_ARCHIVED` 告警；2026-12-28 续 `--archive` 48/48、0 error／0 warning）；084-W 终验收口（2026-12-28，`specs/084-watermark-clean/results/2026-12-28-overlap-fix-acceptance.md`）；源件单层化（2026-12-28，ADR-0158：`_sources/clean/` 58 本；`originals.tar`／`derived-pdfs.tar` 归档；`check sources` 58/58、`witness check --archive --originals` 0 error／0 warning）；目录结构重排阶段一（2026-12-28，`baseline/toc.json` 草案与 `results/2026-12-28-toc-ocr/report.md`，46 页／227 章／114 提要，待用户审定 5 项，工作树未提交）；087 账本移植与只读预演（2026-12-28，`0bf23bb`／`111f92a`，T-1–T-5 done、T-6 待 CI）。
 * **发现**：自 `0bf23bb` 起远端 CI 质量作业在 `Coverage thorndike-core (lines >= 90%)` 步骤失败（格式、clippy、构建、测试、doc、deny 等前序步骤均通过），`111f92a`／`ca699e5`／`d7dac2b` 同；待修复后复跑。
 * **边界**：只改登记与文档；未改 `en/`、`zh/`、`ru/`、`rules/`、Rust 工具与 `baseline/toc.json`；未提交。
+
+## 2026-12-28（K3 收口：`witness check` 并入 F4 边界核验）
+
+* **用户授权**：2026-12-28 在待裁四问中选“只做 K3 余项”。
+* **并入**：F4 定义增列 `witness check` 命令与判据（`ren-wu-shu-001.md` F4 条、`tasks.md` F4 行）；契约 `contracts/textlayer-witness.md` §10 与变更记录同步。
+* **实测**：`./target/release/thorndike.exe --json witness check baseline/witnesses/textlayer/registry.json --archive _sources/archive/derived-pdfs.tar --originals _sources/archive/originals.tar` 退出 0、0 error、0 warning（`copies=48`、`archive_verified=48`、`originals_verified=48`、`pages_files=45`、`pages=39444`）；`git ls-files '_sources/**'` 0 行；`thorndike --json check repo` 退出 0。证据 `results/2026-12-28-k3-f4-witness-gate.md`。
+* **状态**：K3 完成；节点 72、已完成 **23**（K1、K3 计入）；同步 `tasks.md`、`ren-wu-shu-001.md`、`spec.md`、`plan.md`、`specs/README.md`、`AGENTS.md`。
+* **边界**：未改 `en/`、`zh/`、`ru/`、`rules/`、`baseline/toc.json`；F4 整体执行随 F 组。

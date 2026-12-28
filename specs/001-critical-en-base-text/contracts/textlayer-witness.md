@@ -220,7 +220,7 @@
 
 * `rules/00-book-project.md` §2.1（文本层禁作底稿）、§2.2（第二见证）；ADR-0150 条 4.1（A 轨命令）、条 6（归一化）、条 7（体积）、条 8.3（门禁）、条 9（回退）。
 * 产物与登记：`baseline/witnesses/textlayer/`（`pages.jsonl`＋`registry.json`，K2／K3 落位）；剥离副本原在 `_sources/critical/textfree/`，**2026-12-28 起明文已删**，归档于 `_sources/archive/derived-pdfs.tar`（tar 成员 `critical/textfree/<名>`，本地 gitignore；`--archive` 校验）；原始正本归档于 `_sources/archive/originals.tar`（成员为文件名；`--originals` 校验）；活动渲染正本在 `_sources/clean/`（58 本，ADR-0158）。
-* 复现门禁：`cargo fmt --check`；`cargo clippy -p thorndike-core --all-targets --locked -- -D warnings -D unsafe_code`；`cargo test -p thorndike-core --locked`；`cargo deny check`。
+* 复现门禁：`cargo fmt --check`；`cargo clippy -p thorndike-core --all-targets --locked -- -D warnings -D unsafe_code`；`cargo test -p thorndike-core --locked`；`cargo deny check`；F4 边界核验（`witness check baseline/witnesses/textlayer/registry.json --archive _sources/archive/derived-pdfs.tar --originals _sources/archive/originals.tar`，2026-12-28 K3 并入，判据 0 error／0 warning）。
 
 ## 变更记录
 
@@ -228,3 +228,4 @@
 * 2026-12-24（二次）：`check --textfree` 扩为**五类谓词**——新增 4 个错误码（`E_WIT_TEXTFREE_ANNOT`／`_EMBED`／`_ACTUALTEXT`／`_BOX`）与 1 个告警（`W_WIT_TEXTFREE_SCAN`）、`--original` 参数（须与 `--textfree` 同用）；条 5、6、7、12、35、36（②→并入例外、新增⑬）、38、46 相应改写。条数仍 47（不新增条，避免连带改号；新增内容并入条 35）。原条 35 的「只判抽得出非空文字」不再是完整口径。
 * 2026-12-28（归档校验）：新增 `check --archive <tar>`（F4 收口，ADR-0155）：明文已归档时从 tar 流式校验 `textfree.sha256` 与成员存在性；补齐 `W_WIT_ARCHIVED` 告警条目；条 5、6、7、12、18、34、35、36、10 相应改写。条数仍 47。
 * 2026-12-28（正本归档校验，ADR-0158）：新增 `check --originals <tar>`：正本归档后从平铺 tar 校验 `source.sha256`；`data` 增 `originals_verified`／`originals_archive`；条 5、6、7、12、34、36、10 相应改写。条数仍 47。
+* 2026-12-28（K3 收口）：`witness check` 并入 F4 边界核验（`ren-wu-shu-001.md` F4 条、`tasks.md` F4 行）；§10 复现门禁补本命令；证据 `results/2026-12-28-k3-f4-witness-gate.md`。条数仍 47。
