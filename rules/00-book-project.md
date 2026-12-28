@@ -95,11 +95,18 @@ zh/ 与 en/ 逐字镜像；下为卷 I 示例：
 
 3.5 登记册（ADR-0127，承 ADR-0106）：术语与人名的**唯一机器事实源**为 `baseline/termbase/terms.tbx` 与 `baseline/termbase/persons.tbx`（TBX-Core；本书已复用 SEP-CN `9c61660f9` 快照，保留 `sep-cn/term`／`sep-cn/person` 剖面，ADR-0135）；`zh/shu-yu-biao.md` 与 `zh/ren-ming-biao.md` 是 `sep termbase render` 生成的装配产物，**禁手改**；`sep termbase check --kind terms|persons --idempotent`、`sep termbase render --kind terms|persons --check`、`sep termbase check-md --kind terms|persons` 验 TBX 与装配产物一致性。TBX 剖面以 `baseline/termbase/tbx-profile.md`、`tbx-person-profile.md`（SEP-CN 原样）为准。新增术语／人名须先入 TBX，再重渲染。后续 I 组（SEP-CN 073-I）增量待后续按快照同步。
 
-3.6 页面 H1：
+3.6 页面 H1（ADR-0161）：
 
-* `zh/` 章文件：`# 第N章 中文题 English Title`；前置页：`# 第N卷 中文卷名 English Volume Title`。
+* `zh/` 章文件：`# 第N章 中文题`；前置页：`# 第N卷 中文卷名`；附录：`# NN. 中文题`；索引：`# 总索引`／`# 书目索引`／`# 手稿索引`。中文题取自 `baseline/toc.json` 的 `zh_title`，**不附带 English Title**（ADR-0161 决策 3）。
 * `en/` 章文件：`# English Title`；前置页：`# English Volume Title`。
-* `zh/SUMMARY.md` 的链接文字必须与对应 `zh/` 文件 H1 完全一致。
+* `zh/SUMMARY.md` 的链接文字须与对应 `zh/` 文件 H1 完全一致，**允许一个原书印刷页码尾缀**（H1“第二章 …” ↔ 目录“第二章 … 41”；页码限阿拉伯数字或罗马数字；ADR-0161 决策 2）。
+
+3.7 SUMMARY 行形态与 1:1 目录（ADR-0161）：
+
+* `en/SUMMARY.md`、`zh/SUMMARY.md`、`ru/SUMMARY.md` 均是原书 CONTENTS 的 1:1 复刻，由脚本自 `baseline/toc.json` 生成，禁手改。
+* 三种行形态：**链接行** `* [题](路径)`（前置、编前言、章、附录、索引）；**分组行** `* \*题`（卷、编、附录组、索引组，须带子条目，ADR-0057）；**注记行** `* 题`（无链接、无 `\*`，承载节标题、分析提要与页码，不自成页面）。
+* 节标题（17）与分析提要（114，`zh/` 取 `zh_synopsis`）排在所属章链接行下：节标题缩进一级、提要再缩进一级；卷首页 `00_Front_Matter.md` 为卷下首个链接行。
+* `baseline/toc.json` 为唯一生成源；`zh_title`、`zh_synopsis` 为中文题与提要的机器事实源，改中文题须改该文件后重生成。
 
 ## 4. 中文译文与页码脚注（`zh/`）
 

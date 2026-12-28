@@ -4,353 +4,500 @@
 
 ## Volume I
 
-* \*Volume I: During the First Thirteen Centuries of Our Era
-  * [PREFACE](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Preface.md)
-  * [ABBREVIATIONS](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Abbreviations.md)
-  * [DESIGNATION OF MANUSCRIPTS](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Designation_of_Manuscripts.md)
-  * [LIST OF WORKS FREQUENTLY CITED BY AUTHOR AND DATE OF PUBLICATION OR BRIEF TITLE](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/List_of_Works_Frequently_Cited_by_Author_and_Date_of_Publication_or_Brief_Title.md)
-  * [INTRODUCTION](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/01_Introduction.md)
+* \*Volume I
+
+  * [Volume I: During the First Thirteen Centuries of Our Era](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/00_Front_Matter.md)
+  * [PREFACE ix](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Preface.md)
+  * [ABBREVIATIONS xiii](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Abbreviations.md)
+  * [DESIGNATION OF MANUSCRIPTS xv](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Designation_of_Manuscripts.md)
+  * [LIST OF WORKS FREQUENTLY CITED BY AUTHOR AND DATE OF PUBLICATION OR BRIEF TITLE xvii](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/List_of_Works_Frequently_Cited_by_Author_and_Date_of_Publication_or_Brief_Title.md)
+  * [I. INTRODUCTION 1](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/01_Introduction.md)
   * \*BOOK I. THE ROMAN EMPIRE
-    * [Foreword](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/00_Foreword.md)
-    * [Pliny's Natural History](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/02_Plinys_Natural_History.md)
-    * [Seneca and Ptolemy: Natural Divination and Astrology](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/03_Seneca_and_Ptolemy_Natural_Divination_and_Astrology.md)
-    * [Galen](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/04_Galen.md)
-    * [Ancient Applied Science and Magic: Vitruvius, Hero, and the Greek Alchemists](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/05_Ancient_Applied_Science_and_Magic.md)
-    * [Plutarch's Essays](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/06_Plutarchs_Essays.md)
-    * [Apuleius of Madaura](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/07_Apuleius_of_Madaura.md)
-    * [Philostratus's Life of Apollonius of Tyana](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/08_Philostratus_Life_of_Apollonius_of_Tyana.md)
-    * [Literary and Philosophical Attacks upon Superstition: Cicero, Favorinus, Sextus Empiricus, Lucian](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/09_Attacks_upon_Superstition.md)
-    * [Spurious Mystic Writings of Hermes, Orpheus, and Zoroaster](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/10_Spurious_Mystic_Writings.md)
-    * [Neo-Platonism and Its Relations to Astrology and Theurgy](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/11_Neo_Platonism.md)
-    * [Aelian, Solinus, and Horapollo](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/12_Aelian_Solinus_and_Horapollo.md)
+    * [Foreword 39](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/00_Foreword.md)
+    * [2. Pliny's Natural History 41](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/02_Plinys_Natural_History.md)
+      * I. Its Place in the History of Science 42
+      * II. Its Experimental Tendency 53
+      * III. Pliny's Account of Magic 58
+      * IV. The Science of the Magi 64
+      * V. Pliny's Magical Science 72
+    * [3. Seneca and Ptolemy: Natural Divination and Astrology 100](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/03_Seneca_and_Ptolemy_Natural_Divination_and_Astrology.md)
+    * [4. Galen 117](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/04_Galen.md)
+      * I. The Man and His Times 119
+      * II. His Medicine and Experimental Science 139
+      * III. His Attitude Toward Magic 165
+    * [5. Ancient Applied Science and Magic: Vitruvius, Hero, and the Greek Alchemists 182](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/05_Ancient_Applied_Science_and_Magic.md)
+    * [6. Plutarch's Essays 200](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/06_Plutarchs_Essays.md)
+    * [7. Apuleius of Madaura 221](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/07_Apuleius_of_Madaura.md)
+    * [8. Philostratus's Life of Apollonius of Tyana 242](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/08_Philostratus_Life_of_Apollonius_of_Tyana.md)
+    * [9. Literary and Philosophical Attacks upon Superstition: Cicero, Favorinus, Sextus Empiricus, Lucian 268](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/09_Attacks_upon_Superstition.md)
+    * [10. Spurious Mystic Writings of Hermes, Orpheus, and Zoroaster 287](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/10_Spurious_Mystic_Writings.md)
+    * [II. Neo-Platonism and Its Relations to Astrology and Theurgy 298](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/11_Neo_Platonism.md)
+    * [12. Aelian, Solinus, and Horapollo 322](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/12_Aelian_Solinus_and_Horapollo.md)
   * \*BOOK II. EARLY CHRISTIAN THOUGHT
-    * [Foreword](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/00_Foreword.md)
-    * [The Book of Enoch](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/13_The_Book_of_Enoch.md)
-    * [Philo Judaeus](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/14_Philo_Judaeus.md)
-    * [The Gnostics](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/15_The_Gnostics.md)
-    * [The Christian Apocrypha](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/16_The_Christian_Apocrypha.md)
-    * [The Recognitions of Clement and Simon Magus](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/17_Recognitions_of_Clement_and_Simon_Magus.md)
-    * [The Confession of Cyprian and Some Similar Stories](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/18_The_Confession_of_Cyprian.md)
-    * [Origen and Celsus](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/19_Origen_and_Celsus.md)
-    * [Other Christian Discussion of Magic Before Augustine](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/20_Other_Christian_Discussion_Before_Augustine.md)
-    * [Christianity and Natural Science: Basil, Epiphanius, and the Physiologus](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/21_Christianity_and_Natural_Science.md)
-    * [Augustine on Magic and Astrology](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/22_Augustine_on_Magic_and_Astrology.md)
-    * [The Fusion of Pagan and Christian Thought in the Fourth and Fifth Centuries](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/23_Fusion_of_Pagan_and_Christian_Thought.md)
+    * [Foreword 337](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/00_Foreword.md)
+    * [13. The Book of Enoch 340](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/13_The_Book_of_Enoch.md)
+    * [14. Philo Judaeus 348](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/14_Philo_Judaeus.md)
+    * [15. The Gnostics 360](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/15_The_Gnostics.md)
+    * [16. The Christian Apocrypha 385](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/16_The_Christian_Apocrypha.md)
+    * [17. The Recognitions of Clement and Simon Magus 400](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/17_Recognitions_of_Clement_and_Simon_Magus.md)
+    * [18. The Confession of Cyprian and Some Similar Stories 428](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/18_The_Confession_of_Cyprian.md)
+    * [19. Origen and Celsus 436](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/19_Origen_and_Celsus.md)
+    * [20. Other Christian Discussion of Magic Before Augustine 462](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/20_Other_Christian_Discussion_Before_Augustine.md)
+    * [21. Christianity and Natural Science: Basil, Epiphanius, and the Physiologus 480](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/21_Christianity_and_Natural_Science.md)
+    * [22. Augustine on Magic and Astrology 504](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/22_Augustine_on_Magic_and_Astrology.md)
+    * [23. The Fusion of Pagan and Christian Thought in the Fourth and Fifth Centuries 523](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/23_Fusion_of_Pagan_and_Christian_Thought.md)
   * \*BOOK III. THE EARLY MIDDLE AGES
-    * [The Story of Nectanebus, or the Alexander Legend in the Early Middle Ages](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/24_The_Story_of_Nectanebus_or_the_Alexander_Legend_in_the_Early_Middle_Ages.md)
-    * [Post-Classical Medicine](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/25_Post_Classical_Medicine.md)
-    * [Pseudo-Literature in Natural Science](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/26_Pseudo_Literature_in_Natural_Science.md)
-    * [Other Early Medieval Learning: Boethius, Isidore, Bede, Gregory](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/27_Other_Early_Medieval_Learning.md)
-    * [Arabic Occult Science of the Ninth Century](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/28_Arabic_Occult_Science_of_the_Ninth_Century.md)
-    * [Latin Astrology and Divination, Especially in the Ninth, Tenth, and Eleventh Centuries](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/29_Latin_Astrology_and_Divination_Especially_in_the_Ninth_Tenth_and_Eleventh_Centuries.md)
-    * [Gerbert and the Introduction of Arabic Astrology](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/30_Gerbert_and_the_Introduction_of_Arabic_Astrology.md)
-    * [Anglo-Saxon, Salernitan and Other Latin Medicine in Manuscripts from the Ninth to the Twelfth Century](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/31_Anglo_Saxon_Salernitan_and_Other_Latin_Medicine_in_Manuscripts_from_the_Ninth_to_the_Twelfth_Century.md)
-    * [Constantinus Africanus (c. 1015-1087)](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/32_Constantinus_Africanus_C_1015_1087.md)
-    * [Treatises on the Arts Before the Introduction of Arabic Alchemy](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/33_Treatises_on_the_Arts_Before_the_Introduction_of_Arabic_Alchemy.md)
-    * [Marbod](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/34_Marbod.md)
+    * [24. The Story of Nectanebus, or the Alexander Legend in the Early Middle Ages 551](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/24_The_Story_of_Nectanebus_or_the_Alexander_Legend_in_the_Early_Middle_Ages.md)
+    * [25. Post-Classical Medicine 566](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/25_Post_Classical_Medicine.md)
+    * [26. Pseudo-Literature in Natural Science 594](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/26_Pseudo_Literature_in_Natural_Science.md)
+    * [27. Other Early Medieval Learning: Boethius, Isidore, Bede, Gregory 616](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/27_Other_Early_Medieval_Learning.md)
+    * [28. Arabic Occult Science of the Ninth Century 641](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/28_Arabic_Occult_Science_of_the_Ninth_Century.md)
+    * [29. Latin Astrology and Divination, Especially in the Ninth, Tenth, and Eleventh Centuries 672](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/29_Latin_Astrology_and_Divination_Especially_in_the_Ninth_Tenth_and_Eleventh_Centuries.md)
+    * [30. Gerbert and the Introduction of Arabic Astrology 697](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/30_Gerbert_and_the_Introduction_of_Arabic_Astrology.md)
+    * [31. Anglo-Saxon, Salernitan and Other Latin Medicine in Manuscripts from the Ninth to the Twelfth Century 719](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/31_Anglo_Saxon_Salernitan_and_Other_Latin_Medicine_in_Manuscripts_from_the_Ninth_to_the_Twelfth_Century.md)
+    * [32. Constantinus Africanus (c. 1015-1087) 742](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/32_Constantinus_Africanus_C_1015_1087.md)
+    * [33. Treatises on the Arts Before the Introduction of Arabic Alchemy 760](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/33_Treatises_on_the_Arts_Before_the_Introduction_of_Arabic_Alchemy.md)
+    * [34. Marbod 775](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/34_Marbod.md)
   * \*Indices:
-    * [General](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Indices/General.md)
-    * [Bibliographical](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Indices/Bibliographical.md)
-    * [Manuscripts](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Indices/Manuscripts.md)
+    * [General 783](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Indices/General.md)
+    * [Bibliographical 811](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Indices/Bibliographical.md)
+    * [Manuscripts 831](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Indices/Manuscripts.md)
 
 ## Volume II
 
-* \*Volume II: During the First Thirteen Centuries of Our Era
+* \*Volume II
+
+  * [Volume II: During the First Thirteen Centuries of Our Era](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/00_Front_Matter.md)
   * \*BOOK IV. THE TWELFTH CENTURY
-    * [THE EARLY SCHOLASTICS: PETER ABELARD AND HUGH OF ST. VICTOR](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/35_The_Early_Scholastics.md)
-    * [ADELARD OF BATH](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/36_Adelard_of_Bath.md)
-    * [WILLIAM OF CONCHES](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/37_William_of_Conches.md)
-    * [SOME TWELFTH CENTURY TRANSLATORS, CHIEFLY OF ASTROLOGY FROM THE ARABIC](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/38_Some_Twelfth_Century_Translators_Chiefly_of_Astrology_from_the_Arabic.md)
-    * [BERNARD SILVESTER; ASTROLOGY AND GEOMANCY](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/39_Bernard_Silvester_Astrology_and_Geomancy.md)
-    * [SAINT HILDEGARD OF BINGEN](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/40_Saint_Hildegard_of_Bingen.md)
-    * [JOHN OF SALISBURY](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/41_John_of_Salisbury.md)
-    * [DANIEL OF MORLEY AND ROGER OF HEREFORD](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/42_Daniel_of_Morley_and_Roger_of_Hereford.md)
-    * [ALEXANDER NECKAM ON THE NATURES OF THINGS](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/43_Alexander_Neckam_on_the_Natures_of_Things.md)
-    * [MOSES MAIMONIDES](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/44_Moses_Maimonides.md)
-    * [HERMETIC BOOKS IN THE MIDDLE AGES](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/45_Hermetic_Books_in_the_Middle_Ages.md)
-    * [KIRANIDES](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/46_Kiranides.md)
-    * [PRESTER JOHN AND THE MARVELS OF INDIA](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/47_Prester_John_and_the_Marvels_of_India.md)
-    * [THE PSEUDO-ARISTOTLE](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/48_The_Pseudo_Aristotle.md)
-    * [SOLOMON AND THE ARS NOTORIA](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/49_Solomon_and_the_Ars_Notoria.md)
-    * [ANCIENT AND MEDIEVAL DREAM-BOOKS](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/50_Ancient_and_Medieval_Dream_Books.md)
+    * [35. THE EARLY SCHOLASTICS: PETER ABELARD AND HUGH OF ST. VICTOR 3](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/35_The_Early_Scholastics.md)
+    * [36. ADELARD OF BATH 14](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/36_Adelard_of_Bath.md)
+    * [37. WILLIAM OF CONCHES 50](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/37_William_of_Conches.md)
+    * [38. SOME TWELFTH CENTURY TRANSLATORS, CHIEFLY OF ASTROLOGY FROM THE ARABIC 66](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/38_Some_Twelfth_Century_Translators_Chiefly_of_Astrology_from_the_Arabic.md)
+    * [39. BERNARD SILVESTER; ASTROLOGY AND GEOMANCY 99](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/39_Bernard_Silvester_Astrology_and_Geomancy.md)
+    * [40. SAINT HILDEGARD OF BINGEN 124](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/40_Saint_Hildegard_of_Bingen.md)
+    * [41. JOHN OF SALISBURY 155](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/41_John_of_Salisbury.md)
+    * [42. DANIEL OF MORLEY AND ROGER OF HEREFORD 171](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/42_Daniel_of_Morley_and_Roger_of_Hereford.md)
+    * [43. ALEXANDER NECKAM ON THE NATURES OF THINGS 188](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/43_Alexander_Neckam_on_the_Natures_of_Things.md)
+    * [44. MOSES MAIMONIDES 205](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/44_Moses_Maimonides.md)
+    * [45. HERMETIC BOOKS IN THE MIDDLE AGES 214](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/45_Hermetic_Books_in_the_Middle_Ages.md)
+    * [46. KIRANIDES 229](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/46_Kiranides.md)
+    * [47. PRESTER JOHN AND THE MARVELS OF INDIA 236](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/47_Prester_John_and_the_Marvels_of_India.md)
+    * [48. THE PSEUDO-ARISTOTLE 246](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/48_The_Pseudo_Aristotle.md)
+    * [49. SOLOMON AND THE ARS NOTORIA 279](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/49_Solomon_and_the_Ars_Notoria.md)
+    * [50. ANCIENT AND MEDIEVAL DREAM-BOOKS 290](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/50_Ancient_and_Medieval_Dream_Books.md)
   * \*BOOK V. THE THIRTEENTH CENTURY
-    * [Foreword](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/00_Foreword.md)
-    * [MICHAEL SCOT](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/51_Michael_Scot.md)
-    * [WILLIAM OF AUVERGNE](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/52_William_of_Auvergne.md)
-    * [THOMAS OF CANTIMPRÉ](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/53_Thomas_of_Cantimpre.md)
-    * [BARTHOLOMEW OF ENGLAND](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/54_Bartholomew_of_England.md)
-    * [ROBERT GROSSETESTE](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/55_Robert_Grosseteste.md)
-    * [VINCENT OF BEAUVAIS](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/56_Vincent_of_Beauvais.md)
-    * [EARLY THIRTEENTH CENTURY MEDICINE: GILBERT OF ENGLAND AND WILLIAM OF ENGLAND](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/57_Early_Thirteenth_Century_Medicine.md)
-    * [PETRUS HISPANUS](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/58_Petrus_Hispanus.md)
-    * [ALBERTUS MAGNUS](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/59_Albertus_Magnus.md)
-    * [THOMAS AQUINAS](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/60_Thomas_Aquinas.md)
-    * [ROGER BACON](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/61_Roger_Bacon.md)
-    * [THE SPECULUM ASTRONOMIAE](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/62_The_Speculum_Astronomiae.md)
-    * [THREE TREATISES ASCRIBED TO ALBERT](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/63_Three_Treatises_Ascribed_to_Albert.md)
-    * [EXPERIMENTS AND SECRETS: MEDICAL AND BIOLOGICAL](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/64_Experiments_and_Secrets.md)
-    * [EXPERIMENTS AND SECRETS: CHEMICAL AND MAGICAL](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/65_Experiments_and_Secrets.md)
-    * [PICATRIX](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/66_Picatrix.md)
-    * [GUIDO BONATTI AND BARTHOLOMEW OF PARMA](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/67_Guido_Bonatti_and_Bartholomew_of_Parma.md)
-    * [ARNALD OF VILLANOVA](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/68_Arnald_of_Villanova.md)
-    * [RAYMOND LULL](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/69_Raymond_Lull.md)
-    * [PETER OF ABANO](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/70_Peter_of_Abano.md)
-    * [CECCO D'ASCOLI](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/71_Cecco_D_Ascoli.md)
-    * [CONCLUSION](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/72_Conclusion.md)
+    * [Foreword 305](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/00_Foreword.md)
+    * [51. MICHAEL SCOT 307](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/51_Michael_Scot.md)
+    * [52. WILLIAM OF AUVERGNE 338](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/52_William_of_Auvergne.md)
+    * [53. THOMAS OF CANTIMPRÉ 372](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/53_Thomas_of_Cantimpre.md)
+    * [54. BARTHOLOMEW OF ENGLAND 401](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/54_Bartholomew_of_England.md)
+    * [55. ROBERT GROSSETESTE 436](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/55_Robert_Grosseteste.md)
+    * [56. VINCENT OF BEAUVAIS 457](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/56_Vincent_of_Beauvais.md)
+    * [57. EARLY THIRTEENTH CENTURY MEDICINE: GILBERT OF ENGLAND AND WILLIAM OF ENGLAND 477](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/57_Early_Thirteenth_Century_Medicine.md)
+    * [58. PETRUS HISPANUS 488](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/58_Petrus_Hispanus.md)
+    * [59. ALBERTUS MAGNUS 517](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/59_Albertus_Magnus.md)
+      * I. Life 521
+      * II. As a Scientist 528
+      * III. His Allusions to Magic 548
+      * IV. Marvelous Virtues in Nature 560
+      * V. Attitude Toward Astrology 577
+    * [60. THOMAS AQUINAS 593](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/60_Thomas_Aquinas.md)
+    * [61. ROGER BACON 616](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/61_Roger_Bacon.md)
+      * I. Life 619
+      * II. Criticism of and Part in Medieval Learning 630
+      * III. Experimental Science 649
+      * IV. Attitude Toward Magic and Astrology 659
+    * [62. THE SPECULUM ASTRONOMIAE 692](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/62_The_Speculum_Astronomiae.md)
+    * [63. THREE TREATISES ASCRIBED TO ALBERT 720](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/63_Three_Treatises_Ascribed_to_Albert.md)
+    * [64. EXPERIMENTS AND SECRETS: MEDICAL AND BIOLOGICAL 751](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/64_Experiments_and_Secrets.md)
+    * [65. EXPERIMENTS AND SECRETS: CHEMICAL AND MAGICAL 777](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/65_Experiments_and_Secrets.md)
+    * [66. PICATRIX 813](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/66_Picatrix.md)
+    * [67. GUIDO BONATTI AND BARTHOLOMEW OF PARMA 825](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/67_Guido_Bonatti_and_Bartholomew_of_Parma.md)
+    * [68. ARNALD OF VILLANOVA 841](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/68_Arnald_of_Villanova.md)
+    * [69. RAYMOND LULL 862](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/69_Raymond_Lull.md)
+    * [70. PETER OF ABANO 874](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/70_Peter_of_Abano.md)
+    * [71. CECCO D'ASCOLI 948](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/71_Cecco_D_Ascoli.md)
+    * [72. CONCLUSION 969](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/72_Conclusion.md)
   * \*INDICES:
-    * [General](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Indices/General.md)
-    * [Bibliographical](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Indices/Bibliographical.md)
-    * [Manuscripts](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Indices/Manuscripts.md)
+    * [General 985](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Indices/General.md)
+    * [Bibliographical 1007](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Indices/Bibliographical.md)
+    * [Manuscripts 1027](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Indices/Manuscripts.md)
 
 ## Volume III
 
-* \*Volume III: Fourteenth and Fifteenth Centuries
-  * [The Outlook at the Opening of the Fourteenth Century](Volume_III_Fourteenth_and_Fifteenth_Centuries/01_The_Outlook_at_the_Opening_of_the_Fourteenth_Century.md)
-  * [John XXII and the Occult Arts](Volume_III_Fourteenth_and_Fifteenth_Centuries/02_John_XXII_and_the_Occult_Arts.md)
-  * [Alchemy of the Later Middle Ages](Volume_III_Fourteenth_and_Fifteenth_Centuries/03_Alchemy_of_the_Later_Middle_Ages.md)
-  * [Alchemical Works Ascribed to Arnald of Villanova](Volume_III_Fourteenth_and_Fifteenth_Centuries/04_Alchemical_Works_Ascribed_to_Arnald_of_Villanova.md)
-  * [John Dastin, Alchemist](Volume_III_Fourteenth_and_Fifteenth_Centuries/05_John_Dastin_Alchemist.md)
-  * [Perscrutator: A Self-Confident Scientist](Volume_III_Fourteenth_and_Fifteenth_Centuries/06_Perscrutator.md)
-  * [Exafrenon and Icocedron](Volume_III_Fourteenth_and_Fifteenth_Centuries/07_Exafrenon_and_Icocedron.md)
-  * [Weather Records: William Merlee and Evno of Würzburg](Volume_III_Fourteenth_and_Fifteenth_Centuries/08_Weather_Records.md)
-  * [*The Precious New Pearl* of Petrus Bonus Lombardus of Ferrara](Volume_III_Fourteenth_and_Fifteenth_Centuries/09_The_Precious_New_Pearl_of_Petrus_Bonus_Lombardus_of_Ferrara.md)
-  * [The *Speculum alchimiae* of Nicolaus de Comitibus](Volume_III_Fourteenth_and_Fifteenth_Centuries/10_The_Speculum_Alchimiae_of_Nicolaus_De_Comitibus.md)
-  * [Ortolanus and His Influence](Volume_III_Fourteenth_and_Fifteenth_Centuries/11_Ortolanus_and_His_Influence.md)
-  * [Andalò di Negro and Profatius Judaeus](Volume_III_Fourteenth_and_Fifteenth_Centuries/12_Andalo_Di_Negro_and_Profatius_Judaeus.md)
-  * [Paolo d’Abbaco Dagomari: Arithmetic and Natural Secrets](Volume_III_Fourteenth_and_Fifteenth_Centuries/13_Paolo_Dabbaco_Dagomari.md)
-  * [Petrarch and Some Friars](Volume_III_Fourteenth_and_Fifteenth_Centuries/14_Petrarch_and_Some_Friars.md)
-  * [Augustine of Trent: or, A Pest Tractate Before the Black Death](Volume_III_Fourteenth_and_Fifteenth_Centuries/15_Augustine_of_Trent.md)
-  * [Gentile da Foligno and Fourteenth Century Medicine](Volume_III_Fourteenth_and_Fifteenth_Centuries/16_Gentile_Da_Foligno_and_Fourteenth_Century_Medicine.md)
-  * [John of Saxony and John de Lineriis](Volume_III_Fourteenth_and_Fifteenth_Centuries/17_John_of_Saxony_and_John_De_Lineriis.md)
-  * [Firminus de Bellavalle: The Pope and the Calendar](Volume_III_Fourteenth_and_Fifteenth_Centuries/18_Firminus_De_Bellavalle.md)
-  * [Geoffrey of Meaux: Astrology and Medicine](Volume_III_Fourteenth_and_Fifteenth_Centuries/19_Geoffrey_of_Meaux.md)
-  * [John de Murs and the Conjunction of 1345](Volume_III_Fourteenth_and_Fifteenth_Centuries/20_John_De_Murs_and_the_Conjunction_of_1345.md)
-  * [John of Eschenden: Specialist in Conjunctions](Volume_III_Fourteenth_and_Fifteenth_Centuries/21_John_of_Eschenden.md)
-  * [John of Rupescissa: Chemist and Prophet](Volume_III_Fourteenth_and_Fifteenth_Centuries/22_John_of_Rupescissa.md)
-  * [Calculator and the Rise of Mathematical Physics](Volume_III_Fourteenth_and_Fifteenth_Centuries/23_Calculator_and_the_Rise_of_Mathematical_Physics.md)
-  * [John de Dondis and Scientific Measurement](Volume_III_Fourteenth_and_Fifteenth_Centuries/24_John_De_Dondis_and_Scientific_Measurement.md)
-  * [Oresme on Astrology](Volume_III_Fourteenth_and_Fifteenth_Centuries/25_Oresme_on_Astrology.md)
-  * [Oresme on Magic and Fascination](Volume_III_Fourteenth_and_Fifteenth_Centuries/26_Oresme_on_Magic_and_Fascination.md)
-  * [ORESME ON MARVELS OF NATURE](Volume_III_Fourteenth_and_Fifteenth_Centuries/27_Oresme_on_Marvels_of_Nature.md)
-  * [HENRY OF HESSE](Volume_III_Fourteenth_and_Fifteenth_Centuries/28_Henry_of_Hesse.md)
-  * [OTHER OPPONENTS OF THE OCCULT](Volume_III_Fourteenth_and_Fifteenth_Centuries/29_Other_Opponents_of_the_Occult.md)
-  * [GUY DE CHAULIAC AND HIS CONTEMPORARIES](Volume_III_Fourteenth_and_Fifteenth_Centuries/30_Guy_De_Chauliac_and_His_Contemporaries.md)
-  * [WORKS ON POISONS](Volume_III_Fourteenth_and_Fifteenth_Centuries/31_Works_on_Poisons.md)
-  * [ENCYCLOPEDIAS OF THE FOURTEENTH CENTURY](Volume_III_Fourteenth_and_Fifteenth_Centuries/32_Encyclopedias_of_the_Fourteenth_Century.md)
-  * [AN ANONYMOUS TREATISE IN SIX BOOKS ON METAPHYSICS AND NATURAL PHILOSOPHY](Volume_III_Fourteenth_and_Fifteenth_Centuries/33_An_Anonymous_Treatise_in_Six_Books_on_Metaphysics_and_Natural_Philosophy.md)
-  * [ASTROLOGY OF THE LATER FOURTEENTH CENTURY](Volume_III_Fourteenth_and_Fifteenth_Centuries/34_Astrology_of_the_Later_Fourteenth_Century.md)
-  * [ANTONIUS DE MONTE ULMI: ASTROLOGICAL NECROMANCER AND MAGICIAN](Volume_III_Fourteenth_and_Fifteenth_Centuries/35_Antonius_De_Monte_Ulmi.md)
-  * [THE ALCHEMICAL CORRESPONDENCE OF THOMAS OF BOLOGNA AND BERNARD OF TREVES](Volume_III_Fourteenth_and_Fifteenth_Centuries/36_The_Alchemical_Correspondence_of_Thomas_of_Bologna_and_Bernard_of_Treves.md)
-  * [OTHER ALCHEMY OF THE LATER FOURTEENTH CENTURY](Volume_III_Fourteenth_and_Fifteenth_Centuries/37_Other_Alchemy_of_the_Later_Fourteenth_Century.md)
+* \*Volume III
+
+  * [Volume III: Fourteenth and Fifteenth Centuries](Volume_III_Fourteenth_and_Fifteenth_Centuries/00_Front_Matter.md)
+  * [I. The Outlook at the Opening of the Fourteenth Century 3](Volume_III_Fourteenth_and_Fifteenth_Centuries/01_The_Outlook_at_the_Opening_of_the_Fourteenth_Century.md)
+    * Attitude of Duns Scotus to natural science and astrology — *De rerum principio* ascribed to him and alchemy — Agostino Trionfo against dreamers and diviners: necromancy, the notory art, “figures, characters, and other experiments,” observance of days — Thadeus of Parma: his exposition of judicial astrology and classification of other occult arts
+  * [II. John XXII and the Occult Arts 18](Volume_III_Fourteenth_and_Fifteenth_Centuries/02_John_XXII_and_the_Occult_Arts.md)
+    * Affair of the bishop of Cahors — Charges against the archbishop of Aix — Guichard, bishop of Troyes — Charles of Valois, Robert III of Artois and his aunt Mahaut — “Diabolical experiments” at the papal curia — Story of a Visconti plot against the pope — Papal instructions to inquisitors — Other cases of clerical practice of magic — The bull, *Super illius specula* — The decretal, *Spondent quas non exhibent*, and alchemy — The knife of serpent’s horn — Question as to John XXII’s attitude to astrology — Activity of subsequent popes with regard to the occult arts
+  * [III. Alchemy of the Later Middle Ages 39](Volume_III_Fourteenth_and_Fifteenth_Centuries/03_Alchemy_of_the_Later_Middle_Ages.md)
+    * Difficulties of the historian of alchemy — Influence of the *Turba philosophorum* and Latin Geber — Works ascribed to Albertus Magnus and Aquinas — Rosinus, Alfidius, Rudianus, Senior, and Gratian all probably before 1300 — Other names — *Liber Compostella* of brother Bonaventura de Iseo — Decline of Arabic and outburst of Latin alchemy after 1300 — Legal opinion as to alchemy: Oldrado da Ponte, John Andrea, Andrea de Rampinis, Alberico da Rosciate
+  * [IV. Alchemical Works Ascribed to Arnald of Villanova 52](Volume_III_Fourteenth_and_Fifteenth_Centuries/04_Alchemical_Works_Ascribed_to_Arnald_of_Villanova.md)
+    * Personages addressed — Question of authenticity — Various *Rosaries* — *Rosarius* of Arnold — *Verba commentatoria* — *Rosa novella* — *De floratio philosophorum* — *Rosa aurea* — *Flos florum*, *Flos regis*, *Visio mystica* — *Flos lilii* and other *Lilies* — *Novum lumen* — *Perfectum magisterium* — *Semita semitae* — Various *Practicae* — Questions to Boniface VIII — Letter to Boniface VIII — Secrets of Nature — Crucifixion passage — *Exempla* — *Aqua vitae* — Letter to James of Toledo on human blood — *Opus simplex* — *Testaments* — *Artis divisio* — Omissions — *Speculum alchimiae*
+  * [V. John Dastin, Alchemist 85](Volume_III_Fourteenth_and_Fifteenth_Centuries/05_John_Dastin_Alchemist.md)
+    * Relation to Arnold of Villanova — *Letter to John XXII* — *Libellus aureus*—*Rosarius* opening, “Desiderabile desiderium” — Its leading theory and further contents — Other briefer *Rosaries* ascribed to Dastin — *Verbum abbreviatum* and *Liber philosophie* to cardinal Orsini — Their citations, especially of Geber — Their further contents — The *Vision* of John Dastin — *The Gift of God*
+  * [VI. Perscrutator: A Self-Confident Scientist 103](Volume_III_Fourteenth_and_Fifteenth_Centuries/06_Perscrutator.md)
+    * Medieval weather prediction — Robert of York and the *Correctorium alchimiae* — The work of Perscrutator in 1325 at York — Its claims to originality — Its theory of the elements — Astrological weather prediction — Chemical mixture of contraries — Various views concerning natural phenomena — Conjunctions of the planets
+  * [VII. Exafrenon and Icocedron 119](Volume_III_Fourteenth_and_Fifteenth_Centuries/07_Exafrenon_and_Icocedron.md)
+    * Was Richard of Wallingford author of *Exafrenon*? — Internal evidence as to its date of composition — Perhaps a composite work — Astrological requirements — Weather prediction — Walter of Odington — His alchemical *Icocedron* and the possibility that he also wrote the *Exafrenon* — His theory of degrees and extraction of first qualities from the elements — A Walter sojourning at Paris — An alchemical treatise dated at Paris in 1331 — Dialogue of William and Ademar — *De essentiis essentiarum* attributed to Aquinas
+  * [VIII. Weather Records: William Merlee and Evno of Würzburg 141](Volume_III_Fourteenth_and_Fifteenth_Centuries/08_Weather_Records.md)
+    * William’s systematic record of the weather, 1337-1343 — His work on weather prognostication — Its date and freedom from superstition — Evno’s astrological weather prediction and its recording of meteorological events
+  * [IX. *The Precious New Pearl* of Petrus Bonus Lombardus of Ferrara 147](Volume_III_Fourteenth_and_Fifteenth_Centuries/09_The_Precious_New_Pearl_of_Petrus_Bonus_Lombardus_of_Ferrara.md)
+    * Problem of date and authorship — Character of the work — Aristotle and alchemy — Other quotation and citation — Difficulty of alchemy — Its relation to natural philosophy and medicine — Arguments against alchemy and response thereto — Mercury alone theory adopted — Sidelights on other science of the time
+  * [X. The *Speculum alchimiae* of Nicolaus de Comitibus 163](Volume_III_Fourteenth_and_Fifteenth_Centuries/10_The_Speculum_Alchimiae_of_Nicolaus_De_Comitibus.md)
+    * Problem of date and authorship — Divergence between the printed text and the manuscripts — A dialogue between master and disciple — Its seven Dispositions — Magical passages — Its Arabic, religious, and astrological flavor — Confusion of statement and air of unreality — Alchemical treatises to members of the French royal family — Other *Mirrors*
+  * [XI. Ortolanus and His Influence 176](Volume_III_Fourteenth_and_Fifteenth_Centuries/11_Ortolanus_and_His_Influence.md)
+    * Hortulanus or Ortolanus — Commentary on the *Emerald Tablet* — *Rosarius minor* — Problem of a *Practica* by Ortolanus — The treatise opening, “Studio namque florenti” — Its critical attitude towards Geber and the mercury alone theory — The gloss upon it — Its citations and personal experimentation — Its confident tone — John Dombelay’s *Practica* of 1386 and its relation to Ortolanus and “Studio namque florenti” — Pratearius of Pisa
+  * [XII. Andalò di Negro and Profatius Judaeus 191](Volume_III_Fourteenth_and_Fifteenth_Centuries/12_Andalo_Di_Negro_and_Profatius_Judaeus.md)
+    * His *Introduction to Judgments of Astrology* — Other astrological treatises ascribed to Andalò — Interrogations and elections — Contemporary reputation of Andalò — His astronomical works — Duhem’s charge against him — The Alfonsine Tables and Tables of Toledo — Problem of the attitude of Profatius to both — A Latin translation in 1312 of the work of Profatius on aspects of the moon
+  * [XIII. Paolo d’Abbaco Dagomari: Arithmetic and Natural Secrets 205](Volume_III_Fourteenth_and_Fifteenth_Centuries/13_Paolo_Dabbaco_Dagomari.md)
+    * Paolo Dagomari’s life and local reputation — Problem as to the original text of the *Trattato d’abbaco* — Its pious introductory formulae — Its astrology and natural secrets and medical recipes in the Plimpton manuscript — The cylinder called the Horologe of travelers
+  * [XIV. Petrarch and Some Friars 213](Volume_III_Fourteenth_and_Fifteenth_Centuries/14_Petrarch_and_Some_Friars.md)
+    * Proneness of friars to astrology and other occult arts and sciences — Medical astrology of Niccolò di Paganica or Nicolaus de Aquila — Simon de Phares on Niccolò — Niccolò on the earth’s surface — Petrarch’s library — Ugo de Castello — Robert Holkot — Friar John’s *Summa de astrologia* — Dionysius de Rubertis de Burgo Sancti Sepulchri — Petrarch’s attitude to astrology and medicine, to alchemy, to magic — Further instance of attention given by friars to astrology and alchemy
+  * [XV. Augustine of Trent: or, A Pest Tractate Before the Black Death 224](Volume_III_Fourteenth_and_Fifteenth_Centuries/15_Augustine_of_Trent.md)
+    * Date and manuscripts of the tractate — Medical ignorance of astronomy — The stars and disease — Burial alive — Medical rules — Astrological technique — Christians cautioned against astrology — Citations of astrological literature
+  * [XVI. Gentile da Foligno and Fourteenth Century Medicine 233](Volume_III_Fourteenth_and_Fifteenth_Centuries/16_Gentile_Da_Foligno_and_Fourteenth_Century_Medicine.md)
+    * Considered as a representative physician — His contemporary, Matthaeus Silvaticus — Gentile’s literary productivity — His work on human birth to Cino da Pistoia — Questions concerning poisons — *Questio de equali ad pondus* — His *Consilia* as to the pest — Seventeen *Dubia* — Influence of Peter of Abano — Other *Consilia* by Gentile — His treatise on the incubus — On incantations, suspensions, and demons
+  * [XVII. John of Saxony and John de Lineriis 253](Volume_III_Fourteenth_and_Fifteenth_Centuries/17_John_of_Saxony_and_John_De_Lineriis.md)
+    * No real difficulty in distinguishing their works — John Danko the same as John of Saxony — His relation to John de Lineriis — Their work on the Alfonsine Tables — International intellectual relations then — A *Directorium* or *Equatorium* — John of Saxony’s commentary on Alcabitius — Its independent attitude — Religious position — John’s *Almanach* — Divisions of the hour
+  * [XVIII. Firminus de Bellavalle: The Pope and the Calendar 268](Volume_III_Fourteenth_and_Fifteenth_Centuries/18_Firminus_De_Bellavalle.md)
+    * Works ascribed to him — That on correction of the calendar — The darkness at the crucifixion — *De mutatione aeris*: its seven sections — Largely a compilation — Question of its date, and of inference from its other title, *Coliget astrologiae* — Its subsequent history — Simon de Phares on Firminus
+  * [XIX. Geoffrey of Meaux: Astrology and Medicine 281](Volume_III_Fourteenth_and_Fifteenth_Centuries/19_Geoffrey_of_Meaux.md)
+    * His astrological writings — Other known dates of his life — A university lecturer and practising physician, connected with both Paris and Oxford — His objection to the Alfonsine Tables — His discussion of the comet of 1315 — Of the comet of 1337 — Prediction from the conjunction of 1325 — Astrological causes of the Black Death — His undated treatise on astrological medicine
+  * [XX. John de Murs and the Conjunction of 1345 294](Volume_III_Fourteenth_and_Fifteenth_Centuries/20_John_De_Murs_and_the_Conjunction_of_1345.md)
+    * His observation of 1318 with a *kardaja* — Is a work on the calendar of 1317 by him? — Works written in 1321, 1323, 1324, 1339, 1343 — His and other predictions from the conjunction of 1345 — Leo Hebraeus — Simon de Corvino — John of Bassigny — Allusions in chronicles — John of Murs’ astronomical calendar and canon — Letter to Clement VI on the conjunctions of 1357 and 1365 — Other works on those conjunctions — Other possible treatises by John of Murs
+  * [XXI. John of Eschenden: Specialist in Conjunctions 325](Volume_III_Fourteenth_and_Fifteenth_Centuries/21_John_of_Eschenden.md)
+    * The author’s name — Prediction of 1345 — Did it predict the Black Death? — *Summa iudicialis de accidentibus mundi* — Abbreviation of it by John de Ponte in 1379 — Its citations — Treatment of pestilence — Requirements of the astrologer — Prognostication of 1349: hope for relief from the pestilence — Conjunctions of 1357 and 1365; allusions to the Hundred Years war and prophecies of Joachim — Compared with the predictions of John of Murs — Weather prediction for 1368-1374 — John of Eschenden a specialist on revolutions and conjunctions — Two astrological letters by Reginald Lambourne
+  * [XXII. John of Rupescissa: Chemist and Prophet 347](Volume_III_Fourteenth_and_Fifteenth_Centuries/22_John_of_Rupescissa.md)
+    * Irony of Franciscan alchemy — John’s Catalan origin, education, imprisonments — Dates of his works — His predictions — His work on the fifth essence: different versions of its text, its two books and various canons, the fifth essence from antimony, “Fire of the Adept,” remedies and medical experience, astrology and demoniac possession — *The Book of Light*: its different versions — Other alchemical titles attributed to Rupescissa
+  * [XXIII. Calculator and the Rise of Mathematical Physics 370](Volume_III_Fourteenth_and_Fifteenth_Centuries/23_Calculator_and_the_Rise_of_Mathematical_Physics.md)
+    * General character and importance of the *Calculationes* of Richard Suiseth — Its long continued influence — Other facts concerning its author — Editions and manuscripts — Outline of its constituent treatises with specimen problems
+  * [XXIV. John de Dondis and Scientific Measurement 386](Volume_III_Fourteenth_and_Fifteenth_Centuries/24_John_De_Dondis_and_Scientific_Measurement.md)
+    * James and John de Dondis and their respective astronomical clocks — Their writings — The *Planetarium* of John — Ordinary mechanical clocks at that time — Works of James and John on hot springs — Attitude of wonderment towards nature
+  * [XXV. Oresme on Astrology 398](Volume_III_Fourteenth_and_Fifteenth_Centuries/25_Oresme_on_Astrology.md)
+    * Sceptical tendency in fourteenth century philosophy — Previous discussions of our theme — Task of distinguishing Oresme’s works on it — The warning to princes — Work on divination — Treatise of 1370 — *Quotlibeta* — *De commensurabilitate et de incommensurabilitate motuum* — Authorities utilized — The religious argument — Free will — Twins — Other trite arguments — Bad psychological effect of astrology — Its uncertainty — Importance of the disposition of inferiors — Limitation of celestial influence to light and heat; denial of occult influence — Astrological rules criticized — Tricks and deceits of its practitioners — Astrology not rejected entirely — More favorable to revolutions and conjunctions than to astrological medicine — Comets — Attitude to nativities, elections, and interrogations — *Historia scholastica* censured for its favoring attitude to images and notory art — Use of astrological argument — Attitude to other forms of divination, to alchemy — Experiment and the occult arts — Future influence of Oresme’s attack on astrology
+  * [XXVI. Oresme on Magic and Fascination 424](Volume_III_Fourteenth_and_Fifteenth_Centuries/26_Oresme_on_Magic_and_Fascination.md)
+    * Line of cleavage between this and the following chapter — *De configuratione qualitatum* — Intension and remission of forms — Power of music over mind and body through the intension and remission of sound — Possibility of magic configurations — Distinction between diabolical and natural magic — Criticism of magicians — Powers of the soul and spirits — Share of demons in magic belittled — Methods of illusion — Occult virtue in nature — Power of sounds and words — Discussion of fascination in *De configuratione qualitatum* — Separate treatise on fascination ascribed to Oresme but really by Engelbert of Admont — Its passages on geomancy and the magnet — Summary and comparison of Oresme's attitude to astrology and to magic.
+  * [XXVII. ORESME ON MARVELS OF NATURE 440](Volume_III_Fourteenth_and_Fifteenth_Centuries/27_Oresme_on_Marvels_of_Nature.md)
+    * In the treatise of 1370 — Specific virtues of individual objects not from the stars — All nature marvelous and inexplicable — Human credulity; criteria of truth — Uncertain position as to occult virtues — Relation of the *Quotlibeta* to the treatise of 1370 — Its component parts — Preliminary chapters on the senses — Importance of use and custom — Conceptions of *species* and *spiritus* — Importance of light in nature — Intension and remission — Impetus — Human senses and judgment easily deceived — Human proneness to exaggeration and fiction — Tale of rope-climbing — Standards of credibility — Factor of attention — Individual idiosyncrasies and oddities, monstrosities, differences in ability — Relation of soul and body, and question as to the powers of the soul over matter — Topics discussed in the individual *Quotlibeta* — Confessions under torture — Fraudulent miracles — Oresme's religious conformity; dogmatic restrictions — Oresme fails to solve nature's mysteries
+  * [XXVIII. HENRY OF HESSE 472](Volume_III_Fourteenth_and_Fifteenth_Centuries/28_Henry_of_Hesse.md)
+    * His varied interests — Chronological order of those writings which concern us — Relation of Henry's thought to that of Oresme — *De habitudine causarum*: its two chief ideas, its limitations upon astrology, spontaneous generation, experimental physics — *De reductione effectuum*: need of a distinct treatment of extraordinary phenomena, but rejection of occult virtue; possibility of new diseases and new species; substantial forms and their generation or corruption; Henry's dogmatism, stock scholastic questions, and restrictions upon celestial influence; independent action of inferiors; conception of disease, medicine, and alchemy — Criticism of Henry's attitude and estimate of its importance — On the comet of 1368 — *Contra coniunctionistas* — Its opposition to the doctrine of conjunctions, criticism of astrologers, and suggestion of other causes of pestilence — Instances of Henry's scientific caliber — Simon de Phares on Henry — *De discretione spirituum* — A discussion of separate substances — Henry's discussion of the prophecies of Telesphorus — Conclusion
+  * [XXIX. OTHER OPPONENTS OF THE OCCULT 511](Volume_III_Fourteenth_and_Fifteenth_Centuries/29_Other_Opponents_of_the_Occult.md)
+    * Gerard Groot — Abandons his books of magic and turns away even from astrology — John de Livania — Nicholas Eymeric: his attacks upon invokers of demons, divination, and alchemy — Allegretti and Salutati
+  * [XXX. GUY DE CHAULIAC AND HIS CONTEMPORARIES 518](Volume_III_Fourteenth_and_Fifteenth_Centuries/30_Guy_De_Chauliac_and_His_Contemporaries.md)
+    * Guy's great work on surgery — Though sceptical, does not entirely abandon occult remedies — His attachment to astrology and separate astrological treatise — Maino de Maineri — Simon Bredon's *Trifolium* — His mathematical and astronomical writings — Nicholas of Lynn
+  * [XXXI. WORKS ON POISONS 525](Volume_III_Fourteenth_and_Fifteenth_Centuries/31_Works_on_Poisons.md)
+    * Poisoning and sorcery — Theory of occult virtue in works on poisons — Gaspar of Sarnana, William de Marra, and William de Mirica — *The Papal Garland*: its plan and content — Tormentil and pills for the pest — Delusions of melancholiacs — The bite of mad dogs and hydrophobia — Fourteen problems — The basilisk — Francis of Siena — His treatise on poisons — Account of a mad dog — His work on baths — Christophorus de Honestis on poisons — Plagiarism of his work by John Martin — Scepticism of Guy de Vigevano not continued — Future influence of our authors
+  * [XXXII. ENCYCLOPEDIAS OF THE FOURTEENTH CENTURY 546](Volume_III_Fourteenth_and_Fifteenth_Centuries/32_Encyclopedias_of_the_Fourteenth_Century.md)
+    * Farinator's edition of the *Lumen animae* — Its arrangement — Its unusual authorities — Difficulty of identifying its citations — Character of its science — Treatment of fire, air, waters, and earth — Animals, vegetation, and chemistry — Generation, medicine, and dreams — Astrological statements — The *Fons memorabilium universi* of Dominicus Bandinus — Its plan and divisions — Biographical section — Use of medieval learned authorities — The author's detractors — Duration of the universe — Geographical — General estimate — Compared with the *De originibus rerum* of William Pastrengo
+  * [XXXIII. AN ANONYMOUS TREATISE IN SIX BOOKS ON METAPHYSICS AND NATURAL PHILOSOPHY 568](Volume_III_Fourteenth_and_Fifteenth_Centuries/33_An_Anonymous_Treatise_in_Six_Books_on_Metaphysics_and_Natural_Philosophy.md)
+    * Problem of date and author — Ancients and moderns — Attitude to Aristotle — Plan of the work — Use of Albertus Magnus — Attitude to recent writers — Matter and the stars — The latitude of forms — *Maximum quod non* and *minimum quod non* — Faith in nature — Physical opinions — Problem of gravitation in a plurality of worlds — Friction the cause of heat — Land and water — Slow shifting of the earth's crust — Revolution of the earth denied — Angelic cognition — Attitude to occult arts — Allusions to alchemy
+  * [XXXIV. ASTROLOGY OF THE LATER FOURTEENTH CENTURY 585](Volume_III_Fourteenth_and_Fifteenth_Centuries/34_Astrology_of_the_Later_Fourteenth_Century.md)
+    * Charles V of France and astrology — The Hundred Years War — Dominicus de Clavasio — Failure of astrologers under Charles VI — Wenzel and astrology — John of Legnano — Astrology in his *De bello* and treatise on the rights of the Roman church over Bologna — His treatise on the comet of 1368 — A work attributed to Andreas de Sommaria: its scepticism as to astronomy but adherence to astrology — Matthaeus Guarimbertus of Parma — Other anonymous works — Peter of Limoges
+  * [XXXV. ANTONIUS DE MONTE ULMI: ASTROLOGICAL NECROMANCER AND MAGICIAN 602](Volume_III_Fourteenth_and_Fifteenth_Centuries/35_Antonius_De_Monte_Ulmi.md)
+    * Dates in his career — His work on nativities — A prognostication for 1555 attributed to him — A work on revolutions — *De occultis et manifestis* — Relation of spirits or intelligences to the constellations — Invocation of spirits — Suffumigations to be employed — Astronomical and magic images — Proper places for conjurations — Requirements of the magician — The magic circle — Antony's gloss on the images of Hermes — Borrowing from Antonius by an anonymous work on judicial astrology
+  * [XXXVI. THE ALCHEMICAL CORRESPONDENCE OF THOMAS OF BOLOGNA AND BERNARD OF TREVES 611](Volume_III_Fourteenth_and_Fifteenth_Centuries/36_The_Alchemical_Correspondence_of_Thomas_of_Bologna_and_Bernard_of_Treves.md)
+    * Thomas of Bologna and Christine de Pisan — The letter of Thomas to Bernard of Treves: the importance of experiment, a “medicine” sent to court, successive impositions of nature, colors and elements — Bernard's reply — Previous errors as to his name and date — *De chymico miraculo* and other printed works ascribed to Bernard — Citations in the reply to Thomas of other works by Bernard — The search for the philosophers' stone set forth in *De chymico miraculo* — Adherence in his reply to Thomas to the mercury alone doctrine — Question of celestial influence on the generation of metals — Works of other Bernards — Christine on her father's death and relations with Bernard
+  * [XXXVII. OTHER ALCHEMY OF THE LATER FOURTEENTH CENTURY 628](Volume_III_Fourteenth_and_Fifteenth_Centuries/37_Other_Alchemy_of_the_Later_Fourteenth_Century.md)
+    * William Sedacerius — His citations — Content of his treatise — Benvenuto of Imola's reference to alchemy and alchemists — *Stella alchimiae* of John Bombelen or Bumbeles of 1384 — His probable identity with John Dombelay — The latter's views — *Phoenix* addressed in 1399 to Martin of Aragon — John of Vienna's *Mirror of the Elements* — Peter Zelence — Divergence between the printed and manuscript texts — Content of the work — Master Vemaldus — John Tecenensis
   * \*APPENDICES
-    * [1. Magister Romanus](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/01_Magister_Romanus.md)
-    * [2. Manuscripts of Thadeus of Parma, *Expositio theorice planetarum*](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/02_Manuscripts_of_Thadeus_of_Parma_Expositio_Theorice_Planetarum.md)
-    * [3. Analysis of Alchemical MSS BN 6514 and 7156](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/03_Analysis_of_Alchemical_Mss_Bn_6514_and_7156.md)
-    * [4. Manuscripts of Alchemical Treatises Ascribed to Arnald of Villanova](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/04_Manuscripts_of_Alchemical_Treatises_Ascribed_to_Arnald_of_Villanova.md)
-    * [5. Manuscripts of the *Rosarius* Which Opens “Desiderabile desiderium . . .”](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/05_Manuscripts_of_the_Rosarius_Which_Opens_Desiderabile_Desiderium.md)
-    * [6. Manuscripts of Perscrutator, *De impressionibus aeris*](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/06_Manuscripts_of_Perscrutator_De_Impressionibus_Aeris.md)
-    * [7. Perscrutator on Tides, Latin Text](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/07_Perscrutator_on_Tides_Latin_Text.md)
-    * [8. Manuscripts of *Icocedron*](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/08_Manuscripts_of_Icocedron.md)
-    * [9. *Icocedron*, Chapter 16, Latin Text](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/09_Icocedron_Chapter_16_Latin_Text.md)
-    * [10. Manuscripts of *De essentiis essentiarum*](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/10_Manuscripts_of_De_Essentiis_Essentiarum.md)
-    * [11. Manuscripts of the Commentary of Ortolanus on the *Emerald Tablet* of Hermes](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/11_Manuscripts_of_the_Commentary_of_Ortolanus_on_the_Emerald_Tablet_of_Hermes.md)
-    * [12. Headings of the Work Which Opens, “Studio namque florenti . . .”](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/12_Headings_of_the_Work_Which_Opens_Studio_Namque_Florenti.md)
-    * [13. Titulus and Incipit of John Dombelay's *Practica* of Ortolanus](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/13_Titulus_and_Incipit_of_John_Dombelay_S_Practica_of_Ortolanus.md)
-    * [14. Andalò di Negro, *Liber iudiciorum infirmitatum*: Headings](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/14_Andalo_Di_Negro_Liber_Iudiciorum_Infirmitatum.md)
-    * [15. Canons to the Almanach of Profatius Judaeus](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/15_Canons_to_the_Almanach_of_Profatius_Judaeus.md)
-    * [16. Niccolò di Paganica, *Compendium medicinalis astrologiae*: Contents](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/16_Niccolo_Di_Paganica_Compendium_Medicinalis_Astrologiae.md)
-    * [17. Extracts from Augustine of Trent on the Year 1340, Latin Text](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/17_Extracts_from_Augustine_of_Trent_on_the_Year_1340_Latin_Text.md)
-    * [18. *De presagiis tempestatum*, Latin Text](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/18_De_Presagiis_Tempestatum_Latin_Text.md)
-    * [19. Manuscripts of the Astrological Writings of Geoffrey of Meaux](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/19_Manuscripts_of_the_Astrological_Writings_of_Geoffrey_of_Meaux.md)
-    * [20. Manuscripts of the Astrological Writings of John of Eschenden](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/20_Manuscripts_of_the_Astrological_Writings_of_John_of_Eschenden.md)
-    * [21. The Thirty Intelligences of John of Rupescissa, Latin Text](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/21_The_Thirty_Intelligences_of_John_of_Rupescissa_Latin_Text.md)
-    * [22. Manuscripts of John of Rupescissa, *De consideratione quintae essentiae*](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/22_Manuscripts_of_John_of_Rupescissa_De_Consideratione_Quintae_Essentiae.md)
-    * [23. Extracts from *De consideratione quintae essentiae*, Latin Text](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/23_Extracts_from_De_Consideratione_Quintae_Essentiae_Latin_Text.md)
-    * [24. Different Versions of the *Liber lucis* of John of Rupescissa](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/24_Different_Versions_of_the_Liber_Lucis_of_John_of_Rupescissa.md)
-    * [25. Manuscripts of the *Planetarium* of John de Dondis](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/25_Manuscripts_of_the_Planetarium_of_John_De_Dondis.md)
-    * [26. Extracts from Oresme's *Quotlibeta*, Latin Text](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/26_Extracts_from_Oresme_S_Quotlibeta_Latin_Text.md)
-    * [27. Manuscripts of Treatises by Henry of Hesse](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/27_Manuscripts_of_Treatises_by_Henry_of_Hesse.md)
-    * [28. Henry of Hesse, *De habitudine causarum*: Headings](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/28_Henry_of_Hesse_De_Habitudine_Causarum.md)
-    * [29. Henry of Hesse, *De reductione effectuum*: Headings](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/29_Henry_of_Hesse_De_Reductione_Effectuum.md)
-    * [30. Henry of Hesse, *Quaestio de cometa*: Headings](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/30_Henry_of_Hesse_Quaestio_De_Cometa.md)
-    * [31. Henry of Hesse, *Contra coniunctionistas*: Headings](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/31_Henry_of_Hesse_Contra_Coniunctionistas.md)
-    * [32. Experiment of Raising a Flat Plate from the Surface of Water: Latin Text](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/32_Experiment_of_Raising_a_Flat_Plate_from_the_Surface_of_Water.md)
-    * [33. Manuscripts of Dominicus Bandinus, *Fons memorabilium universi*](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/33_Manuscripts_of_Dominicus_Bandinus_Fons_Memorabilium_Universi.md)
-    * [34. An Anonymous Treatise on Metaphysics and Natural Philosophy: Headings](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/34_An_Anonymous_Treatise_on_Metaphysics_and_Natural_Philosophy.md)
-    * [35. The Article of Paris Concerning the Soul of Christ and the Soul of Judas](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/35_The_Article_of_Paris_Concerning_the_Soul_of_Christ_and_the_Soul_of_Judas.md)
-    * [36. Matthaeus de Guarimbertis, *De radiis et aspectibus planetarum*](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/36_Matthaeus_De_Guarimbertis_De_Radiis_Et_Aspectibus_Planetarum.md)
-    * [37. Manuscripts of John Bombelen or Bumbeles, *Stella alchimiae*](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/37_Manuscripts_of_John_Bombelen_or_Bumbeles_Stella_Alchimiae.md)
-    * [38. Manuscripts of Petrus de Zelence, *De occultis naturae*](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/38_Manuscripts_of_Petrus_De_Zelence_De_Occultis_Naturae.md)
+    * [1. Magister Romanus 647](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/01_Magister_Romanus.md)
+    * [2. Manuscripts of Thadeus of Parma, *Expositio theorice planetarum* 649](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/02_Manuscripts_of_Thadeus_of_Parma_Expositio_Theorice_Planetarum.md)
+    * [3. Analysis of Alchemical MSS BN 6514 and 7156 650](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/03_Analysis_of_Alchemical_Mss_Bn_6514_and_7156.md)
+    * [4. Manuscripts of Alchemical Treatises Ascribed to Arnald of Villanova 654](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/04_Manuscripts_of_Alchemical_Treatises_Ascribed_to_Arnald_of_Villanova.md)
+    * [5. Manuscripts of the *Rosarius* Which Opens “Desiderabile desiderium . . .” 676](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/05_Manuscripts_of_the_Rosarius_Which_Opens_Desiderabile_Desiderium.md)
+    * [6. Manuscripts of Perscrutator, *De impressionibus aeris* 678](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/06_Manuscripts_of_Perscrutator_De_Impressionibus_Aeris.md)
+    * [7. Perscrutator on Tides, Latin Text 679](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/07_Perscrutator_on_Tides_Latin_Text.md)
+    * [8. Manuscripts of *Icocedron* 682](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/08_Manuscripts_of_Icocedron.md)
+    * [9. *Icocedron*, Chapter 16, Latin Text 683](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/09_Icocedron_Chapter_16_Latin_Text.md)
+    * [10. Manuscripts of *De essentiis essentiarum* 684](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/10_Manuscripts_of_De_Essentiis_Essentiarum.md)
+    * [11. Manuscripts of the Commentary of Ortolanus on the *Emerald Tablet* of Hermes 686](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/11_Manuscripts_of_the_Commentary_of_Ortolanus_on_the_Emerald_Tablet_of_Hermes.md)
+    * [12. Headings of the Work Which Opens, “Studio namque florenti . . .” 688](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/12_Headings_of_the_Work_Which_Opens_Studio_Namque_Florenti.md)
+    * [13. Titulus and Incipit of John Dombelay's *Practica* of Ortolanus 692](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/13_Titulus_and_Incipit_of_John_Dombelay_S_Practica_of_Ortolanus.md)
+    * [14. Andalò di Negro, *Liber iudiciorum infirmitatum*: Headings 692](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/14_Andalo_Di_Negro_Liber_Iudiciorum_Infirmitatum.md)
+    * [15. Canons to the Almanach of Profatius Judaeus 694](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/15_Canons_to_the_Almanach_of_Profatius_Judaeus.md)
+    * [16. Niccolò di Paganica, *Compendium medicinalis astrologiae*: Contents 698](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/16_Niccolo_Di_Paganica_Compendium_Medicinalis_Astrologiae.md)
+    * [17. Extracts from Augustine of Trent on the Year 1340, Latin Text 699](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/17_Extracts_from_Augustine_of_Trent_on_the_Year_1340_Latin_Text.md)
+    * [18. *De presagiis tempestatum*, Latin Text 707](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/18_De_Presagiis_Tempestatum_Latin_Text.md)
+    * [19. Manuscripts of the Astrological Writings of Geoffrey of Meaux 715](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/19_Manuscripts_of_the_Astrological_Writings_of_Geoffrey_of_Meaux.md)
+    * [20. Manuscripts of the Astrological Writings of John of Eschenden 717](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/20_Manuscripts_of_the_Astrological_Writings_of_John_of_Eschenden.md)
+    * [21. The Thirty Intelligences of John of Rupescissa, Latin Text 722](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/21_The_Thirty_Intelligences_of_John_of_Rupescissa_Latin_Text.md)
+    * [22. Manuscripts of John of Rupescissa, *De consideratione quintae essentiae* 725](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/22_Manuscripts_of_John_of_Rupescissa_De_Consideratione_Quintae_Essentiae.md)
+    * [23. Extracts from *De consideratione quintae essentiae*, Latin Text 730](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/23_Extracts_from_De_Consideratione_Quintae_Essentiae_Latin_Text.md)
+    * [24. Different Versions of the *Liber lucis* of John of Rupescissa 734](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/24_Different_Versions_of_the_Liber_Lucis_of_John_of_Rupescissa.md)
+    * [25. Manuscripts of the *Planetarium* of John de Dondis 740](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/25_Manuscripts_of_the_Planetarium_of_John_De_Dondis.md)
+    * [26. Extracts from Oresme's *Quotlibeta*, Latin Text 741](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/26_Extracts_from_Oresme_S_Quotlibeta_Latin_Text.md)
+    * [27. Manuscripts of Treatises by Henry of Hesse 743](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/27_Manuscripts_of_Treatises_by_Henry_of_Hesse.md)
+    * [28. Henry of Hesse, *De habitudine causarum*: Headings 751](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/28_Henry_of_Hesse_De_Habitudine_Causarum.md)
+    * [29. Henry of Hesse, *De reductione effectuum*: Headings 754](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/29_Henry_of_Hesse_De_Reductione_Effectuum.md)
+    * [30. Henry of Hesse, *Quaestio de cometa*: Headings 755](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/30_Henry_of_Hesse_Quaestio_De_Cometa.md)
+    * [31. Henry of Hesse, *Contra coniunctionistas*: Headings 757](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/31_Henry_of_Hesse_Contra_Coniunctionistas.md)
+    * [32. Experiment of Raising a Flat Plate from the Surface of Water: Latin Text 759](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/32_Experiment_of_Raising_a_Flat_Plate_from_the_Surface_of_Water.md)
+    * [33. Manuscripts of Dominicus Bandinus, *Fons memorabilium universi* 759](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/33_Manuscripts_of_Dominicus_Bandinus_Fons_Memorabilium_Universi.md)
+    * [34. An Anonymous Treatise on Metaphysics and Natural Philosophy: Headings 761](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/34_An_Anonymous_Treatise_on_Metaphysics_and_Natural_Philosophy.md)
+    * [35. The Article of Paris Concerning the Soul of Christ and the Soul of Judas 766](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/35_The_Article_of_Paris_Concerning_the_Soul_of_Christ_and_the_Soul_of_Judas.md)
+    * [36. Matthaeus de Guarimbertis, *De radiis et aspectibus planetarum* 768](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/36_Matthaeus_De_Guarimbertis_De_Radiis_Et_Aspectibus_Planetarum.md)
+    * [37. Manuscripts of John Bombelen or Bumbeles, *Stella alchimiae* 770](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/37_Manuscripts_of_John_Bombelen_or_Bumbeles_Stella_Alchimiae.md)
+    * [38. Manuscripts of Petrus de Zelence, *De occultis naturae* 771](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/38_Manuscripts_of_Petrus_De_Zelence_De_Occultis_Naturae.md)
 
 ## Volume IV
 
-* \*Volume IV: Fourteenth and Fifteenth Centuries
-  * [THE LULLIAN ALCHEMICAL COLLECTION](Volume_IV_Fourteenth_and_Fifteenth_Centuries/38_The_Lullian_Alchemical_Collection.md)
-  * [BLASIUS OF PARMA](Volume_IV_Fourteenth_and_Fifteenth_Centuries/39_Blasius_of_Parma.md)
-  * [JACOBUS ANGELUS ON THE COMET OF 1402](Volume_IV_Fourteenth_and_Fifteenth_Centuries/40_Jacobus_Angelus_on_the_Comet_of_1402.md)
-  * [ASTROLOGICAL PREDICTION: 1405-1435](Volume_IV_Fourteenth_and_Fifteenth_Centuries/41_Astrological_Prediction.md)
-  * [PIERRE D'AILLY: CARDINAL AND DEFENDER OF ASTROLOGY](Volume_IV_Fourteenth_and_Fifteenth_Centuries/42_Pierre_D_Ailly.md)
-  * [JEAN GERSON: A PRE-REFORMATION PURITAN](Volume_IV_Fourteenth_and_Fifteenth_Centuries/43_Jean_Gerson.md)
-  * [ASTROLOGICAL SURGERY AND MEDICINE](Volume_IV_Fourteenth_and_Fifteenth_Centuries/44_Astrological_Surgery_and_Medicine.md)
-  * [GIOVANNI DA FONTANA: THE APPLICATION OF MECHANICAL INGENUITY TO SCIENCE](Volume_IV_Fourteenth_and_Fifteenth_Centuries/45_Giovanni_Da_Fontana.md)
-  * [MICHAEL SAVONAROLA](Volume_IV_Fourteenth_and_Fifteenth_Centuries/46_Michael_Savonarola.md)
-  * [ANTONIO GUAINERI](Volume_IV_Fourteenth_and_Fifteenth_Centuries/47_Antonio_Guaineri.md)
-  * [JOHN DE FUNDIS AND GIORGIO ANSELMI](Volume_IV_Fourteenth_and_Fifteenth_Centuries/48_John_De_Fundis_and_Giorgio_Anselmi.md)
-  * [NICHOLAS OF HUNGARY AND NICCOLÒ DE COMITIBUS](Volume_IV_Fourteenth_and_Fifteenth_Centuries/49_Nicholas_of_Hungary_and_Niccolo_De_Comitibus.md)
-  * [THEOLOGY AND ASTROLOGY](Volume_IV_Fourteenth_and_Fifteenth_Centuries/50_Theology_and_Astrology.md)
-  * [CENSORS OF SUPERSTITION](Volume_IV_Fourteenth_and_Fifteenth_Centuries/51_Censors_of_Superstition.md)
-  * [TWO LIBERAL INQUISITORS](Volume_IV_Fourteenth_and_Fifteenth_Centuries/52_Two_Liberal_Inquisitors.md)
-  * [ALCHEMY THROUGH THE FIFTEENTH CENTURY](Volume_IV_Fourteenth_and_Fifteenth_Centuries/53_Alchemy_Through_the_Fifteenth_Century.md)
-  * [CONRAD HEINGARTER OF ZURICH AS AN ASTROLOGER](Volume_IV_Fourteenth_and_Fifteenth_Centuries/54_Conrad_Heingarter_of_Zurich_as_an_Astrologer.md)
-  * [CONRAD HEINGARTER AS A PHYSICIAN](Volume_IV_Fourteenth_and_Fifteenth_Centuries/55_Conrad_Heingarter_as_a_Physician.md)
-  * [HUMANISM IN RELATION TO NATURAL AND OCCULT SCIENCE](Volume_IV_Fourteenth_and_Fifteenth_Centuries/56_Humanism_in_Relation_to_Natural_and_Occult_Science.md)
-  * [COMETS AND COURTS](Volume_IV_Fourteenth_and_Fifteenth_Centuries/57_Comets_and_Courts.md)
-  * [ASTROLOGICAL PREDICTIONS: 1464-1500](Volume_IV_Fourteenth_and_Fifteenth_Centuries/58_Astrological_Predictions.md)
-  * [MAGIC IN DISPUTE, I: PICO DELLA MIRANDOLA, BERNARD BASIN, PEDRO GARCIA](Volume_IV_Fourteenth_and_Fifteenth_Centuries/59_Magic_in_Dispute_I.md)
-  * [MAGIC IN DISPUTE, II: JACQUES LEFÈVRE D'ÉTAPLES, REUCHLIN, TRITHEMIUS](Volume_IV_Fourteenth_and_Fifteenth_Centuries/60_Magic_in_Dispute_II.md)
-  * [ASTROLOGY AT BAY, I: PICO DELLA MIRANDOLA](Volume_IV_Fourteenth_and_Fifteenth_Centuries/61_Astrology_at_Bay_I.md)
-  * [ASTROLOGY AT BAY, II: SIMON DE PHARES](Volume_IV_Fourteenth_and_Fifteenth_Centuries/62_Astrology_at_Bay_II.md)
-  * [FICINO THE PHILOSOPHASTER](Volume_IV_Fourteenth_and_Fifteenth_Centuries/63_Ficino_the_Philosophaster.md)
-  * [JEROME TORRELLA ON ASTROLOGICAL IMAGES](Volume_IV_Fourteenth_and_Fifteenth_Centuries/64_Jerome_Torrella_on_Astrological_Images.md)
-  * [A PHYSICIAN OF FLORENCE: ANTONIO BENIVIENI](Volume_IV_Fourteenth_and_Fifteenth_Centuries/65_A_Physician_of_Florence.md)
-  * [THE ATTACK ON PLINY](Volume_IV_Fourteenth_and_Fifteenth_Centuries/66_The_Attack_on_Pliny.md)
-  * [CONCLUSION](Volume_IV_Fourteenth_and_Fifteenth_Centuries/67_Conclusion.md)
+* \*Volume IV
+
+  * [Volume IV: Fourteenth and Fifteenth Centuries](Volume_IV_Fourteenth_and_Fifteenth_Centuries/00_Front_Matter.md)
+  * [XXXVIII. THE LULLIAN ALCHEMICAL COLLECTION 3](Volume_IV_Fourteenth_and_Fifteenth_Centuries/38_The_Lullian_Alchemical_Collection.md)
+    * Our attitude thereto — Problem of dating — Attitude of the true Raymond Lull to alchemy — The *Questions* of Thomas of Arras — Tale of Lull's conversion to alchemy by Arnold of Villanova — Lullian alchemical treatises seldom dated in the manuscripts — And most of the dates given are after Raymond's death — The entire group of dates from 1319 to 1363 seems unreliable — Unlikely that another Raymond has been confused with Lull — Raymundus Galfredus and Raymundus de Terminis, miles — Interrelation of works in the Lullian alchemical collection — Unreliability of mutual citation as a chronological clue — Age of different manuscripts — Origin of the collection — Formation of the Lullian legend — Needless multiplication of titles — Treatises with a stock, late introduction — *Testamentum novissimum* — Treatises which are probably the oldest — Use of letters of the alphabet and other Lullian features — Lull a congenial model for alchemical writers — *The Testament*: its component parts, citations and personal allusions of its *Theorica* — Leading ideas in *Theorica* and *Codicil* — Scholastic conceptions and later humanist emendations of style — The Lullian perversion of Rupescissa's *Fifth Essence* and its *Tertia distinctio* — The dialogues with the monk — *De cura individuorum* — Raymond's final disputation with the monk — *Lapidarius* — *Magic art* — *Ars intellectiva* — *De intentione alchimistarum* — *Apertorium* — *Anima artis* — *Epistola accurtationis* — *Investigatio secreti occulti* — *Aphorisms* — Three works on the border-line between alchemy and medicine — *On degrees of the great medicine* — Potable gold — *Experiments* — *Vade mecum* — *Potestas divitiarum* — *De mirabilibus rebus* is not alchemical — “Iste est modus de lapide minerali” — Raymond Lull as represented in an edition of 1523
+  * [XXXIX. BLASIUS OF PARMA 65](Volume_IV_Fourteenth_and_Fifteenth_Centuries/39_Blasius_of_Parma.md)
+    * His academic career — An astrological prediction — Copies of his works multiplied — A forced recantation — Termination of his academic career — Story of his relations with Vittorino da Feltre — His reputation after his death — Classification of his writings — Questions on perspective — The treatise on weights — Judgment for 1405 — Similar interests of Prosdocimo de' Beldomandi
+  * [XL. JACOBUS ANGELUS ON THE COMET OF 1402 80](Volume_IV_Fourteenth_and_Fifteenth_Centuries/40_Jacobus_Angelus_on_the_Comet_of_1402.md)
+    * Simon de Phares on predictions from the comet of 1402 — Iacobus Engelhart or Angeli of Ulm — Other persons of like name — Description of the comet and of three “dispositions in the air” which preceded it — Regions it will affect — Comets of the more remote past and of the fourteenth century — A pious conclusion
+  * [XLI. ASTROLOGICAL PREDICTION: 1405-1435 88](Volume_IV_Fourteenth_and_Fifteenth_Centuries/41_Astrological_Prediction.md)
+    * Predictions for 1405 of Henry Andrea of Gislingen and Melletus de Russis of Forlì — Simon de Phares on other predictions of this time — Judgments by Peter of Monte Alcino for the years 1418, 1419, 1421, 1430, and 1448 — Various other predictions — John de Rubeis — Thomas Broun — John Holbrooke, Leonard of Bertipaglia, and others — History related to astrology
+  * [XLII. PIERRE D'AILLY: CARDINAL AND DEFENDER OF ASTROLOGY 101](Volume_IV_Fourteenth_and_Fifteenth_Centuries/42_Pierre_D_Ailly.md)
+    * His attention to astrology — And to natural science — Acquaintance with previous authors — *De legibus et sectis* — Relation of the stars to the flood and the birth of Christ — Doctrine of conjunctions — Antichrist and the end of the world — Criticisms of astrology — Answers Oresme — Letter to Gerson — D'Ailly's works escape unscathed in the 1494 condemnation of books in the library of Simon de Phares
+  * [XLIII. JEAN GERSON: A PRE-REFORMATION PURITAN 114](Volume_IV_Fourteenth_and_Fifteenth_Centuries/43_Jean_Gerson.md)
+    * His viewpoint is primarily theological — Allusion to experiments of natural philosophy — Less interested in astrology than d'Ailly — His *Trilogy of Astrology Theologized* — Uncertainty of astrology — Angels or intelligences — How far to follow astrologers? — *Astrological books which are* *not to be tolerated* — Observance of beginnings opposed — Opposition to images and characters, even in medicine — Reproof to a member of the Montpellier medical faculty — Such interference unusual — *Errors concerning the magic art* — Allowance now made for influence on the imagination and for natural magic — Contemporary sceptics as to the existence of demons — Popular religious superstitions — Contemporary visions — Simon de Phares on Gerson
+  * [XLIV. ASTROLOGICAL SURGERY AND MEDICINE 132](Volume_IV_Fourteenth_and_Fifteenth_Centuries/44_Astrological_Surgery_and_Medicine.md)
+    * Petrus de Argellata — Relation of his six books on surgery to Avicenna — Personal experiences — Tendency to astrological and fantastic therapeutic — The *Amicus medicorum* of Jean Ganivet — Its admirably clear arrangement and astrological content — Case of the dean of Vienne — Controversy of 1437 at Paris concerning bleeding — Use of almanachs and astrolabe in medicine — Further details about Roland Scriptoris — Lists of dangerous days — A treatise of astronomical physics — John of Bruges on conjunctions — Petrus de Iovenetis of Bologna
+  * [XLV. GIOVANNI DA FONTANA: THE APPLICATION OF MECHANICAL INGENUITY TO SCIENCE 150](Volume_IV_Fourteenth_and_Fifteenth_Centuries/45_Giovanni_Da_Fontana.md)
+    * A work ascribed to Azalus — Its plan — Evidence that its author lived in the first half of the fifteenth century — And that he is Giovanni da Fontana — His other writings — Analysis of the *Liber de omnibus rebus naturalibus* — Position of the earth — Instances of his attitude to experiment and the occult — Geographical knowledge — Southern hemisphere not uninhabited — But western hemisphere must be under water — Sources of Fontana's knowledge — Very different geographical attitude of John Calderia; his astrology — Fontana's pride in contemporary meteorology and cartography, mechanical progress and invention — Stories of his time — Citation and criticism of previous authors — Inclination towards astrological necromancy — The notory art — Images — *Libellus de speculo mikesi* — *Speculi almukesi compositio* — *Protheus* — Sante Ardoino of Pesaro — Venice as a center of scientific activity and information
+  * [XLVI. MICHAEL SAVONAROLA 183](Volume_IV_Fourteenth_and_Fifteenth_Centuries/46_Michael_Savonarola.md)
+    * His life and academic career — *Practica medicinae* — Other works — Contents of the *Practica* — *The Mirror of Physiognomy* — The conception of *complexio* — Address to Lionello d'Este — Plan of the treatise — Latitude of forms — Measurement of the human body: the canon — Ethnological observations — The artistic temperament — Quaint biology and astrology — Experimental verification — The work on baths to Borso d'Este — Problem of its date — Savonarola's pride in it and the *Mirror of Physiognomy* — A new theory — Previous works on baths — Plan and content of Savonarola's work—Authority and experience — Carmagnola and Gattamelata — Mineral baths not beneficial in all cases — Abandoned and new baths — Disputes concerning the cooling of hot water — Virtues of baths are not occult — Theory of leap years; influence of the planets — Mineralogy and alchemy — Superstition — Future influence.
+  * [XLVII. ANTONIO GUAINERI 215](Volume_IV_Fourteenth_and_Fifteenth_Centuries/47_Antonio_Guaineri.md)
+    * Sketch of his career — His writings — Claims for his pest tract — Peter of Abano and other authorities — Contemporary practice — Other local color — Pious phraseology — Discussion of poisons — Recent experiences — Occult influence affirmed — Can poisons be timed? — Ligatures and suspensions — Virtues of gems — Astrology — Treatment of insane lady — Astral influence on pest — Explanation why ceremonial is employed in medical practice — Medicine and alchemy
+  * [XLVIII. JOHN DE FUNDIS AND GIORGIO ANSELMI 232](Volume_IV_Fourteenth_and_Fifteenth_Centuries/48_John_De_Fundis_and_Giorgio_Anselmi.md)
+    * John Paul Lauratius de Fundis — His *Sphere* and *Theory of the Planets* — His prediction for 1435 — Divination in his work on the duration of the world — His defense of astrology against Oresme in 1451 — His commentary on the *Sphere* of Sacrobosco — Another work on judicial astrology which may be by John — Its chapters on images and rings — Great nigromancers or experimenters must be born such — Allusion of Trithemius to Anselm of Parma — Date and interests of Giorgio Anselmi — *Theoremata radicalia* — Its discussion of images
+  * [XLIX. NICHOLAS OF HUNGARY AND NICCOLÒ DE COMITIBUS 247](Volume_IV_Fourteenth_and_Fifteenth_Centuries/49_Nicholas_of_Hungary_and_Niccolo_De_Comitibus.md)
+    * Nicholas of Hungary and his *Liber anaglypharum* — An attempt to revive waning astrology — Incompleteness of Quetif and Echard's account — The manuscripts — Complete support of astrological doctrine in all its ramifications — Work of Niccolò de Comitibus for his son on weather prediction — His treatise on the triple movement of the eighth sphere — Plan of the work on weather prediction — A list of past earthquakes — Pest, contagion, and circulation of the blood — Prediction of Nicolaus Karlo for 1445 and of Martin de Przemislia for 1451
+  * [L. THEOLOGY AND ASTROLOGY 257](Volume_IV_Fourteenth_and_Fifteenth_Centuries/50_Theology_and_Astrology.md)
+    * Problem of the identity of Curatus de Ziessele — A disputation at Louvain on the order of the universe — “Natural theology from astrological truth” — Proportion between beings constituting the universe — Criticism of past authors — Our criticism of him — An astrological peroration — Nannius or Annius of Viterbo — His attempt to show the *Apocalypse* and astrology in close agreement — Conrad Wimpina *De nobilitate celestis corporis* — Are the heavens animated? — The intelligences — Astrology and demonology
+  * [LI. CENSORS OF SUPERSTITION 274](Volume_IV_Fourteenth_and_Fifteenth_Centuries/51_Censors_of_Superstition.md)
+    * Popular superstitions of the later middle ages illustrated from Lorraine: signs of the future, guards against sorcery, spirits, and disease, sex and agricultural magic, cats and herbs — *Sophologium* of Jacobus Magnus on the magic arts — Nikolaus Jauer or Nicholas de Gawir's *De superstitionibus* on demons and popular superstitions — John of Frankfurt — Nicholas von Dinkelsbühl — James the Carthusian — On demons and their illusions — Attitude to divination — On the apparitions of souls of the dead — Ways to lay them — Leuwis de Rickel or Dionysius the Carthusian *Contra vitia superstitiorum*; attitude to divination — Thomas Ebendorfer of Haselbach — Sozinus *De sortibus* — Attitude to astrology — To popular observances — William de Bechis of Florence on spirits — Petrus Mamoris — His repetitions and contradictions — Strange stories — Powers of demons — Henry de Gorichem
+  * [LII. TWO LIBERAL INQUISITORS 308](Volume_IV_Fourteenth_and_Fifteenth_Centuries/52_Two_Liberal_Inquisitors.md)
+    * Raphael de Pornasio *De arte magica* — Ascribes magic to the demons — But it is often illusory — His sceptical opponents — Franciscus Florentinus — Education and personality — His other writings — The *De quorundam astrologorum parvipendendis iudiciis* — Deep respect shown for the science of astrology — Peter of Abano's acquittal recounted — Influence of the stars on the progress of civilization and religion — Question of the birth of Christ — Reference to the fate of Cecco d'Ascoli — Less favorable to other forms of divination — Magic and demons — Mere study of magic not illicit — Not all incantations evil — Occult virtue accepted — Strict toward popular superstition and exaggeration of Christian rites — Relation to the witchcraft persecution — Tale of the lost money
+  * [LIII. ALCHEMY THROUGH THE FIFTEENTH CENTURY 332](Volume_IV_Fourteenth_and_Fifteenth_Centuries/53_Alchemy_Through_the_Fifteenth_Century.md)
+    * Fewer new compositions than in the fourteenth century — Lack of printed works — Authors and treatises of doubtful date — Gerald de Morangia — Jacobus de Garandia — Bernard de Grava — *Gloria mundi* of Winandus — Alanus — Floranus — Scarcity of alchemical manuscripts in the library of Amplonius Ratinck — *Practicae* of 1430 and 1432 — Disputation of 1440 of Hugh of Siena at Bologna — William Fabri and Amadeus VIII of Savoy — Alchemical transcription and composition of 1452-1462 — Jacques Foulon — Cosimo de' Medici to Pius II — Trithemius concerning alchemical archbishops of Treves — Alchemy at Venice — Works of Christopher of Paris — Of George Ripley — Alberto Bruni on alchemy — Angelo of Chivasso sceptical — Jerome Zanettini
+  * [LIV. CONRAD HEINGARTER OF ZURICH AS AN ASTROLOGER 357](Volume_IV_Fourteenth_and_Fifteenth_Centuries/54_Conrad_Heingarter_of_Zurich_as_an_Astrologer.md)
+    * His life and writings; their chronology — The comet of 1472 — Annual prediction for 1476 — Commentary on the *Quadripartitum* of Ptolemy — Style and importance of his works — Arguments and authorities for astrology — Defence of astrologers against the charge of making many inconsistent and contrary predictions — Nature of his forecasts — View as to the habitable world — Astronomical images in medicine — Less favorable to ligatures and suspensions
+  * [LV. CONRAD HEINGARTER AS A PHYSICIAN 374](Volume_IV_Fourteenth_and_Fifteenth_Centuries/55_Conrad_Heingarter_as_a_Physician.md)
+    * His especial attention to astrological medicine — Importance of the patient's nativity — Observation of the constellations — Phlebotomy — Danger of laxatives — Praise of exercise — Diet — Bathing — Drinking — Rules as to sleeping — Compound medicines — Risk from narcotics — Things to shun — Plain speaking by the physician — *Complexio* of Jehan de la Gutte — Duke of Bourbon warned against quacks — Threats from the stars — The duke praised as a Maecenas
+  * [LVI. HUMANISM IN RELATION TO NATURAL AND OCCULT SCIENCE 386](Volume_IV_Fourteenth_and_Fifteenth_Centuries/56_Humanism_in_Relation_to_Natural_and_Occult_Science.md)
+    * Astrology of Sicco Polentone and Filippo Callimachus — Poggio — Nicholas of Cusa — *The Static Experiments* — Aeneas Sylvius — Filelfo — George of Trebizond — Pier Candido Decembrio: five books on animals, *De genitura hominis* — Galeotto Marzio: *De incognitis vulgo*, *De doctrina promiscua* — Lorenzo Bonincontri: career, astrological compositions, *Fasti*, *On Things Divine and Natural*
+  * [LVII. COMETS AND COURTS 413](Volume_IV_Fourteenth_and_Fifteenth_Centuries/57_Comets_and_Courts.md)
+    * Comet of 1456 — Various predictions — Calixtus III — Giannozzo Manetti on the earthquakes of that year — Matthew of Aquila on the same — William de Bechis to Piero de' Medici — An anonymous treatise on the comet of 1468 — Martin of Zagreb on the same — Comet of 1472 — John de Bossis on it — Martin again — Laurens Hutz — Angelo Cato — Various other discussions of the comet of 1472 — Toscanelli's observation of comets and attitude to astrology — Frederick III — The court of Milan — Lorenzo de' Medici and Benedetto Maffei — Arnoldus Paludanus at the French court — Henry VII
+  * [LVIII. ASTROLOGICAL PREDICTIONS: 1464-1500 438](Volume_IV_Fourteenth_and_Fifteenth_Centuries/58_Astrological_Predictions.md)
+    * For the year 1464 by Antonius de Camera, Nannius of Viterbo, Petrus Verruensis, John of Speyer — Simon de Phares on others — Nicholas the German at Florence — Chiromancy of Lawrence Mandelkern — Correspondence of Regiomontanus and James of Speyer — Predictions for 1467-1470 — A disputation — Jehan and Gaspard Laet — Leonardus Qualea — John of Glogau: his *Summa* — Predictions for 1479 and during the next decade — At Cracow, Leipzig, etc. — Battista Piasio — Girolamo Manfredi — Baldinus de Baldinis — Nicoletus Teatinus — Christopher of Glatz — Bernardino de Luntis — Augustonus — Avogaro — Bonetus de Latis — Alexander VI — Arquato *De eversione Europae* — Eustachius Candidus — Lichtenberger — Domenico Maria Novara — Scribanarius — Predictions for 1495 and 1497-1500 — Ludovicus de Rigiis
+  * [LIX. MAGIC IN DISPUTE, I: PICO DELLA MIRANDOLA, BERNARD BASIN, PEDRO GARCIA 485](Volume_IV_Fourteenth_and_Fifteenth_Centuries/59_Magic_in_Dispute_I.md)
+    * Question as to Pico's importance — Fernandus of Cordova — Pico's theses on magic and cabala — Vespers of a candidate at Paris — Contrary argument of Bernard Basin — Case of Arnold Desmarets — Another parallel at Heidelberg — Relation of magic to demons and heresy — Condemnation of certain of Pico's articles — Astrology, natural magic, and occultism in them — His *Apology* and the papal bull — Garcia's reply to the *Apology* — Occult virtues held to be diabolical — Experimental science decried — Opposition to natural divination — Astronomical and religious images — Incantations and the power of words or numbers — Genuineness of cabala denied — Archangelo de Burgo Nuovo's defence of Pico against Garcia — Pico's later years, disputations, and other writings — Altered attitude to magic in his work against astrology
+  * [LX. MAGIC IN DISPUTE, II: JACQUES LEFÈVRE D'ÉTAPLES, REUCHLIN, TRITHEMIUS 512](Volume_IV_Fourteenth_and_Fifteenth_Centuries/60_Magic_in_Dispute_II.md)
+    * Jacques Lefèvre d'Étaples — His relation to humanism and religious reform — Date and dedication of his work on natural magic — Manuscripts of it — Its content — Reuchlin's *De verbo mirifico* — Its style and character — Natural science belittled — Astrology and magic even more severely criticized — Power of words — Tetragrammaton and name of Jesus — Conflict of John and Cynops — Mystic numbers and occult virtues — Letters of 1499 by Trithemius announcing the *Steganographia* — Two anonymous disputations
+  * [LXI. ASTROLOGY AT BAY, I: PICO DELLA MIRANDOLA 529](Volume_IV_Fourteenth_and_Fifteenth_Centuries/61_Astrology_at_Bay_I.md)
+    * Appeal to past authority in Pico's first book—Attitude to spurious works — Lack of plan in Pico's remaining books — Uncertainty of prediction — Nature of astral influence — Inconsistent position on occult virtue — Further features of the third book — Argument from chance events — Further contents of fourth book — Conjunctions attacked — Contents of the sixth, seventh, eighth, ninth, and remaining books — Effect produced by Pico's work — Pirovano's *Defense of Astronomy*
+  * [LXII. ASTROLOGY AT BAY, II: SIMON DE PHARES 544](Volume_IV_Fourteenth_and_Fifteenth_Centuries/62_Astrology_at_Bay_II.md)
+    * Previous cases of Giorgio da Novara and Hartung Gernod — Career of Simon de Phares — His condemnation at Lyons and appeal to the Parliament of Paris — Report of the faculty of theology — Position of the king — Was Simon or his detractor confounded? — The *Recueil* — A historical defense — Previous persecutions — Loys de Langle — Simon's complex of science and superstition — Slight future influence — A magician at Lyons — Aegidius de Wissekerke — Fausto Andrelini — Paul of Middelburg
+  * [LXIII. FICINO THE PHILOSOPHASTER 562](Volume_IV_Fourteenth_and_Fifteenth_Centuries/63_Ficino_the_Philosophaster.md)
+    * His *Apology* — Soul and spirit — Neo-Platonic theory of demons — Occult science in *De vita studiosorum* — In *De vita coelitus comparanda* — Sermon on the star of the Magi — Attitude to astrology in his letters — Acceptance of nativities and elections — Yet criticism of astrologers — Relation to Pico's attack on astrology
+  * [LXIV. JEROME TORRELLA ON ASTROLOGICAL IMAGES 574](Volume_IV_Fourteenth_and_Fifteenth_Centuries/64_Jerome_Torrella_on_Astrological_Images.md)
+    * His family, career, and other writings — Past writers on images utilized by him — Albertists and Thomists — The gold seal of a lion again — Torrella's position — Belief in astrological medicine — Natural aptitudes follow nativities — Doctrine of conjunctions — Geomancy — Prophecies of hermits
+  * [LXV. A PHYSICIAN OF FLORENCE: ANTONIO BENIVIENI 586](Volume_IV_Fourteenth_and_Fifteenth_Centuries/65_A_Physician_of_Florence.md)
+    * Former praise of him — His autopsies — Sensational character — Credulity and superstition — Cures and deaths — Scientific curiosity and originality — Danger of exaggerating the importance of early printed works — Benivieni's *Rule of Health*
+  * [LXVI. THE ATTACK ON PLINY 593](Volume_IV_Fourteenth_and_Fifteenth_Centuries/66_The_Attack_on_Pliny.md)
+    * *De Plinii erroribus* of Nicolaus Leonicenus — *Pliniana defensio* of Pandolphus Collenucius — The attack textual rather than rational or scientific — Failure to criticize Pliny for his superstition — Superior botanical knowledge of Pliny's defender — *Castigationes* of Hermolaus Barbarus — Later additions to the work of Leonicenus — Discussion of the viper — His apology for a medical translation — Future significance of the attack on Pliny — Pliny still a dominating figure.
+  * [LXVII. CONCLUSION 611](Volume_IV_Fourteenth_and_Fifteenth_Centuries/67_Conclusion.md)
   * \*APPENDICES
-    * [39. Manuscripts in Continental Libraries of Works in the Lullian Alchemical Collection](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/39_Manuscripts_in_Continental_Libraries_of_Works_in_the_Lullian_Alchemical_Collection.md)
-    * [40. Manuscripts of Works by Blasius of Parma](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/40_Manuscripts_of_Works_by_Blasius_of_Parma.md)
-    * [41. Jacobus Angelus on the Events of 1382-1388: Latin Text](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/41_Jacobus_Angelus_on_the_Events_of_1382_1388.md)
-    * [42. Meteorological Phenomena Preceding the Comet of 1402: Latin Text](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/42_Meteorological_Phenomena_Preceding_the_Comet_of_1402.md)
-    * [43. Giovanni da Fontana, *Metrologum de pisce cane et volucre*: Headings](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/43_Giovanni_Da_Fontana_Metrologum_De_Pisce_Cane_Et_Volucre.md)
-    * [44. John Calderia, *Liber canonum astrologiae*: Headings](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/44_John_Calderia_Liber_Canonum_Astrologiae.md)
-    * [45. Michael Savonarola, *De balneis*: Headings](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/45_Michael_Savonarola_De_Balneis.md)
-    * [46. Editions and Manuscripts of the Works of Guaynerius](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/46_Editions_and_Manuscripts_of_the_Works_of_Guaynerius.md)
-    * [47. Guaynerius on Poisons: Headings](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/47_Guaynerius_on_Poisons.md)
-    * [48. Georgio Anselmi, *Theoremata radicalia*: Headings](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/48_Georgio_Anselmi_Theoremata_Radicalia.md)
-    * [49. Manuscripts of Nicholas of Hungary, *Liber anaglypharum*](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/49_Manuscripts_of_Nicholas_of_Hungary_Liber_Anaglypharum.md)
-    * [50. Manuscripts of Works of Niccolò de Comitibus](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/50_Manuscripts_of_Works_of_Niccolo_De_Comitibus.md)
-    * [51. Niccolò de Comitibus on Weather Prediction: Headings](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/51_Niccolo_De_Comitibus_on_Weather_Prediction.md)
-    * [52. Nikolaus Jauer, *De superstitionibus*: Headings](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/52_Nikolaus_Jauer_De_Superstitionibus.md)
-    * [53. Raphael de Pornasio, *De arte magica*: Headings](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/53_Raphael_De_Pornasio_De_Arte_Magica.md)
-    * [54. Franciscus Florentinus on Peter of Abano and Cecco d'Ascoli: Latin Text](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/54_Franciscus_Florentinus_on_Peter_of_Abano_and_Cecco_D_Ascoli.md)
-    * [55. Manuscripts of Winandus, *Gloria mundi*](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/55_Manuscripts_of_Winandus_Gloria_Mundi.md)
-    * [56. Headings of Conrad Heingarter's Works](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/56_Headings_of_Conrad_Heingarter_S_Works.md)
-    * [57. George of Trebizond: Autobiographical Passage: Latin Text](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/57_George_of_Trebizond.md)
-    * [58. Galeotto Marzio, *De incognitis vulgo*: Headings](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/58_Galeotto_Marzio_De_Incognitis_Vulgo.md)
-    * [59. An Anonymous *De cometa* of 1468: Headings](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/59_An_Anonymous_De_Cometa_of_1468.md)
-    * [60. Jean Michel](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/60_Jean_Michel.md)
-    * [61. Paolo Orlandini Against Astrology](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/61_Paolo_Orlandini_Against_Astrology.md)
-    * [62. Jerome of Sancto Marcho](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/62_Jerome_of_Sancto_Marcho.md)
+    * [39. Manuscripts in Continental Libraries of Works in the Lullian Alchemical Collection 619](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/39_Manuscripts_in_Continental_Libraries_of_Works_in_the_Lullian_Alchemical_Collection.md)
+    * [40. Manuscripts of Works by Blasius of Parma 652](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/40_Manuscripts_of_Works_by_Blasius_of_Parma.md)
+    * [41. Jacobus Angelus on the Events of 1382-1388: Latin Text 662](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/41_Jacobus_Angelus_on_the_Events_of_1382_1388.md)
+    * [42. Meteorological Phenomena Preceding the Comet of 1402: Latin Text 664](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/42_Meteorological_Phenomena_Preceding_the_Comet_of_1402.md)
+    * [43. Giovanni da Fontana, *Metrologum de pisce cane et volucre*: Headings 665](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/43_Giovanni_Da_Fontana_Metrologum_De_Pisce_Cane_Et_Volucre.md)
+    * [44. John Calderia, *Liber canonum astrologiae*: Headings 667](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/44_John_Calderia_Liber_Canonum_Astrologiae.md)
+    * [45. Michael Savonarola, *De balneis*: Headings 670](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/45_Michael_Savonarola_De_Balneis.md)
+    * [46. Editions and Manuscripts of the Works of Guaynerius 670](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/46_Editions_and_Manuscripts_of_the_Works_of_Guaynerius.md)
+    * [47. Guaynerius on Poisons: Headings 674](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/47_Guaynerius_on_Poisons.md)
+    * [48. Georgio Anselmi, *Theoremata radicalia*: Headings 677](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/48_Georgio_Anselmi_Theoremata_Radicalia.md)
+    * [49. Manuscripts of Nicholas of Hungary, *Liber anaglypharum* 679](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/49_Manuscripts_of_Nicholas_of_Hungary_Liber_Anaglypharum.md)
+    * [50. Manuscripts of Works of Niccolò de Comitibus 681](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/50_Manuscripts_of_Works_of_Niccolo_De_Comitibus.md)
+    * [51. Niccolò de Comitibus on Weather Prediction: Headings 682](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/51_Niccolo_De_Comitibus_on_Weather_Prediction.md)
+    * [52. Nikolaus Jauer, *De superstitionibus*: Headings 683](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/52_Nikolaus_Jauer_De_Superstitionibus.md)
+    * [53. Raphael de Pornasio, *De arte magica*: Headings 688](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/53_Raphael_De_Pornasio_De_Arte_Magica.md)
+    * [54. Franciscus Florentinus on Peter of Abano and Cecco d'Ascoli: Latin Text 689](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/54_Franciscus_Florentinus_on_Peter_of_Abano_and_Cecco_D_Ascoli.md)
+    * [55. Manuscripts of Winandus, *Gloria mundi* 691](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/55_Manuscripts_of_Winandus_Gloria_Mundi.md)
+    * [56. Headings of Conrad Heingarter's Works 692](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/56_Headings_of_Conrad_Heingarter_S_Works.md)
+    * [57. George of Trebizond: Autobiographical Passage: Latin Text 697](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/57_George_of_Trebizond.md)
+    * [58. Galeotto Marzio, *De incognitis vulgo*: Headings 698](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/58_Galeotto_Marzio_De_Incognitis_Vulgo.md)
+    * [59. An Anonymous *De cometa* of 1468: Headings 700](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/59_An_Anonymous_De_Cometa_of_1468.md)
+    * [60. Jean Michel 701](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/60_Jean_Michel.md)
+    * [61. Paolo Orlandini Against Astrology 702](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/61_Paolo_Orlandini_Against_Astrology.md)
+    * [62. Jerome of Sancto Marcho 703](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/62_Jerome_of_Sancto_Marcho.md)
 
 ## Volume V
 
-* \*Volume V: The Sixteenth Century
-  * [INTELLECTUAL CONDITIONS AND CHARACTERISTICS OF THE SIXTEENTH CENTURY](Volume_V_The_Sixteenth_Century/01_Intellectual_Conditions_and_Characteristics_of_the_Sixteenth_Century.md)
-  * [LEONARDO DA VINCI: “THE MAGICIAN OF THE RENAISSANCE”](Volume_V_The_Sixteenth_Century/02_Leonardo_Da_Vinci.md)
-  * [ACHILLINI: ARISTOTELIAN AND ANATOMIST](Volume_V_The_Sixteenth_Century/03_Achillini.md)
-  * [COCLES AND CHIROMANCY](Volume_V_The_Sixteenth_Century/04_Cocles_and_Chiromancy.md)
-  * [NIFO AND DEMONS](Volume_V_The_Sixteenth_Century/05_Nifo_and_Demons.md)
-  * [POMPONAZZI ON INCANTATIONS](Volume_V_The_Sixteenth_Century/06_Pomponazzi_on_Incantations.md)
-  * [SYMPHORIEN CHAMPIER](Volume_V_The_Sixteenth_Century/07_Symphorien_Champier.md)
-  * [AGRIPPA AND OCCULT PHILOSOPHY](Volume_V_The_Sixteenth_Century/08_Agrippa_and_Occult_Philosophy.md)
-  * [VARIED APPROACHES TO NATURAL PHILOSOPHY](Volume_V_The_Sixteenth_Century/09_Varied_Approaches_to_Natural_Philosophy.md)
-  * [ASTROLOGY OF THE EARLY CENTURY](Volume_V_The_Sixteenth_Century/10_Astrology_of_the_Early_Century.md)
-  * [THE CONJUNCTION OF 1524](Volume_V_The_Sixteenth_Century/11_The_Conjunction_of_1524.md)
-  * [ASTROLOGY AT BOLOGNA](Volume_V_The_Sixteenth_Century/12_Astrology_at_Bologna.md)
-  * [THE COURT OF PAUL III](Volume_V_The_Sixteenth_Century/13_The_Court_of_Paul_III.md)
-  * [ASTRONOMY AND ASTROLOGY AT PARIS](Volume_V_The_Sixteenth_Century/14_Astronomy_and_Astrology_at_Paris.md)
-  * [ASTROLOGY ELSEWHERE](Volume_V_The_Sixteenth_Century/15_Astrology_Elsewhere.md)
-  * [THE AFTERMATH OF REGIOMONTANUS](Volume_V_The_Sixteenth_Century/16_The_Aftermath_of_Regiomontanus.md)
-  * [THE CIRCLE OF MELANCHTHON](Volume_V_The_Sixteenth_Century/17_The_Circle_of_Melanchthon.md)
-  * [THE COPERNICAN THEORY](Volume_V_The_Sixteenth_Century/18_The_Copernican_Theory.md)
-  * [GERMAN MEDICINE](Volume_V_The_Sixteenth_Century/19_German_Medicine.md)
-  * [BRASAVOLA AND PHARMACY](Volume_V_The_Sixteenth_Century/20_Brasavola_and_Pharmacy.md)
-  * [POISONS, FASCINATION, AND HYDROPHOBIA](Volume_V_The_Sixteenth_Century/21_Poisons_Fascination_and_Hydrophobia.md)
-  * [FRACASTORO (1478-1553)](Volume_V_The_Sixteenth_Century/22_Fracastoro_1478_1553.md)
-  * [ANATOMY FROM CARPI TO VESALIUS](Volume_V_The_Sixteenth_Century/23_Anatomy_from_Carpi_to_Vesalius.md)
-  * [ALCHEMY DURING THE FIRST HALF OF THE SIXTEENTH CENTURY](Volume_V_The_Sixteenth_Century/24_Alchemy_During_the_First_Half_of_the_Sixteenth_Century.md)
-  * [ELEMENTS AND OCCULT VIRTUES](Volume_V_The_Sixteenth_Century/25_Elements_and_Occult_Virtues.md)
-  * [CARDAN](Volume_V_The_Sixteenth_Century/26_Cardan.md)
-  * [THREE TECHNOLOGISTS: TAISNIER, BESSON, AND PALISSY](Volume_V_The_Sixteenth_Century/27_Three_Technologists.md)
-  * [GRATAROLO](Volume_V_The_Sixteenth_Century/28_Gratarolo.md)
-  * [THE PARACELSAN REVIVAL](Volume_V_The_Sixteenth_Century/29_The_Paracelsan_Revival.md)
-  * [THOMAS ERASTUS](Volume_V_The_Sixteenth_Century/30_Thomas_Erastus.md)
+* \*Volume V
+
+  * [Volume V: The Sixteenth Century](Volume_V_The_Sixteenth_Century/00_Front_Matter.md)
+  * [I. INTELLECTUAL CONDITIONS AND CHARACTERISTICS OF THE SIXTEENTH CENTURY 3](Volume_V_The_Sixteenth_Century/01_Intellectual_Conditions_and_Characteristics_of_the_Sixteenth_Century.md)
+    * The classical reaction — Growing distaste for the middle ages — Yet much medieval survival — Popularization produced by printing — Compendiums and epitomes — Difficulty in printing elaborate scientific works — Posthumous publication — Gullibility of princes, nobles and populace — An amateurish literary interest more common than scientific specialization — Controversial writing — Enlarged world outlook — Readiness for intellectual adventure and marvels — Yet need felt of definition, system and method — Religious cleavage and nationalist separatism — Not omnipotent in the sphere of scientific thought — Latin still the universal language of learning — Science and magic defined — Objection to the word, magic, decreases — Tendency to an occult view of nature — Chronological limits of the present volumes
+  * [II. LEONARDO DA VINCI: “THE MAGICIAN OF THE RENAISSANCE” 16](Volume_V_The_Sixteenth_Century/02_Leonardo_Da_Vinci.md)
+    * His manuscripts belong to the sixteenth rather than the fifteenth century — Problem of their objective — Misplaced encomiums of Leonardo and slurs on his times — How far he followed experience — Influence of his reading upon him — His interest in stock topics and problems — His overthrowing men of straw — His conception of geological change — Mountain formation — Fossil shells — Influence of the stars — Botanical observations — Animals — Incorrect notions — Ascent of water from sea to mountain and circulation of the blood — Natural and other magic — Alchemy — Technology — Medicine — Dislike for abbreviators — Materialistic tendency
+  * [III. ACHILLINI: ARISTOTELIAN AND ANATOMIST 37](Volume_V_The_Sixteenth_Century/03_Achillini.md)
+    * The Peripatetics of Bologna and Padua — Gaurico's description of Achillini — His teaching career — Publication of his writings — Their character — Spheres of the elements — Motion — Disagreement with Albertus Magnus and Peter of Abano — Attitude towards Aristotle — Medicine — Astrology — Physiognomy and chiromancy — Anatomical discoveries incorrectly attributed to Achillini — His posthumous publication on anatomy — Approach to superstition in it — *Septisegmentatum opus* — A Milan manuscript — Gesner interested only in Achillini's brief introduction to physiognomy and chiromancy
+  * [IV. COCLES AND CHIROMANCY 50](Volume_V_The_Sixteenth_Century/04_Cocles_and_Chiromancy.md)
+    * Career of Bartolommeo della Rocca, called Cocles — Estimates of him by Cardan and Achillini — *Anastasis*: fiction of a revival of chiromancy — Antiochus Tibertus — Andreas Corvus — Boastfulness of Cocles — Attitude towards occult arts — Astrology — Alchemy — Personal experience and cases — Savonarola and the Borgias — Compliments to contemporaries — Defense of Peter of Abano — Physiognomy — Current immorality — Lawyers and regular clergy attacked — Later editions: Tricasso — Johannes ab Indagine — Giuliano Ristori — Antoine du Moulin — Later writers
+  * [V. NIFO AND DEMONS 69](Volume_V_The_Sixteenth_Century/05_Nifo_and_Demons.md)
+    * To what extent the literature of witchcraft concerns us — Career of Agostino Nifo — His Aristotelian publications — *De demonibus* and *De intellectu* — Naudé's account — Did Nifo's views alter with advancing years? — His discussion of demons — Reality of magic — Powers of demons — Ceremonies of magic — Plagiarism from Nifo by Bernard Portinarius — Comparison with the letter of Witelo — Andrea Cattaneo — Thomas Rocha, *Epistle against Necromancers*
+  * [VI. POMPONAZZI ON INCANTATIONS 94](Volume_V_The_Sixteenth_Century/06_Pomponazzi_on_Incantations.md)
+    * Pietro Pomponazzi on the soul — His appearance and career — His treatises on scholastic topics — Features of his work on the soul — Nifo's reply and Pomponazzi's *Defensorium* — *De incantationibus* — Its printing by Gratarolo — Theologians and Peripatetics on demons and marvelous cures — Natural ways of alteration — Men reputed magicians may have disbelieved in demons — Unusual powers of certain men — Resurrection of the dead and pagan oracles — Aristotle denied the existence of demons — Other occult forces than demons — Explanation of cures by relics of the saints — Apparition of St. Coelestinus at Aquila — Power of prayer — Transformations — Control of the stars over religious change — Recapitulation — Criticism and appreciation of Pomponazzi's argument
+  * [VII. SYMPHORIEN CHAMPIER 111](Volume_V_The_Sixteenth_Century/07_Symphorien_Champier.md)
+    * Career and character — Assumed titles and plagiarism — Forerunner of the magazine — Significance of his publications — Historical activity — Opposition to occult arts and sciences — *Dialogue in Destruction of Magic Arts* — Power of imagination — Witchcraft and demons — The intellect: divine, angelic and human — Borrowings from Thadeus of Parma — Further criticism of astrology — Errors of Peter of Abano — Copied from Giovanni Francesco Pico della Mirandola — Geography — Pharmacy — On prognostications — Against alchemy
+  * [VIII. AGRIPPA AND OCCULT PHILOSOPHY 127](Volume_V_The_Sixteenth_Century/08_Agrippa_and_Occult_Philosophy.md)
+    * Character and career of Henry Cornelius Agrippa — Lifelong interest in occult arts revealed by his letters — A devotee of the Cabala — Geomancy — Astrology — Other occult interests — Alchemy — Applied science — *De occulta philosophia* — Stories of Agrippa and his dog — Cardan's estimate of Agrippa
+  * [IX. VARIED APPROACHES TO NATURAL PHILOSOPHY 139](Volume_V_The_Sixteenth_Century/09_Varied_Approaches_to_Natural_Philosophy.md)
+    * *Margarita philosophica* — Urban Commentaries of Raphael Maffeius — Adrian Castellensis — *Genial Days* of Alessandro Alessandri — Ambrogio Leone, *Novum opus questionum* — *Experimenta* of Ringelberg — Nicolaus de Bousuit — Titelmann's *Compendium of Natural Philosophy* — Ringelberg again — Other compendiums — More writing-down to dull students — David Douglas on marvels of nature
+  * [X. ASTROLOGY OF THE EARLY CENTURY 159](Volume_V_The_Sixteenth_Century/10_Astrology_of_the_Early_Century.md)
+    * Continued attacks and defense — Continued annual prediction — Magnus Hundt the Elder — Thomas Rocha on medical elections — Arlunus and prediction of the pest — Nifo on critical days — Nifo and Giovanni Francesco Pico della Mirandola on the causes of recent calamities — Astrology at universities: orations of Vespucci and Gaurico — Gaurico's other publications — His followers: Campanazzo, Carlo, Ioannes de Rogerüs, Gian Luigi de' Rossi — Pellegrino Prisciano — Clementius Clementinus — Avogaro's predictions continued by his son — Sponnela — Thomasius — Gazius — Beheim and Pirckheimer — Johann Essler — Michael of Breslau — Schreiber — Rocha on critical days — Johannes ab Indagine — Oxford Reformers — Astrology at Basel
+  * [XI. THE CONJUNCTION OF 1524 178](Volume_V_The_Sixteenth_Century/11_The_Conjunction_of_1524.md)
+    * Previous treatments by Naudé and Hellmann — Preceding conjunction of 1503-1504 — Four chief features of the literature on the conjunction — Its origin in Stoeffler's *Ephemerides* — Nifo's *De falsa diluvii prognosticatione* not written in 1517 — Piggle's *Defense of Astrology* printed in 1519, not 1518 — Nifo's work not printed until December 24, 1519 — Piggle the first to allude to a fear of a second deluge — Piggle and Jaspar Laet — Opposition to the doctrine of conjunctions — Explanation of tides — Analysis of Nifo's work: not an attack upon astrology — Michael de Petrasancta — Marcus Beneventanus — Diego de Tores — Conrad Gallianus — Johann Carion — Johann Viridung von Hassfurt — Thomas Philologus — Joseph Grünepeck — Thomas Montis — Damianus Ferrarius — Thomas Rocha — Encinas — Cirvelo — Elisius — Vitalis — Oradinus and Bigazinus — Constantinus — Copp — Paul of Middleburg — Plonisco — Peranzonus — Abiosus — Tannstetter — Stoeffler — Scepper — Rambertus de Malatestis — Petramellarius — Fries and Gengenbach — Gaurico — Scribanarius — Andrea Pietramellara's record for 1524 — Kilian Leib — The conjunction ignored by the historian Guazzo — More criticism of astrology by astrologers than by theologians
+  * [XII. ASTROLOGY AT BOLOGNA 234](Volume_V_The_Sixteenth_Century/12_Astrology_at_Bologna.md)
+    * Domenico Maria Novara — Castaneolus — Jacobus and Lactantius Benatius — Pietramellara — Scribanarius — Vitalis — Rustighello — Simi — Grato — Turchi — Posthumous continuations of the natural history of Aldrovandi — Capponi — Magini
+  * [XIII. THE COURT OF PAUL III 252](Volume_V_The_Sixteenth_Century/13_The_Court_of_Paul_III.md)
+    * Paul III not peculiar in his hospitable attitude towards occult science — Relations of Leo X and his successors with astrologers — Paul's patronage of science — Astrologers at Rome — Luca Gaurico — Controversy over critical days — Biondo and Piccioli on physiognomy and chiromancy — Angelo di Forte — Ricius — Juan de Aguilera — Marius Alterius — Affaydatus — Jean Dorat — Adam ab Invidia — Simon Portius — A nativity of Giulio da Rovere
+  * [XIV. ASTRONOMY AND ASTROLOGY AT PARIS 275](Volume_V_The_Sixteenth_Century/14_Astronomy_and_Astrology_at_Paris.md)
+    * Pedro Cirvelo — Lefèvre d'Etaples — Gaurico thinks of coming to Paris — Piggle again — Cirvelo, *Opus de magica superstitione* — Ricius again — Publications by Colinaeus — Oronce Finé — Jean Thibault — Bonaventura des Périets — Servetus at Paris — Further publications — Criticism of Finé by contemporaries — Giovanni Ferrerio on the comet of 1531 — John Guido of Villars — Marstallerus — Mizauld — Thomas Bodier — Stadius — Pena
+  * [XV. ASTROLOGY ELSEWHERE 307](Volume_V_The_Sixteenth_Century/15_Astrology_Elsewhere.md)
+    * Pierre Turrel — Caricature and burlesque of astrology by Aretino and Rabelais — Chrisogonus — Tannstetter — Otto Brunfels — Antonio de Cartagena — Indagine again — Gemma Frisius — John Robyns — Nausea — Vögelin — Pruckner — Jacob Scholl — Jacob Rueff — Dançay and Calvin — Petrus Maynardus — Matthaeus Curtius — Ristori again — Aurifaber — Delfino — Johann Schröter — Controversy between Rapard and Haschaert — Jacob Koebel — Sebastian Münster
+  * [XVI. THE AFTERMATH OF REGIOMONTANUS 332](Volume_V_The_Sixteenth_Century/16_The_Aftermath_of_Regiomontanus.md)
+    * Notion of a renaissance of astronomy with Peurbach and Regiomontanus — Earlier estimates of Regiomontanus more moderate — Moravus and Santritter — Abiosus — John of Glogau — Like praise of a logician — Regiomontanus a continuer of medieval astronomy — Question of his influence on Nürnberg mathematicians of the sixteenth century — Failure of humanism at Nürnberg — Literary remains of Regiomontanus there — Editions of his works during the fifteenth century — His program of printing executed by others — Erasmus Flock — Schedel sends to Reichenbach for a *torquetum* — Johann Engel — Stabius and Stiborius — Etzlaub — Stoeffler — Tannstetter — Johann Werner — Schöner's early publications — Regiomontanus published by others — Schöner's astrological medicine — His editing works by Regiomontanus — Camerarius, *Astrologica*, 1532 — Schöner's publications of 1534 — *Tabulae resolutae*: Melanchthon's preface — *Opusculum* *astrologicum* — Eberhard Schleussinger — Publications of 1540 — Further execution of Regiomontanus's program of publication — Venatorius — Hartmann — Schöner's last publications — Orations on Regiomontanus — Andreas Schöner — Jacob Ziegler — Nicolaus Gugler — Philip Imser — The prediction for 1588 — Late versions of *Tabulae directionum* — Tycho Brahe and Regiomontanus — Astrology the warp and astronomy the woof of the web spun by Regiomontanus and the Diadochi of Nürnberg
+  * [XVII. THE CIRCLE OF MELANCHTHON 378](Volume_V_The_Sixteenth_Century/17_The_Circle_of_Melanchthon.md)
+    * Melanchthon's interest in profane science and astrology — Relation to Stoeffler and Grynaeus — Declamation of 1531 against medical empirics — Johann Carion — Hieronymus Wolf — Camerarius and Peucer — Rheticus and Reinhold — Melanchthon and the Copernican theory — Jacob Milich — Figulus on Melanchthon — Achilles Gassar — Melanchthon on eclipses — Michael Stifelius — Melanchthon and Schöner — Vitus Amerbach — Joachim Heller — Mathesius on metals — Hummel — Chytraeus — *Initia doctrinae physicae* — Prefaces of 1552, 1553, 1554 — Superstition of Melanchthon — Morshemius — Joachim Cureus — Frischlin on the mathematicians of Wittenberg
+  * [XVIII. THE COPERNICAN THEORY 406](Volume_V_The_Sixteenth_Century/18_The_Copernican_Theory.md)
+    * Did Copernicus reduce the number of movements? — Campanus of Novara — The scientific world prepared for the appearance of *De revolutionibus* — Gemma Frisius expectant — Its publication urged by both Protestants and Catholics — Rheticus and Reinhold — Astrological interest in it — Rheticus and Paracelsus — Reinhold and astrology — Giuntini — Alsted and Zwingler ascribe the astrological doctrine to Copernicus himself — Jean Bodin — Actual silence of *De revolutionibus* on this point; significance thereof — Medicine of Copernicus — Classicism of *De revolutionibus* — Use of Ptolemaic observations and hypotheses — Not strictly heliocentric — Limits to the simplification effected — Unscientific argument for making the sun central — Restricted number of observations — Other preoccupations of the author — Error as to the precession of the equinoxes — Yet this feature was perhaps that most highly valued by contemporaries — The elementary world and the moon
+  * [XIX. GERMAN MEDICINE 430](Volume_V_The_Sixteenth_Century/19_German_Medicine.md)
+    * Classical reaction — Lorenz Fries — *Spiegel der Artznei* — Astrological prediction — Horoscopes — Astrological medicine — Tract on memory — Contemporary criticism of Fries — His defense of Arabic and medieval Latin medicine — Geographical publication — Paracelsus compared with Fries — His wandering career — Works printed during his lifetime — Fallacy of a slogan ascribed to him — Character of his writings — Walther Hermann Ryff — Jason Pratensis
+  * [XX. BRASAVOLA AND PHARMACY 445](Volume_V_The_Sixteenth_Century/20_Brasavola_and_Pharmacy.md)
+    * Brasavola's dialogue — His life — Mundella's commentary and medical epistles — Classical nomenclature and prepossessions — Debt to Arabs recognized — Latin translators criticized — Criticism of Pandectarius and Albertus Magnus — Dragon's blood — Criticism of Leonicenus and Manard — New flora from the voyages of discovery — Mundella's surprise at Brasavola's interest in herbs unknown to the ancients — Parts of animals — Gems — Salts, metals and other chemicals — Summary — Importance of the *Examen* — Compared with Champier's *Castigationes* — Cornelius Petrus — Ruelle — Colin's attack on apothecaries — Braillier's defense — Garcia da Orta — Cinnamon — Fragoso — Silvaticus on theriac
+  * [XXI. POISONS, FASCINATION, AND HYDROPHOBIA 472](Volume_V_The_Sixteenth_Century/21_Poisons_Fascination_and_Hydrophobia.md)
+    * Beheim and the Borgias — Ponzetti, *De venenis* — Antonio de Cartagena on fascination — Garcia da Orta on poisons — Grévin on poisons — On antimony — Mercurialis on poisons — Varismann on hydrophobia — Bacci on poisons and mad dogs — Perez Cascales on fascination
+  * [XXII. FRACASTORO (1478-1553) 488](Volume_V_The_Sixteenth_Century/22_Fracastoro_1478_1553.md)
+    * Life — Poem, *Syphilis* — Homocentric theory — Supposed allusion to telescope or microscope — Discussion of critical days — Minor works on natural subjects — Theory of contagion — Its close relation to his belief in sympathy and antipathy
+  * [XXIII. ANATOMY FROM CARPI TO VESALIUS 498](Volume_V_The_Sixteenth_Century/23_Anatomy_from_Carpi_to_Vesalius.md)
+    * Plan of this chapter — Carpi's attitude towards Mundinus and Galen — Humanistic criticism of Mundinus — Carpi's textual criticism — Citation of medieval authors — Criticism of Zerbi — Moot questions discussed — Reliance on observation and experience — Details of medical and surgical practice — Baptism of unborn infants and monstrous births — Action of the stars — Physiognomy and chiromancy — Human members and parts of animals — Carpi's work of 1518 on fracture of the skull — Relations between physicians and surgeons — Andreas de Laguna — Nicolaus Massa — His asserted new discoveries — Criticism of contemporaries and predecessors — Attitude towards Galen, Avicenna and Mundinus — Other features of his work — Vesalius compared with Massa and Carpi — Dryander on anatomy at Marburg — His interest in astrology and chiromancy — His edition of Mundinus — *De humani corporis fabrica*: its misleading preface — And citations — Attitude towards Galen and Mundinus — Dissections and discoveries — Allusion to theologians — To occult arts — Gesner on Carpi and Vesalius — Vesalius on Rasis — Falloppia's criticisms of Vesalius
+  * [XXIV. ALCHEMY DURING THE FIRST HALF OF THE SIXTEENTH CENTURY 532](Volume_V_The_Sixteenth_Century/24_Alchemy_During_the_First_Half_of_the_Sixteenth_Century.md)
+    * Sluggish publication — Lazzarelli — *Crisopeia* of Augurellus — Printing of Lullian and Geberian alchemy — Pantheus — Giovanni Francesco Pico della Mirandola, *De auro* — A marvelous medicine — Ulstad, *Coelum philosophorum* — Furnerius — Oronce Finé — Biringucci, *Pirotechnia* — Remaclus Fusch — Quistellio — Chrysogonus Polydorus — Bracesco — Tauladanus — Gaudentius Merula — A collection of opuscula — Mid-century alchemical bibliographies — The pharmacist of Treviso
+  * [XXV. ELEMENTS AND OCCULT VIRTUES 550](Volume_V_The_Sixteenth_Century/25_Elements_and_Occult_Virtues.md)
+    * Four authors of four nations — Antonio Luiz — His five books on occult properties — Contarini on the elements and their combinations — Paolo Manutio, *De gli elementi* — Retranslated into Latin by Jacques Charpentier — Jean Fernel — His attitude towards astrology — *De abditis rerum causis* — Ryff's commentary on Pliny's account of magic
+  * [XXVI. CARDAN 563](Volume_V_The_Sixteenth_Century/26_Cardan.md)
+    * Character of his writing — Subjects treated — Attitude towards past and present writers — Criteria of truth — A new age — Inventions — Religion and demons — Elements — Heavens — Animals — Virtues of gems — Alchemy opposed — Sympathy and antipathy — Astrology accepted — Images — Magic — Divination — Witchcraft — Man and society — Subsequent estimates of Cardan
+  * [XXVII. THREE TECHNOLOGISTS: TAISNIER, BESSON, AND PALISSY 580](Volume_V_The_Sixteenth_Century/27_Three_Technologists.md)
+    * Taisnier's use of previous works — Field of interest — Career — Proposed publications — Lists of astronomical and musical instruments — Inventions — Shipping — Disproves Aristotle as to falling bodies — Citations partly plagiarized — Chiromancy — Astrology and other occult arts — Pompilius Azalus — Jacques Besson — On extracting oils — On subterranean waters — Origin of the elements — Formation of mountains — Drinking water — *Cosmolabe* — *Theater of instruments and machines* — The artisan breaks into print: Palissy — His plagiarism — Approach to doctrine of evolution — Observation of nature by others — Scepticism and credulity
+  * [XXVIII. GRATAROLO 600](Volume_V_The_Sixteenth_Century/28_Gratarolo.md)
+    * Interest in medicine, natural and occult science — Life and family — Publication of medieval works — Alchemical publication — Other compositions of his own — His pest tract — His medical advice for travelers
+  * [XXIX. THE PARACELSAN REVIVAL 617](Volume_V_The_Sixteenth_Century/29_The_Paracelsan_Revival.md)
+    * Paracelsus and Paracelsanism — A period of quiescence followed by revival — Erastus thereon — Reasons for — Decline of humanistic medicine — Euonymus Philiatrus — Increasing alchemical publication — Natural philosophy and the occult — Four pillars of Paracelsan medicine — Fivefold divisions — Paracelsus contrasted with Copernicus — Severinus — Writings of Gerard Dorn — His use of John of Rupescissa — Essences and tinctures — Rotation of the elements — Astrology — Remedies — Other occult practice or speculation — Citation and claim to novelty — Leo Suavius — His wide citation, especially of past alchemical literature — Works of his own — Reflection of Paracelsanism — Occultism — Also wrote against Paracelsanism — Propositions of John de Suchten — Reply of Stenglen and Gassar — Ramus and Paracelsus — Johannes Pratensis — Carreri against transmutation — Wittesteyn — Jacques Fontaine — Abraham Portaleone — Hoghelande — Oswald Croll — Alsted on Paracelsanism
+  * [XXX. THOMAS ERASTUS 652](Volume_V_The_Sixteenth_Century/30_Thomas_Erastus.md)
+    * Life — Character of his writings — Against astrology — On the significance of comets — Disputations against Paracelsus — Criticism of Paracelsan medicine — Magic and other occult arts — Occult virtues — Potable gold — Controversies with Dorn and Mercenarius — On witches
   * \*APPENDICES
-    * [1. Cocles on the Morbus Gallicus](Volume_V_The_Sixteenth_Century/Appendices/01_Cocles_on_the_Morbus_Gallicus.md)
-    * [2. Works on Chiromancy in Manuscripts and Incunabula Arranged Alphabetically by Their Incipits with Some Further Notes](Volume_V_The_Sixteenth_Century/Appendices/02_Works_on_Chiromancy_in_Manuscripts_and_Incunabula_Arranged_Alphabetically_by_Their_Incipits_with_Some_Further_Notes.md)
-    * [3. Alchemical Bibliography](Volume_V_The_Sixteenth_Century/Appendices/03_Alchemical_Bibliography.md)
+    * [1. Cocles on the Morbus Gallicus 671](Volume_V_The_Sixteenth_Century/Appendices/01_Cocles_on_the_Morbus_Gallicus.md)
+    * [2. Works on Chiromancy in Manuscripts and Incunabula Arranged Alphabetically by Their Incipits with Some Further Notes 673](Volume_V_The_Sixteenth_Century/Appendices/02_Works_on_Chiromancy_in_Manuscripts_and_Incunabula_Arranged_Alphabetically_by_Their_Incipits_with_Some_Further_Notes.md)
+    * [3. Alchemical Bibliography 679](Volume_V_The_Sixteenth_Century/Appendices/03_Alchemical_Bibliography.md)
 
 ## Volume VI
 
-* \*Volume VI: The Sixteenth Century
-  * [POST-COPERNICAN ASTRONOMY](Volume_VI_The_Sixteenth_Century/31_Post_Copernican_Astronomy.md)
-  * [THE NEW STARS](Volume_VI_The_Sixteenth_Century/32_The_New_Stars.md)
-  * [ASTROLOGY AFTER 1550](Volume_VI_The_Sixteenth_Century/33_Astrology_After_1550.md)
-  * [THE CATHOLIC REACTION: INDEX, INQUISITION AND PAPAL BULLS](Volume_VI_The_Sixteenth_Century/34_The_Catholic_Reaction.md)
-  * [ADVERSARIES OF ASTROLOGY](Volume_VI_The_Sixteenth_Century/35_Adversaries_of_Astrology.md)
-  * [MEDICINE AFTER 1550](Volume_VI_The_Sixteenth_Century/36_Medicine_After_1550.md)
-  * [LIBAVIUS AND CHEMICAL CONTROVERSY](Volume_VI_The_Sixteenth_Century/37_Libavius_and_Chemical_Controversy.md)
-  * [THE SIXTEENTH CENTURY NATURALISTS](Volume_VI_The_Sixteenth_Century/38_The_Sixteenth_Century_Naturalists.md)
-  * [THE LORE OF GEMS](Volume_VI_The_Sixteenth_Century/39_The_Lore_of_Gems.md)
-  * [CESALPINO'S VIEW OF NATURE](Volume_VI_The_Sixteenth_Century/40_Cesalpino_S_View_of_Nature.md)
-  * [EFFORTS TOWARDS A CHRISTIAN PHILOSOPHY OF NATURE](Volume_VI_The_Sixteenth_Century/41_Efforts_Towards_a_Christian_Philosophy_of_Nature.md)
-  * [FOR AND AGAINST ARISTOTLE](Volume_VI_The_Sixteenth_Century/42_For_and_Against_Aristotle.md)
-  * [NATURAL PHILOSOPHY AND NATURAL MAGIC](Volume_VI_The_Sixteenth_Century/43_Natural_Philosophy_and_Natural_Magic.md)
-  * [MYSTIC PHILOSOPHY: WORDS AND NUMBERS](Volume_VI_The_Sixteenth_Century/44_Mystic_Philosophy.md)
-  * [DIVINATION](Volume_VI_The_Sixteenth_Century/45_Divination.md)
-  * [THE LITERATURE OF WITCHCRAFT AND MAGIC AFTER WIER](Volume_VI_The_Sixteenth_Century/46_The_Literature_of_Witchcraft_and_Magic_After_Wier.md)
-  * [THE SCEPTIC AND THE ATHEIST: FRANCESCO SANCHEZ AND LUCILIO VANINI](Volume_VI_The_Sixteenth_Century/47_The_Sceptic_and_the_Atheist.md)
-  * [SUMMARY AND BY-PRODUCTS](Volume_VI_The_Sixteenth_Century/48_Summary_and_by_Products.md)
+* \*Volume VI
+
+  * [Volume VI: The Sixteenth Century](Volume_VI_The_Sixteenth_Century/00_Front_Matter.md)
+  * [XXXI. POST-COPERNICAN ASTRONOMY 3](Volume_VI_The_Sixteenth_Century/31_Post_Copernican_Astronomy.md)
+    * The *Prutenic Tables* — Maestlin concerning them — Tables of Femelius — Attitude of elementary textbooks in astronomy — Plan of the rest of this chapter — Gesner — Dodoens, *Cosmography* — Bicardus — Peucer — Constantinus — Gemma Frisius — Stadius, *Ephemerides*, 1556 — Recorde, *Castle of Knowledge* — Schreckenfuchs — Feild and Dee — Garcaeus — Biesius — Pena — Mesmes — Offusius — Pontus de Tyard — Dee, *Propaedeumata* — Maurolycus — Piccolomini — Stadius, *Tabulae Bergenses* — Santbech — Neander — Cornelius Gemma — Valerius — Stanhufius — Peletier — Theodoricus — Nunes — Crusius — Schreckenfuchs on the *Sphere* — Besson — Brucaeus — Digges — Nabod — Witek ind — Forster — d'Anania — Bodin, *Republic* — Giuntini — Leoninus and Lonicerus — Freige — Clavius — Maestlin — Dodoens, edition of 1584 — Barozzi — The Aristotelian: Pendasio, Giannini, Meurer — Other philosophers: Benedetti, Bruno — Tycho Brahe and his correspondents — Raymarus Ursus — Magini — Galluccio — Origanus — Christmann — Gilbert — Galileo — Minerva — Summary
+  * [XXXII. THE NEW STARS 67](Volume_VI_The_Sixteenth_Century/32_The_New_Stars.md)
+    * The star of 1572 — More startling than *De revolutionibus* — Effect on Tycho Brahe — His interest in astrology — But absorption in astronomy — Pena holds that the air extends to the fixed stars — Thaddeus Hagecius — Digges and Dee — Praetorius on the disappearance of the star of 1572 — Tycho's re-estimate of it — Helisaeus Roeslin — Maestlin on the comet of 1577 — His astrology — Roeslin's letter to Maestlin — Maestlin on the comet of 1580 — Varied shadings and combinations of opinions — Maestlin's *Ephemerides* — His *Epitome of Astronomy* — Sacrobosco shines on — Adoptions of Pena's theory — Tycho still maintains the incorruptibility of the heavens — Brucaeus questions the expenditure of time on comets — Inconsistency of the Aristotelian doctrine of comets with astrology — Voetius — Dasypodius — Scultetus — Caesius — Simon Grynaeus — Libri's misstatement concerning Sordi — Olaus — Persistence of Aristotelian doctrines of comets and of the incorruptibility of the heavens — Cortés — Satler — Taxil — Giannini
+  * [XXXIII. ASTROLOGY AFTER 1550 99](Volume_VI_The_Sixteenth_Century/33_Astrology_After_1550.md)
+    * Some general characteristics — Gaurico — Haghen — Gemma Frisius — Garcaeus — Other genitures of famous men — Dariot — Hebenstreit — Pontus de Tyard — Offusius — Cyprian Leowitz — Hieronymus Wolf — Leowitz continued — Bodin's criticisms of him — Taisnier — Stadius — Nabod — Speroni — Siderocrates — Paduanius — Scevolini — Geuss — Levinus Battus — Cerreto — Placido Foschi — Schylander — Pianero — Mizauld — Petrus de Peramata — Juan de Carmona — Baccius Baldinus — Giuntini — Winckler — Ranzovius — Benedetti — Rossi on climacteric years — Finck — Henricus à Lindhout — Henri de Monantheuil — Henisch — Peter Ryff — Satler
+  * [XXXIV. THE CATHOLIC REACTION: INDEX, INQUISITION AND PAPAL BULLS 145](Volume_VI_The_Sixteenth_Century/34_The_Catholic_Reaction.md)
+    * Introduction — Inquisition and Witchcraft — the *Index* — Spanish Index — Council of Trent — Papal Inquisition — Experiences with it, of Cardan, Barozzi, Aldrovandi, Bruno, Porta — Bull of Sixtus V — Were annual predictions decreasing in Italy? — Gallucius — Rizza Casa — Padovanius — Ingegneri — Porta, *Coelestis physiognomia*, 1603 — *Chirofisonomia* — Magini — Astrology at Salamanca — Cortés — Johannes Franciscus Leo — Taxil — Bouchel — Bartolini — Bull of Urban VIII — Petrus Antonius — Campanella — Morin
+  * [XXXV. ADVERSARIES OF ASTROLOGY 179](Volume_VI_The_Sixteenth_Century/35_Adversaries_of_Astrology.md)
+    * Mercator not a consistent opponent — Alessandro Piccolomini — Fulke — Lucilio Maggi — Adam ab Invidia — Quenay of Evreux — Squarcialupus — Freige — Dudith — Buonesegni's translation of Savonarola — Jacques Fontaine — Nicodemus Frischlin — Sixtus ab Hemminga — Juan de Carmona — Sisto da Siena — Otto Casmann — George of Ragusa — Guy Coquille — Alexander de Angelis, 1615 — Giannini, 1618
+  * [XXXVI. MEDICINE AFTER 1550 207](Volume_VI_The_Sixteenth_Century/36_Medicine_After_1550.md)
+    * Plan of the chapter — Rapard on bathing — Falloppia on medicated waters — Pest tracts: Oddus de Oddis, Michele Mercati, Johann Bokel, Petrus Salius Diversus, Georgius Rivettus, Horatius Augenius — Campi, *De morbo arietis* — Controversies: Nola, Cuneus, Philalethes, Sclanus — Gómez Pereira — *Secrets* of Alessio of Piedmont — Mizauld's *Arcana* — Fioravanti, *Capprici* — Bairo, *Secreti* — Isabella Cortese — *Secrets* ascribed to Falloppia — Guinther of Andernach — Quacks and impostors: Simon Forman — Popular errors: Joubert, Bachot, Mercurio, Aldana, Primrose — Theses at Montpellier — Mattioli — Spirits of the body: Argenterius, Bertacchi, Cureus on Trincavelli — Salomo Alberti — Olmo on occult virtue — Fienus on imagination
+  * [XXXVII. LIBAVIUS AND CHEMICAL CONTROVERSY 238](Volume_VI_The_Sixteenth_Century/37_Libavius_and_Chemical_Controversy.md)
+    * Libavius and the controversy between Ramists and Peripatetics — His tracts on weapon ointment and the bleeding corpse — Relation to Paracelsanism — Alchemical or chemical textbook — Reproaches against Paracelsus — Interest in medieval alchemy — Guibert's two treatises against alchemy — *Defense of Alchemy* by Libavius — Porta and alchemy — Guibert, *De interitu alchemiae* — Duchesne — Turquet de Mayerne — Extension of the controversy: Riolan, Bauhinet, Harvet, Libavius — Duchesne's arguments — Anonymous reply, probably by Riolan — Duchesne's rejoinder — Harvet's arguments — Palmarius — Libavius on the comet of 1604
+  * [XXXVIII. THE SIXTEENTH CENTURY NATURALISTS 254](Volume_VI_The_Sixteenth_Century/38_The_Sixteenth_Century_Naturalists.md)
+    * Dioscorides, nomenclature and botanizing — Early works on animals — Figulus and Longolius — Later publications culminating in the tomes of Aldrovandi — His list of naturalists — Efforts in the direction of botanical method by Figulus and Maranta — Medieval knowledge of herbs compared with that of the sixteenth century — Botany not ranked high as a university subject — Attempted classification in a manuscript of 1573 — Correspondence and cooperation — Specimens and museums — Limits to scientific observation — Science often subsidiary to other interests — Question of arrangement — Relation to medieval works and to humanistic studies — Ryff on Ruelle's translation of Dioscorides — Reaction against expenditure of time over classical names — Interest in flora and fauna of one's own country and vernacular — Interest in flora and fauna of the New World and the Far East — But compilation still the prevalent method — Retention of other characteristics from the medieval encyclopedias — Aldrovandi on the eagle — Unsatisfactory standards of credibility — Indiscriminate use of past authors — Aldrovandi's unsuccessful effort to omit nugae — How far were extraordinary assertions tested? — Scaliger on Cardan — Further examples of credulity, hesitancy and scepticism — Monsters — L'Ancre on the bizarreness of nature — Barnacle geese — The biped dragon of 1572 — Spontaneous generation — Marvelous works of God — Fossils — No correlation or inverse ratio between science and superstition — Occult tendencies — Doctrine of signatures — Gathering herbs on Midsummer Night — Spirits in wells and mines — Summary — Buffon on Aldrovandi
+  * [XXXIX. THE LORE OF GEMS 298](Volume_VI_The_Sixteenth_Century/39_The_Lore_of_Gems.md)
+    * Camillo Lunardi — Petrus Arlensis de Scudalupis — Early editions of Marbod on gems — Erasmus Stella — Rueus — Kentmann's catalogue of minerals — Gesner's work of 1565 — Encelius — Menabenus and Ricardus on bezoar stones — Lodovico Dolce — Garcia da Orta and Fragoso — Bacci and Gabelchover — Gilbert, *De magnete* — De Boodt, 1609 — Albinius, 1611
+  * [XL. CESALPINO'S VIEW OF NATURE 325](Volume_VI_The_Sixteenth_Century/40_Cesalpino_S_View_of_Nature.md)
+    * Career of Cesalpino — His *Peripatetic Questions* — Did he anticipate Harvey in the discovery of the circulation of the blood? — *Alpes caesae* of Taurellus — Cesalpino as a botanist — His *De metallicis* — His *Daemonum investigatio Peripatetica*
+  * [XLI. EFFORTS TOWARDS A CHRISTIAN PHILOSOPHY OF NATURE 339](Volume_VI_The_Sixteenth_Century/41_Efforts_Towards_a_Christian_Philosophy_of_Nature.md)
+    * Numerous publications showing a general interest in nature — Bigot's *Prelude to Christian Philosophy* — Postel's conception of nature — The Holy Land, universal monarchy and astrology — Effect of the voyages of discovery — Daneau's *Christian Physics* — Nicolaus Contarenus, *De perfectione rerum* — Scribonius, *Methodical* *Doctrine of Nature* — Four past schools of physics — Vallesius, *Sacra philosophia* — Nature of the heavens — Words and numbers — Astrology and divination — Belot's *Flowers of Christian and Moral Philosophy*
+  * [XLII. FOR AND AGAINST ARISTOTLE 363](Volume_VI_The_Sixteenth_Century/42_For_and_Against_Aristotle.md)
+    * Alessandro Piccolomini — Landi, *Paradossi* — Cureus, *Libellus physicus* — Meurer, *Meteorologia* — Vimercati — Zabarella — Mercenarius — Telesio — Honoratus de Roberti — Benedetti — Francesco Patrizi — Zuccolo — Francesco Piccolomini — Gilbert, *Nova philosophia* — Chassinus, *De natura*, 1614 — Basso against Aristotle, 1621 — Abiding influence of Aristotle
+  * [XLIII. NATURAL PHILOSOPHY AND NATURAL MAGIC 390](Volume_VI_The_Sixteenth_Century/43_Natural_Philosophy_and_Natural_Magic.md)
+    * Introduction — Alonso de Fuentes — John Dee — Levinus Lemnius — Biesius: career, *De universitate* (1556), *De natura* (1573) — Maffei, *Scala naturale* — Georg Pictorius: career; works here considered, mostly second-hand; physical questions; ceremonial magic; demons and witches — Cornelius Gemma, *De arte cyclognomica* — *De naturae divinis characterismis* — Pererius on physics and magic: alchemy, dreams, astrology — Huarte Navarro — Aevolus on sympathy and antipathy — Theses proposed by Mairhofer on natural magic, etc. — Porta on natural magic — Original and enlarged editions — His credulity and scepticism — Experiments — *Phytognomonica* — Giordano Bruno — His vagabond career — Attitude towards nature and magic — Reasons for his execution — Tommaso da Ravenna — Cortés, 1601 — Obicius, 1605 — Pietro Passi, 1614 — Alsted's encyclopedia
+  * [XLIV. MYSTIC PHILOSOPHY: WORDS AND NUMBERS 437](Volume_VI_The_Sixteenth_Century/44_Mystic_Philosophy.md)
+    * Scope of this chapter — Continued activity of Lefèvre, Reuchlin and Trithemius — Lazzarelli, *Crater Hermetis* — Correspondence of Ganay and Trithemius — Visit of Bouelles to Trithemius — *De septem secundadeis* — Bouelles on numbers — Gesner's estimate of him — Clichtowe on mysticism and numbers — Beheim to Reuchlin — *De arte cabalistica* — Galatinus — Hochstraten — Paul Riccio — Hieroglyphics: Horapollo and Piero Valeriano — Hermetic corpus — *Theology of Aristotle* — Francesco Giorgio on the harmony of the universe — Tenaud on the Cabala — A cabalistic manuscript — Constantinus on the Cabala — Postel — Paul Skalich — John Dee, *Hieroglyphic Monad* — Arbatel — Bungus on numbers — l'Apostre on the number seven — Bruno on numbers and figures — *Prognostica* of Orpheus or Hermes — Patritius, *Magia philosophica* — Jessenius, *Zoroaster* — Johann Pistorius — Attacked by Heilbronner — Albinius, 1611 — Rheticus and Kepler — Bodin
+  * [XLV. DIVINATION 466](Volume_VI_The_Sixteenth_Century/45_Divination.md)
+    * Giovanni Francesco Pico della Mirandola, *De rerum praenotione* — Geomancy of Spirito, Rossi, Ringelberg and Geber — Fanti, *Triompho di Fortuna* — Jacobus de Panico — Gaudentius Tervisinus — Parabosco — Cattan — Bandaroy — de la Tayassonière — Geomancies in manuscript — *Nomandia* of Annibale Raimondo — Jacques Gohorry (Leo Suavius) — Dream-Book of Daniel — Artemidorus, *Oneirocritica* — Scaliger's commentary on Hippocrates, *De insomniis* — Ponzetti — Fox Morcillo — Hegendorff — Jean Thibault — Conrad Gesner — Oger Ferrier — Renting a haunted house — Argenterius — Carreri — Thomas Hill — Achmet — Celso Mancini — Nifo on auguries and weather signs — Paul Minerva on weather prediction — Portents and prodigies — Nausea's seven books of marvels — *Sibylline Oracles* — Works on fate — Peucer and Camerarius on divination — Career of Peucer — Character of his work — Natural and diabolical divination distinguished — Oracles — Rivius — Peucer's attitude towards magic, cabala, numbers, astrology, occult virtue and sympathy, spontaneous generation, alchemy — The treatise of Camerarius — Pictorius on varieties of divination — Zanchius — Boissard — Hagecius on metoposcopy — Rothmann on chiromancy and astrology — Belot, 1619 — Froger, 1622 — Franzosius on divination by dreams and prophecy, 1632
+  * [XLVI. THE LITERATURE OF WITCHCRAFT AND MAGIC AFTER WIER 515](Volume_VI_The_Sixteenth_Century/46_The_Literature_of_Witchcraft_and_Magic_After_Wier.md)
+    * Wier, *De praestigiis daemonum*, 1563 — Scope of this chapter — Durastantes — Diacetius — Argentinus — Grynaeus, *De incubo* — Daneau — Verini — Hemming — Nodé — Massé — Joel — Adam a Lebenwald — Bodin, *Démonomanie* — d'Anania — Vairus — Reginald Scot — Le Loyer — Rivius — Lavater — Scherertzius — Biermann — Godelmann — Binsfeld — His attitude towards occult virtue, knowledge of the future, comets, physiognomy, alchemy — Codronchi — Werwolves denied — *Daemonologie* of James I — Cicogna — Boquet — Fontaine — Literature of exorcism: Menghi, Polidoro, Porri, etc. — Caranta, 1624
+  * [XLVII. THE SCEPTIC AND THE ATHEIST: FRANCESCO SANCHEZ AND LUCILIO VANINI 560](Volume_VI_The_Sixteenth_Century/47_The_Sceptic_and_the_Atheist.md)
+    * Sanchez and Vanini at Toulouse — Career of Francesco Sanchez — Character of his *Quod nihil scitur* — His personal experience — Scope of and limits to his scepticism — Criticism of contemporary learning — Failure to develop a better scientific method — His later career and writings — Character of Vanini's works — His admiration for Pomponazzi and Cardan — His science antiquated and faulty — His limited scepticism as to natural marvels — Faith in the influence of the stars — The true avenue of scientific progress
+  * [XLVIII. SUMMARY AND BY-PRODUCTS 574](Volume_VI_The_Sixteenth_Century/48_Summary_and_by_Products.md)
+    * *Dramatis personae* — Citation of the classics — Of Arabic and Jewish authors — Of medieval Latin writers — Where the scene has been laid — Leading intellectual centers — Italy and Germany compared — Paris in the sixteenth century — Local physicians — Humanistic form and veneer — Germs of scientific societies — Centers of printing — Comparison of things and topics mentioned in our different volumes: their number and classification
   * \*APPENDICES
-    * [4. Genitures of Men of Learning](Volume_VI_The_Sixteenth_Century/Appendices/04_Genitures_of_Men_of_Learning.md)
-    * [5. Zimara and the *Trinum magicum*](Volume_VI_The_Sixteenth_Century/Appendices/05_Zimara_and_the_Trinum_Magicum.md)
-    * [6. Printers of the Sixteenth Century](Volume_VI_The_Sixteenth_Century/Appendices/06_Printers_of_the_Sixteenth_Century.md)
+    * [4. Genitures of Men of Learning 595](Volume_VI_The_Sixteenth_Century/Appendices/04_Genitures_of_Men_of_Learning.md)
+    * [5. Zimara and the *Trinum magicum* 599](Volume_VI_The_Sixteenth_Century/Appendices/05_Zimara_and_the_Trinum_Magicum.md)
+    * [6. Printers of the Sixteenth Century 603](Volume_VI_The_Sixteenth_Century/Appendices/06_Printers_of_the_Sixteenth_Century.md)
 
 ## Volume VII
 
-* \*Volume VII: The Seventeenth Century
-  * [BACKWARD GLANCES](Volume_VII_The_Seventeenth_Century/01_Backward_Glances.md)
-  * [KEPLER AND GALILEO](Volume_VII_The_Seventeenth_Century/02_Kepler_and_Galileo.md)
-  * [THEIR CONTEMPORARIES](Volume_VII_The_Seventeenth_Century/03_Their_Contemporaries.md)
-  * [FRANCIS BACON](Volume_VII_The_Seventeenth_Century/04_Francis_Bacon.md)
-  * [ASTROLOGY TO 1650](Volume_VII_The_Seventeenth_Century/05_Astrology_to_1650.md)
-  * [ALCHEMY AND IATRO-CHEMISTRY TO 1650](Volume_VII_The_Seventeenth_Century/06_Alchemy_and_Iatro_Chemistry_to_1650.md)
-  * [DANIEL SENNERT](Volume_VII_The_Seventeenth_Century/07_Daniel_Sennert.md)
-  * [VAN HELMONT: SPIRITUAL SCIENCE AND MYSTIC MEDICINE](Volume_VII_The_Seventeenth_Century/08_Van_Helmont.md)
-  * [MINERALOGY](Volume_VII_The_Seventeenth_Century/09_Mineralogy.md)
-  * [NATURAL MAGIC](Volume_VII_The_Seventeenth_Century/10_Natural_Magic.md)
-  * [DISCUSSION OF MAGIC IN PORTUGAL AND SPAIN](Volume_VII_The_Seventeenth_Century/11_Discussion_of_Magic_in_Portugal_and_Spain.md)
-  * [INTEREST IN THE OCCULT AT GERMAN UNIVERSITIES.](Volume_VII_The_Seventeenth_Century/12_Interest_in_the_Occult_at_German_Universities.md)
-  * [THE *Cursus Philosophicus* OR *Physicus* BEFORE DESCARTES](Volume_VII_The_Seventeenth_Century/13_The_Cursus_Philosophicus_or_Physicus_Before_Descartes.md)
-  * [MERSENNE AND GASSENDI](Volume_VII_The_Seventeenth_Century/14_Mersenne_and_Gassendi.md)
-  * [THE SCOTIST REVIVAL](Volume_VII_The_Seventeenth_Century/15_The_Scotist_Revival.md)
-  * [MORIN’S *Astrologia Gallica*.](Volume_VII_The_Seventeenth_Century/16_Morins_Astrologia_Gallica.md)
-  * [DREBBEL AND DIGBY](Volume_VII_The_Seventeenth_Century/17_Drebbel_and_Digby.md)
-  * [HARVEY AND PATIN](Volume_VII_The_Seventeenth_Century/18_Harvey_and_Patin.md)
-  * [DESCARTES](Volume_VII_The_Seventeenth_Century/19_Descartes.md)
-  * [THE UNDERGROUND WORLD OF KIRCHER AND BECHER](Volume_VII_The_Seventeenth_Century/20_The_Underground_World_of_Kircher_and_Becher.md)
-  * [ARTIFICIAL MAGIC AND TECHNOLOGY](Volume_VII_The_Seventeenth_Century/21_Artificial_Magic_and_Technology.md)
-  * [HUYGENS](Volume_VII_The_Seventeenth_Century/22_Huygens.md)
-  * [PHYSICS AND ASTRONOMY AFTER DESCARTES](Volume_VII_The_Seventeenth_Century/23_Physics_and_Astronomy_After_Descartes.md)
+* \*Volume VII
+
+  * [Volume VII: The Seventeenth Century](Volume_VII_The_Seventeenth_Century/00_Front_Matter.md)
+  * [1. BACKWARD GLANCES 3](Volume_VII_The_Seventeenth_Century/01_Backward_Glances.md)
+  * [2. KEPLER AND GALILEO 11](Volume_VII_The_Seventeenth_Century/02_Kepler_and_Galileo.md)
+  * [3. THEIR CONTEMPORARIES 47](Volume_VII_The_Seventeenth_Century/03_Their_Contemporaries.md)
+  * [4. FRANCIS BACON 63](Volume_VII_The_Seventeenth_Century/04_Francis_Bacon.md)
+  * [5. ASTROLOGY TO 1650 89](Volume_VII_The_Seventeenth_Century/05_Astrology_to_1650.md)
+  * [6. ALCHEMY AND IATRO-CHEMISTRY TO 1650 153](Volume_VII_The_Seventeenth_Century/06_Alchemy_and_Iatro_Chemistry_to_1650.md)
+  * [7. DANIEL SENNERT 203](Volume_VII_The_Seventeenth_Century/07_Daniel_Sennert.md)
+  * [8. VAN HELMONT: SPIRITUAL SCIENCE AND MYSTIC MEDICINE 218](Volume_VII_The_Seventeenth_Century/08_Van_Helmont.md)
+  * [9. MINERALOGY 241](Volume_VII_The_Seventeenth_Century/09_Mineralogy.md)
+  * [10. NATURAL MAGIC 272](Volume_VII_The_Seventeenth_Century/10_Natural_Magic.md)
+  * [11. DISCUSSION OF MAGIC IN PORTUGAL AND SPAIN 323](Volume_VII_The_Seventeenth_Century/11_Discussion_of_Magic_in_Portugal_and_Spain.md)
+  * [12. INTEREST IN THE OCCULT AT GERMAN UNIVERSITIES. 338](Volume_VII_The_Seventeenth_Century/12_Interest_in_the_Occult_at_German_Universities.md)
+  * [13. THE *Cursus Philosophicus* OR *Physicus* BEFORE DESCARTES 372](Volume_VII_The_Seventeenth_Century/13_The_Cursus_Philosophicus_or_Physicus_Before_Descartes.md)
+  * [14. MERSENNE AND GASSENDI 426](Volume_VII_The_Seventeenth_Century/14_Mersenne_and_Gassendi.md)
+  * [15. THE SCOTIST REVIVAL 465](Volume_VII_The_Seventeenth_Century/15_The_Scotist_Revival.md)
+  * [16. MORIN’S *Astrologia Gallica*. 477](Volume_VII_The_Seventeenth_Century/16_Morins_Astrologia_Gallica.md)
+  * [17. DREBBEL AND DIGBY 492](Volume_VII_The_Seventeenth_Century/17_Drebbel_and_Digby.md)
+  * [18. HARVEY AND PATIN 513](Volume_VII_The_Seventeenth_Century/18_Harvey_and_Patin.md)
+  * [19. DESCARTES 544](Volume_VII_The_Seventeenth_Century/19_Descartes.md)
+  * [20. THE UNDERGROUND WORLD OF KIRCHER AND BECHER 567](Volume_VII_The_Seventeenth_Century/20_The_Underground_World_of_Kircher_and_Becher.md)
+  * [21. ARTIFICIAL MAGIC AND TECHNOLOGY 590](Volume_VII_The_Seventeenth_Century/21_Artificial_Magic_and_Technology.md)
+  * [22. HUYGENS 622](Volume_VII_The_Seventeenth_Century/22_Huygens.md)
+  * [23. PHYSICS AND ASTRONOMY AFTER DESCARTES 640](Volume_VII_The_Seventeenth_Century/23_Physics_and_Astronomy_After_Descartes.md)
 
 ## Volume VIII
 
-* \*Volume VIII: The Seventeenth Century
-  * [NATURAL HISTORY, ESPECIALLY OF ANIMALS](Volume_VIII_The_Seventeenth_Century/24_Natural_History_Especially_of_Animals.md)
-  * [BOTANY](Volume_VIII_The_Seventeenth_Century/25_Botany.md)
-  * [PHARMACY](Volume_VIII_The_Seventeenth_Century/26_Pharmacy.md)
-  * [CHEMICAL COURSES AND MANUALS](Volume_VIII_The_Seventeenth_Century/27_Chemical_Courses_and_Manuals.md)
-  * [ROBERT BOYLE](Volume_VIII_The_Seventeenth_Century/28_Robert_Boyle.md)
-  * [OTHER EXPONENTS OF EXPERIMENTATION](Volume_VIII_The_Seventeenth_Century/29_Other_Exponents_of_Experimentation.md)
-  * [ACADEMIES AND SCIENTIFIC SOCIETIES](Volume_VIII_The_Seventeenth_Century/30_Academies_and_Scientific_Societies.md)
-  * [MISCELLANEOUS AND POPULAR SCIENCE](Volume_VIII_The_Seventeenth_Century/31_Miscellaneous_and_Popular_Science.md)
-  * [ASTROLOGY AFTER 1650](Volume_VIII_The_Seventeenth_Century/32_Astrology_After_1650.md)
-  * [ALCHEMY AND CHEMISTRY AFTER 1650.](Volume_VIII_The_Seventeenth_Century/33_Alchemy_and_Chemistry_After_1650.md)
-  * [MEDICINE AND PHYSIOLOGY](Volume_VIII_The_Seventeenth_Century/34_Medicine_and_Physiology.md)
-  * [PHYSIOGNOMY](Volume_VIII_The_Seventeenth_Century/35_Physiognomy.md)
-  * [DIVINATION](Volume_VIII_The_Seventeenth_Century/36_Divination.md)
-  * [MENTAL DISEASE AND MAGIC](Volume_VIII_The_Seventeenth_Century/37_Mental_Disease_and_Magic.md)
-  * [ILLICIT MAGIC](Volume_VIII_The_Seventeenth_Century/38_Illicit_Magic.md)
-  * [SIR ISAAC NEWTON](Volume_VIII_The_Seventeenth_Century/39_Sir_Isaac_Newton.md)
-  * [THE LAST DECADE](Volume_VIII_The_Seventeenth_Century/40_The_Last_Decade.md)
-  * [GENERAL INDEX](Volume_VIII_The_Seventeenth_Century/General_Index.md)
-  * [INDEX OF MANUSCRIPTS](Volume_VIII_The_Seventeenth_Century/Index_of_Manuscripts.md)
+* \*Volume VIII
+
+  * [Volume VIII: The Seventeenth Century](Volume_VIII_The_Seventeenth_Century/00_Front_Matter.md)
+  * [24. NATURAL HISTORY, ESPECIALLY OF ANIMALS 3](Volume_VIII_The_Seventeenth_Century/24_Natural_History_Especially_of_Animals.md)
+  * [25. BOTANY 58](Volume_VIII_The_Seventeenth_Century/25_Botany.md)
+  * [26. PHARMACY 82](Volume_VIII_The_Seventeenth_Century/26_Pharmacy.md)
+  * [27. CHEMICAL COURSES AND MANUALS 104](Volume_VIII_The_Seventeenth_Century/27_Chemical_Courses_and_Manuals.md)
+  * [28. ROBERT BOYLE 170](Volume_VIII_The_Seventeenth_Century/28_Robert_Boyle.md)
+  * [29. OTHER EXPONENTS OF EXPERIMENTATION 202](Volume_VIII_The_Seventeenth_Century/29_Other_Exponents_of_Experimentation.md)
+  * [30. ACADEMIES AND SCIENTIFIC SOCIETIES 232](Volume_VIII_The_Seventeenth_Century/30_Academies_and_Scientific_Societies.md)
+  * [31. MISCELLANEOUS AND POPULAR SCIENCE 264](Volume_VIII_The_Seventeenth_Century/31_Miscellaneous_and_Popular_Science.md)
+  * [32. ASTROLOGY AFTER 1650 302](Volume_VIII_The_Seventeenth_Century/32_Astrology_After_1650.md)
+  * [33. ALCHEMY AND CHEMISTRY AFTER 1650. 352](Volume_VIII_The_Seventeenth_Century/33_Alchemy_and_Chemistry_After_1650.md)
+  * [34. MEDICINE AND PHYSIOLOGY 403](Volume_VIII_The_Seventeenth_Century/34_Medicine_and_Physiology.md)
+  * [35. PHYSIOGNOMY 448](Volume_VIII_The_Seventeenth_Century/35_Physiognomy.md)
+  * [36. DIVINATION 476](Volume_VIII_The_Seventeenth_Century/36_Divination.md)
+  * [37. MENTAL DISEASE AND MAGIC 503](Volume_VIII_The_Seventeenth_Century/37_Mental_Disease_and_Magic.md)
+  * [38. ILLICIT MAGIC 539](Volume_VIII_The_Seventeenth_Century/38_Illicit_Magic.md)
+  * [39. SIR ISAAC NEWTON 588](Volume_VIII_The_Seventeenth_Century/39_Sir_Isaac_Newton.md)
+  * [40. THE LAST DECADE 605](Volume_VIII_The_Seventeenth_Century/40_The_Last_Decade.md)
+  * [GENERAL INDEX 639](Volume_VIII_The_Seventeenth_Century/General_Index.md)
+  * [INDEX OF MANUSCRIPTS 807](Volume_VIII_The_Seventeenth_Century/Index_of_Manuscripts.md)
