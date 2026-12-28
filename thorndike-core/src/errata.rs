@@ -47,8 +47,9 @@ const CLASSIFICATIONS: &[&str] = &[
 const DISPOSITIONS: &[&str] = &["direct_correct", "note", "record_only", "unresolved"];
 const STATUSES: &[&str] = &["recorded", "verified", "unresolved"];
 const DEFAULT_SOURCES: &[&str] = &["reprint", "first_printing"];
-/// 差异来源类别：两印真实异文 vs `en/` 转写偏离两印共同读法。
-const COMPARISON_TYPES: &[&str] = &["printing_variant", "transcription_error"];
+/// 差异来源类别：两印真实异文 vs `en/` 转写偏离两印共同读法 vs 原书目录自身排印错误
+/// （`catalog_error`：各印同误、非异文，指向 CONTENTS 页而非正文；D-23／ADR-0162）。
+const COMPARISON_TYPES: &[&str] = &["printing_variant", "transcription_error", "catalog_error"];
 const RECORD_KEYS: &[&str] = &[
     "id",
     "volume",
@@ -289,12 +290,16 @@ fn parse_record(value: &Value) -> Result<Record, Problems> {
     };
     let default_text = text_field(obj, "default_text", "记录", true, &mut errors);
     let default_source = text_field(obj, "default_source", "记录", false, &mut errors);
+    let comparison_type_early = text_field(obj, "comparison_type", "记录", false, &mut Vec::new());
     if !default_source.is_empty() && !DEFAULT_SOURCES.contains(&default_source.as_str()) {
         push(
             &mut errors,
             "E_ERRATA_FIELD",
             format!("default_source 非法：{default_source}（允许 reprint／first_printing）"),
         );
+    } else if comparison_type_early == "catalog_error" {
+        // 目录排印错误：两印同误，`default_text` 是订正后的正确读法，无须等于任一印文本；
+        // 仅要求两印文本相同（见后文 catalog_error 分支）。
     } else if default_source == "reprint" && default_text != reprint.text {
         push(
             &mut errors,
@@ -361,7 +366,9 @@ fn parse_record(value: &Value) -> Result<Record, Problems> {
         push(
             &mut errors,
             "E_ERRATA_FIELD",
-            format!("comparison_type 非法：{comparison_type}（允许 printing_variant／transcription_error）"),
+            format!(
+                "comparison_type 非法：{comparison_type}（允许 printing_variant／transcription_error／catalog_error）"
+            ),
         );
     }
     let notes = match obj.get("notes") {
@@ -408,11 +415,12 @@ fn parse_record(value: &Value) -> Result<Record, Problems> {
             if annotation_required {
                 push(&mut errors, "E_ERRATA_CLASS", "disposition=record_only 不得要求出注");
             }
-            if !matches!(classification.as_str(), "typesetting_only" | "other") {
+            // 目录排印错误（catalog_error）亦属只登记不出注，允许 slip_typo 搭配 record_only。
+            if !matches!(classification.as_str(), "typesetting_only" | "other") && comparison_type != "catalog_error" {
                 push(
                     &mut errors,
                     "E_ERRATA_CLASS",
-                    "disposition=record_only 仅适用于纯排版（typesetting_only）或其他（other）",
+                    "disposition=record_only 仅适用于纯排版（typesetting_only）、其他（other）或目录排印错误（catalog_error）",
                 );
             }
         }
@@ -439,7 +447,8 @@ fn parse_record(value: &Value) -> Result<Record, Problems> {
             "classification=other 时 notes 须说明判定",
         );
     }
-    // 差异来源分两类：两印真实异文要求两读法不同；`en/` 转写偏离两印共同读法时两读法相同。
+    // 差异来源分三类：两印真实异文要求两读法不同；`en/` 转写偏离两印共同读法时两读法相同；
+    // 目录排印错误（catalog_error）各印同误，两读法亦相同，分类限排印类。
     match comparison_type.as_str() {
         "printing_variant"
             if classification != "typesetting_only" && classification != "other" && first.text == reprint.text =>
@@ -461,6 +470,29 @@ fn parse_record(value: &Value) -> Result<Record, Problems> {
                 "E_ERRATA_CLASS",
                 "comparison_type=transcription_error 仅适用于手滑类（slip_*）",
             );
+        }
+        "catalog_error" => {
+            if !matches!(classification.as_str(), "slip_typo" | "typesetting_only") {
+                push(
+                    &mut errors,
+                    "E_ERRATA_CLASS",
+                    "comparison_type=catalog_error 仅适用于目录排印类（slip_typo／typesetting_only）",
+                );
+            }
+            if first.text != reprint.text {
+                push(
+                    &mut errors,
+                    "E_ERRATA_FIELD",
+                    "comparison_type=catalog_error 要求各印同误（first_printing.text 与 reprint.text 相同）",
+                );
+            }
+            if annotation_required {
+                push(
+                    &mut errors,
+                    "E_ERRATA_FIELD",
+                    "comparison_type=catalog_error 不作读者可见译注（annotation_required 须为 false）",
+                );
+            }
         }
         _ => {}
     }
@@ -1029,6 +1061,7 @@ fn comparison_label(code: &str) -> &'static str {
     match code {
         "printing_variant" => "两印异文",
         "transcription_error" => "转写偏离",
+        "catalog_error" => "目录排印错误",
         "" => "未标",
         _ => "未知",
     }
@@ -1582,6 +1615,51 @@ mod tests {
             "{:?}",
             codes(&non_slip)
         );
+    }
+
+    /// ADR-0162：目录排印错误（`catalog_error`）——各印同误、不作译注、仅登记。
+    #[test]
+    fn catalog_error_accepts_only_typographic_classes() {
+        let mut ok = valid_value();
+        ok["reprint"]["text"] = ok["first_printing"]["text"].clone();
+        ok["default_text"] = json!("11. Neo-Platonism and Its Relations to Astrology and Theurgy");
+        ok["comparison_type"] = json!("catalog_error");
+        ok["classification"] = json!("slip_typo");
+        ok["disposition"] = json!("record_only");
+        ok["annotation_required"] = json!(false);
+        ok["locator"] = json!("目录页（CONTENTS）");
+        ok["notes"] = json!("原印章号 II.，实为第 11 章；各印同误");
+        assert!(codes(&ok).is_empty(), "{:?}", codes(&ok));
+
+        // 实质性差异不得标 catalog_error
+        let mut substantive = ok.clone();
+        substantive["classification"] = json!("substantive");
+        assert!(
+            codes(&substantive).iter().any(|c| c == "E_ERRATA_CLASS"),
+            "{:?}",
+            codes(&substantive)
+        );
+
+        // 两印读法不同（真异文）不得标 catalog_error
+        let mut variant = ok.clone();
+        variant["reprint"]["text"] = json!("XI.");
+        assert!(
+            codes(&variant).iter().any(|c| c == "E_ERRATA_FIELD"),
+            "{:?}",
+            codes(&variant)
+        );
+
+        // 目录误印不向读者出注
+        let mut annotated = ok.clone();
+        annotated["annotation_required"] = json!(true);
+        annotated["disposition"] = json!("note");
+        assert!(
+            codes(&annotated).iter().any(|c| c == "E_ERRATA_FIELD"),
+            "{:?}",
+            codes(&annotated)
+        );
+
+        assert_eq!(comparison_label("catalog_error"), "目录排印错误");
     }
 
     #[test]

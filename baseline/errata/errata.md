@@ -28,7 +28,7 @@
 
 | 卷 | 差异条数 | 两印异文 | 转写偏离 | 需出注 | 直接改正 | 仅登记 | 待裁定 |
 | -- | -------- | -------- | -------- | ------ | -------- | ------ | ------ |
-| I | 9 | 1 | 8 | 0 | 9 | 0 | 0 |
+| I | 10 | 1 | 8 | 0 | 9 | 1 | 0 |
 | IV | 4 | 4 | 0 | 0 | 4 | 0 | 0 |
 
 ## 卷 I（1）
@@ -44,6 +44,7 @@
 | `E-0010` | `10` | I Introduction | 脚注 fn10-6 右栏（出版项标点） | `Cincinnati, 1914. 34 pp.`（First edition, first printing, Macmillan, 1923；`vol1_1923_umich`） | `Cincinnati, 1914. 34 pp.`（Second Printing with corrections, Macmillan, 1929；`vol1_1929_dli`） | `Cincinnati, 1914. 34 pp.`（重印／再版） | 手滑：拼写／排印 | 转写偏离 | 译文直接改正（不出注） | 已核实 | 2026-12-23 双印直读比对：1923 初印 state/audit-vol1-1923/ 与 1929 二印 state/audit-vol1-1929/ 页图；specs/001-critical-en-base-text/results/2026-12-23-d1-vol1-ch1-adjudication.md | 登记 2026-12-23；两印均 1914 后句点；en 逗号系转写误。 |
 | `E-0011` | `10` | I Introduction | 脚注 fn10-7 姓氏 | `H. L. Lüring`（First edition, first printing, Macmillan, 1923；`vol1_1923_umich`） | `H. L. Lüring`（Second Printing with corrections, Macmillan, 1929；`vol1_1929_dli`） | `H. L. Lüring`（重印／再版） | 手滑：拼写／排印 | 转写偏离 | 译文直接改正（不出注） | 已核实 | 2026-12-23 双印直读比对：1923 初印 state/audit-vol1-1923/ 与 1929 二印 state/audit-vol1-1929/ 页图；specs/001-critical-en-base-text/results/2026-12-23-d1-vol1-ch1-adjudication.md | 登记 2026-12-23；两印均 Lüring（u 加变音）；en 的 Löring（o）系转写误读。 |
 | `E-0012` | `11` | I Introduction | 脚注 fn10-7 续文（G. Ebers 文章标题） | `Ein Kyphirecept aus dem Papyrus Ebers`（First edition, first printing, Macmillan, 1923；`vol1_1923_umich`） | `Ein Kyphirecept aus dem Papyrus Ebers`（Second Printing with corrections, Macmillan, 1929；`vol1_1929_dli`） | `Ein Kyphirecept aus dem Papyrus Ebers`（重印／再版） | 手滑：拼写／排印 | 转写偏离 | 译文直接改正（不出注） | 已核实 | 2026-12-23 双印直读比对：1923 初印 state/audit-vol1-1923/ 与 1929 二印 state/audit-vol1-1929/ 页图；specs/001-critical-en-base-text/results/2026-12-23-d1-vol1-ch1-adjudication.md | 登记 2026-12-23；两印均 Kyphirecept（跨行 Ein Ky-/phirecept）；en 的 Kopferecept 系词形误读。 |
+| `E-1001` | `vi` | Front Matter（Contents） | 目录页第 1 条章题（CONTENTS） | `II. Neo-Platonism and Its Relations to Astrology and Theurgy`（First edition, first printing, Macmillan, 1923；`vol1_1923_umich`） | `II. Neo-Platonism and Its Relations to Astrology and Theurgy`（Reprinted with corrections, August 1929；`vol1_1929_dli`） | `11. Neo-Platonism and Its Relations to Astrology and Theurgy`（初印） | 手滑：拼写／排印 | 目录排印错误 | 仅登记（不出注） | 已核实 | 页图核验：卷 I 底本 scan 10（印刷 p.vi）与 1929 订正二印同印 II.；该条位于第 10 章与第 12 章之间，章序实为 11；baseline/toc.json 卷 I 该条 chapter=11、heading 保留原印 II. | 登记 2026-12-29；原书目录误印章号 II.，实为第 11 章；初印与 1929 二印同误，不属异文；正文与章文件按第 11 章，目录页照录原印并加此登记（D-23／ADR-0162） |
 
 ## 卷 IV（4）
 

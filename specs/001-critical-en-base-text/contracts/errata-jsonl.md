@@ -16,10 +16,11 @@
 3. 仅对影响学术理解的实质性差异或残留错误出注；
 4. 所有差异均登记于本表——不只登记需出注者。
 
-登记范围分两类（`comparison_type`）：
+登记范围分三类（`comparison_type`）：
 
 * `printing_variant`——两印（初版初印与重印／再版，或重印彼此之间）真实文字异文；按 D-16 取重印／再版读法。
 * `transcription_error`——两印读法一致、但 `en/` 转写偏离两印共同读法；属转写缺陷，按两印共同读法改正，仅适用于手滑类（`slip_*`）。
+* `catalog_error`——原书目录（CONTENTS）自身的排印错误：**各印同误**，两印读法相同，不属异文；`locator` 指向目录页而非正文，`classification` 限 `slip_typo`／`typesetting_only`，`disposition` 用 `record_only`，`annotation_required` 为 `false`，`default_text` 写按章序订正后的正确读法（无须等于任一印文本）。首例 E-9001 为卷 I 目录第 11 章误印 `II.`（D-23／ADR-0162）。
 
 以上均须登记已核实的正文、脚注、边注与表格文字差异；纯排版与扫描伪影单列，不进入“出注”类。当前仅录入已核实条目，随 B／C／D 组逐段比较与裁定增量补全；本表未闭合前不得宣称“全部差异已登记”。
 

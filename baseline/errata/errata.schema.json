@@ -116,9 +116,10 @@
       "type": "string",
       "enum": [
         "printing_variant",
-        "transcription_error"
+        "transcription_error",
+        "catalog_error"
       ],
-      "description": "差异来源：两印真实异文（printing_variant）或 en/ 转写偏离两印共同读法（transcription_error）"
+      "description": "差异来源：两印真实异文（printing_variant）、en/ 转写偏离两印共同读法（transcription_error），或原书目录 CONTENTS 自身排印错误（catalog_error；各印同误、非异文，指向目录页而非正文）"
     }
   },
   "$defs": {
@@ -349,6 +350,31 @@
               "slip_duplication",
               "slip_omission",
               "slip_typo"
+            ]
+          },
+          "annotation_required": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "comparison_type": {
+            "const": "catalog_error"
+          }
+        },
+        "required": [
+          "comparison_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "classification": {
+            "enum": [
+              "slip_typo",
+              "typesetting_only"
             ]
           },
           "annotation_required": {
