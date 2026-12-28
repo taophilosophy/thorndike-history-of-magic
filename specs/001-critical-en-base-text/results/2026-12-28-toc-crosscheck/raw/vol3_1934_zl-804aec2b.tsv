@@ -1,0 +1,81 @@
+scan_page	side	page_folio	kind	indent	entry_page	text
+0017	full	-	heading	0	-	CONTENTS
+0017	full	-	chapter	0	3	I. THE OUTLOOK AT THE OPENING OF THE FOURTEENTH CENTURY
+0017	full	-	chapter	0	18	II. JOHN XXII AND THE OCCULT ARTS
+0017	full	-	chapter	0	39	III. ALCHEMY OF THE LATER MIDDLE AGES
+0017	full	-	chapter	0	52	IV. ALCHEMICAL WORKS ASCRIBED TO ARNALD OF VILLANOVA
+0018	full	xii	chapter	0	85	V. JOHN DASTIN, ALCHEMIST
+0018	full	xii	chapter	0	103	VI. PERSCRUTATOR: A SELF-CONFIDENT SCIENTIST
+0018	full	xii	chapter	0	119	VII. EXAFRENON AND ICOCEDRON
+0018	full	xii	chapter	0	141	VIII. WEATHER RECORDS: WILLIAM MERLEE AND EVNO OF WÜRZBURG
+0019	full	xiii	chapter	0	147	IX. *The Precious New Pearl* of PETRUS BONUS LOMBARDUS OF FERRARA
+0019	full	xiii	chapter	0	163	X. THE *Speculum alchimiae* OF NICOLAUS DE COMITIBUS
+0019	full	xiii	chapter	0	176	XI. ORTOLANUS AND HIS INFLUENCE
+0019	full	xiii	chapter	0	191	XII. ANDALÒ DI NEGRO AND PROFATIUS JUDAEUS
+0019	full	xiii	chapter	0	205	XIII. PAOLO D'ABBACO DAGOMARI: ARITHMETIC AND NATURAL SECRETS
+0020	full	xiv	chapter	0	213	XIV. PETRARCH AND SOME FRIARS
+0020	full	xiv	chapter	0	224	XV. AUGUSTINE OF TRENT: OR, A PEST TRACTATE BEFORE THE BLACK DEATH
+0020	full	xiv	chapter	0	233	XVI. GENTILE DA FOLIGNO AND FOURTEENTH CENTURY MEDICINE
+0020	full	xiv	chapter	0	253	XVII. JOHN OF SAXONY AND JOHN DE LINERIIS
+0020	full	xiv	chapter	0	268	XVIII. FIRMINUS DE BELLAVALLE: THE POPE AND THE CALENDAR
+0021	full	xv	chapter	0	281	XIX. GEOFFREY OF MEAUX: ASTROLOGY AND MEDICINE
+0021	full	xv	chapter	0	294	XX. JOHN DE MURS AND THE CONJUNCTION OF 1345
+0021	full	xv	chapter	0	325	XXI. JOHN OF ESCHENDEN: SPECIALIST IN CONJUNCTIONS
+0021	full	xv	chapter	0	347	XXII. JOHN OF RUPESCISSA: CHEMIST AND PROPHET
+0022	full	xvi	chapter	0	370	XXIII. CALCULATOR AND THE RISE OF MATHEMATICAL PHYSICS
+0022	full	xvi	chapter	0	386	XXIV. JOHN DE DONDIS AND SCIENTIFIC MEASUREMENT
+0022	full	xvi	chapter	0	398	XXV. ORESME ON ASTROLOGY
+0022	full	xvi	chapter	0	424	XXVI. ORESME ON MAGIC AND FASCINATION
+0023	full	xvii	chapter	0	440	XXVII. ORESME ON MARVELS OF NATURE
+0023	full	xvii	chapter	0	472	XXVIII. HENRY OF HESSE
+0024	full	xviii	chapter	0	511	XXIX. OTHER OPPONENTS OF THE OCCULT
+0024	full	xviii	chapter	0	518	XXX. GUY DE CHAULIAC AND HIS CONTEMPORARIES
+0024	full	xviii	chapter	0	525	XXXI. WORKS ON POISONS
+0024	full	xviii	chapter	0	546	XXXII. ENCYCLOPEDIAS OF THE FOURTEENTH CENTURY
+0025	full	xix	chapter	0	568	XXXIII. AN ANONYMOUS TREATISE IN SIX BOOKS ON METAPHYSICS AND NATURAL PHILOSOPHY
+0025	full	xix	chapter	0	585	XXXIV. ASTROLOGY OF THE LATER FOURTEENTH CENTURY
+0025	full	xix	chapter	0	602	XXXV. ANTONIUS DE MONTE ULMI: ASTROLOGICAL NECROMANCER AND MAGICIAN
+0025	full	xix	chapter	0	611	XXXVI. THE ALCHEMICAL CORRESPONDENCE OF THOMAS OF BOLOGNA AND BERNARD OF TREVES
+0026	full	xx	chapter	0	628	XXXVII. OTHER ALCHEMY OF THE LATER FOURTEENTH CENTURY
+0026	full	xx	appendix_group	0	-	APPENDICES
+0026	full	xx	appendix	1	647	1. Magister Romanus
+0026	full	xx	appendix	1	649	2. Manuscripts of Thadeus of Parma, *Expositio theorice planetarum*
+0026	full	xx	appendix	1	650	3. Analysis of Alchemical MSS BN 6514 and 7156
+0026	full	xx	appendix	1	654	4. Manuscripts of Alchemical Treatises Ascribed to Arnald of Villanova
+0026	full	xx	appendix	1	676	5. Manuscripts of the *Rosarius* Which Opens “Desiderabile desiderium . . .”
+0026	full	xx	appendix	1	678	6. Manuscripts of Perscrutator, *De impressionibus aeris*
+0026	full	xx	appendix	1	679	7. Perscrutator on Tides, Latin Text
+0026	full	xx	appendix	1	682	8. Manuscripts of *Icocedron*
+0026	full	xx	appendix	1	683	9. *Icocedron*, Chapter 16, Latin Text
+0026	full	xx	appendix	1	684	10. Manuscripts of *De essentiis essentiarum*
+0026	full	xx	appendix	1	686	11. Manuscripts of the Commentary of Ortolanus on the *Emerald Tablet* of Hermes
+0026	full	xx	appendix	1	688	12. Headings of the Work Which Opens, “Studio namque florenti . . .”
+0026	full	xx	appendix	1	692	13. Titulus and Incipit of John Dombelay's *Practica* of Ortolanus
+0027	full	xxi	appendix	1	692	14. Andalò di Negro, *Liber iudiciorum infirmitatum*: Headings
+0027	full	xxi	appendix	1	694	15. Canons to the Almanach of Profatius Judaeus
+0027	full	xxi	appendix	1	698	16. Niccolò di Paganica, *Compendium medicinalis astrologiae*: Contents
+0027	full	xxi	appendix	1	699	17. Extracts from Augustine of Trent on the Year 1340, Latin Text
+0027	full	xxi	appendix	1	707	18. *De presagiis tempestatum*, Latin Text
+0027	full	xxi	appendix	1	715	19. Manuscripts of the Astrological Writings of Geoffrey of Meaux
+0027	full	xxi	appendix	1	717	20. Manuscripts of the Astrological Writings of John of Eschenden
+0027	full	xxi	appendix	1	722	21. The Thirty Intelligences of John of Rupescissa, Latin Text
+0027	full	xxi	appendix	1	725	22. Manuscripts of John of Rupescissa, *De consideratione quintae essentiae*
+0027	full	xxi	appendix	1	730	23. Extracts from *De consideratione quintae essentiae*, Latin Text
+0027	full	xxi	appendix	1	734	24. Different Versions of the *Liber lucis* of John of Rupescissa
+0027	full	xxi	appendix	1	740	25. Manuscripts of the *Planetarium* of John de Dondis
+0027	full	xxi	appendix	1	741	26. Extracts from Oresme's *Quotlibeta*, Latin Text
+0027	full	xxi	appendix	1	743	27. Manuscripts of Treatises by Henry of Hesse
+0027	full	xxi	appendix	1	751	28. Henry of Hesse, *De habitudine causarum*: Headings
+0027	full	xxi	appendix	1	754	29. Henry of Hesse, *De reductione effectuum*: Headings
+0027	full	xxi	appendix	1	755	30. Henry of Hesse, *Quaestio de cometa*: Headings
+0027	full	xxi	appendix	1	757	31. Henry of Hesse, *Contra coniunctionistas*: Headings
+0027	full	xxi	appendix	1	759	32. Experiment of Raising a Flat Plate from the Surface of Water: Latin Text
+0027	full	xxi	appendix	1	759	33. Manuscripts of Dominicus Bandinus, *Fons memorabilium universi*
+0027	full	xxi	appendix	1	761	34. An Anonymous Treatise on Metaphysics and Natural Philosophy: Headings
+0027	full	xxi	appendix	1	766	35. The Article of Paris Concerning the Soul of Christ and the Soul of Judas
+0027	full	xxi	appendix	1	768	36. Matthaeus de Guarimbertis, *De radiis et aspectibus planetarum*
+0027	full	xxi	appendix	1	770	37. Manuscripts of John Bombelen or Bumbeles, *Stella alchimiae*
+0027	full	xxi	appendix	1	771	38. Manuscripts of Petrus de Zelence, *De occultis naturae*
+# NOTE scan 17 无可见印刷页码（推断为 xi，未印），page_folio 记 -；各页 CONTENTS 为书眉，未录。
+# NOTE 已跳过全部破折号分隔的分析提要（synopsis）段落，不写数据行。
+# NOTE scan 18 首行承接 scan 17 第 IV 章提要；scan 21 首行承接 scan 20 第 XVIII 章提要；scan 23 首行承接 scan 22 第 XXVI 章提要；scan 24 首行承接 scan 23 第 XXVIII 章提要；scan 25 首行承接 scan 24 第 XXXII 章提要；scan 26 首行承接 scan 25 第 XXXVI 章提要，均属提要，未录。

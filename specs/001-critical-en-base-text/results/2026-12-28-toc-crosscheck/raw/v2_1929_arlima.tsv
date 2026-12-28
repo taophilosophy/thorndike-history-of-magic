@@ -1,0 +1,80 @@
+scan_page	side	page_folio	kind	indent	entry_page	text
+11	full	v	heading	0	-	CONTENTS
+11	full	v	part	0	-	BOOK IV. THE TWELFTH CENTURY
+11	full	v	label	0	-	CHAPTER
+11	full	v	label	0	-	PAGE
+11	full	v	chapter	0	3	35. THE EARLY SCHOLASTICS: PETER ABELARD AND HUGH OF ST. VICTOR
+11	full	v	chapter	0	14	36. ADELARD OF BATH
+11	full	v	chapter	0	50	37. WILLIAM OF CONCHES
+11	full	v	chapter	0	66	38. SOME TWELFTH CENTURY TRANSLATORS, CHIEFLY OF ASTROLOGY FROM THE ARABIC
+11	full	v	chapter	0	99	39. BERNARD SILVESTER; ASTROLOGY AND GEOMANCY
+11	full	v	chapter	0	124	40. SAINT HILDEGARD OF BINGEN
+11	full	v	chapter	0	155	41. JOHN OF SALISBURY
+11	full	v	chapter	0	171	42. DANIEL OF MORLEY AND ROGER OF HEREFORD
+11	full	v	chapter	0	188	43. ALEXANDER NECKAM ON THE NATURES OF THINGS
+11	full	v	chapter	0	205	44. MOSES MAIMONIDES
+11	full	v	chapter	0	214	45. HERMETIC BOOKS IN THE MIDDLE AGES
+11	full	v	chapter	0	229	46. KIRANIDES
+11	full	v	chapter	0	236	47. PRESTER JOHN AND THE MARVELS OF INDIA
+11	full	v	chapter	0	246	48. THE PSEUDO-ARISTOTLE
+11	full	v	chapter	0	279	49. SOLOMON AND THE ARS NOTORIA
+11	full	v	chapter	0	290	50. ANCIENT AND MEDIEVAL DREAM-BOOKS
+11	full	v	part	0	-	BOOK V. THE THIRTEENTH CENTURY
+11	full	v	foreword	0	305	FOREWORD
+11	full	v	chapter	0	307	51. MICHAEL SCOT
+11	full	v	chapter	0	338	52. WILLIAM OF AUVERGNE
+11	full	v	chapter	0	372	53. THOMAS OF CANTIMPRÉ
+11	full	v	chapter	0	401	54. BARTHOLOMEW OF ENGLAND
+11	full	v	chapter	0	436	55. ROBERT GROSSETESTE
+11	full	v	chapter	0	457	56. VINCENT OF BEAUVAIS
+11	full	v	chapter	0	477	57. EARLY THIRTEENTH CENTURY MEDICINE: GILBERT OF ENGLAND AND WILLIAM OF ENGLAND
+12	full	vi	label	0	-	CHAPTER
+12	full	vi	label	0	-	PAGE
+12	full	vi	chapter	0	488	58. PETRUS HISPANUS
+12	full	vi	chapter	0	517	59. ALBERTUS MAGNUS
+12	full	vi	section	1	521	*I. Life*
+12	full	vi	section	1	528	*II. As a Scientist*
+12	full	vi	section	1	548	*III. His Allusions to Magic*
+12	full	vi	section	1	560	*IV. Marvelous Virtues in Nature*
+12	full	vi	section	1	577	*V. Attitude Toward Astrology*
+12	full	vi	chapter	0	593	60. THOMAS AQUINAS
+12	full	vi	chapter	0	616	61. ROGER BACON
+12	full	vi	section	1	619	*I. Life*
+12	full	vi	section	1	630	*II. Criticism of and Part in Medieval Learning*
+12	full	vi	section	1	649	*III. Experimental Science*
+12	full	vi	section	1	659	*IV. Attitude Toward Magic and Astrology*
+12	full	vi	chapter	0	692	62. THE SPECULUM ASTRONOMIAE
+12	full	vi	chapter	0	720	63. THREE TREATISES ASCRIBED TO ALBERT
+12	full	vi	chapter	0	751	64. EXPERIMENTS AND SECRETS: MEDICAL AND BIOLOGICAL
+12	full	vi	chapter	0	777	65. EXPERIMENTS AND SECRETS: CHEMICAL AND MAGICAL
+12	full	vi	chapter	0	813	66. PICATRIX
+12	full	vi	chapter	0	825	67. GUIDO BONATTI AND BARTHOLOMEW OF PARMA
+12	full	vi	chapter	0	841	68. ARNALD OF VILLANOVA
+12	full	vi	chapter	0	862	69. RAYMOND LULL
+12	full	vi	chapter	0	874	70. PETER OF ABANO
+12	full	vi	chapter	0	948	71. CECCO D'ASCOLI
+12	full	vi	chapter	0	969	72. CONCLUSION
+12	full	vi	index_group	1	-	Indices:
+12	full	vi	index	2	985	General
+12	full	vi	index	2	1007	Bibliographical
+12	full	vi	index	2	1027	Manuscripts
+15	full	-	part	0	-	BOOK IV. THE TWELFTH CENTURY
+15	full	-	chapter	0	-	Chapter 35. The Early Scholastics: Peter Abelard and Hugh of St. Victor.
+15	full	-	chapter	0	-	" 36. Adelard of Bath.
+15	full	-	chapter	0	-	" 37. William of Conches.
+15	full	-	chapter	0	-	" 38. Some Twelfth Century Translators, chiefly of Astrology from the Arabic in Spain.
+15	full	-	chapter	0	-	" 39. Bernard Silvester: Astrology and Geomancy.
+15	full	-	chapter	0	-	" 40. St. Hildegard of Bingen.
+15	full	-	chapter	0	-	" 41. John of Salisbury.
+15	full	-	chapter	0	-	" 42. Daniel of Morley and Roger of Hereford; or, Astrology in England in the Second Half of the Twelfth Century.
+15	full	-	chapter	0	-	" 43. Alexander Neckam on the Natures of Things.
+15	full	-	chapter	0	-	" 44. Moses Maimonides.
+15	full	-	chapter	0	-	" 45. Hermetic Books in the Middle Ages.
+15	full	-	chapter	0	-	" 46. Kiranides.
+15	full	-	chapter	0	-	" 47. Prester John and the Marvels of India.
+15	full	-	chapter	0	-	" 48. The Pseudo-Aristotle.
+15	full	-	chapter	0	-	" 49. Solomon and the Ars Notoria.
+15	full	-	chapter	0	-	" 50. Ancient and Medieval Dream-Books.
+# NOTE scan 11: 左上角手写赠书注记（Stokes Gift / Mrs. Frank Robbin / 10-19-62 / Added Copy）非印刷结构条目，未录；页底罗马页码 v 为印刷页码。
+# NOTE scan 12: 页眉左 “vi” 与居中斜体 “CONTENTS” 为书眉（running head），非新结构条目，未录；本页接续 BOOK V 章目（58–72）与 Indices 三条。
+# NOTE scan 15: 此叶为额外插入的简目叶（extra leaf），图面无印刷页码（页底仅有一个 “I” 形印记/装饰），亦无 CHAPTER/PAGE 栏头；系 BOOK IV 章目的另一种排印形式（普通大小写、句末加句点、无页码、以同上符号 “ 代替重复的 Chapter”），条目文字与 11 页简目不同（如 38 增 “in Spain”、42 增 “; or, Astrology in England in the Second Half of the Twelfth Century”、40 作 “St.” 而非 “SAINT”），按图照录，未依 11/12 页改写。

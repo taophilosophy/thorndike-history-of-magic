@@ -1,0 +1,322 @@
+volume	kind	id	heading	path
+1	front		PREFACE	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Preface.md
+1	front		ABBREVIATIONS	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Abbreviations.md
+1	front		DESIGNATION OF MANUSCRIPTS	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Designation_of_Manuscripts.md
+1	front		LIST OF WORKS FREQUENTLY CITED BY AUTHOR AND DATE OF PUBLICATION OR BRIEF TITLE	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/List_of_Works_Frequently_Cited_by_Author_and_Date_of_Publication_or_Brief_Title.md
+1	chapter	1	I. INTRODUCTION	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/01_Introduction.md
+1	book	1	BOOK I. THE ROMAN EMPIRE	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire
+1	foreword		Foreword	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/00_Foreword.md
+1	chapter	2	2. Pliny's Natural History	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/02_Plinys_Natural_History.md
+1	chapter	3	3. Seneca and Ptolemy: Natural Divination and Astrology	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/03_Seneca_and_Ptolemy_Natural_Divination_and_Astrology.md
+1	chapter	4	4. Galen	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/04_Galen.md
+1	chapter	5	5. Ancient Applied Science and Magic: Vitruvius, Hero, and the Greek Alchemists	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/05_Ancient_Applied_Science_and_Magic.md
+1	chapter	6	6. Plutarch's Essays	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/06_Plutarchs_Essays.md
+1	chapter	7	7. Apuleius of Madaura	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/07_Apuleius_of_Madaura.md
+1	chapter	8	8. Philostratus's Life of Apollonius of Tyana	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/08_Philostratus_Life_of_Apollonius_of_Tyana.md
+1	chapter	9	9. Literary and Philosophical Attacks upon Superstition: Cicero, Favorinus, Sextus Empiricus, Lucian	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/09_Attacks_upon_Superstition.md
+1	chapter	10	10. Spurious Mystic Writings of Hermes, Orpheus, and Zoroaster	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/10_Spurious_Mystic_Writings.md
+1	chapter	11	II. Neo-Platonism and Its Relations to Astrology and Theurgy	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/11_Neo_Platonism.md
+1	chapter	12	12. Aelian, Solinus, and Horapollo	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/12_Aelian_Solinus_and_Horapollo.md
+1	book	2	BOOK II. EARLY CHRISTIAN THOUGHT	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought
+1	foreword		Foreword	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/00_Foreword.md
+1	chapter	13	13. The Book of Enoch	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/13_The_Book_of_Enoch.md
+1	chapter	14	14. Philo Judaeus	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/14_Philo_Judaeus.md
+1	chapter	15	15. The Gnostics	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/15_The_Gnostics.md
+1	chapter	16	16. The Christian Apocrypha	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/16_The_Christian_Apocrypha.md
+1	chapter	17	17. The Recognitions of Clement and Simon Magus	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/17_Recognitions_of_Clement_and_Simon_Magus.md
+1	chapter	18	18. The Confession of Cyprian and Some Similar Stories	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/18_The_Confession_of_Cyprian.md
+1	chapter	19	19. Origen and Celsus	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/19_Origen_and_Celsus.md
+1	chapter	20	20. Other Christian Discussion of Magic Before Augustine	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/20_Other_Christian_Discussion_Before_Augustine.md
+1	chapter	21	21. Christianity and Natural Science: Basil, Epiphanius, and the Physiologus	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/21_Christianity_and_Natural_Science.md
+1	chapter	22	22. Augustine on Magic and Astrology	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/22_Augustine_on_Magic_and_Astrology.md
+1	chapter	23	23. The Fusion of Pagan and Christian Thought in the Fourth and Fifth Centuries	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/23_Fusion_of_Pagan_and_Christian_Thought.md
+1	book	3	BOOK III. THE EARLY MIDDLE AGES	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages
+1	chapter	24	24. The Story of Nectanebus, or the Alexander Legend in the Early Middle Ages	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/24_The_Story_of_Nectanebus_or_the_Alexander_Legend_in_the_Early_Middle_Ages.md
+1	chapter	25	25. Post-Classical Medicine	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/25_Post_Classical_Medicine.md
+1	chapter	26	26. Pseudo-Literature in Natural Science	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/26_Pseudo_Literature_in_Natural_Science.md
+1	chapter	27	27. Other Early Medieval Learning: Boethius, Isidore, Bede, Gregory	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/27_Other_Early_Medieval_Learning.md
+1	chapter	28	28. Arabic Occult Science of the Ninth Century	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/28_Arabic_Occult_Science_of_the_Ninth_Century.md
+1	chapter	29	29. Latin Astrology and Divination, Especially in the Ninth, Tenth, and Eleventh Centuries	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/29_Latin_Astrology_and_Divination_Especially_in_the_Ninth_Tenth_and_Eleventh_Centuries.md
+1	chapter	30	30. Gerbert and the Introduction of Arabic Astrology	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/30_Gerbert_and_the_Introduction_of_Arabic_Astrology.md
+1	chapter	31	31. Anglo-Saxon, Salernitan and Other Latin Medicine in Manuscripts from the Ninth to the Twelfth Century	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/31_Anglo_Saxon_Salernitan_and_Other_Latin_Medicine_in_Manuscripts_from_the_Ninth_to_the_Twelfth_Century.md
+1	chapter	32	32. Constantinus Africanus (c. 1015-1087)	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/32_Constantinus_Africanus_C_1015_1087.md
+1	chapter	33	33. Treatises on the Arts Before the Introduction of Arabic Alchemy	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/33_Treatises_on_the_Arts_Before_the_Introduction_of_Arabic_Alchemy.md
+1	chapter	34	34. Marbod	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/34_Marbod.md
+1	index_group		Indices:	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Indices
+1	index		General	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Indices/General.md
+1	index		Bibliographical	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Indices/Bibliographical.md
+1	index		Manuscripts	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Indices/Manuscripts.md
+2	book	4	BOOK IV. THE TWELFTH CENTURY	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century
+2	chapter	35	35. THE EARLY SCHOLASTICS: PETER ABELARD AND HUGH OF ST. VICTOR	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/35_The_Early_Scholastics.md
+2	chapter	36	36. ADELARD OF BATH	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/36_Adelard_of_Bath.md
+2	chapter	37	37. WILLIAM OF CONCHES	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/37_William_of_Conches.md
+2	chapter	38	38. SOME TWELFTH CENTURY TRANSLATORS, CHIEFLY OF ASTROLOGY FROM THE ARABIC	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/38_Some_Twelfth_Century_Translators_Chiefly_of_Astrology_from_the_Arabic.md
+2	chapter	39	39. BERNARD SILVESTER; ASTROLOGY AND GEOMANCY	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/39_Bernard_Silvester_Astrology_and_Geomancy.md
+2	chapter	40	40. SAINT HILDEGARD OF BINGEN	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/40_Saint_Hildegard_of_Bingen.md
+2	chapter	41	41. JOHN OF SALISBURY	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/41_John_of_Salisbury.md
+2	chapter	42	42. DANIEL OF MORLEY AND ROGER OF HEREFORD	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/42_Daniel_of_Morley_and_Roger_of_Hereford.md
+2	chapter	43	43. ALEXANDER NECKAM ON THE NATURES OF THINGS	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/43_Alexander_Neckam_on_the_Natures_of_Things.md
+2	chapter	44	44. MOSES MAIMONIDES	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/44_Moses_Maimonides.md
+2	chapter	45	45. HERMETIC BOOKS IN THE MIDDLE AGES	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/45_Hermetic_Books_in_the_Middle_Ages.md
+2	chapter	46	46. KIRANIDES	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/46_Kiranides.md
+2	chapter	47	47. PRESTER JOHN AND THE MARVELS OF INDIA	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/47_Prester_John_and_the_Marvels_of_India.md
+2	chapter	48	48. THE PSEUDO-ARISTOTLE	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/48_The_Pseudo_Aristotle.md
+2	chapter	49	49. SOLOMON AND THE ARS NOTORIA	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/49_Solomon_and_the_Ars_Notoria.md
+2	chapter	50	50. ANCIENT AND MEDIEVAL DREAM-BOOKS	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/50_Ancient_and_Medieval_Dream_Books.md
+2	book	5	BOOK V. THE THIRTEENTH CENTURY	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century
+2	foreword		Foreword	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/00_Foreword.md
+2	chapter	51	51. MICHAEL SCOT	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/51_Michael_Scot.md
+2	chapter	52	52. WILLIAM OF AUVERGNE	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/52_William_of_Auvergne.md
+2	chapter	53	53. THOMAS OF CANTIMPRÉ	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/53_Thomas_of_Cantimpre.md
+2	chapter	54	54. BARTHOLOMEW OF ENGLAND	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/54_Bartholomew_of_England.md
+2	chapter	55	55. ROBERT GROSSETESTE	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/55_Robert_Grosseteste.md
+2	chapter	56	56. VINCENT OF BEAUVAIS	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/56_Vincent_of_Beauvais.md
+2	chapter	57	57. EARLY THIRTEENTH CENTURY MEDICINE: GILBERT OF ENGLAND AND WILLIAM OF ENGLAND	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/57_Early_Thirteenth_Century_Medicine.md
+2	chapter	58	58. PETRUS HISPANUS	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/58_Petrus_Hispanus.md
+2	chapter	59	59. ALBERTUS MAGNUS	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/59_Albertus_Magnus.md
+2	chapter	60	60. THOMAS AQUINAS	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/60_Thomas_Aquinas.md
+2	chapter	61	61. ROGER BACON	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/61_Roger_Bacon.md
+2	chapter	62	62. THE SPECULUM ASTRONOMIAE	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/62_The_Speculum_Astronomiae.md
+2	chapter	63	63. THREE TREATISES ASCRIBED TO ALBERT	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/63_Three_Treatises_Ascribed_to_Albert.md
+2	chapter	64	64. EXPERIMENTS AND SECRETS: MEDICAL AND BIOLOGICAL	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/64_Experiments_and_Secrets.md
+2	chapter	65	65. EXPERIMENTS AND SECRETS: CHEMICAL AND MAGICAL	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/65_Experiments_and_Secrets.md
+2	chapter	66	66. PICATRIX	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/66_Picatrix.md
+2	chapter	67	67. GUIDO BONATTI AND BARTHOLOMEW OF PARMA	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/67_Guido_Bonatti_and_Bartholomew_of_Parma.md
+2	chapter	68	68. ARNALD OF VILLANOVA	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/68_Arnald_of_Villanova.md
+2	chapter	69	69. RAYMOND LULL	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/69_Raymond_Lull.md
+2	chapter	70	70. PETER OF ABANO	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/70_Peter_of_Abano.md
+2	chapter	71	71. CECCO D'ASCOLI	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/71_Cecco_D_Ascoli.md
+2	chapter	72	72. CONCLUSION	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/72_Conclusion.md
+2	index_group		INDICES:	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Indices
+2	index		General	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Indices/General.md
+2	index		Bibliographical	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Indices/Bibliographical.md
+2	index		Manuscripts	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Indices/Manuscripts.md
+3	chapter	1	I. The Outlook at the Opening of the Fourteenth Century	Volume_III_Fourteenth_and_Fifteenth_Centuries/01_The_Outlook_at_the_Opening_of_the_Fourteenth_Century.md
+3	chapter	2	II. John XXII and the Occult Arts	Volume_III_Fourteenth_and_Fifteenth_Centuries/02_John_XXII_and_the_Occult_Arts.md
+3	chapter	3	III. Alchemy of the Later Middle Ages	Volume_III_Fourteenth_and_Fifteenth_Centuries/03_Alchemy_of_the_Later_Middle_Ages.md
+3	chapter	4	IV. Alchemical Works Ascribed to Arnald of Villanova	Volume_III_Fourteenth_and_Fifteenth_Centuries/04_Alchemical_Works_Ascribed_to_Arnald_of_Villanova.md
+3	chapter	5	V. John Dastin, Alchemist	Volume_III_Fourteenth_and_Fifteenth_Centuries/05_John_Dastin_Alchemist.md
+3	chapter	6	VI. Perscrutator: A Self-Confident Scientist	Volume_III_Fourteenth_and_Fifteenth_Centuries/06_Perscrutator.md
+3	chapter	7	VII. Exafrenon and Icocedron	Volume_III_Fourteenth_and_Fifteenth_Centuries/07_Exafrenon_and_Icocedron.md
+3	chapter	8	VIII. Weather Records: William Merlee and Evno of Würzburg	Volume_III_Fourteenth_and_Fifteenth_Centuries/08_Weather_Records.md
+3	chapter	9	IX. *The Precious New Pearl* of Petrus Bonus Lombardus of Ferrara	Volume_III_Fourteenth_and_Fifteenth_Centuries/09_The_Precious_New_Pearl_of_Petrus_Bonus_Lombardus_of_Ferrara.md
+3	chapter	10	X. The *Speculum alchimiae* of Nicolaus de Comitibus	Volume_III_Fourteenth_and_Fifteenth_Centuries/10_The_Speculum_Alchimiae_of_Nicolaus_De_Comitibus.md
+3	chapter	11	XI. Ortolanus and His Influence	Volume_III_Fourteenth_and_Fifteenth_Centuries/11_Ortolanus_and_His_Influence.md
+3	chapter	12	XII. Andalò di Negro and Profatius Judaeus	Volume_III_Fourteenth_and_Fifteenth_Centuries/12_Andalo_Di_Negro_and_Profatius_Judaeus.md
+3	chapter	13	XIII. Paolo d’Abbaco Dagomari: Arithmetic and Natural Secrets	Volume_III_Fourteenth_and_Fifteenth_Centuries/13_Paolo_Dabbaco_Dagomari.md
+3	chapter	14	XIV. Petrarch and Some Friars	Volume_III_Fourteenth_and_Fifteenth_Centuries/14_Petrarch_and_Some_Friars.md
+3	chapter	15	XV. Augustine of Trent: or, A Pest Tractate Before the Black Death	Volume_III_Fourteenth_and_Fifteenth_Centuries/15_Augustine_of_Trent.md
+3	chapter	16	XVI. Gentile da Foligno and Fourteenth Century Medicine	Volume_III_Fourteenth_and_Fifteenth_Centuries/16_Gentile_Da_Foligno_and_Fourteenth_Century_Medicine.md
+3	chapter	17	XVII. John of Saxony and John de Lineriis	Volume_III_Fourteenth_and_Fifteenth_Centuries/17_John_of_Saxony_and_John_De_Lineriis.md
+3	chapter	18	XVIII. Firminus de Bellavalle: The Pope and the Calendar	Volume_III_Fourteenth_and_Fifteenth_Centuries/18_Firminus_De_Bellavalle.md
+3	chapter	19	XIX. Geoffrey of Meaux: Astrology and Medicine	Volume_III_Fourteenth_and_Fifteenth_Centuries/19_Geoffrey_of_Meaux.md
+3	chapter	20	XX. John de Murs and the Conjunction of 1345	Volume_III_Fourteenth_and_Fifteenth_Centuries/20_John_De_Murs_and_the_Conjunction_of_1345.md
+3	chapter	21	XXI. John of Eschenden: Specialist in Conjunctions	Volume_III_Fourteenth_and_Fifteenth_Centuries/21_John_of_Eschenden.md
+3	chapter	22	XXII. John of Rupescissa: Chemist and Prophet	Volume_III_Fourteenth_and_Fifteenth_Centuries/22_John_of_Rupescissa.md
+3	chapter	23	XXIII. Calculator and the Rise of Mathematical Physics	Volume_III_Fourteenth_and_Fifteenth_Centuries/23_Calculator_and_the_Rise_of_Mathematical_Physics.md
+3	chapter	24	XXIV. John de Dondis and Scientific Measurement	Volume_III_Fourteenth_and_Fifteenth_Centuries/24_John_De_Dondis_and_Scientific_Measurement.md
+3	chapter	25	XXV. Oresme on Astrology	Volume_III_Fourteenth_and_Fifteenth_Centuries/25_Oresme_on_Astrology.md
+3	chapter	26	XXVI. Oresme on Magic and Fascination	Volume_III_Fourteenth_and_Fifteenth_Centuries/26_Oresme_on_Magic_and_Fascination.md
+3	chapter	27	XXVII. ORESME ON MARVELS OF NATURE	Volume_III_Fourteenth_and_Fifteenth_Centuries/27_Oresme_on_Marvels_of_Nature.md
+3	chapter	28	XXVIII. HENRY OF HESSE	Volume_III_Fourteenth_and_Fifteenth_Centuries/28_Henry_of_Hesse.md
+3	chapter	29	XXIX. OTHER OPPONENTS OF THE OCCULT	Volume_III_Fourteenth_and_Fifteenth_Centuries/29_Other_Opponents_of_the_Occult.md
+3	chapter	30	XXX. GUY DE CHAULIAC AND HIS CONTEMPORARIES	Volume_III_Fourteenth_and_Fifteenth_Centuries/30_Guy_De_Chauliac_and_His_Contemporaries.md
+3	chapter	31	XXXI. WORKS ON POISONS	Volume_III_Fourteenth_and_Fifteenth_Centuries/31_Works_on_Poisons.md
+3	chapter	32	XXXII. ENCYCLOPEDIAS OF THE FOURTEENTH CENTURY	Volume_III_Fourteenth_and_Fifteenth_Centuries/32_Encyclopedias_of_the_Fourteenth_Century.md
+3	chapter	33	XXXIII. AN ANONYMOUS TREATISE IN SIX BOOKS ON METAPHYSICS AND NATURAL PHILOSOPHY	Volume_III_Fourteenth_and_Fifteenth_Centuries/33_An_Anonymous_Treatise_in_Six_Books_on_Metaphysics_and_Natural_Philosophy.md
+3	chapter	34	XXXIV. ASTROLOGY OF THE LATER FOURTEENTH CENTURY	Volume_III_Fourteenth_and_Fifteenth_Centuries/34_Astrology_of_the_Later_Fourteenth_Century.md
+3	chapter	35	XXXV. ANTONIUS DE MONTE ULMI: ASTROLOGICAL NECROMANCER AND MAGICIAN	Volume_III_Fourteenth_and_Fifteenth_Centuries/35_Antonius_De_Monte_Ulmi.md
+3	chapter	36	XXXVI. THE ALCHEMICAL CORRESPONDENCE OF THOMAS OF BOLOGNA AND BERNARD OF TREVES	Volume_III_Fourteenth_and_Fifteenth_Centuries/36_The_Alchemical_Correspondence_of_Thomas_of_Bologna_and_Bernard_of_Treves.md
+3	chapter	37	XXXVII. OTHER ALCHEMY OF THE LATER FOURTEENTH CENTURY	Volume_III_Fourteenth_and_Fifteenth_Centuries/37_Other_Alchemy_of_the_Later_Fourteenth_Century.md
+3	appendix_group		APPENDICES	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices
+3	appendix	1	1. Magister Romanus	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/01_Magister_Romanus.md
+3	appendix	2	2. Manuscripts of Thadeus of Parma, *Expositio theorice planetarum*	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/02_Manuscripts_of_Thadeus_of_Parma_Expositio_Theorice_Planetarum.md
+3	appendix	3	3. Analysis of Alchemical MSS BN 6514 and 7156	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/03_Analysis_of_Alchemical_Mss_Bn_6514_and_7156.md
+3	appendix	4	4. Manuscripts of Alchemical Treatises Ascribed to Arnald of Villanova	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/04_Manuscripts_of_Alchemical_Treatises_Ascribed_to_Arnald_of_Villanova.md
+3	appendix	5	5. Manuscripts of the *Rosarius* Which Opens “Desiderabile desiderium . . .”	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/05_Manuscripts_of_the_Rosarius_Which_Opens_Desiderabile_Desiderium.md
+3	appendix	6	6. Manuscripts of Perscrutator, *De impressionibus aeris*	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/06_Manuscripts_of_Perscrutator_De_Impressionibus_Aeris.md
+3	appendix	7	7. Perscrutator on Tides, Latin Text	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/07_Perscrutator_on_Tides_Latin_Text.md
+3	appendix	8	8. Manuscripts of *Icocedron*	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/08_Manuscripts_of_Icocedron.md
+3	appendix	9	9. *Icocedron*, Chapter 16, Latin Text	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/09_Icocedron_Chapter_16_Latin_Text.md
+3	appendix	10	10. Manuscripts of *De essentiis essentiarum*	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/10_Manuscripts_of_De_Essentiis_Essentiarum.md
+3	appendix	11	11. Manuscripts of the Commentary of Ortolanus on the *Emerald Tablet* of Hermes	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/11_Manuscripts_of_the_Commentary_of_Ortolanus_on_the_Emerald_Tablet_of_Hermes.md
+3	appendix	12	12. Headings of the Work Which Opens, “Studio namque florenti . . .”	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/12_Headings_of_the_Work_Which_Opens_Studio_Namque_Florenti.md
+3	appendix	13	13. Titulus and Incipit of John Dombelay's *Practica* of Ortolanus	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/13_Titulus_and_Incipit_of_John_Dombelay_S_Practica_of_Ortolanus.md
+3	appendix	14	14. Andalò di Negro, *Liber iudiciorum infirmitatum*: Headings	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/14_Andalo_Di_Negro_Liber_Iudiciorum_Infirmitatum.md
+3	appendix	15	15. Canons to the Almanach of Profatius Judaeus	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/15_Canons_to_the_Almanach_of_Profatius_Judaeus.md
+3	appendix	16	16. Niccolò di Paganica, *Compendium medicinalis astrologiae*: Contents	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/16_Niccolo_Di_Paganica_Compendium_Medicinalis_Astrologiae.md
+3	appendix	17	17. Extracts from Augustine of Trent on the Year 1340, Latin Text	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/17_Extracts_from_Augustine_of_Trent_on_the_Year_1340_Latin_Text.md
+3	appendix	18	18. *De presagiis tempestatum*, Latin Text	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/18_De_Presagiis_Tempestatum_Latin_Text.md
+3	appendix	19	19. Manuscripts of the Astrological Writings of Geoffrey of Meaux	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/19_Manuscripts_of_the_Astrological_Writings_of_Geoffrey_of_Meaux.md
+3	appendix	20	20. Manuscripts of the Astrological Writings of John of Eschenden	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/20_Manuscripts_of_the_Astrological_Writings_of_John_of_Eschenden.md
+3	appendix	21	21. The Thirty Intelligences of John of Rupescissa, Latin Text	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/21_The_Thirty_Intelligences_of_John_of_Rupescissa_Latin_Text.md
+3	appendix	22	22. Manuscripts of John of Rupescissa, *De consideratione quintae essentiae*	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/22_Manuscripts_of_John_of_Rupescissa_De_Consideratione_Quintae_Essentiae.md
+3	appendix	23	23. Extracts from *De consideratione quintae essentiae*, Latin Text	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/23_Extracts_from_De_Consideratione_Quintae_Essentiae_Latin_Text.md
+3	appendix	24	24. Different Versions of the *Liber lucis* of John of Rupescissa	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/24_Different_Versions_of_the_Liber_Lucis_of_John_of_Rupescissa.md
+3	appendix	25	25. Manuscripts of the *Planetarium* of John de Dondis	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/25_Manuscripts_of_the_Planetarium_of_John_De_Dondis.md
+3	appendix	26	26. Extracts from Oresme's *Quotlibeta*, Latin Text	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/26_Extracts_from_Oresme_S_Quotlibeta_Latin_Text.md
+3	appendix	27	27. Manuscripts of Treatises by Henry of Hesse	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/27_Manuscripts_of_Treatises_by_Henry_of_Hesse.md
+3	appendix	28	28. Henry of Hesse, *De habitudine causarum*: Headings	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/28_Henry_of_Hesse_De_Habitudine_Causarum.md
+3	appendix	29	29. Henry of Hesse, *De reductione effectuum*: Headings	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/29_Henry_of_Hesse_De_Reductione_Effectuum.md
+3	appendix	30	30. Henry of Hesse, *Quaestio de cometa*: Headings	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/30_Henry_of_Hesse_Quaestio_De_Cometa.md
+3	appendix	31	31. Henry of Hesse, *Contra coniunctionistas*: Headings	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/31_Henry_of_Hesse_Contra_Coniunctionistas.md
+3	appendix	32	32. Experiment of Raising a Flat Plate from the Surface of Water: Latin Text	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/32_Experiment_of_Raising_a_Flat_Plate_from_the_Surface_of_Water.md
+3	appendix	33	33. Manuscripts of Dominicus Bandinus, *Fons memorabilium universi*	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/33_Manuscripts_of_Dominicus_Bandinus_Fons_Memorabilium_Universi.md
+3	appendix	34	34. An Anonymous Treatise on Metaphysics and Natural Philosophy: Headings	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/34_An_Anonymous_Treatise_on_Metaphysics_and_Natural_Philosophy.md
+3	appendix	35	35. The Article of Paris Concerning the Soul of Christ and the Soul of Judas	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/35_The_Article_of_Paris_Concerning_the_Soul_of_Christ_and_the_Soul_of_Judas.md
+3	appendix	36	36. Matthaeus de Guarimbertis, *De radiis et aspectibus planetarum*	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/36_Matthaeus_De_Guarimbertis_De_Radiis_Et_Aspectibus_Planetarum.md
+3	appendix	37	37. Manuscripts of John Bombelen or Bumbeles, *Stella alchimiae*	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/37_Manuscripts_of_John_Bombelen_or_Bumbeles_Stella_Alchimiae.md
+3	appendix	38	38. Manuscripts of Petrus de Zelence, *De occultis naturae*	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/38_Manuscripts_of_Petrus_De_Zelence_De_Occultis_Naturae.md
+4	chapter	38	XXXVIII. THE LULLIAN ALCHEMICAL COLLECTION	Volume_IV_Fourteenth_and_Fifteenth_Centuries/38_The_Lullian_Alchemical_Collection.md
+4	chapter	39	XXXIX. BLASIUS OF PARMA	Volume_IV_Fourteenth_and_Fifteenth_Centuries/39_Blasius_of_Parma.md
+4	chapter	40	XL. JACOBUS ANGELUS ON THE COMET OF 1402	Volume_IV_Fourteenth_and_Fifteenth_Centuries/40_Jacobus_Angelus_on_the_Comet_of_1402.md
+4	chapter	41	XLI. ASTROLOGICAL PREDICTION: 1405-1435	Volume_IV_Fourteenth_and_Fifteenth_Centuries/41_Astrological_Prediction.md
+4	chapter	42	XLII. PIERRE D'AILLY: CARDINAL AND DEFENDER OF ASTROLOGY	Volume_IV_Fourteenth_and_Fifteenth_Centuries/42_Pierre_D_Ailly.md
+4	chapter	43	XLIII. JEAN GERSON: A PRE-REFORMATION PURITAN	Volume_IV_Fourteenth_and_Fifteenth_Centuries/43_Jean_Gerson.md
+4	chapter	44	XLIV. ASTROLOGICAL SURGERY AND MEDICINE	Volume_IV_Fourteenth_and_Fifteenth_Centuries/44_Astrological_Surgery_and_Medicine.md
+4	chapter	45	XLV. GIOVANNI DA FONTANA: THE APPLICATION OF MECHANICAL INGENUITY TO SCIENCE	Volume_IV_Fourteenth_and_Fifteenth_Centuries/45_Giovanni_Da_Fontana.md
+4	chapter	46	XLVI. MICHAEL SAVONAROLA	Volume_IV_Fourteenth_and_Fifteenth_Centuries/46_Michael_Savonarola.md
+4	chapter	47	XLVII. ANTONIO GUAINERI	Volume_IV_Fourteenth_and_Fifteenth_Centuries/47_Antonio_Guaineri.md
+4	chapter	48	XLVIII. JOHN DE FUNDIS AND GIORGIO ANSELMI	Volume_IV_Fourteenth_and_Fifteenth_Centuries/48_John_De_Fundis_and_Giorgio_Anselmi.md
+4	chapter	49	XLIX. NICHOLAS OF HUNGARY AND NICCOLÒ DE COMITIBUS	Volume_IV_Fourteenth_and_Fifteenth_Centuries/49_Nicholas_of_Hungary_and_Niccolo_De_Comitibus.md
+4	chapter	50	L. THEOLOGY AND ASTROLOGY	Volume_IV_Fourteenth_and_Fifteenth_Centuries/50_Theology_and_Astrology.md
+4	chapter	51	LI. CENSORS OF SUPERSTITION	Volume_IV_Fourteenth_and_Fifteenth_Centuries/51_Censors_of_Superstition.md
+4	chapter	52	LII. TWO LIBERAL INQUISITORS	Volume_IV_Fourteenth_and_Fifteenth_Centuries/52_Two_Liberal_Inquisitors.md
+4	chapter	53	LIII. ALCHEMY THROUGH THE FIFTEENTH CENTURY	Volume_IV_Fourteenth_and_Fifteenth_Centuries/53_Alchemy_Through_the_Fifteenth_Century.md
+4	chapter	54	LIV. CONRAD HEINGARTER OF ZURICH AS AN ASTROLOGER	Volume_IV_Fourteenth_and_Fifteenth_Centuries/54_Conrad_Heingarter_of_Zurich_as_an_Astrologer.md
+4	chapter	55	LV. CONRAD HEINGARTER AS A PHYSICIAN	Volume_IV_Fourteenth_and_Fifteenth_Centuries/55_Conrad_Heingarter_as_a_Physician.md
+4	chapter	56	LVI. HUMANISM IN RELATION TO NATURAL AND OCCULT SCIENCE	Volume_IV_Fourteenth_and_Fifteenth_Centuries/56_Humanism_in_Relation_to_Natural_and_Occult_Science.md
+4	chapter	57	LVII. COMETS AND COURTS	Volume_IV_Fourteenth_and_Fifteenth_Centuries/57_Comets_and_Courts.md
+4	chapter	58	LVIII. ASTROLOGICAL PREDICTIONS: 1464-1500	Volume_IV_Fourteenth_and_Fifteenth_Centuries/58_Astrological_Predictions.md
+4	chapter	59	LIX. MAGIC IN DISPUTE, I: PICO DELLA MIRANDOLA, BERNARD BASIN, PEDRO GARCIA	Volume_IV_Fourteenth_and_Fifteenth_Centuries/59_Magic_in_Dispute_I.md
+4	chapter	60	LX. MAGIC IN DISPUTE, II: JACQUES LEFÈVRE D'ÉTAPLES, REUCHLIN, TRITHEMIUS	Volume_IV_Fourteenth_and_Fifteenth_Centuries/60_Magic_in_Dispute_II.md
+4	chapter	61	LXI. ASTROLOGY AT BAY, I: PICO DELLA MIRANDOLA	Volume_IV_Fourteenth_and_Fifteenth_Centuries/61_Astrology_at_Bay_I.md
+4	chapter	62	LXII. ASTROLOGY AT BAY, II: SIMON DE PHARES	Volume_IV_Fourteenth_and_Fifteenth_Centuries/62_Astrology_at_Bay_II.md
+4	chapter	63	LXIII. FICINO THE PHILOSOPHASTER	Volume_IV_Fourteenth_and_Fifteenth_Centuries/63_Ficino_the_Philosophaster.md
+4	chapter	64	LXIV. JEROME TORRELLA ON ASTROLOGICAL IMAGES	Volume_IV_Fourteenth_and_Fifteenth_Centuries/64_Jerome_Torrella_on_Astrological_Images.md
+4	chapter	65	LXV. A PHYSICIAN OF FLORENCE: ANTONIO BENIVIENI	Volume_IV_Fourteenth_and_Fifteenth_Centuries/65_A_Physician_of_Florence.md
+4	chapter	66	LXVI. THE ATTACK ON PLINY	Volume_IV_Fourteenth_and_Fifteenth_Centuries/66_The_Attack_on_Pliny.md
+4	chapter	67	LXVII. CONCLUSION	Volume_IV_Fourteenth_and_Fifteenth_Centuries/67_Conclusion.md
+4	appendix_group		APPENDICES	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices
+4	appendix	39	39. Manuscripts in Continental Libraries of Works in the Lullian Alchemical Collection	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/39_Manuscripts_in_Continental_Libraries_of_Works_in_the_Lullian_Alchemical_Collection.md
+4	appendix	40	40. Manuscripts of Works by Blasius of Parma	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/40_Manuscripts_of_Works_by_Blasius_of_Parma.md
+4	appendix	41	41. Jacobus Angelus on the Events of 1382-1388: Latin Text	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/41_Jacobus_Angelus_on_the_Events_of_1382_1388.md
+4	appendix	42	42. Meteorological Phenomena Preceding the Comet of 1402: Latin Text	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/42_Meteorological_Phenomena_Preceding_the_Comet_of_1402.md
+4	appendix	43	43. Giovanni da Fontana, *Metrologum de pisce cane et volucre*: Headings	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/43_Giovanni_Da_Fontana_Metrologum_De_Pisce_Cane_Et_Volucre.md
+4	appendix	44	44. John Calderia, *Liber canonum astrologiae*: Headings	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/44_John_Calderia_Liber_Canonum_Astrologiae.md
+4	appendix	45	45. Michael Savonarola, *De balneis*: Headings	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/45_Michael_Savonarola_De_Balneis.md
+4	appendix	46	46. Editions and Manuscripts of the Works of Guaynerius	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/46_Editions_and_Manuscripts_of_the_Works_of_Guaynerius.md
+4	appendix	47	47. Guaynerius on Poisons: Headings	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/47_Guaynerius_on_Poisons.md
+4	appendix	48	48. Georgio Anselmi, *Theoremata radicalia*: Headings	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/48_Georgio_Anselmi_Theoremata_Radicalia.md
+4	appendix	49	49. Manuscripts of Nicholas of Hungary, *Liber anaglypharum*	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/49_Manuscripts_of_Nicholas_of_Hungary_Liber_Anaglypharum.md
+4	appendix	50	50. Manuscripts of Works of Niccolò de Comitibus	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/50_Manuscripts_of_Works_of_Niccolo_De_Comitibus.md
+4	appendix	51	51. Niccolò de Comitibus on Weather Prediction: Headings	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/51_Niccolo_De_Comitibus_on_Weather_Prediction.md
+4	appendix	52	52. Nikolaus Jauer, *De superstitionibus*: Headings	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/52_Nikolaus_Jauer_De_Superstitionibus.md
+4	appendix	53	53. Raphael de Pornasio, *De arte magica*: Headings	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/53_Raphael_De_Pornasio_De_Arte_Magica.md
+4	appendix	54	54. Franciscus Florentinus on Peter of Abano and Cecco d'Ascoli: Latin Text	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/54_Franciscus_Florentinus_on_Peter_of_Abano_and_Cecco_D_Ascoli.md
+4	appendix	55	55. Manuscripts of Winandus, *Gloria mundi*	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/55_Manuscripts_of_Winandus_Gloria_Mundi.md
+4	appendix	56	56. Headings of Conrad Heingarter's Works	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/56_Headings_of_Conrad_Heingarter_S_Works.md
+4	appendix	57	57. George of Trebizond: Autobiographical Passage: Latin Text	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/57_George_of_Trebizond.md
+4	appendix	58	58. Galeotto Marzio, *De incognitis vulgo*: Headings	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/58_Galeotto_Marzio_De_Incognitis_Vulgo.md
+4	appendix	59	59. An Anonymous *De cometa* of 1468: Headings	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/59_An_Anonymous_De_Cometa_of_1468.md
+4	appendix	60	60. Jean Michel	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/60_Jean_Michel.md
+4	appendix	61	61. Paolo Orlandini Against Astrology	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/61_Paolo_Orlandini_Against_Astrology.md
+4	appendix	62	62. Jerome of Sancto Marcho	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/62_Jerome_of_Sancto_Marcho.md
+5	chapter	1	I. INTELLECTUAL CONDITIONS AND CHARACTERISTICS OF THE SIXTEENTH CENTURY	Volume_V_The_Sixteenth_Century/01_Intellectual_Conditions_and_Characteristics_of_the_Sixteenth_Century.md
+5	chapter	2	II. LEONARDO DA VINCI: “THE MAGICIAN OF THE RENAISSANCE”	Volume_V_The_Sixteenth_Century/02_Leonardo_Da_Vinci.md
+5	chapter	3	III. ACHILLINI: ARISTOTELIAN AND ANATOMIST	Volume_V_The_Sixteenth_Century/03_Achillini.md
+5	chapter	4	IV. COCLES AND CHIROMANCY	Volume_V_The_Sixteenth_Century/04_Cocles_and_Chiromancy.md
+5	chapter	5	V. NIFO AND DEMONS	Volume_V_The_Sixteenth_Century/05_Nifo_and_Demons.md
+5	chapter	6	VI. POMPONAZZI ON INCANTATIONS	Volume_V_The_Sixteenth_Century/06_Pomponazzi_on_Incantations.md
+5	chapter	7	VII. SYMPHORIEN CHAMPIER	Volume_V_The_Sixteenth_Century/07_Symphorien_Champier.md
+5	chapter	8	VIII. AGRIPPA AND OCCULT PHILOSOPHY	Volume_V_The_Sixteenth_Century/08_Agrippa_and_Occult_Philosophy.md
+5	chapter	9	IX. VARIED APPROACHES TO NATURAL PHILOSOPHY	Volume_V_The_Sixteenth_Century/09_Varied_Approaches_to_Natural_Philosophy.md
+5	chapter	10	X. ASTROLOGY OF THE EARLY CENTURY	Volume_V_The_Sixteenth_Century/10_Astrology_of_the_Early_Century.md
+5	chapter	11	XI. THE CONJUNCTION OF 1524	Volume_V_The_Sixteenth_Century/11_The_Conjunction_of_1524.md
+5	chapter	12	XII. ASTROLOGY AT BOLOGNA	Volume_V_The_Sixteenth_Century/12_Astrology_at_Bologna.md
+5	chapter	13	XIII. THE COURT OF PAUL III	Volume_V_The_Sixteenth_Century/13_The_Court_of_Paul_III.md
+5	chapter	14	XIV. ASTRONOMY AND ASTROLOGY AT PARIS	Volume_V_The_Sixteenth_Century/14_Astronomy_and_Astrology_at_Paris.md
+5	chapter	15	XV. ASTROLOGY ELSEWHERE	Volume_V_The_Sixteenth_Century/15_Astrology_Elsewhere.md
+5	chapter	16	XVI. THE AFTERMATH OF REGIOMONTANUS	Volume_V_The_Sixteenth_Century/16_The_Aftermath_of_Regiomontanus.md
+5	chapter	17	XVII. THE CIRCLE OF MELANCHTHON	Volume_V_The_Sixteenth_Century/17_The_Circle_of_Melanchthon.md
+5	chapter	18	XVIII. THE COPERNICAN THEORY	Volume_V_The_Sixteenth_Century/18_The_Copernican_Theory.md
+5	chapter	19	XIX. GERMAN MEDICINE	Volume_V_The_Sixteenth_Century/19_German_Medicine.md
+5	chapter	20	XX. BRASAVOLA AND PHARMACY	Volume_V_The_Sixteenth_Century/20_Brasavola_and_Pharmacy.md
+5	chapter	21	XXI. POISONS, FASCINATION, AND HYDROPHOBIA	Volume_V_The_Sixteenth_Century/21_Poisons_Fascination_and_Hydrophobia.md
+5	chapter	22	XXII. FRACASTORO (1478-1553)	Volume_V_The_Sixteenth_Century/22_Fracastoro_1478_1553.md
+5	chapter	23	XXIII. ANATOMY FROM CARPI TO VESALIUS	Volume_V_The_Sixteenth_Century/23_Anatomy_from_Carpi_to_Vesalius.md
+5	chapter	24	XXIV. ALCHEMY DURING THE FIRST HALF OF THE SIXTEENTH CENTURY	Volume_V_The_Sixteenth_Century/24_Alchemy_During_the_First_Half_of_the_Sixteenth_Century.md
+5	chapter	25	XXV. ELEMENTS AND OCCULT VIRTUES	Volume_V_The_Sixteenth_Century/25_Elements_and_Occult_Virtues.md
+5	chapter	26	XXVI. CARDAN	Volume_V_The_Sixteenth_Century/26_Cardan.md
+5	chapter	27	XXVII. THREE TECHNOLOGISTS: TAISNIER, BESSON, AND PALISSY	Volume_V_The_Sixteenth_Century/27_Three_Technologists.md
+5	chapter	28	XXVIII. GRATAROLO	Volume_V_The_Sixteenth_Century/28_Gratarolo.md
+5	chapter	29	XXIX. THE PARACELSAN REVIVAL	Volume_V_The_Sixteenth_Century/29_The_Paracelsan_Revival.md
+5	chapter	30	XXX. THOMAS ERASTUS	Volume_V_The_Sixteenth_Century/30_Thomas_Erastus.md
+5	appendix_group		APPENDICES	Volume_V_The_Sixteenth_Century/Appendices
+5	appendix	1	1. Cocles on the Morbus Gallicus	Volume_V_The_Sixteenth_Century/Appendices/01_Cocles_on_the_Morbus_Gallicus.md
+5	appendix	2	2. Works on Chiromancy in Manuscripts and Incunabula Arranged Alphabetically by Their Incipits with Some Further Notes	Volume_V_The_Sixteenth_Century/Appendices/02_Works_on_Chiromancy_in_Manuscripts_and_Incunabula_Arranged_Alphabetically_by_Their_Incipits_with_Some_Further_Notes.md
+5	appendix	3	3. Alchemical Bibliography	Volume_V_The_Sixteenth_Century/Appendices/03_Alchemical_Bibliography.md
+6	chapter	31	XXXI. POST-COPERNICAN ASTRONOMY	Volume_VI_The_Sixteenth_Century/31_Post_Copernican_Astronomy.md
+6	chapter	32	XXXII. THE NEW STARS	Volume_VI_The_Sixteenth_Century/32_The_New_Stars.md
+6	chapter	33	XXXIII. ASTROLOGY AFTER 1550	Volume_VI_The_Sixteenth_Century/33_Astrology_After_1550.md
+6	chapter	34	XXXIV. THE CATHOLIC REACTION: INDEX, INQUISITION AND PAPAL BULLS	Volume_VI_The_Sixteenth_Century/34_The_Catholic_Reaction.md
+6	chapter	35	XXXV. ADVERSARIES OF ASTROLOGY	Volume_VI_The_Sixteenth_Century/35_Adversaries_of_Astrology.md
+6	chapter	36	XXXVI. MEDICINE AFTER 1550	Volume_VI_The_Sixteenth_Century/36_Medicine_After_1550.md
+6	chapter	37	XXXVII. LIBAVIUS AND CHEMICAL CONTROVERSY	Volume_VI_The_Sixteenth_Century/37_Libavius_and_Chemical_Controversy.md
+6	chapter	38	XXXVIII. THE SIXTEENTH CENTURY NATURALISTS	Volume_VI_The_Sixteenth_Century/38_The_Sixteenth_Century_Naturalists.md
+6	chapter	39	XXXIX. THE LORE OF GEMS	Volume_VI_The_Sixteenth_Century/39_The_Lore_of_Gems.md
+6	chapter	40	XL. CESALPINO'S VIEW OF NATURE	Volume_VI_The_Sixteenth_Century/40_Cesalpino_S_View_of_Nature.md
+6	chapter	41	XLI. EFFORTS TOWARDS A CHRISTIAN PHILOSOPHY OF NATURE	Volume_VI_The_Sixteenth_Century/41_Efforts_Towards_a_Christian_Philosophy_of_Nature.md
+6	chapter	42	XLII. FOR AND AGAINST ARISTOTLE	Volume_VI_The_Sixteenth_Century/42_For_and_Against_Aristotle.md
+6	chapter	43	XLIII. NATURAL PHILOSOPHY AND NATURAL MAGIC	Volume_VI_The_Sixteenth_Century/43_Natural_Philosophy_and_Natural_Magic.md
+6	chapter	44	XLIV. MYSTIC PHILOSOPHY: WORDS AND NUMBERS	Volume_VI_The_Sixteenth_Century/44_Mystic_Philosophy.md
+6	chapter	45	XLV. DIVINATION	Volume_VI_The_Sixteenth_Century/45_Divination.md
+6	chapter	46	XLVI. THE LITERATURE OF WITCHCRAFT AND MAGIC AFTER WIER	Volume_VI_The_Sixteenth_Century/46_The_Literature_of_Witchcraft_and_Magic_After_Wier.md
+6	chapter	47	XLVII. THE SCEPTIC AND THE ATHEIST: FRANCESCO SANCHEZ AND LUCILIO VANINI	Volume_VI_The_Sixteenth_Century/47_The_Sceptic_and_the_Atheist.md
+6	chapter	48	XLVIII. SUMMARY AND BY-PRODUCTS	Volume_VI_The_Sixteenth_Century/48_Summary_and_by_Products.md
+6	appendix_group		APPENDICES	Volume_VI_The_Sixteenth_Century/Appendices
+6	appendix	4	4. Genitures of Men of Learning	Volume_VI_The_Sixteenth_Century/Appendices/04_Genitures_of_Men_of_Learning.md
+6	appendix	5	5. Zimara and the *Trinum magicum*	Volume_VI_The_Sixteenth_Century/Appendices/05_Zimara_and_the_Trinum_Magicum.md
+6	appendix	6	6. Printers of the Sixteenth Century	Volume_VI_The_Sixteenth_Century/Appendices/06_Printers_of_the_Sixteenth_Century.md
+7	chapter	1	1. BACKWARD GLANCES	Volume_VII_The_Seventeenth_Century/01_Backward_Glances.md
+7	chapter	2	2. KEPLER AND GALILEO	Volume_VII_The_Seventeenth_Century/02_Kepler_and_Galileo.md
+7	chapter	3	3. THEIR CONTEMPORARIES	Volume_VII_The_Seventeenth_Century/03_Their_Contemporaries.md
+7	chapter	4	4. FRANCIS BACON	Volume_VII_The_Seventeenth_Century/04_Francis_Bacon.md
+7	chapter	5	5. ASTROLOGY TO 1650	Volume_VII_The_Seventeenth_Century/05_Astrology_to_1650.md
+7	chapter	6	6. ALCHEMY AND IATRO-CHEMISTRY TO 1650	Volume_VII_The_Seventeenth_Century/06_Alchemy_and_Iatro_Chemistry_to_1650.md
+7	chapter	7	7. DANIEL SENNERT	Volume_VII_The_Seventeenth_Century/07_Daniel_Sennert.md
+7	chapter	8	8. VAN HELMONT: SPIRITUAL SCIENCE AND MYSTIC MEDICINE	Volume_VII_The_Seventeenth_Century/08_Van_Helmont.md
+7	chapter	9	9. MINERALOGY	Volume_VII_The_Seventeenth_Century/09_Mineralogy.md
+7	chapter	10	10. NATURAL MAGIC	Volume_VII_The_Seventeenth_Century/10_Natural_Magic.md
+7	chapter	11	11. DISCUSSION OF MAGIC IN PORTUGAL AND SPAIN	Volume_VII_The_Seventeenth_Century/11_Discussion_of_Magic_in_Portugal_and_Spain.md
+7	chapter	12	12. INTEREST IN THE OCCULT AT GERMAN UNIVERSITIES.	Volume_VII_The_Seventeenth_Century/12_Interest_in_the_Occult_at_German_Universities.md
+7	chapter	13	13. THE *Cursus Philosophicus* OR *Physicus* BEFORE DESCARTES	Volume_VII_The_Seventeenth_Century/13_The_Cursus_Philosophicus_or_Physicus_Before_Descartes.md
+7	chapter	14	14. MERSENNE AND GASSENDI	Volume_VII_The_Seventeenth_Century/14_Mersenne_and_Gassendi.md
+7	chapter	15	15. THE SCOTIST REVIVAL	Volume_VII_The_Seventeenth_Century/15_The_Scotist_Revival.md
+7	chapter	16	16. MORIN’S *Astrologia Gallica*.	Volume_VII_The_Seventeenth_Century/16_Morins_Astrologia_Gallica.md
+7	chapter	17	17. DREBBEL AND DIGBY	Volume_VII_The_Seventeenth_Century/17_Drebbel_and_Digby.md
+7	chapter	18	18. HARVEY AND PATIN	Volume_VII_The_Seventeenth_Century/18_Harvey_and_Patin.md
+7	chapter	19	19. DESCARTES	Volume_VII_The_Seventeenth_Century/19_Descartes.md
+7	chapter	20	20. THE UNDERGROUND WORLD OF KIRCHER AND BECHER	Volume_VII_The_Seventeenth_Century/20_The_Underground_World_of_Kircher_and_Becher.md
+7	chapter	21	21. ARTIFICIAL MAGIC AND TECHNOLOGY	Volume_VII_The_Seventeenth_Century/21_Artificial_Magic_and_Technology.md
+7	chapter	22	22. HUYGENS	Volume_VII_The_Seventeenth_Century/22_Huygens.md
+7	chapter	23	23. PHYSICS AND ASTRONOMY AFTER DESCARTES	Volume_VII_The_Seventeenth_Century/23_Physics_and_Astronomy_After_Descartes.md
+8	chapter	24	24. NATURAL HISTORY, ESPECIALLY OF ANIMALS	Volume_VIII_The_Seventeenth_Century/24_Natural_History_Especially_of_Animals.md
+8	chapter	25	25. BOTANY	Volume_VIII_The_Seventeenth_Century/25_Botany.md
+8	chapter	26	26. PHARMACY	Volume_VIII_The_Seventeenth_Century/26_Pharmacy.md
+8	chapter	27	27. CHEMICAL COURSES AND MANUALS	Volume_VIII_The_Seventeenth_Century/27_Chemical_Courses_and_Manuals.md
+8	chapter	28	28. ROBERT BOYLE	Volume_VIII_The_Seventeenth_Century/28_Robert_Boyle.md
+8	chapter	29	29. OTHER EXPONENTS OF EXPERIMENTATION	Volume_VIII_The_Seventeenth_Century/29_Other_Exponents_of_Experimentation.md
+8	chapter	30	30. ACADEMIES AND SCIENTIFIC SOCIETIES	Volume_VIII_The_Seventeenth_Century/30_Academies_and_Scientific_Societies.md
+8	chapter	31	31. MISCELLANEOUS AND POPULAR SCIENCE	Volume_VIII_The_Seventeenth_Century/31_Miscellaneous_and_Popular_Science.md
+8	chapter	32	32. ASTROLOGY AFTER 1650	Volume_VIII_The_Seventeenth_Century/32_Astrology_After_1650.md
+8	chapter	33	33. ALCHEMY AND CHEMISTRY AFTER 1650.	Volume_VIII_The_Seventeenth_Century/33_Alchemy_and_Chemistry_After_1650.md
+8	chapter	34	34. MEDICINE AND PHYSIOLOGY	Volume_VIII_The_Seventeenth_Century/34_Medicine_and_Physiology.md
+8	chapter	35	35. PHYSIOGNOMY	Volume_VIII_The_Seventeenth_Century/35_Physiognomy.md
+8	chapter	36	36. DIVINATION	Volume_VIII_The_Seventeenth_Century/36_Divination.md
+8	chapter	37	37. MENTAL DISEASE AND MAGIC	Volume_VIII_The_Seventeenth_Century/37_Mental_Disease_and_Magic.md
+8	chapter	38	38. ILLICIT MAGIC	Volume_VIII_The_Seventeenth_Century/38_Illicit_Magic.md
+8	chapter	39	39. SIR ISAAC NEWTON	Volume_VIII_The_Seventeenth_Century/39_Sir_Isaac_Newton.md
+8	chapter	40	40. THE LAST DECADE	Volume_VIII_The_Seventeenth_Century/40_The_Last_Decade.md
+8	index		GENERAL INDEX	Volume_VIII_The_Seventeenth_Century/General_Index.md
+8	index		INDEX OF MANUSCRIPTS	Volume_VIII_The_Seventeenth_Century/Index_of_Manuscripts.md

@@ -28,6 +28,8 @@
 | `.gitignore`、`.gitattributes`、`.gitbook.yaml`、`.editorconfig`、`.autocorrectrc`、`.markdownlint-cli2.jsonc`、`.sonarcloud.properties` | 版本库、工具与 lint 配置 | 是 |
 | `_sources/`、`target/`、`state/`、`script/`、`.mimosa/`、`.zcode/`、`.secrets/`、`.workbuddy/`、`.workbuddy-ai/` | 本地底本、构建产物、运行态与例外目录（ADR-0035） | 否 |
 
+> 本书的卷、编、章、附录、索引目录与文件名以 `rules/00-book-project.md` §3 与 `baseline/toc.json` 为准（ADR-0160）；上表 `en/`、`zh/` 行仅表职责。
+
 ## 继承目录表（SEP-CN 原样；本书按 00-book-project §8 阅读）
 
 | 路径 | 职责 | 是否入库 |

@@ -1,0 +1,123 @@
+scan_page	side	page_folio	kind	indent	entry_page	text
+9	full	v	heading	0	-	CONTENTS
+9	full	v	label	0	-	PAGE
+9	full	v	front	0	ix	PREFACE
+9	full	v	front	0	xiii	ABBREVIATIONS
+9	full	v	front	0	xv	DESIGNATION OF MANUSCRIPTS
+9	full	v	front	0	xvii	LIST OF WORKS FREQUENTLY CITED BY AUTHOR AND DATE OF PUBLICATION OR BRIEF TITLE
+9	full	v	label	0	-	CHAPTER
+9	full	v	chapter	0	1	1. INTRODUCTION
+9	full	v	part	0	-	BOOK I. THE ROMAN EMPIRE
+9	full	v	front	0	39	FOREWORD
+9	full	v	chapter	0	41	2. PLINY'S NATURAL HISTORY
+9	full	v	section	1	42	I. Its Place in the History of Science
+9	full	v	section	1	53	II. Its Experimental Tendency
+9	full	v	section	1	58	III. Pliny's Account of Magic
+9	full	v	section	1	64	IV. The Science of the Magi
+9	full	v	section	1	72	V. Pliny's Magical Science
+9	full	v	chapter	0	100	3. SENECA AND PTOLEMY: NATURAL DIVINATION AND ASTROLOGY
+9	full	v	chapter	0	117	4. GALEN
+9	full	v	section	1	119	I. The Man and His Times
+9	full	v	section	1	139	II. His Medicine and Experimental Science
+9	full	v	section	1	165	III. His Attitude Toward Magic
+9	full	v	chapter	0	182	5. ANCIENT APPLIED SCIENCE AND MAGIC: VITRUVIUS, HERO, AND THE GREEK ALCHEMISTS
+9	full	v	chapter	0	200	6. PLUTARCH'S ESSAYS
+9	full	v	chapter	0	221	7. APULEIUS OF MADAURA
+9	full	v	chapter	0	242	8. PHILOSTRATUS'S LIFE OF APOLLONIUS OF TYANA
+9	full	v	chapter	0	268	9. LITERARY AND PHILOSOPHICAL ATTACKS UPON SUPERSTITION: CICERO, FAVORINUS, SEXTUS EMPIRICUS, LUCIAN
+9	full	v	chapter	0	287	10. SPURIOUS MYSTIC WRITINGS OF HERMES, ORPHEUS, AND ZOROASTER
+10	full	vi	heading	0	-	CONTENTS
+10	full	vi	label	0	-	PAGE
+10	full	vi	label	0	-	CHAPTER
+10	full	vi	chapter	0	298	11. NEO-PLATONISM AND ITS RELATIONS TO ASTROLOGY AND THEURGY
+10	full	vi	chapter	0	322	12. AELIAN, SOLINUS, AND HORAPOLLO
+10	full	vi	part	0	-	BOOK II. EARLY CHRISTIAN THOUGHT
+10	full	vi	front	0	337	FOREWORD
+10	full	vi	chapter	0	340	13. THE BOOK OF ENOCH
+10	full	vi	chapter	0	348	14. PHILO JUDAEUS
+10	full	vi	chapter	0	360	15. THE GNOSTICS
+10	full	vi	chapter	0	385	16. THE CHRISTIAN APOCRYPHA
+10	full	vi	chapter	0	400	17. THE RECOGNITIONS OF CLEMENT AND SIMON MAGUS
+10	full	vi	chapter	0	428	18. THE CONFESSION OF CYPRIAN AND SOME SIMILAR STORIES
+10	full	vi	chapter	0	436	19. ORIGEN AND CELSUS
+10	full	vi	chapter	0	462	20. OTHER CHRISTIAN DISCUSSION OF MAGIC BEFORE AUGUSTINE
+10	full	vi	chapter	0	480	21. CHRISTIANITY AND NATURAL SCIENCE: BASIL, EPIPHANIUS, AND THE PHYSIOLOGUS
+10	full	vi	chapter	0	504	22. AUGUSTINE ON MAGIC AND ASTROLOGY
+10	full	vi	chapter	0	523	23. THE FUSION OF PAGAN AND CHRISTIAN THOUGHT IN THE FOURTH AND FIFTH CENTURIES
+10	full	vi	part	0	-	BOOK III. THE EARLY MIDDLE AGES
+10	full	vi	chapter	0	551	24. THE STORY OF NECTANEBUS, OR THE ALEXANDER LEGEND IN THE EARLY MIDDLE AGES
+10	full	vi	chapter	0	566	25. POST-CLASSICAL MEDICINE
+10	full	vi	chapter	0	594	26. PSEUDO-LITERATURE IN NATURAL SCIENCE
+10	full	vi	chapter	0	616	27. OTHER EARLY MEDIEVAL LEARNING: BOETHIUS, ISIDORE, BEDE, GREGORY
+10	full	vi	chapter	0	641	28. ARABIC OCCULT SCIENCE OF THE NINTH CENTURY
+10	full	vi	chapter	0	672	29. LATIN ASTROLOGY AND DIVINATION, ESPECIALLY IN THE NINTH, TENTH, AND ELEVENTH CENTURIES
+10	full	vi	chapter	0	697	30. GERBERT AND THE INTRODUCTION OF ARABIC ASTROLOGY
+10	full	vi	chapter	0	719	31. ANGLO-SAXON, SALERNITAN AND OTHER LATIN MEDICINE IN MANUSCRIPTS FROM THE NINTH TO THE TWELFTH CENTURY
+10	full	vi	chapter	0	742	32. CONSTANTINUS AFRICANUS (c. 1015-1087)
+10	full	vi	chapter	0	760	33. TREATISES ON THE ARTS BEFORE THE INTRODUCTION OF ARABIC ALCHEMY
+10	full	vi	chapter	0	775	34. MARBOD
+10	full	vi	index_group	0	-	Indices:
+10	full	vi	index	1	783	General
+10	full	vi	index	1	811	Bibliographical
+10	full	vi	index	1	831	Manuscripts
+11	full	vii	heading	0	-	CONTENTS
+11	full	vii	part	0	-	BOOK IV. THE TWELFTH CENTURY
+11	full	vii	label	0	-	CHAPTER
+11	full	vii	label	0	-	PAGE
+11	full	vii	chapter	0	3	35. THE EARLY SCHOLASTICS: PETER ABELARD AND HUGH OF ST. VICTOR
+11	full	vii	chapter	0	14	36. ADELARD OF BATH
+11	full	vii	chapter	0	50	37. WILLIAM OF CONCHES
+11	full	vii	chapter	0	66	38. SOME TWELFTH CENTURY TRANSLATORS, CHIEFLY OF ASTROLOGY FROM THE ARABIC
+11	full	vii	chapter	0	99	39. BERNARD SILVESTER; ASTROLOGY AND GEOMANCY
+11	full	vii	chapter	0	124	40. SAINT HILDEGARD OF BINGEN
+11	full	vii	chapter	0	155	41. JOHN OF SALISBURY
+11	full	vii	chapter	0	171	42. DANIEL OF MORLEY AND ROGER OF HEREFORD
+11	full	vii	chapter	0	188	43. ALEXANDER NECKAM ON THE NATURES OF THINGS
+11	full	vii	chapter	0	205	44. MOSES MAIMONIDES
+11	full	vii	chapter	0	214	45. HERMETIC BOOKS IN THE MIDDLE AGES
+11	full	vii	chapter	0	229	46. KIRANIDES
+11	full	vii	chapter	0	236	47. PRESTER JOHN AND THE MARVELS OF INDIA
+11	full	vii	chapter	0	246	48. THE PSEUDO-ARISTOTLE
+11	full	vii	chapter	0	279	49. SOLOMON AND THE ARS NOTORIA
+11	full	vii	chapter	0	290	50. ANCIENT AND MEDIEVAL DREAM-BOOKS
+11	full	vii	part	0	-	BOOK V. THE THIRTEENTH CENTURY
+11	full	vii	front	0	305	FOREWORD
+11	full	vii	chapter	0	307	51. MICHAEL SCOT
+11	full	vii	chapter	0	338	52. WILLIAM OF AUVERGNE
+11	full	vii	chapter	0	372	53. THOMAS OF CANTIMPRÉ
+11	full	vii	chapter	0	401	54. BARTHOLOMEW OF ENGLAND
+11	full	vii	chapter	0	436	55. ROBERT GROSSETESTE
+11	full	vii	chapter	0	457	56. VINCENT OF BEAUVAIS
+11	full	vii	chapter	0	477	57. EARLY THIRTEENTH CENTURY MEDICINE: GILBERT OF ENGLAND AND WILLIAM OF ENGLAND
+11	full	vii	chapter	0	488	58. PETRUS HISPANUS
+11	full	vii	chapter	0	517	59. ALBERTUS MAGNUS
+11	full	vii	section	1	521	I. Life
+11	full	vii	section	1	528	II. As a Scientist
+11	full	vii	section	1	548	III. His Allusions to Magic
+11	full	vii	section	1	560	IV. Marvelous Virtues in Nature
+11	full	vii	section	1	577	V. Attitude Toward Astrology
+12	full	viii	heading	0	-	CONTENTS
+12	full	viii	label	0	-	CHAPTER
+12	full	viii	label	0	-	PAGE
+12	full	viii	chapter	0	593	60. THOMAS AQUINAS
+12	full	viii	chapter	0	616	61. ROGER BACON
+12	full	viii	section	1	619	I. Life
+12	full	viii	section	1	630	II. Criticism of and Part in Medieval Learning
+12	full	viii	section	1	649	III. Experimental Science
+12	full	viii	section	1	659	IV. Attitude Toward Magic and Astrology
+12	full	viii	chapter	0	692	62. THE SPECULUM ASTRONOMIAE
+12	full	viii	chapter	0	720	63. THREE TREATISES ASCRIBED TO ALBERT
+12	full	viii	chapter	0	751	64. EXPERIMENTS AND SECRETS: MEDICAL AND BIOLOGICAL
+12	full	viii	chapter	0	777	65. EXPERIMENTS AND SECRETS: CHEMICAL AND MAGICAL
+12	full	viii	chapter	0	813	66. PICATRIX
+12	full	viii	chapter	0	825	67. GUIDO BONATTI AND BARTHOLOMEW OF PARMA
+12	full	viii	chapter	0	841	68. ARNOLD OF VILLANOVA
+12	full	viii	chapter	0	862	69. RAYMOND LULL
+12	full	viii	chapter	0	874	70. PETER OF ABANO
+12	full	viii	chapter	0	948	71. CECCO D'ASCOLI
+12	full	viii	chapter	0	969	72. CONCLUSION
+12	full	viii	index_group	0	-	INDICES:
+12	full	viii	index	1	985	General
+12	full	viii	index	1	1007	Bibliographical
+12	full	viii	index	1	1027	Manuscripts
+# NOTE 本本 4 页（v–viii），含卷一 BOOK I–V。

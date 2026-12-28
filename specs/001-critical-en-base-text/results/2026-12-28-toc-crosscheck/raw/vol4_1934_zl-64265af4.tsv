@@ -1,0 +1,63 @@
+scan_page	side	page_folio	kind	indent	entry_page	text
+9	full	-	heading	0	-	CONTENTS
+9	full	-	chapter	0	3	XXXVIII. THE LULLIAN ALCHEMICAL COLLECTION
+10	full	vi	chapter	0	65	XXXIX. BLASIUS OF PARMA
+10	full	vi	chapter	0	80	XL. JACOBUS ANGELUS ON THE COMET OF 1402
+10	full	vi	chapter	0	88	XLI. ASTROLOGICAL PREDICTION: 1405-1435
+10	full	vi	chapter	0	101	XLII. PIERRE D’AILLY: CARDINAL AND DEFENDER OF ASTROLOGY
+10	full	vi	chapter	0	114	XLIII. JEAN GERSON: A PRE-REFORMATION PURITAN
+11	full	vii	chapter	0	132	XLIV. ASTROLOGICAL SURGERY AND MEDICINE
+11	full	vii	chapter	0	150	XLV. GIOVANNI DA FONTANA: THE APPLICATION OF MECHANICAL INGENUITY TO SCIENCE
+11	full	vii	chapter	0	183	XLVI. MICHAEL SAVONAROLA
+12	full	viii	chapter	0	215	XLVII. ANTONIO GUAINERI
+12	full	viii	chapter	0	232	XLVIII. JOHN DE FUNDIS AND GIORGIO ANSELMI
+12	full	viii	chapter	0	247	XLIX. NICHOLAS OF HUNGARY AND NICCOLÒ DE COMITIBUS
+13	full	ix	chapter	0	257	L. THEOLOGY AND ASTROLOGY
+13	full	ix	chapter	0	274	LI. CENSORS OF SUPERSTITION
+13	full	ix	chapter	0	308	LII. TWO LIBERAL INQUISITORS
+14	full	x	chapter	0	332	LIII. ALCHEMY THROUGH THE FIFTEENTH CENTURY
+14	full	x	chapter	0	357	LIV. CONRAD HEINGARTER OF ZURICH AS AN ASTROLOGER
+14	full	x	chapter	0	374	LV. CONRAD HEINGARTER AS A PHYSICIAN
+15	full	xi	chapter	0	386	LVI. HUMANISM IN RELATION TO NATURAL AND OCCULT SCIENCE
+15	full	xi	chapter	0	413	LVII. COMETS AND COURTS
+15	full	xi	chapter	0	438	LVIII. ASTROLOGICAL PREDICTIONS: 1464-1500
+16	full	xii	chapter	0	485	LIX. MAGIC IN DISPUTE, I: PICO DELLA MIRANDOLA, BERNARD BASIN, PEDRO GARCIA
+16	full	xii	chapter	0	512	LX. MAGIC IN DISPUTE, II: JACQUES LEFÈVRE D’ÉTAPLES, REUCHLIN, TRITHEMIUS
+16	full	xii	chapter	0	529	LXI. ASTROLOGY AT BAY, I: PICO DELLA MIRANDOLA
+17	full	xiii	chapter	0	544	LXII. ASTROLOGY AT BAY, II: SIMON DE PHARES
+17	full	xiii	chapter	0	562	LXIII. FICINO THE PHILOSOPHASTER
+17	full	xiii	chapter	0	574	LXIV. JEROME TORRELLA ON ASTROLOGICAL IMAGES
+17	full	xiii	chapter	0	586	LXV. A PHYSICIAN OF FLORENCE: ANTONIO BENIVIENI
+17	full	xiii	chapter	0	593	LXVI. THE ATTACK ON PLINY
+18	full	xiv	chapter	0	611	LXVII. CONCLUSION
+18	full	xiv	appendix_group	0	-	APPENDICES
+18	full	xiv	appendix	1	619	39. Manuscripts in Continental Libraries of Works in the Lullian Alchemical Collection
+18	full	xiv	appendix	1	652	40. Manuscripts of Works by Blasius of Parma
+18	full	xiv	appendix	1	662	41. Jacobus Angelus on the Events of 1382-1388: Latin Text
+18	full	xiv	appendix	1	664	42. Meteorological Phenomena Preceding the Comet of 1402: Latin Text
+18	full	xiv	appendix	1	665	43. Giovanni da Fontana, *Metrologum de pisce cane et volucre*: Headings
+18	full	xiv	appendix	1	667	44. John Calderia, *Liber canonum astrologiae*: Headings
+18	full	xiv	appendix	1	670	45. Michael Savonarola, *De balneis*: Headings
+18	full	xiv	appendix	1	670	46. Editions and Manuscripts of the Works of Guaynerius
+18	full	xiv	appendix	1	674	47. Guaynerius on Poisons: Headings
+18	full	xiv	appendix	1	677	48. Georgio Anselmi, *Theoremata radicalia*: Headings
+18	full	xiv	appendix	1	679	49. Manuscripts of Nicholas of Hungary, *Liber anaglypharum*
+18	full	xiv	appendix	1	681	50. Manuscripts of Works of Niccolò de Comitibus
+18	full	xiv	appendix	1	682	51. Niccolò de Comitibus on Weather Prediction: Headings
+18	full	xiv	appendix	1	683	52. Nikolaus Jauer, *De superstitionibus*: Headings
+18	full	xiv	appendix	1	688	53. Raphael de Pornasio, *De arte magica*: Headings
+18	full	xiv	appendix	1	689	54. Franciscus Florentinus on Peter of Abano and Cecco d’Ascoli: Latin Text
+18	full	xiv	appendix	1	691	55. Manuscripts of Winandus, *Gloria mundi*
+18	full	xiv	appendix	1	692	56. Headings of Conrad Heingarter’s Works
+18	full	xiv	appendix	1	697	57. George of Trebizond: Autobiographical Passage: Latin Text
+18	full	xiv	appendix	1	698	58. Galeotto Marzio, *De incognitis vulgo*: Headings
+18	full	xiv	appendix	1	700	59. An Anonymous *De cometa* of 1468: Headings
+18	full	xiv	appendix	1	701	60. Jean Michel
+18	full	xiv	appendix	1	702	61. Paolo Orlandini Against Astrology
+18	full	xiv	appendix	1	703	62. Jerome of Sancto Marcho
+# NOTE scan_0009: 页眉仅见书眉 CONTENTS，未见印刷页码（无 folio）；页面主体为 XXXVIII 章分析提要段落，按规则全部跳过。书眉 CONTENTS 仅于本页记一行 heading。
+# NOTE scan_0010: 页眉印刷页码 vi；本页 5 章（XXXIX–XLIII）的破折号分隔分析提要段落全部跳过。
+# NOTE scan_0011: 页眉印刷页码 vii；XLV 章目跨两行（“...MECHANICAL / INGENUITY TO SCIENCE”），已合并为一行；提要段落跳过。
+# NOTE scan_0012: 页眉印刷页码 viii；XLVII 章目字样放大核对为 “ANTONIO GUAINERI”（字母序 G-U-A-I-N-E-R-I），而附录 46–47 印作 “Guaynerius”，照原图转写未改。
+# NOTE scan_0016: 页眉印刷页码 xii；LIX、LX 章目各跨两行，已合并为一行；重音符号照图（LEFÈVRE、D’ÉTAPLES）。
+# NOTE scan_0018: 页眉印刷页码 xiv；APPENDICES 组标题与附录条目同起于缩进位（较章目右移），按结构层级记 appendix_group indent 0、appendix indent 1；本页止于附录 62，其后为空白，未见索引条目（索引应在后续页）。

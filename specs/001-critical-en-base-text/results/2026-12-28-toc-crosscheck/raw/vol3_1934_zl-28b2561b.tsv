@@ -1,0 +1,78 @@
+scan_page	side	page_folio	kind	indent	entry_page	text
+15	full	-	heading	0	-	CONTENTS
+15	full	-	chapter	0	3	I. THE OUTLOOK AT THE OPENING OF THE FOURTEENTH CENTURY
+15	full	-	chapter	0	18	II. JOHN XXII AND THE OCCULT ARTS
+15	full	-	chapter	0	39	III. ALCHEMY OF THE LATER MIDDLE AGES
+15	full	-	chapter	0	52	IV. ALCHEMICAL WORKS ASCRIBED TO ARNOLD OF VILLANOVA
+16	full	xii	chapter	0	85	V. JOHN DASTIN, ALCHEMIST
+16	full	xii	chapter	0	103	VI. PERSCRUTATOR: A SELF-CONFIDENT SCIENTIST
+16	full	xii	chapter	0	119	VII. EXAFRENON AND ICOCEDRON
+16	full	xii	chapter	0	141	VIII. WEATHER RECORDS: WILLIAM MERLEE AND EVNO OF WÜRZBURG
+17	full	xiii	chapter	0	147	IX. *The Precious New Pearl* OF PETRUS BONUS LOMBARDUS OF FERRARA
+17	full	xiii	chapter	0	163	X. THE *Speculum alchimiae* OF NICOLAUS DE COMITIBUS
+17	full	xiii	chapter	0	176	XI. ORTOLANUS AND HIS INFLUENCE
+17	full	xiii	chapter	0	191	XII. ANDALÒ DI NEGRO AND PROFATIUS JUDAEUS
+17	full	xiii	chapter	0	205	XIII. PAOLO D’ABBACO DAGOMARI: ARITHMETIC AND NATURAL SECRETS
+18	full	xiv	chapter	0	213	XIV. PETRARCH AND SOME FRIARS
+18	full	xiv	chapter	0	224	XV. AUGUSTINE OF TRENT: OR, A PEST TRACTATE BEFORE THE BLACK DEATH
+18	full	xiv	chapter	0	233	XVI. GENTILE DA FOLIGNO AND FOURTEENTH CENTURY MEDICINE
+18	full	xiv	chapter	0	253	XVII. JOHN OF SAXONY AND JOHN DE LINERIIS
+18	full	xiv	chapter	0	268	XVIII. FIRMINUS DE BELLAVALLE: THE POPE AND THE CALENDAR
+19	full	xv	chapter	0	281	XIX. GEOFFREY OF MEAUX: ASTROLOGY AND MEDICINE
+19	full	xv	chapter	0	294	XX. JOHN DE MURS AND THE CONJUNCTION OF 1345
+19	full	xv	chapter	0	325	XXI. JOHN OF ESCHENDEN: SPECIALIST IN CONJUNCTIONS
+19	full	xv	chapter	0	347	XXII. JOHN OF RUPESCISSA: CHEMIST AND PROPHET
+20	full	xvi	chapter	0	370	XXIII. CALCULATOR AND THE RISE OF MATHEMATICAL PHYSICS
+20	full	xvi	chapter	0	386	XXIV. JOHN DE DONDIS AND SCIENTIFIC MEASUREMENT
+20	full	xvi	chapter	0	398	XXV. ORESME ON ASTROLOGY
+20	full	xvi	chapter	0	424	XXVI. ORESME ON MAGIC AND FASCINATION
+21	full	xvii	chapter	0	440	XXVII. ORESME ON MARVELS OF NATURE
+21	full	xvii	chapter	0	472	XXVIII. HENRY OF HESSE
+22	full	xviii	chapter	0	511	XXIX. OTHER OPPONENTS OF THE OCCULT
+22	full	xviii	chapter	0	518	XXX. GUY DE CHAULIAC AND HIS CONTEMPORARIES
+22	full	xviii	chapter	0	525	XXXI. WORKS ON POISONS
+22	full	xviii	chapter	0	546	XXXII. ENCYCLOPEDIAS OF THE FOURTEENTH CENTURY
+23	full	xix	chapter	0	568	XXXIII. AN ANONYMOUS TREATISE IN SIX BOOKS ON METAPHYSICS AND NATURAL PHILOSOPHY
+23	full	xix	chapter	0	585	XXXIV. ASTROLOGY OF THE LATER FOURTEENTH CENTURY
+23	full	xix	chapter	0	602	XXXV. ANTONIUS DE MONTE ULMI: ASTROLOGICAL NECROMANCER AND MAGICIAN
+23	full	xix	chapter	0	611	XXXVI. THE ALCHEMICAL CORRESPONDENCE OF THOMAS OF BOLOGNA AND BERNARD OF TREVES
+24	full	xx	chapter	0	628	XXXVII. OTHER ALCHEMY OF THE LATER FOURTEENTH CENTURY
+24	full	xx	appendix_group	0	-	APPENDICES
+24	full	xx	appendix	1	647	1. Magister Romanus
+24	full	xx	appendix	1	649	2. Manuscripts of Thadeus of Parma, *Expositio theorice planetarum*
+24	full	xx	appendix	1	650	3. Analysis of Alchemical MSS BN 6514 and 7156
+24	full	xx	appendix	1	654	4. Manuscripts of Alchemical Treatises Ascribed to Arnold of Villanova
+24	full	xx	appendix	1	676	5. Manuscripts of the *Rosarius* Which Opens “Desiderabile desiderium . . .”
+24	full	xx	appendix	1	678	6. Manuscripts of Perscrutator, *De impressionibus aeris*
+24	full	xx	appendix	1	679	7. Perscrutator on Tides, Latin Text
+24	full	xx	appendix	1	682	8. Manuscripts of *Icocedron*
+24	full	xx	appendix	1	683	9. *Icocedron*, Chapter 16, Latin Text
+24	full	xx	appendix	1	684	10. Manuscripts of *De essentiis essentiarum*
+24	full	xx	appendix	1	686	11. Manuscripts of the Commentary of Ortolanus on the *Emerald Tablet* of Hermes
+24	full	xx	appendix	1	688	12. Headings of the Work Which Opens, “Studio namque florenti . . .”
+24	full	xx	appendix	1	692	13. Titulus and Incipit of John Dombelay’s *Practica* of Ortolanus
+25	full	xxi	appendix	1	692	14. Andalò di Negro, *Liber iudiciorum infirmitatum*: Headings
+25	full	xxi	appendix	1	694	15. Canons to the Almanach of Profatius Judaeus
+25	full	xxi	appendix	1	698	16. Niccolò di Paganica, *Compendium medicinalis astrologiae*: Contents
+25	full	xxi	appendix	1	699	17. Extracts from Augustine of Trent on the Year 1340, Latin Text
+25	full	xxi	appendix	1	707	18. *De presagiis tempestatum*, Latin Text
+25	full	xxi	appendix	1	715	19. Manuscripts of the Astrological Writings of Geoffrey of Meaux
+25	full	xxi	appendix	1	717	20. Manuscripts of the Astrological Writings of John of Eschenden
+25	full	xxi	appendix	1	722	21. The Thirty Intelligences of John of Rupescissa, Latin Text
+25	full	xxi	appendix	1	725	22. Manuscripts of John of Rupescissa, *De consideratione quintae essentiae*
+25	full	xxi	appendix	1	730	23. Extracts from *De consideratione quintae essentiae*, Latin Text
+25	full	xxi	appendix	1	734	24. Different Versions of the *Liber lucis* of John of Rupescissa
+25	full	xxi	appendix	1	740	25. Manuscripts of the *Planetarium* of John de Dondis
+25	full	xxi	appendix	1	741	26. Extracts from Oresme’s *Quotlibeta*, Latin Text
+25	full	xxi	appendix	1	743	27. Manuscripts of Treatises by Henry of Hesse
+25	full	xxi	appendix	1	751	28. Henry of Hesse, *De habitudine causarum*: Headings
+25	full	xxi	appendix	1	754	29. Henry of Hesse, *De reductione effectuum*: Headings
+25	full	xxi	appendix	1	755	30. Henry of Hesse, *Quaestio de cometa*: Headings
+25	full	xxi	appendix	1	757	31. Henry of Hesse, *Contra coniunctionistas*: Headings
+25	full	xxi	appendix	1	759	32. Experiment of Raising a Flat Plate from the Surface of Water: Latin Text
+25	full	xxi	appendix	1	759	33. Manuscripts of Dominicus Bandinus, *Fons memorabilium universi*
+25	full	xxi	appendix	1	761	34. An Anonymous Treatise on Metaphysics and Natural Philosophy: Headings
+25	full	xxi	appendix	1	766	35. The Article of Paris Concerning the Soul of Christ and the Soul of Judas
+25	full	xxi	appendix	1	768	36. Matthaeus de Guarimbertis, *De radiis et aspectibus planetarum*
+25	full	xxi	appendix	1	770	37. Manuscripts of John Bombelen or Bumbeles, *Stella alchimiae*
+25	full	xxi	appendix	1	771	38. Manuscripts of Petrus de Zelence, *De occultis naturae*

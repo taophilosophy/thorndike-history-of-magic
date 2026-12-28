@@ -1,0 +1,52 @@
+# 2026-12-28 TOC OCR 校验输出
+
+toc.json sha256: 5e4e367d0b4265ed7ec3e0bfc84184ed64a906486294754d0c6165b1e6b338fe
+toc.json bytes: 192180
+
+vol1: toc_pages=4 books=3 chapters=34 sections=8 synopses=0 front=4 forewords=2 appendices=0 indices=3
+vol2: toc_pages=2 books=2 chapters=38 sections=9 synopses=0 front=0 forewords=1 appendices=0 indices=3
+vol3: toc_pages=11 books=0 chapters=37 sections=0 synopses=37 front=0 forewords=0 appendices=38 indices=0
+vol4: toc_pages=10 books=0 chapters=30 sections=0 synopses=29 front=0 forewords=0 appendices=24 indices=0
+vol5: toc_pages=10 books=0 chapters=30 sections=0 synopses=30 front=0 forewords=0 appendices=3 indices=0
+vol6: toc_pages=7 books=0 chapters=18 sections=0 synopses=18 front=0 forewords=0 appendices=3 indices=0
+vol7: toc_pages=1 books=0 chapters=23 sections=0 synopses=0 front=0 forewords=0 appendices=0 indices=0
+vol8: toc_pages=1 books=0 chapters=17 sections=0 synopses=0 front=0 forewords=0 appendices=0 indices=2
+
+volume1 duplicate volume2 toc: {"pages_pdf": [11, 12], "pages_printed": ["vii", "viii"], "matches_volume2_toc": true, "compared_structural_items": 54, "note": "卷一卷首 CONTENTS 的 vii–viii 续页列 BOOK IV–V（第 35–72 章，正文属卷二）及索引页码 985–1027；非错订页。与卷二自刊目录 54 条结构项全等，本台账按正文归属仅将其列入卷二。"}
+
+anomalies:
+ - {"volume": 1, "type": "non_toc_matter", "scan_page": 9, "text": "[handwritten margin note: Physics / [unclear] / 2-17-26 / 12758 / 2vt]"}
+ - {"volume": 1, "type": "chapter_number_mismatch", "scan_page": 10, "expected": 11, "printed": "II", "text": "II. Neo-Platonism and Its Relations to Astrology and Theurgy"}
+ - {"volume": 7, "type": "non_toc_matter", "scan_page": 14, "text": "[blank page]"}
+
+qa_corrections:
+ - {"volume": 3, "scan_page": 27, "kind": "appendix", "number": 14, "old": "14. Andalò di Negro, *Liber iudiciorum infirmilatum*: Headings", "new": "14. Andalò di Negro, *Liber iudiciorum infirmitatum*: Headings", "reason": "页图放大复核：印刷为 infirmitatum（agent 原录 infirmilatum）"}
+
+open_questions:
+ - 卷一 CONTENTS 的 vii–viii 续页列 BOOK IV–V（第 35–72 章，正文属卷二及索引 985–1027），是卷一首印本的合刊目录续页，非错订；已核对与卷二目录 54 条结构项全等。拟不计入卷一卷内结构（只在卷一目录页留页锚），如需在卷一结构和 SUMMARY 中显示请指示。
+ - 卷三、卷四卷末实测有 GENERAL INDEX，卷六卷末实测有 INDEX OF MANUSCRIPTS，但原书 CONTENTS 均未列；是否把这些未列卷末索引补入各卷结构待裁定。
+ - 附录条目（卷三 38、卷四 24、卷五 3、卷六 3）为最深层结构条目，拟按章级规则各生成独立 .md；如拟合并为单篇 Appendices.md 请指示。
+ - 卷八两条索引（GENERAL INDEX、INDEX OF MANUSCRIPTS）前无 INDICES 分组标题，拟作卷级顶层条目；卷一、卷二因有 Indices 分组标题拟建 Indices/ 目录。
+ - 卷一第 11 章原书目录误印为 II. Neo-Platonism...（位于第 10 与第 12 章之间），toc.json 保留原印 heading、章号按序列记 11；拟在 errata 登记为目录排印错误。
+
+raw TSV hashes:
+ - vol1.tsv bytes=8129 sha256=27df114c3e79a28b2af5c119a58c817a3166405385028753c51127dd39df9a89
+ - vol2.tsv bytes=3077 sha256=6271c920b0b79a80aeef8c6f953e3bf7e0add3dedaf35220f97aca94fe1ae024
+ - vol3-part1.tsv bytes=14014 sha256=da1147e4db8a4d59fb4e9776002300967fa42cd834a962e9fbe5af1b44a5e5a7
+ - vol3-part2.tsv bytes=11970 sha256=c485f2fdeb6d63111d08c7bc93a606c4d55acfb1d7a343cdf3c48ed05e87695e
+ - vol4.tsv bytes=22864 sha256=3b76b87c1db0cce01ea160aba20486365bccae75e1390688220c56a660c94e26
+ - vol5.tsv bytes=21988 sha256=4c6911d6f731d93ab3d1e297c184c810a6425efbd0b64210ee4b816cf0ef14d7
+ - vol6.tsv bytes=15800 sha256=fa80db44aa34be6d7d3c4efb6d5e1d4b9929e2c894e8d7570ef2213c1a2ee41c
+ - vol7.tsv bytes=1351 sha256=a8f1dde5b1623f539dead22e361686ef604ac40c2b07d0f876df3fb57cc57566
+ - vol8.tsv bytes=1003 sha256=a63892b5defb01fa7974c16b43b2d65529ffc0d8947c2f84ce06308077fde634
+  vol1 book 1 I dir=Book_I_The_Roman_Empire children=12
+  vol1 book 2 II dir=Book_II_Early_Christian_Thought children=12
+  vol1 book 3 III dir=Book_III_The_Early_Middle_Ages children=11
+  vol2 book 4 IV dir=Book_IV_The_Twelfth_Century children=16
+  vol2 book 5 V dir=Book_V_The_Thirteenth_Century children=23
+  vol3 appendix numbers: 1-38 (38)
+  vol4 appendix numbers: 39-62 (24)
+  vol5 appendix numbers: 1-3 (3)
+  vol6 appendix numbers: 4-6 (3)
+
+errors: none

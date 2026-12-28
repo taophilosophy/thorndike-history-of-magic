@@ -1,0 +1,39 @@
+scan_page	side	page_folio	kind	indent	entry_page	text
+0013	full	-	heading	0	-	CONTENTS
+0013	full	-	chapter	0	3	I. INTELLECTUAL CONDITIONS AND CHARACTERISTICS OF THE SIXTEENTH CENTURY
+0013	full	-	chapter	0	16	II. LEONARDO DA VINCI: “THE MAGICIAN OF THE RENAISSANCE”
+0013	full	-	chapter	0	37	III. ACHILLINI: ARISTOTELIAN AND ANATOMIST
+0014	full	viii	chapter	0	50	IV. COCLES AND CHIROMANCY
+0014	full	viii	chapter	0	69	V. NIFO AND DEMONS
+0014	full	viii	chapter	0	94	VI. POMPONAZZI ON INCANTATIONS
+0015	full	ix	chapter	0	111	VII. SYMPHORIEN CHAMPIER
+0015	full	ix	chapter	0	127	VIII. AGRIPPA AND OCCULT PHILOSOPHY
+0015	full	ix	chapter	0	139	IX. VARIED APPROACHES TO NATURAL PHILOSOPHY
+0015	full	ix	chapter	0	159	X. ASTROLOGY OF THE EARLY CENTURY
+0016	full	x	chapter	0	178	XI. THE CONJUNCTION OF 1524
+0016	full	x	chapter	0	234	XII. ASTROLOGY AT BOLOGNA
+0016	full	x	chapter	0	252	XIII. THE COURT OF PAUL III
+0017	full	xi	chapter	0	275	XIV. ASTRONOMY AND ASTROLOGY AT PARIS
+0017	full	xi	chapter	0	307	XV. ASTROLOGY ELSEWHERE
+0017	full	xi	chapter	0	332	XVI. THE AFTERMATH OF REGIOMONTANUS
+0018	full	xii	chapter	0	378	XVII. THE CIRCLE OF MELANCHTHON
+0018	full	xii	chapter	0	406	XVIII. THE COPERNICAN THEORY
+0019	full	xiii	chapter	0	430	XIX. GERMAN MEDICINE
+0019	full	xiii	chapter	0	445	XX. BRASAVOLA AND PHARMACY
+0019	full	xiii	chapter	0	472	XXI. POISONS, FASCINATION, AND HYDROPHOBIA
+0019	full	xiii	chapter	0	488	XXII. FRACASTORO (1478-1553)
+0019	full	xiii	chapter	0	498	XXIII. ANATOMY FROM CARPI TO VESALIUS
+0020	full	xiv	chapter	0	532	XXIV. ALCHEMY DURING THE FIRST HALF OF THE SIXTEENTH CENTURY
+0020	full	xiv	chapter	0	550	XXV. ELEMENTS AND OCCULT VIRTUES
+0020	full	xiv	chapter	0	563	XXVI. CARDAN
+0021	full	xv	chapter	0	580	XXVII. THREE TECHNOLOGISTS: TAISNIER, BESSON, AND PALISSY
+0021	full	xv	chapter	0	600	XXVIII. GRATAROLO
+0021	full	xv	chapter	0	617	XXIX. THE PARACELSAN REVIVAL
+0022	full	xvi	chapter	0	652	XXX. THOMAS ERASTUS
+0022	full	xvi	appendix_group	0	-	APPENDICES
+0022	full	xvi	appendix	1	671	1. Cocles on the Morbus Gallicus
+0022	full	xvi	appendix	1	673	2. Works on Chiromancy in Manuscripts and Incunabula Arranged Alphabetically by Their Incipits with Some Further Notes
+0022	full	xvi	appendix	1	679	3. Alchemical Bibliography
+# NOTE scan_0013: 页眉页码不可见（应为 vii），page_folio 记 -；该页仅有 CONTENTS 标题与三章条目，各章后长段分析提要（破折号分隔）按规则跳过未转写。
+# NOTE scan_0014–0022: 每页各章条目下的分析提要段落（破折号分隔）全部跳过，仅转写章/附录结构性条目；页眉 "CONTENTS" 为书眉，除 scan_0013 标题行外不作数据行。
+# NOTE 本批 10 页至 xvi 页 APPENDICES 第 3 项止，未见 INDEX 或其他结构条目；如需索引需后续页图。

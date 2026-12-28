@@ -1,0 +1,30 @@
+scan_page	side	page_folio	kind	indent	entry_page	text
+0011	full	-	heading	0	-	CONTENTS
+0011	full	-	chapter	0	3	XXXI. POST-COPERNICAN ASTRONOMY
+0011	full	-	chapter	0	67	XXXII. THE NEW STARS
+0012	full	vi	chapter	0	99	XXXIII. ASTROLOGY AFTER 1550
+0012	full	vi	chapter	0	145	XXXIV. THE CATHOLIC REACTION: INDEX, INQUISITION AND PAPAL BULLS
+0012	full	vi	chapter	0	179	XXXV. ADVERSARIES OF ASTROLOGY
+0013	full	vii	chapter	0	207	XXXVI. MEDICINE AFTER 1550
+0013	full	vii	chapter	0	238	XXXVII. LIBIAVIUS AND CHEMICAL CONTROVERSY
+0013	full	vii	chapter	0	254	XXXVIII. THE SIXTEENTH CENTURY NATURALISTS
+0014	full	viii	chapter	0	298	XXXIX. THE LORE OF GEMS
+0014	full	viii	chapter	0	325	XL. CESALPINO'S VIEW OF NATURE
+0014	full	viii	chapter	0	339	XLI. EFFORTS TOWARDS A CHRISTIAN PHILOSOPHY OF NATURE
+0015	full	ix	chapter	0	363	XLII. FOR AND AGAINST ARISTOTLE
+0015	full	ix	chapter	0	390	XLIII. NATURAL PHILOSOPHY AND NATURAL MAGIC
+0015	full	ix	chapter	0	437	XLIV. MYSTIC PHILOSOPHY: WORDS AND NUMBERS
+0016	full	x	chapter	0	466	XLV. DIVINATION
+0016	full	x	chapter	0	515	XLVI. THE LITERATURE OF WITCHCRAFT AND MAGIC AFTER WIER
+0017	full	xi	chapter	0	560	XLVII. THE SCEPTIC AND THE ATHEIST: FRANCESCO SANCHEZ AND LUCILIO VANINI
+0017	full	xi	chapter	0	574	XLVIII. SUMMARY AND BY-PRODUCTS
+0017	full	xi	heading	0	-	APPENDICES
+0017	full	xi	appendix	1	595	4. Genitures of Men of Learning
+0017	full	xi	appendix	1	599	5. Zimara and the *Trinum magicum*
+0017	full	xi	appendix	1	603	6. Printers of the Sixteenth Century
+# NOTE scan 0011 为 CONTENTS 起始页，页图无印刷页码（按罗马页码序列当为 v，未据常识补全）。
+# NOTE scan 0012–0017 页顶居中“CONTENTS”与左侧罗马页码 vi–xi 为书眉，未单列数据行（首行标题仅在 scan 0011 记录为 heading）。
+# NOTE 各章标题下长段破折号分隔的分析提要（synopsis）按要求全部跳过，未写数据行；部分章（XXXII、XXXVIII、XLI、XLIV、XLVI）的提要跨页续排至下一页顶端，同样跳过。
+# NOTE scan 0012 章 XXXIV 标题在页图分两行（“...INQUISITION AND” / “PAPAL BULLS”），已合并为单行。
+# NOTE scan 0017 章 XLVII 标题在页图跨行断词（“FRANCESCO SAN-” / “CHEZ”），已合并为 “FRANCESCO SANCHEZ”。
+# NOTE scan 0017 附录条目编号自 4 起（4、5、6），页图确如此，未补 1–3。

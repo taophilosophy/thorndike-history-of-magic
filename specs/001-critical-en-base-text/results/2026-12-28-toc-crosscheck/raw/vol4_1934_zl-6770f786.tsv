@@ -1,0 +1,58 @@
+scan_page	side	page_folio	kind	indent	entry_page	text
+0009	full	-	chapter	0	3	XXXVIII. THE LULLIAN ALCHEMICAL COLLECTION
+0010	full	vi	chapter	0	65	XXXIX. BLASIUS OF PARMA
+0010	full	vi	chapter	0	80	XL. JACOBUS ANGELUS ON THE COMET OF 1402
+0010	full	vi	chapter	0	88	XLI. ASTROLOGICAL PREDICTION: 1405-1435
+0010	full	vi	chapter	0	101	XLII. PIERRE D'AILLY: CARDINAL AND DEFENDER OF ASTROLOGY
+0010	full	vi	chapter	0	114	XLIII. JEAN GERSON: A PRE-REFORMATION PURITAN
+0011	full	vii	chapter	0	132	XLIV. ASTROLOGICAL SURGERY AND MEDICINE
+0011	full	vii	chapter	0	150	XLV. GIOVANNI DA FONTANA: THE APPLICATION OF MECHANICAL INGENUITY TO SCIENCE
+0011	full	vii	chapter	0	183	XLVI. MICHAEL SAVONAROLA
+0012	full	viii	chapter	0	215	XLVII. ANTONIO GUAINERI
+0012	full	viii	chapter	0	232	XLVIII. JOHN DE FUNDIS AND GIORGIO ANSELMI
+0012	full	viii	chapter	0	247	XLIX. NICHOLAS OF HUNGARY AND NICCOLÒ DE COMITIBUS
+0013	full	ix	chapter	0	257	L. THEOLOGY AND ASTROLOGY
+0013	full	ix	chapter	0	274	LI. CENSORS OF SUPERSTITION
+0013	full	ix	chapter	0	308	LII. TWO LIBERAL INQUISITORS
+0014	full	x	chapter	0	332	LIII. ALCHEMY THROUGH THE FIFTEENTH CENTURY
+0014	full	x	chapter	0	357	LIV. CONRAD HEINGARTER OF ZURICH AS AN ASTROLOGER
+0014	full	x	chapter	0	374	LV. CONRAD HEINGARTER AS A PHYSICIAN
+0015	full	xi	chapter	0	386	LVI. HUMANISM IN RELATION TO NATURAL AND OCCULT SCIENCE
+0015	full	xi	chapter	0	413	LVII. COMETS AND COURTS
+0015	full	xi	chapter	0	438	LVIII. ASTROLOGICAL PREDICTIONS: 1464-1500
+0016	full	xii	chapter	0	485	LIX. MAGIC IN DISPUTE, I: PICO DELLA MIRANDOLA, BERNARD BASIN, PEDRO GARCIA
+0016	full	xii	chapter	0	512	LX. MAGIC IN DISPUTE, II: JACQUES LEFÈVRE D'ÉTAPLES, REUCHLIN, TRITHEMIUS
+0016	full	xii	chapter	0	529	LXI. ASTROLOGY AT BAY, I: PICO DELLA MIRANDOLA
+0017	full	xiii	chapter	0	544	LXII. ASTROLOGY AT BAY, II: SIMON DE PHARES
+0017	full	xiii	chapter	0	562	LXIII. FICINO THE PHILOSOPHASTER
+0017	full	xiii	chapter	0	574	LXIV. JEROME TORRELLA ON ASTROLOGICAL IMAGES
+0017	full	xiii	chapter	0	586	LXV. A PHYSICIAN OF FLORENCE: ANTONIO BENIVIENI
+0017	full	xiii	chapter	0	593	LXVI. THE ATTACK ON PLINY
+0018	full	xiv	chapter	0	611	LXVII. CONCLUSION
+0018	full	xiv	appendix_group	0	-	APPENDICES
+0018	full	xiv	appendix	1	619	39. Manuscripts in Continental Libraries of Works in the Lullian Alchemical Collection
+0018	full	xiv	appendix	1	652	40. Manuscripts of Works by Blasius of Parma
+0018	full	xiv	appendix	1	662	41. Jacobus Angelus on the Events of 1382-1388: Latin Text
+0018	full	xiv	appendix	1	664	42. Meteorological Phenomena Preceding the Comet of 1402: Latin Text
+0018	full	xiv	appendix	1	665	43. Giovanni da Fontana, *Metrologum de pisce cane et volucre*: Headings
+0018	full	xiv	appendix	1	667	44. John Calderia, *Liber canonum astrologiae*: Headings
+0018	full	xiv	appendix	1	670	45. Michael Savonarola, *De balneis*: Headings
+0018	full	xiv	appendix	1	670	46. Editions and Manuscripts of the Works of Guaynerius
+0018	full	xiv	appendix	1	674	47. Guaynerius on Poisons: Headings
+0018	full	xiv	appendix	1	677	48. Giorgio Anselmi, *Theoremata radicalia*: Headings
+0018	full	xiv	appendix	1	679	49. Manuscripts of Nicholas of Hungary, *Liber anaglypharum*
+0018	full	xiv	appendix	1	681	50. Manuscripts of Works of Niccolò de Comitibus
+0018	full	xiv	appendix	1	682	51. Niccolò de Comitibus on Weather Prediction: Headings
+0018	full	xiv	appendix	1	683	52. Nikolaus Jauer, *De superstitionibus*: Headings
+0018	full	xiv	appendix	1	688	53. Raphael de Pornasio, *De arte magica*: Headings
+0018	full	xiv	appendix	1	689	54. Franciscus Florentinus on Peter of Abano and Cecco d'Ascoli: Latin Text
+0018	full	xiv	appendix	1	691	55. Manuscripts of Winandus, *Gloria mundi*
+0018	full	xiv	appendix	1	692	56. Headings of Conrad Heingarter's Works
+0018	full	xiv	appendix	1	697	57. George of Trebizond: Autobiographical Passage: Latin Text
+0018	full	xiv	appendix	1	698	58. Galeotto Marzio, *De incognitis vulgo*: Headings
+0018	full	xiv	appendix	1	700	59. An Anonymous *De cometa* of 1468: Headings
+0018	full	xiv	appendix	1	701	60. Jean Michel
+0018	full	xiv	appendix	1	702	61. Paolo Orlandini Against Astrology
+0018	full	xiv	appendix	1	703	62. Jerome of Sancto Marcho
+# NOTE scan 0009 页眉仅有 CONTENTS，未见印刷页码（页面为目录首面，页码序推为 v），page_folio 记 -
+# NOTE 各章分析提要（synopsis）段落按规则全部跳过，未写数据行

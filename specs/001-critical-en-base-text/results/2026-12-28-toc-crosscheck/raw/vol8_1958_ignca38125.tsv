@@ -1,0 +1,23 @@
+scan_page	side	page_folio	kind	indent	entry_page	text
+0008	full	-	heading	0	-	CONTENTS
+0008	full	-	chapter	0	3	24. NATURAL HISTORY, ESPECIALLY OF ANIMALS
+0008	full	-	chapter	0	58	25. BOTANY
+0008	full	-	chapter	0	82	26. PHARMACY
+0008	full	-	chapter	0	104	27. CHEMICAL COURSES AND MANUALS
+0008	full	-	chapter	0	170	28. ROBERT BOYLE
+0008	full	-	chapter	0	202	29. OTHER EXPONENTS OF EXPERIMENTATION
+0008	full	-	chapter	0	232	30. ACADEMIES AND SCIENTIFIC SOCIETIES
+0008	full	-	chapter	0	264	31. MISCELLANEOUS AND POPULAR SCIENCE
+0008	full	-	chapter	0	302	32. ASTROLOGY AFTER 1650
+0008	full	-	chapter	0	352	33. ALCHEMY AND CHEMISTRY AFTER 1650.
+0008	full	-	chapter	0	403	34. MEDICINE AND PHYSIOLOGY
+0008	full	-	chapter	0	448	35. PHYSIOGNOMY
+0008	full	-	chapter	0	476	36. DIVINATION
+0008	full	-	chapter	0	503	37. MENTAL DISEASE AND MAGIC
+0008	full	-	chapter	0	539	38. ILLICIT MAGIC
+0008	full	-	chapter	0	588	39. SIR ISAAC NEWTON
+0008	full	-	chapter	0	605	40. THE LAST DECADE
+0008	full	-	index	0	639	GENERAL INDEX
+0008	full	-	index	0	807	INDEX OF MANUSCRIPTS
+# NOTE: 无印刷页码可见，page_folio 记 -；页面下部透印背面文字未转写。
+# NOTE: 第 29 条标题后点线引导符处有一处逗号状墨迹（.,），判为印刷污点，未计入标题文本。

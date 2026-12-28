@@ -1,0 +1,47 @@
+scan_page	side	page_folio	kind	indent	entry_page	text
+13	full	-	heading	0	-	CONTENTS
+13	full	-	chapter	0	3	I. INTELLECTUAL CONDITIONS AND CHARACTERISTICS OF THE SIXTEENTH CENTURY
+13	full	-	chapter	0	16	II. LEONARDO DA VINCI: “THE MAGICIAN OF THE RENAISSANCE”
+13	full	-	chapter	0	37	III. ACHILLINI: ARISTOTELIAN AND ANATOMIST
+14	full	viii	heading	0	-	CONTENTS
+14	full	viii	chapter	0	50	IV. COCLES AND CHIROMANCY
+14	full	viii	chapter	0	69	V. NIFO AND DEMONS
+14	full	viii	chapter	0	94	VI. POMPONAZZI ON INCANTATIONS
+15	full	ix	heading	0	-	CONTENTS
+15	full	ix	chapter	0	111	VII. SYMPHORIEN CHAMPIER
+15	full	ix	chapter	0	127	VIII. AGRIPPA AND OCCULT PHILOSOPHY
+15	full	ix	chapter	0	139	IX. VARIED APPROACHES TO NATURAL PHILOSOPHY
+15	full	ix	chapter	0	159	X. ASTROLOGY OF THE EARLY CENTURY
+16	full	x	heading	0	-	CONTENTS
+16	full	x	chapter	0	178	XI. THE CONJUNCTION OF 1524
+16	full	x	chapter	0	234	XII. ASTROLOGY AT BOLOGNA
+16	full	x	chapter	0	252	XIII. THE COURT OF PAUL III
+17	full	xi	heading	0	-	CONTENTS
+17	full	xi	chapter	0	275	XIV. ASTRONOMY AND ASTROLOGY AT PARIS
+17	full	xi	chapter	0	307	XV. ASTROLOGY ELSEWHERE
+17	full	xi	chapter	0	332	XVI. THE AFTERMATH OF REGIOMONTANUS
+18	full	xii	heading	0	-	CONTENTS
+18	full	xii	chapter	0	378	XVII. THE CIRCLE OF MELANCHTHON
+18	full	xii	chapter	0	406	XVIII. THE COPERNICAN THEORY
+19	full	xiii	heading	0	-	CONTENTS
+19	full	xiii	chapter	0	430	XIX. GERMAN MEDICINE
+19	full	xiii	chapter	0	445	XX. BRASAVOLA AND PHARMACY
+19	full	xiii	chapter	0	472	XXI. POISONS, FASCINATION, AND HYDROPHOBIA
+19	full	xiii	chapter	0	488	XXII. FRACASTORO (1478-1553)
+19	full	xiii	chapter	0	498	XXIII. ANATOMY FROM CARPI TO VESALIUS
+20	full	xiv	heading	0	-	CONTENTS
+20	full	xiv	chapter	0	532	XXIV. ALCHEMY DURING THE FIRST HALF OF THE SIXTEENTH CENTURY
+20	full	xiv	chapter	0	550	XXV. ELEMENTS AND OCCULT VIRTUES
+20	full	xiv	chapter	0	563	XXVI. CARDAN
+21	full	xv	heading	0	-	CONTENTS
+21	full	xv	chapter	0	580	XXVII. THREE TECHNOLOGISTS: TAISNIER, BESSON, AND PALISSY
+21	full	xv	chapter	0	600	XXVIII. GRATAROLO
+21	full	xv	chapter	0	617	XXIX. THE PARACELSAN REVIVAL
+22	full	xvi	heading	0	-	CONTENTS
+22	full	xvi	chapter	0	652	XXX. THOMAS ERASTUS
+22	full	xvi	appendix_group	0	-	APPENDICES
+22	full	xvi	appendix	1	671	1. Cocles on the Morbus Gallicus
+22	full	xvi	appendix	1	673	2. Works on Chiromancy in Manuscripts and Incunabula Arranged Alphabetically by Their Incipits with Some Further Notes
+22	full	xvi	appendix	1	679	3. Alchemical Bibliography
+# NOTE scan_0013 页首未见印刷页码（眉题仅 CONTENTS），page_folio 记 -；本章 I、II 标题在原书各跨两行，已合并为单行；分析提要段落未转写。
+# NOTE scan_0017 章 XIV 页码 275 后有一处印刷墨点（非数字），entry_page 记 275。

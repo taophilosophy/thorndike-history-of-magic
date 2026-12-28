@@ -37,23 +37,42 @@
 
 ## 3. GitBook 目录与命名
 
-3.1 目录结构：
+3.1 目录结构（**唯一事实源**：`baseline/toc.json` 的 `structure`，ADR-0160；每语言 310 个结构 `.md`＋11 个目录，路径 321 条）：
 
 ```text
-zh/
-  SUMMARY.md
-  shu-yu-biao.md
-  ren-ming-biao.md
+zh/ 与 en/ 逐字镜像；下为卷 I 示例：
   Volume_I_The_First_Thirteen_Centuries_of_Our_Era/
-    00_Front_Matter.md
-    01_Introduction.md
-    ...
-en/
-  Volume_I_The_First_Thirteen_Centuries_of_Our_Era/
-    00_Front_Matter.md
-    01_Introduction.md
-    ...
+    00_Front_Matter.md        # 卷首前置页（题名、版权、原书目录等；非结构条目）
+    Contents_Volume_II.md     # 卷一独有：p.vii–viii 合刊目录续页（属卷二；ADR-0160-4）
+    Preface.md
+    Abbreviations.md
+    Designation_of_Manuscripts.md
+    List_of_Works_Frequently_Cited_by_Author_and_Date_of_Publication_or_Brief_Title.md
+    01_Introduction.md        # 卷级章（在 BOOK I 之前）
+    Book_I_The_Roman_Empire/
+      00_Foreword.md
+      02_Plinys_Natural_History.md …
+    Book_II_Early_Christian_Thought/
+      00_Foreword.md
+      13_The_Book_of_Enoch.md … 23_Fusion_of_Pagan_and_Christian_Thought.md
+    Book_III_The_Early_Middle_Ages/
+      24_… … 34_Marbod.md
+    Indices/
+      General.md
+      Bibliographical.md
+      Manuscripts.md
+  Volume_III_Fourteenth_and_Fifteenth_Centuries/   # 卷三至卷八：无 Book 目录
+    01_…md …
+    Appendices/
+      01_…md …（保持原书编号）
+  Volume_VIII_The_Seventeenth_Century/
+    24_… … 40_The_Last_Decade.md
+    General_Index.md
+    Index_of_ManusCripts.md
 ```
+
+* 每卷卷根另含 `00_Front_Matter.md`（卷首前置页，非结构条目，不列入 `paths.tsv` 与 SUMMARY 链接）；卷一另含 `Contents_Volume_II.md`（p.vii–p.viii 合刊目录续页，属卷二、不入卷一结构）。两者页锚照原书。
+* 结构 `.md` 总数 310／语言：章 227、前置 4、编前言 3、附录 68、索引 8；分卷：I 43、II 42、III 75、IV 54、V 33、VI 21、VII 23、VIII 19。节标题（17）与分析提要（114）不拆文件，保留 `baseline/toc.json` 与章文件内。
 
 3.2 卷文件夹固定英文名：
 
@@ -68,9 +87,11 @@ en/
 | VII | `Volume_VII_The_Seventeenth_Century` |
 | VIII | `Volume_VIII_The_Seventeenth_Century` |
 
-3.3 章文件名：`NN_English_Title.md`，`NN` 为书中章号（两位，如 `01`、`35`），标题为英文 slug（ASCII 字母、数字、下划线，不含空格与冒号）；前置页用 `00_Front_Matter.md`。同卷补充材料可用点号后缀，如 `61_Appendix.md`。
+* 仅卷一、二按原书设 Book 目录：卷一 `Book_I_The_Roman_Empire`、`Book_II_Early_Christian_Thought`、`Book_III_The_Early_Middle_Ages`；卷二 `Book_IV_The_Twelfth_Century`、`Book_V_The_Thirteenth_Century`；卷三至卷八无编，章文件直置卷目录。
 
-3.4 `en/` 与 `zh/` 的卷文件夹、章文件名逐字镜像；`zh/SUMMARY.md` 是 GitBook 目录唯一数据源。中文标题显示在 `zh/SUMMARY.md` 链接文字中。
+3.3 层级与命名：章文件 `NN_English_Title.md`，`NN` 为原书连续章号两位（I 1–34、II 35–72、III 1–37、IV 38–67、V 1–30、VI 31–48、VII 1–23、VIII 24–40；卷一第 1–23 章沿用既定 `ru-sources.json`／`ru/` 文件名）；标题为英文 slug（ASCII 字母、数字、下划线，不含空格与冒号）。前置条目、编前言（对应 Book 下 `00_Foreword.md`）、附录（`Appendices/NN_Title.md`，原书编号 III 01–38、IV 39–62、V 01–03、VI 04–06）、索引（I、II `Indices/General.md`／`Bibliographical.md`／`Manuscripts.md`；VIII 卷根 `General_Index.md`、`Index_of_ManusCripts.md`）路径以 `baseline/toc.json` 为准。最深至章级；卷三、四、六卷末未列索引不入本批（另批，ADR-0160）。
+
+3.4 `en/` 与 `zh/` 的卷、编、章、附录、索引相对路径逐字镜像；`ru/` 仅映射卷一 Book I–II（章 1–23，ADR-0160-7）；每语言各自 `SUMMARY.md`（`en/SUMMARY.md`、`zh/SUMMARY.md`、`ru/SUMMARY.md`）；`zh/SUMMARY.md` 是 GitBook 目录唯一数据源（根 `.gitbook.yaml`），其链接文字与对应 `zh/` 文件 H1 逐字一致。中文标题显示在 `zh/SUMMARY.md` 链接文字中。
 
 3.5 登记册（ADR-0127，承 ADR-0106）：术语与人名的**唯一机器事实源**为 `baseline/termbase/terms.tbx` 与 `baseline/termbase/persons.tbx`（TBX-Core；本书已复用 SEP-CN `9c61660f9` 快照，保留 `sep-cn/term`／`sep-cn/person` 剖面，ADR-0135）；`zh/shu-yu-biao.md` 与 `zh/ren-ming-biao.md` 是 `sep termbase render` 生成的装配产物，**禁手改**；`sep termbase check --kind terms|persons --idempotent`、`sep termbase render --kind terms|persons --check`、`sep termbase check-md --kind terms|persons` 验 TBX 与装配产物一致性。TBX 剖面以 `baseline/termbase/tbx-profile.md`、`tbx-person-profile.md`（SEP-CN 原样）为准。新增术语／人名须先入 TBX，再重渲染。后续 I 组（SEP-CN 073-I）增量待后续按快照同步。
 

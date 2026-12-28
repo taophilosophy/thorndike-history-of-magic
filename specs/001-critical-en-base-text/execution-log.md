@@ -321,3 +321,12 @@
 * **复核结论**：节点 **72**、已完成 **24**（33.3%；剔除 L2–L4 不适用 3 项后 24／69＝34.8%）；进行中／部分完成 9（B1–B8、G2）；已批准待执行 34；待执行 2（I2、J4）；不适用 3（L2–L4）。B 组页覆盖 12／50,252＝0.0239%（页图 12／49,859＝0.0241%；rev 5 合规 0 页）；卷 VI 底本 12／796＝1.51%；24 个完成节点关键证据文件均存在，`thorndike check repo` 退出 0。
 * **口径修正**：① `ren-wu-shu-001.md` 标题 rev 9→rev 11；② 同文件 L2–L4 状态改为“不适用（无对象；保留）”，与 `tasks.md` 对齐；③ `tasks.md` H1 证据“报告（待生成）”改列既有报告路径，H3 与 H4 证据路径 2026-12-21→2026-12-23；④ `AGENTS.md` 与 `README.md` 的 B 组覆盖率改现行 58 本口径（12／50,252＝0.0239%；旧 36,525 注为历史口径）；⑤ `spec.md` 与 `specs/README.md` 已完成枚举计入 L1，并注明 B6 首批旧单轮不计节点完成（A5 试金石计入 A5）；⑥ `results/001-lane-INDEX.md` 加注 2026-12-24 快照已过时，现状以 spec／plan／tasks 为准；⑦ `plan.md` 标题与头部补 rev 11 注（不改变阶段与门）。
 * **边界**：不改写历史记录；未改 `en/`、`zh/`、`ru/`、`rules/`、Rust 工具与 `baseline/toc.json`；未执行任何 001 任务。
+
+## 2026-12-29（目录结构定稿落地：ADR-0159／0160、toc.json、en／zh 结构迁移）
+
+* **用户授权**：2026-12-29 逐条问答批准：OCR 子代理口径立新 ADR；TOC 310 结构＋轮次分层草稿；卷一 vii–viii 另抽独立合刊目录件；卷末未列索引本批不补另立任务；68 附录逐条独立；卷八索引置卷根；卷一第 11 章依既有 OCR 目录复核（原印照录、章号 11）；arlima 简目叶记为印次形态；卷六后印索引记候选另批；B 组八 lane 全开。
+* **规则**：新增 `rules/adr/0159-OCR子代理口径与配额统一.md`（OCR1–OCR10、默认各 2 并发共 20、可滚动、配额不限、按周记台账；取代 D-14／ADR-0143 成对条款与 ADR-0147 条 5.3 引条）、`rules/adr/0160-目录结构定稿与多卷归属.md`（`baseline/toc.json` 为唯一目录结构事实源；310 结构 `.md`／语言＋11 目录＝321 路径）；`rules/adr/README.md` 索引、ADR-0143／0147 修订注、`rules/00-book-project.md` §3.1–3.4、`rules/01-repository-structure.md` 注、`baseline/README.md`、`specs/001-critical-en-base-text/spec.md` D-14 状态注同步。
+* **`baseline/toc.json`**：`status=approved`；`structure.status=approved-pending-implementation`；`open_questions` 转为 `resolved_questions`（7 项）；新增 `structural_findings`（6 项，含卷三／四／六未列索引、arlima 简目叶、卷六后印索引候选、卷一 ch11 目录误印）；`structure.rules` 更新并增前置件规则；`front_matter_files` 9（8×`00_Front_Matter.md`＋卷一对 `Contents_Volume_II.md`）。
+* **结构迁移（en／zh）**：按 `paths.tsv` 310 结构路径补全 en／zh（各新建 309、既有 1）；zh／en 相对路径逐字镜像；`zh/SUMMARY.md` 227 个章目链接文字加英文题（`第N章 中文题 English Title`）并同步既有 `zh/Volume_I.../01_Introduction.md` H1；新建 `en`／`zh` `Volume_I.../Contents_Volume_II.md` 卷首前置骨架（卷一 vii–viii 合刊目录，属卷二）。`en/`、`zh/` 各 319 个结构＋前置件（另 SUMMARY）。
+* **门禁**：`thorndike check summary` 311／311 ok；`check repo` ok（含 quotes 320 文件 0 issue、doc-size 0 issue）；`check pages` ok；`check transcription` ok；zh／en 分语言 markdownlint 各 319 文件 0 issue。
+* **未完成（待下一批）**：`ru/` 迁移与 `thorndike fb2` 渲染器适配（`ru/SUMMARY.md` 的 TOC 重排与现有扁平 `ru-sources.json`／`fb2.rs` 不匹配，`fb2 render --check` 暂红）；B 组八 lane 卡与开工；errata 的 ch11 目录误印条目（I2 统一补录）。

@@ -1,0 +1,34 @@
+# 2026-12-28 目录结构定稿校验
+
+toc.json sha256: ba3124a52486beeaad1d82e931b99ed97f2a3c33ef2d70d1e845b2f7d8d2df9f
+toc.json bytes: 242227
+
+paths count: 321
+
+按卷/类型计:
+vol1 book: 3
+vol1 chapter: 34
+vol1 foreword: 2
+vol1 front: 4
+vol1 index: 3
+vol1 index_group: 1
+vol2 book: 2
+vol2 chapter: 38
+vol2 foreword: 1
+vol2 index: 3
+vol2 index_group: 1
+vol3 appendix: 38
+vol3 appendix_group: 1
+vol3 chapter: 37
+vol4 appendix: 24
+vol4 appendix_group: 1
+vol4 chapter: 30
+vol5 appendix: 3
+vol5 appendix_group: 1
+vol5 chapter: 30
+vol6 appendix: 3
+vol6 appendix_group: 1
+vol6 chapter: 18
+vol7 chapter: 23
+vol8 chapter: 17
+vol8 index: 2

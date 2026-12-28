@@ -1,0 +1,61 @@
+scan_page	side	page_folio	kind	indent	entry_page	text
+13	full	v	heading	0	-	CONTENTS
+13	full	v	part	0	-	BOOK IV. THE TWELFTH CENTURY
+13	full	v	label	0	-	CHAPTER
+13	full	v	label	0	-	PAGE
+13	full	v	chapter	1	3	35. THE EARLY SCHOLASTICS: PETER ABELARD AND HUGH OF ST. VICTOR
+13	full	v	chapter	1	14	36. ADELARD OF BATH
+13	full	v	chapter	1	50	37. WILLIAM OF CONCHES
+13	full	v	chapter	1	66	38. SOME TWELFTH CENTURY TRANSLATORS, CHIEFLY OF ASTROLOGY FROM THE ARABIC
+13	full	v	chapter	1	99	39. BERNARD SILVESTER; ASTROLOGY AND GEOMANCY
+13	full	v	chapter	1	124	40. SAINT HILDEGARD OF BINGEN
+13	full	v	chapter	1	155	41. JOHN OF SALISBURY
+13	full	v	chapter	1	171	42. DANIEL OF MORLEY AND ROGER OF HEREFORD
+13	full	v	chapter	1	188	43. ALEXANDER NECKAM ON THE NATURES OF THINGS
+13	full	v	chapter	1	205	44. MOSES MAIMONIDES
+13	full	v	chapter	1	214	45. HERMETIC BOOKS IN THE MIDDLE AGES
+13	full	v	chapter	1	229	46. KIRANIDES
+13	full	v	chapter	1	236	47. PRESTER JOHN AND THE MARVELS OF INDIA
+13	full	v	chapter	1	246	48. THE PSEUDO-ARISTOTLE
+13	full	v	chapter	1	279	49. SOLOMON AND THE ARS NOTORIA
+13	full	v	chapter	1	290	50. ANCIENT AND MEDIEVAL DREAM-BOOKS
+13	full	v	part	0	-	BOOK V. THE THIRTEENTH CENTURY
+13	full	v	foreword	1	305	Foreword
+13	full	v	chapter	1	307	51. MICHAEL SCOT
+13	full	v	chapter	1	338	52. WILLIAM OF AUVERGNE
+13	full	v	chapter	1	372	53. THOMAS OF CANTIMPRÉ
+13	full	v	chapter	1	401	54. BARTHOLOMEW OF ENGLAND
+13	full	v	chapter	1	436	55. ROBERT GROSSETESTE
+13	full	v	chapter	1	457	56. VINCENT OF BEAUVAIS
+13	full	v	chapter	1	477	57. EARLY THIRTEENTH CENTURY MEDICINE: GILBERT OF ENGLAND AND WILLIAM OF ENGLAND
+14	full	vi	heading	0	-	CONTENTS
+14	full	vi	label	0	-	CHAPTER
+14	full	vi	label	0	-	PAGE
+14	full	vi	chapter	1	488	58. PETRUS HISPANUS
+14	full	vi	chapter	1	517	59. ALBERTUS MAGNUS
+14	full	vi	section	2	521	I. Life
+14	full	vi	section	2	528	II. As a Scientist
+14	full	vi	section	2	548	III. His Allusions to Magic
+14	full	vi	section	2	560	IV. Marvelous Virtues in Nature
+14	full	vi	section	2	577	V. Attitude Toward Astrology
+14	full	vi	chapter	1	593	60. THOMAS AQUINAS
+14	full	vi	chapter	1	616	61. ROGER BACON
+14	full	vi	section	2	619	I. Life
+14	full	vi	section	2	630	II. Criticism of and Part in Medieval Learning
+14	full	vi	section	2	649	III. Experimental Science
+14	full	vi	section	2	659	IV. Attitude Toward Magic and Astrology
+14	full	vi	chapter	1	692	62. THE SPECULUM ASTRONOMIAE
+14	full	vi	chapter	1	720	63. THREE TREATISES ASCRIBED TO ALBERT
+14	full	vi	chapter	1	751	64. EXPERIMENTS AND SECRETS: MEDICAL AND BIOLOGICAL
+14	full	vi	chapter	1	777	65. EXPERIMENTS AND SECRETS: CHEMICAL AND MAGICAL
+14	full	vi	chapter	1	813	66. PICATRIX
+14	full	vi	chapter	1	825	67. GUIDO BONATTI AND BARTHOLOMEW OF PARMA
+14	full	vi	chapter	1	841	68. ARNALD OF VILLANOVA
+14	full	vi	chapter	1	862	69. RAYMOND LULL
+14	full	vi	chapter	1	874	70. PETER OF ABANO
+14	full	vi	chapter	1	948	71. CECCO D'ASCOLI
+14	full	vi	chapter	1	969	72. CONCLUSION
+14	full	vi	index_group	0	-	INDICES:
+14	full	vi	index	1	985	General
+14	full	vi	index	1	1007	Bibliographical
+14	full	vi	index	1	1027	Manuscripts

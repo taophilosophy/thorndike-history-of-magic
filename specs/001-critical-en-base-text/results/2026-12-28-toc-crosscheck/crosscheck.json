@@ -1,0 +1,1726 @@
+{
+ "schema": "thorndike-toc-crosscheck/v1",
+ "generated_at": "2026-12-28",
+ "scope": "58 registered copies (baseline 8 OCR'd earlier; alt 50 all OCR'd)",
+ "baseline_toc": "baseline/toc.json",
+ "alt_toc_pages": 237,
+ "copies": [
+  {
+   "label": "v1_1929_dli",
+   "volume": 1,
+   "chapters": 72,
+   "parts": [
+    "the roman empire",
+    "early christian thought",
+    "the early middle ages",
+    "the twelfth century",
+    "the thirteenth century"
+   ],
+   "appendices": 0,
+   "indices": [
+    [
+     "general",
+     "783"
+    ],
+    [
+     "bibliographical",
+     "811"
+    ],
+    [
+     "manuscripts",
+     "831"
+    ],
+    [
+     "general",
+     "985"
+    ],
+    [
+     "bibliographical",
+     "1007"
+    ],
+    [
+     "manuscripts",
+     "1027"
+    ]
+   ],
+   "forewords": [
+    [
+     "foreword",
+     "39"
+    ],
+    [
+     "foreword",
+     "337"
+    ],
+    [
+     "foreword",
+     "305"
+    ]
+   ],
+   "bad": [],
+   "notes_count": 5,
+   "differences": [
+    [
+     "chapters",
+     "title",
+     8,
+     "philostratus s life of apollonius of tyana",
+     "philostratus s life of appollonius of tyana"
+    ]
+   ],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 4
+  },
+  {
+   "label": "v1_1929_zl",
+   "volume": 1,
+   "chapters": 72,
+   "parts": [
+    "the roman empire",
+    "early christian thought",
+    "the early middle ages",
+    "the twelfth century",
+    "the thirteenth century"
+   ],
+   "appendices": 0,
+   "indices": [
+    [
+     "general",
+     "783"
+    ],
+    [
+     "bibliographical",
+     "811"
+    ],
+    [
+     "manuscripts",
+     "831"
+    ],
+    [
+     "general",
+     "985"
+    ],
+    [
+     "bibliographical",
+     "1007"
+    ],
+    [
+     "manuscripts",
+     "1027"
+    ]
+   ],
+   "forewords": [
+    [
+     "foreword",
+     "39"
+    ],
+    [
+     "foreword",
+     "337"
+    ],
+    [
+     "foreword",
+     "305"
+    ]
+   ],
+   "bad": [],
+   "notes_count": 5,
+   "differences": [
+    [
+     "chapters",
+     "title",
+     8,
+     "philostratus s life of apollonius of tyana",
+     "philostratus s life of appollonius of tyana"
+    ]
+   ],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 4
+  },
+  {
+   "label": "v1_1947_zl",
+   "volume": 1,
+   "chapters": 72,
+   "parts": [
+    "the roman empire",
+    "early christian thought",
+    "the early middle ages",
+    "the twelfth century",
+    "the thirteenth century"
+   ],
+   "appendices": 0,
+   "indices": [
+    [
+     "general",
+     "783"
+    ],
+    [
+     "bibliographical",
+     "811"
+    ],
+    [
+     "manuscripts",
+     "831"
+    ],
+    [
+     "general",
+     "985"
+    ],
+    [
+     "bibliographical",
+     "1007"
+    ],
+    [
+     "manuscripts",
+     "1027"
+    ]
+   ],
+   "forewords": [
+    [
+     "foreword",
+     "39"
+    ],
+    [
+     "foreword",
+     "337"
+    ],
+    [
+     "foreword",
+     "305"
+    ]
+   ],
+   "bad": [],
+   "notes_count": 3,
+   "differences": [
+    [
+     "chapters",
+     "title",
+     8,
+     "philostratus s life of apollonius of tyana",
+     "philostratus s life of appollonius of tyana"
+    ]
+   ],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 4
+  },
+  {
+   "label": "v2_1929_arlima",
+   "volume": 2,
+   "chapters": 38,
+   "parts": [
+    "the twelfth century",
+    "the thirteenth century"
+   ],
+   "appendices": 0,
+   "indices": [
+    [
+     "general",
+     "985"
+    ],
+    [
+     "bibliographical",
+     "1007"
+    ],
+    [
+     "manuscripts",
+     "1027"
+    ]
+   ],
+   "forewords": [
+    [
+     "foreword",
+     "305"
+    ]
+   ],
+   "bad": [],
+   "notes_count": 3,
+   "differences": [],
+   "extra_leaf_chapters": 16,
+   "tsv_pages": 3
+  },
+  {
+   "label": "v2_1964_zl",
+   "volume": 2,
+   "chapters": 38,
+   "parts": [
+    "the twelfth century",
+    "the thirteenth century"
+   ],
+   "appendices": 0,
+   "indices": [
+    [
+     "general",
+     "985"
+    ],
+    [
+     "bibliographical",
+     "1007"
+    ],
+    [
+     "manuscripts",
+     "1027"
+    ]
+   ],
+   "forewords": [
+    [
+     "foreword",
+     "305"
+    ]
+   ],
+   "bad": [],
+   "notes_count": 2,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 2
+  },
+  {
+   "label": "v2_modern_ne",
+   "volume": 2,
+   "chapters": 38,
+   "parts": [
+    "the twelfth century",
+    "the thirteenth century"
+   ],
+   "appendices": 0,
+   "indices": [
+    [
+     "general",
+     "985"
+    ],
+    [
+     "bibliographical",
+     "1007"
+    ],
+    [
+     "manuscripts",
+     "1027"
+    ]
+   ],
+   "forewords": [
+    [
+     "foreword",
+     "305"
+    ]
+   ],
+   "bad": [],
+   "notes_count": 4,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 2
+  },
+  {
+   "label": "v3_1966_zl",
+   "volume": 3,
+   "chapters": 37,
+   "parts": [],
+   "appendices": 38,
+   "indices": [],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 3,
+   "differences": [
+    [
+     "chapters",
+     "title",
+     4,
+     "alchemical works ascribed to arnold of villanova",
+     "alchemical works ascribed to arnald of villanova"
+    ],
+    [
+     "appendices",
+     "title",
+     37,
+     "manuscripts of john bombelen or bumbeles stella alchimiae",
+     "manuscripts of john bombelen or bumbleles stella alchimiae"
+    ]
+   ],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 11
+  },
+  {
+   "label": "vol1_1923_bedrosian",
+   "volume": 1,
+   "chapters": 34,
+   "parts": [
+    "the roman empire",
+    "early christian thought",
+    "the early middle ages"
+   ],
+   "appendices": 0,
+   "indices": [
+    [
+     "general",
+     "783"
+    ],
+    [
+     "bibliographical",
+     "811"
+    ],
+    [
+     "manuscripts",
+     "831"
+    ]
+   ],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 2,
+   "differences": [
+    [
+     "chapters",
+     "title",
+     8,
+     "philostratus s life of apollonius of tyana",
+     "philostratus s life of appollonius of tyana"
+    ]
+   ],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 2
+  },
+  {
+   "label": "vol1_1923_bwb-c0abp560",
+   "volume": 1,
+   "chapters": 72,
+   "parts": [
+    "the roman empire",
+    "early christian thought",
+    "the early middle ages",
+    "the twelfth century",
+    "the thirteenth century"
+   ],
+   "appendices": 0,
+   "indices": [
+    [
+     "general",
+     "783"
+    ],
+    [
+     "bibliographical",
+     "811"
+    ],
+    [
+     "manuscripts",
+     "831"
+    ],
+    [
+     "general",
+     "985"
+    ],
+    [
+     "bibliographical",
+     "1007"
+    ],
+    [
+     "manuscripts",
+     "1027"
+    ]
+   ],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 2,
+   "differences": [
+    [
+     "chapters_vol2",
+     "title",
+     68,
+     "arnald of villanova",
+     "arnold of villanova"
+    ]
+   ],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 4
+  },
+  {
+   "label": "vol1_1923_northeastern",
+   "volume": 1,
+   "chapters": 72,
+   "parts": [
+    "the roman empire",
+    "early christian thought",
+    "the early middle ages",
+    "the twelfth century",
+    "the thirteenth century"
+   ],
+   "appendices": 0,
+   "indices": [
+    [
+     "general",
+     "783"
+    ],
+    [
+     "bibliographical",
+     "811"
+    ],
+    [
+     "manuscripts",
+     "831"
+    ],
+    [
+     "general",
+     "985"
+    ],
+    [
+     "bibliographical",
+     "1007"
+    ],
+    [
+     "manuscripts",
+     "1027"
+    ]
+   ],
+   "forewords": [
+    [
+     "foreword",
+     "39"
+    ],
+    [
+     "foreword",
+     "337"
+    ],
+    [
+     "foreword",
+     "305"
+    ]
+   ],
+   "bad": [],
+   "notes_count": 1,
+   "differences": [
+    [
+     "chapters",
+     "title",
+     7,
+     "apuleius of madaura",
+     "apuleius of madura"
+    ]
+   ],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 4
+  },
+  {
+   "label": "vol1_1923_princeton",
+   "volume": 1,
+   "chapters": 72,
+   "parts": [
+    "the roman empire",
+    "early christian thought",
+    "the early middle ages",
+    "the twelfth century",
+    "the thirteenth century"
+   ],
+   "appendices": 0,
+   "indices": [
+    [
+     "general",
+     "783"
+    ],
+    [
+     "bibliographical",
+     "811"
+    ],
+    [
+     "manuscripts",
+     "831"
+    ],
+    [
+     "general",
+     "985"
+    ],
+    [
+     "bibliographical",
+     "1007"
+    ],
+    [
+     "manuscripts",
+     "1027"
+    ]
+   ],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 1,
+   "differences": [
+    [
+     "chapters_vol2",
+     "title",
+     68,
+     "arnald of villanova",
+     "arnold of villanova"
+    ]
+   ],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 4
+  },
+  {
+   "label": "vol1_1923_umich-39015004052919",
+   "volume": 1,
+   "chapters": 72,
+   "parts": [
+    "the roman empire",
+    "early christian thought",
+    "the early middle ages",
+    "the twelfth century",
+    "the thirteenth century"
+   ],
+   "appendices": 0,
+   "indices": [
+    [
+     "general",
+     "783"
+    ],
+    [
+     "bibliographical",
+     "811"
+    ],
+    [
+     "manuscripts",
+     "831"
+    ],
+    [
+     "general",
+     "985"
+    ],
+    [
+     "bibliographical",
+     "1007"
+    ],
+    [
+     "manuscripts",
+     "1027"
+    ]
+   ],
+   "forewords": [
+    [
+     "foreword",
+     "39"
+    ],
+    [
+     "foreword",
+     "337"
+    ],
+    [
+     "foreword",
+     "305"
+    ]
+   ],
+   "bad": [],
+   "notes_count": 2,
+   "differences": [
+    [
+     "chapters",
+     "title",
+     7,
+     "apuleius of madaura",
+     "apuleius of madura"
+    ]
+   ],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 4
+  },
+  {
+   "label": "vol1_1923_umich-39015019194565",
+   "volume": 1,
+   "chapters": 72,
+   "parts": [
+    "the roman empire",
+    "early christian thought",
+    "the early middle ages",
+    "the twelfth century",
+    "the thirteenth century"
+   ],
+   "appendices": 0,
+   "indices": [
+    [
+     "general",
+     "783"
+    ],
+    [
+     "bibliographical",
+     "811"
+    ],
+    [
+     "manuscripts",
+     "831"
+    ],
+    [
+     "general",
+     "985"
+    ],
+    [
+     "bibliographical",
+     "1007"
+    ],
+    [
+     "manuscripts",
+     "1027"
+    ]
+   ],
+   "forewords": [
+    [
+     "foreword",
+     "39"
+    ],
+    [
+     "foreword",
+     "337"
+    ],
+    [
+     "foreword",
+     "305"
+    ]
+   ],
+   "bad": [],
+   "notes_count": 1,
+   "differences": [
+    [
+     "chapters",
+     "title",
+     7,
+     "apuleius of madaura",
+     "apuleius of madura"
+    ]
+   ],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 4
+  },
+  {
+   "label": "vol2_1923_bedrosian",
+   "volume": 2,
+   "chapters": 38,
+   "parts": [
+    "the twelfth century",
+    "the thirteenth century"
+   ],
+   "appendices": 0,
+   "indices": [
+    [
+     "general",
+     "985"
+    ],
+    [
+     "bibliographical",
+     "1007"
+    ],
+    [
+     "manuscripts",
+     "1027"
+    ]
+   ],
+   "forewords": [
+    [
+     "foreword",
+     "305"
+    ]
+   ],
+   "bad": [],
+   "notes_count": 1,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 2
+  },
+  {
+   "label": "vol2_1923_bwb-c0abp563",
+   "volume": 2,
+   "chapters": 38,
+   "parts": [
+    "the twelfth century",
+    "the thirteenth century"
+   ],
+   "appendices": 0,
+   "indices": [
+    [
+     "general",
+     "985"
+    ],
+    [
+     "bibliographical",
+     "1007"
+    ],
+    [
+     "manuscripts",
+     "1027"
+    ]
+   ],
+   "forewords": [
+    [
+     "foreword",
+     "305"
+    ]
+   ],
+   "bad": [],
+   "notes_count": 2,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 2
+  },
+  {
+   "label": "vol2_1923_bwb-s0bfn076",
+   "volume": 2,
+   "chapters": 38,
+   "parts": [
+    "the twelfth century",
+    "the thirteenth century"
+   ],
+   "appendices": 0,
+   "indices": [
+    [
+     "general",
+     "985"
+    ],
+    [
+     "bibliographical",
+     "1007"
+    ],
+    [
+     "manuscripts",
+     "1027"
+    ]
+   ],
+   "forewords": [
+    [
+     "foreword",
+     "305"
+    ]
+   ],
+   "bad": [],
+   "notes_count": 1,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 2
+  },
+  {
+   "label": "vol2_1923_bwb-y0eby618",
+   "volume": 2,
+   "chapters": 38,
+   "parts": [
+    "the twelfth century",
+    "the thirteenth century"
+   ],
+   "appendices": 0,
+   "indices": [
+    [
+     "general",
+     "985"
+    ],
+    [
+     "bibliographical",
+     "1007"
+    ],
+    [
+     "manuscripts",
+     "1027"
+    ]
+   ],
+   "forewords": [
+    [
+     "foreword",
+     "305"
+    ]
+   ],
+   "bad": [],
+   "notes_count": 1,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 2
+  },
+  {
+   "label": "vol2_1923_ia-historyofmagicex0002unse",
+   "volume": 2,
+   "chapters": 38,
+   "parts": [
+    "the twelfth century",
+    "the thirteenth century"
+   ],
+   "appendices": 0,
+   "indices": [
+    [
+     "general",
+     "985"
+    ],
+    [
+     "bibliographical",
+     "1007"
+    ],
+    [
+     "manuscripts",
+     "1027"
+    ]
+   ],
+   "forewords": [
+    [
+     "foreword",
+     "305"
+    ]
+   ],
+   "bad": [],
+   "notes_count": 1,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 2
+  },
+  {
+   "label": "vol2_1923_princeton",
+   "volume": 2,
+   "chapters": 38,
+   "parts": [
+    "the twelfth century",
+    "the thirteenth century"
+   ],
+   "appendices": 0,
+   "indices": [
+    [
+     "general",
+     "985"
+    ],
+    [
+     "bibliographical",
+     "1007"
+    ],
+    [
+     "manuscripts",
+     "1027"
+    ]
+   ],
+   "forewords": [
+    [
+     "foreword",
+     "305"
+    ]
+   ],
+   "bad": [],
+   "notes_count": 1,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 2
+  },
+  {
+   "label": "vol2_1923_umich-39015019175507",
+   "volume": 2,
+   "chapters": 38,
+   "parts": [
+    "the twelfth century",
+    "the thirteenth century"
+   ],
+   "appendices": 0,
+   "indices": [
+    [
+     "general",
+     "985"
+    ],
+    [
+     "bibliographical",
+     "1007"
+    ],
+    [
+     "manuscripts",
+     "1027"
+    ]
+   ],
+   "forewords": [
+    [
+     "foreword",
+     "305"
+    ]
+   ],
+   "bad": [],
+   "notes_count": 1,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 2
+  },
+  {
+   "label": "vol2_1923_zl-41d3531f",
+   "volume": 2,
+   "chapters": 38,
+   "parts": [
+    "the twelfth century",
+    "the thirteenth century"
+   ],
+   "appendices": 0,
+   "indices": [
+    [
+     "general",
+     "985"
+    ],
+    [
+     "bibliographical",
+     "1007"
+    ],
+    [
+     "manuscripts",
+     "1027"
+    ]
+   ],
+   "forewords": [
+    [
+     "foreword",
+     "305"
+    ]
+   ],
+   "bad": [],
+   "notes_count": 1,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 2
+  },
+  {
+   "label": "vol2_1923_zl-8630a075",
+   "volume": 2,
+   "chapters": 38,
+   "parts": [
+    "the twelfth century",
+    "the thirteenth century"
+   ],
+   "appendices": 0,
+   "indices": [
+    [
+     "general",
+     "985"
+    ],
+    [
+     "bibliographical",
+     "1007"
+    ],
+    [
+     "manuscripts",
+     "1027"
+    ]
+   ],
+   "forewords": [
+    [
+     "foreword",
+     "305"
+    ]
+   ],
+   "bad": [],
+   "notes_count": 1,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 2
+  },
+  {
+   "label": "vol2_1923_zl-f79b2d45",
+   "volume": 2,
+   "chapters": 38,
+   "parts": [
+    "the twelfth century",
+    "the thirteenth century"
+   ],
+   "appendices": 0,
+   "indices": [
+    [
+     "general",
+     "985"
+    ],
+    [
+     "bibliographical",
+     "1007"
+    ],
+    [
+     "manuscripts",
+     "1027"
+    ]
+   ],
+   "forewords": [
+    [
+     "foreword",
+     "305"
+    ]
+   ],
+   "bad": [],
+   "notes_count": 1,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 2
+  },
+  {
+   "label": "vol3_1934_zl-28b2561b",
+   "volume": 3,
+   "chapters": 37,
+   "parts": [],
+   "appendices": 38,
+   "indices": [],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 0,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 11
+  },
+  {
+   "label": "vol3_1934_zl-804aec2b",
+   "volume": 3,
+   "chapters": 37,
+   "parts": [],
+   "appendices": 38,
+   "indices": [],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 3,
+   "differences": [
+    [
+     "chapters",
+     "title",
+     4,
+     "alchemical works ascribed to arnold of villanova",
+     "alchemical works ascribed to arnald of villanova"
+    ],
+    [
+     "appendices",
+     "title",
+     4,
+     "manuscripts of alchemical treatises ascribed to arnold of villanova",
+     "manuscripts of alchemical treatises ascribed to arnald of villanova"
+    ]
+   ],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 11
+  },
+  {
+   "label": "vol3_1960_ignca38120",
+   "volume": 3,
+   "chapters": 37,
+   "parts": [],
+   "appendices": 38,
+   "indices": [],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 3,
+   "differences": [
+    [
+     "chapters",
+     "title",
+     4,
+     "alchemical works ascribed to arnold of villanova",
+     "alchemical works ascribed to arnald of villanova"
+    ],
+    [
+     "appendices",
+     "title",
+     4,
+     "manuscripts of alchemical treatises ascribed to arnold of villanova",
+     "manuscripts of alchemical treatises ascribed to arnald of villanova"
+    ]
+   ],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 11
+  },
+  {
+   "label": "vol4_1934_ignca38121",
+   "volume": 4,
+   "chapters": 30,
+   "parts": [],
+   "appendices": 24,
+   "indices": [],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 7,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 10
+  },
+  {
+   "label": "vol4_1934_zl-64265af4",
+   "volume": 4,
+   "chapters": 30,
+   "parts": [],
+   "appendices": 24,
+   "indices": [],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 6,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 10
+  },
+  {
+   "label": "vol4_1934_zl-6770f786",
+   "volume": 4,
+   "chapters": 30,
+   "parts": [],
+   "appendices": 24,
+   "indices": [],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 2,
+   "differences": [
+    [
+     "appendices",
+     "title",
+     48,
+     "georgio anselmi theoremata radicalia headings",
+     "giorgio anselmi theoremata radicalia headings"
+    ]
+   ],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 10
+  },
+  {
+   "label": "vol4_1960_dli",
+   "volume": 4,
+   "chapters": 30,
+   "parts": [],
+   "appendices": 24,
+   "indices": [],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 9,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 10
+  },
+  {
+   "label": "vol5_1941_ignca38122",
+   "volume": 5,
+   "chapters": 30,
+   "parts": [],
+   "appendices": 3,
+   "indices": [],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 2,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 10
+  },
+  {
+   "label": "vol5_1941_zl-0e7c0126",
+   "volume": 5,
+   "chapters": 30,
+   "parts": [],
+   "appendices": 3,
+   "indices": [],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 2,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 10
+  },
+  {
+   "label": "vol5_1941_zl-2fe8da3e",
+   "volume": 5,
+   "chapters": 30,
+   "parts": [],
+   "appendices": 3,
+   "indices": [],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 3,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 10
+  },
+  {
+   "label": "vol5_1959_dli",
+   "volume": 5,
+   "chapters": 30,
+   "parts": [],
+   "appendices": 3,
+   "indices": [],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 6,
+   "differences": [
+    [
+     "chapters",
+     "page",
+     14,
+     "275",
+     "275-"
+    ]
+   ],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 10
+  },
+  {
+   "label": "vol6_1941_ignca38123",
+   "volume": 6,
+   "chapters": 18,
+   "parts": [],
+   "appendices": 3,
+   "indices": [
+    [
+     "general index",
+     "615"
+    ],
+    [
+     "index of manuscripts",
+     "762"
+    ],
+    [
+     "index of incipits",
+     "765"
+    ]
+   ],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 4,
+   "differences": [
+    [
+     "chapters",
+     "title",
+     37,
+     "libavius and chemical controversy",
+     "libiavius and chemical controversy"
+    ]
+   ],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 7
+  },
+  {
+   "label": "vol6_1941_osu-32435027039791",
+   "volume": 6,
+   "chapters": 18,
+   "parts": [],
+   "appendices": 3,
+   "indices": [],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 6,
+   "differences": [
+    [
+     "chapters",
+     "title",
+     37,
+     "libavius and chemical controversy",
+     "libiavius and chemical controversy"
+    ]
+   ],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 7
+  },
+  {
+   "label": "vol6_1941_zl-3b0ba1ff",
+   "volume": 6,
+   "chapters": 18,
+   "parts": [],
+   "appendices": 3,
+   "indices": [],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 9,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 7
+  },
+  {
+   "label": "vol6_1941_zl-effb2b4e",
+   "volume": 6,
+   "chapters": 18,
+   "parts": [],
+   "appendices": 3,
+   "indices": [
+    [
+     "general index",
+     "615"
+    ],
+    [
+     "index of manuscripts",
+     "762"
+    ],
+    [
+     "index of incipits",
+     "765"
+    ]
+   ],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 6,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 7
+  },
+  {
+   "label": "vol6_1941_zl-f53c1ccb",
+   "volume": 6,
+   "chapters": 18,
+   "parts": [],
+   "appendices": 3,
+   "indices": [
+    [
+     "general index",
+     "615"
+    ],
+    [
+     "index of manuscripts",
+     "762"
+    ],
+    [
+     "index of incipits",
+     "765"
+    ]
+   ],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 6,
+   "differences": [
+    [
+     "chapters",
+     "title",
+     47,
+     "the sceptic and the atheist francesco sanchez and lucilio vanini",
+     "the sceptic and the atheist francesco san chez and lucillio vanini"
+    ]
+   ],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 7
+  },
+  {
+   "label": "vol6_1941_zl-fda0694d",
+   "volume": 6,
+   "chapters": 18,
+   "parts": [],
+   "appendices": 3,
+   "indices": [
+    [
+     "general index",
+     "615"
+    ],
+    [
+     "index of manuscripts",
+     "762"
+    ],
+    [
+     "index of incipits",
+     "765"
+    ]
+   ],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 6,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 7
+  },
+  {
+   "label": "vol7_1958_ignca38124",
+   "volume": 7,
+   "chapters": 23,
+   "parts": [],
+   "appendices": 0,
+   "indices": [],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 0,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 1
+  },
+  {
+   "label": "vol7_1958_zl-31471eed",
+   "volume": 7,
+   "chapters": 23,
+   "parts": [],
+   "appendices": 0,
+   "indices": [],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 0,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 1
+  },
+  {
+   "label": "vol7_1958_zl-4839cbdb",
+   "volume": 7,
+   "chapters": 23,
+   "parts": [],
+   "appendices": 0,
+   "indices": [],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 0,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 1
+  },
+  {
+   "label": "vol7_1958_zl-59e7c4ca",
+   "volume": 7,
+   "chapters": 23,
+   "parts": [],
+   "appendices": 0,
+   "indices": [],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 0,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 1
+  },
+  {
+   "label": "vol7_1958_zl-74cf406c",
+   "volume": 7,
+   "chapters": 23,
+   "parts": [],
+   "appendices": 0,
+   "indices": [],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 0,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 1
+  },
+  {
+   "label": "vol7_1958_zl-b6d05d67",
+   "volume": 7,
+   "chapters": 23,
+   "parts": [],
+   "appendices": 0,
+   "indices": [],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 0,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 1
+  },
+  {
+   "label": "vol8_1958_ignca38125",
+   "volume": 8,
+   "chapters": 17,
+   "parts": [],
+   "appendices": 0,
+   "indices": [
+    [
+     "general index",
+     "639"
+    ],
+    [
+     "index of manuscripts",
+     "807"
+    ]
+   ],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 2,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 1
+  },
+  {
+   "label": "vol8_1958_zl-50e12d2c",
+   "volume": 8,
+   "chapters": 17,
+   "parts": [],
+   "appendices": 0,
+   "indices": [
+    [
+     "general index",
+     "639"
+    ],
+    [
+     "index of manuscripts",
+     "807"
+    ]
+   ],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 2,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 1
+  },
+  {
+   "label": "vol8_1958_zl-611995c7",
+   "volume": 8,
+   "chapters": 17,
+   "parts": [],
+   "appendices": 0,
+   "indices": [
+    [
+     "general index",
+     "639"
+    ],
+    [
+     "index of manuscripts",
+     "807"
+    ]
+   ],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 2,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 1
+  },
+  {
+   "label": "vol8_1958_zl-b3ff962c",
+   "volume": 8,
+   "chapters": 17,
+   "parts": [],
+   "appendices": 0,
+   "indices": [
+    [
+     "general index",
+     "639"
+    ],
+    [
+     "index of manuscripts",
+     "807"
+    ]
+   ],
+   "forewords": [],
+   "bad": [],
+   "notes_count": 2,
+   "differences": [],
+   "extra_leaf_chapters": 0,
+   "tsv_pages": 1
+  }
+ ],
+ "approved_at": "2026-12-28",
+ "approved_note": "用户 2026-12-28 批准交叉复核；结果已并入 baseline/toc.json 的 crosscheck 字段；候选差异未改底本读数，待页图裁定。",
+ "adjudicated_at": "2026-12-28",
+ "adjudication": [
+  {
+   "volume": 1,
+   "scope": "chapters",
+   "kind": "title",
+   "item": 8,
+   "baseline": "philostratus s life of apollonius of tyana",
+   "other_readings": {
+    "philostratus s life of appollonius of tyana": [
+     "v1_1929_dli",
+     "v1_1929_zl",
+     "v1_1947_zl",
+     "vol1_1923_bedrosian"
+    ]
+   },
+   "resolution": "baseline_correct",
+   "evidence": "组B 页图复核（OCR5）：底本与 4 本对校均读 Apollonius（单 p）；4 本对校 OCR 的 Appollonius 为双写误读。"
+  },
+  {
+   "volume": 3,
+   "scope": "chapters",
+   "kind": "title",
+   "item": 4,
+   "baseline": "alchemical works ascribed to arnold of villanova",
+   "other_readings": {
+    "alchemical works ascribed to arnald of villanova": [
+     "v3_1966_zl",
+     "vol3_1934_zl-804aec2b",
+     "vol3_1960_ignca38120"
+    ]
+   },
+   "resolution": "baseline_corrected",
+   "evidence": "组D 页图复核（OCR3）：底本与 3 本对校图均读 Arnald；底本 Arnold/Arnold 系 OCR 误录，已回写为 Arnald。"
+  },
+  {
+   "volume": 3,
+   "scope": "appendices",
+   "kind": "title",
+   "item": 37,
+   "baseline": "manuscripts of john bombelen or bumbeles stella alchimiae",
+   "other_readings": {
+    "manuscripts of john bombelen or bumbleles stella alchimiae": [
+     "v3_1966_zl"
+    ]
+   },
+   "resolution": "baseline_correct",
+   "evidence": "组F 页图复核（OCR3）：底本 p.xxi 与 1966 对校均读 Bumbeles；对校 OCR 的 Bumbleles 为误读。"
+  },
+  {
+   "volume": 1,
+   "scope": "chapters_vol2",
+   "kind": "title",
+   "item": 68,
+   "baseline": "arnald of villanova",
+   "other_readings": {
+    "arnold of villanova": [
+     "vol1_1923_bwb-c0abp560",
+     "vol1_1923_princeton"
+    ]
+   },
+   "resolution": "baseline_correct",
+   "evidence": "组C 页图复核（OCR5）：底本卷二 p.vi 与两本对校均读 ARNALD；Arnold 为对校 OCR 误读。"
+  },
+  {
+   "volume": 1,
+   "scope": "chapters",
+   "kind": "title",
+   "item": 7,
+   "baseline": "apuleius of madaura",
+   "other_readings": {
+    "apuleius of madura": [
+     "vol1_1923_northeastern",
+     "vol1_1923_umich-39015004052919",
+     "vol1_1923_umich-39015019194565"
+    ]
+   },
+   "resolution": "baseline_correct",
+   "evidence": "组A 页图复核（OCR5）：底本与 3 本对校均读 MADAURA；Madura 为对校 OCR 漏字母误读。"
+  },
+  {
+   "volume": 3,
+   "scope": "appendices",
+   "kind": "title",
+   "item": 4,
+   "baseline": "manuscripts of alchemical treatises ascribed to arnold of villanova",
+   "other_readings": {
+    "manuscripts of alchemical treatises ascribed to arnald of villanova": [
+     "vol3_1934_zl-804aec2b",
+     "vol3_1960_ignca38120"
+    ]
+   },
+   "resolution": "baseline_corrected",
+   "evidence": "组E 页图复核（OCR3）：底本与 2 本对校图均读 Arnald；底本 Arnold/Arnold 系 OCR 误录，已回写为 Arnald。"
+  },
+  {
+   "volume": 4,
+   "scope": "appendices",
+   "kind": "title",
+   "item": 48,
+   "baseline": "georgio anselmi theoremata radicalia headings",
+   "other_readings": {
+    "giorgio anselmi theoremata radicalia headings": [
+     "vol4_1934_zl-6770f786"
+    ]
+   },
+   "resolution": "baseline_correct",
+   "evidence": "组G 页图复核（OCR3）：底本与 1966 对校均读 Georgio；对校 OCR 的 Giorgio 为误读。"
+  },
+  {
+   "volume": 5,
+   "scope": "chapters",
+   "kind": "page",
+   "item": 14,
+   "baseline": "275",
+   "other_readings": {
+    "275-": [
+     "vol5_1959_dli"
+    ]
+   },
+   "resolution": "baseline_correct",
+   "evidence": "组H 页图复核（OCR4）：底本为 275；1959 对校 275 后短横为印刷杂迹/残笔，不并入页码。"
+  },
+  {
+   "volume": 6,
+   "scope": "chapters",
+   "kind": "title",
+   "item": 37,
+   "baseline": "libavius and chemical controversy",
+   "other_readings": {
+    "libiavius and chemical controversy": [
+     "vol6_1941_ignca38123",
+     "vol6_1941_osu-32435027039791"
+    ]
+   },
+   "resolution": "baseline_correct",
+   "evidence": "组I 页图复核（OCR4）：底本与 2 本对校均读 LIBAVIUS；LIBIAVIUS 为对校 OCR 多 I 误读。"
+  },
+  {
+   "volume": 6,
+   "scope": "chapters",
+   "kind": "title",
+   "item": 47,
+   "baseline": "the sceptic and the atheist francesco sanchez and lucilio vanini",
+   "other_readings": {
+    "the sceptic and the atheist francesco san chez and lucillio vanini": [
+     "vol6_1941_zl-f53c1ccb"
+    ]
+   },
+   "resolution": "baseline_correct",
+   "evidence": "组J 页图复核（OCR4）：底本与 f53 对校均读 SAN-／CHEZ（行末连字符，非固有连字符）与 LUCILIO（单 L）；对校 OCR 的 SAN-CHEZ/LUCILLIO 为误读。"
+  }
+ ],
+ "toc_sha256_after_adjudication": "04ad7324609ddc9ed9d8970c4b150b5677375654dd429541790dce7422eb01e2"
+}

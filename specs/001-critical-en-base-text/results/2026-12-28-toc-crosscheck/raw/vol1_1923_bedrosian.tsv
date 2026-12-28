@@ -1,0 +1,64 @@
+scan_page	side	page_folio	kind	indent	entry_page	text
+5	full	v	heading	0	-	CONTENTS
+5	full	v	label	0	-	PAGE
+5	full	v	front	0	ix	PREFACE
+5	full	v	front	0	xiii	ABBREVIATIONS
+5	full	v	front	0	xv	DESIGNATION OF MANUSCRIPTS
+5	full	v	front	0	xvii	LIST OF WORKS FREQUENTLY CITED BY AUTHOR AND DATE OF PUBLICATION OR BRIEF TITLE
+5	full	v	label	0	-	CHAPTER
+5	full	v	chapter	0	1	1. INTRODUCTION
+5	full	v	part	0	-	BOOK I. THE ROMAN EMPIRE
+5	full	v	front	0	39	FOREWORD
+5	full	v	chapter	0	41	2. PLINY'S NATURAL HISTORY
+5	full	v	section	1	42	I. Its Place in the History of Science
+5	full	v	section	1	53	II. Its Experimental Tendency
+5	full	v	section	1	58	III. Pliny's Account of Magic
+5	full	v	section	1	64	IV. The Science of the Magi
+5	full	v	section	1	72	V. Pliny's Magical Science
+5	full	v	chapter	0	100	3. SENECA AND PTOLEMY: NATURAL DIVINATION AND ASTROLOGY
+5	full	v	chapter	0	117	4. GALEN
+5	full	v	section	1	119	I. The Man and His Times
+5	full	v	section	1	139	II. His Medicine and Experimental Science
+5	full	v	section	1	165	III. His Attitude Toward Magic
+5	full	v	chapter	0	182	5. ANCIENT APPLIED SCIENCE AND MAGIC: VITRUVIUS, HERO, AND THE GREEK ALCHEMISTS
+5	full	v	chapter	0	200	6. PLUTARCH'S ESSAYS
+5	full	v	chapter	0	221	7. APULEIUS OF MADAURA
+5	full	v	chapter	0	242	8. PHILOSTRATUS'S LIFE OF APPOLLONIUS OF TYANA
+5	full	v	chapter	0	268	9. LITERARY AND PHILOSOPHICAL ATTACKS UPON SUPERSTITION: CICERO, FAVORINUS, SEXTUS EMPIRICUS, LUCIAN
+5	full	v	chapter	0	287	10. SPURIOUS MYSTIC WRITINGS OF HERMES, ORPHEUS, AND ZOROASTER
+6	full	vi	heading	0	-	CONTENTS
+6	full	vi	label	0	-	PAGE
+6	full	vi	label	0	-	CHAPTER
+6	full	vi	chapter	0	298	11. NEO-PLATONISM AND ITS RELATIONS TO ASTROLOGY AND THEURGY
+6	full	vi	chapter	0	322	12. AELIAN, SOLINUS, AND HORAPOLLO
+6	full	vi	part	0	-	BOOK II. EARLY CHRISTIAN THOUGHT
+6	full	vi	front	0	337	FOREWORD
+6	full	vi	chapter	0	340	13. THE BOOK OF ENOCH
+6	full	vi	chapter	0	348	14. PHILO JUDAEUS
+6	full	vi	chapter	0	360	15. THE GNOSTICS
+6	full	vi	chapter	0	385	16. THE CHRISTIAN APOCRYPHA
+6	full	vi	chapter	0	400	17. THE RECOGNITIONS OF CLEMENT AND SIMON MAGUS
+6	full	vi	chapter	0	428	18. THE CONFESSION OF CYPRIAN AND SOME SIMILAR STORIES
+6	full	vi	chapter	0	436	19. ORIGEN AND CELSUS
+6	full	vi	chapter	0	462	20. OTHER CHRISTIAN DISCUSSION OF MAGIC BEFORE AUGUSTINE
+6	full	vi	chapter	0	480	21. CHRISTIANITY AND NATURAL SCIENCE: BASIL, EPIPHANIUS, AND THE PHYSIOLOGUS
+6	full	vi	chapter	0	504	22. AUGUSTINE ON MAGIC AND ASTROLOGY
+6	full	vi	chapter	0	523	23. THE FUSION OF PAGAN AND CHRISTIAN THOUGHT IN THE FOURTH AND FIFTH CENTURIES
+6	full	vi	part	0	-	BOOK III. THE EARLY MIDDLE AGES
+6	full	vi	chapter	0	551	24. THE STORY OF NECTANEBUS, OR THE ALEXANDER LEGEND IN THE EARLY MIDDLE AGES
+6	full	vi	chapter	0	566	25. POST-CLASSICAL MEDICINE
+6	full	vi	chapter	0	594	26. PSEUDO-LITERATURE IN NATURAL SCIENCE
+6	full	vi	chapter	0	616	27. OTHER EARLY MEDIEVAL LEARNING: BOETHIUS, ISIDORE, BEDE, GREGORY
+6	full	vi	chapter	0	641	28. ARABIC OCCULT SCIENCE OF THE NINTH CENTURY
+6	full	vi	chapter	0	672	29. LATIN ASTROLOGY AND DIVINATION, ESPECIALLY IN THE NINTH, TENTH, AND ELEVENTH CENTURIES
+6	full	vi	chapter	0	697	30. GERBERT AND THE INTRODUCTION OF ARABIC ASTROLOGY
+6	full	vi	chapter	0	719	31. ANGLO-SAXON, SALERNITAN AND OTHER LATIN MEDICINE IN MANUSCRIPTS FROM THE NINTH TO THE TWELFTH CENTURY
+6	full	vi	chapter	0	742	32. CONSTANTINUS AFRICANUS (c. 1015-1087)
+6	full	vi	chapter	0	760	33. TREATISES ON THE ARTS BEFORE THE INTRODUCTION OF ARABIC ALCHEMY
+6	full	vi	chapter	0	775	34. MARBOD
+6	full	vi	index_group	0	-	Indices:
+6	full	vi	index	1	783	General
+6	full	vi	index	1	811	Bibliographical
+6	full	vi	index	1	831	Manuscripts
+# NOTE scan_0005 页首有手写批注（Physics / Wht / 2-17-26 / 12758 / 25.），非印刷结构条目，未计入数据行。
+# NOTE 本本仅 2 页（v–vi），仅含卷一 BOOK I–III；无 BOOK IV–V 续页。

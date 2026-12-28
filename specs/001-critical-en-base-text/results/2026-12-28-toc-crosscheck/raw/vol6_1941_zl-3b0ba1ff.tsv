@@ -1,0 +1,33 @@
+scan_page	side	page_folio	kind	indent	entry_page	text
+scan_0013	full	-	heading	0	-	CONTENTS
+scan_0013	full	-	chapter	0	3	XXXI. POST-COPERNICAN ASTRONOMY
+scan_0013	full	-	chapter	0	67	XXXII. THE NEW STARS
+scan_0014	full	vi	chapter	0	99	XXXIII. ASTROLOGY AFTER 1550
+scan_0014	full	vi	chapter	0	145	XXXIV. THE CATHOLIC REACTION: INDEX, INQUISITION AND PAPAL BULLS
+scan_0014	full	vi	chapter	0	179	XXXV. ADVERSARIES OF ASTROLOGY
+scan_0015	full	vii	chapter	0	207	XXXVI. MEDICINE AFTER 1550
+scan_0015	full	vii	chapter	0	238	XXXVII. LIBAVIUS AND CHEMICAL CONTROVERSY
+scan_0015	full	vii	chapter	0	254	XXXVIII. THE SIXTEENTH CENTURY NATURALISTS
+scan_0016	full	viii	chapter	0	298	XXXIX. THE LORE OF GEMS
+scan_0016	full	viii	chapter	0	325	XL. CESALPINO’S VIEW OF NATURE
+scan_0016	full	viii	chapter	0	339	XLI. EFFORTS TOWARDS A CHRISTIAN PHILOSOPHY OF NATURE
+scan_0017	full	ix	chapter	0	363	XLII. FOR AND AGAINST ARISTOTLE
+scan_0017	full	ix	chapter	0	390	XLIII. NATURAL PHILOSOPHY AND NATURAL MAGIC
+scan_0017	full	ix	chapter	0	437	XLIV. MYSTIC PHILOSOPHY: WORDS AND NUMBERS
+scan_0018	full	x	chapter	0	466	XLV. DIVINATION
+scan_0018	full	x	chapter	0	515	XLVI. THE LITERATURE OF WITCHCRAFT AND MAGIC AFTER WIER
+scan_0019	full	xi	chapter	0	560	XLVII. THE SCEPTIC AND THE ATHEIST: FRANCESCO SANCHEZ AND LUCILIO VANINI
+scan_0019	full	xi	chapter	0	574	XLVIII. SUMMARY AND BY-PRODUCTS
+scan_0019	full	xi	appendix_group	0	-	APPENDICES
+scan_0019	full	xi	appendix	1	595	4. Genitures of Men of Learning
+scan_0019	full	xi	appendix	1	599	5. Zimara and the *Trinum magicum*
+scan_0019	full	xi	appendix	1	603	6. Printers of the Sixteenth Century
+# NOTE scan_0013 page_folio: no printed folio visible on this CONTENTS title page; subsequent pages vi–xi carry running head “CONTENTS” with folio at top.
+# NOTE Running heads “CONTENTS” on scans 0014–0019 (pages vi–xi) not recorded as entries (page headers, not structural entries).
+# NOTE Analysis synopsis paragraphs under each chapter heading skipped per instruction, including continuations at top of scans 0014 (XXXII), 0016 (XXXVIII), 0017 (XLI), 0018 (XLIV), 0019 (XLVI).
+# NOTE XXXIV heading spans two printed lines (“XXXIV. THE CATHOLIC REACTION: INDEX, INQUISITION AND” / “PAPAL BULLS”); merged into one line.
+# NOTE XLI heading spans two printed lines (“XLI. EFFORTS TOWARDS A CHRISTIAN PHILOSOPHY OF” / “NATURE”); merged into one line.
+# NOTE XLVI heading spans two printed lines (“XLVI. THE LITERATURE OF WITCHCRAFT AND MAGIC” / “AFTER WIER”); merged into one line.
+# NOTE XLVII heading spans two printed lines with hyphenated break (“... FRANCESCO SAN-” / “CHEZ AND LUCILIO VANINI”); joined as “SANCHEZ”.
+# NOTE Apostrophe in “CESALPINO’S” is printed as a right single quotation mark (’).
+# NOTE APPENDICES items are numbered 4., 5., 6. in print; no items 1–3 appear on these pages.
