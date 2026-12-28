@@ -52,6 +52,13 @@ const WM_LOGO_ZONE_X1_RATIO: f64 = 0.45;
 const WM_LOGO_ZONE_Y_MAX_FROM_BOTTOM: usize = 220;
 /// 字标墨色最小值：区内观测值 ≥ 此值判为“白底上的字标”，低于此值判为黑底。
 const WM_LOGO_INK: u8 = 9;
+/// 深色重叠判据的形态学闭运算半径（px）：方形结构元 41×41。
+///
+/// 水印压在深色内容（图版、黑框、照片）上时，字标区内会把深色内容反解成白色字形残痕
+/// （`v≥9→255`），属不可无损分离页（`spec.md` FR-04），须标 `non_cleanable` 并跳过。
+const WM_LOGO_DARK_CLOSE_RADIUS: usize = 20;
+/// 深色重叠判据的最少深色像素数：低于此值视为无深色内容，不做闭运算。
+const WM_LOGO_DARK_MIN_PIXELS: usize = 50;
 
 /// 该像素是否落在 “Google” 字标区内（底带行号 `row`、列 `x`）。
 fn in_logo_box(width: usize, band_h: usize, row: usize, x: usize) -> bool {
@@ -619,7 +626,103 @@ fn baked_page_verdict(samples: &[u8], width: usize, height: usize) -> Result<(us
         ));
     }
     let _ = (min, max);
+    let overlap = logo_dark_overlap(samples, width, height);
+    if overlap > 0 {
+        return Err(format!(
+            "水印/字标压在深色内容上（字标区内重叠 {overlap} 像素），不可无损分离"
+        ));
+    }
     Ok((band_top, band_h))
+}
+
+/// 字标区内被深色区闭运算包围的非二值像素数（水印压在深色内容上的残痕像素）。
+///
+/// 实测（11 本烘焙类全量）：仅 7 页命中——vol7 p26 7,268 px、vol1-3915 p2 2,239 px、
+/// vol6-arlima p748 1,050 px、vol3 p88 716 px、vol7 p40 229 px、vol6-osu p787 43 px、
+/// vol6-arlima p750 18 px；其余页的深色像素均为页底黑边，与水印笔面无重叠。
+fn logo_dark_overlap(samples: &[u8], width: usize, height: usize) -> usize {
+    let rows = WM_LOGO_ZONE_Y_MAX_FROM_BOTTOM.min(height);
+    if rows == 0 || width == 0 {
+        return 0;
+    }
+    let top = height - rows;
+    let x0 = (width as f64 * WM_LOGO_ZONE_X0_RATIO) as usize;
+    let x1 = (((width as f64) * WM_LOGO_ZONE_X1_RATIO).ceil() as usize).min(width);
+    if x1 <= x0 {
+        return 0;
+    }
+    let zw = x1 - x0;
+    let mut dark = vec![false; zw * rows];
+    let mut dark_count = 0usize;
+    for y in 0..rows {
+        for x in 0..zw {
+            let v = samples[(top + y) * width + x0 + x];
+            if v < WM_LOGO_INK {
+                dark[y * zw + x] = true;
+                dark_count += 1;
+            }
+        }
+    }
+    if dark_count < WM_LOGO_DARK_MIN_PIXELS {
+        return 0;
+    }
+    let dil = box_count(&dark, zw, rows, WM_LOGO_DARK_CLOSE_RADIUS);
+    let dilated: Vec<bool> = dil.iter().map(|c| *c > 0).collect();
+    let closed_count = box_count(&dilated, zw, rows, WM_LOGO_DARK_CLOSE_RADIUS);
+    let full = ((2 * WM_LOGO_DARK_CLOSE_RADIUS + 1) * (2 * WM_LOGO_DARK_CLOSE_RADIUS + 1)) as u32;
+    let mut overlap = 0usize;
+    for y in 0..rows {
+        for x in 0..zw {
+            let i = y * zw + x;
+            if closed_count[i] == full && !dark[i] {
+                let v = samples[(top + y) * width + x0 + x];
+                if (WM_LOGO_INK..255).contains(&v) {
+                    overlap += 1;
+                }
+            }
+        }
+    }
+    overlap
+}
+
+/// 方窗（半径 `r`，越界按 0 计）内 `true` 的个数；滑动窗口 O(w·h)。
+fn box_count(mask: &[bool], w: usize, h: usize, r: usize) -> Vec<u32> {
+    let mut horiz = vec![0u32; w * h];
+    for y in 0..h {
+        let row = y * w;
+        let mut sum = 0u32;
+        for x in 0..=r.min(w.saturating_sub(1)) {
+            sum += u32::from(mask[row + x]);
+        }
+        for x in 0..w {
+            horiz[row + x] = sum;
+            let add = x + 1 + r;
+            if add < w {
+                sum += u32::from(mask[row + add]);
+            }
+            if x >= r {
+                sum -= u32::from(mask[row + x - r]);
+            }
+        }
+    }
+    let mut out = vec![0u32; w * h];
+    for x in 0..w {
+        let mut sum = 0u32;
+        for y in 0..=r.min(h.saturating_sub(1)) {
+            sum += horiz[y * w + x];
+        }
+        for y in 0..h {
+            out[y * w + x] = sum;
+            let add = y + 1 + r;
+            if add < h {
+                sum += horiz[add * w + x];
+            }
+            if y >= r {
+                sum -= horiz[(y - r) * w + x];
+            }
+        }
+    }
+    out
 }
 
 fn band_rows(height: usize) -> usize {
@@ -1396,6 +1499,7 @@ fn verify_cmd(pdf: &Path, cleaned: &Path, out: &Path, root: &Path) -> Result<Out
     // 整页错位 1,300–1,500 万像素）。故对每对可解码的主图做逐像素比对：底带外差异
     // 必须为 0，清洗后底带内非二值必须为 0。
     let mut baked_pages_checked = 0usize;
+    let mut skipped_non_cleanable = 0usize;
     let mut outside_diff_total = 0usize;
     let mut band_nonbinary_after = 0usize;
     let mut logo_dark_after_total = 0usize;
@@ -1426,6 +1530,16 @@ fn verify_cmd(pdf: &Path, cleaned: &Path, out: &Path, root: &Path) -> Result<Out
         // 任一侧样本不足（如带未识别预测器的极小合成夹具）则跳过像素比对，
         // 只保留页数与页框判据，避免越界 panic。
         if src_px.len() < w * h || dst_px.len() < w * h {
+            continue;
+        }
+        // 判为不可清洗的页（`non_cleanable`：无载体／灰阶照片底／水印压深色内容／非
+        // Flate 单通道）必须逐像素原样保留，不计入清洗页统计。
+        if baked_page_verdict(&src_px, w, h).is_err() {
+            let changed = (0..w * h).filter(|i| src_px[*i] != dst_px[*i]).count();
+            if changed > 0 {
+                problems.push(format!("不可清洗页（第 {page_id:?} 页）主图被改动 {changed} 像素"));
+            }
+            skipped_non_cleanable += 1;
             continue;
         }
         let band_top = h - band_rows(h);
@@ -1474,7 +1588,7 @@ fn verify_cmd(pdf: &Path, cleaned: &Path, out: &Path, root: &Path) -> Result<Out
     }
     if logo_dark_after_total > logo_dark_source_total {
         problems.push(format!(
-            "字标框内仍有深色残留：清洗后 {logo_dark_after_total} 处 <151，源仅 {logo_dark_source_total} 处 <49（疑深色字标未清）"
+            "字标区内仍有深色残留：清洗后 {logo_dark_after_total} 处 <151，源仅 {logo_dark_source_total} 处 <9（疑深色字标未清）"
         ));
     }
 
@@ -1496,13 +1610,6 @@ fn verify_cmd(pdf: &Path, cleaned: &Path, out: &Path, root: &Path) -> Result<Out
         problems.push(format!("仍有 {residual_pages} 页残留水印 Do"));
     }
 
-    let mut watermark_objects_left = 0usize;
-    for object_id in target.objects.keys() {
-        if is_watermark_image(&target, *object_id) {
-            watermark_objects_left += 1;
-        }
-    }
-
     let report = json!({
         "source": rel(root, pdf),
         "cleaned": rel(root, cleaned),
@@ -1511,6 +1618,7 @@ fn verify_cmd(pdf: &Path, cleaned: &Path, out: &Path, root: &Path) -> Result<Out
         "boxes_preserved": source_boxes == target_boxes,
         "residual_wm_do_pages": residual_pages,
         "watermark_image_objects_left": watermark_objects_left,
+        "non_cleanable_pages_skipped": skipped_non_cleanable,
         "problems": problems,
     });
     if let Some(parent) = out.parent() {
@@ -1600,6 +1708,62 @@ mod tests {
         xobjects.set("Wm", Object::Reference(wm_id));
         xobjects.set("Biz", Object::Reference(biz_id));
 
+        let mut resources = Dictionary::new();
+        resources.set("XObject", Object::Dictionary(xobjects));
+
+        let mut page = Dictionary::new();
+        page.set("Type", Object::Name(b"Page".to_vec()));
+        page.set("Parent", Object::Reference(pages_id));
+        page.set(
+            "MediaBox",
+            Object::Array(vec![
+                Object::Integer(0),
+                Object::Integer(0),
+                Object::Integer(612),
+                Object::Integer(792),
+            ]),
+        );
+        page.set("Resources", Object::Dictionary(resources));
+        page.set("Contents", Object::Reference(content_id));
+        let page_id = doc.add_object(page);
+
+        let mut pages = Dictionary::new();
+        pages.set("Type", Object::Name(b"Pages".to_vec()));
+        pages.set("Kids", Object::Array(vec![Object::Reference(page_id)]));
+        pages.set("Count", Object::Integer(1));
+        doc.objects.insert(pages_id, Object::Dictionary(pages));
+
+        let mut catalog = Dictionary::new();
+        catalog.set("Type", Object::Name(b"Catalog".to_vec()));
+        catalog.set("Pages", Object::Reference(pages_id));
+        let catalog_id = doc.add_object(catalog);
+        doc.trailer.set("Root", Object::Reference(catalog_id));
+
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent).unwrap();
+        }
+        doc.save(path).unwrap();
+    }
+
+    /// 构造单页烘焙类夹具：整页主图为 Flate 8 位单通道灰度图。
+    fn synth_baked_pdf(path: &Path, w: usize, h: usize, samples: &[u8]) {
+        let mut doc = Document::with_version("1.5");
+        let pages_id = doc.new_object_id();
+        let content_id = doc.add_object(Stream::new(Dictionary::new(), b"q /Im0 Do Q".to_vec()));
+
+        let mut img = Dictionary::new();
+        img.set("Type", Object::Name(b"XObject".to_vec()));
+        img.set("Subtype", Object::Name(b"Image".to_vec()));
+        img.set("Width", Object::Integer(w as i64));
+        img.set("Height", Object::Integer(h as i64));
+        img.set("BitsPerComponent", Object::Integer(8));
+        img.set("ColorSpace", Object::Name(b"DeviceGray".to_vec()));
+        let mut stream = Stream::new(img, samples.to_vec());
+        stream.compress().unwrap();
+        let img_id = doc.add_object(stream);
+
+        let mut xobjects = Dictionary::new();
+        xobjects.set("Im0", Object::Reference(img_id));
         let mut resources = Dictionary::new();
         resources.set("XObject", Object::Dictionary(xobjects));
 
@@ -1857,6 +2021,107 @@ mod tests {
         let px = vec![255u8; w * h];
         let err = baked_page_verdict(&px, w, h).unwrap_err();
         assert!(err.contains("无水印"));
+    }
+
+    #[test]
+    fn baked_verdict_rejects_watermark_over_dark_content() {
+        let (w, h) = (1000usize, 1000usize);
+        let mut px = vec![255u8; w * h];
+        let top = h - band_rows(h);
+        // 深色图版（0）横跨字标区内部：x 280..400、y 860..960
+        for y in 860..960 {
+            for x in 280..400 {
+                px[y * w + x] = 0;
+            }
+        }
+        // 压在深色图版上的水印笔画（字标区内部，远离图版边缘 > 闭运算半径 20）
+        for y in 885..935 {
+            for x in 310..370 {
+                if (x + y) % 6 == 0 {
+                    px[y * w + x] = 70;
+                }
+            }
+        }
+        // 白底上的水印油墨（满足 ink 占比判定）
+        for y in top..h {
+            for x in 0..w {
+                if px[y * w + x] == 255 && (x * 3 + y) % 97 == 0 {
+                    px[y * w + x] = 151;
+                }
+            }
+        }
+        let overlap = logo_dark_overlap(&px, w, h);
+        assert!(overlap > 0, "应检出压在深色图版上的水印像素");
+        let err = baked_page_verdict(&px, w, h).unwrap_err();
+        assert!(err.contains("深色"), "实际：{err}");
+    }
+
+    #[test]
+    fn baked_verdict_accepts_dark_border_below_watermark() {
+        let (w, h) = (1000usize, 1000usize);
+        let mut px = vec![255u8; w * h];
+        let top = h - band_rows(h);
+        // 页底黑色扫描边（y 970..1000），与水印笔面（y 820..900）相距 > 2×闭运算半径
+        for y in 970..h {
+            for x in 0..w {
+                px[y * w + x] = 0;
+            }
+        }
+        for y in 820..900 {
+            for x in 0..w {
+                if (x * 3 + y) % 97 == 0 {
+                    px[y * w + x] = 151;
+                } else if (x + y) % 113 == 0 {
+                    px[y * w + x] = 70;
+                }
+            }
+        }
+        assert_eq!(logo_dark_overlap(&px, w, h), 0, "页底黑边不得误判为深色重叠");
+        let (band_top, _) = baked_page_verdict(&px, w, h).unwrap();
+        assert_eq!(band_top, top);
+    }
+
+    #[test]
+    fn clean_baked_marks_dark_overlap_non_cleanable_and_verify_passes() {
+        let dir = temp_dir("dark-overlap");
+        let src = dir.join("s.pdf");
+        let out = dir.join("o.pdf");
+        let stats = dir.join("st.json");
+        let report = dir.join("v.json");
+        let (w, h) = (1000usize, 1000usize);
+        let mut px = vec![255u8; w * h];
+        let top = h - band_rows(h);
+        for y in 860..960 {
+            for x in 280..400 {
+                px[y * w + x] = 0;
+            }
+        }
+        for y in 885..935 {
+            for x in 310..370 {
+                if (x + y) % 6 == 0 {
+                    px[y * w + x] = 70;
+                }
+            }
+        }
+        for y in top..h {
+            for x in 0..w {
+                if px[y * w + x] == 255 && (x * 3 + y) % 97 == 0 {
+                    px[y * w + x] = 151;
+                }
+            }
+        }
+        synth_baked_pdf(&src, w, h, &px);
+        let outcome = clean_cmd(&src, &out, "baked", &stats, Path::new(".")).unwrap();
+        assert!(outcome.is_ok());
+        assert_eq!(outcome.data["pages_cleaned"], 0, "深色重叠页应跳过不硬清");
+        assert_eq!(outcome.data["non_cleanable"], 1);
+        let text = std::fs::read_to_string(&stats).unwrap();
+        assert!(text.contains("深色内容"), "台账应记录理由：{text}");
+        // 未清洗页主图原样保留，verify 不得要求其底带非二值为 0
+        let verify = verify_cmd(&src, &out, &report, Path::new(".")).unwrap();
+        assert!(verify.is_ok(), "原因：{:?}", verify.errors);
+        let rtext = std::fs::read_to_string(&report).unwrap();
+        assert!(rtext.contains("non_cleanable_pages_skipped"));
     }
 
     #[test]

@@ -17,13 +17,13 @@
 
 | 阶段 | 内容 | 输入 | 出口门（全绿才进下一阶段） | 状态 |
 | ---- | ---- | ---- | ---- | ---- |
-| 0 立项与基准钉 | 规格四件套＋ADR-0155；钉 `rustc -V`、`Cargo.lock` SHA-256、`lopdf` 版本、Xpdf 版本；58 本清单与页数复核 | `baseline/sources.json`、`baseline/alt-sources.json`、`state/wm-audit-2026-12-26/` | `check doc-size`／`check junk`／markdownlint 0 issue；ADR 索引补齐 | 执行中 |
-| 1 工具骨架与普查复算 | `thorndike wm census`：对象级形态、载体分类、MRC 全量 `SMask`＋前景层补扫；与上游台账比对 | 58 本原件 | AC-01、AC-07 绿；`cargo test` 新增用例通过；与 `summary58_per_pdf.json` 逐本页数一致 | 待执行 |
-| 2 对象类清洗 | `wm clean --kind object`（由概念验证迁入 crate）；2 本 bedrosian | 阶段 1 台账 | AC-02、AC-05、AC-06 绿；幂等（AC-08） | 待执行 |
-| 3 烘焙类模板试金石 | `wm extract` 抽模板＋`wm clean --kind baked` 于 ≥3 真实页（`vol1_1923_umich` 封面反白页、`vol3_1934_osu` 灰阶书票页、`vol5_1941_osu` 白底正文页） | 阶段 1 台账＋bedrosian `/Wm` 图像 | AC-03 的三条零判据在试金石页成立；不过即停，改判 `non_cleanable`（`spec.md` §6 条件 1） | 待执行 |
-| 4 烘焙类全量 | 11 本／9,506 页清洗＋逐页统计 | 阶段 3 试金石通过 | AC-03 全量；AC-04 清单；AC-05／AC-06 逐本 | 待执行 |
-| 5 非水印类收尾 | 34 本 MRC、4 本 DLI、6 本 IGNCA、1 本 ABBYY：确认零改动后**按需**生成清洗副本（无载体本可只登记“无需清洗”） | 阶段 1 台账 | AC-01／AC-07 收口；旁车清单标 `no_watermark` | 待执行 |
-| 6 全量复算与收口 | 58 本独立复算、幂等、守恒、文本层；更新 `RIGHTS.md`／`AGENTS.md`／`specs/README`；提交推送 | 阶段 2–5 输出 | AC-05…AC-09 全绿；CI 通过 | 待执行 |
+| 0 立项与基准钉 | 规格四件套＋ADR-0155；钉 `rustc -V`、`Cargo.lock` SHA-256、`lopdf` 版本、Xpdf 版本；58 本清单与页数复核 | `baseline/sources.json`、`baseline/alt-sources.json`、`state/wm-audit-2026-12-26/` | `check doc-size`／`check junk`／markdownlint 0 issue；ADR 索引补齐 | done（2026-12-26） |
+| 1 工具骨架与普查复算 | `thorndike wm census`：对象级形态、载体分类、MRC 全量 `SMask`＋前景层补扫；与上游台账比对 | 58 本原件 | AC-01、AC-07 绿；`cargo test` 新增用例通过；与 `summary58_per_pdf.json` 逐本页数一致 | done（2026-12-27） |
+| 2 对象类清洗 | `wm clean --kind object`（由概念验证迁入 crate）；2 本 bedrosian | 阶段 1 台账 | AC-02、AC-05、AC-06 绿；幂等（AC-08） | done（2026-12-27） |
+| 3 烘焙类模板试金石 | `wm extract` 抽模板＋`wm clean --kind baked` 于 ≥3 真实页（`vol1_1923_umich` 封面反白页、`vol3_1934_osu` 灰阶书票页、`vol5_1941_osu` 白底正文页） | 阶段 1 台账＋bedrosian `/Wm` 图像 | AC-03 的三条零判据在试金石页成立；不过即停，改判 `non_cleanable`（`spec.md` §6 条件 1） | done（实测定型闭式解，无需模板配准） |
+| 4 烘焙类全量 | 11 本／9,506 页清洗＋逐页统计 | 阶段 3 试金石通过 | AC-03 全量；AC-04 清单；AC-05／AC-06 逐本 | done（2026-12-28 重洗收口：9,453 清洗／53 `non_cleanable`） |
+| 5 非水印类收尾 | 34 本 MRC、4 本 DLI、6 本 IGNCA、1 本 ABBYY：确认零改动后**按需**生成清洗副本（无载体本可只登记“无需清洗”） | 阶段 1 台账 | AC-01／AC-07 收口；旁车清单标 `no_watermark` | done（零载体登记 45 本） |
+| 6 全量复算与收口 | 58 本独立复算、幂等、守恒、文本层；更新 `RIGHTS.md`／`AGENTS.md`／`specs/README`；提交推送 | 阶段 2–5 输出 | AC-05…AC-09 全绿；CI 通过 | done（2026-12-28，报告 `results/2026-12-28-overlap-fix-acceptance.md`） |
 
 ## 3 执行顺序与并行性
 

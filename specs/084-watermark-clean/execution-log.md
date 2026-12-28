@@ -181,3 +181,23 @@
 * `verify` 字标区判据同步：区内清洗后 `<151` 像素 ✗ 多于源 `<9` 像素即报。
 * 单测更名 `logo_dark_ink_pixels_in_logo_zone_become_white`（覆盖 70／49／9 三值），22 项全过。
 * 再重洗：3 进程并行跑 11 本。
+
+### 2026-12-28 复验收口：深色重叠页复核、7 页 non_cleanable 与终验
+
+* **复核更正（推翻前条“17 页重度内容页”估计）**：对 35 页 `bad_dark` 逐页做像素关系分析＋字标区深色掩码（`<9`）形态学闭运算（半径 20 px 方窗）：
+  * 28 页的深色像素只是页底黑色扫描边或底部灰度边缘，与水印/字标笔面无重叠（闭运算重叠量 0），清洗后内容完整、无白字残痕；
+  * 真正重叠（`>0`）共 **7 页**：`vol7_1958_osu` p26 7,268 px、`vol1_1923_umich-39015019194565` p2 2,239 px、`vol6_arlima` p748 1,050 px、`vol3_1934_osu` p88 716 px、`vol7_1958_osu` p40 229 px、`vol6_1941_osu-32435027039791` p787 43 px、`vol6_arlima` p750 18 px。
+* **用户裁定（2026-12-28）**：7 页全部按 `spec.md` FR-04 标 `non_cleanable`（回退为源页原样），不硬清。
+* **工具修订（`thorndike-core/src/wm.rs`）**：
+  * `baked_page_verdict` 增 `logo_dark_overlap` 判据：字标区深色掩码（`<9`，≥50 像素）经半径 20 px 方形闭运算后，填补区内非二值像素数 >0 → `Err` 理由“水印/字标压在深色内容上（字标区内重叠 N 像素），不可无损分离”；`box_count` 滑窗 O(w·h) 实现；
+  * `wm verify` 对 `baked_page_verdict` 为 `Err` 的页改按“不可清洗页”核验：要求源与输出主图像素逐像素相同（改动 0），不计入底带非二值／字标区判据；报告新增 `non_cleanable_pages_skipped`；
+  * 单测新增 `baked_verdict_rejects_watermark_over_dark_content`、`baked_verdict_accepts_dark_border_below_watermark`、`clean_baked_marks_dark_overlap_non_cleanable_and_verify_passes`；`wm` 单测 25 项全过。
+* **重洗**：5 本涉事本（vol7、vol1-39015019194565、vol6-arlima、vol3、vol6-osu）按新判据重洗；其余 6 本烘焙类与 2 本对象类副本未动。重洗台账 `non_cleanable` 命中的深色重叠页与 Python 复核值逐页逐像素数一致（7,268／2,239／1,050／716／229／43／18）。烘焙 11 本合计：9,506 页＝**9,453 页清洗＋53 页 `non_cleanable`**（46 JPEG 封面书票＋7 深色重叠），清洗后非二值 0。
+* **终验（2026-12-28）**：
+  * Rust `thorndike wm verify`：11 本烘焙 + 2 本对象 **13/13 ok**（底带外零差异、底带非二值 0、字标区判定、不可清洗页主图未动；烘焙 `non_cleanable_pages_skipped` 合计 7）；
+  * PyMuPDF 独立复算（`state/wm-084/verify_final3.py`）：13 本逐页全部满足 底带外零差异、原 0／255 零改动、清洗后底带非二值 0、字标区输出黑色像素数＝源区内 `<9` 像素数；`non_cleanable` 页与对象类页主图像素完全未动；
+  * Xpdf `pdftotext -enc UTF-8 -layout`：13/13 与清洗输入（textfree）逐字节相同；
+  * 守恒（`state/wm-084/final_evidence.py`）：13/13 页数、页框、TOC、Info 元数据一致；
+  * 幂等（`state/wm-084/idem_final.py`）：13/13 二次 `wm clean` 零页改动且输出与输入逐字节相同；
+  * `thorndike check sources`：58 本原件哈希完好（清洗全程只读）。
+* 交付报告：`results/2026-12-28-overlap-fix-acceptance.md`（取代 `2026-12-27-baked-object-acceptance.md`；后者加注历史记录）；`spec.md` FR-03／FR-04／AC-03 与 ADR-0155 同步。
