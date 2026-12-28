@@ -5710,20 +5710,20 @@
     {
       "volume": 3,
       "kind": "unlisted_index",
-      "finding": "卷末实测 GENERAL INDEX（印刷 CONTENTS 未列）",
-      "disposition": "本批不入结构；另立补录任务"
+      "finding": "卷末实测索引（印刷 CONTENTS 未列）；2026-12-29 逐页实测已确定三本索引标题页与起止页，详见 unlisted_indices",
+      "disposition": "本批不入结构；登记于 unlisted_indices 供 B／E 组转写；是否建文件另案"
     },
     {
       "volume": 4,
       "kind": "unlisted_index",
-      "finding": "卷末实测 GENERAL INDEX（印刷 CONTENTS 未列）",
-      "disposition": "本批不入结构；另立补录任务"
+      "finding": "卷末实测索引（印刷 CONTENTS 未列）；2026-12-29 逐页实测已确定三本索引标题页与起止页，详见 unlisted_indices",
+      "disposition": "本批不入结构；登记于 unlisted_indices 供 B／E 组转写；是否建文件另案"
     },
     {
       "volume": 6,
       "kind": "unlisted_index",
-      "finding": "卷末实测 INDEX OF MANUSCRIPTS（印刷 CONTENTS 未列）",
-      "disposition": "本批不入结构；另立补录任务"
+      "finding": "卷末实测索引（印刷 CONTENTS 未列）；2026-12-29 逐页实测已确定三本索引标题页与起止页，详见 unlisted_indices",
+      "disposition": "本批不入结构；登记于 unlisted_indices 供 B／E 组转写；是否建文件另案"
     },
     {
       "volume": 2,
@@ -5741,8 +5741,8 @@
         "vol6_1941_zl-fda0694d"
       ],
       "kind": "later_print_index_candidate",
-      "finding": "目录末多 GNERAL INDEX 615、INDEX OF MANUSCRIPTS 762、INDEX OF INCIPITS 765",
-      "disposition": "后印次增补候选；本批不入主结构，转写阶段实测后另案"
+      "finding": "后印目录多列 GENERAL INDEX 615、INDEX OF MANUSCRIPTS 762、INDEX OF INCIPITS 765",
+      "disposition": "2026-12-29 实测：三数为初印本索引标题页计入页码后的编号，非后印新增；初印 CONTENTS 漏列（unlisted_indices 卷六）；是否入结构待裁"
     },
     {
       "volume": 1,
@@ -5753,75 +5753,151 @@
     }
   ],
   "unlisted_indices": {
-    "definition": "实体书中存在、但原书印刷 CONTENTS 未列的索引页（ADR-0162 决策 2）；不入 1:1 SUMMARY，仅登记实物存在与起始页锚，供 B／E 组转写与页码覆盖。",
-    "status": "physical_present_verified_partial",
+    "definition": "实体书中存在、但原书印刷 CONTENTS 未列的索引与卷末附加页（ADR-0162 决策 2）；不入 1:1 SUMMARY，仅登记实物存在、标题页与起止页锚（印刷页与 PDF 页），供 B／E 组转写与页码覆盖。2026-12-29 逐页实测收口：登记卷三、卷四、卷六各三本索引与卷四 ERRATA AND ADDENDA；卷五、卷七实测无卷末索引；卷八两本索引已列于 CONTENTS，故不入本表。",
+    "status": "physical_present_verified",
     "verified_at": "2026-12-29",
     "entries": [
       {
         "volume": 3,
         "index_name": "GENERAL INDEX",
-        "first_printed_page": "778",
+        "title_page_printed": null,
+        "title_page_pdf": 807,
+        "first_printed_page": "776",
+        "scan_page_start": 808,
+        "last_printed_page": "810",
+        "scan_page_end": 842,
         "witness": "vol3_1934_osu",
-        "scan_page_start": 810,
         "listed_in_contents": false,
-        "note": "印刷 CONTENTS 未列；正文后直接进入总索引，前有无编号空白页"
-      },
-      {
-        "volume": 3,
-        "index_name": "BIBLIOGRAPHICAL INDEX",
-        "first_printed_page": null,
-        "witness": "vol3_1934_osu",
-        "scan_page_start": null,
-        "listed_in_contents": false,
-        "note": "待逐页确认起始页（位于 GENERAL INDEX 之后）"
+        "note": "标题页 PDF 807 仅印索引名，无页码；正文自 776 起"
       },
       {
         "volume": 3,
         "index_name": "INDEX OF MANUSCRIPTS",
-        "first_printed_page": null,
+        "title_page_printed": null,
+        "title_page_pdf": 843,
+        "first_printed_page": "812",
+        "scan_page_start": 844,
+        "last_printed_page": "817",
+        "scan_page_end": 849,
         "witness": "vol3_1934_osu",
-        "scan_page_start": null,
         "listed_in_contents": false,
-        "note": "待逐页确认起始页"
+        "note": "标题页 PDF 843 无页码；正文自 812 起"
+      },
+      {
+        "volume": 3,
+        "index_name": "INDEX OF INCIPITS",
+        "title_page_printed": null,
+        "title_page_pdf": 850,
+        "first_printed_page": "819",
+        "scan_page_start": 851,
+        "last_printed_page": "827",
+        "scan_page_end": 859,
+        "witness": "vol3_1934_osu",
+        "listed_in_contents": false,
+        "note": "标题页 PDF 850 无页码；正文自 819 起；止于全卷末页 827（印刷页总数 827 自洽）"
       },
       {
         "volume": 4,
         "index_name": "GENERAL INDEX",
-        "first_printed_page": "724",
+        "title_page_printed": null,
+        "title_page_pdf": "364R",
+        "first_printed_page": "712",
+        "scan_page_start": "365L",
+        "last_printed_page": "753",
+        "scan_page_end": "385R",
         "witness": "vol4_1934_spread",
-        "scan_page_start": 371,
         "listed_in_contents": false,
-        "note": "对开扫描；印刷 p.724/725 同页左/右"
+        "note": "对开扫描，左右半页分别计；标题页 364R 无页码；原登记 724／PDF 371 为索引正文中页，已更正"
+      },
+      {
+        "volume": 4,
+        "index_name": "INDEX OF MANUSCRIPTS",
+        "title_page_printed": null,
+        "title_page_pdf": "386L",
+        "first_printed_page": "755",
+        "scan_page_start": "386R",
+        "last_printed_page": "758",
+        "scan_page_end": "388L",
+        "witness": "vol4_1934_spread",
+        "listed_in_contents": false,
+        "note": "标题页 386L 无页码；正文自 755 起"
+      },
+      {
+        "volume": 4,
+        "index_name": "INDEX OF INCIPITS",
+        "title_page_printed": null,
+        "title_page_pdf": "389L",
+        "first_printed_page": "760",
+        "scan_page_start": "389L",
+        "last_printed_page": "767",
+        "scan_page_end": "392R",
+        "witness": "vol4_1934_spread",
+        "listed_in_contents": false,
+        "note": "标题页与正文首页同在半页 389L；止于 767（印刷页总数 767 自洽）"
+      },
+      {
+        "volume": 4,
+        "index_name": "ERRATA AND ADDENDA",
+        "title_page_printed": null,
+        "title_page_pdf": "393R",
+        "first_printed_page": null,
+        "scan_page_start": "393R",
+        "last_printed_page": null,
+        "scan_page_end": "393R",
+        "witness": "vol4_1934_spread",
+        "listed_in_contents": false,
+        "note": "卷四独有的卷末勘误附页，标题下 `VOLUME IV`，无页码；正文首条 p.23-24 Elucidatio testamenti；未列于 CONTENTS"
       },
       {
         "volume": 6,
         "index_name": "GENERAL INDEX",
-        "first_printed_page": "755",
+        "title_page_printed": null,
+        "title_page_pdf": 639,
+        "first_printed_page": "616",
+        "scan_page_start": 640,
+        "last_printed_page": "761",
+        "scan_page_end": 785,
         "witness": "vol6_arlima",
-        "scan_page_start": 779,
         "listed_in_contents": false,
-        "note": "位于正文之后"
+        "note": "标题页 PDF 639 无页码、有 Gratarolo 引语；正文自 616 起；原登记 755／PDF 779 为索引正文中页，已更正"
       },
       {
         "volume": 6,
         "index_name": "INDEX OF MANUSCRIPTS",
-        "first_printed_page": "764",
+        "title_page_printed": null,
+        "title_page_pdf": 786,
+        "first_printed_page": "763",
+        "scan_page_start": 787,
+        "last_printed_page": "764",
+        "scan_page_end": 788,
         "witness": "vol6_arlima",
-        "scan_page_start": 786,
         "listed_in_contents": false,
-        "note": "实测页（scan 786）"
+        "note": "标题页 PDF 786 无页码；正文 763（PDF 787）与 764（PDF 788）两页；原登记 764／PDF 786 混淆标题页与正文，已更正"
+      },
+      {
+        "volume": 6,
+        "index_name": "INDEX OF INCIPITS",
+        "title_page_printed": null,
+        "title_page_pdf": 789,
+        "first_printed_page": "766",
+        "scan_page_start": 790,
+        "last_printed_page": "766",
+        "scan_page_end": 790,
+        "witness": "vol6_arlima",
+        "listed_in_contents": false,
+        "note": "标题页 PDF 789 无页码；正文仅 766 一页（PDF 790），PDF 791 起为空白"
       }
     ],
     "open_items": [
-      "卷三 BIBLIOGRAPHICAL INDEX／INDEX OF MANUSCRIPTS 起始页待逐页确认",
-      "卷四 BIBLIOGRAPHICAL INDEX／INDEX OF MANUSCRIPTS 是否存在及起始页待确认",
-      "卷六 INDEX OF INCIPITS 是否初印本已有（初印底本目录未列）待确认",
-      "是否在 en/、zh/ 建对应索引页文件（承载转写与页码锚）待定"
-    ]
+      "是否在 en/、zh/ 建对应索引页文件（承载转写与页码锚）待定",
+      "卷四 ERRATA AND ADDENDA 是否纳入 errata 登记面（其条目为卷四正文勘误，非目录排印错误）待定",
+      "卷三 INDEX OF INCIPITS 止页 827 与印刷页总数一致，是否据此认定全卷无后附页待复核"
+    ],
+    "method": "_sources/clean/ 活动渲染正本逐页渲染页眉带（顶部 11.5%–14%），OCR 子代理逐条读页眉标题与页码；边界页与标题页再以整页图复核；页图直读，未用 PDF 文本层、未用本机 OCR 引擎。证据 specs/001-critical-en-base-text/results/2026-12-29-index-physical-verify/report.md"
   },
   "later_printing_indices": {
     "definition": "后印次目录中增列、初印底本印刷 CONTENTS 未有的索引条目（ADR-0162 决策 4）；仅登记候选，不改初印 1:1 SUMMARY。",
-    "status": "candidate-pending-adjudication",
+    "status": "explained-by-physical-verify-pending-adjudication",
     "verified_at": "2026-12-29",
     "source": "crosscheck 对校 OCR（2026-12-29）：vol6_1941_ignca38123／vol6_1941_zl-effb2b4e／vol6_1941_zl-f53c1ccb／vol6_1941_zl-fda0694d 四本目录均列三条；初印底本 vol6_arlima 与 vol6_1941_osu-32435027039791、vol6_1941_zl-3b0ba1ff 无",
     "entries": [
@@ -5860,9 +5936,8 @@
       }
     ],
     "open_items": [
-      "INDEX OF INCIPITS 是否为后印新增结构条目（初印本实测无 CONTENTS 条目，需核后印本该页是否初印已有实物）",
-      "后印索引是否进入结构（toc.json paths）与 SUMMARY 待用户裁定",
-      "是否需要后印本对校核订页码 615／762／765"
-    ]
+      "后印索引是否进入结构（toc.json paths）与 SUMMARY 仍待用户裁定（用户 2026-12-29：先核查物理书目录再讨论）"
+    ],
+    "finding": "2026-12-29 实测：后印 4 本目录所列 615／762／765 三数为三张索引标题页在“标题页计入页码”体系下的编号，对应初印本标题页 PDF 639／786／789 与正文起页 616／763／766 各减 1。故三条不是后印新增结构，初印本实体齐备，唯初印 CONTENTS 漏列（见 unlisted_indices 卷六三条）。"
   }
 }

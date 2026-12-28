@@ -195,6 +195,7 @@
 | [0161](0161-SUMMARY一比一复刻原书目录与行形态三分.md) | SUMMARY 1:1 复刻原书 CONTENTS：行形态三分（链接行／分组行／注记行）；节标题（17）与分析提要（114，`zh_synopsis`）为章下级注记行；页码尾缀（阿拉伯／罗马）与 `check summary` H1 比对放宽；`zh/` H1 去英文题（`toc.json` `zh_title` 为唯一中文题源）；卷首页入目录；`ru/` Book 子目录迁移与 `fb2` 章文件子目录支持、`fb2` 不再写 SUMMARY | accepted（2026-12-29） |
 | [0162](0162-目录排印错误登记与未列索引后印索引.md) | 目录排印错误登记（`comparison_type=catalog_error`，首例 `E-1001` 卷 I 目录第 11 章 `II.`）、未列索引 `unlisted_indices`、卷六后印索引 `later_printing_indices`（候选）与提要走 rv 链审校 | accepted（2026-12-29） |
 | [0163](0163-章下细粒度标题独立文件与章目录.md) | 章下细粒度标题独立文件与章目录：SUMMARY 章下有更细粒度标题（当前 4 章 17 节）时，该章改为章目录 `<NN_English_Title>/`＋章文 `00_<English_Title>.md`；最细粒度节标题各为独立 `.md`（文件名＝SUMMARY 标题去页码转 slug；H1＝该语 SUMMARY 节标题不带页码）；多级时以最细粒度为准并嵌套镜像；en／zh／ru 镜像（ru 2 章 8 节）；`toc.json` 与三语 SUMMARY 同步；结构 md 327、路径 342 | accepted（2026-12-29） |
+| [0164](0164-卷末索引物理存在实测收口与后印索引机制解释.md) | 卷末索引物理存在实测收口与后印索引机制解释：卷三／四／六共 10 项（含卷四 ERRATA AND ADDENDA）逐页实测标题页与起止页，撤销卷三 BIBLIOGRAPHICAL 误列、更正卷四 724／卷六 755 为正文中页；卷五／卷七实测无卷末索引、卷八两本已列 CONTENTS；卷六后印 615／762／765 释为标题页计入页码后的编号（非后印新增），入结构仍待裁定 | accepted（2026-12-29） |
 
 ## 编号分界与上游 ADR 处置（ADR-0131，2026-12-19）
 
