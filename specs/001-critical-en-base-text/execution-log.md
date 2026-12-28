@@ -330,3 +330,11 @@
 * **结构迁移（en／zh）**：按 `paths.tsv` 310 结构路径补全 en／zh（各新建 309、既有 1）；zh／en 相对路径逐字镜像；`zh/SUMMARY.md` 227 个章目链接文字加英文题（`第N章 中文题 English Title`）并同步既有 `zh/Volume_I.../01_Introduction.md` H1；新建 `en`／`zh` `Volume_I.../Contents_Volume_II.md` 卷首前置骨架（卷一 vii–viii 合刊目录，属卷二）。`en/`、`zh/` 各 319 个结构＋前置件（另 SUMMARY）。
 * **门禁**：`thorndike check summary` 311／311 ok；`check repo` ok（含 quotes 320 文件 0 issue、doc-size 0 issue）；`check pages` ok；`check transcription` ok；zh／en 分语言 markdownlint 各 319 文件 0 issue。
 * **未完成（待下一批）**：`ru/` 迁移与 `thorndike fb2` 渲染器适配（`ru/SUMMARY.md` 的 TOC 重排与现有扁平 `ru-sources.json`／`fb2.rs` 不匹配，`fb2 render --check` 暂红）；B 组八 lane 卡与开工；errata 的 ch11 目录误印条目（I2 统一补录）。
+
+## 2026-12-29（续：TOC 后续、SUMMARY 1:1、V1.1 B0 获批与 lane 收口）
+
+* **目录／SUMMARY／ru**：并行提交 `764fd02`（目录术语裁定落库：占星义“合相”分行、历法改革“历法”分行、波爱修斯主形并键、natural history 统一自然史；terms 10,032／persons 4,934）、`1a4ba11`（ADR-0161：三语 SUMMARY 1:1 复刻原书目录，行形态三分链接／分组／注记行，含节 17＋提要 114＋页码 327，卷首页入目录；`toc.json` 增 `zh_title`／`zh_synopsis`；zh H1 去英文题；`ru/` 迁移至 Book_I／Book_II 子目录，fb2 支持章子目录且不再生成 SUMMARY）、`d32a7eb`（zh 全部章页 H1 去英文；`check summary` 放宽页码尾缀并补单测；fb2 子目录；`rules/00` §3.6／§3.7 改写）、`3ffbb96`（ADR 索引 0161）。
+* **收口 `d7a4381`**（2026-12-29，已推送）：fb2 清理 summary 残留字段与单测同步；`V1.2/kickoff.md` 改“已开（2026-12-29）”；V1.1 B0 证据、V1.2 `transcription-plan.md`（Q1–Q8 已批）、`backend` 轮次草稿 33 件入库；`rules/01` SUMMARY 规则节补 ADR-0161 覆盖注；`toc.json` `structure.status=implemented-2026-12-29`；`V1.1` B0 第三读裁定获用户全部批准（`approved-user-ratification`）。机检：`cargo test -p thorndike-core --locked` 通过、`fmt --check`、`clippy` 通过；`fb2 render --check` ok（26 文件／1,372 段）、`check repo` ok、`check summary` 319／319。
+* **lane 现状**：V1.1 B0 正式 r04–r06 33 件、共识 1／11（scan 50）、10 页第三读已获批；V1.2 已开、待 6 任务链路试金石；其余 6 lane 已批按关键路径逐路开（V2 先）。B 组有 OCR 记录页 23／50,252＝0.0458%；rev 5 合规页待 B0 台账落地为 11／50,252＝0.0219%。
+* **补遗**：V1.1 `kickoff.md` 状态改“已开（2026-12-29）”并追记两门已过；`001-lane-INDEX.md` 加 2026-12-29 追记；本日志追加本条。
+* **下一步**：B0 台账闭合（11 页标 `ok`、`baseline/transcription/vol1/` 落台账、ALTO／轮次草稿 lint）；V1.1 B1（底本扫描页 58–72）＋V1.2 试金石并行；V2.1／V2.2 等 6 lane 立计划逐路开；184 条术语候选查证分批送审；ch11 目录误印 errata。
