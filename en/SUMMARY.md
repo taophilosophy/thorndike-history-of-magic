@@ -14,17 +14,17 @@
   * [I. INTRODUCTION 1](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/01_Introduction.md)
   * \*BOOK I. THE ROMAN EMPIRE
     * [Foreword 39](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/00_Foreword.md)
-    * [2. Pliny's Natural History 41](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/02_Plinys_Natural_History.md)
-      * I. Its Place in the History of Science 42
-      * II. Its Experimental Tendency 53
-      * III. Pliny's Account of Magic 58
-      * IV. The Science of the Magi 64
-      * V. Pliny's Magical Science 72
+    * [2. Pliny's Natural History 41](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/02_Plinys_Natural_History/00_Plinys_Natural_History.md)
+      * [I. Its Place in the History of Science 42](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/02_Plinys_Natural_History/I_Its_Place_in_the_History_of_Science.md)
+      * [II. Its Experimental Tendency 53](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/02_Plinys_Natural_History/II_Its_Experimental_Tendency.md)
+      * [III. Pliny's Account of Magic 58](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/02_Plinys_Natural_History/III_Plinys_Account_of_Magic.md)
+      * [IV. The Science of the Magi 64](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/02_Plinys_Natural_History/IV_The_Science_of_the_Magi.md)
+      * [V. Pliny's Magical Science 72](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/02_Plinys_Natural_History/V_Plinys_Magical_Science.md)
     * [3. Seneca and Ptolemy: Natural Divination and Astrology 100](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/03_Seneca_and_Ptolemy_Natural_Divination_and_Astrology.md)
-    * [4. Galen 117](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/04_Galen.md)
-      * I. The Man and His Times 119
-      * II. His Medicine and Experimental Science 139
-      * III. His Attitude Toward Magic 165
+    * [4. Galen 117](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/04_Galen/00_Galen.md)
+      * [I. The Man and His Times 119](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/04_Galen/I_The_Man_and_His_Times.md)
+      * [II. His Medicine and Experimental Science 139](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/04_Galen/II_His_Medicine_and_Experimental_Science.md)
+      * [III. His Attitude Toward Magic 165](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/04_Galen/III_His_Attitude_Toward_Magic.md)
     * [5. Ancient Applied Science and Magic: Vitruvius, Hero, and the Greek Alchemists 182](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/05_Ancient_Applied_Science_and_Magic.md)
     * [6. Plutarch's Essays 200](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/06_Plutarchs_Essays.md)
     * [7. Apuleius of Madaura 221](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/07_Apuleius_of_Madaura.md)
@@ -95,18 +95,18 @@
     * [56. VINCENT OF BEAUVAIS 457](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/56_Vincent_of_Beauvais.md)
     * [57. EARLY THIRTEENTH CENTURY MEDICINE: GILBERT OF ENGLAND AND WILLIAM OF ENGLAND 477](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/57_Early_Thirteenth_Century_Medicine.md)
     * [58. PETRUS HISPANUS 488](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/58_Petrus_Hispanus.md)
-    * [59. ALBERTUS MAGNUS 517](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/59_Albertus_Magnus.md)
-      * I. Life 521
-      * II. As a Scientist 528
-      * III. His Allusions to Magic 548
-      * IV. Marvelous Virtues in Nature 560
-      * V. Attitude Toward Astrology 577
+    * [59. ALBERTUS MAGNUS 517](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/59_Albertus_Magnus/00_Albertus_Magnus.md)
+      * [I. Life 521](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/59_Albertus_Magnus/I_Life.md)
+      * [II. As a Scientist 528](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/59_Albertus_Magnus/II_As_a_Scientist.md)
+      * [III. His Allusions to Magic 548](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/59_Albertus_Magnus/III_His_Allusions_to_Magic.md)
+      * [IV. Marvelous Virtues in Nature 560](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/59_Albertus_Magnus/IV_Marvelous_Virtues_in_Nature.md)
+      * [V. Attitude Toward Astrology 577](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/59_Albertus_Magnus/V_Attitude_Toward_Astrology.md)
     * [60. THOMAS AQUINAS 593](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/60_Thomas_Aquinas.md)
-    * [61. ROGER BACON 616](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/61_Roger_Bacon.md)
-      * I. Life 619
-      * II. Criticism of and Part in Medieval Learning 630
-      * III. Experimental Science 649
-      * IV. Attitude Toward Magic and Astrology 659
+    * [61. ROGER BACON 616](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/61_Roger_Bacon/00_Roger_Bacon.md)
+      * [I. Life 619](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/61_Roger_Bacon/I_Life.md)
+      * [II. Criticism of and Part in Medieval Learning 630](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/61_Roger_Bacon/II_Criticism_of_and_Part_in_Medieval_Learning.md)
+      * [III. Experimental Science 649](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/61_Roger_Bacon/III_Experimental_Science.md)
+      * [IV. Attitude Toward Magic and Astrology 659](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/61_Roger_Bacon/IV_Attitude_Toward_Magic_and_Astrology.md)
     * [62. THE SPECULUM ASTRONOMIAE 692](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/62_The_Speculum_Astronomiae.md)
     * [63. THREE TREATISES ASCRIBED TO ALBERT 720](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/63_Three_Treatises_Ascribed_to_Albert.md)
     * [64. EXPERIMENTS AND SECRETS: MEDICAL AND BIOLOGICAL 751](Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/64_Experiments_and_Secrets.md)

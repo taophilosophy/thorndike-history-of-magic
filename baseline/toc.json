@@ -158,7 +158,9 @@
          "toc_page": "v",
          "toc_pdf_page": 9,
          "toc_side": "full",
-         "zh_title": "一、它在科学史上的地位"
+         "zh_title": "一、它在科学史上的地位",
+         "path": "Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/02_Plinys_Natural_History/I_Its_Place_in_the_History_of_Science.md",
+         "file": "I_Its_Place_in_the_History_of_Science.md"
         },
         {
          "kind": "section",
@@ -168,7 +170,9 @@
          "toc_page": "v",
          "toc_pdf_page": 9,
          "toc_side": "full",
-         "zh_title": "二、它的实验倾向"
+         "zh_title": "二、它的实验倾向",
+         "path": "Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/02_Plinys_Natural_History/II_Its_Experimental_Tendency.md",
+         "file": "II_Its_Experimental_Tendency.md"
         },
         {
          "kind": "section",
@@ -178,7 +182,9 @@
          "toc_page": "v",
          "toc_pdf_page": 9,
          "toc_side": "full",
-         "zh_title": "三、普林尼对魔法的记述"
+         "zh_title": "三、普林尼对魔法的记述",
+         "path": "Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/02_Plinys_Natural_History/III_Plinys_Account_of_Magic.md",
+         "file": "III_Plinys_Account_of_Magic.md"
         },
         {
          "kind": "section",
@@ -188,7 +194,9 @@
          "toc_page": "v",
          "toc_pdf_page": 9,
          "toc_side": "full",
-         "zh_title": "四、术士的学问"
+         "zh_title": "四、术士的学问",
+         "path": "Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/02_Plinys_Natural_History/IV_The_Science_of_the_Magi.md",
+         "file": "IV_The_Science_of_the_Magi.md"
         },
         {
          "kind": "section",
@@ -198,12 +206,16 @@
          "toc_page": "v",
          "toc_pdf_page": 9,
          "toc_side": "full",
-         "zh_title": "五、普林尼的魔法学问"
+         "zh_title": "五、普林尼的魔法学问",
+         "path": "Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/02_Plinys_Natural_History/V_Plinys_Magical_Science.md",
+         "file": "V_Plinys_Magical_Science.md"
         }
        ],
        "synopsis": null,
-       "path": "Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/02_Plinys_Natural_History.md",
-       "zh_title": "第二章 普林尼的《自然史》"
+       "path": "Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/02_Plinys_Natural_History/00_Plinys_Natural_History.md",
+       "zh_title": "第二章 普林尼的《自然史》",
+       "chapter_dir": "Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/02_Plinys_Natural_History",
+       "file": "00_Plinys_Natural_History.md"
       },
       {
        "kind": "chapter",
@@ -237,7 +249,9 @@
          "toc_page": "v",
          "toc_pdf_page": 9,
          "toc_side": "full",
-         "zh_title": "一、其人与其时代"
+         "zh_title": "一、其人与其时代",
+         "path": "Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/04_Galen/I_The_Man_and_His_Times.md",
+         "file": "I_The_Man_and_His_Times.md"
         },
         {
          "kind": "section",
@@ -247,7 +261,9 @@
          "toc_page": "v",
          "toc_pdf_page": 9,
          "toc_side": "full",
-         "zh_title": "二、他的医学与实验科学"
+         "zh_title": "二、他的医学与实验科学",
+         "path": "Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/04_Galen/II_His_Medicine_and_Experimental_Science.md",
+         "file": "II_His_Medicine_and_Experimental_Science.md"
         },
         {
          "kind": "section",
@@ -257,12 +273,16 @@
          "toc_page": "v",
          "toc_pdf_page": 9,
          "toc_side": "full",
-         "zh_title": "三、他对魔法的态度"
+         "zh_title": "三、他对魔法的态度",
+         "path": "Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/04_Galen/III_His_Attitude_Toward_Magic.md",
+         "file": "III_His_Attitude_Toward_Magic.md"
         }
        ],
        "synopsis": null,
-       "path": "Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/04_Galen.md",
-       "zh_title": "第四章 盖伦"
+       "path": "Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/04_Galen/00_Galen.md",
+       "zh_title": "第四章 盖伦",
+       "chapter_dir": "Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/04_Galen",
+       "file": "00_Galen.md"
       },
       {
        "kind": "chapter",
@@ -1206,7 +1226,9 @@
          "toc_page": "vi",
          "toc_pdf_page": 14,
          "toc_side": "full",
-         "zh_title": "一、生平"
+         "zh_title": "一、生平",
+         "path": "Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/59_Albertus_Magnus/I_Life.md",
+         "file": "I_Life.md"
         },
         {
          "kind": "section",
@@ -1216,7 +1238,9 @@
          "toc_page": "vi",
          "toc_pdf_page": 14,
          "toc_side": "full",
-         "zh_title": "二、作为科学家"
+         "zh_title": "二、作为科学家",
+         "path": "Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/59_Albertus_Magnus/II_As_a_Scientist.md",
+         "file": "II_As_a_Scientist.md"
         },
         {
          "kind": "section",
@@ -1226,7 +1250,9 @@
          "toc_page": "vi",
          "toc_pdf_page": 14,
          "toc_side": "full",
-         "zh_title": "三、他对魔法的提及"
+         "zh_title": "三、他对魔法的提及",
+         "path": "Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/59_Albertus_Magnus/III_His_Allusions_to_Magic.md",
+         "file": "III_His_Allusions_to_Magic.md"
         },
         {
          "kind": "section",
@@ -1236,7 +1262,9 @@
          "toc_page": "vi",
          "toc_pdf_page": 14,
          "toc_side": "full",
-         "zh_title": "四、自然中的奇异德能"
+         "zh_title": "四、自然中的奇异德能",
+         "path": "Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/59_Albertus_Magnus/IV_Marvelous_Virtues_in_Nature.md",
+         "file": "IV_Marvelous_Virtues_in_Nature.md"
         },
         {
          "kind": "section",
@@ -1246,12 +1274,16 @@
          "toc_page": "vi",
          "toc_pdf_page": 14,
          "toc_side": "full",
-         "zh_title": "五、对占星术的态度"
+         "zh_title": "五、对占星术的态度",
+         "path": "Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/59_Albertus_Magnus/V_Attitude_Toward_Astrology.md",
+         "file": "V_Attitude_Toward_Astrology.md"
         }
        ],
        "synopsis": null,
-       "path": "Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/59_Albertus_Magnus.md",
-       "zh_title": "第五十九章 阿尔贝尔图斯·马格努斯"
+       "path": "Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/59_Albertus_Magnus/00_Albertus_Magnus.md",
+       "zh_title": "第五十九章 阿尔贝尔图斯·马格努斯",
+       "chapter_dir": "Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/59_Albertus_Magnus",
+       "file": "00_Albertus_Magnus.md"
       },
       {
        "kind": "chapter",
@@ -1285,7 +1317,9 @@
          "toc_page": "vi",
          "toc_pdf_page": 14,
          "toc_side": "full",
-         "zh_title": "一、生平"
+         "zh_title": "一、生平",
+         "path": "Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/61_Roger_Bacon/I_Life.md",
+         "file": "I_Life.md"
         },
         {
          "kind": "section",
@@ -1295,7 +1329,9 @@
          "toc_page": "vi",
          "toc_pdf_page": 14,
          "toc_side": "full",
-         "zh_title": "二、对中世纪学问的批评与参与"
+         "zh_title": "二、对中世纪学问的批评与参与",
+         "path": "Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/61_Roger_Bacon/II_Criticism_of_and_Part_in_Medieval_Learning.md",
+         "file": "II_Criticism_of_and_Part_in_Medieval_Learning.md"
         },
         {
          "kind": "section",
@@ -1305,7 +1341,9 @@
          "toc_page": "vi",
          "toc_pdf_page": 14,
          "toc_side": "full",
-         "zh_title": "三、实验科学"
+         "zh_title": "三、实验科学",
+         "path": "Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/61_Roger_Bacon/III_Experimental_Science.md",
+         "file": "III_Experimental_Science.md"
         },
         {
          "kind": "section",
@@ -1315,12 +1353,16 @@
          "toc_page": "vi",
          "toc_pdf_page": 14,
          "toc_side": "full",
-         "zh_title": "四、对魔法与占星术的态度"
+         "zh_title": "四、对魔法与占星术的态度",
+         "path": "Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/61_Roger_Bacon/IV_Attitude_Toward_Magic_and_Astrology.md",
+         "file": "IV_Attitude_Toward_Magic_and_Astrology.md"
         }
        ],
        "synopsis": null,
-       "path": "Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/61_Roger_Bacon.md",
-       "zh_title": "第六十一章 罗吉尔·培根"
+       "path": "Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/61_Roger_Bacon/00_Roger_Bacon.md",
+       "zh_title": "第六十一章 罗吉尔·培根",
+       "chapter_dir": "Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/61_Roger_Bacon",
+       "file": "00_Roger_Bacon.md"
       },
       {
        "kind": "chapter",
@@ -5577,7 +5619,6 @@
    "章文件命名：NN_English_Title.md，NN 为原书章号两位（I–XXXVII 等罗马章号折为阿拉伯；卷一一–34、卷二 35–72、卷三 1–37、卷四 38–67、卷五 1–30、卷六 31–48、卷七 1–23、卷八 24–40）；标题取原题冒号前主标题并按 Title_case 生成；卷一第 1–23 章沿用既定 ru-sources 文件名（01_Introduction … 23_Fusion_of_Pagan_and_Christian_Thought）。",
    "前置条目：原书目录顶层的前置条目（卷一 PREFACE/ABBREVIATIONS/DESIGNATION OF MANUSCRIPTS/LIST OF WORKS…）各为卷根独立 .md（无 Front_Matter 目录）。",
    "Foreword：编内独立 .md，文件名 00_Foreword.md。",
-   "节标题与分析提要：不生成 .md；保留于本台账（sections/synopsis）；章内层级在正文文件中处理。",
    "附录：APPENDICES 为目录 Appendices/，每条附录为最深层条目，各生成独立 NN_Title.md；编号沿用原书编号（卷三 01–38、卷四 39–62、卷五 01–03、卷六 04–06）。",
    "索引：原书有 Indices: 分组的卷一、卷二建 Indices/ 目录（General.md、Bibliographical.md、Manuscripts.md）；卷八两条索引无分组标题，直置卷根为 General_Index.md、Index_of_ManusCripts.md。",
    "卷一 CONTENTS 的 vii–viii 合刊续页（BOOK IV–V／索引）不属卷一结构，也不列入卷二结构条目：卷二以自身目录（p.v–p.vi）列 BOOK IV–V 与 Indices；卷一目录页锚保留在 toc_pages；p.vii–p.viii 原样另存为卷一根独立前置文件 Contents_Volume_II.md（ADR-0160-4，2026-12-29 用户裁定）。",
@@ -5587,9 +5628,11 @@
    "卷二 vol2_1929_arlima scan 15 的额外无页码简目叶（BOOK IV 简目 16 条）记为 1929 印次形态（notes／toc_pages），不入主结构、不建 .md。",
    "卷六 4 本后印本目录末多出 GNERAL INDEX 615、INDEX OF MANUSCRIPTS 762、INDEX OF INCIPITS 765 三条索引（详见 structural_findings）：记候选，本批不入主结构，转写阶段实测后另案。",
    "三语镜像：zh 与 en 相对路径逐字镜像；ru 仅映射卷 I Book I–II（章 1–23；01_Introduction 置卷根、02–12 置 Book_I、13–23 置 Book_II；Foreword 改名 00_Foreword.md；无俄译的卷／编不造空目录）；zh 的 shu-yu-biao.md、ren-ming-biao.md 仍留 zh 根。",
-   "摘要与 H1：每语言各自 SUMMARY.md（en/SUMMARY.md、zh/SUMMARY.md、ru/SUMMARY.md）；zh/SUMMARY.md 链接文字与对应 zh 文件 H1 逐字一致（章文件 H1：# 第N章 中文题 English Title）；卷根前置件不入 SUMMARY。"
+   "摘要与 H1：每语言各自 SUMMARY.md（en/SUMMARY.md、zh/SUMMARY.md、ru/SUMMARY.md）；zh/SUMMARY.md 链接文字与对应 zh 文件 H1 逐字一致（章文件 H1：# 第N章 中文题 English Title）；卷根前置件不入 SUMMARY。",
+   "章下级标题拆文件（2026-12-29 用户裁定）：若 SUMMARY 章下有更细粒度标题（`toc.json` 章 `sections` 及更深层），章改为以章为名的目录 `<NN_English_Title>/`，章文为 `00_<English_Title>.md`；最细粒度标题各为独立 `.md`，文件名＝该标题 SUMMARY 题去页码后转 slug（罗马号前缀＋英文题下划线题名，如 `I_Its_Place_in_the_History_of_Science.md`）；存在多级标题时以最细粒度为准、中间层建子目录镜像层级；节 `.md` 的 H1＝该语 SUMMARY 节标题（不带页码）；SUMMARY 节标题行由注记行改为链接行。无下级标题的章仍为单文件 `NN_English_Title.md`。",
+   "分析提要：不生成 .md，保留于本台账与章（或节）文件内。"
   ],
-  "paths_count": 321,
+  "paths_count": 342,
   "max_path_len": 186,
   "sample_paths": [
    "Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Preface.md",
@@ -5614,7 +5657,8 @@
    "Volume_VIII_The_Seventeenth_Century/00_Front_Matter.md",
    "Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Contents_Volume_II.md"
   ],
-  "contents_volume_2_front_file": "Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Contents_Volume_II.md"
+  "contents_volume_2_front_file": "Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Contents_Volume_II.md",
+  "section_files_count": 17
  },
  "approval": {
   "at": "2026-12-29",

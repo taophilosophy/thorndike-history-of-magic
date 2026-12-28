@@ -32,9 +32,9 @@
     },
     {
      "chapter": 2,
-     "file": "02_Plinys_Natural_History.md",
+     "file": "00_Plinys_Natural_History.md",
      "title_en": "Pliny's Natural History",
-     "dir": "Book_I_The_Roman_Empire"
+     "dir": "Book_I_The_Roman_Empire/02_Plinys_Natural_History"
     },
     {
      "chapter": 3,
@@ -44,9 +44,9 @@
     },
     {
      "chapter": 4,
-     "file": "04_Galen.md",
+     "file": "00_Galen.md",
      "title_en": "Galen",
-     "dir": "Book_I_The_Roman_Empire"
+     "dir": "Book_I_The_Roman_Empire/04_Galen"
     },
     {
      "chapter": 5,

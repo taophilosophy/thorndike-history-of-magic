@@ -37,7 +37,7 @@
 
 ## 3. GitBook 目录与命名
 
-3.1 目录结构（**唯一事实源**：`baseline/toc.json` 的 `structure`，ADR-0160；每语言 310 个结构 `.md`＋11 个目录，路径 321 条）：
+3.1 目录结构（**唯一事实源**：`baseline/toc.json` 的 `structure`，ADR-0160／ADR-0163；每语言 327 个结构 `.md`＋15 个目录，路径 342 条；其中 4 个章目录与 17 个节文件）：
 
 ```text
 zh/ 与 en/ 逐字镜像；下为卷 I 示例：
@@ -72,7 +72,8 @@ zh/ 与 en/ 逐字镜像；下为卷 I 示例：
 ```
 
 * 每卷卷根另含 `00_Front_Matter.md`（卷首前置页，非结构条目，不列入 `paths.tsv` 与 SUMMARY 链接）；卷一另含 `Contents_Volume_II.md`（p.vii–p.viii 合刊目录续页，属卷二、不入卷一结构）。两者页锚照原书。
-* 结构 `.md` 总数 310／语言：章 227、前置 4、编前言 3、附录 68、索引 8；分卷：I 43、II 42、III 75、IV 54、V 33、VI 21、VII 23、VIII 19。节标题（17）与分析提要（114）不拆文件，保留 `baseline/toc.json` 与章文件内。
+* 结构 `.md` 总数 327／语言：章文件 227（其中 4 章为章目录：章文 `00_<English_Title>.md`＋最细粒度节文件 17）、前置 4、编前言 3、附录 68、索引 8；分卷：I 51、II 51、III 75、IV 54、V 33、VI 21、VII 23、VIII 19。目录：5 Book＋4 Appendices＋2 Indices＋4 章目录。分析提要（114）不拆文件，保留 `baseline/toc.json` 与章（节）文件内。
+* **章下级标题拆文件（ADR-0163）**：SUMMARY 章下有更细粒度标题时，该章改为以章为名的目录 `<NN_English_Title>/`，章文为 `00_<English_Title>.md`；最细粒度标题各为独立 `.md`，文件名＝该标题 SUMMARY 题去页码转 slug（罗马号前缀＋英文题下划线，如 `I_Its_Place_in_the_History_of_Science.md`）；存在多级标题时以最细粒度为准、中间层建子目录镜像层级；SUMMARY 节标题行由注记行改链接行。无下级标题的章仍为单文件 `NN_English_Title.md`。当前 4 章 17 节：I 第 2 章（5）、I 第 4 章（3）、II 第 59 章（5）、II 第 61 章（4）；`ru/` 对应现覆盖的 I 第 2／4 章（8 节）。
 
 3.2 卷文件夹固定英文名：
 
@@ -89,7 +90,7 @@ zh/ 与 en/ 逐字镜像；下为卷 I 示例：
 
 * 仅卷一、二按原书设 Book 目录：卷一 `Book_I_The_Roman_Empire`、`Book_II_Early_Christian_Thought`、`Book_III_The_Early_Middle_Ages`；卷二 `Book_IV_The_Twelfth_Century`、`Book_V_The_Thirteenth_Century`；卷三至卷八无编，章文件直置卷目录。
 
-3.3 层级与命名：章文件 `NN_English_Title.md`，`NN` 为原书连续章号两位（I 1–34、II 35–72、III 1–37、IV 38–67、V 1–30、VI 31–48、VII 1–23、VIII 24–40；卷一第 1–23 章沿用既定 `ru-sources.json`／`ru/` 文件名）；标题为英文 slug（ASCII 字母、数字、下划线，不含空格与冒号）。前置条目、编前言（对应 Book 下 `00_Foreword.md`）、附录（`Appendices/NN_Title.md`，原书编号 III 01–38、IV 39–62、V 01–03、VI 04–06）、索引（I、II `Indices/General.md`／`Bibliographical.md`／`Manuscripts.md`；VIII 卷根 `General_Index.md`、`Index_of_ManusCripts.md`）路径以 `baseline/toc.json` 为准。最深至章级；卷三、四、六卷末未列索引不入本批（另批，ADR-0160）。
+3.3 层级与命名：章文件 `NN_English_Title.md`，`NN` 为原书连续章号两位（I 1–34、II 35–72、III 1–37、IV 38–67、V 1–30、VI 31–48、VII 1–23、VIII 24–40；卷一第 1–23 章沿用既定 `ru-sources.json`／`ru/` 文件名）；标题为英文 slug（ASCII 字母、数字、下划线，不含空格与冒号）。前置条目、编前言（对应 Book 下 `00_Foreword.md`）、附录（`Appendices/NN_Title.md`，原书编号 III 01–38、IV 39–62、V 01–03、VI 04–06）、索引（I、II `Indices/General.md`／`Bibliographical.md`／`Manuscripts.md`；VIII 卷根 `General_Index.md`、`Index_of_ManusCripts.md`）路径以 `baseline/toc.json` 为准。章下有更细粒度标题（`sections` 及更深）时，按 ADR-0163 拆章目录与节文件（见 §3.1）；目录最深至 `toc.json` 的最细粒度；卷三、四、六卷末未列索引不入本批（ADR-0162）。
 
 3.4 `en/` 与 `zh/` 的卷、编、章、附录、索引相对路径逐字镜像；`ru/` 仅映射卷一 Book I–II（章 1–23，ADR-0160-7）；每语言各自 `SUMMARY.md`（`en/SUMMARY.md`、`zh/SUMMARY.md`、`ru/SUMMARY.md`）；`zh/SUMMARY.md` 是 GitBook 目录唯一数据源（根 `.gitbook.yaml`），其链接文字与对应 `zh/` 文件 H1 逐字一致。中文标题显示在 `zh/SUMMARY.md` 链接文字中。
 
@@ -100,6 +101,7 @@ zh/ 与 en/ 逐字镜像；下为卷 I 示例：
 * `zh/` 章文件：`# 第N章 中文题`；前置页：`# 第N卷 中文卷名`；附录：`# NN. 中文题`；索引：`# 总索引`／`# 书目索引`／`# 手稿索引`。中文题取自 `baseline/toc.json` 的 `zh_title`，**不附带 English Title**（ADR-0161 决策 3）。
 * `en/` 章文件：`# English Title`；前置页：`# English Volume Title`。
 * `zh/SUMMARY.md` 的链接文字须与对应 `zh/` 文件 H1 完全一致，**允许一个原书印刷页码尾缀**（H1“第二章 …” ↔ 目录“第二章 … 41”；页码限阿拉伯数字或罗马数字；ADR-0161 决策 2）。
+* 节文件 H1（ADR-0163）：`#` ＋该语 SUMMARY 节标题（不带页码）——`en/` `# I. Its Place in the History of Science`；`zh/` `# 一、它在科学史上的地位`；`ru/` 按 `ru/SUMMARY.md` 现题（当前为英文原题）。`zh/SUMMARY.md` 节链接文字仍按上项允许页码尾缀。
 
 3.7 SUMMARY 行形态与 1:1 目录（ADR-0161）：
 
