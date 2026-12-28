@@ -201,3 +201,14 @@
   * 幂等（`state/wm-084/idem_final.py`）：13/13 二次 `wm clean` 零页改动且输出与输入逐字节相同；
   * `thorndike check sources`：58 本原件哈希完好（清洗全程只读）。
 * 交付报告：`results/2026-12-28-overlap-fix-acceptance.md`（取代 `2026-12-27-baked-object-acceptance.md`；后者加注历史记录）；`spec.md` FR-03／FR-04／AC-03 与 ADR-0155 同步。
+
+### 2026-12-28 阶段 6 收口：`textfree` 删明文、`witness check --archive` 与临时件清理
+
+* **工具**（`thorndike-core/src/witness.rs`）：`witness check` 新增 `--archive <tar>`（可选）：
+  * tar 成员路径＝`textfree.path` 去掉 `_sources/` 前缀并统一 `/`；一次顺序流式扫描（支持 POSIX ustar／前缀、GNU 长名 `L`、跳过 PAX；校验头校验和与截断），仅对磁盘明文不存在的登记项计算 SHA-256；
+  * 比对 `textfree.sha256`：不符报 `E_WIT_SHA`，缺成员报 `E_WIT_FILE`；`textfree_dir` 允许缺省；已归档条目不再发 `W_WIT_ARCHIVED`；`data` 增 `archive_verified`（恒出现）与 `archive`（仅给参数时）；未给 `--archive` 保持原行为；
+  * 新增单测 `tar_member_sha256_reads_only_wanted_members`、`check_verifies_archived_textfree_from_tar`、`check_accepts_missing_textfree_dir_when_archive_covers_all`；`witness` 单测 28 项全过（1 ignored）。
+* **删明文**：`_sources/critical/textfree/` 余 37 本（1.93 GiB，目录移除）；此前从归档恢复 12 本供终验的暂存件在 `state/wm-084/src-tmp/` 一并删除。
+* **归档验证**：`witness check --archive state/archive-2026-12-26/derived-pdfs.tar baseline/witnesses/textlayer/registry.json`：明文删除前 `textfree_files=37`、`archive_verified=11`；删除后 `textfree_files=0`、`archive_verified=48`，`copies=48`、`pages_files=45`、`pages=39,444`，**0 error、0 warning**；证据 `state/wm-084/wcheck-archive-after-delete.json`。
+* **临时件清理**：删除 `state/wm-084/src-tmp/`（3.9 GiB）、`state/wm-084/idem-final/*.pdf`（2.3 GiB，保留 JSON 与 `summary.json`）、`idem-vol3.pdf`、`idem-bedrosian.pdf`、`mdlint.out`、`cargo-test.out`、`state/wm-audit-2026-12-26/{cargo-target,rust-out}`（284 MiB）；保留脚本／JSON 证据、`state/archive-2026-12-26/derived-pdfs.tar` 与全部原件。
+* **契约与文档同步**：`specs/001-critical-en-base-text/contracts/textlayer-witness.md` 条 5／6／7／12／18／34／35／36／10 与变更记录（新增 `W_WIT_ARCHIVED` 行）；`AGENTS.md`、`specs/README.md`、`CHANGELOG.md`、`_sources/README.md`（本地说明页）、ADR-0150／0147 的渲染源注记。

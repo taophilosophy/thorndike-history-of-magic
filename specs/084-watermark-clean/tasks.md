@@ -57,6 +57,7 @@
 | T-60 | 全量幂等与守恒复算 | `results/084-idempotence.md`、`084-verify-conservation.md` | AC-05／AC-06／AC-08 | done（`2026-12-28-overlap-fix-acceptance.md`） |
 | T-61 | 文档同步：`RIGHTS.md` 引注、`AGENTS.md` 当前阶段、`specs/README.md`、`CHANGELOG.md`、`execution-log.md` | 文档改动 | `check doc-size`／`check junk`／markdownlint 绿 | done |
 | T-62 | 门禁全跑与提交推送 | CI 绿 | AC-09；`git ls-files '*.pdf'`＝0 | done |
+| T-63 | `textfree` 明文删除与归档校验收口 | `witness check --archive`；`_sources/README.md`；临时件清理 | 48 件归档校验全绿（0 error／0 warning）；`state/archive-2026-12-26/derived-pdfs.tar` 保留 | done（2026-12-28） |
 
 ## 计数与口径
 

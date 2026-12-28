@@ -37,6 +37,7 @@
 * 登记册终态：**48 条**（45 原有＋3 补登）；`scope=full` 45 条；补登 3 本为 `text_layer=no`（无 `pages` 对象，按契约条 32 与 ADR-0150 条 2.4）。
 * 补登 3 本的 `source` 全部取**实测**：`vol1_1929_dli`（`_sources/alt/vol1/…`，894 页，sha `8f53272d…`）、`vol4_1934_spread`（`_sources/vol4_1934_spread.pdf`，393 页，sha `3bcf4631…`）、`vol6_1941_ignca38123`（`_sources/alt/vol6/…`，788 页，sha `d700145a…`）。
 * 契约条 20 已补 2026-12-27 修订说明（子树包含＋相对路径判重），并保留原文引用与被否决原因。
+* **2026-12-28 续**：`textfree` 明文已删（37 本，1.9 GiB；归档在 `state/archive-2026-12-26/derived-pdfs.tar`），`witness check` 改以 `--archive` 从 tar 流式校验登记成员 SHA-256：`archive_verified=48`、0 error、**0 warning**（旧 22 条 `W_WIT_ARCHIVED` 告警仅存在于明文缺失且未给 `--archive` 的旧口径）。
 * **Python 生成器状态**：`git ls-files 'specs/**/*.py'`＝**0**；`.gitignore:208` 的 `specs/**/*.py` 已覆盖 `results/001-k3/build_registry.py`，故其虽在磁盘但**不入库、不构成活跃工具**——符合 `rules/05` R8.4 机检谓词（AC-06 达成）。物理移动因写盘门禁（Mimosa）阻止且非必要，未执行。
 * 门禁：`cargo fmt --all -- --check` OK；`cargo clippy --locked -p thorndike-core --all-targets -- -D warnings -D unsafe_code` **零告警**（修 10 处 `collapsible_if`）；`cargo test --locked -p thorndike-core` 全绿（库 289 通过／witness 25＋wm 21 在内；CLI 9、TEI 2）。
   * 注：`--workspace --all-targets` 会在 `sep-core` 的 `aws-lc-sys` 处失败（本机缺 mingw 导入库 `advapi32/ole32/oleaut32`），属**既有环境限制**，与本批无关；CI 用 Linux 不受影响。
