@@ -450,14 +450,32 @@ mod tests {
 
     #[test]
     fn title_matches_accepts_page_suffix_only() {
-        assert!(title_matches("第二章 普林尼的《自然史》 41", "第二章 普林尼的《自然史》"));
+        assert!(title_matches(
+            "第二章 普林尼的《自然史》 41",
+            "第二章 普林尼的《自然史》"
+        ));
         assert!(title_matches("序言 ix", "序言"));
         assert!(title_matches("第二章 普林尼的《自然史》", "第二章 普林尼的《自然史》"));
-        assert!(title_matches("第二章 普林尼的《自然史》 xli", "第二章 普林尼的《自然史》"));
-        assert!(!title_matches("第二章 普林尼的《自然史》 abc", "第二章 普林尼的《自然史》"));
-        assert!(!title_matches("第二章 普林尼的《自然史》 41a", "第二章 普林尼的《自然史》"));
-        assert!(!title_matches("第二章 普林尼的《自然史》41", "第二章 普林尼的《自然史》"));
-        assert!(!title_matches("第二章 普林尼的《自然史》 41 页", "第二章 普林尼的《自然史》"));
+        assert!(title_matches(
+            "第二章 普林尼的《自然史》 xli",
+            "第二章 普林尼的《自然史》"
+        ));
+        assert!(!title_matches(
+            "第二章 普林尼的《自然史》 abc",
+            "第二章 普林尼的《自然史》"
+        ));
+        assert!(!title_matches(
+            "第二章 普林尼的《自然史》 41a",
+            "第二章 普林尼的《自然史》"
+        ));
+        assert!(!title_matches(
+            "第二章 普林尼的《自然史》41",
+            "第二章 普林尼的《自然史》"
+        ));
+        assert!(!title_matches(
+            "第二章 普林尼的《自然史》 41 页",
+            "第二章 普林尼的《自然史》"
+        ));
         assert!(!title_matches("第一章 导论 INTRODUCTION", "第一章 导论"));
     }
 

@@ -106,10 +106,8 @@ struct BookSpec {
 #[derive(Debug, Clone)]
 struct Registry {
     generated_at: String,
-    output_dir: String,
     volume_dir: String,
     front_matter_file: String,
-    summary_file: String,
     manifest_file: String,
     books: Vec<BookSpec>,
 }
@@ -125,7 +123,6 @@ struct Block {
 #[derive(Debug, Clone)]
 struct RenderedFile {
     path: String,
-    heading: String,
     chapter: u32,
     content: String,
     blocks: Vec<Block>,
@@ -134,7 +131,6 @@ struct RenderedFile {
 #[derive(Debug, Clone)]
 struct BookRendered {
     book: u32,
-    order: Vec<String>,
     files: Vec<RenderedFile>,
 }
 
@@ -197,7 +193,11 @@ fn load_registry(path: &Path, root: &Path) -> Result<Registry, AppError> {
             if !dir.is_empty() {
                 safe_registry_path(&dir, "chapters[].dir")?;
             }
-            chapters.push(ChapterSpec { chapter: c.get("chapter").and_then(Value::as_u64).unwrap_or(0) as u32, file, dir });
+            chapters.push(ChapterSpec {
+                chapter: c.get("chapter").and_then(Value::as_u64).unwrap_or(0) as u32,
+                file,
+                dir,
+            });
         }
         let source = required_str(b, "source", &format!("books[book={book}]"))?;
         let foreword_file = required_str(b, "foreword_file", &format!("books[book={book}]"))?;
@@ -239,10 +239,8 @@ fn load_registry(path: &Path, root: &Path) -> Result<Registry, AppError> {
     }
     Ok(Registry {
         generated_at: required_str(obj, "generated_at", "ru-sources.json")?,
-        output_dir,
         volume_dir,
         front_matter_file,
-        summary_file,
         manifest_file,
         books,
     })
@@ -634,7 +632,6 @@ struct ChapterFound<'a> {
 struct BookDoc<'a> {
     chapters: Vec<ChapterFound<'a>>,
     foreword: Option<(Node<'a, 'a>, Option<String>)>,
-    order: Vec<u32>, // chapter numbers; 0 表示 foreword
 }
 
 fn split_notes<'a>(root: Node<'a, 'a>) -> BTreeMap<String, Vec<Node<'a, 'a>>> {
@@ -690,11 +687,7 @@ fn find_chapters<'a>(root: Node<'a, 'a>) -> Result<BookDoc<'a>, String> {
     }
 
     visit(main, &mut chapters, &mut foreword, &mut order);
-    Ok(BookDoc {
-        chapters,
-        foreword,
-        order,
-    })
+    Ok(BookDoc { chapters, foreword })
 }
 
 fn join_parts(parts: &[String]) -> String {
@@ -795,7 +788,6 @@ fn render_book(spec: &BookSpec, text: &str, volume_dir: &str) -> Result<BookRend
         let content = join_parts(&parts) + "\n";
         rendered_files.push(RenderedFile {
             path: chapter_path(volume_dir, spec_ch),
-            heading: ch.title.clone(),
             chapter: spec_ch.chapter,
             content,
             blocks,
@@ -830,7 +822,6 @@ fn render_book(spec: &BookSpec, text: &str, volume_dir: &str) -> Result<BookRend
     let fw_content = join_parts(&parts) + "\n";
     rendered_files.push(RenderedFile {
         path: format!("{}/{}", volume_dir, spec.foreword_path()),
-        heading: fw_title.unwrap_or_else(|| spec.foreword_label.clone()),
         chapter: 0,
         content: fw_content,
         blocks,
@@ -840,17 +831,8 @@ fn render_book(spec: &BookSpec, text: &str, volume_dir: &str) -> Result<BookRend
         return Err(format!("book {} 渲染错误：{}", spec.book, errors.join("；")));
     }
 
-    let mut order = Vec::new();
-    for n in &found.order {
-        if *n == 0 {
-            order.push(format!("{}/{}", volume_dir, spec.foreword_path()));
-        } else if let Some(c) = spec.chapters.iter().find(|c| c.chapter == *n) {
-            order.push(format!("{}/{}", volume_dir, chapter_rel_path(c)));
-        }
-    }
     Ok(BookRendered {
         book: spec.book,
-        order,
         files: rendered_files,
     })
 }
@@ -1484,10 +1466,8 @@ mod tests {
     fn front_matter_and_summary_list_books() {
         let reg = Registry {
             generated_at: "2026-12-22".to_string(),
-            output_dir: "ru".to_string(),
             volume_dir: "ru/Volume_I_Test".to_string(),
             front_matter_file: "00_Front_Matter.md".to_string(),
-            summary_file: "ru/SUMMARY.md".to_string(),
             manifest_file: "baseline/ru-paragraphs.jsonl".to_string(),
             books: vec![BookSpec {
                 book: 1,
@@ -1518,13 +1498,16 @@ mod tests {
         // ADR-0161：SUMMARY 不再由 fb2 render 生成（改由 toc.json 脚本生成 1:1 目录）。
         let rendered_books = [BookRendered {
             book: 1,
-            order: vec!["ru/Volume_I_Test/01_Intro.md".to_string()],
             files: vec![RenderedFile {
                 path: "ru/Volume_I_Test/01_Intro.md".to_string(),
-                heading: "1. ВВЕДЕНИЕ".to_string(),
                 chapter: 1,
                 content: "# 1. ВВЕДЕНИЕ\n".to_string(),
-                blocks: Vec::new(),
+                blocks: vec![Block {
+                    kind: "paragraph",
+                    plain: "Текст.".to_string(),
+                    margin_note: None,
+                    note_id: None,
+                }],
             }],
         }];
         let manifest = build_manifest(&rendered_books);
