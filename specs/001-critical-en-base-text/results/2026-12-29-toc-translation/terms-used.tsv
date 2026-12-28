@@ -1,0 +1,103 @@
+kind	key	target	source_ref
+term	Academy(Plato's)	学园	学界惯例（柏拉图学园通译）；键形归一 2026-11-21：全角括注／斜线改半角（键须为源语形）；旧键 Academy（Plato's）
+term	Auvergne	奥弗涅	学界通行（法国地区；奥弗涅的威廉 William of Auvergne 语境）；词汇表并网（ADR-0036）
+term	Catholicism	天主教	条目语境研判（取通行主形；审定括注“=罗马天主教”不入主译）；海峡两岸名词对照库（termonline-all·地理学，2026-11-18 JWT 直连凭证，作“天主教（=罗马天主教）”）
+term	Confessions (Augustine)	《忏悔录》	学界通行（奥古斯丁）
+term	Freedom	自由	审定名词库（termonline-all·自由在案，2026-10-31 浏览器通道凭证）；学界通行同形
+term	Metaphysics	形而上学	审定名词库（termonline-all·形而上学在案，2026-10-31 浏览器通道凭证）
+term	Middle Ages	中世纪	学界惯例；分期通名（语料高频）；凭证 2026-11-25
+term	Neoplatonism	新柏拉图主义	知网系查证无收录（GB 标准库凭证在案 2026-10-28）；审定库无对口条目（2026-11-25 界面精确匹配复核：未审定；原“审定库复核一致”表述作废）
+term	Platonism	柏拉图主义	学界惯例（词汇表并网迁移）；词汇表并网（ADR-0036）；审定库无相关命中（termonline-all 凭证 2026-11-13；2026-11-26 界面精确匹配复核：0 条）
+term	Prolegomena	序言	本词条译名（《战争与和平法》导论通称）；凭证 2026-11-12
+term	Renaissance	文艺复兴	审定名词库（termonline-all·世界历史·古代中世纪·西欧文化、文艺复兴与宗教改革，2026-11-18 JWT 直连凭证）
+term	Science	科学	学界惯例（词汇表并网迁移）；词汇表并网（ADR-0036）；审定库一致（termonline-all 凭证 2026-11-13）
+term	Scotism	司各脱主义	学界通行（中文语料 12 次；与 Thomism 托马斯主义并列的中世纪学派）；凭证 2026-11-25
+term	Theology	神学	审定名词库（termonline-all·马克思主义·其他部分·基本词汇·马克思恩格斯时期，2026-11-18 JWT 直连凭证）
+term	Theory	理论	学界惯例（词汇表并网迁移）；词汇表并网（ADR-0036）；审定库一致（termonline-all 凭证 2026-11-13）
+term	alchemy	炼金术	学界通行
+term	application	应用	伽达默尔诠释学三要素之一（理解—诠释—应用）；凭证 2026-11-10
+term	argumentation	论辩	审定作“论证”（argumentation，物理学名词 01.0133；2026-11-26 界面精确匹配复核在案）；撞形改定 2026-11-21：论辩理论通行，与本行分域；论证归 Argument
+term	astrology	占星术	学界惯例（通行）；审定名词库（termonline-all·自然辩证法名词 02.090，2024）作“占星术”，与本行一致（2026-11-24 JWT 直连，凭证 termonline-b2-2026-11-24.tsv）
+term	calendar	历书	学界惯例；历法史通行（近代早期历书 calender）
+term	calendar（历法改革）	历法	用户 2026-12-29 裁定 D4 分义（历法／历法改革语境；与近代早期 almanac 义 calendar=历书分列，ADR-0048）；学界惯例：calendar 于历法史通译「历法」；用例：卷三第18章「教宗与历法」（儒略历改革）
+term	chiromancy	手相术	学界惯例；西洋占术史通行
+term	computation	计算	审定名词库（termonline-all·计算机科学技术·理论计算机科学·可计算性与计算复杂性，2026-11-18 JWT 直连凭证）；旧键“Computing”并入（2026-11-21 撞形残余并键；旧键首现：语料回收（词汇表并网））
+term	conclusion	结论	审定名词库（termonline-all·数学·数学通类，2026-11-18 JWT 直连凭证）
+term	conjunction（占星术）	合相	用户 2026-12-29 裁定 D4 分义（占星术语境；与逻辑义 conjunction=合取分列，ADR-0048）；学界惯例：天文学／占星术 conjunction 通译「合相」；用例：卷三第20章、第21章、卷五第11章、卷三附录31《反合相论者》
+term	divination	占卜	学界通行；审定名词库（termonline-all·社会学名词 4.2.9.34，2025）作“占卜”，与本行一致（2026-11-24 JWT 直连，凭证 termonline-b3-2026-11-24.tsv）
+term	endeavor	努力	学界通行（霍布斯 conatus 义；沿斯宾诺莎 conatus 努力形）；凭证 2026-11-11
+term	essence	本质	学界惯例（学界传统通行译法（specs/011 传统对照审查 2026-11-04））；凭证 2026-11-04；撞形豁免 2026-11-21：同形异语／同概念异形，按条目语境区分，不合并
+term	event	事件	本体论通行；凭证 2026-11-27（results/t217-review.md）
+term	experimental science	实验科学	审定名词库（termonline-all·自然辩证法·总论·科学观，2026-11-18 JWT 直连凭证）
+term	geomancy	地占术	学界惯例；西洋占术史通行（与地理学 geomancy 异）；FLAG 裁定 2026-11-21：与 necromancy／geomancy／divination 行“地占术”统一（西洋占术史通行）
+term	index	索引	自然演绎记账术语（Anderson–Belnap）；凭证 2026-11-09
+term	lixue	理学	宋明理学（与 xinxue 心学、qixue 气学并列；语料作“理学”）；凭证 2026-11-25
+term	loka	世界	耆那宇宙论（与 aloka 非世界对举）
+term	magic	魔法	与 witchcraft 巫术分立（源文 magic 指仪式性法术实践）
+term	measurement	测量	审定名词库（termonline-all·化工（十）·化工系统工程和化工信息化·化学产品工程与分子系统工程，2026-11-18 JWT 直连凭证）
+term	muʿjiza	奇迹	学界惯例；伊斯兰神学通行（阿拉伯语 miracle；专指先知所行之证验）；凭证 2026-11-10
+term	natural history	自然史	科学史/博物学通行；海峡两岸名词对照库（termonline-all·动物学名词，2005；非审定公布库）作“自然史”，与本行一致（2026-11-24 JWT 直连，凭证 termonline-b8-2026-11-24.tsv）
+term	natural philosophy	自然哲学	学界通行；凭证 2026-11-08
+term	occult sciences	秘术	学界惯例（魔法、星占等隐秘学问）
+term	phusis	自然	学界惯例（自然/约定之辩）；凭证 2026-11-02；neoplatonism 词条作“自然（本性）”；撞形豁免 2026-11-21：同形异语／同概念异形，按条目语境区分，不合并
+term	physiognomy	相面术	学界惯例；科学史／文艺复兴研究通行（physiognomia）；凭证 2026-11-10
+term	prophecy	预言	学界惯例；犹太-伊斯兰哲学通行；与 divination 占卜分立
+term	prophet	先知	学界惯例；犹太-基督教-伊斯兰研究通行译法；凭证 2026-11-09
+term	relation	关系	审定名词库（termonline-all·计算机科学技术·数据库·数据库管理系统及其实现技术，2026-11-18 JWT 直连凭证）
+term	superstition	迷信	通行；审定名词库（termonline-all·自然辩证法名词 07.315，2024）作“迷信”，与本行一致（2026-11-24 JWT 直连，凭证 termonline-b12-2026-11-24.tsv）
+term	technology	技术	审定名词库（termonline-all·自然辩证法·技术哲学·一般技术哲学，2026-11-18 JWT 直连凭证）
+term	technê	技艺	学界惯例（希腊哲学术语）；审定“技艺”（technique，自然辩证法名词）英文对 technique，与 τέχνη 义近（2026-11-26 界面复核）；2026-11-13 重复行合并（旧键 `technē`）；删亦作“技术”（与他行主译撞形，2026-11-21 撞形处置）
+term	theorem	定理	逻辑学通行译法；凭证 2026-11-09；审定名词库（termonline-all·数学名词 01.0013，1993）作“定理”，与本行一致（2026-11-24 JWT 直连，凭证 termonline-b12-2026-11-24.tsv）
+term	tides	潮汐	物理学通行；凭证 2026-11-11；海峡两岸名词对照库（termonline-all·动物学名词，2005；非审定公布库）作“潮汐”，与本行一致（2026-11-24 JWT 直连，凭证 termonline-b12-2026-11-24.tsv）
+term	witchcraft	巫术	学界通行；与 sorcery 同译，源文二词并用；审定名词库（termonline-all·民族学与文化学名词 4.0298，2025）作“巫术崇拜”，本行“巫术”为核心词（凭证 termonline-b13-2026-11-24.tsv）
+term	world (modal logic)	世界	学界惯例（模态逻辑义；与《世界》Le Monde 分列，撞形豁免 2026-11-27：同形异义）；凭证 2026-11-27
+person	Abelard Peter	彼得·阿伯拉尔	学界惯例（SUMMARY 定名沿用；学界通行汉译）；凭证 2026-11-04；籍属/生卒联网查证：GND 规范标目 gnd 11850004X（2026-11-13 查，凭证 verify-2026-11-13-gnd-a.tsv）；审定库无相关命中（termonline-all 凭证 2026-11-07）
+person	Apuleius	阿普列乌斯	学界通行汉译（2 世纪拉丁作家，《论苏格拉底之神》作者）；凭证 2026-11-08；籍属/生卒联网查证：Wikidata Q170512（2026-11-20 查，凭证 verify-2026-11-20-people.tsv）
+person	Aquinas, Thomas / Thomas Aquinas	托马斯·阿奎那	学界通行程译名（天使博士）；2026-11-13 重复行合并（旧键 `Thomas Aquinas`）；籍属/生卒联网查证：GND 规范标目 gnd 118622110（2026-11-13 查，凭证 verify-2026-11-13-gnd-b.tsv）
+person	Aristotle	亚里士多德	知网系查证无收录（GB 标准库凭证在案 2026-10-28）；审定库复核一致（termonline-all 浏览器通道凭证 2026-10-29）；籍属/生卒联网查证：Wikidata Q868（2026-11-20 查，凭证 verify-2026-11-20-people.tsv）
+person	Augustine	奥古斯丁	千年通行译名（教父哲学家；希波的奥古斯丁）；生卒据 SEP 原文 en/eternity 括注：原文多处括注 354–430（教父奥古斯丁）（2026-11-22 回读，凭证 en-harvest-2026-11-22.tsv）。籍属查证 2026-11-22：生于塔加斯特（今阿尔及利亚苏克阿赫拉斯）
+person	Bacon, Francis / Francis Bacon	弗朗西斯·培根	学界千年通行译名；2026-11-13 重复行合并（旧键 `Francis Bacon`）；籍属/生卒联网查证：GND 规范标目 gnd 118505696（2026-11-13 查，凭证 verify-2026-11-13-gnd-b.tsv）
+person	Basil	巴西尔	学界通行汉译（卡帕多西亚教父，该撒利亚主教；亦作“大巴西尔”）；查证：生卒：Oxford Classical Dictionary（Rousseau）“c. 330–79 ce (the dates are debated but not disproved)”，Catholic-Hierarchy 与通行传记作 330–379；籍属：生于卡帕多西亚该撒利亚（罗马帝国）；原文 en/neoplatonism 称卡帕多西亚教父 Basil 与 Gregory of Nazianzus 少年时代在雅典学哲学（2026-11-22 查，凭证 dates-batch9-2026-11-22.tsv）
+person	Beauvais, Vincent of	博韦的樊尚	中世纪哲学通行汉译（Vincent de Beauvais）；凭证 2026-11-11
+person	Boethius	波爱修斯	用户 2026-12-29 裁定：主形取「波爱修斯」（全名条 Boethius, Anicius Manlius Severinus 已含「波爱修斯」）；本书目录第27章「波爱修斯、伊西多尔、贝德、格列高利」用例
+person	Boethius, Anicius	波爱修斯	学界通行（《哲学的慰藉》作者；与达西亚的波爱修斯异人）
+person	Cicero, Marcus Tullius	西塞罗	学界千年通行汉译（《论命运》《学园篇》作者）；凭证 2026-11-07；生卒据 SEP 原文 en/cicero 括注：原文题头括注 106–43 BCE（2026-11-22 回读，凭证 en-harvest-2026-11-22.tsv）。籍属查证 2026-11-22：生于阿尔皮努姆
+person	Constantine Africanus	阿非利加的康斯坦丁	医学史通行汉译（萨勒诺译者）；籍属/生卒联网查证：Wikidata Q468641（2026-11-20 查，凭证 verify-2026-11-20-people.tsv）
+person	Daniel Sennert	丹尼尔·森纳特	医史学界通行音译（维滕贝格医学教授）；籍属/生卒联网查证：GND 规范标目 gnd 117478091（2026-11-14 查，凭证 verify-2026-11-14-gnd-f.tsv）；审定库无相关命中（termonline-all 凭证 2026-11-13）
+person	Enoch	以诺	圣经人名通行汉译；凭证 2026-11-09
+person	Epiphanius	埃皮法尼乌斯	学界通行汉译（萨拉米斯主教、《驳异端》作者）；凭证 2026-11-09
+person	Galen	盖伦	知网系查证无收录（GB 标准库凭证在案 2026-10-28）；审定库复核在案（同名噪声/辅助档差异，保留现译 2026-10-29）；籍属/生卒联网查证：Wikidata Q8778（2026-11-20 查，凭证 verify-2026-11-20-people.tsv）
+person	Galileo Galilei	伽利略	学界通行汉译；籍属/生卒联网查证：GND 规范标目 gnd 118537229（2026-11-14 查，凭证 verify-2026-11-14-gnd-i.tsv）
+person	Gassendi	伽桑狄	学界通行汉译（皮埃尔·伽桑狄，古典近代通行）；审定库无相关命中（termonline-all 凭证 2026-11-14）；籍属/生卒联网查证：GND 规范标目 gnd 118537695（2026-11-20 查，凭证 verify-2026-11-20-people.tsv）；别名“Pierre Gassendi”为 058 语料形，与前项同一人（2026-11-24 核对，凭证 people-alias-2026-11-24-b10.tsv）；姓键；法国哲学家皮埃尔·伽桑狄
+person	George of Trebizond	特拉比松的乔治	学界通行汉译（拜占庭流亡人文主义者、修辞学家）；审定库无相关命中（termonline-all 凭证 2026-11-14）；籍属/生卒联网查证：Wikidata Q533514（2026-11-20 查，凭证 verify-2026-11-20-people.tsv）
+person	Gerson, Jean	让·热尔松	中世纪晚期研究通行汉译（巴黎校长）；审定库无相关命中（凭证 2026-11-06）；籍属/生卒联网查证：GND 规范标目 gnd 118557866（2026-11-14 查，凭证 verify-2026-11-14-gnd-i.tsv）
+person	Grosseteste, Robert	罗伯特·格罗斯泰斯特	学界通行汉译（SUMMARY 定名沿用，g/grosseteste.md）；凭证 2026-11-08；籍属/生卒联网查证：GND 规范标目 gnd 11869815X（2026-11-14 查，凭证 verify-2026-11-14-gnd-j.tsv）
+person	Huygens, Christiaan	惠更斯	学界通行汉译；籍属/生卒联网查证：GND 规范标目 gnd 118639749（2026-11-20 查，凭证 verify-2026-11-20-gnd-a.tsv）
+person	John XXII	约翰二十二世	学界通行汉译；审定库无相关命中（termonline-all 浏览器通道，2026-10-31）；籍属/生卒联网查证：Wikidata Q165568（2026-11-20 查，凭证 verify-2026-11-20-people.tsv）
+person	John of Salisbury	索尔兹伯里的约翰	学界通行汉译（12 世纪人文主义者）；凭证 2026-11-07；籍属/生卒联网查证：Wikidata Q264028（2026-11-20 查，凭证 verify-2026-11-20-people.tsv）
+person	Kepler, Johannes / Johannes Kepler	开普勒	学界惯例（通行汉译）；凭证 2026-11-09；2026-11-13 重复行合并（旧键 `Johannes Kepler`）；籍属/生卒联网查证：GND 规范标目 gnd 118561448（2026-11-14 查，凭证 verify-2026-11-14-gnd-n.tsv）
+person	Lavallee, Marie	拉瓦莱	学界惯例音译（本词条引用文献作者）；籍属/生卒联网查证：GND 规范标目 gnd 1174815663（2026-11-20 查，凭证 verify-2026-11-20-gnd-a.tsv）
+person	Leonardo da Vinci	列奥纳多·达·芬奇	学界千年通行汉译；凭证 2026-11-10
+person	Lucian	琉善	学界惯例（古希腊讽刺作家通行译名）；籍属/生卒联网查证：SEP 原文 en/pythagoreanism:3469（2026-11-21 查，凭证 verify-2026-11-20-people.tsv）；生卒查证：Fowler 译本导论：“Lucian lived from about 125 to about 200 A.D.”，叙利亚萨莫萨塔人（2026-11-22 查，凭证 dates-batch6-2026-11-22.tsv）
+person	Maimonides	迈蒙尼德	学界千年通行（《迷途指津》作者）；籍属/生卒联网查证：Wikidata Q127398（2026-11-20 查，凭证 verify-2026-11-20-people.tsv）；别名“Moses Maimonides”为 058 语料形，与前项同一人（2026-11-24 核对，凭证 people-alias-2026-11-24-b10.tsv）；姓键；迈蒙尼德全名摩西·迈蒙尼德
+person	Moses	摩西	圣经人物通行汉译（先知摩西；源文未载籍属生卒）；凭证 2026-11-09
+person	Newton, Isaac	艾萨克·牛顿	学界千年通行译名；籍属/生卒联网查证：GND 规范标目 gnd 118587544（2026-11-20 查，凭证 verify-2026-11-20-gnd-a.tsv）；别名“Sir Isaac Newton”为 058 语料形，与前项同一人（2026-11-24 核对，凭证 people-alias-2026-11-24-b11.tsv）；爵士称号形
+person	Origen	奥利金	学界惯例（教父通译）；籍属/生卒联网查证：Wikidata Q170472（2026-11-21 查，凭证 verify-2026-11-20-people.tsv）
+person	Paracelsus	帕拉塞尔苏斯	医史/化学史通行汉译；籍属/生卒联网查证：GND 规范标目 gnd 11859169X（2026-11-21 查，凭证 verify-2026-11-20-people.tsv）
+person	Paul III	保罗三世	教皇通译惯例（《天体运行论》献辞对象）；凭证 2026-11-13
+person	Peter of Abano	阿巴诺的彼得	学界通行（中世纪哲人以出生地+教名通称；医学家、自然哲学家）；凭证 2026-11-08
+person	Philo Judaeus	亚历山大的斐洛	学界通行（犹太哲学家斐洛）；与登记册 Philo the Logician 麦加拉的菲洛、皮浪追随者菲洛异人；籍属/生卒联网查证：Wikidata Q189597（2026-11-21 查，凭证 verify-2026-11-20-people.tsv）
+person	Plato	柏拉图	知网系查证在案（termonline-standard GB 标准库凭证 2026-10-28）；审定库复核一致（termonline-all 浏览器通道凭证 2026-10-29）；籍属/生卒联网查证：Wikidata Q859（2026-11-20 查，凭证 verify-2026-11-20-people.tsv）
+person	Plutarch	普鲁塔克	千年通行译名（希腊化传记作家）；籍属/生卒联网查证：Wikidata Q41523（2026-11-20 查，凭证 verify-2026-11-20-people.tsv）
+person	Ptolemy	托勒密	学界千年通行译名；籍属/生卒联网查证：Wikidata Q34943（2026-11-20 查，凭证 verify-2026-11-20-people.tsv）
+person	Raymundus Lullus	拉蒙·卢尔	学界通行汉译（中世纪加泰罗尼亚哲人，通行“卢尔”）；审定库无相关命中（termonline-all 凭证 2026-11-14）；籍属/生卒联网查证：GND 规范标目 gnd 118575279（2026-11-20 查，凭证 verify-2026-11-20-gnd-a.tsv）
+person	Regiomontanus	雷吉奥蒙塔努斯	学界通行音译（15 世纪天文学家、数学家，本名 Johannes Müller；源文生卒同）
+person	Roger Bacon	罗吉尔·培根	学界通行汉译（中世纪哲学家）；审定库无相关命中（termonline-all 凭证 2026-11-14）；籍属/生卒联网查证：Wikidata Q171677（2026-11-20 查，凭证 verify-2026-11-20-people.tsv）
+person	Ross, Jacob Joshua	罗斯	学界通例（同姓伦理学家 D. Ross 通译“罗斯”；正文以姓行文）；籍属/生卒联网查证：Wikidata Q109767863（2026-11-21 查，凭证 verify-2026-11-20-people.tsv）
+person	Seel, Gerhard	塞尔	学界通行汉译（收割者论证研究专著作者）；凭证 2026-11-07；籍属/生卒联网查证：Wikidata Q96141076（2026-11-20 查，凭证 verify-2026-11-20-people.tsv）
+person	Seneca	塞涅卡	学界通行汉译（古典通行）；审定库无相关命中（termonline-all 凭证 2026-11-14）；籍属/生卒联网查证：Wikidata Q2054（2026-11-20 查，凭证 verify-2026-11-20-people.tsv）
+person	Solomon	所罗门	学界通行汉译（圣经智慧传统）；凭证 2026-11-07
+person	William of Auvergne	奥弗涅的威廉	中世纪哲学通行汉译（巴黎主教，以能动理智即上帝）；凭证 2026-11-08；籍属/生卒联网查证：Wikidata Q1347826（2026-11-20 查，凭证 verify-2026-11-20-people.tsv）
+person	William of Conches	孔什的威廉	学界通行汉译（12 世纪沙特尔学者，《哲学的慰藉》注疏者，《Glosae super Boetium》作者）；凭证 2026-11-13；籍属/生卒联网查证：Wikidata Q615260（2026-11-21 查，凭证 verify-2026-11-20-people.tsv）
+person	Zoroaster	琐罗亚斯德	学界通行汉译（波斯宗教创始人；培尔虚构化对话者）；籍属/生卒联网查证：Wikidata Q35811（2026-11-24 查，凭证 people-wikidata-2026-11-24-hist.tsv）；琐罗亚斯德生卒纪年学有争议，取 Wikidata 传统纪年
+person	al-Layth	莱斯	音译（三次方程早期研究者，学界无统一汉名）

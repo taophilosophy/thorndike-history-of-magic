@@ -2,7 +2,7 @@
 <tbx xmlns="urn:iso:std:iso:30042:ed-2" style="dct" type="TBX-Core" xml:lang="en">
   <tbxHeader>
     <fileDesc><sourceDesc><p>SEP-CN 术语表（zh/shu-yu-biao.md＋baseline/term-concepts.md）</p></sourceDesc></fileDesc>
-    <encodingDesc><p>entries=10030; keys_unique=10030; owner_missing=0; basis_missing=0; und_lang=106</p></encodingDesc>
+    <encodingDesc><p>entries=10032; keys_unique=10032; owner_missing=0; basis_missing=0; und_lang=106</p></encodingDesc>
     <descrip type="profile">sep-cn/term</descrip>
     <descrip type="profileVersion">1</descrip>
     <descrip type="sortProfile">v1</descrip>
@@ -26069,6 +26069,34 @@
         <descrip type="firstOccurrence">conway</descrip>
         <langSec xml:lang="en"><termSec><term>created substance</term></termSec></langSec>
         <langSec xml:lang="zh-Hans"><termSec><term>被造实体</term></termSec></langSec>
+      </conceptEntry>
+      <conceptEntry id="t-677248e6ce2b52b5">
+        <descrip type="key">conjunction（占星术）</descrip>
+        <descrip type="subjectField">占星术</descrip>
+        <descrip type="source">用户 2026-12-29 裁定 D4 分义（占星术语境；与逻辑义 conjunction=合取分列，ADR-0048）；学界惯例：天文学／占星术 conjunction 通译「合相」；用例：卷三第20章、第21章、卷五第11章、卷三附录31《反合相论者》</descrip>
+        <descrip type="status">current</descrip>
+        <descrip type="date">2026-12-29</descrip>
+        <descrip type="owner">术语员</descrip>
+        <descrip type="view">shu-yu</descrip>
+        <descrip type="section">C</descrip>
+        <descrip type="order">10035</descrip>
+        <descrip type="firstOccurrence">toc-vol3-ch20</descrip>
+        <langSec xml:lang="en"><termSec><term>conjunction</term></termSec></langSec>
+        <langSec xml:lang="zh-Hans"><termSec><term>合相</term></termSec></langSec>
+      </conceptEntry>
+      <conceptEntry id="t-ee11c586469a5392">
+        <descrip type="key">calendar（历法改革）</descrip>
+        <descrip type="subjectField">历法史</descrip>
+        <descrip type="source">用户 2026-12-29 裁定 D4 分义（历法／历法改革语境；与近代早期 almanac 义 calendar=历书分列，ADR-0048）；学界惯例：calendar 于历法史通译「历法」；用例：卷三第18章「教宗与历法」（儒略历改革）</descrip>
+        <descrip type="status">current</descrip>
+        <descrip type="date">2026-12-29</descrip>
+        <descrip type="owner">术语员</descrip>
+        <descrip type="view">shu-yu</descrip>
+        <descrip type="section">C</descrip>
+        <descrip type="order">10036</descrip>
+        <descrip type="firstOccurrence">toc-vol3-ch18</descrip>
+        <langSec xml:lang="en"><termSec><term>calendar</term></termSec></langSec>
+        <langSec xml:lang="zh-Hans"><termSec><term>历法</term></termSec></langSec>
       </conceptEntry>
       <conceptEntry id="t-f10e8e15b0654346">
         <descrip type="key">d'Alembert's principle</descrip>

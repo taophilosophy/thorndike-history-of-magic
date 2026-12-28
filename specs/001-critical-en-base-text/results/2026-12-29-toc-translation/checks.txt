@@ -1,0 +1,13 @@
+# 2026-12-29 TBX 登记后校验
+
+baseline/termbase/terms.tbx	bytes=7775775	sha256=cd71a55259de8a84d0b6d1ba5b1f8e9d6d352ba1d599534da444e8973aea9300
+baseline/termbase/persons.tbx	bytes=5355336	sha256=1c1c97cda7348e57196959ec7bd0a7ec023b8374e1dec6460b56aebaab18cd51
+zh/shu-yu-biao.md	bytes=2090425	sha256=c9a6c42f887e3fc7664d519afa7fa60423c635383f386780019513c99aee29ea
+zh/ren-ming-biao.md	bytes=1389016	sha256=bcd84c7d7d9e3024f4962cbf7c3acd01c89efdd42edf651652cdacad63c95039
+zh/SUMMARY.md	bytes=45954	sha256=0fc0fde78e0292d2da3fbf69ffcfdb911c84ec3b38ea9fb71ee8c4061b96f49d
+
+# counts
+terms=10032
+persons=4934
+(persons 由 4935 开始：新增短名条 +1，随后两条并入主条 -2 → 4934)
+

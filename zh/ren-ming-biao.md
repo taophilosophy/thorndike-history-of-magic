@@ -554,8 +554,7 @@
 | Boehm, Rudolf | — | Rudolf Boehm（现代学者，保留英文） | 德国 | 1927–2019 | jaspers | ADR-0022：无通行汉名者保留英文（脚注文献作者）；凭证 2026-11-09；籍属/生卒联网查证：GND 规范标目 gnd 123059526（2026-11-14 查，凭证 verify-2026-11-14-gnd-c.tsv） | 2026-11-14 |
 | Boehner, Philotheus | — | Philotheus Boehner（现代学者，保留英文） | 美国／神学 | 1901–1955 | william-sherwood | ADR-0022（中世纪逻辑研究）；籍属/生卒联网查证：GND 规范标目 gnd 123448735（2026-11-14 查，凭证 verify-2026-11-14-gnd-c.tsv） | 2026-11-14 |
 | Boethius of Dacia | — | 达西亚的波爱修斯 | 丹麦／法国 | d. 1284 | obligationes | 学界惯例（13 世纪）；凭证 2026-11-07；籍属/生卒联网查证：GND 规范标目 gnd 119228599（2026-11-14 查，凭证 verify-2026-11-14-gnd-c.tsv） | 2026-11-14 |
-| Boethius, Anicius | Anicius Manlius Severinus Boethius | 波爱修 | 罗马 | 约 477–524 | evil-kinds-origins | 学界通行（《哲学的慰藉》作者；与达西亚的波爱修斯异人） | 2026-11-12 |
-| Boethius, Anicius Manlius Severinus | — | 亚尼修·玛理乌斯·塞味利诺·波爱修斯 | 罗马帝国／文学 | 480–524 | 语料回收（全目录） | 学界惯例（SUMMARY 定名沿用；学界通行汉译）；凭证 2026-11-04；籍属/生卒联网查证：GND 规范标目 gnd 11851282X（2026-11-14 查，凭证 verify-2026-11-14-gnd-c.tsv）；审定库无相关命中（termonline-all 凭证 2026-11-14） | 2026-11-14 |
+| Boethius, Anicius | Anicius Manlius Severinus Boethius；Boethius, Anicius Manlius Severinus；Boethius；波爱修 | 波爱修斯 | 罗马 | 约 477–524 | evil-kinds-origins | 用户 2026-12-29 裁定主形「波爱修斯」；全名条 Boethius, Anicius Manlius Severinus 与本条同为安尼修斯·曼利乌斯·塞维利努斯·波爱修斯（《哲学的慰藉》作者），按 rules/03 同指异名并键；全名标准形依「正反误用手册」作阿尼修斯·曼利乌斯·塞维利努斯·波爱修斯；籍属/生卒 GND gnd 11851282X（2026-11-14 凭证 verify-2026-11-14-gnd-c.tsv）；与达西亚的波爱修斯异人 | 2026-12-29 |
 | Boethus of Sidon | — | 西顿的博埃图斯 | 腓尼基西顿（逍遥派）／哲学 | fl. 1 世纪 | porphyry | 学界通行汉译（1 世纪逍遥派哲学家；SEP 源文作 1st century B.C.）；凭证 2026-11-11 | 2026-11-11 |
 | Boffa, Maurice | — | Boffa（无通行汉名，保留英文原名） | 比利时 | 1939–2014 | quine-nf | 无通行汉名，保留英文原名；凭证 2026-11-09 | 2026-11-09 |
 | Boghossian, Paul / Paul Boghossian | Paul Boghossian | 保罗·博格霍西安 | 美国／亚美尼亚裔／哲学 | 1957– | 语料回收（specs/058 全库提取） | 学界通行音译；籍属/生卒联网查证：Wikidata Q2625853（2026-11-22 查，凭证 people-wikidata-2026-11-22-b2.tsv） | 2026-11-22 |

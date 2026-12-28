@@ -2,7 +2,7 @@
 <tbx xmlns="urn:iso:std:iso:30042:ed-2" style="dct" type="TBX-Core" xml:lang="en">
   <tbxHeader>
     <fileDesc><sourceDesc><p>SEP-CN 人名表（zh/ren-ming-biao.md）</p></sourceDesc></fileDesc>
-    <encodingDesc><p>entries=4935; keys_unique=4935; owner_missing=0; basis_missing=0; und_lang=551</p></encodingDesc>
+    <encodingDesc><p>entries=4934; keys_unique=4934; owner_missing=0; basis_missing=0; und_lang=551</p></encodingDesc>
     <descrip type="profile">sep-cn/person</descrip>
     <descrip type="profileVersion">1</descrip>
     <descrip type="sortProfile">v1</descrip>
@@ -9095,38 +9095,22 @@
       </conceptEntry>
       <conceptEntry id="p-08e5c3a4b994b312">
         <descrip type="key">Boethius, Anicius</descrip>
+        <descrip type="formerId">p-5f05dfb4595e2ef3,p-5ae1172a57b5deff</descrip>
         <descrip type="subjectField">人名</descrip>
         <descrip type="definition">人名条目</descrip>
-        <descrip type="source">学界通行（《哲学的慰藉》作者；与达西亚的波爱修斯异人）</descrip>
+        <descrip type="source">用户 2026-12-29 裁定主形「波爱修斯」；全名条 Boethius, Anicius Manlius Severinus 与本条同为安尼修斯·曼利乌斯·塞维利努斯·波爱修斯（《哲学的慰藉》作者），按 rules/03 同指异名并键；全名标准形依「正反误用手册」作阿尼修斯·曼利乌斯·塞维利努斯·波爱修斯；籍属/生卒 GND gnd 11851282X（2026-11-14 凭证 verify-2026-11-14-gnd-c.tsv）；与达西亚的波爱修斯异人</descrip>
         <descrip type="status">current</descrip>
-        <descrip type="date">2026-11-12</descrip>
+        <descrip type="date">2026-12-29</descrip>
         <descrip type="owner">术语员</descrip>
         <descrip type="view">ren-ming</descrip>
         <descrip type="section">B</descrip>
         <descrip type="order">538</descrip>
         <descrip type="firstOccurrence">evil-kinds-origins</descrip>
-        <descrip type="alias">Anicius Manlius Severinus Boethius</descrip>
+        <descrip type="alias">Anicius Manlius Severinus Boethius；Boethius, Anicius Manlius Severinus；Boethius；波爱修</descrip>
         <descrip type="nationality">罗马</descrip>
         <descrip type="life">约 477–524</descrip>
         <langSec xml:lang="en"><termSec><term>Boethius, Anicius</term></termSec></langSec>
-        <langSec xml:lang="zh-Hans"><termSec><term>波爱修</term></termSec></langSec>
-      </conceptEntry>
-      <conceptEntry id="p-5f05dfb4595e2ef3">
-        <descrip type="key">Boethius, Anicius Manlius Severinus</descrip>
-        <descrip type="subjectField">人名</descrip>
-        <descrip type="definition">人名条目</descrip>
-        <descrip type="source">学界惯例（SUMMARY 定名沿用；学界通行汉译）；凭证 2026-11-04；籍属/生卒联网查证：GND 规范标目 gnd 11851282X（2026-11-14 查，凭证 verify-2026-11-14-gnd-c.tsv）；审定库无相关命中（termonline-all 凭证 2026-11-14）</descrip>
-        <descrip type="status">current</descrip>
-        <descrip type="date">2026-11-14</descrip>
-        <descrip type="owner">术语员</descrip>
-        <descrip type="view">ren-ming</descrip>
-        <descrip type="section">B</descrip>
-        <descrip type="order">539</descrip>
-        <descrip type="firstOccurrence">语料回收（全目录）</descrip>
-        <descrip type="nationality">罗马帝国／文学</descrip>
-        <descrip type="life">480–524</descrip>
-        <langSec xml:lang="en"><termSec><term>Boethius, Anicius Manlius Severinus</term></termSec></langSec>
-        <langSec xml:lang="zh-Hans"><termSec><term>亚尼修·玛理乌斯·塞味利诺·波爱修斯</term></termSec></langSec>
+        <langSec xml:lang="zh-Hans"><termSec><term>波爱修斯</term></termSec></langSec>
       </conceptEntry>
       <conceptEntry id="p-4c7e5572ce8cf17a">
         <descrip type="key">Boethus of Sidon</descrip>

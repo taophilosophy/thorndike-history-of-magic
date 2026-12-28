@@ -2102,6 +2102,8 @@
 | censured propositions | censured propositions | 受谴责命题 | condemnation | 篇中“the list of censured propositions”；直译 | 2026-12-10 |
 | cloned embryos | cloned embryos | 克隆胚胎 | cloning | 篇中“the cloned embryo to the uterus”；直译 | 2026-12-10 |
 | created substance | created substance | 被造实体 | conway | 篇中“Created substance, like God, consists of spirit”；直译 | 2026-12-10 |
+| conjunction（占星术） | conjunction | 合相 | toc-vol3-ch20 | 用户 2026-12-29 裁定 D4 分义（占星术语境；与逻辑义 conjunction=合取分列，ADR-0048）；学界惯例：天文学／占星术 conjunction 通译「合相」；用例：卷三第20章、第21章、卷五第11章、卷三附录31《反合相论者》 | 2026-12-29 |
+| calendar（历法改革） | calendar | 历法 | toc-vol3-ch18 | 用户 2026-12-29 裁定 D4 分义（历法／历法改革语境；与近代早期 almanac 义 calendar=历书分列，ADR-0048）；学界惯例：calendar 于历法史通译「历法」；用例：卷三第18章「教宗与历法」（儒略历改革） | 2026-12-29 |
 ## D
 
 | 键 | 原文 | 译法 | 首现（slug 或书目） | 依据 | 裁定日期 |

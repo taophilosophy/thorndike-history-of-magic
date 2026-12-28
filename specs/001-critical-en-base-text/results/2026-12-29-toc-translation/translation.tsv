@@ -1,0 +1,311 @@
+volume	kind	num	en_heading	zh_label	path
+v1	front		PREFACE	序言	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Preface.md
+v1	front		ABBREVIATIONS	缩略语	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Abbreviations.md
+v1	front		DESIGNATION OF MANUSCRIPTS	手稿标识	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Designation_of_Manuscripts.md
+v1	front		LIST OF WORKS FREQUENTLY CITED BY AUTHOR AND DATE OF PUBLICATION OR BRIEF TITLE	作者与出版日期或简称常引书目	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/List_of_Works_Frequently_Cited_by_Author_and_Date_of_Publication_or_Brief_Title.md
+v1	chapter	1	I. INTRODUCTION	第一章 导论	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/01_Introduction.md
+v1	foreword		Foreword	前言	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/00_Foreword.md
+v1	chapter	2	2. Pliny's Natural History	第二章 普林尼的《自然史》	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/02_Plinys_Natural_History.md
+v1	chapter	3	3. Seneca and Ptolemy: Natural Divination and Astrology	第三章 塞涅卡与托勒密：自然占卜与占星术	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/03_Seneca_and_Ptolemy_Natural_Divination_and_Astrology.md
+v1	chapter	4	4. Galen	第四章 盖伦	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/04_Galen.md
+v1	chapter	5	5. Ancient Applied Science and Magic: Vitruvius, Hero, and the Greek Alchemists	第五章 古代应用科学与魔法：维特鲁维乌斯、赫罗与希腊炼金术士	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/05_Ancient_Applied_Science_and_Magic.md
+v1	chapter	6	6. Plutarch's Essays	第六章 普鲁塔克的论集	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/06_Plutarchs_Essays.md
+v1	chapter	7	7. Apuleius of Madaura	第七章 马道拉的阿普列乌斯	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/07_Apuleius_of_Madaura.md
+v1	chapter	8	8. Philostratus's Life of Apollonius of Tyana	第八章 斐洛斯特拉图斯的《提亚那的阿波罗尼俄斯传》	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/08_Philostratus_Life_of_Apollonius_of_Tyana.md
+v1	chapter	9	9. Literary and Philosophical Attacks upon Superstition: Cicero, Favorinus, Sextus Empiricus, Lucian	第九章 对迷信的文学与哲学攻击：西塞罗、法沃里努斯、塞克斯都·恩披里柯、琉善	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/09_Attacks_upon_Superstition.md
+v1	chapter	10	10. Spurious Mystic Writings of Hermes, Orpheus, and Zoroaster	第十章 赫尔墨斯、奥尔菲乌斯与琐罗亚斯德的伪托秘教著作	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/10_Spurious_Mystic_Writings.md
+v1	chapter	11	II. Neo-Platonism and Its Relations to Astrology and Theurgy	第十一章 新柏拉图主义及其与占星术和通神术的关系	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/11_Neo_Platonism.md
+v1	chapter	12	12. Aelian, Solinus, and Horapollo	第十二章 埃利安、索利努斯与霍拉波洛	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/12_Aelian_Solinus_and_Horapollo.md
+v1	foreword		Foreword	前言	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/00_Foreword.md
+v1	chapter	13	13. The Book of Enoch	第十三章 《以诺书》	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/13_The_Book_of_Enoch.md
+v1	chapter	14	14. Philo Judaeus	第十四章 亚历山大的斐洛	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/14_Philo_Judaeus.md
+v1	chapter	15	15. The Gnostics	第十五章 诺斯替派	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/15_The_Gnostics.md
+v1	chapter	16	16. The Christian Apocrypha	第十六章 基督教旁经	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/16_The_Christian_Apocrypha.md
+v1	chapter	17	17. The Recognitions of Clement and Simon Magus	第十七章 克莱门与术士西蒙的《认信录》	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/17_Recognitions_of_Clement_and_Simon_Magus.md
+v1	chapter	18	18. The Confession of Cyprian and Some Similar Stories	第十八章 西普里安的《忏悔录》及若干类似故事	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/18_The_Confession_of_Cyprian.md
+v1	chapter	19	19. Origen and Celsus	第十九章 奥利金与凯尔苏斯	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/19_Origen_and_Celsus.md
+v1	chapter	20	20. Other Christian Discussion of Magic Before Augustine	第二十章 奥古斯丁以前基督教对魔法的其他讨论	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/20_Other_Christian_Discussion_Before_Augustine.md
+v1	chapter	21	21. Christianity and Natural Science: Basil, Epiphanius, and the Physiologus	第二十一章 基督教与自然学问：巴西尔、埃皮法尼乌斯与《自然志》	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/21_Christianity_and_Natural_Science.md
+v1	chapter	22	22. Augustine on Magic and Astrology	第二十二章 奥古斯丁论魔法与占星术	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/22_Augustine_on_Magic_and_Astrology.md
+v1	chapter	23	23. The Fusion of Pagan and Christian Thought in the Fourth and Fifth Centuries	第二十三章 第四、五世纪异教与基督教思想的融汇	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/23_Fusion_of_Pagan_and_Christian_Thought.md
+v1	chapter	24	24. The Story of Nectanebus, or the Alexander Legend in the Early Middle Ages	第二十四章 内克塔内布斯的传说，或中世纪早期的亚历山大传奇	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/24_The_Story_of_Nectanebus_or_the_Alexander_Legend_in_the_Early_Middle_Ages.md
+v1	chapter	25	25. Post-Classical Medicine	第二十五章 古典后期医学	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/25_Post_Classical_Medicine.md
+v1	chapter	26	26. Pseudo-Literature in Natural Science	第二十六章 自然学问中的伪托文献	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/26_Pseudo_Literature_in_Natural_Science.md
+v1	chapter	27	27. Other Early Medieval Learning: Boethius, Isidore, Bede, Gregory	第二十七章 中世纪早期其他学问：波爱修斯、伊西多尔、贝德、格列高利	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/27_Other_Early_Medieval_Learning.md
+v1	chapter	28	28. Arabic Occult Science of the Ninth Century	第二十八章 九世纪阿拉伯秘术	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/28_Arabic_Occult_Science_of_the_Ninth_Century.md
+v1	chapter	29	29. Latin Astrology and Divination, Especially in the Ninth, Tenth, and Eleventh Centuries	第二十九章 拉丁占星术与占卜，尤其是九、十、十一世纪	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/29_Latin_Astrology_and_Divination_Especially_in_the_Ninth_Tenth_and_Eleventh_Centuries.md
+v1	chapter	30	30. Gerbert and the Introduction of Arabic Astrology	第三十章 格伯特与阿拉伯占星术的传入	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/30_Gerbert_and_the_Introduction_of_Arabic_Astrology.md
+v1	chapter	31	31. Anglo-Saxon, Salernitan and Other Latin Medicine in Manuscripts from the Ninth to the Twelfth Century	第三十一章 九至十二世纪手稿中的盎格鲁—萨克逊、萨勒诺与其他拉丁医学	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/31_Anglo_Saxon_Salernitan_and_Other_Latin_Medicine_in_Manuscripts_from_the_Ninth_to_the_Twelfth_Century.md
+v1	chapter	32	32. Constantinus Africanus (c. 1015-1087)	第三十二章 阿非利加的康斯坦丁（约1015—1087）	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/32_Constantinus_Africanus_C_1015_1087.md
+v1	chapter	33	33. Treatises on the Arts Before the Introduction of Arabic Alchemy	第三十三章 阿拉伯炼金术传入以前的技艺论集	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/33_Treatises_on_the_Arts_Before_the_Introduction_of_Arabic_Alchemy.md
+v1	chapter	34	34. Marbod	第三十四章 马尔博德	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/34_Marbod.md
+v1	index		General	总索引	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Indices/General.md
+v1	index		Bibliographical	书目索引	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Indices/Bibliographical.md
+v1	index		Manuscripts	手稿索引	Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Indices/Manuscripts.md
+v2	chapter	35	35. THE EARLY SCHOLASTICS: PETER ABELARD AND HUGH OF ST. VICTOR	第三十五章 早期经院学：彼得·阿伯拉尔与圣维克多的休格	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/35_The_Early_Scholastics.md
+v2	chapter	36	36. ADELARD OF BATH	第三十六章 巴斯的阿德拉德	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/36_Adelard_of_Bath.md
+v2	chapter	37	37. WILLIAM OF CONCHES	第三十七章 孔什的威廉	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/37_William_of_Conches.md
+v2	chapter	38	38. SOME TWELFTH CENTURY TRANSLATORS, CHIEFLY OF ASTROLOGY FROM THE ARABIC	第三十八章 十二世纪若干译者，主要是从阿拉伯文转译占星术者	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/38_Some_Twelfth_Century_Translators_Chiefly_of_Astrology_from_the_Arabic.md
+v2	chapter	39	39. BERNARD SILVESTER; ASTROLOGY AND GEOMANCY	第三十九章 贝尔纳·西尔维斯忒；占星术与地占术	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/39_Bernard_Silvester_Astrology_and_Geomancy.md
+v2	chapter	40	40. SAINT HILDEGARD OF BINGEN	第四十章 宾根的圣希尔德加德	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/40_Saint_Hildegard_of_Bingen.md
+v2	chapter	41	41. JOHN OF SALISBURY	第四十一章 索尔兹伯里的约翰	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/41_John_of_Salisbury.md
+v2	chapter	42	42. DANIEL OF MORLEY AND ROGER OF HEREFORD	第四十二章 莫利的丹尼尔与赫里福德的罗吉尔	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/42_Daniel_of_Morley_and_Roger_of_Hereford.md
+v2	chapter	43	43. ALEXANDER NECKAM ON THE NATURES OF THINGS	第四十三章 亚历山大·内坎论事物本性	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/43_Alexander_Neckam_on_the_Natures_of_Things.md
+v2	chapter	44	44. MOSES MAIMONIDES	第四十四章 摩西·迈蒙尼德	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/44_Moses_Maimonides.md
+v2	chapter	45	45. HERMETIC BOOKS IN THE MIDDLE AGES	第四十五章 中世纪的赫尔墨斯著作	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/45_Hermetic_Books_in_the_Middle_Ages.md
+v2	chapter	46	46. KIRANIDES	第四十六章 基拉尼德斯	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/46_Kiranides.md
+v2	chapter	47	47. PRESTER JOHN AND THE MARVELS OF INDIA	第四十七章 祭司王约翰与印度的奇迹	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/47_Prester_John_and_the_Marvels_of_India.md
+v2	chapter	48	48. THE PSEUDO-ARISTOTLE	第四十八章 伪托亚里士多德	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/48_The_Pseudo_Aristotle.md
+v2	chapter	49	49. SOLOMON AND THE ARS NOTORIA	第四十九章 所罗门与《秘艺》	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/49_Solomon_and_the_Ars_Notoria.md
+v2	chapter	50	50. ANCIENT AND MEDIEVAL DREAM-BOOKS	第五十章 古代与中世纪的梦书	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/50_Ancient_and_Medieval_Dream_Books.md
+v2	foreword		Foreword	前言	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/00_Foreword.md
+v2	chapter	51	51. MICHAEL SCOT	第五十一章 迈克尔·斯科特	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/51_Michael_Scot.md
+v2	chapter	52	52. WILLIAM OF AUVERGNE	第五十二章 奥弗涅的威廉	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/52_William_of_Auvergne.md
+v2	chapter	53	53. THOMAS OF CANTIMPRÉ	第五十三章 坎提姆普雷的托马斯	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/53_Thomas_of_Cantimpre.md
+v2	chapter	54	54. BARTHOLOMEW OF ENGLAND	第五十四章 英格兰的巴尔多罗买	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/54_Bartholomew_of_England.md
+v2	chapter	55	55. ROBERT GROSSETESTE	第五十五章 罗伯特·格罗斯泰斯特	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/55_Robert_Grosseteste.md
+v2	chapter	56	56. VINCENT OF BEAUVAIS	第五十六章 博韦的樊尚	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/56_Vincent_of_Beauvais.md
+v2	chapter	57	57. EARLY THIRTEENTH CENTURY MEDICINE: GILBERT OF ENGLAND AND WILLIAM OF ENGLAND	第五十七章 十三世纪早期医学：英格兰的吉尔伯特与英格兰的威廉	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/57_Early_Thirteenth_Century_Medicine.md
+v2	chapter	58	58. PETRUS HISPANUS	第五十八章 佩德鲁斯·希斯帕努斯	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/58_Petrus_Hispanus.md
+v2	chapter	59	59. ALBERTUS MAGNUS	第五十九章 阿尔贝尔图斯·马格努斯	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/59_Albertus_Magnus.md
+v2	chapter	60	60. THOMAS AQUINAS	第六十章 托马斯·阿奎那	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/60_Thomas_Aquinas.md
+v2	chapter	61	61. ROGER BACON	第六十一章 罗吉尔·培根	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/61_Roger_Bacon.md
+v2	chapter	62	62. THE SPECULUM ASTRONOMIAE	第六十二章 《占星术之镜》	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/62_The_Speculum_Astronomiae.md
+v2	chapter	63	63. THREE TREATISES ASCRIBED TO ALBERT	第六十三章 归于阿尔伯特的三种论集	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/63_Three_Treatises_Ascribed_to_Albert.md
+v2	chapter	64	64. EXPERIMENTS AND SECRETS: MEDICAL AND BIOLOGICAL	第六十四章 实验与秘术：医学与生物学	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/64_Experiments_and_Secrets.md
+v2	chapter	65	65. EXPERIMENTS AND SECRETS: CHEMICAL AND MAGICAL	第六十五章 实验与秘术：化学与魔法	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/65_Experiments_and_Secrets.md
+v2	chapter	66	66. PICATRIX	第六十六章 皮卡特里克斯	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/66_Picatrix.md
+v2	chapter	67	67. GUIDO BONATTI AND BARTHOLOMEW OF PARMA	第六十七章 吉多·博纳提与帕尔马的巴尔多罗买	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/67_Guido_Bonatti_and_Bartholomew_of_Parma.md
+v2	chapter	68	68. ARNALD OF VILLANOVA	第六十八章 维拉诺瓦的阿尔纳尔德	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/68_Arnald_of_Villanova.md
+v2	chapter	69	69. RAYMOND LULL	第六十九章 拉蒙·卢尔	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/69_Raymond_Lull.md
+v2	chapter	70	70. PETER OF ABANO	第七十章 阿巴诺的彼得	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/70_Peter_of_Abano.md
+v2	chapter	71	71. CECCO D'ASCOLI	第七十一章 阿斯科利的切科	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/71_Cecco_D_Ascoli.md
+v2	chapter	72	72. CONCLUSION	第七十二章 结论	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/72_Conclusion.md
+v2	index		General	总索引	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Indices/General.md
+v2	index		Bibliographical	书目索引	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Indices/Bibliographical.md
+v2	index		Manuscripts	手稿索引	Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Indices/Manuscripts.md
+v3	chapter	1	I. The Outlook at the Opening of the Fourteenth Century	第一章 十四世纪初的展望	Volume_III_Fourteenth_and_Fifteenth_Centuries/01_The_Outlook_at_the_Opening_of_the_Fourteenth_Century.md
+v3	chapter	2	II. John XXII and the Occult Arts	第二章 约翰二十二世与秘术	Volume_III_Fourteenth_and_Fifteenth_Centuries/02_John_XXII_and_the_Occult_Arts.md
+v3	chapter	3	III. Alchemy of the Later Middle Ages	第三章 中世纪后期的炼金术	Volume_III_Fourteenth_and_Fifteenth_Centuries/03_Alchemy_of_the_Later_Middle_Ages.md
+v3	chapter	4	IV. Alchemical Works Ascribed to Arnald of Villanova	第四章 归于维拉诺瓦的阿尔纳尔德的炼金术著作	Volume_III_Fourteenth_and_Fifteenth_Centuries/04_Alchemical_Works_Ascribed_to_Arnald_of_Villanova.md
+v3	chapter	5	V. John Dastin, Alchemist	第五章 炼金术士约翰·达斯丁	Volume_III_Fourteenth_and_Fifteenth_Centuries/05_John_Dastin_Alchemist.md
+v3	chapter	6	VI. Perscrutator: A Self-Confident Scientist	第六章 佩尔斯克鲁塔托尔：自恃的科学家	Volume_III_Fourteenth_and_Fifteenth_Centuries/06_Perscrutator.md
+v3	chapter	7	VII. Exafrenon and Icocedron	第七章 埃克萨弗雷农与伊科切德隆	Volume_III_Fourteenth_and_Fifteenth_Centuries/07_Exafrenon_and_Icocedron.md
+v3	chapter	8	VIII. Weather Records: William Merlee and Evno of Würzburg	第八章 气候记录：威廉·墨利与维尔茨堡的埃夫诺	Volume_III_Fourteenth_and_Fifteenth_Centuries/08_Weather_Records.md
+v3	chapter	9	IX. *The Precious New Pearl* of Petrus Bonus Lombardus of Ferrara	第九章 费拉拉的彼得鲁斯·博努斯·隆巴杜斯的《珍贵的新珠》	Volume_III_Fourteenth_and_Fifteenth_Centuries/09_The_Precious_New_Pearl_of_Petrus_Bonus_Lombardus_of_Ferrara.md
+v3	chapter	10	X. The *Speculum alchimiae* of Nicolaus de Comitibus	第十章 尼科劳斯·德·科米提布斯的《炼金术之镜》	Volume_III_Fourteenth_and_Fifteenth_Centuries/10_The_Speculum_Alchimiae_of_Nicolaus_De_Comitibus.md
+v3	chapter	11	XI. Ortolanus and His Influence	第十一章 奥托拉努斯及其影响	Volume_III_Fourteenth_and_Fifteenth_Centuries/11_Ortolanus_and_His_Influence.md
+v3	chapter	12	XII. Andalò di Negro and Profatius Judaeus	第十二章 安达洛·迪·内格罗与普罗法提乌斯·犹代乌斯	Volume_III_Fourteenth_and_Fifteenth_Centuries/12_Andalo_Di_Negro_and_Profatius_Judaeus.md
+v3	chapter	13	XIII. Paolo d’Abbaco Dagomari: Arithmetic and Natural Secrets	第十三章 保罗·达巴科·达戈马利：算术与自然秘术	Volume_III_Fourteenth_and_Fifteenth_Centuries/13_Paolo_Dabbaco_Dagomari.md
+v3	chapter	14	XIV. Petrarch and Some Friars	第十四章 彼特拉克与若干修士	Volume_III_Fourteenth_and_Fifteenth_Centuries/14_Petrarch_and_Some_Friars.md
+v3	chapter	15	XV. Augustine of Trent: or, A Pest Tractate Before the Black Death	第十五章 特伦特的奥古斯丁：或黑死病以前的一部瘟疫论	Volume_III_Fourteenth_and_Fifteenth_Centuries/15_Augustine_of_Trent.md
+v3	chapter	16	XVI. Gentile da Foligno and Fourteenth Century Medicine	第十六章 根蒂莱·达·福利尼奥与十四世纪医学	Volume_III_Fourteenth_and_Fifteenth_Centuries/16_Gentile_Da_Foligno_and_Fourteenth_Century_Medicine.md
+v3	chapter	17	XVII. John of Saxony and John de Lineriis	第十七章 萨克逊的约翰与莱内里伊斯的约翰	Volume_III_Fourteenth_and_Fifteenth_Centuries/17_John_of_Saxony_and_John_De_Lineriis.md
+v3	chapter	18	XVIII. Firminus de Bellavalle: The Pope and the Calendar	第十八章 贝尔拉瓦莱的菲尔米努斯：教宗与历法	Volume_III_Fourteenth_and_Fifteenth_Centuries/18_Firminus_De_Bellavalle.md
+v3	chapter	19	XIX. Geoffrey of Meaux: Astrology and Medicine	第十九章 墨奥的杰弗里：占星术与医学	Volume_III_Fourteenth_and_Fifteenth_Centuries/19_Geoffrey_of_Meaux.md
+v3	chapter	20	XX. John de Murs and the Conjunction of 1345	第二十章 约翰·德·穆尔斯与1345年的合相	Volume_III_Fourteenth_and_Fifteenth_Centuries/20_John_De_Murs_and_the_Conjunction_of_1345.md
+v3	chapter	21	XXI. John of Eschenden: Specialist in Conjunctions	第二十一章 埃申登的约翰：合相专家	Volume_III_Fourteenth_and_Fifteenth_Centuries/21_John_of_Eschenden.md
+v3	chapter	22	XXII. John of Rupescissa: Chemist and Prophet	第二十二章 鲁佩西萨的约翰：化学家与先知	Volume_III_Fourteenth_and_Fifteenth_Centuries/22_John_of_Rupescissa.md
+v3	chapter	23	XXIII. Calculator and the Rise of Mathematical Physics	第二十三章 计算者与数学物理学的兴起	Volume_III_Fourteenth_and_Fifteenth_Centuries/23_Calculator_and_the_Rise_of_Mathematical_Physics.md
+v3	chapter	24	XXIV. John de Dondis and Scientific Measurement	第二十四章 约翰·德·东迪斯与科学测量	Volume_III_Fourteenth_and_Fifteenth_Centuries/24_John_De_Dondis_and_Scientific_Measurement.md
+v3	chapter	25	XXV. Oresme on Astrology	第二十五章 奥雷斯姆论占星术	Volume_III_Fourteenth_and_Fifteenth_Centuries/25_Oresme_on_Astrology.md
+v3	chapter	26	XXVI. Oresme on Magic and Fascination	第二十六章 奥雷斯姆论魔法与蛊惑	Volume_III_Fourteenth_and_Fifteenth_Centuries/26_Oresme_on_Magic_and_Fascination.md
+v3	chapter	27	XXVII. ORESME ON MARVELS OF NATURE	第二十七章 奥雷斯姆论自然奇迹	Volume_III_Fourteenth_and_Fifteenth_Centuries/27_Oresme_on_Marvels_of_Nature.md
+v3	chapter	28	XXVIII. HENRY OF HESSE	第二十八章 赫斯的亨利	Volume_III_Fourteenth_and_Fifteenth_Centuries/28_Henry_of_Hesse.md
+v3	chapter	29	XXIX. OTHER OPPONENTS OF THE OCCULT	第二十九章 秘术的其他反对者	Volume_III_Fourteenth_and_Fifteenth_Centuries/29_Other_Opponents_of_the_Occult.md
+v3	chapter	30	XXX. GUY DE CHAULIAC AND HIS CONTEMPORARIES	第三十章 居伊·德·绍利亚克及其同时代人	Volume_III_Fourteenth_and_Fifteenth_Centuries/30_Guy_De_Chauliac_and_His_Contemporaries.md
+v3	chapter	31	XXXI. WORKS ON POISONS	第三十一章 论毒药著作	Volume_III_Fourteenth_and_Fifteenth_Centuries/31_Works_on_Poisons.md
+v3	chapter	32	XXXII. ENCYCLOPEDIAS OF THE FOURTEENTH CENTURY	第三十二章 十四世纪的类书	Volume_III_Fourteenth_and_Fifteenth_Centuries/32_Encyclopedias_of_the_Fourteenth_Century.md
+v3	chapter	33	XXXIII. AN ANONYMOUS TREATISE IN SIX BOOKS ON METAPHYSICS AND NATURAL PHILOSOPHY	第三十三章 一部佚名的六卷形而上学与自然哲学论	Volume_III_Fourteenth_and_Fifteenth_Centuries/33_An_Anonymous_Treatise_in_Six_Books_on_Metaphysics_and_Natural_Philosophy.md
+v3	chapter	34	XXXIV. ASTROLOGY OF THE LATER FOURTEENTH CENTURY	第三十四章 十四世纪后期的占星术	Volume_III_Fourteenth_and_Fifteenth_Centuries/34_Astrology_of_the_Later_Fourteenth_Century.md
+v3	chapter	35	XXXV. ANTONIUS DE MONTE ULMI: ASTROLOGICAL NECROMANCER AND MAGICIAN	第三十五章 蒙特乌尔米的安东尼乌斯：占星死灵术士与魔法师	Volume_III_Fourteenth_and_Fifteenth_Centuries/35_Antonius_De_Monte_Ulmi.md
+v3	chapter	36	XXXVI. THE ALCHEMICAL CORRESPONDENCE OF THOMAS OF BOLOGNA AND BERNARD OF TREVES	第三十六章 博洛尼亚的托马斯与特雷维斯的伯纳德的炼金术通信	Volume_III_Fourteenth_and_Fifteenth_Centuries/36_The_Alchemical_Correspondence_of_Thomas_of_Bologna_and_Bernard_of_Treves.md
+v3	chapter	37	XXXVII. OTHER ALCHEMY OF THE LATER FOURTEENTH CENTURY	第三十七章 十四世纪后期的其他炼金术	Volume_III_Fourteenth_and_Fifteenth_Centuries/37_Other_Alchemy_of_the_Later_Fourteenth_Century.md
+v3	appendix	01	1. Magister Romanus	01. 罗马努斯法师	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/01_Magister_Romanus.md
+v3	appendix	02	2. Manuscripts of Thadeus of Parma, *Expositio theorice planetarum*	02. 帕尔马的塔德乌斯《行星理论疏解》手稿	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/02_Manuscripts_of_Thadeus_of_Parma_Expositio_Theorice_Planetarum.md
+v3	appendix	03	3. Analysis of Alchemical MSS BN 6514 and 7156	03. 国立图书馆藏炼金术手稿 6514 与 7156 的析解	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/03_Analysis_of_Alchemical_Mss_Bn_6514_and_7156.md
+v3	appendix	04	4. Manuscripts of Alchemical Treatises Ascribed to Arnald of Villanova	04. 归于维拉诺瓦的阿尔纳尔德的炼金术论集手稿	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/04_Manuscripts_of_Alchemical_Treatises_Ascribed_to_Arnald_of_Villanova.md
+v3	appendix	05	5. Manuscripts of the *Rosarius* Which Opens “Desiderabile desiderium . . .”	05. 《蔷薇经》手稿（以“可欲之可欲……”开卷）	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/05_Manuscripts_of_the_Rosarius_Which_Opens_Desiderabile_Desiderium.md
+v3	appendix	06	6. Manuscripts of Perscrutator, *De impressionibus aeris*	06. 佩尔斯克鲁塔托尔《论气之印感》手稿	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/06_Manuscripts_of_Perscrutator_De_Impressionibus_Aeris.md
+v3	appendix	07	7. Perscrutator on Tides, Latin Text	07. 佩尔斯克鲁塔托尔论潮汐（拉丁文）	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/07_Perscrutator_on_Tides_Latin_Text.md
+v3	appendix	08	8. Manuscripts of *Icocedron*	08. 《伊科切德隆》手稿	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/08_Manuscripts_of_Icocedron.md
+v3	appendix	09	9. *Icocedron*, Chapter 16, Latin Text	09. 《伊科切德隆》第十六章（拉丁文）	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/09_Icocedron_Chapter_16_Latin_Text.md
+v3	appendix	10	10. Manuscripts of *De essentiis essentiarum*	10. 《论诸本质之本质》手稿	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/10_Manuscripts_of_De_Essentiis_Essentiarum.md
+v3	appendix	11	11. Manuscripts of the Commentary of Ortolanus on the *Emerald Tablet* of Hermes	11. 奥托拉努斯对赫尔墨斯《翡翠板》的评注手稿	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/11_Manuscripts_of_the_Commentary_of_Ortolanus_on_the_Emerald_Tablet_of_Hermes.md
+v3	appendix	12	12. Headings of the Work Which Opens, “Studio namque florenti . . .”	12. 以“勤勉则繁荣……”开卷的著作标目	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/12_Headings_of_the_Work_Which_Opens_Studio_Namque_Florenti.md
+v3	appendix	13	13. Titulus and Incipit of John Dombelay's *Practica* of Ortolanus	13. 约翰·东贝莱《奥托拉努斯实践》的标题与开卷语	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/13_Titulus_and_Incipit_of_John_Dombelay_S_Practica_of_Ortolanus.md
+v3	appendix	14	14. Andalò di Negro, *Liber iudiciorum infirmitatum*: Headings	14. 安达洛·迪·内格罗《虚弱者判决书》：标目	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/14_Andalo_Di_Negro_Liber_Iudiciorum_Infirmitatum.md
+v3	appendix	15	15. Canons to the Almanach of Profatius Judaeus	15. 普罗法提乌斯·犹代乌斯历书的准则	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/15_Canons_to_the_Almanach_of_Profatius_Judaeus.md
+v3	appendix	16	16. Niccolò di Paganica, *Compendium medicinalis astrologiae*: Contents	16. 尼科洛·迪·帕加尼卡《医占星术简编》：目次	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/16_Niccolo_Di_Paganica_Compendium_Medicinalis_Astrologiae.md
+v3	appendix	17	17. Extracts from Augustine of Trent on the Year 1340, Latin Text	17. 特伦特的奥古斯丁论1340年摘录（拉丁文）	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/17_Extracts_from_Augustine_of_Trent_on_the_Year_1340_Latin_Text.md
+v3	appendix	18	18. *De presagiis tempestatum*, Latin Text	18. 《论天时预兆》（拉丁文）	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/18_De_Presagiis_Tempestatum_Latin_Text.md
+v3	appendix	19	19. Manuscripts of the Astrological Writings of Geoffrey of Meaux	19. 墨奥的杰弗里占星术著作手稿	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/19_Manuscripts_of_the_Astrological_Writings_of_Geoffrey_of_Meaux.md
+v3	appendix	20	20. Manuscripts of the Astrological Writings of John of Eschenden	20. 埃申登的约翰占星术著作手稿	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/20_Manuscripts_of_the_Astrological_Writings_of_John_of_Eschenden.md
+v3	appendix	21	21. The Thirty Intelligences of John of Rupescissa, Latin Text	21. 鲁佩西萨的约翰的三十智灵（拉丁文）	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/21_The_Thirty_Intelligences_of_John_of_Rupescissa_Latin_Text.md
+v3	appendix	22	22. Manuscripts of John of Rupescissa, *De consideratione quintae essentiae*	22. 鲁佩西萨的约翰《论第五本质之思量》手稿	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/22_Manuscripts_of_John_of_Rupescissa_De_Consideratione_Quintae_Essentiae.md
+v3	appendix	23	23. Extracts from *De consideratione quintae essentiae*, Latin Text	23. 《论第五本质之思量》摘录（拉丁文）	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/23_Extracts_from_De_Consideratione_Quintae_Essentiae_Latin_Text.md
+v3	appendix	24	24. Different Versions of the *Liber lucis* of John of Rupescissa	24. 鲁佩西萨的约翰《光之书》的不同版本	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/24_Different_Versions_of_the_Liber_Lucis_of_John_of_Rupescissa.md
+v3	appendix	25	25. Manuscripts of the *Planetarium* of John de Dondis	25. 约翰·德·东迪斯《行星仪》手稿	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/25_Manuscripts_of_the_Planetarium_of_John_De_Dondis.md
+v3	appendix	26	26. Extracts from Oresme's *Quotlibeta*, Latin Text	26. 奥雷斯姆《杂辩集》摘录（拉丁文）	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/26_Extracts_from_Oresme_S_Quotlibeta_Latin_Text.md
+v3	appendix	27	27. Manuscripts of Treatises by Henry of Hesse	27. 赫斯的亨利论集手稿	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/27_Manuscripts_of_Treatises_by_Henry_of_Hesse.md
+v3	appendix	28	28. Henry of Hesse, *De habitudine causarum*: Headings	28. 赫斯的亨利《论诸因之势态》：标目	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/28_Henry_of_Hesse_De_Habitudine_Causarum.md
+v3	appendix	29	29. Henry of Hesse, *De reductione effectuum*: Headings	29. 赫斯的亨利《论效果之归约》：标目	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/29_Henry_of_Hesse_De_Reductione_Effectuum.md
+v3	appendix	30	30. Henry of Hesse, *Quaestio de cometa*: Headings	30. 赫斯的亨利《彗星论辩》：标目	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/30_Henry_of_Hesse_Quaestio_De_Cometa.md
+v3	appendix	31	31. Henry of Hesse, *Contra coniunctionistas*: Headings	31. 赫斯的亨利《反合相论者》：标目	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/31_Henry_of_Hesse_Contra_Coniunctionistas.md
+v3	appendix	32	32. Experiment of Raising a Flat Plate from the Surface of Water: Latin Text	32. 自水面提起平板的实验（拉丁文）	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/32_Experiment_of_Raising_a_Flat_Plate_from_the_Surface_of_Water.md
+v3	appendix	33	33. Manuscripts of Dominicus Bandinus, *Fons memorabilium universi*	33. 多米尼库斯·班迪努斯《万有可忆之源》手稿	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/33_Manuscripts_of_Dominicus_Bandinus_Fons_Memorabilium_Universi.md
+v3	appendix	34	34. An Anonymous Treatise on Metaphysics and Natural Philosophy: Headings	34. 一部佚名的形而上学与自然哲学论：标目	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/34_An_Anonymous_Treatise_on_Metaphysics_and_Natural_Philosophy.md
+v3	appendix	35	35. The Article of Paris Concerning the Soul of Christ and the Soul of Judas	35. 巴黎关于基督之魂与犹大之魂的条文	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/35_The_Article_of_Paris_Concerning_the_Soul_of_Christ_and_the_Soul_of_Judas.md
+v3	appendix	36	36. Matthaeus de Guarimbertis, *De radiis et aspectibus planetarum*	36. 马泰乌斯·德·瓜林贝尔提斯《论行星之光线与相位》	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/36_Matthaeus_De_Guarimbertis_De_Radiis_Et_Aspectibus_Planetarum.md
+v3	appendix	37	37. Manuscripts of John Bombelen or Bumbeles, *Stella alchimiae*	37. 约翰·邦贝伦（或本贝勒斯）《炼金术之星》手稿	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/37_Manuscripts_of_John_Bombelen_or_Bumbeles_Stella_Alchimiae.md
+v3	appendix	38	38. Manuscripts of Petrus de Zelence, *De occultis naturae*	38. 彼得鲁斯·德·泽伦切《论自然之秘》手稿	Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/38_Manuscripts_of_Petrus_De_Zelence_De_Occultis_Naturae.md
+v4	chapter	38	XXXVIII. THE LULLIAN ALCHEMICAL COLLECTION	第三十八章 卢尔炼金术文集	Volume_IV_Fourteenth_and_Fifteenth_Centuries/38_The_Lullian_Alchemical_Collection.md
+v4	chapter	39	XXXIX. BLASIUS OF PARMA	第三十九章 帕尔马的布拉修斯	Volume_IV_Fourteenth_and_Fifteenth_Centuries/39_Blasius_of_Parma.md
+v4	chapter	40	XL. JACOBUS ANGELUS ON THE COMET OF 1402	第四十章 雅科布斯·安杰鲁斯论1402年的彗星	Volume_IV_Fourteenth_and_Fifteenth_Centuries/40_Jacobus_Angelus_on_the_Comet_of_1402.md
+v4	chapter	41	XLI. ASTROLOGICAL PREDICTION: 1405-1435	第四十一章 占星预言：1405—1435	Volume_IV_Fourteenth_and_Fifteenth_Centuries/41_Astrological_Prediction.md
+v4	chapter	42	XLII. PIERRE D'AILLY: CARDINAL AND DEFENDER OF ASTROLOGY	第四十二章 皮埃尔·达伊：枢机与占星术的辩护者	Volume_IV_Fourteenth_and_Fifteenth_Centuries/42_Pierre_D_Ailly.md
+v4	chapter	43	XLIII. JEAN GERSON: A PRE-REFORMATION PURITAN	第四十三章 让·热尔松：改教前的清教者	Volume_IV_Fourteenth_and_Fifteenth_Centuries/43_Jean_Gerson.md
+v4	chapter	44	XLIV. ASTROLOGICAL SURGERY AND MEDICINE	第四十四章 占星外科与医学	Volume_IV_Fourteenth_and_Fifteenth_Centuries/44_Astrological_Surgery_and_Medicine.md
+v4	chapter	45	XLV. GIOVANNI DA FONTANA: THE APPLICATION OF MECHANICAL INGENUITY TO SCIENCE	第四十五章 乔瓦尼·达·丰塔纳：机械巧智在科学中的应用	Volume_IV_Fourteenth_and_Fifteenth_Centuries/45_Giovanni_Da_Fontana.md
+v4	chapter	46	XLVI. MICHAEL SAVONAROLA	第四十六章 迈克尔·萨伏那洛拉	Volume_IV_Fourteenth_and_Fifteenth_Centuries/46_Michael_Savonarola.md
+v4	chapter	47	XLVII. ANTONIO GUAINERI	第四十七章 安东尼奥·瓜伊内里	Volume_IV_Fourteenth_and_Fifteenth_Centuries/47_Antonio_Guaineri.md
+v4	chapter	48	XLVIII. JOHN DE FUNDIS AND GIORGIO ANSELMI	第四十八章 约翰·德·丰迪斯与乔治奥·安塞尔米	Volume_IV_Fourteenth_and_Fifteenth_Centuries/48_John_De_Fundis_and_Giorgio_Anselmi.md
+v4	chapter	49	XLIX. NICHOLAS OF HUNGARY AND NICCOLÒ DE COMITIBUS	第四十九章 匈牙利的尼古拉斯与尼科洛·德·科米提布斯	Volume_IV_Fourteenth_and_Fifteenth_Centuries/49_Nicholas_of_Hungary_and_Niccolo_De_Comitibus.md
+v4	chapter	50	L. THEOLOGY AND ASTROLOGY	第五十章 神学与占星术	Volume_IV_Fourteenth_and_Fifteenth_Centuries/50_Theology_and_Astrology.md
+v4	chapter	51	LI. CENSORS OF SUPERSTITION	第五十一章 迷信的审查者	Volume_IV_Fourteenth_and_Fifteenth_Centuries/51_Censors_of_Superstition.md
+v4	chapter	52	LII. TWO LIBERAL INQUISITORS	第五十二章 两位自由派究问官	Volume_IV_Fourteenth_and_Fifteenth_Centuries/52_Two_Liberal_Inquisitors.md
+v4	chapter	53	LIII. ALCHEMY THROUGH THE FIFTEENTH CENTURY	第五十三章 直至十五世纪的炼金术	Volume_IV_Fourteenth_and_Fifteenth_Centuries/53_Alchemy_Through_the_Fifteenth_Century.md
+v4	chapter	54	LIV. CONRAD HEINGARTER OF ZURICH AS AN ASTROLOGER	第五十四章 苏黎希的康拉德·海因加特作为占星术士	Volume_IV_Fourteenth_and_Fifteenth_Centuries/54_Conrad_Heingarter_of_Zurich_as_an_Astrologer.md
+v4	chapter	55	LV. CONRAD HEINGARTER AS A PHYSICIAN	第五十五章 康拉德·海因加特作为医者	Volume_IV_Fourteenth_and_Fifteenth_Centuries/55_Conrad_Heingarter_as_a_Physician.md
+v4	chapter	56	LVI. HUMANISM IN RELATION TO NATURAL AND OCCULT SCIENCE	第五十六章 人文主义与自然及秘术的关系	Volume_IV_Fourteenth_and_Fifteenth_Centuries/56_Humanism_in_Relation_to_Natural_and_Occult_Science.md
+v4	chapter	57	LVII. COMETS AND COURTS	第五十七章 彗星与宫廷	Volume_IV_Fourteenth_and_Fifteenth_Centuries/57_Comets_and_Courts.md
+v4	chapter	58	LVIII. ASTROLOGICAL PREDICTIONS: 1464-1500	第五十八章 占星预言：1464—1500	Volume_IV_Fourteenth_and_Fifteenth_Centuries/58_Astrological_Predictions.md
+v4	chapter	59	LIX. MAGIC IN DISPUTE, I: PICO DELLA MIRANDOLA, BERNARD BASIN, PEDRO GARCIA	第五十九章 争辩中的魔法（一）：皮科·德拉·米兰多拉、贝尔纳·巴辛、佩德罗·加尔西亚	Volume_IV_Fourteenth_and_Fifteenth_Centuries/59_Magic_in_Dispute_I.md
+v4	chapter	60	LX. MAGIC IN DISPUTE, II: JACQUES LEFÈVRE D'ÉTAPLES, REUCHLIN, TRITHEMIUS	第六十章 争辩中的魔法（二）：雅克·勒费弗尔·德塔普勒、罗伊希林、特里特米乌斯	Volume_IV_Fourteenth_and_Fifteenth_Centuries/60_Magic_in_Dispute_II.md
+v4	chapter	61	LXI. ASTROLOGY AT BAY, I: PICO DELLA MIRANDOLA	第六十一章 巴伊的占星术（一）：皮科·德拉·米兰多拉	Volume_IV_Fourteenth_and_Fifteenth_Centuries/61_Astrology_at_Bay_I.md
+v4	chapter	62	LXII. ASTROLOGY AT BAY, II: SIMON DE PHARES	第六十二章 巴伊的占星术（二）：法雷斯的西蒙	Volume_IV_Fourteenth_and_Fifteenth_Centuries/62_Astrology_at_Bay_II.md
+v4	chapter	63	LXIII. FICINO THE PHILOSOPHASTER	第六十三章 菲奇诺，哲学小师	Volume_IV_Fourteenth_and_Fifteenth_Centuries/63_Ficino_the_Philosophaster.md
+v4	chapter	64	LXIV. JEROME TORRELLA ON ASTROLOGICAL IMAGES	第六十四章 杰罗姆·托雷拉论占星图像	Volume_IV_Fourteenth_and_Fifteenth_Centuries/64_Jerome_Torrella_on_Astrological_Images.md
+v4	chapter	65	LXV. A PHYSICIAN OF FLORENCE: ANTONIO BENIVIENI	第六十五章 佛罗伦斯的医者：安东尼奥·贝尼维耶尼	Volume_IV_Fourteenth_and_Fifteenth_Centuries/65_A_Physician_of_Florence.md
+v4	chapter	66	LXVI. THE ATTACK ON PLINY	第六十六章 对普林尼的攻击	Volume_IV_Fourteenth_and_Fifteenth_Centuries/66_The_Attack_on_Pliny.md
+v4	chapter	67	LXVII. CONCLUSION	第六十七章 结论	Volume_IV_Fourteenth_and_Fifteenth_Centuries/67_Conclusion.md
+v4	appendix	39	39. Manuscripts in Continental Libraries of Works in the Lullian Alchemical Collection	39. 大陆诸图书馆所藏卢尔炼金术文集著作手稿	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/39_Manuscripts_in_Continental_Libraries_of_Works_in_the_Lullian_Alchemical_Collection.md
+v4	appendix	40	40. Manuscripts of Works by Blasius of Parma	40. 帕尔马的布拉修斯著作手稿	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/40_Manuscripts_of_Works_by_Blasius_of_Parma.md
+v4	appendix	41	41. Jacobus Angelus on the Events of 1382-1388: Latin Text	41. 雅科布斯·安杰鲁斯论1382—1388年事件（拉丁文）	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/41_Jacobus_Angelus_on_the_Events_of_1382_1388.md
+v4	appendix	42	42. Meteorological Phenomena Preceding the Comet of 1402: Latin Text	42. 1402年彗星先行的天时现象（拉丁文）	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/42_Meteorological_Phenomena_Preceding_the_Comet_of_1402.md
+v4	appendix	43	43. Giovanni da Fontana, *Metrologum de pisce cane et volucre*: Headings	43. 乔瓦尼·达·丰塔纳《狗鱼与飞禽之量度》：标目	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/43_Giovanni_Da_Fontana_Metrologum_De_Pisce_Cane_Et_Volucre.md
+v4	appendix	44	44. John Calderia, *Liber canonum astrologiae*: Headings	44. 约翰·卡尔德里亚《占星术准则书》：标目	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/44_John_Calderia_Liber_Canonum_Astrologiae.md
+v4	appendix	45	45. Michael Savonarola, *De balneis*: Headings	45. 迈克尔·萨伏那洛拉《论浴场》：标目	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/45_Michael_Savonarola_De_Balneis.md
+v4	appendix	46	46. Editions and Manuscripts of the Works of Guaynerius	46. 瓜伊内里著作的版本与手稿	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/46_Editions_and_Manuscripts_of_the_Works_of_Guaynerius.md
+v4	appendix	47	47. Guaynerius on Poisons: Headings	47. 瓜伊内里论毒药：标目	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/47_Guaynerius_on_Poisons.md
+v4	appendix	48	48. Georgio Anselmi, *Theoremata radicalia*: Headings	48. 乔治奥·安塞尔米《根本定理》：标目	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/48_Georgio_Anselmi_Theoremata_Radicalia.md
+v4	appendix	49	49. Manuscripts of Nicholas of Hungary, *Liber anaglypharum*	49. 匈牙利的尼古拉斯《浮雕书》手稿	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/49_Manuscripts_of_Nicholas_of_Hungary_Liber_Anaglypharum.md
+v4	appendix	50	50. Manuscripts of Works of Niccolò de Comitibus	50. 尼科洛·德·科米提布斯著作手稿	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/50_Manuscripts_of_Works_of_Niccolo_De_Comitibus.md
+v4	appendix	51	51. Niccolò de Comitibus on Weather Prediction: Headings	51. 尼科洛·德·科米提布斯论天时预测：标目	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/51_Niccolo_De_Comitibus_on_Weather_Prediction.md
+v4	appendix	52	52. Nikolaus Jauer, *De superstitionibus*: Headings	52. 尼科劳斯·尧尔《论迷信》：标目	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/52_Nikolaus_Jauer_De_Superstitionibus.md
+v4	appendix	53	53. Raphael de Pornasio, *De arte magica*: Headings	53. 拉斐尔·德·波尔纳西奥《论魔法之艺》：标目	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/53_Raphael_De_Pornasio_De_Arte_Magica.md
+v4	appendix	54	54. Franciscus Florentinus on Peter of Abano and Cecco d'Ascoli: Latin Text	54. 弗朗西斯库斯·佛罗伦提努斯论阿巴诺的彼得与阿斯科利的切科（拉丁文）	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/54_Franciscus_Florentinus_on_Peter_of_Abano_and_Cecco_D_Ascoli.md
+v4	appendix	55	55. Manuscripts of Winandus, *Gloria mundi*	55. 维南杜斯《世界之荣》手稿	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/55_Manuscripts_of_Winandus_Gloria_Mundi.md
+v4	appendix	56	56. Headings of Conrad Heingarter's Works	56. 康拉德·海因加特著作标目	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/56_Headings_of_Conrad_Heingarter_S_Works.md
+v4	appendix	57	57. George of Trebizond: Autobiographical Passage: Latin Text	57. 特拉比松的乔治：自传段落（拉丁文）	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/57_George_of_Trebizond.md
+v4	appendix	58	58. Galeotto Marzio, *De incognitis vulgo*: Headings	58. 加莱奥托·马尔齐奥《论常人所不知》：标目	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/58_Galeotto_Marzio_De_Incognitis_Vulgo.md
+v4	appendix	59	59. An Anonymous *De cometa* of 1468: Headings	59. 一部佚名的1468年《论彗星》：标目	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/59_An_Anonymous_De_Cometa_of_1468.md
+v4	appendix	60	60. Jean Michel	60. 让·米歇尔	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/60_Jean_Michel.md
+v4	appendix	61	61. Paolo Orlandini Against Astrology	61. 保罗·奥尔兰迪尼反占星术	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/61_Paolo_Orlandini_Against_Astrology.md
+v4	appendix	62	62. Jerome of Sancto Marcho	62. 圣马科的杰罗姆	Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/62_Jerome_of_Sancto_Marcho.md
+v5	chapter	1	I. INTELLECTUAL CONDITIONS AND CHARACTERISTICS OF THE SIXTEENTH CENTURY	第一章 十六世纪的思想条件与特征	Volume_V_The_Sixteenth_Century/01_Intellectual_Conditions_and_Characteristics_of_the_Sixteenth_Century.md
+v5	chapter	2	II. LEONARDO DA VINCI: “THE MAGICIAN OF THE RENAISSANCE”	第二章 列奥纳多·达·芬奇：“文艺复兴的魔法师”	Volume_V_The_Sixteenth_Century/02_Leonardo_Da_Vinci.md
+v5	chapter	3	III. ACHILLINI: ARISTOTELIAN AND ANATOMIST	第三章 阿基利尼：亚里士多德派与解剖学者	Volume_V_The_Sixteenth_Century/03_Achillini.md
+v5	chapter	4	IV. COCLES AND CHIROMANCY	第四章 科克莱斯与手相术	Volume_V_The_Sixteenth_Century/04_Cocles_and_Chiromancy.md
+v5	chapter	5	V. NIFO AND DEMONS	第五章 尼福与灵魔	Volume_V_The_Sixteenth_Century/05_Nifo_and_Demons.md
+v5	chapter	6	VI. POMPONAZZI ON INCANTATIONS	第六章 彭波那齐论咒语	Volume_V_The_Sixteenth_Century/06_Pomponazzi_on_Incantations.md
+v5	chapter	7	VII. SYMPHORIEN CHAMPIER	第七章 辛福里恩·尚皮耶	Volume_V_The_Sixteenth_Century/07_Symphorien_Champier.md
+v5	chapter	8	VIII. AGRIPPA AND OCCULT PHILOSOPHY	第八章 阿格里帕与秘术哲学	Volume_V_The_Sixteenth_Century/08_Agrippa_and_Occult_Philosophy.md
+v5	chapter	9	IX. VARIED APPROACHES TO NATURAL PHILOSOPHY	第九章 自然哲学的各种进路	Volume_V_The_Sixteenth_Century/09_Varied_Approaches_to_Natural_Philosophy.md
+v5	chapter	10	X. ASTROLOGY OF THE EARLY CENTURY	第十章 世纪早期的占星术	Volume_V_The_Sixteenth_Century/10_Astrology_of_the_Early_Century.md
+v5	chapter	11	XI. THE CONJUNCTION OF 1524	第十一章 1524年的合相	Volume_V_The_Sixteenth_Century/11_The_Conjunction_of_1524.md
+v5	chapter	12	XII. ASTROLOGY AT BOLOGNA	第十二章 博洛尼亚的占星术	Volume_V_The_Sixteenth_Century/12_Astrology_at_Bologna.md
+v5	chapter	13	XIII. THE COURT OF PAUL III	第十三章 保罗三世的宫廷	Volume_V_The_Sixteenth_Century/13_The_Court_of_Paul_III.md
+v5	chapter	14	XIV. ASTRONOMY AND ASTROLOGY AT PARIS	第十四章 巴黎的天文学与占星术	Volume_V_The_Sixteenth_Century/14_Astronomy_and_Astrology_at_Paris.md
+v5	chapter	15	XV. ASTROLOGY ELSEWHERE	第十五章 其他地方的占星术	Volume_V_The_Sixteenth_Century/15_Astrology_Elsewhere.md
+v5	chapter	16	XVI. THE AFTERMATH OF REGIOMONTANUS	第十六章 雷吉奥蒙塔努斯的余波	Volume_V_The_Sixteenth_Century/16_The_Aftermath_of_Regiomontanus.md
+v5	chapter	17	XVII. THE CIRCLE OF MELANCHTHON	第十七章 梅兰希顿的圈子	Volume_V_The_Sixteenth_Century/17_The_Circle_of_Melanchthon.md
+v5	chapter	18	XVIII. THE COPERNICAN THEORY	第十八章 哥白尼理论	Volume_V_The_Sixteenth_Century/18_The_Copernican_Theory.md
+v5	chapter	19	XIX. GERMAN MEDICINE	第十九章 日耳曼医学	Volume_V_The_Sixteenth_Century/19_German_Medicine.md
+v5	chapter	20	XX. BRASAVOLA AND PHARMACY	第二十章 布拉萨沃拉与药事	Volume_V_The_Sixteenth_Century/20_Brasavola_and_Pharmacy.md
+v5	chapter	21	XXI. POISONS, FASCINATION, AND HYDROPHOBIA	第二十一章 毒药、蛊惑与恐水病	Volume_V_The_Sixteenth_Century/21_Poisons_Fascination_and_Hydrophobia.md
+v5	chapter	22	XXII. FRACASTORO (1478-1553)	第二十二章 弗拉卡斯托罗（1478—1553）	Volume_V_The_Sixteenth_Century/22_Fracastoro_1478_1553.md
+v5	chapter	23	XXIII. ANATOMY FROM CARPI TO VESALIUS	第二十三章 从卡尔皮到维萨利乌斯的解剖学	Volume_V_The_Sixteenth_Century/23_Anatomy_from_Carpi_to_Vesalius.md
+v5	chapter	24	XXIV. ALCHEMY DURING THE FIRST HALF OF THE SIXTEENTH CENTURY	第二十四章 十六世纪前半期的炼金术	Volume_V_The_Sixteenth_Century/24_Alchemy_During_the_First_Half_of_the_Sixteenth_Century.md
+v5	chapter	25	XXV. ELEMENTS AND OCCULT VIRTUES	第二十五章 元素与隐秘德能	Volume_V_The_Sixteenth_Century/25_Elements_and_Occult_Virtues.md
+v5	chapter	26	XXVI. CARDAN	第二十六章 卡尔达诺	Volume_V_The_Sixteenth_Century/26_Cardan.md
+v5	chapter	27	XXVII. THREE TECHNOLOGISTS: TAISNIER, BESSON, AND PALISSY	第二十七章 三位技术论者：泰斯尼耶、贝松与帕利西	Volume_V_The_Sixteenth_Century/27_Three_Technologists.md
+v5	chapter	28	XXVIII. GRATAROLO	第二十八章 格拉塔罗洛	Volume_V_The_Sixteenth_Century/28_Gratarolo.md
+v5	chapter	29	XXIX. THE PARACELSAN REVIVAL	第二十九章 帕拉塞尔苏斯复兴	Volume_V_The_Sixteenth_Century/29_The_Paracelsan_Revival.md
+v5	chapter	30	XXX. THOMAS ERASTUS	第三十章 托马斯·埃拉斯图斯	Volume_V_The_Sixteenth_Century/30_Thomas_Erastus.md
+v5	appendix	01	1. Cocles on the Morbus Gallicus	01. 科克莱斯论高卢病	Volume_V_The_Sixteenth_Century/Appendices/01_Cocles_on_the_Morbus_Gallicus.md
+v5	appendix	02	2. Works on Chiromancy in Manuscripts and Incunabula Arranged Alphabetically by Their Incipits with Some Further Notes	02. 手稿与摇篮本中论手相术的著作（按开卷语字母次第，附若干附记）	Volume_V_The_Sixteenth_Century/Appendices/02_Works_on_Chiromancy_in_Manuscripts_and_Incunabula_Arranged_Alphabetically_by_Their_Incipits_with_Some_Further_Notes.md
+v5	appendix	03	3. Alchemical Bibliography	03. 炼金术书目	Volume_V_The_Sixteenth_Century/Appendices/03_Alchemical_Bibliography.md
+v6	chapter	31	XXXI. POST-COPERNICAN ASTRONOMY	第三十一章 哥白尼以后的天文学	Volume_VI_The_Sixteenth_Century/31_Post_Copernican_Astronomy.md
+v6	chapter	32	XXXII. THE NEW STARS	第三十二章 新星	Volume_VI_The_Sixteenth_Century/32_The_New_Stars.md
+v6	chapter	33	XXXIII. ASTROLOGY AFTER 1550	第三十三章 1550年以后的占星术	Volume_VI_The_Sixteenth_Century/33_Astrology_After_1550.md
+v6	chapter	34	XXXIV. THE CATHOLIC REACTION: INDEX, INQUISITION AND PAPAL BULLS	第三十四章 天主教反动：禁书目录、究问与教宗诏书	Volume_VI_The_Sixteenth_Century/34_The_Catholic_Reaction.md
+v6	chapter	35	XXXV. ADVERSARIES OF ASTROLOGY	第三十五章 占星术的敌手	Volume_VI_The_Sixteenth_Century/35_Adversaries_of_Astrology.md
+v6	chapter	36	XXXVI. MEDICINE AFTER 1550	第三十六章 1550年以后的医学	Volume_VI_The_Sixteenth_Century/36_Medicine_After_1550.md
+v6	chapter	37	XXXVII. LIBAVIUS AND CHEMICAL CONTROVERSY	第三十七章 利巴维乌斯与化学论战	Volume_VI_The_Sixteenth_Century/37_Libavius_and_Chemical_Controversy.md
+v6	chapter	38	XXXVIII. THE SIXTEENTH CENTURY NATURALISTS	第三十八章 十六世纪的自然论者	Volume_VI_The_Sixteenth_Century/38_The_Sixteenth_Century_Naturalists.md
+v6	chapter	39	XXXIX. THE LORE OF GEMS	第三十九章 宝石之学	Volume_VI_The_Sixteenth_Century/39_The_Lore_of_Gems.md
+v6	chapter	40	XL. CESALPINO'S VIEW OF NATURE	第四十章 切萨尔皮诺的自然观	Volume_VI_The_Sixteenth_Century/40_Cesalpino_S_View_of_Nature.md
+v6	chapter	41	XLI. EFFORTS TOWARDS A CHRISTIAN PHILOSOPHY OF NATURE	第四十一章 迈向基督教自然哲学的努力	Volume_VI_The_Sixteenth_Century/41_Efforts_Towards_a_Christian_Philosophy_of_Nature.md
+v6	chapter	42	XLII. FOR AND AGAINST ARISTOTLE	第四十二章 拥护与反对亚里士多德	Volume_VI_The_Sixteenth_Century/42_For_and_Against_Aristotle.md
+v6	chapter	43	XLIII. NATURAL PHILOSOPHY AND NATURAL MAGIC	第四十三章 自然哲学与自然魔法	Volume_VI_The_Sixteenth_Century/43_Natural_Philosophy_and_Natural_Magic.md
+v6	chapter	44	XLIV. MYSTIC PHILOSOPHY: WORDS AND NUMBERS	第四十四章 秘教哲学：词与数	Volume_VI_The_Sixteenth_Century/44_Mystic_Philosophy.md
+v6	chapter	45	XLV. DIVINATION	第四十五章 占卜	Volume_VI_The_Sixteenth_Century/45_Divination.md
+v6	chapter	46	XLVI. THE LITERATURE OF WITCHCRAFT AND MAGIC AFTER WIER	第四十六章 维耶以后的巫术与魔法文献	Volume_VI_The_Sixteenth_Century/46_The_Literature_of_Witchcraft_and_Magic_After_Wier.md
+v6	chapter	47	XLVII. THE SCEPTIC AND THE ATHEIST: FRANCESCO SANCHEZ AND LUCILIO VANINI	第四十七章 怀疑者与无神者：弗朗切斯科·桑切斯与卢奇利奥·瓦尼尼	Volume_VI_The_Sixteenth_Century/47_The_Sceptic_and_the_Atheist.md
+v6	chapter	48	XLVIII. SUMMARY AND BY-PRODUCTS	第四十八章 总结与副产品	Volume_VI_The_Sixteenth_Century/48_Summary_and_by_Products.md
+v6	appendix	04	4. Genitures of Men of Learning	04. 学问之士的出身	Volume_VI_The_Sixteenth_Century/Appendices/04_Genitures_of_Men_of_Learning.md
+v6	appendix	05	5. Zimara and the *Trinum magicum*	05. 齐马拉与《三重魔法》	Volume_VI_The_Sixteenth_Century/Appendices/05_Zimara_and_the_Trinum_Magicum.md
+v6	appendix	06	6. Printers of the Sixteenth Century	06. 十六世纪的印书人	Volume_VI_The_Sixteenth_Century/Appendices/06_Printers_of_the_Sixteenth_Century.md
+v7	chapter	1	1. BACKWARD GLANCES	第一章 回望	Volume_VII_The_Seventeenth_Century/01_Backward_Glances.md
+v7	chapter	2	2. KEPLER AND GALILEO	第二章 开普勒与伽利略	Volume_VII_The_Seventeenth_Century/02_Kepler_and_Galileo.md
+v7	chapter	3	3. THEIR CONTEMPORARIES	第三章 他们的同时代人	Volume_VII_The_Seventeenth_Century/03_Their_Contemporaries.md
+v7	chapter	4	4. FRANCIS BACON	第四章 弗朗西斯·培根	Volume_VII_The_Seventeenth_Century/04_Francis_Bacon.md
+v7	chapter	5	5. ASTROLOGY TO 1650	第五章 至1650年的占星术	Volume_VII_The_Seventeenth_Century/05_Astrology_to_1650.md
+v7	chapter	6	6. ALCHEMY AND IATRO-CHEMISTRY TO 1650	第六章 至1650年的炼金术与医化学	Volume_VII_The_Seventeenth_Century/06_Alchemy_and_Iatro_Chemistry_to_1650.md
+v7	chapter	7	7. DANIEL SENNERT	第七章 丹尼尔·森纳特	Volume_VII_The_Seventeenth_Century/07_Daniel_Sennert.md
+v7	chapter	8	8. VAN HELMONT: SPIRITUAL SCIENCE AND MYSTIC MEDICINE	第八章 范·赫尔蒙特：灵性科学与秘教医学	Volume_VII_The_Seventeenth_Century/08_Van_Helmont.md
+v7	chapter	9	9. MINERALOGY	第九章 矿物学	Volume_VII_The_Seventeenth_Century/09_Mineralogy.md
+v7	chapter	10	10. NATURAL MAGIC	第十章 自然魔法	Volume_VII_The_Seventeenth_Century/10_Natural_Magic.md
+v7	chapter	11	11. DISCUSSION OF MAGIC IN PORTUGAL AND SPAIN	第十一章 葡萄牙与西班牙的魔法的讨论	Volume_VII_The_Seventeenth_Century/11_Discussion_of_Magic_in_Portugal_and_Spain.md
+v7	chapter	12	12. INTEREST IN THE OCCULT AT GERMAN UNIVERSITIES.	第十二章 日耳曼诸大学对秘术的兴趣	Volume_VII_The_Seventeenth_Century/12_Interest_in_the_Occult_at_German_Universities.md
+v7	chapter	13	13. THE *Cursus Philosophicus* OR *Physicus* BEFORE DESCARTES	第十三章 笛卡尔以前的《哲学历程》或《物理历程》	Volume_VII_The_Seventeenth_Century/13_The_Cursus_Philosophicus_or_Physicus_Before_Descartes.md
+v7	chapter	14	14. MERSENNE AND GASSENDI	第十四章 梅森与伽桑狄	Volume_VII_The_Seventeenth_Century/14_Mersenne_and_Gassendi.md
+v7	chapter	15	15. THE SCOTIST REVIVAL	第十五章 司各脱主义复兴	Volume_VII_The_Seventeenth_Century/15_The_Scotist_Revival.md
+v7	chapter	16	16. MORIN’S *Astrologia Gallica*.	第十六章 莫兰的《高卢占星术》	Volume_VII_The_Seventeenth_Century/16_Morins_Astrologia_Gallica.md
+v7	chapter	17	17. DREBBEL AND DIGBY	第十七章 德雷布尔与迪格比	Volume_VII_The_Seventeenth_Century/17_Drebbel_and_Digby.md
+v7	chapter	18	18. HARVEY AND PATIN	第十八章 哈维与帕廷	Volume_VII_The_Seventeenth_Century/18_Harvey_and_Patin.md
+v7	chapter	19	19. DESCARTES	第十九章 笛卡尔	Volume_VII_The_Seventeenth_Century/19_Descartes.md
+v7	chapter	20	20. THE UNDERGROUND WORLD OF KIRCHER AND BECHER	第二十章 基歇尔与贝歇的地下世界	Volume_VII_The_Seventeenth_Century/20_The_Underground_World_of_Kircher_and_Becher.md
+v7	chapter	21	21. ARTIFICIAL MAGIC AND TECHNOLOGY	第二十一章 人工魔法与技术	Volume_VII_The_Seventeenth_Century/21_Artificial_Magic_and_Technology.md
+v7	chapter	22	22. HUYGENS	第二十二章 惠更斯	Volume_VII_The_Seventeenth_Century/22_Huygens.md
+v7	chapter	23	23. PHYSICS AND ASTRONOMY AFTER DESCARTES	第二十三章 笛卡尔以后的物理学与天文学	Volume_VII_The_Seventeenth_Century/23_Physics_and_Astronomy_After_Descartes.md
+v8	chapter	24	24. NATURAL HISTORY, ESPECIALLY OF ANIMALS	第二十四章 自然史，尤其是动物	Volume_VIII_The_Seventeenth_Century/24_Natural_History_Especially_of_Animals.md
+v8	chapter	25	25. BOTANY	第二十五章 植物学	Volume_VIII_The_Seventeenth_Century/25_Botany.md
+v8	chapter	26	26. PHARMACY	第二十六章 药事	Volume_VIII_The_Seventeenth_Century/26_Pharmacy.md
+v8	chapter	27	27. CHEMICAL COURSES AND MANUALS	第二十七章 化学课程与手册	Volume_VIII_The_Seventeenth_Century/27_Chemical_Courses_and_Manuals.md
+v8	chapter	28	28. ROBERT BOYLE	第二十八章 罗伯特·波义耳	Volume_VIII_The_Seventeenth_Century/28_Robert_Boyle.md
+v8	chapter	29	29. OTHER EXPONENTS OF EXPERIMENTATION	第二十九章 实验的其他代表	Volume_VIII_The_Seventeenth_Century/29_Other_Exponents_of_Experimentation.md
+v8	chapter	30	30. ACADEMIES AND SCIENTIFIC SOCIETIES	第三十章 学园与科学社团	Volume_VIII_The_Seventeenth_Century/30_Academies_and_Scientific_Societies.md
+v8	chapter	31	31. MISCELLANEOUS AND POPULAR SCIENCE	第三十一章 杂类与通俗科学	Volume_VIII_The_Seventeenth_Century/31_Miscellaneous_and_Popular_Science.md
+v8	chapter	32	32. ASTROLOGY AFTER 1650	第三十二章 1650年以后的占星术	Volume_VIII_The_Seventeenth_Century/32_Astrology_After_1650.md
+v8	chapter	33	33. ALCHEMY AND CHEMISTRY AFTER 1650.	第三十三章 1650年以后的炼金术与化学	Volume_VIII_The_Seventeenth_Century/33_Alchemy_and_Chemistry_After_1650.md
+v8	chapter	34	34. MEDICINE AND PHYSIOLOGY	第三十四章 医学与生理学	Volume_VIII_The_Seventeenth_Century/34_Medicine_and_Physiology.md
+v8	chapter	35	35. PHYSIOGNOMY	第三十五章 相面术	Volume_VIII_The_Seventeenth_Century/35_Physiognomy.md
+v8	chapter	36	36. DIVINATION	第三十六章 占卜	Volume_VIII_The_Seventeenth_Century/36_Divination.md
+v8	chapter	37	37. MENTAL DISEASE AND MAGIC	第三十七章 心灵疾病与魔法	Volume_VIII_The_Seventeenth_Century/37_Mental_Disease_and_Magic.md
+v8	chapter	38	38. ILLICIT MAGIC	第三十八章 违禁魔法	Volume_VIII_The_Seventeenth_Century/38_Illicit_Magic.md
+v8	chapter	39	39. SIR ISAAC NEWTON	第三十九章 艾萨克·牛顿爵士	Volume_VIII_The_Seventeenth_Century/39_Sir_Isaac_Newton.md
+v8	chapter	40	40. THE LAST DECADE	第四十章 最后的十年	Volume_VIII_The_Seventeenth_Century/40_The_Last_Decade.md
+v8	index		GENERAL INDEX	总索引	Volume_VIII_The_Seventeenth_Century/General_Index.md
+v8	index		INDEX OF MANUSCRIPTS	手稿索引	Volume_VIII_The_Seventeenth_Century/Index_of_Manuscripts.md
