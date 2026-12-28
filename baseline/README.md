@@ -7,7 +7,7 @@
 * `transcription/<volume>/pages.jsonl`：逐页转写台账（页级）。
 * `transcription/<volume>/layout.jsonl`：逐页版式台账（页面结构分析）。
 * `errata/`：原书文字与排印疑点登记。
-* `toc.json`：目录结构唯一事实源（ADR-0160；schema `thorndike-toc/v1`）——八卷印刷目录逐页 OCR 台账、`structure`（310 结构 `.md`／语言＋11 目录，321 路径）、页锚、交叉复核与逐条裁定；en／zh／ru 的卷、编、章、附录、索引路径以此为准。
+* `toc.json`：目录结构唯一事实源（ADR-0160／ADR-0163；schema `thorndike-toc/v1`）——八卷印刷目录逐页 OCR 台账、`structure`（327 结构 `.md`／语言：章 227＋节 17＋前置 4＋编前言 3＋附录 68＋索引 8；15 目录：5 Book＋4 Appendices＋2 Indices＋4 章目录；路径 342 条）、页锚、交叉复核与逐条裁定；en／zh／ru 的卷、编、章、节、附录、索引路径以此为准。
 
 ## 底本登记字段（`sources.json`）
 

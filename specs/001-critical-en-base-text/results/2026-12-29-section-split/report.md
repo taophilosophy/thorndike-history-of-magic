@@ -33,4 +33,4 @@
 
 * `rules/adr/0163-章下细粒度标题独立文件与章目录.md`（新 ADR）；`rules/adr/README.md` 补 0162／0163 行
 * `rules/00-book-project.md` §3.1／3.3／3.6（327 结构 `.md`、15 目录、342 路径；章目录规则；节 H1）
-* 回退：`git revert` 本批；章文件 `git mv` 反向，删 51 节文件（en 17／zh 17／ru 8），复原 `toc.json` 与三语 SUMMARY。
+* 回退：`git revert` 本批；章文件 `git mv` 反向，删 42 节文件（en 17／zh 17／ru 8），复原 `toc.json` 与三语 SUMMARY。

@@ -51,7 +51,9 @@ zh/ 与 en/ 逐字镜像；下为卷 I 示例：
     01_Introduction.md        # 卷级章（在 BOOK I 之前）
     Book_I_The_Roman_Empire/
       00_Foreword.md
-      02_Plinys_Natural_History.md …
+      02_Plinys_Natural_History/        # 有节标题的章：章目录＋00_…md＋节 .md（ADR-0163）
+        00_Plinys_Natural_History.md
+        I_Its_Place_in_the_History_of_Science.md …
     Book_II_Early_Christian_Thought/
       00_Foreword.md
       13_The_Book_of_Enoch.md … 23_Fusion_of_Pagan_and_Christian_Thought.md
@@ -107,7 +109,7 @@ zh/ 与 en/ 逐字镜像；下为卷 I 示例：
 
 * `en/SUMMARY.md`、`zh/SUMMARY.md`、`ru/SUMMARY.md` 均是原书 CONTENTS 的 1:1 复刻，由脚本自 `baseline/toc.json` 生成，禁手改。
 * 三种行形态：**链接行** `* [题](路径)`（前置、编前言、章、附录、索引）；**分组行** `* \*题`（卷、编、附录组、索引组，须带子条目，ADR-0057）；**注记行** `* 题`（无链接、无 `\*`，承载节标题、分析提要与页码，不自成页面）。
-* 节标题（17）与分析提要（114，`zh/` 取 `zh_synopsis`）排在所属章链接行下：节标题缩进一级、提要再缩进一级；卷首页 `00_Front_Matter.md` 为卷下首个链接行。
+* 节标题（17）与提要在所属章链接行下：有章目录的 4 章，节标题为链接行（指向章目录内节 `.md`）；其余章的节标题与全部分析提要（114，`zh/` 取 `zh_synopsis`）为注记行（提要再缩进一级）；卷首页 `00_Front_Matter.md` 为卷下首个链接行。
 * `baseline/toc.json` 为唯一生成源；`zh_title`、`zh_synopsis` 为中文题与提要的机器事实源，改中文题须改该文件后重生成。
 
 ## 4. 中文译文与页码脚注（`zh/`）

@@ -334,7 +334,15 @@
 ## 2026-12-29（续：TOC 后续、SUMMARY 1:1、V1.1 B0 获批与 lane 收口）
 
 * **目录／SUMMARY／ru**：并行提交 `764fd02`（目录术语裁定落库：占星义“合相”分行、历法改革“历法”分行、波爱修斯主形并键、natural history 统一自然史；terms 10,032／persons 4,934）、`1a4ba11`（ADR-0161：三语 SUMMARY 1:1 复刻原书目录，行形态三分链接／分组／注记行，含节 17＋提要 114＋页码 327，卷首页入目录；`toc.json` 增 `zh_title`／`zh_synopsis`；zh H1 去英文题；`ru/` 迁移至 Book_I／Book_II 子目录，fb2 支持章子目录且不再生成 SUMMARY）、`d32a7eb`（zh 全部章页 H1 去英文；`check summary` 放宽页码尾缀并补单测；fb2 子目录；`rules/00` §3.6／§3.7 改写）、`3ffbb96`（ADR 索引 0161）。
-* **收口 `d7a4381`**（2026-12-29，已推送）：fb2 清理 summary 残留字段与单测同步；`V1.2/kickoff.md` 改“已开（2026-12-29）”；V1.1 B0 证据、V1.2 `transcription-plan.md`（Q1–Q8 已批）、`backend` 轮次草稿 33 件入库；`rules/01` SUMMARY 规则节补 ADR-0161 覆盖注；`toc.json` `structure.status=implemented-2026-12-29`；`V1.1` B0 第三读裁定获用户全部批准（`approved-user-ratification`）。机检：`cargo test -p thorndike-core --locked` 通过、`fmt --check`、`clippy` 通过；`fb2 render --check` ok（26 文件／1,372 段）、`check repo` ok、`check summary` 319／319。
+* **收口 `d7a4381`**（2026-12-29，已推送）：fb2 清理 summary 残留字段与单测同步；`V1.2/kickoff.md` 改“已开（2026-12-29）”；V1.1 B0 证据、V1.2 `transcription-plan.md`（Q1–Q8 已批）、`baseline/transcription/vol1/md-draft` 轮次草稿 33 件入库；`rules/01` SUMMARY 规则节补 ADR-0161 覆盖注；`toc.json` `structure.status=implemented-2026-12-29`；`V1.1` B0 第三读裁定获用户全部批准（`approved-user-ratification`）。机检：`cargo test -p thorndike-core --locked` 通过、`fmt --check`、`clippy` 通过；`fb2 render --check` ok（26 文件／1,372 段）、`check repo` ok、`check summary` 319／319。
 * **lane 现状**：V1.1 B0 正式 r04–r06 33 件、共识 1／11（scan 50）、10 页第三读已获批；V1.2 已开、待 6 任务链路试金石；其余 6 lane 已批按关键路径逐路开（V2 先）。B 组有 OCR 记录页 23／50,252＝0.0458%；rev 5 合规页待 B0 台账落地为 11／50,252＝0.0219%。
 * **补遗**：V1.1 `kickoff.md` 状态改“已开（2026-12-29）”并追记两门已过；`001-lane-INDEX.md` 加 2026-12-29 追记；本日志追加本条。
 * **下一步**：B0 台账闭合（11 页标 `ok`、`baseline/transcription/vol1/` 落台账、ALTO／轮次草稿 lint）；V1.1 B1（底本扫描页 58–72）＋V1.2 试金石并行；V2.1／V2.2 等 6 lane 立计划逐路开；184 条术语候选查证分批送审；ch11 目录误印 errata。
+
+## 2026-12-29（章下细粒度标题独立文件与章目录：ADR-0163）
+
+* **用户裁定**：`zh`、`en`、`ru` 的 `.md` 规则——SUMMARY 章下有更细粒度标题时设独立 `.md`，上级为以章为名的目录（章目录内 `00_章题.md`）；节文件名＝SUMMARY 标题去页码转 slug；存在不同细粒度时以最细粒度为**准**（嵌套镜像层级）；规则＋立即迁移。
+* **落地（提交 `528b84b`，已推送）**：新增 `rules/adr/0163-章下细粒度标题独立文件与章目录.md`；`rules/adr/README.md` 补 0162／0163 行；`rules/00-book-project.md` §3.1／3.3／3.6 更新（327 结构 `.md`、15 目录、342 路径）。4 章 17 节（I 2／4、II 59／61）改为章目录＋`00_<English_Title>.md`，节文件 42（en 17／zh 17／ru 8）；三语 SUMMARY 节标题注记行改链接行（en／zh 各 336 链接、ru 35）；`baseline/toc.json` 更新章／节 `path`、`chapter_dir`、`paths_count=342`、`section_files_count=17`；`baseline/ru-sources.json` 第 2／4 章 `dir`／`file` 更新，`fb2 render` 重渲 26 文件／1,372 段。
+* **门禁**：`check summary` 336／336 ok；`check repo` ok；`check pages`／`check transcription` ok；`fb2 render --check` ok（matches）；en／zh／ru markdownlint 0 issues；三语 SUMMARY 链接 miss 0。
+* **复核补遗**（本次）：`toc.json` `sample_paths` 旧 `02_Plinys_Natural_History.md` 改新路径并增节例；`rules/00` §3.1 树例与 §3.7 节标题行更新；`baseline/README.md` `toc.json` 计数改 327／15／342 并注 ADR-0163；ADR-0160／0161 加修订注；ADR-0163 与 evidence report 的节文件合计数 51→42 勘误；README 补 0162／0163 行；本日志补记。
+* **证据**：`specs/001-critical-en-base-text/results/2026-12-29-section-split/report.md`。

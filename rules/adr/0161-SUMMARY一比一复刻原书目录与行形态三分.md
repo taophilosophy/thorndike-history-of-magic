@@ -50,3 +50,7 @@
 * `script/build_summaries.py`（生成三语 SUMMARY）；
 * `baseline/toc.json`（增 `zh_title`／`zh_synopsis`）；
 * `zh/` 235 件 H1 去英；`en/SUMMARY.md`、`zh/SUMMARY.md`、`ru/SUMMARY.md` 重建；`ru/` Book 子目录迁移与 `baseline/ru-sources.json`、`thorndike-core/src/fb2.rs`（章文件允许子目录路径）。
+
+## 修订注（ADR-0163，2026-12-29）
+
+* 4 个带 `sections` 的章改为章目录 `<NN_English_Title>/`＋`00_<English_Title>.md`；其节标题（17：en／zh 各 17、ru 8）由注记行改**链接行**指向独立节 `.md`（文件名＝SUMMARY 标题去页码转 slug；H1＝该语 SUMMARY 节标题不带页码）；无 `sections` 的章仍单文件，提要注记行不变。每语言结构 `.md` 327、目录 15、路径 342。
