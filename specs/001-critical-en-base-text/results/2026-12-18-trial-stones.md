@@ -52,3 +52,8 @@ bun run "$HOME/.bun/install/global/node_modules/markdownlint-cli2/markdownlint-c
 * 三页试金石通过：页图直读、中文无介入、页级与版式台账可落、临时根门禁与 markdownlint 均绿。唯一待办为两段式 `running_head` schema 扩展（已登记，不阻塞）。
 * 下一批：按 `plan.md` 的顺序从卷 VI（600 dpi 初印）开始 B 组，六本副本逐本全页转写；每本先建页表与版式基线，再逐页推进。B 组任何低清不可辨页、`unresolved` 异文与范围变化立即停并请示。
 * 产出均为中间层；`en/` 装配属 E 组，未经 D 组裁定不得写入。
+
+## 2026-12-30 复核（全仓审计 C-15）
+
+* **A5（阶段 1 三页试金石）卷 I p.12 脚注 5 专名错误**：印本为 `E. B. Havell, A Handbook of Indian Art, 1920, p. 11`（`vol1_1929_dli` scan 58；1200 dpi 全高裁片 `target/audit-work/visual-crops/scan58_initial_real.png` 目视＋ `vol1_1923_bwb-c0abp560`／`princeton`／`umich` 三份独立 ABBYY 文本层均读 `E. B. Havell`；书目事实唯一）。旧预览 `state/trial/preview_v1.md` 作 `F. B. Jevons`，属以参数记忆替代视觉证据；该文件（state/ 本地层）已改正，本报告结论同步改判。
+* **改判**：A5 由“三页试金石通过”改判为 **“方法流程通过、专名回源错误（已记）”**；后续 B 组每页须把专名／书名／页码逐字回源列为必检项，不得以模型记忆补全。
