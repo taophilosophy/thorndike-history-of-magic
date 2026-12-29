@@ -10,13 +10,19 @@ use serde::Serialize;
 use serde_json::{Value, json};
 use std::path::Path;
 
+/// 轴节点与**实际执行器**名（2026-12-30 全仓审计 C-11）。
+///
+/// 历史值曾是 Python 文件名（`cite_audit.py` 等），但六器已于 064 T090 起由 Rust
+/// `sep audit <axis>` 承接，输出 `"tool": "cite_audit.py"` 会让下游误报“执行了 Python 脚本”，
+/// 且与“本书不执行任何 Python 工具”的审计初筛冲突。此处改记真实执行器；
+/// 与 Python 的迁移对应关系见 `sep-core/README.md` 的迁移表与 `rules/05/tools.md`。
 const ORDER: [(&str, &str); 6] = [
-    ("rv-03", "cite_audit.py"),
-    ("rv-04", "logic_audit.py"),
-    ("rv-05", "grammar_audit.py"),
-    ("rv-06", "register_audit.py"),
-    ("rv-07", "measure_audit.py"),
-    ("rv-08", "punct_audit.py"),
+    ("rv-03", "sep audit cite"),
+    ("rv-04", "sep audit logic"),
+    ("rv-05", "sep audit grammar"),
+    ("rv-06", "sep audit register"),
+    ("rv-07", "sep audit measure"),
+    ("rv-08", "sep audit punct"),
 ];
 
 fn run_check(root: &Path, node: &str, paths: &[String], gate: bool) -> Envelope {

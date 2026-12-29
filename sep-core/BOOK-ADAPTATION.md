@@ -100,4 +100,6 @@
 * `src/cli/check.rs`：`CheckCommand::Terms` 增 `--write`（默认不写）；其余调用点（`checks/all.rs`、`backfill.rs`、`task.rs`）无需改，保持只读。
 * 规则同步：`rules/README.md`、`rules/06-governance.md`、`SECURITY.md` 改为“默认只读、显式 `--write` 才刷新并单独提交”。
 * 该行为属本书相对上游 SEP-CN 的本地补丁（上游 `check` 默认写报告）；建议上游化为“`check` 默认只读、`--write` 显式刷新”。
-* 同批 C-11：`src/http.rs` 的 `log_record` 写入失败不再 `let _` 静默吞掉，改为 stderr 告警（日志是旁证，不阻断 `sep fetch` 主流程）；`src/qchain.rs` 工具名与 `src/sync_guard.rs` 的 subject/worktree 语义待上游化改造，未在本批改。
+* 同批 C-11：`src/http.rs` 的 `log_record` 写入失败不再 `let _` 静默吞掉，改为 stderr 告警（日志是旁证，不阻断 `sep fetch` 主流程）。
+* 2026-12-30 第二批 C-11：`src/qchain.rs` 六轴节点 `tool` 字段由历史 Python 文件名改为真实执行器 `sep audit cite|logic|grammar|register|measure|punct`（六器自 064 T090 起由 Rust 承接，旧值会让下游误报“执行了 Python 脚本”）；`src/sync_guard.rs` 判弃判据由 subject 多重集改为 `git patch-id --stable` 为主判据（同标题不同补丁不再被误判为“未丢”，patch-id 不可得或被冲突解决改写时按标题配对并记入 `rewritten` 供人工复核），`rebase_in_progress` 改用 `git rev-parse --git-path rebase-merge|rebase-apply`（链接工作树下 `.git` 是文件，旧 `root/.git` 探测恒 false）。单测 8→11。
+* 2026-12-30 C-12（口径边界，不改代码）：`sep check quotes` 是 SEP-CN 全语料扫描器，覆盖本仓 `.specify/skills`、`rules/adr`、TBX 生成表等支撑目录（实测 120 处直角引号），本书的引号口径由 `thorndike check quotes` 只扫 `zh/` 正文（实测 0 处）承担；两者不是同一判定面，`sep check --all` 因此不会全绿，不得据此判定书籍体例不合规。

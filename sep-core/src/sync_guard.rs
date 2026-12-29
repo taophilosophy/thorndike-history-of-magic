@@ -55,38 +55,143 @@ struct Classified {
     lost: Vec<(String, String)>,
     dropped: Vec<(String, String)>,
     extra: Vec<String>,
+    /// 以 patch-id 匹配、但提交标题被改写（rebase 冲突解决后 patch 内容变化）的提交。
+    rewritten: Vec<(String, String)>,
 }
 
-fn classify(pre: &[(String, String, String)], post: &[(String, String)]) -> Classified {
-    let mut remain: HashMap<String, usize> = HashMap::new();
-    for (_, subject) in post {
-        *remain.entry(subject.clone()).or_insert(0) += 1;
-    }
+/// 判弃／丢失判定（2026-12-30 全仓审计 C-11）。
+///
+/// 旧实现按 **subject 多重集**差判：相同标题但实际补丁不同的提交会被误判为“仍在后段”，
+/// 反向也会把被改写标题的原提交误判为丢失。现以 `git patch-id --stable` 为主判据：
+/// 1. `flag == "-"` 的提交（patch 已等价存在于上游）→ `dropped`（预期判弃）；
+/// 2. `flag == "+"` 的提交优先按 patch-id 在 rebase 后提交集中配对（消耗式匹配）；
+/// 3. patch-id 不可得（合并提交／取 diff 失败）或内容被冲突解决改写时，回退按标题配对，
+///    记入 `rewritten` 供人工复核，不直接判为丢失；
+/// 4. 两者都配不上 → `lost`（事故）。
+fn classify(
+    pre: &[(String, String, String)],
+    post: &[(String, String)],
+    pre_patch: &HashMap<String, String>,
+    post_patch: &HashMap<String, String>,
+) -> Classified {
+    let mut consumed = vec![false; post.len()];
     let mut lost = Vec::new();
+    let mut rewritten = Vec::new();
+    let mut dropped = Vec::new();
     for (flag, sha, subject) in pre {
-        if flag != "+" {
+        if flag == "-" {
+            dropped.push((sha.clone(), subject.clone()));
             continue;
         }
-        match remain.get_mut(subject) {
-            Some(n) if *n > 0 => *n -= 1,
-            _ => lost.push((sha.clone(), subject.clone())),
+        let mut matched = false;
+        if let Some(pid) = pre_patch.get(sha) {
+            for (i, (post_sha, _)) in post.iter().enumerate() {
+                if consumed[i] {
+                    continue;
+                }
+                if post_patch.get(post_sha) == Some(pid) {
+                    consumed[i] = true;
+                    matched = true;
+                    break;
+                }
+            }
+        }
+        if matched {
+            continue;
+        }
+        // 回退：patch-id 不可得或内容被改写时按标题配对。
+        let fallback = post
+            .iter()
+            .enumerate()
+            .position(|(i, (_, post_subject))| !consumed[i] && post_subject == subject);
+        match fallback {
+            Some(i) => {
+                consumed[i] = true;
+                rewritten.push((sha.clone(), subject.clone()));
+            }
+            None => lost.push((sha.clone(), subject.clone())),
         }
     }
-    let dropped: Vec<(String, String)> = pre
+    let mut extra: Vec<String> = post
         .iter()
-        .filter(|(flag, _, _)| flag == "-")
-        .map(|(_, sha, subject)| (sha.clone(), subject.clone()))
-        .collect();
-    let mut extra: Vec<String> = remain
-        .into_iter()
-        .flat_map(|(subject, n)| std::iter::repeat_n(subject, n))
+        .enumerate()
+        .filter(|(i, _)| !consumed[*i])
+        .map(|(_, (_, subject))| subject.clone())
         .collect();
     extra.sort();
-    Classified { lost, dropped, extra }
+    Classified {
+        lost,
+        dropped,
+        extra,
+        rewritten,
+    }
 }
 
+/// 计算单个提交的稳定 patch-id（`git patch-id --stable`）；合并提交或取 diff 失败返回 `None`。
+fn patch_id(root: &Path, sha: &str) -> Option<String> {
+    let diff = Command::new("git")
+        .args(["show", "--format=", "--patch", "--no-color", sha])
+        .current_dir(root)
+        .output()
+        .ok()?;
+    if !diff.status.success() || diff.stdout.is_empty() {
+        return None;
+    }
+    let mut child = Command::new("git")
+        .args(["patch-id", "--stable"])
+        .current_dir(root)
+        .stdin(std::process::Stdio::piped())
+        .stdout(std::process::Stdio::piped())
+        .spawn()
+        .ok()?;
+    {
+        use std::io::Write;
+        let stdin = child.stdin.as_mut()?;
+        if stdin.write_all(&diff.stdout).is_err() {
+            return None;
+        }
+    }
+    let out = child.wait_with_output().ok()?;
+    if !out.status.success() {
+        return None;
+    }
+    let text = String::from_utf8_lossy(&out.stdout);
+    let pid = text.split_whitespace().next()?.to_string();
+    if pid.is_empty() { None } else { Some(pid) }
+}
+
+fn patch_ids(root: &Path, shas: &[String]) -> HashMap<String, String> {
+    let mut map = HashMap::new();
+    for sha in shas {
+        if let Some(pid) = patch_id(root, sha) {
+            map.insert(sha.clone(), pid);
+        }
+    }
+    map
+}
+
+/// rebase 是否在进行中。`root.join(".git")` 对 linked worktree 不成立（`.git` 是文件），
+/// 故统一走 `git rev-parse --git-path rebase-merge|rebase-apply` 取真实路径。
 fn rebase_in_progress(root: &Path) -> bool {
-    root.join(".git").join("rebase-merge").is_dir() || root.join(".git").join("rebase-apply").is_dir()
+    for name in ["rebase-merge", "rebase-apply"] {
+        let Ok(out) = git(root, &["rev-parse", "--git-path", name]) else {
+            continue;
+        };
+        let rel = out.trim();
+        if rel.is_empty() {
+            continue;
+        }
+        let path = Path::new(rel);
+        let abs = if path.is_absolute() {
+            path.to_path_buf()
+        } else {
+            root.join(path)
+        };
+        if abs.exists() {
+            return true;
+        }
+    }
+    false
 }
 
 fn envelope(code: i32, action: &str, message: String, data: serde_json::Value) -> Envelope {
@@ -171,7 +276,16 @@ pub fn pull(root: &Path) -> Envelope {
         Err(err) => return envelope(EXIT_GIT, "pull", format!("log 失败：{err}"), json!({})),
     };
     let post = parse_oneline(&log2);
-    let Classified { lost, dropped, extra } = classify(&pre_flagged, &post);
+    let pre_shas: Vec<String> = pre_flagged.iter().map(|(_, sha, _)| sha.clone()).collect();
+    let pre_patch = patch_ids(root, &pre_shas);
+    let post_shas: Vec<String> = post.iter().map(|(sha, _)| sha.clone()).collect();
+    let post_patch = patch_ids(root, &post_shas);
+    let Classified {
+        lost,
+        dropped,
+        extra,
+        rewritten,
+    } = classify(&pre_flagged, &post, &pre_patch, &post_patch);
     let head = git(root, &["rev-parse", "--short", "HEAD"])
         .map(|v| v.trim().to_string())
         .unwrap_or_default();
@@ -181,6 +295,12 @@ pub fn pull(root: &Path) -> Envelope {
     }
     if !extra.is_empty() {
         parts.push(format!("rebase 后多出 {} 件", extra.len()));
+    }
+    if !rewritten.is_empty() {
+        parts.push(format!(
+            "待复核 {} 件（patch-id 不可得或内容被冲突解决改写，按标题配对）",
+            rewritten.len()
+        ));
     }
     if !lost.is_empty() {
         parts.push("事故：非 patch-identical 提交被判弃！先 git reflog 核对，确认后 git reset --hard 回到 rebase 前，再按 rules/06 上报，禁止静默。".to_string());
@@ -201,6 +321,7 @@ pub fn pull(root: &Path) -> Envelope {
             "lost": lost,
             "dropped": dropped,
             "extra": extra,
+            "rewritten": rewritten,
         }),
     )
 }
@@ -283,13 +404,20 @@ mod tests {
         items.iter().map(|(s, t)| (s.to_string(), t.to_string())).collect()
     }
 
+    fn pids(items: &[(&str, &str)]) -> HashMap<String, String> {
+        items.iter().map(|(s, p)| (s.to_string(), p.to_string())).collect()
+    }
+
     #[test]
-    fn classify_all_kept() {
+    fn classify_all_kept_by_patch_id() {
         let c = classify(
             &pre(&[("+", "a1", "甲"), ("+", "a2", "乙")]),
             &post(&[("b1", "甲"), ("b2", "乙")]),
+            &pids(&[("a1", "p1"), ("a2", "p2")]),
+            &pids(&[("b1", "p1"), ("b2", "p2")]),
         );
         assert!(c.lost.is_empty() && c.dropped.is_empty() && c.extra.is_empty());
+        assert!(c.rewritten.is_empty());
     }
 
     #[test]
@@ -297,6 +425,8 @@ mod tests {
         let c = classify(
             &pre(&[("+", "a1", "甲"), ("-", "a2", "乙（已在远程）")]),
             &post(&[("b1", "甲")]),
+            &pids(&[("a1", "p1")]),
+            &pids(&[("b1", "p1")]),
         );
         assert!(c.lost.is_empty());
         assert_eq!(c.dropped, vec![("a2".to_string(), "乙（已在远程）".to_string())]);
@@ -305,29 +435,75 @@ mod tests {
 
     #[test]
     fn classify_plus_dropped_is_lost() {
-        let c = classify(&pre(&[("+", "a1", "甲"), ("+", "a2", "乙")]), &post(&[("b1", "甲")]));
+        let c = classify(
+            &pre(&[("+", "a1", "甲"), ("+", "a2", "乙")]),
+            &post(&[("b1", "甲")]),
+            &pids(&[("a1", "p1"), ("a2", "p2")]),
+            &pids(&[("b1", "p1")]),
+        );
         assert_eq!(c.lost, vec![("a2".to_string(), "乙".to_string())]);
         assert!(c.dropped.is_empty());
     }
 
+    /// 审计 C-11 的核心回归：**同标题、不同补丁**不得被当作“仍在后段”。
     #[test]
-    fn classify_duplicate_subjects() {
+    fn classify_same_subject_different_patch_is_lost() {
         let c = classify(
             &pre(&[("+", "a1", "同题"), ("+", "a2", "同题")]),
             &post(&[("b1", "同题")]),
+            &pids(&[("a1", "p1"), ("a2", "p2")]),
+            &pids(&[("b1", "p1")]),
         );
-        assert_eq!(c.lost.len(), 1);
+        assert_eq!(c.lost.len(), 1, "{:?}", c.lost);
+        assert_eq!(c.lost[0].0, "a2");
+        assert!(c.rewritten.is_empty());
+    }
+
+    /// patch-id 不可得（合并提交）时按标题配对，记 rewritten 供人工复核，不误判丢失。
+    #[test]
+    fn classify_without_patch_id_falls_back_to_subject_as_rewritten() {
+        let c = classify(
+            &pre(&[("+", "a1", "甲")]),
+            &post(&[("b1", "甲")]),
+            &pids(&[]),
+            &pids(&[("b1", "p9")]),
+        );
+        assert!(c.lost.is_empty());
+        assert_eq!(c.rewritten, vec![("a1".to_string(), "甲".to_string())]);
+    }
+
+    /// 冲突解决改写内容：标题相同、patch-id 变化。
+    #[test]
+    fn classify_rebased_rewrite_is_reported_not_lost() {
+        let c = classify(
+            &pre(&[("+", "a1", "甲")]),
+            &post(&[("b1", "甲")]),
+            &pids(&[("a1", "p1")]),
+            &pids(&[("b1", "p2")]),
+        );
+        assert!(c.lost.is_empty());
+        assert_eq!(c.rewritten.len(), 1);
     }
 
     #[test]
     fn classify_extra_detected() {
-        let c = classify(&pre(&[("+", "a1", "甲")]), &post(&[("b1", "甲"), ("b2", "来历不明")]));
+        let c = classify(
+            &pre(&[("+", "a1", "甲")]),
+            &post(&[("b1", "甲"), ("b2", "来历不明")]),
+            &pids(&[("a1", "p1")]),
+            &pids(&[("b1", "p1"), ("b2", "p2")]),
+        );
         assert_eq!(c.extra, vec!["来历不明".to_string()]);
     }
 
     #[test]
     fn classify_only_dash_all_dropped() {
-        let c = classify(&pre(&[("-", "a1", "一"), ("-", "a2", "二")]), &post(&[]));
+        let c = classify(
+            &pre(&[("-", "a1", "一"), ("-", "a2", "二")]),
+            &post(&[]),
+            &pids(&[]),
+            &pids(&[]),
+        );
         assert!(c.lost.is_empty() && c.extra.is_empty());
         assert_eq!(c.dropped.len(), 2);
     }
