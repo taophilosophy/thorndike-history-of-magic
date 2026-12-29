@@ -5815,7 +5815,7 @@
       "分析提要：不生成 .md，保留于本台账与章（或节）文件内。",
       "卷三、四、六卷末索引虽未列于初印 CONTENTS，仍建 Indices/ 子目录文件并列入 SUMMARY（ADR-0165，2026-12-29 用户裁定“建文件并入目录”）；卷四 ERRATA AND ADDENDA 建 Errata_and_Addenda.md 并列入 SUMMARY。"
     ],
-    "paths_count": 352,
+    "paths_count": 351,
     "max_path_len": 186,
     "sample_paths": [
       "Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Preface.md",

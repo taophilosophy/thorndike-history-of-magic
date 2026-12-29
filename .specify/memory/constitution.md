@@ -14,7 +14,7 @@
 
 ### III. 单一事实源
 
-目录结构以 `zh/SUMMARY.md` 为唯一数据源；术语与人名以 `baseline/termbase/terms.tbx`、`baseline/termbase/persons.tbx` 为唯一机器事实源（TBX-Core；SEP-CN `sep-cn` 剖面快照），`zh/shu-yu-biao.md`、`zh/ren-ming-biao.md` 为 `sep termbase render` 的装配产物、禁手改（ADR-0106／ADR-0127／ADR-0129／ADR-0135）；底本与版本钉以 `baseline/sources.json`、`baseline/alt-sources.json` 为准；任务状态以 `tasks/` 下的任务记录为准；根级布局以 `rules/layout.json` 为准。任何地方出现两个说法，以登记在案的单一源为准并修正另一处。
+目录结构以 `baseline/toc.json` 为唯一结构事实源，`en/SUMMARY.md`、`zh/SUMMARY.md`、`ru/SUMMARY.md` 为 `thorndike summary build` 自该文件确定性生成的装配产物、**禁手改**（ADR-0160／ADR-0161／ADR-0167）；根 `.gitbook.yaml` 的 `summary` 仍指 `zh/SUMMARY.md`，仅表 GitBook 展示入口，不构成第二事实源。术语与人名以 `baseline/termbase/terms.tbx`、`baseline/termbase/persons.tbx` 为唯一机器事实源（TBX-Core；SEP-CN `sep-cn` 剖面快照），`zh/shu-yu-biao.md`、`zh/ren-ming-biao.md` 为 `sep termbase render` 的装配产物、禁手改（ADR-0106／ADR-0127／ADR-0129／ADR-0135）；底本与版本钉以 `baseline/sources.json`、`baseline/alt-sources.json` 为准；任务状态以 `tasks/` 下的任务记录为准；根级布局以 `rules/layout.json` 为准。任何地方出现两个说法，以登记在案的单一源为准并修正另一处。
 
 ### IV. 流程先行、高频小步提交
 
@@ -44,6 +44,6 @@
 
 宪法优先于其他一切实践规范；修订须在提交信息中注明“修订宪法 vX.Y”并说明理由。运行期开发指引见 `AGENTS.md`、`rules/00-book-project.md` 与各工程规格。
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-16 | **Last Amended**: 2026-12-27
+**Version**: 1.3.0 | **Ratified**: 2026-12-16 | **Last Amended**: 2026-12-29
 
-修订记录：v1.1.0（2026-12-19，ADR-0131）：第 I 条补八卷初版初印文字基准与扫描底本分离（ADR-0130）；第 III 条改为 TBX 唯一机器源、两 Markdown 登记册为渲染装配产物。v1.1.1（2026-12-20，ADR-0135）：第 III 条登记册渲染命令改为 `sep termbase render`（术语人名库为 SEP-CN `sep-cn` 剖面快照，两 MD 禁手改不变）。v1.1.2（2026-12-25，ADR-0154）：第 I 条文字基准部分同步 ADR-0145（默认正确文本改为各卷最新订正重印／再版读法，初版初印保留为底本扫描记录与页锚基准；所有差异登记并逐条裁定）。v1.2.0（2026-12-27，ADR-0156）：附加约束增工具链铁律条（全仓 LLVM 原生、淘汰 MSVC 工具链通道、禁 GNU 构建工具；正文见 `rules/05/rust-engineering.md` §11）。
+修订记录：v1.1.0（2026-12-19，ADR-0131）：第 I 条补八卷初版初印文字基准与扫描底本分离（ADR-0130）；第 III 条改为 TBX 唯一机器源、两 Markdown 登记册为渲染装配产物。v1.1.1（2026-12-20，ADR-0135）：第 III 条登记册渲染命令改为 `sep termbase render`（术语人名库为 SEP-CN `sep-cn` 剖面快照，两 MD 禁手改不变）。v1.1.2（2026-12-25，ADR-0154）：第 I 条文字基准部分同步 ADR-0145（默认正确文本改为各卷最新订正重印／再版读法，初版初印保留为底本扫描记录与页锚基准；所有差异登记并逐条裁定）。v1.2.0（2026-12-27，ADR-0156）：附加约束增工具链铁律条（全仓 LLVM 原生、淘汰 MSVC 工具链通道、禁 GNU 构建工具；正文见 `rules/05/rust-engineering.md` §11）。v1.3.0（2026-12-29，ADR-0168）：第 III 条目录结构单一事实源由 `zh/SUMMARY.md` 改为 `baseline/toc.json`，三语 SUMMARY 明确为 `thorndike summary build` 装配产物且禁手改，`.gitbook.yaml` 只作 GitBook 展示入口（同步 ADR-0160／0161／0167）。

@@ -37,7 +37,7 @@
 
 ## 3. GitBook 目录与命名
 
-3.1 目录结构（**唯一事实源**：`baseline/toc.json` 的 `structure`，ADR-0160／ADR-0163；每语言 327 个结构 `.md`＋15 个目录，路径 342 条；其中 4 个章目录与 17 个节文件）：
+3.1 目录结构（**唯一事实源**：`baseline/toc.json` 的 `structure`，ADR-0160／0163／0165／0168；计数由 `check_structure_counts` 复算，禁手写）：
 
 ```text
 zh/ 与 en/ 逐字镜像；下为卷 I 示例：
@@ -74,7 +74,7 @@ zh/ 与 en/ 逐字镜像；下为卷 I 示例：
 ```
 
 * 每卷卷根另含 `00_Front_Matter.md`（卷首前置页，非结构条目，不列入 `paths.tsv` 与 SUMMARY 链接）；卷一另含 `Contents_Volume_II.md`（p.vii–p.viii 合刊目录续页，属卷二、不入卷一结构）。两者页锚照原书。
-* 结构 `.md` 总数 327／语言：章文件 227（其中 4 章为章目录：章文 `00_<English_Title>.md`＋最细粒度节文件 17）、前置 4、编前言 3、附录 68、索引 8；分卷：I 51、II 51、III 75、IV 54、V 33、VI 21、VII 23、VIII 19。目录：5 Book＋4 Appendices＋2 Indices＋4 章目录。分析提要（114）不拆文件，保留 `baseline/toc.json` 与章（节）文件内。
+* 结构 `.md` 总数 **337**／语言：章文件 227（4 章为章目录：章文 `00_<English_Title>.md`＋节文件 17）、前置 4、编前言 3、附录 68、索引 17、勘误附页 1（卷四 `Errata_and_Addenda.md`，ADR-0166）；分卷：I 51、II 51、III 78、IV 58、V 33、VI 24、VII 23、VIII 19。目录 **14** 条：5 Book＋4 Appendices＋5 Indices（ADR-0165 增三本）。去重 `path` 351。分析提要（114）不拆文件，保留 `baseline/toc.json` 与章（节）文件内。
 * **章下级标题拆文件（ADR-0163）**：SUMMARY 章下有更细粒度标题时，该章改为以章为名的目录 `<NN_English_Title>/`，章文为 `00_<English_Title>.md`；最细粒度标题各为独立 `.md`，文件名＝该标题 SUMMARY 题去页码转 slug（罗马号前缀＋英文题下划线，如 `I_Its_Place_in_the_History_of_Science.md`）；存在多级标题时以最细粒度为准、中间层建子目录镜像层级；SUMMARY 节标题行由注记行改链接行。无下级标题的章仍为单文件 `NN_English_Title.md`。当前 4 章 17 节：I 第 2 章（5）、I 第 4 章（3）、II 第 59 章（5）、II 第 61 章（4）；`ru/` 对应现覆盖的 I 第 2／4 章（8 节）。
 
 3.2 卷文件夹固定英文名：
@@ -94,7 +94,7 @@ zh/ 与 en/ 逐字镜像；下为卷 I 示例：
 
 3.3 层级与命名：章文件 `NN_English_Title.md`，`NN` 为原书连续章号两位（I 1–34、II 35–72、III 1–37、IV 38–67、V 1–30、VI 31–48、VII 1–23、VIII 24–40；卷一第 1–23 章沿用既定 `ru-sources.json`／`ru/` 文件名）；标题为英文 slug（ASCII 字母、数字、下划线，不含空格与冒号）。前置条目、编前言（对应 Book 下 `00_Foreword.md`）、附录（`Appendices/NN_Title.md`，原书编号 III 01–38、IV 39–62、V 01–03、VI 04–06）、索引（I、II `Indices/General.md`／`Bibliographical.md`／`Manuscripts.md`；VIII 卷根 `General_Index.md`、`Index_of_ManusCripts.md`）路径以 `baseline/toc.json` 为准。章下有更细粒度标题（`sections` 及更深）时，按 ADR-0163 拆章目录与节文件（见 §3.1）；目录最深至 `toc.json` 的最细粒度；卷三、四、六卷末未列索引不入本批（ADR-0162）。
 
-3.4 `en/` 与 `zh/` 的卷、编、章、附录、索引相对路径逐字镜像；`ru/` 仅映射卷一 Book I–II（章 1–23，ADR-0160-7）；每语言各自 `SUMMARY.md`（`en/SUMMARY.md`、`zh/SUMMARY.md`、`ru/SUMMARY.md`）；`zh/SUMMARY.md` 是 GitBook 目录唯一数据源（根 `.gitbook.yaml`），其链接文字与对应 `zh/` 文件 H1 逐字一致。中文标题显示在 `zh/SUMMARY.md` 链接文字中。
+3.4 `en/` 与 `zh/` 的卷、编、章、附录、索引相对路径逐字镜像；`ru/` 仅映射卷一 Book I–II（章 1–23，ADR-0160-7）；`zh/SUMMARY.md` 链接文字与对应 `zh/` 文件 H1 逐字一致，中文标题显示于其链接文字。三语 SUMMARY 与单一事实源见 §3.7（宪法第 III 条 v1.3.0）。
 
 3.5 登记册（ADR-0127，承 ADR-0106）：术语与人名的**唯一机器事实源**为 `baseline/termbase/terms.tbx` 与 `baseline/termbase/persons.tbx`（TBX-Core；本书已复用 SEP-CN `9c61660f9` 快照，保留 `sep-cn/term`／`sep-cn/person` 剖面，ADR-0135）；`zh/shu-yu-biao.md` 与 `zh/ren-ming-biao.md` 是 `sep termbase render` 生成的装配产物，**禁手改**；`sep termbase check --kind terms|persons --idempotent`、`sep termbase render --kind terms|persons --check`、`sep termbase check-md --kind terms|persons` 验 TBX 与装配产物一致性。TBX 剖面以 `baseline/termbase/tbx-profile.md`、`tbx-person-profile.md`（SEP-CN 原样）为准。新增术语／人名须先入 TBX，再重渲染。后续 I 组（SEP-CN 073-I）增量待后续按快照同步。
 
@@ -107,10 +107,10 @@ zh/ 与 en/ 逐字镜像；下为卷 I 示例：
 
 3.7 SUMMARY 行形态与 1:1 目录（ADR-0161）：
 
-* `en/SUMMARY.md`、`zh/SUMMARY.md`、`ru/SUMMARY.md` 均是原书 CONTENTS 的 1:1 复刻，由脚本自 `baseline/toc.json` 生成，禁手改。
+* `en/SUMMARY.md`、`zh/SUMMARY.md`、`ru/SUMMARY.md` 均为原书 CONTENTS 的 1:1 复刻，由 `thorndike summary build` 自 `baseline/toc.json` 确定性生成，禁手改（ADR-0167）。
 * 三种行形态：**链接行** `* [题](路径)`（前置、编前言、章、附录、索引）；**分组行** `* \*题`（卷、编、附录组、索引组，须带子条目，ADR-0057）；**注记行** `* 题`（无链接、无 `\*`，承载节标题、分析提要与页码，不自成页面）。
 * 节标题（17）与提要在所属章链接行下：有章目录的 4 章，节标题为链接行（指向章目录内节 `.md`）；其余章的节标题与全部分析提要（114，`zh/` 取 `zh_synopsis`）为注记行（提要再缩进一级）；卷首页 `00_Front_Matter.md` 为卷下首个链接行。
-* `baseline/toc.json` 为唯一生成源；`zh_title`、`zh_synopsis` 为中文题与提要的机器事实源，改中文题须改该文件后重生成。
+* `baseline/toc.json` 为目录结构**唯一事实源**；`.gitbook.yaml` 的 `summary` 指 `zh/SUMMARY.md`，仅表展示入口（宪法 III v1.3.0）。`zh_title`、`zh_synopsis` 为中文题与提要机器事实源，改中文题须改该文件后重生成。
 
 ## 4. 中文译文与页码脚注（`zh/`）
 

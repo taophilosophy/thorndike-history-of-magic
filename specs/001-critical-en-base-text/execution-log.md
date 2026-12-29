@@ -346,3 +346,25 @@
 * **门禁**：`check summary` 336／336 ok；`check repo` ok；`check pages`／`check transcription` ok；`fb2 render --check` ok（matches）；en／zh／ru markdownlint 0 issues；三语 SUMMARY 链接 miss 0。
 * **复核补遗**（本次）：`toc.json` `sample_paths` 旧 `02_Plinys_Natural_History.md` 改新路径并增节例；`rules/00` §3.1 树例与 §3.7 节标题行更新；`baseline/README.md` `toc.json` 计数改 327／15／342 并注 ADR-0163；ADR-0160／0161 加修订注；ADR-0163 与 evidence report 的节文件合计数 51→42 勘误；README 补 0162／0163 行；本日志补记。
 * **证据**：`specs/001-critical-en-base-text/results/2026-12-29-section-split/report.md`。
+
+## 2026-12-29（卷末索引实测、未列索引建文件、勘误登记与 SUMMARY 生成器：ADR-0164～0167）
+
+* **用户裁定（逐条）**：ADR-0164「先核查物理书目录再讨论 2」；ADR-0165「建文件并入目录」；ADR-0166 出版方自印勘误页按 `printed_erratum` 登记；ADR-0167 SUMMARY 生成器 Rust 化进工具链、`en` 对齐文件 H1、`zh` 保持现状、H1 比对忽略大小写。
+* **ADR-0164（`7597513`，已推送）**：以页图逐页实测收口 `unlisted_indices`，`status` 由 `physical_present_verified_partial` 改 `physical_present_verified`，登记十项索引的标题页与起止页锚（印刷页＋PDF 页，对开扫描按 L／R 半页计）；撤销卷三误挂的 BIBLIOGRAPHICAL INDEX；解释卷六 4 本后印本目录末多出的三条索引为后印形态。
+* **ADR-0165（`8f9ccdf`，已推送）**：卷三／四／六九本未列索引建 `Indices/` 子目录文件、卷四 `ERRATA AND ADDENDA` 建 `Errata_and_Addenda.md`，并入三语 SUMMARY；`incipit` 中文定名“开篇辞”（候选，`7c637d9` 另提交待术语员登记）；`en/` 正文 `.md` 336 → 346。
+* **ADR-0166（`57985ea`，已推送）**：卷四 22 条出版方自印勘误入 `baseline/errata/errata.jsonl` 的 `errata-vol04`，新增 `comparison_type=printed_erratum` 与 `errata_page` 字段及 Schema 校验。
+* **ADR-0167（`77144a0`，已推送）**：新增 `thorndike summary build`（`--check` 只读比对、`--lang` 限单语、幂等原子写）；`en` 题去原书编号前缀以对齐文件 H1、`ru` 取文件 H1、`zh` 不变；`check summary` 由 `zh` 扩至三语（727 链接）；H1 比对忽略大小写；`summary-build` 并入 `check all`／`repo`。
+* **文档同步（`fbef1ff`／`06b5825`，已推送）**：`AGENTS.md` 硬约束表与工程门禁补 `summary build --check` 及“三语 SUMMARY 禁手改”；`README.md` 由“七项只读判据”改“九项判据”；`check summary` 帮助文字改三语表述。
+* **门禁**：`check all` 9 项 ok；`cargo test --locked` 全绿；`clippy -D warnings -D unsafe_code`、`fmt --check`、`cargo deny check`、`cargo doc -D warnings` 全过；本批文档 markdownlint 0 issue。
+
+## 2026-12-29（全量复核补遗：ADR-0168，宪法 v1.3.0 与结构计数复算）
+
+* **用户指令**：「先全量复核补遗」；复核出 7 条问题后用户回复「复核后全部批准」（Q1–Q7）。
+* **复核范围与结论**：门禁九项全绿（`sources` 8/8、`summary` 727 链接三语、`quotes` 347 文件 0 issue、`summary-build` matched=3、`toolchain` 0 违例、`junk` 0 unknown、`transcription` 23 台账、`pages` 0 译文标记）；ADR 文件与索引一一对应无悬空；`en`／`zh`／`ru` 三语 SUMMARY 链接与文件逐字 1:1（346／346／35，`Contents_Volume_II.md` 按 §3.1 不入 SUMMARY 系既定口径）。
+* **Q1 删除 `ru` 孤儿文件**：`ru/…/02_Plinys_Natural_History/00_Foreword.md` 与 `Book_I/00_Foreword.md` 逐字相同（MD5 均 `b722b012cba97ee9718dcc9f5f4aef84`），系 ADR-0163（`528b84b`）复制而非移动的残留，且不在 `ru/SUMMARY.md` 中；`git rm` 删除。
+* **Q2 宪法升 v1.3.0**：第 III 条首句改为「目录结构以 `baseline/toc.json` 为唯一结构事实源，三语 SUMMARY 为 `thorndike summary build` 装配产物、禁手改；`.gitbook.yaml` 的 `summary` 仅表 GitBook 展示入口，不构成第二事实源」；`Version` 1.2.0 → 1.3.0、`Last Amended` 2026-12-29、修订记录增 v1.3.0 条；`rules/00` §3.4 同措辞。
+* **Q3／Q5 文档口径**：`specs/001/spec.md` 上位行宪法版本 v1.1.1 → v1.3.0，并把 ADR-0159～0168 补入上位 ADR 清单；`rules/00` §3.7 首条“由脚本自 `toc.json` 生成”改“由 `thorndike summary build` 自 `baseline/toc.json` 确定性生成，禁手改（ADR-0167）”。
+* **Q6 结构计数复算门禁**：`thorndike-core/src/summary.rs` 新增 `collect_paths`／`check_structure_counts`／`count_section_files`，`summary build --check` 时复算 `toc.json` 自报的 `paths_count`／`section_files_count`，违规码 `E_TOC_STRUCTURE_MISSING`／`E_TOC_PATHS_COUNT`／`E_TOC_SECTION_FILES`，并入既有 `summary-build` 门禁（不新增 `check` 子命令，项数仍 9）。首次运行即抓到真实漂移：`paths_count` 记 352、实测 351，已改为 351；`section_files_count` 17 复算正确。单测还暴露并修正初稿 `count_section_files` 的重复计数缺陷（同时下钻 `sections` 与遍历全部字段）。新增 6 单测，`summary` 模块 25 → 31。
+* **Q4／Q7 记录补登**：`CHANGELOG.md` `[Unreleased] / Added` 补一条 2026-12-29 全批条目（ADR-0159～0168、`summary build`、727 链接、卷四 22 条勘误、宪法 v1.3.0、计数复算）；新建 `rules/adr/0168-宪法单一事实源修订与toc计数复算门禁.md` 并补 `rules/adr/README.md` 索引行；本日志即本条。
+* **门禁实测**：`cargo test --locked` **1193 passed／0 failed／48 ignored**；`summary build --check` 三语 matched=3 且 `structure_counts.paths_count` 记／实测均 351、`section_files_count` 均 17；`check all` 9 项 0 error 0 warning；fmt／clippy／deny／doc 全过。
+* **证据**：本日志；ADR-0168；`baseline/toc.json`（`paths_count=351`）。

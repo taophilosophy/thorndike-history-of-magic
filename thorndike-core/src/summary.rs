@@ -414,6 +414,121 @@ fn targets(lang_filter: Option<&str>) -> Result<Vec<(&'static str, &'static str)
     }
 }
 
+/// 递归收集 `toc.json` 中的全部 `path` 字段（去重后的集合）。
+fn collect_paths(value: &Value, out: &mut std::collections::BTreeSet<String>) {
+    match value {
+        Value::Object(map) => {
+            if let Some(path) = map.get("path").and_then(Value::as_str) {
+                out.insert(path.to_string());
+            }
+            for child in map.values() {
+                collect_paths(child, out);
+            }
+        }
+        Value::Array(items) => {
+            for item in items {
+                collect_paths(item, out);
+            }
+        }
+        _ => {}
+    }
+}
+
+/// 复算 `toc.json` 自报计数并与实测比对（ADR-0168）。
+///
+/// 背景：`structure.paths_count`、`structure.section_files_count` 长期为手写台账值，
+/// 从未被工具复算；实测已多次出现偏差（如 `paths_count` 记 352、实测 351）。
+/// 本函数把两个计数变为**可复算断言**：只在 `--check` 时执行，只读不写。
+///
+/// 口径：
+/// * `paths_count`：`volumes` 树内全部 `path` 字段的**去重**条数（含 `.md` 与非 `.md` 目录路径）。
+/// * `section_files_count`：`volumes` 树内带 `sections` 数组的章条目所生成的节文件总数
+///   （即所有 `sections[]` 深度最细粒度的 `.md` 条目数）。
+fn check_structure_counts(toc: &Value, outcome: &mut Outcome) {
+    let Some(structure) = toc.get("structure").and_then(Value::as_object) else {
+        outcome.err("E_TOC_STRUCTURE_MISSING", "`toc.json` 缺少 `structure` 对象");
+        return;
+    };
+    let volumes = toc.get("volumes").cloned().unwrap_or(Value::Null);
+
+    let mut paths = std::collections::BTreeSet::new();
+    collect_paths(&volumes, &mut paths);
+    let actual_paths = paths.len() as u64;
+
+    let declared_paths = structure.get("paths_count").and_then(Value::as_u64);
+    match declared_paths {
+        Some(d) if d == actual_paths => {}
+        Some(d) => outcome.err(
+            "E_TOC_PATHS_COUNT",
+            format!(
+                "`structure.paths_count` 记 {d}，实测 `volumes` 树内去重 path = {actual_paths}（差 {}）",
+                i128::from(d) - i128::from(actual_paths)
+            ),
+        ),
+        None => outcome.err(
+            "E_TOC_PATHS_COUNT",
+            format!("`structure.paths_count` 缺失或非无符号整数；实测 = {actual_paths}"),
+        ),
+    }
+
+    let actual_sections = count_section_files(&volumes);
+    let declared_sections = structure.get("section_files_count").and_then(Value::as_u64);
+    match declared_sections {
+        Some(d) if d == actual_sections => {}
+        Some(d) => outcome.err(
+            "E_TOC_SECTION_FILES",
+            format!("`structure.section_files_count` 记 {d}，实测节文件 = {actual_sections}"),
+        ),
+        None => outcome.err(
+            "E_TOC_SECTION_FILES",
+            format!("`structure.section_files_count` 缺失或非无符号整数；实测 = {actual_sections}"),
+        ),
+    }
+
+    outcome.data["structure_counts"] = serde_json::json!({
+        "paths_count": {"declared": declared_paths, "actual": actual_paths},
+        "section_files_count": {"declared": declared_sections, "actual": actual_sections},
+    });
+}
+
+/// 统计 `volumes` 树中的最细粒度节文件数（带 `sections` 的章条目下、无再下级 `sections` 的条目）。
+///
+/// `sections` 数组由本函数单独下钻，故遍历其余字段时跳过该键，避免重复计数。
+fn count_section_files(value: &Value) -> u64 {
+    let mut count = 0u64;
+    if let Value::Object(map) = value {
+        if let Some(sections) = map.get("sections").and_then(Value::as_array) {
+            for section in sections {
+                let has_children = section
+                    .as_object()
+                    .and_then(|o| o.get("sections"))
+                    .and_then(Value::as_array)
+                    .is_some_and(|a| !a.is_empty());
+                if has_children {
+                    count += count_section_files(section);
+                } else if section
+                    .as_object()
+                    .and_then(|o| o.get("path"))
+                    .and_then(Value::as_str)
+                    .is_some_and(|p| p.ends_with(".md"))
+                {
+                    count += 1;
+                }
+            }
+        }
+        for (key, child) in map {
+            if key != "sections" {
+                count += count_section_files(child);
+            }
+        }
+    } else if let Value::Array(items) = value {
+        for item in items {
+            count += count_section_files(item);
+        }
+    }
+    count
+}
+
 /// 执行 `summary build`。
 pub fn run(what: &SummaryWhat, root: &Path) -> Result<Outcome, AppError> {
     match what {
@@ -424,6 +539,11 @@ pub fn run(what: &SummaryWhat, root: &Path) -> Result<Outcome, AppError> {
                 serde_json::from_str(&text).map_err(|e| AppError::Data(format!("toc.json 不是有效 JSON：{e}")))?;
             let pairs = targets(lang.as_deref())?;
             let mut outcome = Outcome::new(serde_json::json!({"written": 0, "matched": 0, "languages": []}));
+            // ADR-0168：`--check` 时复算 `toc.json` 自报结构计数，杜绝手写台账漂移。
+            // 不限语言（`--lang` 也照常执行），因计数与语言无关；写盘路径不校验。
+            if *check {
+                check_structure_counts(&toc, &mut outcome);
+            }
             let mut written = 0usize;
             let mut matched = 0usize;
             let mut langs = Vec::new();
@@ -480,6 +600,10 @@ mod tests {
 
     fn toc() -> Value {
         json!({
+          "structure": {
+            "paths_count": 5,
+            "section_files_count": 1
+          },
           "volumes": [
             {
               "volume": 1, "roman": "I", "folder": "Vol_I",
@@ -611,6 +735,94 @@ mod tests {
         .unwrap_err();
         assert_eq!(err.exit_code(), 2);
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn structure_counts_accept_matching_declarations() {
+        let mut outcome = Outcome::new(json!({}));
+        check_structure_counts(&toc(), &mut outcome);
+        assert!(outcome.is_ok(), "{:?}", outcome.errors);
+        assert_eq!(outcome.data["structure_counts"]["paths_count"]["declared"], 5);
+        assert_eq!(outcome.data["structure_counts"]["paths_count"]["actual"], 5);
+        assert_eq!(outcome.data["structure_counts"]["section_files_count"]["actual"], 1);
+    }
+
+    #[test]
+    fn structure_counts_reject_paths_drift() {
+        let mut t = toc();
+        t["structure"]["paths_count"] = json!(6);
+        let mut outcome = Outcome::new(json!({}));
+        check_structure_counts(&t, &mut outcome);
+        let failure = outcome
+            .errors
+            .iter()
+            .find(|f| f.code == "E_TOC_PATHS_COUNT")
+            .expect("应报 paths_count 漂移");
+        assert!(failure.message.contains("记 6"), "{}", failure.message);
+        assert!(
+            failure.message.contains("实测 `volumes` 树内去重 path = 5"),
+            "{}",
+            failure.message
+        );
+    }
+
+    #[test]
+    fn structure_counts_reject_section_files_drift() {
+        let mut t = toc();
+        t["structure"]["section_files_count"] = json!(2);
+        let mut outcome = Outcome::new(json!({}));
+        check_structure_counts(&t, &mut outcome);
+        assert!(outcome.errors.iter().any(|f| f.code == "E_TOC_SECTION_FILES"));
+    }
+
+    #[test]
+    fn structure_counts_reject_missing_declarations() {
+        let mut t = toc();
+        t["structure"] = json!({});
+        let mut outcome = Outcome::new(json!({}));
+        check_structure_counts(&t, &mut outcome);
+        assert!(outcome.errors.iter().any(|f| f.code == "E_TOC_PATHS_COUNT"));
+        assert!(outcome.errors.iter().any(|f| f.code == "E_TOC_SECTION_FILES"));
+    }
+
+    #[test]
+    fn structure_counts_require_structure_object() {
+        let mut t = toc();
+        t.as_object_mut().unwrap().remove("structure");
+        let mut outcome = Outcome::new(json!({}));
+        check_structure_counts(&t, &mut outcome);
+        assert!(outcome.errors.iter().any(|f| f.code == "E_TOC_STRUCTURE_MISSING"));
+    }
+
+    #[test]
+    fn structure_counts_count_nested_sections_and_dedupe_paths() {
+        // 两级 sections：最细粒度两节计入 section_files_count；
+        // 重复的 path 只计一次（含非 .md 目录路径一并计入 paths_count）。
+        let t = json!({
+          "structure": {"paths_count": 6, "section_files_count": 3},
+          "volumes": [{
+            "folder": "Vol", "path": "Vol",
+            "items": [{
+              "kind": "chapter", "path": "Vol/C.md",
+              "sections": [
+                {"heading": "I", "path": "Vol/C/I.md"},
+                {"heading": "II", "path": "Vol/C/II",
+                 "sections": [
+                   {"heading": "A", "path": "Vol/C/II/A.md"},
+                   {"heading": "B", "path": "Vol/C/II/B.md"}
+                 ]}
+              ]
+            }, {"kind": "front", "path": "Vol/C.md"}]
+          }]
+        });
+        let mut outcome = Outcome::new(json!({}));
+        check_structure_counts(&t, &mut outcome);
+        assert!(outcome.is_ok(), "{:?}", outcome.errors);
+        // path 集合：Vol, Vol/C.md, Vol/C/I.md, Vol/C/II, Vol/C/II/A.md, Vol/C/II/B.md = 6
+        // （中间层目录 `Vol/C/II` 也是 path，按 paths_count 口径计入）。
+        assert_eq!(outcome.data["structure_counts"]["paths_count"]["actual"], 6);
+        // 最细粒度节：I.md、A.md、B.md = 3（中间层 Vol/C/II 不是 .md 且带子级，不计）。
+        assert_eq!(outcome.data["structure_counts"]["section_files_count"]["actual"], 3);
     }
 
     #[test]

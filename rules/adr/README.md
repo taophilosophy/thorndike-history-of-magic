@@ -199,6 +199,7 @@
 | [0165](0165-卷末未列索引与卷四勘误附页建文件并入目录.md) | 卷末未列索引与卷四勘误附页建文件并入目录：卷三／四／六九本索引建 `Indices/{General,Manuscripts,Incipits}.md`、卷四 `Errata_and_Addenda.md` 入 SUMMARY；`incipit` 中文定名“开篇辞”（大陆无审定词、简体论文有用例，待术语员登记）；页码尾缀取初印正文起页；路径 342→352；卷四 22 条勘误登记另批 | accepted（2026-12-29） |
 | [0166](0166-出版方自印勘误页登记.md) | 出版方自印勘误页登记：新增 `comparison_type=printed_erratum` 与可选 `errata_page` 对象（witness／scan_page／text）；`reprint` 改条件必填、`default_source` 三值；`first_printing.text` 须记勘误前原印读法不得写占位；卷四 22 条入 errata-vol04（20 直改／2 出注／1 仅登记） | accepted（2026-12-29） |
 | [0167](0167-SUMMARY生成器Rust化进工具链与三语H1门禁扩面.md) | SUMMARY 生成器 Rust 化进工具链与三语 H1 门禁扩面：新增 `thorndike summary build`（`--check` 只读比对、`--lang` 限单语），幂等原子写；en 题去原书编号前缀（对齐文件 H1）、ru 取文件 H1、zh 不变；`check summary` 由 zh 扩至三语（727 链接）；H1 比对忽略大小写；`summary-build` 并入 check all／repo；清偿 ADR-0165 第 8 条结构债 | accepted（2026-12-29） |
+| [0168](0168-宪法单一事实源修订与toc计数复算门禁.md) | 宪法第 III 条单一事实源修订（v1.3.0）与 `toc.json` 结构计数复算门禁：目录结构唯一事实源由 `zh/SUMMARY.md` 改为 `baseline/toc.json`（三语 SUMMARY 为 `summary build` 装配产物、禁手改；`.gitbook.yaml` 仅展示入口）；新增 `check_structure_counts` 复算 `paths_count`／`section_files_count`（违规码 `E_TOC_STRUCTURE_MISSING`／`E_TOC_PATHS_COUNT`／`E_TOC_SECTION_FILES`，并入 `summary-build` 门禁）；`paths_count` 352 → 351（实测值）；删除 `ru` 孤儿 `02_Plinys_Natural_History/00_Foreword.md`（ADR-0163 复制残留）；`rules/00` §3.4／§3.7 同步；6 单测 | accepted（2026-12-29） |
 
 ## 编号分界与上游 ADR 处置（ADR-0131，2026-12-19）
 
