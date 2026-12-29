@@ -10,7 +10,7 @@
 
 | 事实域 | 登记源 | 派生视图 / 校验工具 |
 | ---- | ---- | ---- |
-| 目录结构与标题 | `zh/SUMMARY.md` | 各文件 H1（CI 同步，别名行不覆盖）；`sep check summary` |
+| 目录结构与标题 | `baseline/toc.json`（宪法 III v1.3.0，ADR-0168） | 各文件 H1；三语 `SUMMARY.md` 为 `thorndike summary build` 装配产物、禁手改（ADR-0167）；`thorndike check summary` 验三语，`thorndike summary build --check` 拦手改 |
 | 学科分类目录 | `zh/mu-lu-s.md`（手编） | `sep check mulu` 对应性检测 |
 | 英文原文镜像 | `en/<letter>/<slug>.md`（管线转换，不入库） | `sep compare`、`sep check fidelity --gate`、`sep audit baseline` |
 | 术语译法 | `zh/shu-yu-biao.md` 登记册（ADR-0036 改名） | ——（发布词汇表已并网删除，ADR-0036） |

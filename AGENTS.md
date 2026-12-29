@@ -19,7 +19,7 @@
 | 任何任务开始 | `rules/00-book-project.md`、`rules/08-intent-first.md`；开工前标准筛查按 `rules/08-intent-first.md` §13 |
 | 转写底本 | `rules/00-book-project.md` §2；`baseline/sources.json`、`baseline/alt-sources.json`；`specs/001-critical-en-base-text/spec.md` |
 | 翻译、校对章节 | `rules/04-translation-workflow.md`、`rules/02-style.md`、`rules/03-terminology.md`、`rules/07-academic-norms.md`；六轴判据 `specs/060-six-axis-quality-gates/checklists/q1-cite.md` … `q6-punct.md`；试金石 `specs/060-six-axis-quality-gates/trial.md` |
-| 改目录、标题、结构 | `rules/00-book-project.md` §3；`rules/01-repository-structure.md`；`zh/SUMMARY.md`；根级布局唯一源 `rules/layout.json` |
+| 改目录、标题、结构 | `rules/00-book-project.md` §3；`rules/01-repository-structure.md`；**结构事实源 `baseline/toc.json`**（三语 SUMMARY 为生成物、禁手改）；根级布局唯一源 `rules/layout.json` |
 | 改 Rust 工具链 | `rules/05/rust-engineering.md`；`thorndike-core/README.md` |
 | 规则再基线 / 改规则 / 新增 ADR | `rules/00-book-project.md` §8–§9；`rules/adr/README.md`（编号分界）；`rules/README.md` |
 | 标准与合规 | `rules/standards.json`（唯一事实源）；`rules/08-intent-first.md` §13；`rules/10-standards-clauses.md` |

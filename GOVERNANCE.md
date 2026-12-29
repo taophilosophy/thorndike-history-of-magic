@@ -17,7 +17,7 @@
 
 1. **宪法与规则优先**：日常决策按 `rules/README.md` 的规范层级；结构、流程、标准与不可逆动作走 ADR（`rules/adr/`，只追加）。
 2. **知难行易**：新任务先写方向声明（目标／非目标／验收判据），再选手段；含糊先问不猜（`rules/08-intent-first.md`）。
-3. **单一事实源**：目录看 `zh/SUMMARY.md`；术语与人名看 `baseline/termbase/terms.tbx`／`persons.tbx`（`zh/shu-yu-biao.md`／`zh/ren-ming-biao.md` 为装配产物）；底本与版本钉看 `baseline/sources.json`／`baseline/alt-sources.json`；任务看 `tasks/`；标准看 `rules/standards.json`；根级布局看 `rules/layout.json`。
+3. **单一事实源**：目录结构看 `baseline/toc.json`（三语 `SUMMARY.md` 为 `thorndike summary build` 装配产物、禁手改；宪法 III v1.3.0，ADR-0168）；术语与人名看 `baseline/termbase/terms.tbx`／`persons.tbx`（`zh/shu-yu-biao.md`／`zh/ren-ming-biao.md` 为装配产物）；底本与版本钉看 `baseline/sources.json`／`baseline/alt-sources.json`；任务看 `tasks/`；标准看 `rules/standards.json`；根级布局看 `rules/layout.json`。
 4. **可追溯**：变更须有 commit、证据与必要的 ADR／任务记录；不以口头结论替代证据。`_sources/`、`state/`、`script/`、`target/` 不入库。
 5. **ADR 编号分界**：`0001`–`0126` 继承 SEP-CN 同号；`0127` 起为本仓自有；上游新 ADR 不按原号继承（`rules/adr/README.md`、`rules/00-book-project.md` §9.2）。
 

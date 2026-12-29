@@ -1094,8 +1094,8 @@ fn render_all(reg: &Registry, root: &Path) -> Result<(Vec<(String, String)>, Str
     if files.insert(front_path.clone(), render_front_matter(reg)).is_some() {
         return Err(AppError::Data(format!("生成文件路径重复：{front_path}")));
     }
-    // `ru/SUMMARY.md` 自 ADR-0161 起由 `baseline/toc.json` 生成（script/build_summaries.py，
-    // 1:1 复刻原书目录，含编／节标题／提要／页码尾缀）；本工具不再写 SUMMARY，避免覆盖。
+    // `ru/SUMMARY.md` 自 ADR-0161 起由 `baseline/toc.json` 生成（ADR-0167 起改为
+    // `thorndike summary build`，1:1 复刻原书目录，含编／节标题／提要／页码尾缀）；本工具不再写 SUMMARY，避免覆盖。
     let manifest = build_manifest(&rendered_books);
     Ok((files.into_iter().collect(), manifest))
 }
@@ -1495,7 +1495,7 @@ mod tests {
         assert!(front.contains("First Thirteen Centuries"));
         assert!(front.contains("Книга 1"));
         assert!(front.contains("1.fb2"));
-        // ADR-0161：SUMMARY 不再由 fb2 render 生成（改由 toc.json 脚本生成 1:1 目录）。
+        // ADR-0161／0167：SUMMARY 不再由 fb2 render 生成（改由 `thorndike summary build` 自 toc.json 生成 1:1 目录）。
         let rendered_books = [BookRendered {
             book: 1,
             files: vec![RenderedFile {

@@ -10,7 +10,7 @@
 
 | 路径 | 职责 | 是否入库 |
 | ---- | ---- | -------- |
-| `zh/` | 中文译本（GitBook 正文，当前仅骨架）；`SUMMARY.md` 为目录唯一源；`shu-yu-biao.md`／`ren-ming-biao.md` 为 TBX 装配产物 | 是 |
+| `zh/` | 中文译本（GitBook 正文，当前仅骨架）；`SUMMARY.md` 为 `thorndike summary build` 装配产物（禁手改，结构源为 `baseline/toc.json`，宪法 III v1.3.0）；`shu-yu-biao.md`／`ren-ming-biao.md` 为 TBX 装配产物 | 是 |
 | `en/` | 英文原文逐页转写，与 `zh/` 镜像 | 是 |
 | `ru/` | 俄语出版译本对照（GitBook 结构；独立 `ru/SUMMARY.md`；D-17／ADR-0146；非文字基准） | 是 |
 | `rules/` | 继承规则与 ADR（`00-book-project.md` 为本书覆盖层） | 是 |
@@ -37,7 +37,7 @@
 | `zh/` | 中文内容根：词条正文、`zh/SUMMARY.md`、`zh/mu-lu-s.md`、两本登记册、`zh/PROGRESS.md`、`zh/RELEASE-NOTES.md` 与中文目录 | 是 |
 | `html/` | 英文原始抓取 HTML（原始网页钉；ADR-0027 起入库，ADR-0062 绝对冻结）：`html/<slug>/index.html`，图片随包存 `html/<slug>/` | 是 |
 | `zh/qian-yan/`、`zh/guan-yu/` | 项目说明页（版权、日志、编辑信息等） | 是 |
-| `zh/SUMMARY.md` | **目录结构唯一数据源**，GitBook 侧边栏由它生成 | 是 |
+| `zh/SUMMARY.md` | SEP-CN 口径参照（不适用本书）：本书结构事实源为 `baseline/toc.json`，`zh/SUMMARY.md` 为 `thorndike summary build` 装配产物、禁手改（见下方本书覆盖注） | 是 |
 | `.gitbook.yaml` | GitBook 空间内容配置（ADR-0056）：根层一份对应中文空间（`summary: zh/SUMMARY.md`）；`en/.gitbook.yaml` 对应英文空间，其 `structure.summary` 指向生成物 `en/SUMMARY-en.md`（`sep check gen-en-summary` 派生，不手改） | 是 |
 | `zh/mu-lu-s.md` | 手工维护的 **分类目录** （独立于 SUMMARY 的学科分类视图） | 是 |
 | `baseline/termbase/terms.tbx` | 术语 **唯一机器载体**（TBX-Core；ADR-0106） | 是 |
@@ -106,7 +106,7 @@
 * 第一行 `# Table of contents` 绝对不能变更，否则 GitBook 同步失效。
 * 条目格式 `* [标题](路径)`，嵌套子条目缩进两格。
 * **无链接行**两类，**都不指向任何文件**：①**分组行**（集群占位母行）写作 `* \*分类名`，必须带子条目（空分组行是硬错误，`sep check summary` 实拦）；②**别名行**（标题含“——见 / — see”的 SEP 索引名）写作 `* \*X——见Y`，可无子条目。GitBook 要求一文件一页：分组行指向 `README.md`、别名行指向目标词条，都会让导入报 `multiple entries referencing`（ADR-0057、ADR-0060）。行首裸 `*` 须转义为 `\*`。
-* **改标题只改 `zh/SUMMARY.md` 一处**；各文件 H1 必须与条目文字一致，本地门禁与 CI 用同一检查器 `sep check summary` 实拦；改后跑 `sep check summary --sync-headers` 同步 H1（ADR-0024：CI 只校验，不再写回远端）。
+* **改标题只改 `baseline/toc.json` 一处**（`zh_title` 等），再跑 `thorndike summary build` 重生成三语 SUMMARY（生成物禁手改，ADR-0167／0168）；各文件 H1 必须与条目文字一致，本地门禁与 CI 用 `thorndike check summary`（三语）实拦（ADR-0024：CI 只校验，不再写回远端）。
 * 同步/校验时会把标题中的转义还原：`\*`→`*`、`\[`→`[`、`\]`→`]`。SUMMARY 源码内的这些转义是 markdown 链接语法所需，**保留不删**。
 * 首行是 `---`（YAML frontmatter）的文件（如 `zh/mu-lu-s.md`）不参与 H1 同步与校验。
 * 别名词条行（含 `— see`）左侧英文必须写目标词条的**完整标题**（`baseline/entries.json` 的 `title`），不得留截断片段（`in biology`、`and informed consent`）或索引倒装残段（`clinical research, ethics of`）；右侧 `— see` 之后仍写 SEP 索引名。门禁 `sep check summary` 的 `alias fragment` 项实拦（2026-11-07 裁定，ADR-0024）。

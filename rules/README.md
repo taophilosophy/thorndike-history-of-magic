@@ -177,7 +177,7 @@
 * 动笔前 → 先筛查适用标准：已登记清单（本文件“规范性引用标准”节）命中即引条款号；未登记域先检索 ISO/IEEE/国标/官方文档，吃透到条款级并落地；判“无适用”也留筛查结论（[08](08-intent-first.md) §13，ADR-0042）。
 * 批量批次（波次/战役）开工 → 先立卡钉基准、列作废条件；新手段先小样本试金石；自报完成须独立复算；返工先按四元组归因登记（specs/004 §五）再返工，同一缺口二次发案必须升级防线（[08](08-intent-first.md) §9–12，ADR-0039）。
 * 想用子代理（`Agent`／`Task`／workflow 扇出）跑任务 → 不许：主代理单干，翻译/检索/核对/工具一律主会话亲自做；仅当用户本轮提示词显式批准才可派发（[06](06-governance.md) §子代理禁用，ADR-0034）。
-* 改标题 → 只改 `zh/SUMMARY.md` 的链接文字，并同步对应 `zh/` 文件的 H1，使目录文字与 H1 一致；`thorndike check summary` 只读校验（本书无 `--sync-headers` 入口；SEP-CN 的 `sep check summary --sync-headers` 按 §8 不适用），CI 不写回（[01](01-repository-structure.md)、ADR-0024）。
+* 改标题 → **只改 `baseline/toc.json`**（`zh_title` 等），再跑 `thorndike summary build` 重生成三语 SUMMARY（生成物禁手改，ADR-0167／0168）；各文件 H1 须与目录条目文字一致，`thorndike check summary` 只读校验三语（本书无 `--sync-headers` 入口；SEP-CN 的 `sep check summary --sync-headers` 按 §8 不适用），CI 不写回（[01](01-repository-structure.md)、ADR-0024）。
 * 新术语／新人名 → 先入 `baseline/termbase/terms.tbx`／`persons.tbx`（TBX 唯一机器源；`sep-cn` 剖面快照，ADR-0135），再 `sep termbase render --kind terms|persons` 重渲染 `zh/shu-yu-biao.md`／`zh/ren-ming-biao.md`；两 MD 禁手改（[00](00-book-project.md) §3.5、[03](03-terminology.md)、ADR-0127／ADR-0129／ADR-0135）。
 * 登记译法与正文不一致 / `sep check terms --docs` 告警 → 先按 D1–D5 定性再处置（修复／登记／豁免），**不得机械替换**；涉译法抉择或登记改动须联网查证留凭证（[03](03-terminology.md)、[ADR-0048](adr/0048-术语落地差异处置标准.md)）。本书术语／人名门禁当前以 `sep termbase check --kind terms|persons --idempotent`、`sep termbase render --kind terms|persons --check`、`sep termbase check-md --kind terms|persons` 承担（ADR-0135）。
 * 动手翻译 → 先建/查任务 `tasks/`，按状态机推进，禁止跳步（[04](04-translation-workflow.md)）。

@@ -18,9 +18,9 @@ thorndike-core/
   src/fb2.rs           俄语 FB2 → GitBook Markdown 转换与 1:1 段落清单（001-J1，D-17／ADR-0146）
   src/rounds.rs        多轮独立直读记录校验、比较与 ALTO 4.4 导出（001-B0，D-14／ADR-0143）
   src/util.rs          文件遍历、SHA-256、罗马数字、引号与 JSON 辅助
-  src/checks/          八项只读检查器
+  src/checks/          九项只读检查器
     sources.rs         底本与对校（alt）PDF SHA-256 / 字节数 / 登记完整性
-    summary.rs         zh/SUMMARY.md 首行、链接与 H1 一致性
+    summary.rs         三语 SUMMARY 首行、链接与 H1 一致性（`zh` 必查、`en`／`ru` 存在即查，ADR-0167）
     quotes.rs          zh/ 禁止引号、直引号与配对
     doc_size.rs        规则 ≤300 行/30KB；一般文档 ≤1000 行/100KB
     junk.rs            根目录白名单（读 rules/layout.json 单源）
@@ -40,15 +40,23 @@ thorndike [--json] [--root <DIR>] check <WHAT>
 | `WHAT` | 作用 |
 | ------ | ---- |
 | `sources` | 核对 `baseline/sources.json`（8 底本）与 `baseline/alt-sources.json`（50 对校本，58 本口径，2026-12-22 起；见 `check all`）的 SHA-256、字节数、必填字段 |
-| `summary` | 核对 `zh/SUMMARY.md` 首行 `# Table of contents`、链接存在与目标 H1 一致 |
+| `summary` | 核对三语 `SUMMARY.md` 首行 `# Table of contents`、链接存在与目标 H1 一致（`zh` 必查、`en`／`ru` 存在即查；H1 比对忽略大小写，ADR-0167） |
 | `quotes` | 检查 `zh/` 中禁止的引号、直引号、成对性（跳过围栏代码块） |
 | `doc-size` | 单体文档体积预算（ADR 与参考方法论豁免） |
 | `junk` | 根目录白名单（ADR-0023）＋ Git 索引卫生（无控制字符/反斜杠路径、禁 `.py`/`.pdf`、单文件 ≤10 MiB，存在 `.git` 时生效） |
 | `pages` | 核对 `en/` 页锚点与 `zh/` 页码脚注；`zh/` 骨架态不产生待译告警 |
 | `transcription` | 页级/版式台账、页锚点顺序、脚注配对、页边段落小标题与分栏/续接一致性 |
 | `toolchain` | 工具链铁律（ADR-0156）：活体宿主属 LLVM 原生宿主集；`.cargo/config.toml`／`rust-toolchain.toml`／`deny.toml`／`.github/workflows/*.yml` 无 MSVC／GNU 目标与工具、action 钉 SHA、默认 shell 为 pwsh；违例码 `E_TOOLCHAIN_*`／`E_ACTION_UNPINNED` |
-| `all` | 聚合全部八项（含 8 底本与 50 对校本哈希，58 本口径；需本地 `_sources/`，缺失即 `E_SOURCE_MISSING`） |
-| `repo` | 聚合除 `sources` 外的七项（CI 用，无需 PDF） |
+| `summary-build` | 比对三语 `SUMMARY.md` 与 `baseline/toc.json` 生成结果（禁手改）；并复算 `structure.paths_count`／`section_files_count`（ADR-0167／0168；违例码 `E_SUMMARY_BUILD_DRIFT`／`E_TOC_STRUCTURE_MISSING`／`E_TOC_PATHS_COUNT`／`E_TOC_SECTION_FILES`） |
+| `all` | 聚合全部九项（含 8 底本与 50 对校本哈希，58 本口径；需本地 `_sources/`，缺失即 `E_SOURCE_MISSING`） |
+| `repo` | 聚合除 `sources` 外的八项（CI 用，无需 PDF） |
+
+### `thorndike summary` 子命令（ADR-0167）
+
+| 子命令 | 作用 |
+| ------ | ---- |
+| `summary build` | 由 `baseline/toc.json` 确定性生成三语 `SUMMARY.md`（原子写、幂等）；`--lang` 限单语（`en`／`zh`／`ru`） |
+| `summary build --check` | 只读比对既有 SUMMARY 与生成结果，不写盘（即 `check summary-build` 门禁，并复算 `toc.json` 结构计数） |
 
 ```text
 thorndike [--json] [--root <DIR>] termbase check
