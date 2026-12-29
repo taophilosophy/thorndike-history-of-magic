@@ -368,3 +368,16 @@
 * **Q4／Q7 记录补登**：`CHANGELOG.md` `[Unreleased] / Added` 补一条 2026-12-29 全批条目（ADR-0159～0168、`summary build`、727 链接、卷四 22 条勘误、宪法 v1.3.0、计数复算）；新建 `rules/adr/0168-宪法单一事实源修订与toc计数复算门禁.md` 并补 `rules/adr/README.md` 索引行；本日志即本条。
 * **门禁实测**：`cargo test --locked` **1193 passed／0 failed／48 ignored**；`summary build --check` 三语 matched=3 且 `structure_counts.paths_count` 记／实测均 351、`section_files_count` 均 17；`check all` 9 项 0 error 0 warning；fmt／clippy／deny／doc 全过。
 * **证据**：本日志；ADR-0168；`baseline/toc.json`（`paths_count=351`）。
+
+## 2026-12-29（V1.2 批A 三轮直读、第三读裁定与 rounds 判据改造：ADR-0169）
+
+* **用户裁定**：rounds 共识口径采「方案 A 分层共识」；并批准多个子代理用于 OCR 与第三读裁定。
+* **批 A 范围**：`vol1_1929_dli` scan 60–66（7 页）× 3 轮＋试金石 scan 60 第 4 轮＝22 份记录；`rounds check` 22/22 全绿 `ok`、0 error。
+* **派发纪律与自身纠错**：首轮派发提示误按 `{order,type,text}` 写 blocks（契约为 `{order,kind,lang,lines,text}`），受派子代理照此产出 12 份不合契约记录，被 `rounds check` 正确拦下（`E_ROUNDS_KIND`／`E_ROUNDS_HEAD`）；已写确定性归一脚本 `state/001-lane-V1.2/normalize_rounds.py`（字段映射、页眉页码槽位、页级语言标注、脚注块归属校验），全部记录归一后转绿。
+* **判据改造（ADR-0169，`b8f3179`／`e4f0703`／`247d6d0`／`7c906c2`）**：`normalize_compare` 归并跨行断词；`text_diff` 由行下标配对改**词级 LCS**；`bucket_text` 按块类别分桶（正文按序、页边与脚注按集合）；`layout_signature` 精简为页眉三槽／栏数／脚注栏数／页码；`whitespace` 只计数不阻断共识。`rounds` 单测 11 → 14。实测 `wording` 由 48／68／96 降到 3–16。
+* **第三读裁定（7 页全数，双路：主会话目视＋子代理像素实测）**：裁定记录 `state/001-lane-V1.2/ruling-pages/ruling_scan00{60..66}.json`。**双路 3 次结论冲突，全部回高倍裁切判定且全部为子代理正确、主会话目视错**：scan 63 页边两句（实为页边提要，非正文句）、scan 63 `55,`（实为逗号非句点）、scan 65 `kamkal`（实为 `kankal`，第三字母单拱 n）。教训写入 ADR-0169：裁定必须窄裁切高倍率，整页目视不可作最终依据。
+* **显式清单写回（14 处）**：`apply_explicit_fixes.py` 只做人工确认的精确串替换（词边界、幂等、先备份）。写回项：`Daresy→Daressy`、`déans→décans`、`79-90.→79-90`、`·Sethos→Sethos`（scan 60）；`Tî'i→Ti'i`、`marsuti`／`marsūti`→`marsûti`、`surnably→sumably`（scan 64）；`kamkal→kankal`、`biru→binu`（scan 65）；`Kenntniss→Kenntnis`、`Assyr-Babyl→Assyr.-Babyl`（scan 66）。写回后逐项核对「错误串已消失、正确串齐备、无误伤」（总体积差 18 字节＝14 处长度净变化）。
+* **事故（已修复并留痕）**：曾实现「从裁定文本自动抽取变体→正确读法」的全文替换，在 scan 63 把裁定里的对照项 `king.²`／`practiced.³`／`rite.⁴` 误当候选变体、替换为 `element.”¹`（同块 4 处重复）；`rounds check` 不报错（替换后仍合法），是人工核对差异未按预期下降时才发现。已用 `fix_scan63_corruption.py` 按原印词序精确回改，三轮恢复四串各一次；并**停用自动抽取**，改为显式清单。
+* **未决项（需用户裁定）**：合并行断词。各轮对行结构无共识（scan 63 `lines` r01=4 vs r03=41；scan 65 24 vs 40；scan 66 3 vs 36），合并行轮次把原书折行压成一行、断词写作 `intro-duced`，保留行轮次写作 `intro-\ndued`。后者违反 §3.2-3「lines 逐条对应原书印刷行」但没有比较器能安全归并（与真复合词 `Tigris-Euphrates` 无法从字符串区分）。实测 40 对断词词对（`extract_hyphen_pairs.py` 已提取）。三种处置（A 重做行结构／B 借词对清单归并／C 接受为永久待决）待裁。
+* **门禁实测**：`check all` 9 项 0 error 0 warning；`cargo test --locked` 1193＋322＋9 等全过 0 失败；`rounds check` 22/22；fmt／clippy（`-D warnings -D unsafe_code`）通过；本批 ADR 与记录 markdownlint 0 issue。
+* **证据**：`results/001-lane-V1.2/2026-12-29-batch-a-third-read.md`、`state/001-lane-V1.2/ruling-pages/ruling_scan00{60..66}.json`、`baseline/transcription/vol1/md-draft/en/_rounds/vol1_1929_dli/rounds-compare.jsonl`、ADR-0169。
