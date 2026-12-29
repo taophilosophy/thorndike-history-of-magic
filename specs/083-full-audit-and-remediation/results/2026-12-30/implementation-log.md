@@ -100,3 +100,24 @@
 | 壳仓 CodeQL | open 告警 **0**（4 条已 dismiss 并留缓解事实） |
 
 **仍需用户裁定/另行处理（不在本批）**：L 组（`RIGHTS.md` 单一法域论证、`ru/` 2018 俄译本无许可、`NOTICE` 法务表述）按指示最后处理；C-13 的 `termbase render --dry-run/--out` 未加（`cli.rs` 正被并发会话改写，改动会与其冲突；`SECURITY.md:22` 已如实描述现状）；C-14 `content.rs` unwrap 与 C-05/C-06 `rounds` 契约失配属并发会话写域，待其提交后统一验收。
+
+## 9 复核与补遗（用户“全部批准，复核，补遗，推送”，2026-12-30 23:5x UTC）
+
+**补遗提交（主仓）**
+
+| 提交 | 内容 |
+| --- | --- |
+| `23c683b` | ADR-0172（`rules/adr/0172-2026-12-30全仓审计整改裁定与新增门禁.md`＋索引行）：把本批裁定写成可追溯决策——`sep check` 只读、三条新机检、ADR 状态三词、SUMMARY 标记、PR 链接档、站点仓治理（缓存开关／fmt 门／security.txt 双落盘／ruleset 不加 required checks）、CodeQL dismiss 口径与后置清单。同步文档：`rules/05/ci-workflows.md`（quality 增 `sep check layout` 步骤＋门禁表增一行）、`rules/01-repository-structure.md`（目录表与 `layout.json` 的机检边界）、`format.yml`（说明 Rust 格式硬门在 quality，回应 P-05）、`AGENTS.md` 当前阶段增整改条目、`specs/083/.../audit/04-remediation-status.md`（48 项逐条状态对照）与 `00-INDEX.md` 目录 |
+| `973b964` | `specs/083-full-audit-and-remediation/spec.md` 增 §7（第二次审计入口），`specs/README.md` 的 083 条目补 results 链接 |
+
+**净克隆复核（`target/audit-work/verify-final`，`23c683b`，隔离自 HEAD 的 `--shared` 克隆）**
+
+| 门禁 | 结果 |
+| --- | --- |
+| `cargo fmt --all -- --check` | exit 0 |
+| `cargo test --locked` | **1,555 passed / 0 failed / 60 ignored**（含 `adr_index` 3/3、`json_validity` 1/1、`cli` 套件全绿） |
+| `cargo clippy --all-targets --locked -- -D warnings -D unsafe_code` | exit 0 |
+| `thorndike --json check repo` | exit 0，**0 error／0 warning**（含 `summary-build`、`fb2` 之外 9 项；`doc-size` 419 文件 0 issue） |
+| `sep --json check layout` | exit 0（`L2_missing_in_table`／`L3_no_index`／`L4_specs_violation` 全空，declared=50） |
+
+**三仓线上复核（复核时点）**：`https://taophilosophy.github.io/security.txt` **200**、`/zola-sep/security.txt` **200**；两站 `/.well-known/security.txt` **404**（Pages 不发布点目录，已在 ADR-0172 与两仓代码注释记录）；生产 `build-info.json` = `5a93c8c`／`eb41ca0c`／`8161a48`；演示 `build-info.json` = `8161a48`。
