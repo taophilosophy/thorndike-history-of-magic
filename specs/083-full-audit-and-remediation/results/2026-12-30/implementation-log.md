@@ -60,3 +60,25 @@
 - 主仓 CI：`gh run list --repo taophilosophy/thorndike-history-of-magic --limit 5`（`52621284246` CI success）。
 - 生产站：<https://taophilosophy.github.io/build-info.json>；部署 run `52618919577`；浏览器复测 `target/audit-report/evidence/browser-reports/prod-postfix.json`。
 - 演示站：<https://taophilosophy.github.io/zola-sep/build-info.json>；CI `52616843718`；Pages `52617772783`。
+
+## 5 第二批（2026-12-30 晚间；主仓 `87d774b`、`1cb2385`、`d8085db`、`dc87c82`）
+
+| 提交 | 内容 | 验证 |
+| --- | --- | --- |
+| `87d774b` | **D-07**：`rules/adr/README.md` 增“机读规范”（`proposed`／`accepted`／`superseded` 三词与历史写法映射）；ADR-0093 头部由 `superseded（复核独立性部分…）` 改为 `accepted（复核独立性部分由 ADR-0103 取代）`＋正文修订注；新增 `thorndike-core/tests/adr_index.rs`（头部↔索引一致、README 规范存在、历史写法归一 3 测试）。**D-08**：截断的 `textfree-check-vol1.json` 改名 `textfree-check-vol1.partial`（内容逐字保留）＋K3 报告 §11 记录；新增 `tests/json_validity.rs`（`git ls-files '*.json'` 全量 `serde_json` 解析）。**P-02**：`rules/layout.json` 15 个入库容器补 `index`／`index_exempt`（zh／en 以 `SUMMARY.md` 为索引）；`rules/01` 补 `.git`／`.markdownlint/` 两行；CI quality 增 `sep check layout` 步骤 | `sep check layout` **20 红 → 0**（L2 2＋L3 15＋L4 3 全清）；`adr_index` 3/3、`json_validity` 1/1；`cargo clippy -D warnings -D unsafe_code` 0；GitHub CI `52628447646`（`1cb2385`）**success**（含新 layout 门） |
+| `1cb2385` | **C-11 收口**：`qchain.rs` 六轴 `tool` 由 Python 文件名改为真实执行器 `sep audit cite|logic|…`；`sync_guard.rs` 判弃改 `git patch-id --stable` 主判据（同标题不同补丁不再误判“未丢”，patch-id 不可得时回退标题并记 `rewritten`），`rebase_in_progress` 改 `git rev-parse --git-path`（链接工作树可用）；**C-12** 口径边界入 `BOOK-ADAPTATION.md`（`sep check quotes` 与 `thorndike check quotes` 非同一判定面） | `sep-core --lib` **1,195 passed / 0 failed**；`sync_guard` 单测 8→11；`clippy -p sep-core --all-targets` 0；`qchain` 4/4 |
+| `d8085db` | **P-01**：`links.yml` 增 `pull_request`（`paths` 为 `**/*.md` 与 `.github/lychee.toml`）档，PR 走 `--offline` 站内检查并**硬阻断**；定时／手动仍只报告（`continue-on-error` 仅非 PR 生效） | YAML 通过；PR 档行为待首个 PR 实证（不影响 main 推送） |
+| `dc87c82` | 归档本次审计：`specs/083-full-audit-and-remediation/results/2026-12-30/`（`audit/00-INDEX.md`＋三册＋`consolidated-metrics.json`＋`implementation-log.md`）；原单文件 119,425 字节超 `check doc-size` 100 KB 上限，按 § 拆三册（内容逐字保留） | `check doc-size` 419 文件 0 issue |
+
+## 6 第三批（站点两仓）
+
+| 提交 | 内容 | 验证 |
+| --- | --- | --- |
+| theme `6baa411` | `site-build` 复合 action 增 `cache-enabled` 输入，Rust 缓存步骤按开关整步跳过 | YAML 通过 |
+| shell `e911392` | 质量前置调用 action 时 `cache-enabled: ${{ github.event_name == 'push' }}`——仅受信 main push 读写共享缓存；theme 指针升 `6baa411` | 见下 |
+| theme `fa12175` | `static/.well-known/security.txt`（RFC 9116，指向主题仓 SECURITY.md 与安全公告） | 本地 `zola build` 产物含 `public/.well-known/security.txt` |
+| theme `16068c7` | `tools` 工作区全量 `cargo fmt`（此前从无 fmt 门，92 处格式差异；仅格式，无语义变更） | `cargo fmt --all -- --check` 0；`cargo build --locked --workspace` 通过 |
+| theme `659273c`／`0579baa` | 新增 `fmt` 门（`gates.toml` 第 21 条，`EXPECTED_GATE_COUNT 20→21`）；三处未实现命令在 `--help` 标注（`docs --check-links`、`lock --check-latest`、`reuse`）。`rust-toolchain.toml` 一度加入但被 `root-dir` 门拒绝（白名单未含根文件），已在 `0579baa` 撤回，工具链由 CI 的 dtolnay action 提交钉值承担 | `sepctl gates --verify` 21 条 ok；`--diff-legs` 无意外差异；`docs --check-commands` 21 条一致；`root-dir` 门复跑待 CI |
+| shell `0629725` | `deploy.yml` 在构建产物写入 `public/.well-known/security.txt`（`static/` 被 .gitignore 忽略且 `docs/` 为只读子模块，故在产物层生成）；theme 指针升 `659273c` | 部署完成后线上 `/.well-known/security.txt` 可达 |
+
+**Shell CodeQL（S-07）**：4 条 open 告警（#268/#270/#271/#272）在 `e911392` 重扫后仍存在（CodeQL 不识别 workflow 内 shell 校验与 `if:` 开关），按审计建议“拆 workflow 或书面 dismiss”取后者：逐条 dismiss（`won't fix`）并写清缓解事实（`inputs.ref` 仅 40 位 SHA、非 push 路径缓存整步跳过、`contents: read`、无 secret、`persist-credentials: false`、调用方传本仓 main 的 sync SHA）。当前 open = 0。
