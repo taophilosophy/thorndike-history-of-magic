@@ -75,3 +75,12 @@
 * 规则与文档：`git revert <ADR-0154 落地提交>`；宪法回退须在提交信息注明“修订宪法 v1.1.1”。
 * 仓库卫生数据面：被移出索引的文件仍在本地 `specs/**/results/`，如需恢复跟踪，反向 `git add` 并同步修订 ADR-0154 与 `junk` 门禁白名单。
 * 门禁：Git 索引卫生检查为只读，回退代码即可恢复旧行为；ruleset 与推送保护可在 GitHub 设置中关闭。
+
+## 7 2026-12-30 第二次全量审计（追加，ADR-0172）
+
+本规格原先承载 2026-12-25 的审计与规范化整改（ADR-0154）。2026-12-30 又做了一次**只读全量审计**，范围扩到三仓（本仓＋生产站壳仓＋演示站主题仓），结论与整改另档：
+
+* 报告三册：`results/2026-12-30/audit/00-INDEX.md`（入口；`01` 摘要与基线、`02` 问题台账、`03` 路线图与证据、`04` 48 项整改状态对照）。
+* 数字底稿：`results/2026-12-30/consolidated-metrics.json`；实施台账：`results/2026-12-30/implementation-log.md`。
+* 裁定与新增门禁：ADR-0172（`sep check` 只读、ADR/JSON/layout 机检、SUMMARY 标记、PR 链接档、主题 `fmt` 门、CodeQL dismiss 口径、ruleset 不加 required checks）。
+* 后置项（未做）：法律三项（`RIGHTS.md`／`ru/`／`NOTICE`）、`termbase render --dry-run`、`content.rs` unwrap、`rounds` 契约失配、L1 重开——后四项处并发会话写域。
