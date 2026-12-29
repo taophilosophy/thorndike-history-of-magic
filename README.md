@@ -20,11 +20,12 @@
 
 ## 工程与验证
 
-检查内核 `thorndike-core`（纯 Rust，无 Node.js / Python / Bun 运行时依赖）提供七项只读判据与 `tei`／`errata`／`fb2`／`rounds` 子命令；`sep-core` 为 SEP-CN Rust 内核的完全独立副本（二进制 `sep`；六轴、termbase 引擎与 50+ 检查模块，ADR-0134）。术语／人名库为 SEP-CN `9c61660f9` 快照（`sep-cn` 剖面；ADR-0135）。开发、测试与门禁命令见 [thorndike-core/README.md](thorndike-core/README.md) 与 [sep-core/README.md](sep-core/README.md)；迁移总案与沙盘见 [specs/081-sep-cn-full-reuse-and-flow-rehearsal](specs/081-sep-cn-full-reuse-and-flow-rehearsal/spec.md)。
+检查内核 `thorndike-core`（纯 Rust，无 Node.js / Python / Bun 运行时依赖）提供九项判据与 `tei`／`errata`／`fb2`／`rounds`／`summary` 子命令；三语 `SUMMARY.md` 由 `thorndike summary build` 从 `baseline/toc.json` 确定性生成、禁手改（ADR-0167）。`sep-core` 为 SEP-CN Rust 内核的完全独立副本（二进制 `sep`；六轴、termbase 引擎与 50+ 检查模块，ADR-0134）。术语／人名库为 SEP-CN `9c61660f9` 快照（`sep-cn` 剖面；ADR-0135）。开发、测试与门禁命令见 [thorndike-core/README.md](thorndike-core/README.md) 与 [sep-core/README.md](sep-core/README.md)；迁移总案与沙盘见 [specs/081-sep-cn-full-reuse-and-flow-rehearsal](specs/081-sep-cn-full-reuse-and-flow-rehearsal/spec.md)。
 
 ```sh
 cargo test --locked
-cargo run --locked --release -- check repo                         # CI 仓库门禁（不含底本 PDF 哈希）
+cargo run --locked --release -- check repo                         # CI 仓库门禁（不含底本 PDF 哈希；含 summary-build）
+cargo run --locked --release -- summary build --check               # 三语 SUMMARY 与 toc.json 一致
 ./target/release/sep --json termbase check --kind terms --idempotent   # TBX 幂等验
 ./target/release/sep --json termbase render --kind terms --check       # 两登记册渲染一致
 ./target/release/sep --json termbase check-md --kind terms           # 装配产物验（persons 同）

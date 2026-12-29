@@ -107,7 +107,7 @@ pub enum TermbaseWhat {
 pub enum CheckWhat {
     /// 核对底本 PDF 的 SHA-256 与字节数
     Sources,
-    /// 核对 zh/SUMMARY.md 链接与 H1
+    /// 核对三语 SUMMARY 的链接与 H1（`zh` 必查、`en`／`ru` 存在即查，ADR-0167）
     Summary,
     /// 检查 zh/ 中的引号体例
     Quotes,
