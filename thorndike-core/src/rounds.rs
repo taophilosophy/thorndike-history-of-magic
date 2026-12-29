@@ -510,9 +510,11 @@ struct TextDiff {
 /// 跨行断词的形态是「连字符 + 空白（含换行）」，如 `astro-\nlogical`、`de- stroyed.`。
 /// 归并做法是吃掉连字符后的空白，使两侧相邻（连字符保留，故与「无断词拼写」仍不等）。
 ///
-/// **合并行断词**（`astro-logical`，连字符紧接字母）不在此处理：
-/// 它与真复合词（`Tigris-Euphrates`）从字符串无法区分，须借词对清单另行处理，
-/// 否则会把 `Tigris-Euphrates` 误拆。
+/// **合并行断词**（`astro-logical`，连字符紧接字母）**不**归并：实测该批出现 67 个
+/// 「连字符紧接字母」词，其中 `Tigris-Euphrates`（真复合河名）、`Pseudo-Callis`
+/// （实为 `Pseudo-Callisthenes` 的断词）二者无法用字符串规则区分——
+/// 前者处理错了会拆掉真实专名，后者不处理则保留断词残迹。判定需回原书行，
+/// 故统一交由裁定，比较器不承担。
 fn normalize_compare(text: &str) -> String {
     let nfc: String = text.nfc().collect();
     let mut out = String::with_capacity(nfc.len());
