@@ -95,9 +95,34 @@
 * **风险**：词级 LCS 的 O(n·m) 在超长页（如卷 IV 对开双栏 ~1,200 词）会到 1.4M 单元格，仍属毫秒级；若将来出现词数 >5,000 的页需改 Myers。已由单测固定当前规模。
 * **不改既有字段名**：`wording`／`punctuation`／`whitespace`／`layout`／`language` 五类计数与 JSONL schema 不变，下游消费者无需适配。
 
+## 未决项：合并行断词的归并边界（2026-12-29 实测，暂不动）
+
+批 A 实测暴露最后一类系统性差异：**同一批轮次对「行结构」无共识**。
+
+* 一类轮次保留原书折行，断词写作 `intro-\nduced`（连字符 + 换行），`lines` 数接近原书行数（scan 63 r03 为 41 行）；
+* 另一类把段落压成一行，断词被压成 `intro-duced`（连字符紧接字母），`lines` 只有 4 行。
+
+后者违反 001 §3.2-3「`lines` 逐条对应原书印刷行，不合并、不拆分、不重排」。实测 `lines` 粒度：scan 63 r01=4／r03=41；scan 65 r01=24／r02=40；scan 66 r01=3／r03=36。
+
+**两种可选处置，均未执行（需用户裁定）**：
+
+1. **重做合并行轮次的行结构**（合规做法）：让该类轮次按原书行重排 `lines`。代价是重跑 OCR 或按行宽机械切分（后者有切错风险）。
+2. **比较器归并合并行断词**：把 `intro-duced` 与 `introduced` 视为同词。风险：与真复合词（`Tigris-Euphrates`、`well-being`）从字符串无法区分，误拆会破坏文本。若做，必须借**断词词对清单**（本批实测 40 对，可由保留原书行的轮次提取），不得泛化。
+
+**实测两次试错（均回退）**：
+
+* 试「连字符与空白一并删除」→ 断词词对与无断词拼写等同，但同批的 `intro-duced`（无空白）不受影响，`punctuation` 暴涨（scan 63 由 2 涨到 11）——因为「少一个连字符」被归为标点差异。**已回退**。
+* 试「吃掉空白保留连字符」→ 跨行断词归一（`astro-\nlogical` ≡ `astro- logical`），但合并行断词仍不等。**当前采用此方案**，故 40 对断词仍计为差异。
+
+结论：比较器层面已做到「跨行断词归一」，**合并行断词属转写规范问题**，须在写回或重做环节解决，不是比较器能安全承担的。本批保留为待决项。
+
 ## 落点
 
-* `thorndike-core/src/rounds.rs`（`normalize_compare` 增断词归并；`text_diff` 改词级 LCS；新增 `similar_ops`／`classify_segment`／`punct_only_change`／`OpKind`；`rounds` 单测 11 → 14）
+* `thorndike-core/src/rounds.rs`（`normalize_compare` 增跨行断词归并；`text_diff` 改词级 LCS；新增 `similar_ops`／`classify_segment`／`punct_only_change`／`OpKind`／`bucket_text`／`Buckets`；`layout_signature` 精简；`whitespace` 不产生 `differences`；`rounds` 单测 11 → 14）
+* `state/001-lane-V1.2/apply_rulings.py`（裁定写回：脚注栏数、块归属、页边提要；自动变体抽取已停用）
+* `state/001-lane-V1.2/apply_explicit_fixes.py`（显式清单写回，无推断）
+* `state/001-lane-V1.2/fix_scan63_corruption.py`（事故回改）
+* `state/001-lane-V1.2/extract_hyphen_pairs.py`（断词词对提取，供后续归一或重做使用）
 
 ## 引用
 

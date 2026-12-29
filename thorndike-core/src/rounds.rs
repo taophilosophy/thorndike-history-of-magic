@@ -505,22 +505,21 @@ struct TextDiff {
     total: usize,
 }
 
-/// 比较前的归一（ADR-0169）：除 NFC 外，按 001 §3.2 已批口径**只**归并一处——
-/// 行末断词连字符（`astro-\nlogical`、`de- stroyed.`）拼接为同一词。
+/// 比较前的归一（ADR-0169）：NFC ＋ **跨行断词**归并。
 ///
-/// 缘由：各轮独立直读对「何处折行」无共识是**排印事实的观测差**，不是文字异读；
-/// 不归并会把断词位差异计入 `wording`，使 `consensus` 在 4,446 页规模下不可达。
-/// 归并只删连字符与其后的换行／空格，不增删任何字母，故不掩盖真实拼写差异。
-/// 引号直／弯、上标号形态**不在此归并**：它们由 `text_diff` 归入 `punctuation`
-/// 单独计数，是否计为实质差异由调用方（`--strict-punct`）决定。
+/// 跨行断词的形态是「连字符 + 空白（含换行）」，如 `astro-\nlogical`、`de- stroyed.`。
+/// 归并做法是吃掉连字符后的空白，使两侧相邻（连字符保留，故与「无断词拼写」仍不等）。
+///
+/// **合并行断词**（`astro-logical`，连字符紧接字母）不在此处理：
+/// 它与真复合词（`Tigris-Euphrates`）从字符串无法区分，须借词对清单另行处理，
+/// 否则会把 `Tigris-Euphrates` 误拆。
 fn normalize_compare(text: &str) -> String {
     let nfc: String = text.nfc().collect();
     let mut out = String::with_capacity(nfc.len());
     let mut chars = nfc.chars().peekable();
     while let Some(ch) = chars.next() {
         out.push(ch);
-        // 连字符后跟空白（含换行）者视为行末断词：吃掉空白，令两侧词在比较时相邻。
-        // 无论后续是字母、数字还是标点都吃掉，因为断词处的空白本就是排印产物。
+        // 连字符后跟空白（含换行）→ 跨行断词：吃掉空白，令两侧相邻。
         if ch == '-' && chars.peek().is_some_and(|c| c.is_whitespace()) {
             while chars.peek().is_some_and(|c| c.is_whitespace()) {
                 chars.next();
@@ -1155,15 +1154,19 @@ mod tests {
 
     #[test]
     fn normalize_compare_merges_hyphenated_line_breaks() {
-        // ADR-0169：行末断词连字符后的空白（含换行）被吃掉，两侧词在比较时相邻。
-        let a = normalize_compare("an astro-\nlogical sign");
-        let b = normalize_compare("an astro-logical sign");
-        assert_eq!(a, b, "断词换行与同行应归一为同一形态");
-        // 行末连字符 + 空格（同轮内排印变体）同样归一。
-        let c = normalize_compare("de- stroyed.");
-        let d = normalize_compare("de-stroyed.");
-        assert_eq!(c, d);
-        // 词内真实连字符（后不接空白）不受影响。
+        // ADR-0169：行末断词只吃空白、保留连字符，跨行与同行两种形态归一。
+        assert_eq!(
+            normalize_compare("an astro-\nlogical sign"),
+            normalize_compare("an astro- logical sign")
+        );
+        assert_eq!(normalize_compare("de- stroyed."), normalize_compare("de-stroyed."));
+        // 保留连字符意味着「有断词」与「无断词」仍不等——这属真实记录形态差，由裁定统一。
+        assert_ne!(
+            normalize_compare("intro-\nduced"),
+            normalize_compare("introduced"),
+            "断词残迹不等同于无断词拼写，须由裁定处理"
+        );
+        // 词内真连字符（后无空白）不受影响。
         assert_eq!(normalize_compare("self-evident"), "self-evident");
         // 不得吞掉断词以外的空白：普通换行保留。
         assert_eq!(normalize_compare("a\nb"), "a\nb");
