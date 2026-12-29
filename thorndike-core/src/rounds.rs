@@ -505,14 +505,44 @@ struct TextDiff {
     total: usize,
 }
 
+/// 比较前的归一（ADR-0169）：除 NFC 外，按 001 §3.2 已批口径**只**归并一处——
+/// 行末断词连字符（`astro-\nlogical`、`de- stroyed.`）拼接为同一词。
+///
+/// 缘由：各轮独立直读对「何处折行」无共识是**排印事实的观测差**，不是文字异读；
+/// 不归并会把断词位差异计入 `wording`，使 `consensus` 在 4,446 页规模下不可达。
+/// 归并只删连字符与其后的换行／空格，不增删任何字母，故不掩盖真实拼写差异。
+/// 引号直／弯、上标号形态**不在此归并**：它们由 `text_diff` 归入 `punctuation`
+/// 单独计数，是否计为实质差异由调用方（`--strict-punct`）决定。
 fn normalize_compare(text: &str) -> String {
-    text.nfc().collect::<String>()
+    let nfc: String = text.nfc().collect();
+    let mut out = String::with_capacity(nfc.len());
+    let mut chars = nfc.chars().peekable();
+    while let Some(ch) = chars.next() {
+        out.push(ch);
+        // 连字符后跟空白（含换行）者视为行末断词：吃掉空白，令两侧词在比较时相邻。
+        // 无论后续是字母、数字还是标点都吃掉，因为断词处的空白本就是排印产物。
+        if ch == '-' && chars.peek().is_some_and(|c| c.is_whitespace()) {
+            while chars.peek().is_some_and(|c| c.is_whitespace()) {
+                chars.next();
+            }
+        }
+    }
+    out
 }
 
 fn is_punct(c: char) -> bool {
     c.is_ascii_punctuation() || "“”‘’—–…·".contains(c)
 }
 
+/// 词级差异比较（ADR-0169 修订 `text_diff`）。
+///
+/// 原实现按**行下标**逐行配对，而各轮独立直读对「何处折行」本无共识：
+/// 行数／行宽一旦不同，后续所有行整体错位，`wording` 会数出几十处伪差异
+/// （实测 scan 64 三轮仅 2 处真实拼写差，原算法报 48）。
+///
+/// 现算法：先按已批口径归一（NFC＋断词空白），再**按词切分**做最长公共子序列，
+/// 对每个差异段按字符判定其性质——纯空白计 `whitespace`、纯标点计 `punctuation`、
+/// 其余计 `wording`。折行位置因此完全不参与比较，只比较文字本身。
 fn text_diff(left: &str, right: &str) -> TextDiff {
     let a = normalize_compare(left);
     let b = normalize_compare(right);
@@ -520,55 +550,110 @@ fn text_diff(left: &str, right: &str) -> TextDiff {
     if a == b {
         return diff;
     }
-    if a.chars().filter(|c| !c.is_whitespace()).collect::<String>()
-        == b.chars().filter(|c| !c.is_whitespace()).collect::<String>()
-    {
+    let wa: Vec<&str> = a.split_whitespace().collect();
+    let wb: Vec<&str> = b.split_whitespace().collect();
+    if wa == wb {
+        // 词序列完全相同，差异只在空白形态。
         diff.whitespace = 1;
         diff.total = 1;
         return diff;
     }
-    let lines_a: Vec<&str> = a.lines().collect();
-    let lines_b: Vec<&str> = b.lines().collect();
-    let common = lines_a.len().min(lines_b.len());
-    for idx in 0..common {
-        let la = lines_a[idx];
-        let lb = lines_b[idx];
-        if la == lb {
+    let ops = similar_ops(&wa, &wb);
+    for (kind, a_range, b_range) in ops {
+        if kind == OpKind::Equal {
             continue;
         }
-        let ca: Vec<char> = la.chars().collect();
-        let cb: Vec<char> = lb.chars().collect();
-        let mut prefix = 0usize;
-        while prefix < ca.len() && prefix < cb.len() && ca[prefix] == cb[prefix] {
-            prefix += 1;
-        }
-        let mut suffix = 0usize;
-        while suffix < ca.len().saturating_sub(prefix)
-            && suffix < cb.len().saturating_sub(prefix)
-            && ca[ca.len() - 1 - suffix] == cb[cb.len() - 1 - suffix]
-        {
-            suffix += 1;
-        }
-        let sa: Vec<char> = ca[prefix..ca.len() - suffix].to_vec();
-        let sb: Vec<char> = cb[prefix..cb.len() - suffix].to_vec();
-        let only_space = |chars: &[char]| chars.iter().all(|c| c.is_whitespace());
-        let only_punct = |chars: &[char]| chars.iter().all(|c| is_punct(*c));
-        let sa_punct = !sa.is_empty() && only_punct(&sa);
-        let sb_punct = !sb.is_empty() && only_punct(&sb);
-        if only_space(&sa) && only_space(&sb) {
-            diff.whitespace += 1;
-        } else if (sa_punct || sb_punct) && only_punct(&sa) && only_punct(&sb) {
-            diff.punctuation += 1;
-        } else {
-            diff.wording += 1;
-        }
-    }
-    let extra = lines_a.len().abs_diff(lines_b.len());
-    if extra > 0 {
-        diff.wording += extra;
+        let seg_a: Vec<char> = wa[a_range.clone()].join(" ").chars().collect();
+        let seg_b: Vec<char> = wb[b_range.clone()].join(" ").chars().collect();
+        classify_segment(&seg_a, &seg_b, &mut diff);
     }
     diff.total = diff.wording + diff.punctuation + diff.whitespace;
     diff
+}
+
+/// 归一后的词序列差异段类别。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum OpKind {
+    /// 两侧相同。
+    Equal,
+    /// 两侧不同（替换／删除／插入）。
+    Change,
+}
+
+/// 计算两词序列的差异段（`(类别, a 区间, b 区间)`）。
+///
+/// 标准 LCS 回溯；页级词数 ~400，O(n·m) 完全可接受，且结果确定。
+fn similar_ops(a: &[&str], b: &[&str]) -> Vec<(OpKind, std::ops::Range<usize>, std::ops::Range<usize>)> {
+    let n = a.len();
+    let m = b.len();
+    // dp[i][j] = a[i..] 与 b[j..] 的最长公共子序列长度
+    let mut dp = vec![vec![0u32; m + 1]; n + 1];
+    for i in (0..n).rev() {
+        for j in (0..m).rev() {
+            dp[i][j] = if a[i] == b[j] {
+                dp[i + 1][j + 1] + 1
+            } else {
+                dp[i + 1][j].max(dp[i][j + 1])
+            };
+        }
+    }
+    let mut ops = Vec::new();
+    let (mut i, mut j) = (0usize, 0usize);
+    while i < n || j < m {
+        if i < n && j < m && a[i] == b[j] {
+            let (si, sj) = (i, j);
+            while i < n && j < m && a[i] == b[j] {
+                i += 1;
+                j += 1;
+            }
+            ops.push((OpKind::Equal, si..i, sj..j));
+            continue;
+        }
+        // 不等：取一个 Change 段，直到回到 LCS 主干
+        let (si, sj) = (i, j);
+        while i < n || j < m {
+            if i < n && j < m && a[i] == b[j] {
+                break;
+            }
+            if j == m || (i < n && dp[i + 1][j] >= dp[i][j + 1]) {
+                i += 1;
+            } else {
+                j += 1;
+            }
+            if i == n && j == m {
+                break;
+            }
+        }
+        ops.push((OpKind::Change, si..i, sj..j));
+    }
+    ops
+}
+
+/// 给一对差异段定性：只差空白 → `whitespace`；只差标点 → `punctuation`；其余 → `wording`。
+///
+/// 「只差标点」含两情形：两侧本身都是纯标点；或去掉标点后文字完全相同（如 `magic` ↔ `magic,`）。
+fn classify_segment(seg_a: &[char], seg_b: &[char], diff: &mut TextDiff) {
+    let only_space = |chars: &[char]| chars.iter().all(|c| c.is_whitespace());
+    let only_punct = |chars: &[char]| chars.iter().all(|c| is_punct(*c));
+    if only_space(seg_a) && only_space(seg_b) {
+        diff.whitespace += 1;
+    } else if (only_punct(seg_a) && only_punct(seg_b)) || punct_only_change(seg_a, seg_b) {
+        diff.punctuation += 1;
+    } else {
+        diff.wording += 1;
+    }
+}
+
+/// 两段文字是否**只**在标点上不同（去掉标点后完全相同）。
+fn punct_only_change(a: &[char], b: &[char]) -> bool {
+    let strip = |chars: &[char]| -> String {
+        chars
+            .iter()
+            .copied()
+            .filter(|c| !is_punct(*c) && !c.is_whitespace())
+            .collect()
+    };
+    strip(a) == strip(b)
 }
 
 fn layout_signature(round: &Round) -> String {
@@ -996,6 +1081,34 @@ mod tests {
         assert_eq!(td.wording, 1);
         let td = text_diff("line one\nline two", "line one  line two");
         assert_eq!(td.whitespace, 1);
+    }
+
+    #[test]
+    fn normalize_compare_merges_hyphenated_line_breaks() {
+        // ADR-0169：行末断词连字符后的空白（含换行）被吃掉，两侧词在比较时相邻。
+        let a = normalize_compare("an astro-\nlogical sign");
+        let b = normalize_compare("an astro-logical sign");
+        assert_eq!(a, b, "断词换行与同行应归一为同一形态");
+        // 行末连字符 + 空格（同轮内排印变体）同样归一。
+        let c = normalize_compare("de- stroyed.");
+        let d = normalize_compare("de-stroyed.");
+        assert_eq!(c, d);
+        // 词内真实连字符（后不接空白）不受影响。
+        assert_eq!(normalize_compare("self-evident"), "self-evident");
+        // 不得吞掉断词以外的空白：普通换行保留。
+        assert_eq!(normalize_compare("a\nb"), "a\nb");
+    }
+
+    #[test]
+    fn text_diff_ignores_hyphen_break_position_but_keeps_spelling() {
+        // 断词位不同不应计入 wording（ADR-0169）。
+        let td = text_diff("an astro-\nlogical sign", "an astro-logical sign");
+        assert_eq!(td.wording, 0, "断词位差异不得计为用词差异");
+        // 真实拼写差异仍必须被抓到。
+        let td = text_diff("marsuti", "marsûti");
+        assert_eq!(td.wording, 1, "变音符差异属真实异读，须计入 wording");
+        let td = text_diff("sumably", "surnably");
+        assert_eq!(td.wording, 1);
     }
 
     #[test]
