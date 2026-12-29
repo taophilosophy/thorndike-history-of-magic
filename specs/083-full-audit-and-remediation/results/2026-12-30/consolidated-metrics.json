@@ -1,0 +1,1430 @@
+{
+  "head_commit": "6b9da429682a97cd3f33f39cce3632afc0fd8579",
+  "head_tracked_total": 2064,
+  "head_by_topdir": {
+    "specs": 663,
+    "zh": 350,
+    "en": 348,
+    "rules": 291,
+    "sep-core": 164,
+    "baseline": 115,
+    "ru": 38,
+    "thorndike-core": 27,
+    ".specify": 17,
+    ".github": 13,
+    "tools": 8,
+    "tasks": 2,
+    ".autocorrectrc": 1,
+    ".cargo": 1,
+    ".editorconfig": 1,
+    ".gitattributes": 1,
+    ".gitbook.yaml": 1,
+    ".gitignore": 1,
+    ".markdownlint-cli2.jsonc": 1,
+    ".markdownlint": 1,
+    ".sonarcloud.properties": 1,
+    "AGENTS.md": 1,
+    "CHANGELOG.md": 1,
+    "CITATION.cff": 1,
+    "CODE_OF_CONDUCT.md": 1,
+    "CONTRIBUTING.md": 1,
+    "Cargo.lock": 1,
+    "Cargo.toml": 1,
+    "DEPENDENCIES.md": 1,
+    "GOVERNANCE.md": 1,
+    "LICENSE": 1,
+    "NOTICE": 1,
+    "README.md": 1,
+    "RIGHTS.md": 1,
+    "SECURITY.md": 1,
+    "clippy.toml": 1,
+    "deny.toml": 1,
+    "journal": 1,
+    "rust-toolchain.toml": 1,
+    "rustfmt.toml": 1
+  },
+  "head_by_ext_top20": {
+    ".md": 1205,
+    ".json": 392,
+    ".rs": 178,
+    ".jsonl": 147,
+    ".tsv": 71,
+    ".txt": 20,
+    ".yml": 10,
+    "(none)": 9,
+    ".toml": 9,
+    ".jsonc": 5,
+    ".xml": 4,
+    ".tbx": 3,
+    ".yaml": 2,
+    ".rng": 2,
+    ".proptest-regressions": 2,
+    ".properties": 1,
+    ".cff": 1,
+    ".lock": 1,
+    ".lean": 1,
+    ".png": 1
+  },
+  "rs_counts": {
+    "thorndike-core": 25,
+    "sep-core": 153,
+    "other": []
+  },
+  "pdf_tracked": 0,
+  "py_tracked": 0,
+  "head_static": {
+    "jsonErrors": [
+      [
+        "specs/001-critical-en-base-text/results/001-k3/textfree-check-vol1.json",
+        "Expected ',' or '}' after property value in JSON at position 988 (line 36 column 77)"
+      ]
+    ],
+    "xmlErrorsCount": 0,
+    "crlfCount": 0,
+    "specs": {
+      "dirs": [
+        "000-book-project-bootstrap",
+        "001-critical-en-base-text",
+        "005-translation-campaign",
+        "008-terminology-campaign",
+        "013-person-attribution",
+        "030-independent-review",
+        "039-md-standardization",
+        "058-term-full-reextraction",
+        "060-six-axis-quality-gates",
+        "063-stage-naming",
+        "069-tbx-standardization",
+        "070-full-rust-migration",
+        "073-residual-consolidation",
+        "081-sep-cn-full-reuse-and-flow-rehearsal",
+        "082-quality-debt-remediation",
+        "083-full-audit-and-remediation",
+        "084-watermark-clean",
+        "085-toolchain-ironlaw",
+        "086-witness-registry-align",
+        "087-book-llm-prompt-ledger"
+      ],
+      "missingSpecMd": [
+        "008-terminology-campaign",
+        "013-person-attribution",
+        "058-term-full-reextraction"
+      ],
+      "unlinkedInReadme": [
+        "008-terminology-campaign",
+        "013-person-attribution",
+        "058-term-full-reextraction"
+      ]
+    },
+    "toc": {
+      "uniquePaths": 351,
+      "mdCount": 337,
+      "dirPathCount": 14,
+      "declaredPathsCount": 351,
+      "declaredSectionFilesCount": 17,
+      "declaredMaxPathLen": 186,
+      "actualMaxTocRelPathLen": 186,
+      "enZhMirrorDiff": {
+        "enOnly": [],
+        "zhOnly": []
+      },
+      "countsByKind": {
+        "front": 4,
+        "chapter": 227,
+        "book": 5,
+        "foreword": 3,
+        "section": 17,
+        "index_group": 5,
+        "index": 17,
+        "appendix_group": 4,
+        "appendix": 68,
+        "errata": 1
+      },
+      "frontMatterCount": 9
+    },
+    "adr_statusMismatch": [
+      {
+        "num": "0006",
+        "file": "rules/adr/0006-学术规范流程.md",
+        "fileStatus": null,
+        "indexStatus": "accepted"
+      },
+      {
+        "num": "0093",
+        "file": "rules/adr/0093-项目规格扩展与四审分离.md",
+        "fileStatus": "superseded",
+        "indexStatus": "accepted"
+      },
+      {
+        "num": "0147",
+        "file": "rules/adr/0147-八路并行执行与写域.md",
+        "fileStatus": null,
+        "indexStatus": "accepted（2026-12-24）"
+      },
+      {
+        "num": "0148",
+        "file": "rules/adr/0148-errata按卷分片与号段.md",
+        "fileStatus": null,
+        "indexStatus": "accepted（2026-12-24）"
+      },
+      {
+        "num": "0149",
+        "file": "rules/adr/0149-D组AI终裁与三读.md",
+        "fileStatus": null,
+        "indexStatus": "accepted（2026-12-24）"
+      },
+      {
+        "num": "0150",
+        "file": "rules/adr/0150-文本层见证与唯一渲染源.md",
+        "fileStatus": null,
+        "indexStatus": "accepted（2026-12-24）"
+      },
+      {
+        "num": "0151",
+        "file": "rules/adr/0151-ADR-0150实施状态更新（witness已交付与落盘句失效）.md",
+        "fileStatus": null,
+        "indexStatus": "accepted（2026-12-24）"
+      },
+      {
+        "num": "0152",
+        "file": "rules/adr/0152-K2实测驱动的判据层与体积订正（新增L6归一层）.md",
+        "fileStatus": null,
+        "indexStatus": "accepted（2026-12-24）"
+      },
+      {
+        "num": "0153",
+        "file": "rules/adr/0153-OCR产物即Markdown与分语言markdownlint剖面.md",
+        "fileStatus": null,
+        "indexStatus": "accepted（2026-12-25）"
+      },
+      {
+        "num": "0154",
+        "file": "rules/adr/0154-全仓审计与规范化整改.md",
+        "fileStatus": null,
+        "indexStatus": "accepted（2026-12-25）"
+      },
+      {
+        "num": "0155",
+        "file": "rules/adr/0155-扫描件水印的文件层清洗.md",
+        "fileStatus": null,
+        "indexStatus": "accepted（2026-12-26）"
+      },
+      {
+        "num": "0156",
+        "file": "rules/adr/0156-工具链铁律LLVM原生与工具链依赖升级.md",
+        "fileStatus": null,
+        "indexStatus": "accepted（2026-12-27）"
+      },
+      {
+        "num": "0158",
+        "file": "rules/adr/0158-源文件单层化与正本归档.md",
+        "fileStatus": null,
+        "indexStatus": "accepted（2026-12-28）"
+      },
+      {
+        "num": "0159",
+        "file": "rules/adr/0159-OCR子代理口径与配额统一.md",
+        "fileStatus": null,
+        "indexStatus": "accepted（2026-12-29）"
+      },
+      {
+        "num": "0160",
+        "file": "rules/adr/0160-目录结构定稿与多卷归属.md",
+        "fileStatus": null,
+        "indexStatus": "accepted（2026-12-29）"
+      }
+    ],
+    "sourcesCrossIssues": [
+      {
+        "copyId": "vol4_1934_spread",
+        "issue": "text_layer mismatch registry vs sources/alt",
+        "sources": "yes",
+        "registry": {
+          "where": "copies",
+          "role": "alt",
+          "text_layer": "no",
+          "pages": null,
+          "sha": "3bcf4631bd6d2932d72e2c4a095f59f8ba8325f3500f2ec6a2419a85bed779e3"
+        },
+        "where": "copies"
+      },
+      {
+        "copyId": "vol4_1934_spread",
+        "issue": "role mismatch",
+        "expected": "base",
+        "actual": "alt",
+        "where": "copies"
+      }
+    ],
+    "sourcesSummary": {
+      "baseCount": 8,
+      "altCount": 50,
+      "dupShaRegistered": [],
+      "dupCopyIdRegistered": [],
+      "sumBasePdfPages": 6271,
+      "sumAltPages": 43588,
+      "sumAll58Pages": 49859,
+      "pagesByVolumeAll58": {
+        "1": 8862,
+        "2": 14752,
+        "3": 4328,
+        "4": 3573,
+        "5": 3638,
+        "6": 5554,
+        "7": 5034,
+        "8": 4118
+      },
+      "textLayerYesCount": 46,
+      "textLayerNoCount": 12,
+      "registryCounts": {
+        "probe_total": 58,
+        "text_layer_yes": 46,
+        "text_layer_no": 12,
+        "text_layer_garbage": 0,
+        "archived": 45,
+        "excluded": 1,
+        "skipped": 0,
+        "pages": 39444,
+        "chars": 86622628,
+        "bytes": 98290714,
+        "mib": 93.74,
+        "statuses": {
+          "ok": 37708,
+          "empty": 1736,
+          "garbage": 0
+        },
+        "by_volume": [
+          {
+            "volume": 1,
+            "copies": 9,
+            "base": 1,
+            "alt": 8,
+            "pages": 7968,
+            "chars": 16474463,
+            "bytes": 18822044,
+            "calibrated": 2
+          },
+          {
+            "volume": 2,
+            "copies": 12,
+            "base": 0,
+            "alt": 12,
+            "pages": 12644,
+            "chars": 27688594,
+            "bytes": 31494631,
+            "calibrated": 1
+          },
+          {
+            "volume": 3,
+            "copies": 4,
+            "base": 1,
+            "alt": 3,
+            "pages": 3468,
+            "chars": 7760118,
+            "bytes": 8796074,
+            "calibrated": 2
+          },
+          {
+            "volume": 4,
+            "copies": 2,
+            "base": 0,
+            "alt": 2,
+            "pages": 1592,
+            "chars": 3644522,
+            "bytes": 4123027,
+            "calibrated": 1
+          },
+          {
+            "volume": 5,
+            "copies": 3,
+            "base": 1,
+            "alt": 2,
+            "pages": 2186,
+            "chars": 4705285,
+            "bytes": 5338821,
+            "calibrated": 2
+          },
+          {
+            "volume": 6,
+            "copies": 5,
+            "base": 0,
+            "alt": 5,
+            "pages": 3970,
+            "chars": 9098688,
+            "bytes": 10249549,
+            "calibrated": 1
+          },
+          {
+            "volume": 7,
+            "copies": 6,
+            "base": 1,
+            "alt": 5,
+            "pages": 4320,
+            "chars": 9729073,
+            "bytes": 10985010,
+            "calibrated": 2
+          },
+          {
+            "volume": 8,
+            "copies": 4,
+            "base": 1,
+            "alt": 3,
+            "pages": 3296,
+            "chars": 7521885,
+            "bytes": 8481558,
+            "calibrated": 2
+          }
+        ]
+      },
+      "registryTextfreeDir": "_sources/critical/textfree",
+      "registryHasCrossWitnessKey": false
+    },
+    "tasks": [
+      {
+        "file": "tasks/vol01/01_Introduction.json",
+        "slug": "vol01/01_Introduction",
+        "state": "pending",
+        "kind": "retranslate",
+        "steps": 0,
+        "version_pin_source": "baseline/sources.json",
+        "version_pin_sha": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2"
+      }
+    ]
+  },
+  "textfree_json_size": 1024,
+  "textfree_json_tail": ",\n      \"code\": \"E_WIT_UNREGISTERED\",\n      \"message\": \"_sources/critical/textfree/vol4_1934_zl-64265af4.pdf: 未登记\"",
+  "textfree_json_head_size": 1024,
+  "adr0093": {
+    "head_lines": [
+      "状态：superseded（复核独立性部分，ADR-0103）　日期：2026-11-28（064 T171；CP-S14-06–11）"
+    ],
+    "index_lines": [
+      "| [0093](0093-项目规格扩展与四审分离.md) | 项目规格扩展与四审分离（`project_spec` 三类 16 字段、`tr-02` 全字段机检、RACI＋competence 记录、译者≠初审≠复审≠终审；撤销 V01 同人偏离） | accepted |"
+    ]
+  },
+  "registry_details": {
+    "top_keys": [
+      "schema",
+      "task",
+      "generated_at",
+      "generator",
+      "witness_root",
+      "text_layer_source",
+      "pages_dir",
+      "counts",
+      "copies",
+      "excluded",
+      "skipped",
+      "textfree_dir"
+    ],
+    "copies_len": 48,
+    "excluded_len": 1,
+    "copies_pages_notnull": 45,
+    "copies_pages_null_ids": [
+      "vol1_1929_dli",
+      "vol4_1934_spread",
+      "vol6_1941_ignca38123"
+    ],
+    "by_volume_copies_sum": 45,
+    "by_volume_raw": [
+      {
+        "volume": 1,
+        "copies": 9,
+        "base": 1,
+        "alt": 8,
+        "pages": 7968,
+        "chars": 16474463,
+        "bytes": 18822044,
+        "calibrated": 2
+      },
+      {
+        "volume": 2,
+        "copies": 12,
+        "base": 0,
+        "alt": 12,
+        "pages": 12644,
+        "chars": 27688594,
+        "bytes": 31494631,
+        "calibrated": 1
+      },
+      {
+        "volume": 3,
+        "copies": 4,
+        "base": 1,
+        "alt": 3,
+        "pages": 3468,
+        "chars": 7760118,
+        "bytes": 8796074,
+        "calibrated": 2
+      },
+      {
+        "volume": 4,
+        "copies": 2,
+        "base": 0,
+        "alt": 2,
+        "pages": 1592,
+        "chars": 3644522,
+        "bytes": 4123027,
+        "calibrated": 1
+      },
+      {
+        "volume": 5,
+        "copies": 3,
+        "base": 1,
+        "alt": 2,
+        "pages": 2186,
+        "chars": 4705285,
+        "bytes": 5338821,
+        "calibrated": 2
+      },
+      {
+        "volume": 6,
+        "copies": 5,
+        "base": 0,
+        "alt": 5,
+        "pages": 3970,
+        "chars": 9098688,
+        "bytes": 10249549,
+        "calibrated": 1
+      },
+      {
+        "volume": 7,
+        "copies": 6,
+        "base": 1,
+        "alt": 5,
+        "pages": 4320,
+        "chars": 9729073,
+        "bytes": 10985010,
+        "calibrated": 2
+      },
+      {
+        "volume": 8,
+        "copies": 4,
+        "base": 1,
+        "alt": 3,
+        "pages": 3296,
+        "chars": 7521885,
+        "bytes": 8481558,
+        "calibrated": 2
+      }
+    ],
+    "cross_witness_count": null,
+    "counts_obj": {
+      "probe_total": 58,
+      "text_layer_yes": 46,
+      "text_layer_no": 12,
+      "text_layer_garbage": 0,
+      "archived": 45,
+      "excluded": 1,
+      "skipped": 0,
+      "pages": 39444,
+      "chars": 86622628,
+      "bytes": 98290714,
+      "mib": 93.74,
+      "statuses": {
+        "ok": 37708,
+        "empty": 1736,
+        "garbage": 0
+      },
+      "by_volume": [
+        {
+          "volume": 1,
+          "copies": 9,
+          "base": 1,
+          "alt": 8,
+          "pages": 7968,
+          "chars": 16474463,
+          "bytes": 18822044,
+          "calibrated": 2
+        },
+        {
+          "volume": 2,
+          "copies": 12,
+          "base": 0,
+          "alt": 12,
+          "pages": 12644,
+          "chars": 27688594,
+          "bytes": 31494631,
+          "calibrated": 1
+        },
+        {
+          "volume": 3,
+          "copies": 4,
+          "base": 1,
+          "alt": 3,
+          "pages": 3468,
+          "chars": 7760118,
+          "bytes": 8796074,
+          "calibrated": 2
+        },
+        {
+          "volume": 4,
+          "copies": 2,
+          "base": 0,
+          "alt": 2,
+          "pages": 1592,
+          "chars": 3644522,
+          "bytes": 4123027,
+          "calibrated": 1
+        },
+        {
+          "volume": 5,
+          "copies": 3,
+          "base": 1,
+          "alt": 2,
+          "pages": 2186,
+          "chars": 4705285,
+          "bytes": 5338821,
+          "calibrated": 2
+        },
+        {
+          "volume": 6,
+          "copies": 5,
+          "base": 0,
+          "alt": 5,
+          "pages": 3970,
+          "chars": 9098688,
+          "bytes": 10249549,
+          "calibrated": 1
+        },
+        {
+          "volume": 7,
+          "copies": 6,
+          "base": 1,
+          "alt": 5,
+          "pages": 4320,
+          "chars": 9729073,
+          "bytes": 10985010,
+          "calibrated": 2
+        },
+        {
+          "volume": 8,
+          "copies": 4,
+          "base": 1,
+          "alt": 3,
+          "pages": 3296,
+          "chars": 7521885,
+          "bytes": 8481558,
+          "calibrated": 2
+        }
+      ]
+    },
+    "vol4_spread_in_copies": {
+      "copy_id": "vol4_1934_spread",
+      "role": "alt",
+      "text_layer": "no",
+      "pages": null,
+      "adopted_from_disk": true,
+      "adoption_note": "086 目录互查补登：盘上有剥离副本但旧 registry 未登记（无文本层，strip=no-op）；source 取实测"
+    },
+    "vol4_spread_in_excluded": {
+      "copy_id": "vol4_1934_spread",
+      "role": "base",
+      "text_layer": "yes",
+      "chars": 2049197,
+      "calibration": "not_used"
+    }
+  },
+  "site_deep_results": {
+    "trueDup": {
+      "pagesWithAnyDupId": 30,
+      "nonNavPagesCount": 6,
+      "nonNavSample": [
+        {
+          "url": "/en/a/agent-modeling-philscience/",
+          "dupIds": [
+            "fig-networks"
+          ],
+          "nonNav": [
+            "fig-networks"
+          ]
+        },
+        {
+          "url": "/en/d/dynamic-epistemic/",
+          "dupIds": [
+            "PAL-theory",
+            "PML-Semantics"
+          ],
+          "nonNav": [
+            "PAL-theory",
+            "PML-Semantics"
+          ]
+        },
+        {
+          "url": "/en/e/epistemic-utility/",
+          "dupIds": [
+            "dom-arg-prob"
+          ],
+          "nonNav": [
+            "dom-arg-prob"
+          ]
+        },
+        {
+          "url": "/en/n/natural-deduction/",
+          "dupIds": [
+            "figfitchnegelim"
+          ],
+          "nonNav": [
+            "figfitchnegelim"
+          ]
+        },
+        {
+          "url": "/en/r/recursive-functions/",
+          "dupIds": [
+            "cesigma1"
+          ],
+          "nonNav": [
+            "cesigma1"
+          ]
+        },
+        {
+          "url": "/en/s/scientific-reduction/",
+          "dupIds": [
+            "IR"
+          ],
+          "nonNav": [
+            "IR"
+          ]
+        }
+      ],
+      "allDupSample": [
+        {
+          "url": "/a/",
+          "dupIds": [
+            "sep-nav-d-catalog-专题-2"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/b/",
+          "dupIds": [
+            "sep-nav-d-catalog-专题-2"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/c/",
+          "dupIds": [
+            "sep-nav-d-catalog-专题-2"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/e/",
+          "dupIds": [
+            "sep-nav-d-catalog-伦理学与政治-3",
+            "sep-nav-d-catalog-专题-2"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/en/a/agent-modeling-philscience/",
+          "dupIds": [
+            "fig-networks"
+          ],
+          "nonNav": [
+            "fig-networks"
+          ]
+        },
+        {
+          "url": "/en/a/",
+          "dupIds": [
+            "sep-nav-d-catalog-专题-2"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/en/b/",
+          "dupIds": [
+            "sep-nav-d-catalog-专题-2"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/en/c/",
+          "dupIds": [
+            "sep-nav-d-catalog-专题-2"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/en/d/dynamic-epistemic/",
+          "dupIds": [
+            "PAL-theory",
+            "PML-Semantics"
+          ],
+          "nonNav": [
+            "PAL-theory",
+            "PML-Semantics"
+          ]
+        },
+        {
+          "url": "/en/e/epistemic-utility/",
+          "dupIds": [
+            "dom-arg-prob"
+          ],
+          "nonNav": [
+            "dom-arg-prob"
+          ]
+        },
+        {
+          "url": "/en/e/",
+          "dupIds": [
+            "sep-nav-d-catalog-伦理学与政治-3",
+            "sep-nav-d-catalog-专题-2"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/en/f/",
+          "dupIds": [
+            "sep-nav-d-catalog-女性主义视角-3"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/en/i/",
+          "dupIds": [
+            "sep-nav-d-catalog-专题-2"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/en/j/",
+          "dupIds": [
+            "sep-nav-d-catalog-专题-2"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/en/l/",
+          "dupIds": [
+            "sep-nav-d-catalog-专题-2"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/en/n/",
+          "dupIds": [
+            "sep-nav-d-catalog-立场-3"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/en/n/natural-deduction/",
+          "dupIds": [
+            "figfitchnegelim"
+          ],
+          "nonNav": [
+            "figfitchnegelim"
+          ]
+        },
+        {
+          "url": "/en/p/",
+          "dupIds": [
+            "sep-nav-d-catalog-专题-2"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/en/r/recursive-functions/",
+          "dupIds": [
+            "cesigma1"
+          ],
+          "nonNav": [
+            "cesigma1"
+          ]
+        },
+        {
+          "url": "/en/s/",
+          "dupIds": [
+            "sep-nav-d-catalog-专题-2"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/en/s/scientific-reduction/",
+          "dupIds": [
+            "IR"
+          ],
+          "nonNav": [
+            "IR"
+          ]
+        },
+        {
+          "url": "/en/t/",
+          "dupIds": [
+            "sep-nav-d-catalog-专题-2"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/f/",
+          "dupIds": [
+            "sep-nav-d-catalog-女性主义视角-3"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/i/",
+          "dupIds": [
+            "sep-nav-d-catalog-专题-2"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/j/",
+          "dupIds": [
+            "sep-nav-d-catalog-专题-2"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/l/",
+          "dupIds": [
+            "sep-nav-d-catalog-专题-2"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/n/",
+          "dupIds": [
+            "sep-nav-d-catalog-立场-3"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/p/",
+          "dupIds": [
+            "sep-nav-d-catalog-专题-2"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/s/",
+          "dupIds": [
+            "sep-nav-d-catalog-专题-2"
+          ],
+          "nonNav": []
+        },
+        {
+          "url": "/t/",
+          "dupIds": [
+            "sep-nav-d-catalog-专题-2"
+          ],
+          "nonNav": []
+        }
+      ]
+    },
+    "ariaDup": {
+      "pagesAffected": 24,
+      "totalBadAriaRefs": 66,
+      "samples": [
+        {
+          "url": "/a/",
+          "count": 2,
+          "ids": [
+            "sep-nav-d-catalog-专题-2"
+          ]
+        },
+        {
+          "url": "/b/",
+          "count": 2,
+          "ids": [
+            "sep-nav-d-catalog-专题-2"
+          ]
+        },
+        {
+          "url": "/c/",
+          "count": 3,
+          "ids": [
+            "sep-nav-d-catalog-专题-2"
+          ]
+        },
+        {
+          "url": "/e/",
+          "count": 7,
+          "ids": [
+            "sep-nav-d-catalog-伦理学与政治-3",
+            "sep-nav-d-catalog-专题-2"
+          ]
+        },
+        {
+          "url": "/en/a/",
+          "count": 2,
+          "ids": [
+            "sep-nav-d-catalog-专题-2"
+          ]
+        },
+        {
+          "url": "/en/b/",
+          "count": 2,
+          "ids": [
+            "sep-nav-d-catalog-专题-2"
+          ]
+        },
+        {
+          "url": "/en/c/",
+          "count": 3,
+          "ids": [
+            "sep-nav-d-catalog-专题-2"
+          ]
+        },
+        {
+          "url": "/en/e/",
+          "count": 7,
+          "ids": [
+            "sep-nav-d-catalog-伦理学与政治-3",
+            "sep-nav-d-catalog-专题-2"
+          ]
+        },
+        {
+          "url": "/en/f/",
+          "count": 2,
+          "ids": [
+            "sep-nav-d-catalog-女性主义视角-3"
+          ]
+        },
+        {
+          "url": "/en/i/",
+          "count": 2,
+          "ids": [
+            "sep-nav-d-catalog-专题-2"
+          ]
+        },
+        {
+          "url": "/en/j/",
+          "count": 2,
+          "ids": [
+            "sep-nav-d-catalog-专题-2"
+          ]
+        },
+        {
+          "url": "/en/l/",
+          "count": 3,
+          "ids": [
+            "sep-nav-d-catalog-专题-2"
+          ]
+        },
+        {
+          "url": "/en/n/",
+          "count": 2,
+          "ids": [
+            "sep-nav-d-catalog-立场-3"
+          ]
+        },
+        {
+          "url": "/en/p/",
+          "count": 3,
+          "ids": [
+            "sep-nav-d-catalog-专题-2"
+          ]
+        },
+        {
+          "url": "/en/s/",
+          "count": 3,
+          "ids": [
+            "sep-nav-d-catalog-专题-2"
+          ]
+        },
+        {
+          "url": "/en/t/",
+          "count": 2,
+          "ids": [
+            "sep-nav-d-catalog-专题-2"
+          ]
+        },
+        {
+          "url": "/f/",
+          "count": 2,
+          "ids": [
+            "sep-nav-d-catalog-女性主义视角-3"
+          ]
+        },
+        {
+          "url": "/i/",
+          "count": 2,
+          "ids": [
+            "sep-nav-d-catalog-专题-2"
+          ]
+        },
+        {
+          "url": "/j/",
+          "count": 2,
+          "ids": [
+            "sep-nav-d-catalog-专题-2"
+          ]
+        },
+        {
+          "url": "/l/",
+          "count": 3,
+          "ids": [
+            "sep-nav-d-catalog-专题-2"
+          ]
+        },
+        {
+          "url": "/n/",
+          "count": 2,
+          "ids": [
+            "sep-nav-d-catalog-立场-3"
+          ]
+        },
+        {
+          "url": "/p/",
+          "count": 3,
+          "ids": [
+            "sep-nav-d-catalog-专题-2"
+          ]
+        },
+        {
+          "url": "/s/",
+          "count": 3,
+          "ids": [
+            "sep-nav-d-catalog-专题-2"
+          ]
+        },
+        {
+          "url": "/t/",
+          "count": 2,
+          "ids": [
+            "sep-nav-d-catalog-专题-2"
+          ]
+        }
+      ]
+    },
+    "collidingLabels": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "liveRandom50": {
+      "byteEqual": 50,
+      "diffs": []
+    },
+    "external": {
+      "totalUniqueExt": 18137,
+      "sampleSize": 120,
+      "statusBucket": {
+        "ok_2xx": 62,
+        "restricted_401_403_429": 15,
+        "broken_404_410": 0,
+        "other_http": 2,
+        "network_timeout_tls": 41
+      },
+      "brokenExtList": []
+    }
+  },
+  "browser": {
+    "demo-all.json": {
+      "summary": {
+        "axe_critical": 0,
+        "axe_minor": 0,
+        "axe_moderate": 0,
+        "axe_serious": 0,
+        "console": 0,
+        "console_all": 0,
+        "console_warnings": 0,
+        "csp_violations": 0,
+        "dom_failed": 0,
+        "failed": 0,
+        "flame_runs": 0,
+        "issues": 0,
+        "layout_failed": 0,
+        "layout_skipped": 0,
+        "loads": 37,
+        "log_all": 0,
+        "log_errors": 0,
+        "log_warnings": 0,
+        "network_failed": 0,
+        "nojs_failed": 0,
+        "perf_failed": 0,
+        "perf_missing": 0,
+        "perf_samples": 0,
+        "theme_mismatch": 0
+      },
+      "pages_count": 37,
+      "failed_routes": [],
+      "axe_rules": {},
+      "dom_details_count": 0
+    },
+    "demo-mobile.json": {
+      "summary": {
+        "axe_critical": 0,
+        "axe_minor": 0,
+        "axe_moderate": 0,
+        "axe_serious": 0,
+        "console": 0,
+        "console_all": 0,
+        "console_warnings": 0,
+        "csp_violations": 0,
+        "dom_failed": 0,
+        "failed": 0,
+        "flame_runs": 0,
+        "issues": 0,
+        "layout_failed": 0,
+        "layout_skipped": 0,
+        "loads": 6,
+        "log_all": 0,
+        "log_errors": 0,
+        "log_warnings": 0,
+        "network_failed": 0,
+        "nojs_failed": 0,
+        "perf_failed": 0,
+        "perf_missing": 0,
+        "perf_samples": 0,
+        "theme_mismatch": 0
+      },
+      "pages_count": 6,
+      "failed_routes": [],
+      "axe_rules": {},
+      "dom_details_count": 0
+    },
+    "prod-404.json": {
+      "summary": {
+        "axe_critical": 0,
+        "axe_minor": 0,
+        "axe_moderate": 0,
+        "axe_serious": 0,
+        "console": 0,
+        "console_all": 0,
+        "console_warnings": 0,
+        "csp_violations": 0,
+        "dom_failed": 0,
+        "failed": 1,
+        "flame_runs": 0,
+        "issues": 0,
+        "layout_failed": 0,
+        "layout_skipped": 0,
+        "loads": 1,
+        "log_all": 1,
+        "log_errors": 1,
+        "log_warnings": 0,
+        "network_failed": 1,
+        "nojs_failed": 0,
+        "perf_failed": 0,
+        "perf_missing": 0,
+        "perf_samples": 0,
+        "theme_mismatch": 0
+      },
+      "pages_count": 1,
+      "failed_routes": [
+        "/nonexistent-audit-probe-7f3c91/"
+      ],
+      "axe_rules": {},
+      "dom_details_count": 0
+    },
+    "prod-ci.json": {
+      "summary": {
+        "axe_critical": 0,
+        "axe_minor": 0,
+        "axe_moderate": 0,
+        "axe_serious": 0,
+        "console": 0,
+        "console_all": 0,
+        "console_warnings": 0,
+        "csp_violations": 0,
+        "dom_failed": 0,
+        "failed": 0,
+        "flame_runs": 0,
+        "issues": 0,
+        "layout_failed": 0,
+        "layout_skipped": 0,
+        "loads": 2,
+        "log_all": 0,
+        "log_errors": 0,
+        "log_warnings": 0,
+        "network_failed": 0,
+        "nojs_failed": 0,
+        "perf_failed": 0,
+        "perf_missing": 0,
+        "perf_samples": 0,
+        "theme_mismatch": 0
+      },
+      "pages_count": 2,
+      "failed_routes": [],
+      "axe_rules": {},
+      "dom_details_count": 0
+    },
+    "prod-ext.json": {
+      "summary": {
+        "axe_critical": 0,
+        "axe_minor": 1,
+        "axe_moderate": 0,
+        "axe_serious": 1059,
+        "console": 0,
+        "console_all": 0,
+        "console_warnings": 0,
+        "csp_violations": 0,
+        "dom_failed": 54,
+        "failed": 13,
+        "flame_runs": 0,
+        "issues": 0,
+        "layout_failed": 0,
+        "layout_skipped": 0,
+        "loads": 22,
+        "log_all": 0,
+        "log_errors": 0,
+        "log_warnings": 0,
+        "network_failed": 0,
+        "nojs_failed": 0,
+        "perf_failed": 0,
+        "perf_missing": 0,
+        "perf_samples": 0,
+        "theme_mismatch": 0
+      },
+      "pages_count": 22,
+      "failed_routes": [
+        "/a/",
+        "/b/",
+        "/c/",
+        "/e/",
+        "/en/a/",
+        "/en/a/agent-modeling-philscience/",
+        "/en/b/",
+        "/en/d/dynamic-epistemic/",
+        "/en/e/",
+        "/en/f/",
+        "/mu-lu-s/",
+        "/qian-yan/ri-zhi-yu-bian-ji-gui-hua/",
+        "/summary/"
+      ],
+      "axe_rules": {
+        "empty-table-header(minor)": 1,
+        "link-name(serious)": 50,
+        "target-size(serious)": 1008,
+        "list(serious)": 1
+      },
+      "dom_details_count": 54
+    }
+  },
+  "offline_prod": {
+    "totalFiles": 13462,
+    "totalMB": 737.9,
+    "htmlFilesOnDisk": 7396,
+    "htmlMB": 459.9,
+    "maxHtmlKB": 2477.1,
+    "maxHtmlFile": [
+      {
+        "url": "/shu-yu-biao/",
+        "kb1024": 2477.1,
+        "bytes": 2536500
+      },
+      {
+        "url": "/ren-ming-biao/",
+        "kb1024": 1432.7,
+        "bytes": 1467080
+      },
+      {
+        "url": "/en/s/selection-units/",
+        "kb1024": 718.3,
+        "bytes": 735518
+      },
+      {
+        "url": "/en/p/phil-science-latin-america/",
+        "kb1024": 653,
+        "bytes": 668669
+      },
+      {
+        "url": "/en/m/mereology/",
+        "kb1024": 650.8,
+        "bytes": 666433
+      },
+      {
+        "url": "/en/a/arabic-islamic-greek/",
+        "kb1024": 595.4,
+        "bytes": 609688
+      },
+      {
+        "url": "/en/c/culture-cogsci/",
+        "kb1024": 579.2,
+        "bytes": 593058
+      },
+      {
+        "url": "/en/w/weyl/",
+        "kb1024": 549.5,
+        "bytes": 562729
+      },
+      {
+        "url": "/authors/",
+        "kb1024": 545.3,
+        "bytes": 558374
+      },
+      {
+        "url": "/en/c/computational-linguistics/",
+        "kb1024": 508.4,
+        "bytes": 520597
+      }
+    ],
+    "enP95KB": 315.2,
+    "otherP95KB": 41.6,
+    "sriChecked": 20,
+    "sriFailures": 0,
+    "externalLinksUnique": 22154,
+    "suspiciousPublicFiles": [],
+    "links": {
+      "edgeCount": 1392925,
+      "hrefEdgeCount": 1228299,
+      "resourceEdgeCount": 164626,
+      "brokenTargetsCount": 0,
+      "brokenFragmentsCount": 28
+    },
+    "seoCounts": {
+      "sitemapCount": 2518,
+      "sitemapUnresolved": 0,
+      "sitemapNoindex": 0,
+      "inSitemapCanonicalAway": 0,
+      "notInSitemapButIndexable": 0,
+      "byCategoryIndexableNotSitemap": {},
+      "canonicalNon200": 0,
+      "canonicalPointsToNoindex": 4812,
+      "hreflangMissingTarget": 0,
+      "hreflangOutsideBase": 0,
+      "aliasZhTotal": 2471,
+      "aliasZhMissingNoindex": 0,
+      "aliasZhMissingCanonical": 0,
+      "aliasZhMissingRefresh": 0,
+      "stubLikeNotNoindex": 10,
+      "ogImageMissingLocal": 0
+    },
+    "flagCounts": {
+      "missingTitle": 0,
+      "multiTitle": 0,
+      "missingH1": 2471,
+      "multiH1": 3,
+      "missingHtmlLang": 0,
+      "missingHtmlDir": 2471,
+      "dupIds": 30,
+      "imgMissingAlt": 0,
+      "unnamedControls": 0,
+      "unnamedButtons": 0,
+      "iframeMissingTitle": 0,
+      "jsonLdErrors": 0,
+      "cspIssues": 2471,
+      "inlineHandlers": 0,
+      "sriMismatchLocal": 0,
+      "suspiciousHrefScheme": 0,
+      "templateLeftovers": 25,
+      "headingSkips": 0,
+      "canonicalCountAbnormal": 1
+    }
+  },
+  "paths": {
+    "max_rel_len": 189,
+    "max_rel_path": "en/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/31_Anglo_Saxon_Salernitan_and_Other_Latin_Medicine_in_Manuscripts_from_the_Ninth_to_the_Twelfth_Century.md",
+    "abs_len_here": 247
+  },
+  "tbx_counts": {
+    "terms_conceptEntry": 10032,
+    "persons_conceptEntry": 4934,
+    "terms_header_entries": [
+      "entries=10032"
+    ],
+    "persons_header_entries": [
+      "entries=4934"
+    ]
+  },
+  "agents_tbx_mentions": [
+    "* 规则经四次再基线至 SEP-CN `9c61660f9`（ADR-0134）；`sep-core/` 161 文件完全独立副本（二 crate：`thorndike`＋`sep`）；术语／人名库整本快照（terms 10,030 条／persons 4,935 条，`sep-cn` 剖面，ADR-0135）；`tools/data/` 8 件六轴数据表复用；7 份 SEP-CN 流程规格核心文本复刻（005／030／039／063／069／070／073，ADR-0136）；11 技能迁 `.specify/s"
+  ]
+}
