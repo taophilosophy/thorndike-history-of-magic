@@ -162,7 +162,7 @@ pending → cleared → ex-04_checked（源审计）→ tr-02_checked（初译�
 6.2 首批检查项：
 
 * `thorndike check sources`：核对 `baseline/sources.json` 8 底本与 `baseline/alt-sources.json` 50 对校本的 SHA-256、字节数、必填字段与数量（58 本口径）；正本散落明文不在盘时按 `originals_archive` 从 `_sources/archive/originals.tar` 成员核对（`archive_verified`）；`pdf_pages` 只校验字段，实际 PDF 页数由 2026-12-16／2026-12-21 审计（`_sources/audit/`）另核；
-* `thorndike check summary`：核对 `zh/SUMMARY.md` 链接文件存在、H1 与目录文字一致；
+* `thorndike check summary`：核对三语 `SUMMARY.md` 的链接文件、路径安全与 H1 一致（`zh` 必查，`en`／`ru` 存在即查）；`thorndike summary build --check` 拦手改（ADR-0167）；
 * `thorndike check quotes`：检查 `zh/` 中的直角引号、直引号与引号配对；
 * `thorndike check doc-size`：叙事/规则/规格文件超限检查；
 * `thorndike check junk`：根目录白名单与临时物检查；

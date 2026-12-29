@@ -8,8 +8,12 @@
 //! * [`cli`]：`clap` 命令面与文本渲染；二进制入口仅作薄壳。
 //! * [`witness`]：PDF 文本层的抽取、剥离、流式投影与登记校验（001-K1）。
 //! * [`wm`]：扫描件水印的文件层清洗与复算（084-W／ADR-0155）。
+//! * [`summary`]：由 `baseline/toc.json` 确定性生成三语 `SUMMARY.md`（ADR-0167）。
+//! * [`errata`]：全局勘误表的校验、装配与人读渲染（001-I1）。
 //!
-//! 约束：crate 级 `#![forbid(unsafe_code)]`；检查器只读，不写入仓库。
+//! 约束：crate 级 `#![forbid(unsafe_code)]`。**`check` 族只读**；写盘仅限显式的
+//! 生成／装配入口（`summary build`（无 `--check`）、`errata render`、`witness extract`、
+//! `wm clean` 等），且均为原子写、只写各自声明的产物路径。
 
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
@@ -21,6 +25,7 @@ pub mod errata;
 pub mod fb2;
 pub mod outcome;
 pub mod rounds;
+pub mod summary;
 pub mod tei;
 pub mod termbase;
 pub mod util;

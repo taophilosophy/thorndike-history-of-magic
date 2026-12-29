@@ -110,13 +110,18 @@ CMAKE_GENERATOR = "Ninja"
     )
     .unwrap();
     fs::write(dir.join("README.md"), "# 项目\n").unwrap();
+    // 根链接文字按语言写死（zh 为“魔法与实验科学史”），须与 `summary build` 生成一致。
     fs::write(
         dir.join("zh/SUMMARY.md"),
-        "# Table of contents\n\n* [项目](../README.md)\n",
+        "# Table of contents\n\n* [魔法与实验科学史](../README.md)\n",
     )
     .unwrap();
     fs::write(dir.join("zh/vol/a.md"), "# 第一章 导论 Introduction\n").unwrap();
     fs::write(dir.join("en/vol/a.md"), "# Introduction\n\n<!-- p.1 -->\n\nText.\n").unwrap();
+    // ADR-0167：`check all` 含 `summary-build`，需 baseline/toc.json。夹具无卷结构，
+    // 生成结果仅剩根链接行，与上面的 zh/SUMMARY.md 一致。
+    fs::create_dir_all(dir.join("baseline")).unwrap();
+    fs::write(dir.join("baseline/toc.json"), "{\"volumes\":[]}").unwrap();
     populate_sources(&dir);
     dir
 }

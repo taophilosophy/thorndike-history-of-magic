@@ -20,15 +20,29 @@ static LINK_RE: LazyLock<Regex> =
 static PAGE_SUFFIX_RE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^(?:[0-9]+|[ivxlcdm]+)$").expect("valid page suffix regex"));
 
-/// 目录文字与页面 H1 是否一致；允许 `<H1> <页码>` 尾缀（ADR-0161）。
+/// 目录文字与页面 H1 是否一致；允许 `<H1> <页码>` 尾缀，忽略大小写（ADR-0167）。
+///
+/// 大小写容忍的缘由：原书 CONTENTS 有全大写排印（卷一 `INTRODUCTION`），
+/// 而文件 H1 为标题式大小写（`Introduction`），二者是同一标题的两种排字。
 fn title_matches(title: &str, h1: &str) -> bool {
-    if title == h1 {
+    if title.eq_ignore_ascii_case(h1) {
         return true;
     }
-    title
-        .strip_prefix(h1)
-        .and_then(|rest| rest.strip_prefix(' '))
-        .is_some_and(|suffix| PAGE_SUFFIX_RE.is_match(suffix))
+    let title_len = h1.len();
+    if title.len() <= title_len {
+        return false;
+    }
+    // 按 H1 的**字符**边界切前缀，避免非 ASCII 边界 panic。
+    let Some(prefix) = title.get(..title_len) else {
+        return false;
+    };
+    if !prefix.eq_ignore_ascii_case(h1) {
+        return false;
+    }
+    let Some(suffix) = title.get(title_len..).and_then(|s| s.strip_prefix(' ')) else {
+        return false;
+    };
+    PAGE_SUFFIX_RE.is_match(suffix)
 }
 
 /// 提取正文中第一个 H1 文本（跳过 YAML frontmatter）。
@@ -89,28 +103,35 @@ fn target_path_error(target: &str) -> Option<&'static str> {
     None
 }
 
-/// 执行目录检查。
-pub fn check(root: &Path) -> Result<Outcome, AppError> {
-    let path = root.join("zh/SUMMARY.md");
-    let text = read_text(&path, &rel(root, &path))?;
-    let zh_dir = root.join("zh");
-    let zh_canonical = std::fs::canonicalize(&zh_dir)
-        .map_err(|e| AppError::Missing(format!("无法解析 {}: {e}", rel(root, &zh_dir))))?;
-    let root_canonical = std::fs::canonicalize(root).map_err(|e| AppError::Data(format!("无法解析仓库根目录: {e}")))?;
-    if !zh_canonical.starts_with(&root_canonical) {
+/// 单语 SUMMARY 校验（ADR-0167：zh／en／ru 同一原则，链接文字须等于目标 H1）。
+fn check_one(
+    root: &Path,
+    lang_dir: &str,
+    root_canonical: &Path,
+    root_readme: &Path,
+    root_readme_canonical: Option<&std::path::PathBuf>,
+    outcome: &mut Outcome,
+) -> Result<(usize, usize), AppError> {
+    let rel_summary = format!("{lang_dir}/SUMMARY.md");
+    let path = root.join(&rel_summary);
+    let text = read_text(&path, &rel_summary)?;
+    let dir = root.join(lang_dir);
+    let canonical_dir =
+        std::fs::canonicalize(&dir).map_err(|e| AppError::Missing(format!("无法解析 {}: {e}", rel(root, &dir))))?;
+    if !canonical_dir.starts_with(root_canonical) {
         return Err(AppError::Data(format!(
-            "zh/ 目录逃逸仓库根目录: {}",
-            zh_canonical.display()
+            "{lang_dir}/ 目录逃逸仓库根目录: {}",
+            canonical_dir.display()
         )));
     }
-    let root_readme = root.join("README.md");
-    let root_readme_canonical = std::fs::canonicalize(&root_readme).ok();
-    let mut outcome = Outcome::new(json!({"links": 0, "checked": 0}));
     let mut links = 0usize;
     let mut checked = 0usize;
     let mut seen = BTreeSet::new();
     if text.lines().next().map(|l| l.trim_end_matches('\r')) != Some("# Table of contents") {
-        outcome.err("E_SUMMARY_HEADER", "zh/SUMMARY.md 首行必须为 `# Table of contents`");
+        outcome.err(
+            "E_SUMMARY_HEADER",
+            format!("{rel_summary} 首行必须为 `# Table of contents`"),
+        );
     }
     for (idx, line) in text.lines().enumerate() {
         let Some(cap) = LINK_RE.captures(line) else {
@@ -121,16 +142,25 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
         let raw_target = cap[2].trim();
         let target = raw_target.split(['#', '?']).next().unwrap_or("").trim().to_string();
         if target.starts_with("http://") || target.starts_with("https://") {
-            outcome.warn("W_SUMMARY_EXTERNAL", format!("第 {} 行外链: {target}", idx + 1));
+            outcome.warn(
+                "W_SUMMARY_EXTERNAL",
+                format!("{rel_summary} 第 {} 行外链: {target}", idx + 1),
+            );
             continue;
         }
         if !seen.insert(target.clone()) {
-            outcome.warn("W_SUMMARY_DUP", format!("第 {} 行重复路径: {target}", idx + 1));
+            outcome.warn(
+                "W_SUMMARY_DUP",
+                format!("{rel_summary} 第 {} 行重复路径: {target}", idx + 1),
+            );
         }
         if let Some(reason) = target_path_error(&target) {
             outcome.err(
                 "E_SUMMARY_PATH",
-                format!("第 {} 行链接目标不安全: {raw_target}（{reason}）", idx + 1),
+                format!(
+                    "{rel_summary} 第 {} 行链接目标不安全: {raw_target}（{reason}）",
+                    idx + 1
+                ),
             );
             continue;
         }
@@ -138,38 +168,38 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
         if !is_readme && !target.ends_with(".md") {
             outcome.err(
                 "E_SUMMARY_TARGET",
-                format!("第 {} 行链接目标必须为 .md 文件: {target}", idx + 1),
+                format!("{rel_summary} 第 {} 行链接目标必须为 .md 文件: {target}", idx + 1),
             );
             continue;
         }
         let resolved = if is_readme {
-            root_readme.clone()
+            root_readme.to_path_buf()
         } else {
-            zh_dir.join(&target)
+            dir.join(&target)
         };
         if !resolved.is_file() {
             outcome.err(
                 "E_SUMMARY_MISSING",
-                format!("第 {} 行链接目标文件不存在: {target}", idx + 1),
+                format!("{rel_summary} 第 {} 行链接目标文件不存在: {target}", idx + 1),
             );
             continue;
         }
         let Ok(canonical) = std::fs::canonicalize(&resolved) else {
             outcome.err(
                 "E_SUMMARY_PATH",
-                format!("第 {} 行链接目标无法解析真实路径: {target}", idx + 1),
+                format!("{rel_summary} 第 {} 行链接目标无法解析真实路径: {target}", idx + 1),
             );
             continue;
         };
         let confined = if is_readme {
-            root_readme_canonical.as_ref().is_some_and(|path| path == &canonical)
+            root_readme_canonical.is_some_and(|path| path == &canonical)
         } else {
-            canonical.starts_with(&zh_canonical)
+            canonical.starts_with(&canonical_dir)
         };
         if !confined {
             outcome.err(
                 "E_SUMMARY_PATH",
-                format!("第 {} 行链接目标逃逸 zh/ 范围: {target}", idx + 1),
+                format!("{rel_summary} 第 {} 行链接目标逃逸 {lang_dir}/ 范围: {target}", idx + 1),
             );
             continue;
         }
@@ -180,11 +210,14 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
                 Some(h1) if title_matches(&title, &h1) => {}
                 Some(h1) => outcome.err(
                     "E_SUMMARY_H1",
-                    format!("第 {} 行 H1 不一致: 目录“{title}”，文件“{h1}”（{target}）", idx + 1),
+                    format!(
+                        "{rel_summary} 第 {} 行 H1 不一致: 目录“{title}”，文件“{h1}”（{target}）",
+                        idx + 1
+                    ),
                 ),
                 None => outcome.err(
                     "E_SUMMARY_H1_MISSING",
-                    format!("第 {} 行目标缺少 H1: {target}", idx + 1),
+                    format!("{rel_summary} 第 {} 行目标缺少 H1: {target}", idx + 1),
                 ),
             }
         }
@@ -192,11 +225,45 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
     if links == 0 {
         outcome.err(
             "E_SUMMARY_EMPTY",
-            "zh/SUMMARY.md 未解析到任何目录链接（须为 * 或 - 列表项）",
+            format!("{rel_summary} 未解析到任何目录链接（须为 * 或 - 列表项）"),
         );
     }
-    outcome.data["links"] = json!(links);
-    outcome.data["checked"] = json!(checked);
+    Ok((links, checked))
+}
+
+/// 执行目录检查：`zh` 必查；`en`、`ru` 存在时同样校验（ADR-0167）。
+pub fn check(root: &Path) -> Result<Outcome, AppError> {
+    // 根目录不存在属输入缺失（exit 2），与历史行为一致。
+    let root_canonical = std::fs::canonicalize(root)
+        .map_err(|e| AppError::Missing(format!("无法解析仓库根目录 {}: {e}", root.display())))?;
+    let root_readme = root.join("README.md");
+    let root_readme_canonical = std::fs::canonicalize(&root_readme).ok();
+    let mut outcome = Outcome::new(json!({"links": 0, "checked": 0, "languages": []}));
+    let mut total_links = 0usize;
+    let mut total_checked = 0usize;
+    let mut langs: Vec<&str> = Vec::new();
+    for lang_dir in ["zh", "en", "ru"] {
+        // zh 为既有必查项：缺文件即输入错误（沿用历史行为）。
+        // en／ru 存在才查（ADR-0167 扩面，不强制新增）。
+        let exists = root.join(lang_dir).join("SUMMARY.md").is_file();
+        if !exists && lang_dir != "zh" {
+            continue;
+        }
+        let (links, checked) = check_one(
+            root,
+            lang_dir,
+            &root_canonical,
+            &root_readme,
+            root_readme_canonical.as_ref(),
+            &mut outcome,
+        )?;
+        total_links += links;
+        total_checked += checked;
+        langs.push(lang_dir);
+    }
+    outcome.data["links"] = json!(total_links);
+    outcome.data["checked"] = json!(total_checked);
+    outcome.data["languages"] = json!(langs);
     Ok(outcome)
 }
 

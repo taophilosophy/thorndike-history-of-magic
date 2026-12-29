@@ -85,6 +85,12 @@ pub enum Command {
         #[command(subcommand)]
         what: crate::wm::WmWhat,
     },
+    /// 由 `baseline/toc.json` 生成三语 SUMMARY（ADR-0167）
+    Summary {
+        /// 要执行的子命令
+        #[command(subcommand)]
+        what: crate::summary::SummaryWhat,
+    },
 }
 
 /// `termbase` 子命令。
@@ -115,6 +121,8 @@ pub enum CheckWhat {
     Transcription,
     /// 检查工具链铁律：LLVM 原生、淘汰 MSVC 通道、禁 GNU（ADR-0156）
     Toolchain,
+    /// 核对三语 SUMMARY 与 `toc.json` 生成结果一致（禁手改，ADR-0167）
+    SummaryBuild,
     /// 运行全部检查（含底本 PDF 哈希，本地/打包环境用）
     All,
     /// 运行不含底本 PDF 哈希的全部仓库检查（CI 用）
@@ -143,6 +151,13 @@ pub fn run(what: CheckWhat, root: &Path) -> Result<Outcome, AppError> {
         CheckWhat::Pages => checks::pages::check(root),
         CheckWhat::Transcription => checks::transcription::check(root),
         CheckWhat::Toolchain => checks::toolchain::check(root),
+        CheckWhat::SummaryBuild => crate::summary::run(
+            &crate::summary::SummaryWhat::Build {
+                check: true,
+                lang: None,
+            },
+            root,
+        ),
         CheckWhat::All => aggregate(
             root,
             &[
@@ -153,6 +168,7 @@ pub fn run(what: CheckWhat, root: &Path) -> Result<Outcome, AppError> {
                 ("junk", CheckWhat::Junk),
                 ("pages", CheckWhat::Pages),
                 ("transcription", CheckWhat::Transcription),
+                ("summary-build", CheckWhat::SummaryBuild),
                 ("toolchain", CheckWhat::Toolchain),
             ],
         ),
@@ -165,6 +181,7 @@ pub fn run(what: CheckWhat, root: &Path) -> Result<Outcome, AppError> {
                 ("junk", CheckWhat::Junk),
                 ("pages", CheckWhat::Pages),
                 ("transcription", CheckWhat::Transcription),
+                ("summary-build", CheckWhat::SummaryBuild),
                 ("toolchain", CheckWhat::Toolchain),
             ],
         ),
@@ -224,6 +241,7 @@ pub fn execute(cli: &Cli) -> CliOutput {
         Command::Witness { what } => crate::witness::run(what, &cli.root),
         Command::Content { what } => crate::content::run(what, &cli.root),
         Command::Wm { what } => crate::wm::run(what, &cli.root),
+        Command::Summary { what } => crate::summary::run(what, &cli.root),
     };
     match result {
         Ok(outcome) => {
