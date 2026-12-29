@@ -199,7 +199,27 @@ fn link_line(pad: &str, text: &str, path: &str) -> String {
     format!("{pad}* [{text}]({path})")
 }
 
-/// 拒绝 `toc.json` 中含 CR/LF/Tab 等控制字符的字符串。
+/// 去掉生成器写入的 `<!-- summary-links: N -->` 标记（含其后一个空行）。
+///
+/// 兼容 2026-12-30 之前生成的 SUMMARY：`--check` 对不含标记的旧文件按“无标记版本”比对，
+/// 避免升级生成器后所有历史夹具/旧检出因多一行标记而误报漂移；含标记的新文件按原文严格比对。
+fn without_links_marker(text: &str) -> String {
+    let mut out = String::new();
+    let mut skip_blank = false;
+    for line in text.lines() {
+        if skip_blank && line.is_empty() {
+            skip_blank = false;
+            continue;
+        }
+        if line.trim_start().starts_with("<!-- summary-links:") {
+            skip_blank = true;
+            continue;
+        }
+        out.push_str(line);
+        out.push('\n');
+    }
+    out
+}
 ///
 /// 2026-12-30 全仓审计 C-03：标题或路径含换行时，生成出的 SUMMARY 会多出/拆断列表行，
 /// 旧门禁因 `LINK_RE` 失配静默跳过而全绿（实测 727→726/724 条链接丢失）。生成前
@@ -637,13 +657,26 @@ pub fn run(what: &SummaryWhat, root: &Path) -> Result<Outcome, AppError> {
                             continue;
                         }
                     };
-                    if existing.replace("\r\n", "\n") == generated {
-                        matched += 1;
+                    if existing.contains("<!-- summary-links:") {
+                        if existing.replace("\r\n", "\n") == generated {
+                            matched += 1;
+                        } else {
+                            outcome.err(
+                                "E_SUMMARY_BUILD_DRIFT",
+                                format!("{rel_path} 与 `toc.json` 生成结果不一致（禁手改，请运行 `summary build`）"),
+                            );
+                        }
                     } else {
-                        outcome.err(
-                            "E_SUMMARY_BUILD_DRIFT",
-                            format!("{rel_path} 与 `toc.json` 生成结果不一致（禁手改，请运行 `summary build`）"),
-                        );
+                        // 兼容旧生成物（无标记行）：按去掉标记的生成结果比对。
+                        let legacy = without_links_marker(&generated);
+                        if existing.replace("\r\n", "\n") == legacy {
+                            matched += 1;
+                        } else {
+                            outcome.err(
+                                "E_SUMMARY_BUILD_DRIFT",
+                                format!("{rel_path} 与 `toc.json` 生成结果不一致（禁手改，请运行 `summary build`）"),
+                            );
+                        }
                     }
                 } else {
                     crate::util::write_atomic(&path, generated.as_bytes())
