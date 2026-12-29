@@ -26,6 +26,8 @@
 | `README.md`、`AGENTS.md`、`RIGHTS.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`CODE_OF_CONDUCT.md`、`CHANGELOG.md`、`SECURITY.md`、`NOTICE`、`LICENSE`、`CITATION.cff`、`DEPENDENCIES.md` | 叙事文档、治理与许可／依赖登记 | 是 |
 | `.specify/` | 项目宪法、spec-kit 记忆、中文规格模板与迁移技能（`.specify/skills/`，ADR-0136） | 是 |
 | `.gitignore`、`.gitattributes`、`.gitbook.yaml`、`.editorconfig`、`.autocorrectrc`、`.markdownlint-cli2.jsonc`、`.sonarcloud.properties` | 版本库、工具与 lint 配置 | 是 |
+| `.markdownlint/` | 分语言 markdownlint 共享剖面配置（`base.markdownlint.jsonc` 与 en／ru／zh 目录级配置；ADR-0153） | 是 |
+| `.git/` | 版本库本体；不可变语义由版本历史承担，不作为构建输入 | 否（版本库自身） |
 | `_sources/`、`target/`、`state/`、`script/`、`.mimosa/`、`.zcode/`、`.secrets/`、`.workbuddy/`、`.workbuddy-ai/` | 本地底本、构建产物、运行态与例外目录（ADR-0035） | 否 |
 
 > 本书的卷、编、章、附录、索引目录与文件名以 `rules/00-book-project.md` §3 与 `baseline/toc.json` 为准（ADR-0160）；上表 `en/`、`zh/` 行仅表职责。

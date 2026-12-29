@@ -108,6 +108,11 @@ jobs:
           ./target/release/sep --json termbase check --kind persons --idempotent
           ./target/release/sep --json termbase render --kind persons --check
           ./target/release/sep --json termbase check-md --kind persons
+      # 2026-12-30 全仓审计 P-02：layout 一致性（rules/layout.json ≡ rules/01 目录表、
+      # 入库容器 index／豁免、specs 子项准入）此前无任何门禁，20 项漂移与 CI 绿灯并存。
+      # 属 sep-core 判定器（ADR-0067），与 thorndike 门禁分列，避免 crate 间依赖。
+      - name: Layout single-source consistency (sep check layout)
+        run: ./target/release/sep --json check layout
       - name: Repository governance checks
         run: ./target/release/thorndike --json check repo
 

@@ -253,3 +253,12 @@
 4. **卷 IV 底本 393 页页级件未入库**：留在 `_sources/`（不入库），改判路径见 §3.1。
 5. **`garbage` 全批 0 页**：与本册 `status_counts.garbage=0` 一致；但 registry 仍保留该计数位，备后续批次（本批无 `disputed`／`garbage` 需单列）。
 6. **本轮未做的**：未重探 PDF、**未重算原件 PDF 哈希**（`source_sha256` 取自登记；剥离副本哈希另做过一次性全量复核，见 §8）；未跑 `witness extract`／`strip`；未改动 `_sources/`、`en/`、`zh/`、`rules/`、`thorndike-core/`（`git status` 全仓仅见 §7 两项＋本报告目录）。
+
+---
+
+## 11 证据件截断处置（2026-12-30，全仓审计 D-08）
+
+* `textfree-check-vol1.json`（2026-12-24 14:27 落盘）实测**恰好 1,024 字节**，末行断在 `E_WIT_UNREGISTERED … vol4_1934_zl-64265af4.pdf`，缺闭合括号——属落盘／拷贝截断，非工具输出本身不完整（全仓 392 个 `.json` 独立解析仅此 1 个失败）。
+* 处置：改名为 **`textfree-check-vol1.partial`**（去掉 `.json` 扩展名，避免任何遍历 `.json` 的审计或工具在此中断），**内容逐字节保留、不补写、不臆造尾部**；本册结论以该文件可读前缀与 registry 为准，权威证据仍为本报告与 `baseline/witnesses/textlayer/registry.json`。
+* 该证据对应的输入（`_sources/critical/textfree/*.pdf` 未登记）在 ADR-0158 单层化后已不存在，重跑无法复现同一输入，故不做“补全重生成”。
+* 防回归：新增 `thorndike-core/tests/json_validity.rs`，对 `git ls-files '*.json'` 全量做 `serde_json` 解析，随 `cargo test` 在 CI 实拦同类截断。

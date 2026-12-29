@@ -6,6 +6,8 @@
 
 * 文件名 `NNNN-标题.md`，NNNN 四位递增，标题用中文短句。
 * 状态：proposed（提议）→ accepted（已采纳）→ superseded（被 NNNN 取代）。
+  * **机读规范**（2026-12-30 全仓审计 D-07）：文件头部 `状态：` 与索引“状态”列须可归一到三个标准词 `proposed`／`accepted`／`superseded`。历史写法按如下映射等价：`已采纳`＝`已批（…）`＝`accepted`；`superseded（…）`＝`superseded`；`proposed（…）`＝`proposed`。部分取代仍记 `accepted`，在括号内注明“某某部分由 NNNN 取代”（见 ADR-0095／0093）。
+  * 一致性由 `thorndike-core/tests/adr_index.rs` 机检（随 `cargo test` 在 CI 实拦）：头部状态 ↔ 索引状态、索引行 ↔ 文件一一对应、编号唯一。
 * 只追加、不删除；被取代的记录保留原文并标注取代者。
 
 ## 记录格式

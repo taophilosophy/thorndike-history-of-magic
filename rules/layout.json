@@ -1,8 +1,8 @@
 {
  "version": 3,
- "updated": "2026-12-27",
+ "updated": "2026-12-30",
  "adr": "ADR-0067（继承）；ADR-0127（本书布局适配）",
- "note": "本书项目根级条目的唯一事实源。thorndike check junk 的根目录白名单由此生成（单一事实源）；rules/01 的根级表须与本文件同源。新增条目须先在此登记并走 ADR。",
+ "note": "本书项目根级条目的唯一事实源。thorndike check junk 的根目录白名单由此生成（单一事实源）；rules/01 的根级表须与本文件同源。新增条目须先在此登记并走 ADR。 index／index_exempt 于 2026-12-30 全仓审计 P-02 补齐：内容根（zh／en）以 SUMMARY.md 为索引，其余入库容器以各自 README.md 为索引，配置类目录登记豁免理由。",
  "fields": [
   "path",
   "domain",
@@ -50,7 +50,8 @@
    "domain": "build",
    "role": "config",
    "tracked": true,
-   "desc": "Cargo 构建工具链配置（config.toml：gnullvm／linux-gnu 链接器与 LLVM 系 C 编译器；ADR-0156）"
+   "desc": "Cargo 构建工具链配置（config.toml：gnullvm／linux-gnu 链接器与 LLVM 系 C 编译器；ADR-0156）",
+   "index_exempt": "配置目录，仅 config.toml，无索引文件（ADR-0156）"
   },
   {
    "path": ".editorconfig",
@@ -85,14 +86,16 @@
    "domain": "governance",
    "role": "constitution",
    "tracked": true,
-   "desc": "项目宪法、spec-kit 记忆与中文规格模板（.specify/memory/constitution.md、.specify/templates/）"
+   "desc": "项目宪法、spec-kit 记忆与中文规格模板（.specify/memory/constitution.md、.specify/templates/）",
+   "index_exempt": "宪法与模板目录（memory/、templates/、skills/），无索引文件"
   },
   {
    "path": ".markdownlint",
    "domain": "build",
    "role": "config",
    "tracked": true,
-   "desc": "分语言 markdownlint 共享核心剖面配置（ADR-0153；base.markdownlint.jsonc 与 en／ru／zh 目录级配置）"
+   "desc": "分语言 markdownlint 共享核心剖面配置（ADR-0153；base.markdownlint.jsonc 与 en／ru／zh 目录级配置）",
+   "index_exempt": "目录级 lint 剖面配置（base.markdownlint.jsonc 等），无索引文件（ADR-0153）"
   },
   {
    "path": ".mimosa",
@@ -107,7 +110,8 @@
    "domain": "governance",
    "role": "ci",
    "tracked": true,
-   "desc": "CI 工作流（ci.yml、codeql.yml、scorecard.yml、links.yml、format.yml）、.github/codeql、.github/lychee.toml、CODEOWNERS、PR 与 issue 模板、Dependabot"
+   "desc": "CI 工作流（ci.yml、codeql.yml、scorecard.yml、links.yml、format.yml）、.github/codeql、.github/lychee.toml、CODEOWNERS、PR 与 issue 模板、Dependabot",
+   "index_exempt": "CI 配置目录（workflows/、codeql/），索引为各工作流文件名本身"
   },
   {
    "path": ".zcode",
@@ -272,56 +276,64 @@
    "domain": "governance",
    "role": "rule-library",
    "tracked": true,
-   "desc": "规则与 ADR（00-book-project 为本书覆盖层）"
+   "desc": "规则与 ADR（00-book-project 为本书覆盖层）",
+   "index": "rules/README.md"
   },
   {
    "path": "specs",
    "domain": "governance",
    "role": "specs",
    "tracked": true,
-   "desc": "工程规格（000、001、060 等）"
+   "desc": "工程规格（000、001、060 等）",
+   "index": "specs/README.md"
   },
   {
    "path": "baseline",
    "domain": "product",
    "role": "baseline-ledgers",
    "tracked": true,
-   "desc": "底本登记、转写台账、见证与勘误（sources.json、transcription/）"
+   "desc": "底本登记、转写台账、见证与勘误（sources.json、transcription/）",
+   "index": "baseline/README.md"
   },
   {
    "path": "zh",
    "domain": "product",
    "role": "product",
    "tracked": true,
-   "desc": "中文译本（GitBook 正文，当前仅骨架）；SUMMARY.md 与登记册"
+   "desc": "中文译本（GitBook 正文，当前仅骨架）；SUMMARY.md 与登记册",
+   "index": "zh/SUMMARY.md"
   },
   {
    "path": "en",
    "domain": "product",
    "role": "source-transcription",
    "tracked": true,
-   "desc": "英文原文逐页转写（与 zh/ 镜像）"
+   "desc": "英文原文逐页转写（与 zh/ 镜像）",
+   "index": "en/SUMMARY.md"
   },
   {
    "path": "ru",
    "domain": "product",
    "role": "reference-translation",
    "tracked": true,
-   "desc": "俄语出版译本对照（GitBook 结构；独立 ru/SUMMARY.md；D-17／ADR-0146；非文字基准）"
+   "desc": "俄语出版译本对照（GitBook 结构；独立 ru/SUMMARY.md；D-17／ADR-0146；非文字基准）",
+   "index": "ru/README.md"
   },
   {
    "path": "tasks",
    "domain": "governance",
    "role": "task-records",
    "tracked": true,
-   "desc": "章级任务状态记录（tasks/vol<N>/<章>.json）"
+   "desc": "章级任务状态记录（tasks/vol<N>/<章>.json）",
+   "index": "tasks/README.md"
   },
   {
    "path": "journal",
    "domain": "governance",
    "role": "event-log",
    "tracked": true,
-   "desc": "任务事件日志"
+   "desc": "任务事件日志",
+   "index": "journal/README.md"
   },
   {
    "path": "_sources",
@@ -336,21 +348,24 @@
    "domain": "build",
    "role": "rust-core",
    "tracked": true,
-   "desc": "Rust 检查与工具内核（二进制 thorndike；ADR-0108/0099 本书版）"
+   "desc": "Rust 检查与工具内核（二进制 thorndike；ADR-0108/0099 本书版）",
+   "index": "thorndike-core/README.md"
   },
   {
    "path": "tools",
    "domain": "build",
    "role": "axis-data",
    "tracked": true,
-   "desc": "SEP-CN 六轴数据表（tools/data/*.json，只含数据，无 Python；ADR-0134 补记）"
+   "desc": "SEP-CN 六轴数据表（tools/data/*.json，只含数据，无 Python；ADR-0134 补记）",
+   "index_exempt": "仅 tools/data/*.json 六轴数据表，无索引文件（ADR-0134 补记）"
   },
   {
    "path": "sep-core",
    "domain": "build",
    "role": "rust-core",
    "tracked": true,
-   "desc": "SEP-CN Rust 内核的完全独立副本（二进制 sep；全量复用，ADR-0134；六轴、termbase 与 50+ 检查模块）"
+   "desc": "SEP-CN Rust 内核的完全独立副本（二进制 sep；全量复用，ADR-0134；六轴、termbase 与 50+ 检查模块）",
+   "index": "sep-core/README.md"
   },
   {
    "path": "target",
