@@ -67,3 +67,10 @@ ADR-0165 第 8 条已登记该结构债：`script/` 按 `.gitignore:185` 整目�
 * ADR-0161（SUMMARY 1:1 与行形态三分）、ADR-0163（节标题独立文件）、ADR-0165（未列索引与勘误附页入目录，其第 8 条为本 ADR 的起因）
 * `rules/05/rust-engineering.md`（禁 `unsafe`、纯 Rust 工具链）；ADR-0102（全量 Python Rust 化）
 * 用户 2026-12-29 裁定（Rust 化进工具链；en 对齐文件 H1；zh 保持现状；H1 比对忽略大小写）
+
+## 补记（2026-12-30，全仓审计 C-03）
+
+* **问题**：`toc.json` 的标题或路径含 CR/LF 时，`summary build` 会拆断/增加 SUMMARY 列表行；旧 `check summary` 因 `LINK_RE` 失配静默 `continue`，实测让 727 条链接降为 726/724 条而 `summary build`、`summary build --check`、`check summary`、`check repo` 全部 exit 0。
+* **修订**：① 生成入口 `summary::validate_summary_toc` 拒绝 `toc.json` 任意字符串中的控制字符（报 `E_DATA`，exit 3，消息含具体字段路径），`esc`/`link_line` 同时做纵深清洗；② `summary build` 在首行后写入 `<!-- summary-links: N -->`（N＝生成器写入的链接行数）；③ `checks::summary::check_one` 读取该标记，与实解析链接数不等即 `E_SUMMARY_LINKS`（标记缺失仅 `W_SUMMARY_LINKS_MARKER_MISSING` 告警，兼容历史/外部夹具）；④ 补 `summary_links_marker_must_match_parsed_links`、`rejects_toc_strings_with_control_chars` 等回归单测。
+* **兼容性**：三语 `SUMMARY.md` 已用 `summary build` 重生成（仅新增标记行）；GitBook 忽略 HTML 注释；负控实测：注入标题换行后 `summary build --check` exit 3 `E_DATA`，删一条链接后 `check summary` exit 1 `E_SUMMARY_LINKS`（`zh/SUMMARY.md` 345 vs 标记 346）。
+* **回退**：`git revert` 本补记对应提交后重跑 `thorndike summary build` 即回旧格式；标记不参与 H1 比对与 GitBook 目录。

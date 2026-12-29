@@ -1,5 +1,7 @@
 # Table of contents
 
+<!-- summary-links: 346 -->
+
 * [魔法与实验科学史](../README.md)
 
 ## 第1卷

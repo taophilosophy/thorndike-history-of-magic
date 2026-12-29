@@ -1,5 +1,7 @@
 # Table of contents
 
+<!-- summary-links: 346 -->
+
 * [A History of Magic and Experimental Science](../README.md)
 
 ## Volume I

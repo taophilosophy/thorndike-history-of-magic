@@ -16,6 +16,10 @@ use crate::util::{read_text, rel};
 static LINK_RE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^\s*[-*]\s+\[(.+?)\]\(([^)]*)\)\s*$").expect("valid summary link regex"));
 
+/// 生成器写入的链接总数标记（2026-12-30 审计 C-03）：`<!-- summary-links: N -->`。
+static LINKS_MARKER_RE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"<!--\s*summary-links:\s*(\d+)\s*-->").expect("valid summary links marker regex"));
+
 /// 印刷页码尾缀：阿拉伯数字或罗马数字（ADR-0161）。
 static PAGE_SUFFIX_RE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^(?:[0-9]+|[ivxlcdm]+)$").expect("valid page suffix regex"));
@@ -115,6 +119,17 @@ fn check_one(
     let rel_summary = format!("{lang_dir}/SUMMARY.md");
     let path = root.join(&rel_summary);
     let text = read_text(&path, &rel_summary)?;
+    let declared_links = LINKS_MARKER_RE
+        .captures(&text)
+        .and_then(|cap| cap[1].parse::<usize>().ok());
+    if declared_links.is_none() {
+        outcome.warn(
+            "W_SUMMARY_LINKS_MARKER_MISSING",
+            format!(
+                "{rel_summary} 缺少 `<!-- summary-links: N -->` 标记，无法核对链接总数（建议重新 `summary build`）"
+            ),
+        );
+    }
     let dir = root.join(lang_dir);
     let canonical_dir =
         std::fs::canonicalize(&dir).map_err(|e| AppError::Missing(format!("无法解析 {}: {e}", rel(root, &dir))))?;
@@ -227,6 +242,17 @@ fn check_one(
             "E_SUMMARY_EMPTY",
             format!("{rel_summary} 未解析到任何目录链接（须为 * 或 - 列表项）"),
         );
+    }
+    // 2026-12-30 审计 C-03：与生成器标记对账。链接行被换行/手改拆断时，`LINK_RE`
+    // 会失配而静默少计；只靠上面逐行校验无法发现“少了一条”。标记由生成器按链接
+    // 行数写入，数量不等即报错（标记缺失仅告警，兼容历史/外部夹具）。
+    if let Some(expected) = declared_links {
+        if links != expected {
+            outcome.err(
+                "E_SUMMARY_LINKS",
+                format!("{rel_summary} 链接数 {links} 与生成标记 {expected} 不一致（列表行被拆断/手改）"),
+            );
+        }
     }
     Ok((links, checked))
 }
@@ -351,6 +377,35 @@ mod tests {
                 .errors
                 .iter()
                 .any(|f| f.code == "E_SUMMARY_H1" || f.code == "E_SUMMARY_H1_MISSING")
+        );
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn summary_links_marker_must_match_parsed_links() {
+        let root = temp_root("marker");
+        fs::write(root.join("zh/vol/a.md"), "# 页面\n").unwrap();
+        // 标记写 2，但实际只有 1 条链接：应报 E_SUMMARY_LINKS（模拟换行拆断丢失）。
+        fs::write(
+            root.join("zh/SUMMARY.md"),
+            "# Table of contents\n\n<!-- summary-links: 2 -->\n\n* [页面](vol/a.md)\n",
+        )
+        .unwrap();
+        let outcome = check(&root).unwrap();
+        assert!(outcome.errors.iter().any(|f| f.code == "E_SUMMARY_LINKS"));
+        // 标记缺失只告警，不影响通过。
+        fs::write(
+            root.join("zh/SUMMARY.md"),
+            "# Table of contents\n\n* [页面](vol/a.md)\n",
+        )
+        .unwrap();
+        let legacy = check(&root).unwrap();
+        assert!(legacy.is_ok(), "{:?}", legacy.errors);
+        assert!(
+            legacy
+                .warnings
+                .iter()
+                .any(|f| f.code == "W_SUMMARY_LINKS_MARKER_MISSING")
         );
         let _ = fs::remove_dir_all(&root);
     }

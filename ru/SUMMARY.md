@@ -1,5 +1,7 @@
 # Table of contents
 
+<!-- summary-links: 35 -->
+
 * [README](../README.md)
 
 ## Том I

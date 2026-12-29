@@ -54,9 +54,14 @@ const FRONT_MATTER_RU: &str =
 /// `ru/` 覆盖的章号区间（卷一第 1–23 章）。
 const RU_CHAPTER_MAX: u64 = 23;
 
-/// 转义 Markdown 链接文字中的方括号。
+/// 转义 Markdown 链接文字中的方括号，并把控制字符（CR/LF/Tab 等）降为空格。
+///
+/// 2026-12-30 全仓审计 C-03：旧实现只转义 `[]`，标题里的换行会破坏 SUMMARY 列表行，
+/// 导致链接静默丢失而 `check summary` 仍绿。此处作纵深防御；生成入口另有
+/// [`validate_summary_toc`] 直接拒绝含控制字符的 `toc.json`。
 fn esc(text: &str) -> String {
-    text.replace('[', r"\[").replace(']', r"\]")
+    let sanitized: String = text.chars().map(|c| if c.is_control() { ' ' } else { c }).collect();
+    sanitized.replace('[', r"\[").replace(']', r"\]")
 }
 
 /// 页码尾缀：无页码则不输出。
@@ -186,8 +191,50 @@ fn group_line(pad: &str, title: &str) -> String {
 }
 
 /// 链接行（`* [题](路径)`）。
+///
+/// 路径中的控制字符直接剔除（纵深防御；正常 `toc.json` 路径不应含控制字符，
+/// 生成入口会先用 [`validate_summary_toc`] 拒绝）。
 fn link_line(pad: &str, text: &str, path: &str) -> String {
+    let path: String = path.chars().filter(|c| !c.is_control()).collect();
     format!("{pad}* [{text}]({path})")
+}
+
+/// 拒绝 `toc.json` 中含 CR/LF/Tab 等控制字符的字符串。
+///
+/// 2026-12-30 全仓审计 C-03：标题或路径含换行时，生成出的 SUMMARY 会多出/拆断列表行，
+/// 旧门禁因 `LINK_RE` 失配静默跳过而全绿（实测 727→726/724 条链接丢失）。生成前
+/// 直接 fail-closed，错误路径指向具体字段。
+fn validate_summary_toc(toc: &Value) -> Result<(), AppError> {
+    let mut bad: Vec<String> = Vec::new();
+    fn walk(value: &Value, at: &str, bad: &mut Vec<String>) {
+        match value {
+            Value::String(s) => {
+                if s.chars().any(char::is_control) {
+                    bad.push(at.to_string());
+                }
+            }
+            Value::Object(map) => {
+                for (key, child) in map {
+                    walk(child, &format!("{at}.{key}"), bad);
+                }
+            }
+            Value::Array(items) => {
+                for (index, child) in items.iter().enumerate() {
+                    walk(child, &format!("{at}[{index}]"), bad);
+                }
+            }
+            _ => {}
+        }
+    }
+    walk(toc, "toc", &mut bad);
+    if bad.is_empty() {
+        Ok(())
+    } else {
+        Err(AppError::Data(format!(
+            "toc.json 含控制字符（CR/LF/Tab）的字段会破坏 SUMMARY 列表结构：{}",
+            bad.join("、")
+        )))
+    }
 }
 
 /// 注记行（`* 题`，无链接无 `\*`）。
@@ -380,6 +427,14 @@ fn build(lang: &str, toc: &Value, ru_table: &std::collections::BTreeMap<String, 
         }
         out.push('\n');
     }
+    // 2026-12-30 审计 C-03：写入可核对的链接总数标记，供 `check summary` 对账，
+    // 防止换行/手改导致链接静默丢失（标记本身不计入链接）。
+    let link_count = out.lines().filter(|line| line.trim_start().starts_with("* [")).count();
+    let out = out.replacen(
+        "# Table of contents\n\n",
+        &format!("# Table of contents\n\n<!-- summary-links: {link_count} -->\n\n"),
+        1,
+    );
     Ok(format!("{}\n", out.trim_end_matches('\n')))
 }
 
@@ -537,6 +592,7 @@ pub fn run(what: &SummaryWhat, root: &Path) -> Result<Outcome, AppError> {
             let text = crate::util::read_text(&toc_path, &rel(root, &toc_path))?;
             let toc: Value =
                 serde_json::from_str(&text).map_err(|e| AppError::Data(format!("toc.json 不是有效 JSON：{e}")))?;
+            validate_summary_toc(&toc)?;
             let pairs = targets(lang.as_deref())?;
             let mut outcome = Outcome::new(serde_json::json!({"written": 0, "matched": 0, "languages": []}));
             // ADR-0168：`--check` 时复算 `toc.json` 自报结构计数，杜绝手写台账漂移。
@@ -698,10 +754,24 @@ mod tests {
     #[test]
     fn escaping_and_page_suffix_edge_cases() {
         assert_eq!(esc("a[b]c"), r"a\[b\]c");
+        assert_eq!(esc("a\nb"), "a b");
         assert_eq!(page_suffix(None), "");
         assert_eq!(page_suffix(Some("-")), "");
         assert_eq!(page_suffix(Some("")), "");
         assert_eq!(page_suffix(Some("ix")), " ix");
+    }
+
+    #[test]
+    fn rejects_toc_strings_with_control_chars() {
+        let mut t = toc();
+        t["volumes"][0]["items"][0]["zh_title"] = json!("序言\n* [注入](Vol_I/Evil.md)");
+        let err = validate_summary_toc(&t).expect_err("含换行的标题必须被拒绝");
+        assert_eq!(err.exit_code(), 3);
+        assert!(err.message().contains("zh_title"), "{}", err.message());
+        let mut t2 = toc();
+        t2["volumes"][0]["items"][0]["path"] = json!("Vol_I/Preface.md\n注入");
+        let err2 = validate_summary_toc(&t2).expect_err("含换行的路径必须被拒绝");
+        assert!(err2.message().contains("path"), "{}", err2.message());
     }
 
     #[test]
