@@ -37,7 +37,7 @@
 | 底本图像 | 八卷扫描底本登记 `baseline/sources.json`；对校本登记 `baseline/alt-sources.json`（现 8＋50＝58 本；2026-12-22 卷 IV 收口，ADR-0144）；文件存 `_sources/`（gitignore，不入库）。 | `rules/00-book-project.md` §1.3、§2 |
 | 文字基准 | **默认正确文本取各卷已核验的最新订正重印／再版读法**（ADR-0145）；初版初印（I–II 1923、III–IV 1934、V–VI 1941、VII–VIII 1958）为底本扫描记录与页锚基准；1929 订正二印与后印次异文登记 `baseline/errata/` 并逐条裁定，不得自动取代默认读法。 | `rules/00-book-project.md` §1.2；ADR-0145 |
 | 页码 | `en/` 在原书页界处内联 `<!-- p.N -->`／`<!-- p.xii -->`／`<!-- scan.N -->`；`zh/` 在对应位置用脚注 `[^pgN]`，脚注文本为“原书第 N 页。”；不标译文页码。 | 用户 2026-12-16；`rules/00-book-project.md` §2.4、§4.2 |
-| 目录结构 | GitBook；`zh/SUMMARY.md` 唯一目录源；一册一个文件夹，文件夹名为英语卷名；章文件 `NN_English_Title.md`；`en/` 与 `zh/` 路径逐字镜像；三语 SUMMARY 由 `thorndike summary build` 生成、禁手改（ADR-0167）。 | 用户 2026-12-16；`rules/00-book-project.md` §3；ADR-0160～0167 |
+| 目录结构 | GitBook；`baseline/toc.json` 为唯一结构事实源（宪法 III，ADR-0168）；一册一个文件夹，文件夹名为英语卷名；章文件 `NN_English_Title.md`；`en/` 与 `zh/` 路径逐字镜像；三语 SUMMARY 由 `thorndike summary build` 生成、禁手改（ADR-0167）；`.gitbook.yaml` 指 `zh/SUMMARY.md` 仅表展示入口。 | 用户 2026-12-16；`rules/00-book-project.md` §3；ADR-0160～0168 |
 | 体例 | 沿用 SEP-CN `rules/02`：中文弯引号，禁止直角引号；中英文间半角空格；译者注入文末 `## 译者注释` 节（有需才设）。 | `rules/02-style.md` |
 | 术语 | 先登记后使用；机器事实源 `baseline/termbase/terms.tbx`、`persons.tbx`（TBX-Core；SEP-CN `sep-cn` 剖面与快照）；`zh/shu-yu-biao.md`、`zh/ren-ming-biao.md` 为 `sep termbase render` 装配产物，禁手改；后续 I 组增量待后续快照同步（ADR-0135）。 | `rules/03-terminology.md`；`rules/00-book-project.md` §3.5、§8；ADR-0135 |
 | 流程 | 任务按状态机推进，禁止跳步；每步留 `evidence`，任务记录在 `tasks/`；实况进度以 `specs/001-critical-en-base-text/results/` 与 `baseline/transcription/` 为准。 | `rules/04-translation-workflow.md`；`rules/00-book-project.md` §5 |
