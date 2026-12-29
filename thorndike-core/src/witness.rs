@@ -2054,6 +2054,20 @@ fn registry_cmd(input: &Path, target: &Path, root: &Path) -> Result<Outcome, App
     let mut no_layer = 0usize;
     let mut registered_ids: HashSet<String> = HashSet::new();
     let mut registered_textfree: HashSet<String> = HashSet::new();
+    // 2026-12-30 审计 C-09：`excluded` 是“盘上有副本但不纳入 copies”的显式裁定，
+    // 补登扫描必须跳过，否则 `vol4_1934_spread` 会被同时写进 copies 与 excluded
+    // 并带上与 sources.json 相反的 role/text_layer。
+    let excluded_ids: HashSet<String> = obj
+        .get("excluded")
+        .and_then(Value::as_array)
+        .map(|items| {
+            items
+                .iter()
+                .filter_map(|item| item.get("copy_id").and_then(Value::as_str))
+                .map(ToString::to_string)
+                .collect()
+        })
+        .unwrap_or_default();
 
     for (index, copy) in copies.iter().enumerate() {
         let Some(c) = copy.as_object() else {
@@ -2180,7 +2194,7 @@ fn registry_cmd(input: &Path, target: &Path, root: &Path) -> Result<Outcome, App
         let Some(stem) = path.file_stem().and_then(|s| s.to_str()) else {
             continue;
         };
-        if registered_ids.contains(stem) {
+        if registered_ids.contains(stem) || excluded_ids.contains(stem) {
             continue;
         }
         // 原件路径解析：底本在 `_sources/` 根，对校在 `_sources/alt/vol<N>/`
@@ -4830,11 +4844,16 @@ mod tests {
         build_pdf(&extra_copy, false, false);
         let orphan_copy = root.join("textfree/vol2_orphan.pdf");
         build_pdf(&orphan_copy, false, false);
+        let excluded_copy = root.join("textfree/vol3_excluded.pdf");
+        build_pdf(&excluded_copy, false, false);
         let (copy_sha, copy_bytes) = sha256_file(&copy).unwrap();
         let hex_aa = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
         let hex_bb = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
         let hex_cc = "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc";
         let legay = json!({
+            "excluded": [
+                {"copy_id": "vol3_excluded", "role": "base", "text_layer": "yes"}
+            ],
             "copies": [
                 "not-an-object",
                 {
@@ -4885,6 +4904,17 @@ mod tests {
         assert_eq!(outcome.exit_code(), 0);
         assert_eq!(outcome.data["copies"], 6);
         assert_eq!(outcome.data["adopted_from_disk"], 2);
+        // excluded 的盘上副本不得被补登进 copies（C-09）。
+        let rendered: Value = serde_json::from_str(&fs::read_to_string(&output).unwrap()).unwrap();
+        let copies_out = rendered["copies"].as_array().unwrap();
+        assert!(
+            !copies_out.iter().any(|c| c["copy_id"] == "vol3_excluded"),
+            "{rendered}"
+        );
+        assert!(
+            copies_out.iter().any(|c| c["copy_id"] == "vol2_orphan"),
+            "补登仍应包含未排除的孤儿副本"
+        );
         assert_eq!(outcome.data["scope_full"], 3);
         assert_eq!(outcome.data["text_layer_no"], 1);
         assert_eq!(outcome.data["textfree_dir"], "textfree");

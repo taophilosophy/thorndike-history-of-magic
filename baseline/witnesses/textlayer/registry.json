@@ -2456,27 +2456,6 @@
       "adoption_note": "086 目录互查补登：盘上有剥离副本但旧 registry 未登记（无文本层，strip=no-op）；source 取实测"
     },
     {
-      "copy_id": "vol4_1934_spread",
-      "volume": 4,
-      "scope": "full",
-      "role": "alt",
-      "source": {
-        "path": "_sources/vol4_1934_spread.pdf",
-        "sha256": "3bcf4631bd6d2932d72e2c4a095f59f8ba8325f3500f2ec6a2419a85bed779e3",
-        "pdf_pages": 393
-      },
-      "textfree": {
-        "path": "_sources/critical/textfree/vol4_1934_spread.pdf",
-        "sha256": "775c5b68166cad8242444f6f4f72844584f7a70f5c1736280229271a3bc65dbd",
-        "pdf_pages": 393,
-        "bytes": 66368108
-      },
-      "pages": null,
-      "text_layer": "no",
-      "adopted_from_disk": true,
-      "adoption_note": "086 目录互查补登：盘上有剥离副本但旧 registry 未登记（无文本层，strip=no-op）；source 取实测"
-    },
-    {
       "copy_id": "vol6_1941_ignca38123",
       "volume": 6,
       "scope": "full",
