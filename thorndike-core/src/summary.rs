@@ -540,9 +540,26 @@ fn check_structure_counts(toc: &Value, outcome: &mut Outcome) {
         ),
     }
 
+    // 2026-12-30 审计 D-01：`max_path_len` 也是手写台账值，按 `volumes` 树内 path 的字符数复算。
+    // 缺失只告警（兼容历史 toc 夹具），声明值与实测不符即硬错。
+    let actual_max_len = paths.iter().map(|p| p.chars().count() as u64).max().unwrap_or(0);
+    let declared_max = structure.get("max_path_len").and_then(Value::as_u64);
+    match declared_max {
+        Some(d) if d == actual_max_len => {}
+        Some(d) => outcome.err(
+            "E_TOC_MAX_PATH_LEN",
+            format!("`structure.max_path_len` 记 {d}，实测 `volumes` 树内最长 path = {actual_max_len}"),
+        ),
+        None => outcome.warn(
+            "W_TOC_MAX_PATH_LEN_MISSING",
+            format!("`structure.max_path_len` 缺失；实测最长 path = {actual_max_len}"),
+        ),
+    }
+
     outcome.data["structure_counts"] = serde_json::json!({
         "paths_count": {"declared": declared_paths, "actual": actual_paths},
         "section_files_count": {"declared": declared_sections, "actual": actual_sections},
+        "max_path_len": {"declared": declared_max, "actual": actual_max_len},
     });
 }
 
@@ -893,6 +910,22 @@ mod tests {
         assert_eq!(outcome.data["structure_counts"]["paths_count"]["actual"], 6);
         // 最细粒度节：I.md、A.md、B.md = 3（中间层 Vol/C/II 不是 .md 且带子级，不计）。
         assert_eq!(outcome.data["structure_counts"]["section_files_count"]["actual"], 3);
+    }
+
+    #[test]
+    fn structure_counts_reject_max_path_len_drift() {
+        let mut t = toc();
+        t["structure"]["max_path_len"] = json!(1);
+        let mut outcome = Outcome::new(json!({}));
+        check_structure_counts(&t, &mut outcome);
+        assert!(outcome.errors.iter().any(|f| f.code == "E_TOC_MAX_PATH_LEN"));
+        // 缺失时只告警，不阻断历史夹具。
+        let mut t2 = toc();
+        t2["structure"].as_object_mut().unwrap().remove("max_path_len");
+        let mut outcome2 = Outcome::new(json!({}));
+        check_structure_counts(&t2, &mut outcome2);
+        assert!(outcome2.is_ok());
+        assert!(outcome2.warnings.iter().any(|f| f.code == "W_TOC_MAX_PATH_LEN_MISSING"));
     }
 
     #[test]

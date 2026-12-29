@@ -43,6 +43,12 @@ cargo run --locked --release -- check all
 * 行为变更须同时提交测试；修改台账格式须同步 `baseline/README.md` 与 `thorndike-core/README.md`。
 * 发现缺陷请附复现命令、期望行为、实际输出与受影响的页码/文件。
 
+## Windows 路径与 `core.longpaths`
+
+* 仓内最长相对路径为 **189 字符**（`en|zh/Volume_I_…/31_Anglo_Saxon_…Twelfth_Century.md`）；在本机默认克隆目录下绝对路径 **247 字符**，距经典 `MAX_PATH`（260）余量仅 13 字符。
+* Windows 克隆后如发现个别深路径文件缺失，先执行 `git config core.longpaths true` 再 `git checkout -- .`；无此设置时部分 git／工具会静默漏检深路径文件（本仓 2026-12-30 审计复现）。
+* 新建章／节文件名请控制长度：仓内相对路径建议 ≤150 字符，避免嵌套克隆（如 `target/audit-work/...`）超过 260；CI（ubuntu）不受此限，但维护者本机需要。
+
 ## 报告问题
 
 * 原文/校勘问题：在 issue 中注明卷、印刷页、扫描页、原文行与依据。

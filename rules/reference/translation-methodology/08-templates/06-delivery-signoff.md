@@ -1,6 +1,6 @@
 # 交付签收与完成报告模板
 
-**说明**：本模板用于 Q-A／Q-B 项目的放行签收，以及需要审计留档时的完成报告。规则见 [03-process/06-finalization-and-maintenance.md](../../references/03-process/06-finalization-and-maintenance.md) 与 [00-guide/04-workspace-and-cleanup.md](../../references/00-guide/04-workspace-and-cleanup.md)。四件套合并填报表见 [08-four-piece-set.md](08-four-piece-set.md)；本模板可单独使用，也可作为该表 D 部分的详版。
+**说明**：本模板用于 Q-A／Q-B 项目的放行签收，以及需要审计留档时的完成报告。规则见 `../../references/03-process/06-finalization-and-maintenance.md`（SEP-CN 原文路径，未随本书复刻） 与 `../../references/00-guide/04-workspace-and-cleanup.md`（SEP-CN 原文路径，未随本书复刻）。四件套合并填报表见 [08-four-piece-set.md](08-four-piece-set.md)；本模板可单独使用，也可作为该表 D 部分的详版。
 
 ## 1. 基本信息
 
@@ -58,7 +58,7 @@
 | Markdown 检查 | | 按指标表 | |
 | 出版编校差错率 | | 按指标表 | |
 
-默认阈值见 [06-quality/02-metrics-and-thresholds.md](../../references/06-quality/02-metrics-and-thresholds.md) §2；本表不复制数字，避免漂移。
+默认阈值见 `../../references/06-quality/02-metrics-and-thresholds.md`（SEP-CN 原文路径，未随本书复刻） §2；本表不复制数字，避免漂移。
 
 ## 5. 残余风险与限制
 

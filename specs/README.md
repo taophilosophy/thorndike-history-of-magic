@@ -27,6 +27,14 @@
 * [070-full-rust-migration](070-full-rust-migration/spec.md) — 全量 Rust 化与缓存治理（参照）
 * [073-residual-consolidation](073-residual-consolidation/spec.md) — 残余收口（含 I 组 AZ 遍历；I 组后续另计）
 
+## 遗留证据容器（2026-12-30 审计补建 `spec.md`）
+
+以下三目录是 SEP-CN 流程遗留的证据容器（`results/` 保存 `sep check terms` 报告基线），本身不是活任务；2026-12-30 全仓审计 D-04 补建最小 `spec.md` 以满足容器必需文件规则，并在本索引登记：
+
+* [008-terminology-campaign](008-terminology-campaign/spec.md) — 术语战役遗留证据（`results/orig-missing.txt`）。
+* [013-person-attribution](013-person-attribution/spec.md) — 人名归属遗留证据（`results/person-*.txt`、历史快照 `person-terminal-2026-11-26.tsv`）。
+* [058-term-full-reextraction](058-term-full-reextraction/spec.md) — 术语全量重抽取遗留证据（`results/term-dangling-first.txt`）。
+
 ## 容器 schema（`rules/layout.json` 的 `specs_container`）
 
 * 目录名：`<NNN>-<slug>`（三位编号＋连字符＋小写英文 slug）。

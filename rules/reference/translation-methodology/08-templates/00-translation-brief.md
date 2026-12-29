@@ -1,6 +1,6 @@
 # 翻译简报模板
 
-**说明**：本模板是项目级 L2 文件，承载任务书的内容参数。字段定义见 [02-project/00-project-specification.md](../../references/02-project/00-project-specification.md)；质量等级与阈值见 [06-quality/02-metrics-and-thresholds.md](../../references/06-quality/02-metrics-and-thresholds.md)。完整任务书执行版见 [07-task-book.md](07-task-book.md)。执行期间放 `.work/`，完成后按 [00-guide/04-workspace-and-cleanup.md](../../references/00-guide/04-workspace-and-cleanup.md) 清理或压缩。
+**说明**：本模板是项目级 L2 文件，承载任务书的内容参数。字段定义见 `../../references/02-project/00-project-specification.md`（SEP-CN 原文路径，未随本书复刻）；质量等级与阈值见 `../../references/06-quality/02-metrics-and-thresholds.md`（SEP-CN 原文路径，未随本书复刻）。完整任务书执行版见 [07-task-book.md](07-task-book.md)。执行期间放 `.work/`，完成后按 `../../references/00-guide/04-workspace-and-cleanup.md`（SEP-CN 原文路径，未随本书复刻） 清理或压缩。
 
 ## 1. 基本信息
 
@@ -36,7 +36,7 @@
 | 用途 | 出版／教学／内部／快速理解 | |
 | 学科领域 | | |
 | 术语依据 | 项目术语库／领域通行译名／权威译本 | |
-| 语域 | R1 严格学术／R2 学术／R3 半通俗／R4 政策／R5 内部 | 见 [04-standards/00-register.md](../../references/04-standards/00-register.md) |
+| 语域 | R1 严格学术／R2 学术／R3 半通俗／R4 政策／R5 内部 | 见 `../../references/04-standards/00-register.md`（SEP-CN 原文路径，未随本书复刻） |
 | 对应程度 | 全译／节译／摘译／编译 | 节译须列范围 |
 | 源格式 → 目标格式 | PDF／AsciiDoc／PO／DOCX → Markdown | |
 | 复杂度 | 多栏／公式／引文／表格／跨学科 | |
@@ -129,7 +129,7 @@
 * 最终交付：`output/<slug>.md`
 * 可选完成报告：`output/COMPLETION.md`
 * 完成判定：任务书＋四件套（源审计、术语风格、审校 QA、签收）
-* 清理：按 [00-guide/04-workspace-and-cleanup.md](../../references/00-guide/04-workspace-and-cleanup.md)
+* 清理：按 `../../references/00-guide/04-workspace-and-cleanup.md`（SEP-CN 原文路径，未随本书复刻）
 * 需长期保留的许可／合同／作者确认：存项目档案，不存 `.work/`
 
 ## 10. 批准

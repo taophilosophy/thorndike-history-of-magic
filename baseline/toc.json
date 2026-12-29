@@ -5806,11 +5806,11 @@
       "卷一 CONTENTS 的 vii–viii 合刊续页（BOOK IV–V／索引）不属卷一结构，也不列入卷二结构条目：卷二以自身目录（p.v–p.vi）列 BOOK IV–V 与 Indices；卷一目录页锚保留在 toc_pages；p.vii–p.viii 原样另存为卷一根独立前置文件 Contents_Volume_II.md（ADR-0160-4，2026-12-29 用户裁定）。",
       "卷一第 11 章目录原印 II. Neo-Platonism…（p.vi；页图已核）为目录排印错误：台账保留原印 heading；章号、文件名按序列 11（11_Neo_Platonism.md）；正文照原书不改；按 ADR-0145 原则登记 errata（I2 统一补录）。",
       "卷三、卷四、卷六卷末未列进印刷 CONTENTS 的索引不纳入本次目录结构（记录于 structural_findings），待转写阶段另案。",
-      "卷首前置页：每卷卷根保留 00_Front_Matter.md（题名页、版权页、原书目录页、空白页等非目录条目页）；卷一另设 Contents_Volume_II.md（p.vii–p.viii 合刊目录续页，属卷二；ADR-0160-4）。二者为卷根前置件，不属于 310 个结构条目（不列入 paths.tsv／SUMMARY 链接），页锚照原书。",
+      "卷首前置页：每卷卷根保留 00_Front_Matter.md（题名页、版权页、原书目录页、空白页等非目录条目页）；卷一另设 Contents_Volume_II.md（p.vii–p.viii 合刊目录续页，属卷二；ADR-0160-4）。二者为卷根前置件，不重复计入 `structure.paths_count`（351 个结构条目不含这 9 个前置件）；其 `00_Front_Matter.md` 链接列入 SUMMARY，`Contents_Volume_II.md` 同列；页锚照原书。",
       "卷二 vol2_1929_arlima scan 15 的额外无页码简目叶（BOOK IV 简目 16 条）记为 1929 印次形态（notes／toc_pages），不入主结构、不建 .md。",
       "卷六 4 本后印本目录末多出 GNERAL INDEX 615、INDEX OF MANUSCRIPTS 762、INDEX OF INCIPITS 765 三条索引（详见 structural_findings）：记候选，本批不入主结构，转写阶段实测后另案。",
       "三语镜像：zh 与 en 相对路径逐字镜像；ru 仅映射卷 I Book I–II（章 1–23；01_Introduction 置卷根、02–12 置 Book_I、13–23 置 Book_II；Foreword 改名 00_Foreword.md；无俄译的卷／编不造空目录）；zh 的 shu-yu-biao.md、ren-ming-biao.md 仍留 zh 根。",
-      "摘要与 H1：每语言各自 SUMMARY.md（en/SUMMARY.md、zh/SUMMARY.md、ru/SUMMARY.md）；zh/SUMMARY.md 链接文字与对应 zh 文件 H1 逐字一致（章文件 H1：# 第N章 中文题 English Title）；卷根前置件不入 SUMMARY。",
+      "摘要与 H1：每语言各自 SUMMARY.md（en/SUMMARY.md、zh/SUMMARY.md、ru/SUMMARY.md）；zh/SUMMARY.md 链接文字与对应 zh 文件 H1 一致（比对忽略大小写，允许 `<H1> <页码>` 尾缀；ADR-0167）；卷根前置件（8×`00_Front_Matter.md`＋`Contents_Volume_II.md`）列入 SUMMARY，但不计入 `structure.paths_count`。",
       "章下级标题拆文件（2026-12-29 用户裁定）：若 SUMMARY 章下有更细粒度标题（`toc.json` 章 `sections` 及更深层），章改为以章为名的目录 `<NN_English_Title>/`，章文为 `00_<English_Title>.md`；最细粒度标题各为独立 `.md`，文件名＝该标题 SUMMARY 题去页码后转 slug（罗马号前缀＋英文题下划线题名，如 `I_Its_Place_in_the_History_of_Science.md`）；存在多级标题时以最细粒度为准、中间层建子目录镜像层级；节 `.md` 的 H1＝该语 SUMMARY 节标题（不带页码）；SUMMARY 节标题行由注记行改为链接行。无下级标题的章仍为单文件 `NN_English_Title.md`。",
       "分析提要：不生成 .md，保留于本台账与章（或节）文件内。",
       "卷三、四、六卷末索引虽未列于初印 CONTENTS，仍建 Indices/ 子目录文件并列入 SUMMARY（ADR-0165，2026-12-29 用户裁定“建文件并入目录”）；卷四 ERRATA AND ADDENDA 建 Errata_and_Addenda.md 并列入 SUMMARY。"

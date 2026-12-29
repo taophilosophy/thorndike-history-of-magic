@@ -1,6 +1,6 @@
 # 缺陷日志模板
 
-**说明**：用于记录审校、QA、读者反馈中发现的缺陷、根因与纠正措施。错误分类见 [06-quality/01-error-typology.md](../../references/06-quality/01-error-typology.md)；系统性缺陷见同文件 §6。执行期间放 `.work/qa/`，**不入 Git**；完成后清理或压缩。
+**说明**：用于记录审校、QA、读者反馈中发现的缺陷、根因与纠正措施。错误分类见 `../../references/06-quality/01-error-typology.md`（SEP-CN 原文路径，未随本书复刻）；系统性缺陷见同文件 §6。执行期间放 `.work/qa/`，**不入 Git**；完成后清理或压缩。
 
 ## 1. 缺陷记录
 
