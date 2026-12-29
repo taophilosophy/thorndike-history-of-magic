@@ -111,13 +111,23 @@ pub(crate) fn resolve_redirect(base: &str, loc: &str) -> String {
 
 fn log_record(root: &Path, record: &serde_json::Value) {
     let dir = root.join("script");
-    let _ = fs::create_dir_all(&dir);
-    if let Ok(mut f) = fs::OpenOptions::new()
+    // 2026-12-30 审计 C-11：日志写入失败不再 `let _` 静默吞掉；记录失败打到 stderr，
+    // `sep fetch` 的主流程仍以网络/落盘错误为准（日志是旁证，不应把主流程拖死）。
+    if let Err(error) = fs::create_dir_all(&dir) {
+        eprintln!("warn: 创建 http-log 目录失败：{error}");
+        return;
+    }
+    match fs::OpenOptions::new()
         .create(true)
         .append(true)
         .open(dir.join("http-log.jsonl"))
     {
-        let _ = writeln!(f, "{record}");
+        Ok(mut f) => {
+            if let Err(error) = writeln!(f, "{record}") {
+                eprintln!("warn: 写入 http-log.jsonl 失败：{error}");
+            }
+        }
+        Err(error) => eprintln!("warn: 打开 http-log.jsonl 失败：{error}"),
     }
 }
 

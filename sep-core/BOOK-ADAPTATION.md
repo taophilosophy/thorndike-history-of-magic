@@ -100,3 +100,4 @@
 * `src/cli/check.rs`：`CheckCommand::Terms` 增 `--write`（默认不写）；其余调用点（`checks/all.rs`、`backfill.rs`、`task.rs`）无需改，保持只读。
 * 规则同步：`rules/README.md`、`rules/06-governance.md`、`SECURITY.md` 改为“默认只读、显式 `--write` 才刷新并单独提交”。
 * 该行为属本书相对上游 SEP-CN 的本地补丁（上游 `check` 默认写报告）；建议上游化为“`check` 默认只读、`--write` 显式刷新”。
+* 同批 C-11：`src/http.rs` 的 `log_record` 写入失败不再 `let _` 静默吞掉，改为 stderr 告警（日志是旁证，不阻断 `sep fetch` 主流程）；`src/qchain.rs` 工具名与 `src/sync_guard.rs` 的 subject/worktree 语义待上游化改造，未在本批改。
