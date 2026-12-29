@@ -656,6 +656,56 @@ fn punct_only_change(a: &[char], b: &[char]) -> bool {
     strip(a) == strip(b)
 }
 
+/// 一轮记录按块类别分桶后的比较素材（ADR-0169）。
+struct Buckets {
+    /// 正文／标题／引文／等按出现顺序拼接的流（块序有意义）。
+    flow: String,
+    /// 页边小标题（无序集合）。
+    margins: BTreeSet<String>,
+    /// 脚注（无序集合）。
+    footnotes: BTreeSet<String>,
+}
+
+/// 把一轮记录分桶，供 `compare_page` 分别比较。
+///
+/// 页边小标题与脚注在页内的**位置**属版式观测差（各轮常放在段前／段后不同处），
+/// 故按集合比较；正文类按顺序比较。入桶前统一过 [`normalize_compare`]（NFC＋断词归并），
+/// 否则 `Baby-lon` 与 `Baby-\nlon` 会被当成两个不同条目（实测旧实现即如此误报）。
+fn bucket_text(round: &Round) -> Buckets {
+    let mut flow = String::new();
+    let mut margins = BTreeSet::new();
+    let mut footnotes = BTreeSet::new();
+    for block in &round.blocks {
+        let text = block.get("text").and_then(Value::as_str).unwrap_or("");
+        let norm = normalize_compare(text);
+        match block.get("kind").and_then(Value::as_str).unwrap_or("body") {
+            "margin" => {
+                margins.insert(norm);
+            }
+            "footnote" => {
+                footnotes.insert(norm);
+            }
+            _ => {
+                if !flow.is_empty() {
+                    flow.push('\n');
+                }
+                flow.push_str(text);
+            }
+        }
+    }
+    Buckets {
+        flow,
+        margins,
+        footnotes,
+    }
+}
+
+/// 版式签名（ADR-0169 修订）：只取**必然应有共识**的三个结构量。
+///
+/// 原实现把 `blocks` 的 kind 序列也拼进签名，导致各轮块切分／顺序不同就判 `layout` 差异——
+/// 而块切分粒度（同一段是否被拆成两块、页边块放段前还是段后）属版式观测差，
+/// 不是版式事实的异读。块内容已由 [`bucket_text`] 分桶比较（正文按序、页边与脚注按集合），
+/// 故此处不再重复计 kinds。
 fn layout_signature(round: &Round) -> String {
     let obj = round.layout.as_object();
     let head = obj
@@ -674,13 +724,11 @@ fn layout_signature(round: &Round) -> String {
         .and_then(|o| o.get("footnote_columns"))
         .and_then(Value::as_u64)
         .unwrap_or(0);
-    let kinds = round
-        .blocks
-        .iter()
-        .map(|b| b.get("kind").and_then(Value::as_str).unwrap_or(""))
-        .collect::<Vec<_>>()
-        .join(",");
-    format!("{head}#{columns}#{fncols}#{kinds}")
+    let page_no = obj
+        .and_then(|o| o.get("page_number"))
+        .and_then(Value::as_str)
+        .unwrap_or("");
+    format!("{head}#{columns}#{fncols}#{page_no}")
 }
 
 fn round_has_uncertainty(round: &Round) -> bool {
@@ -718,10 +766,38 @@ fn compare_page(rounds: &[Round]) -> Value {
                 has_language_diff = true;
                 diff_counts.insert("language", diff_counts.get("language").copied().unwrap_or(0) + 1);
             }
-            let td = text_diff(&base.text, &other.text);
-            if td.total > 0 {
-                if td.wording > 0 {
-                    diff_counts.insert("wording", diff_counts.get("wording").copied().unwrap_or(0) + td.wording);
+            // 正文按流水比较；页边小标题与脚注按**集合**比较（ADR-0169）：
+            // 各轮对这些块在页内的先后位置本无共识（`margin` 常被放到段前／段后），
+            // 位置差属版式观测差，不是文字异读；其文字有无缺失仍必须被抓到。
+            let base_b = bucket_text(base);
+            let other_b = bucket_text(other);
+            let td = text_diff(&base_b.flow, &other_b.flow);
+            // 页边与脚注：多出的条目按条计为 wording（缺失文字必须报出）
+            let mut bucket_missing = TextDiff::default();
+            for extra in other_b.margins.difference(&base_b.margins) {
+                let _ = text_diff(extra, "");
+                bucket_missing.wording += 1;
+            }
+            for extra in other_b.footnotes.difference(&base_b.footnotes) {
+                let _ = text_diff(extra, "");
+                bucket_missing.wording += 1;
+            }
+            let total_wording = td.wording + bucket_missing.wording;
+            // ADR-0169 决策 4：`whitespace`（含断词归并后仍存的空白差）不计为实质差异，
+            // 只统计进 `diff_counts` 供人工查看，不产生 `differences`、不阻断共识。
+            let substantive = total_wording + td.punctuation;
+            if td.whitespace > 0 {
+                diff_counts.insert(
+                    "layout",
+                    diff_counts.get("layout").copied().unwrap_or(0) + td.whitespace,
+                );
+            }
+            if substantive > 0 {
+                if total_wording > 0 {
+                    diff_counts.insert(
+                        "wording",
+                        diff_counts.get("wording").copied().unwrap_or(0) + total_wording,
+                    );
                 }
                 if td.punctuation > 0 {
                     diff_counts.insert(
@@ -729,16 +805,10 @@ fn compare_page(rounds: &[Round]) -> Value {
                         diff_counts.get("punctuation").copied().unwrap_or(0) + td.punctuation,
                     );
                 }
-                if td.whitespace > 0 {
-                    diff_counts.insert(
-                        "layout",
-                        diff_counts.get("layout").copied().unwrap_or(0) + td.whitespace,
-                    );
-                }
                 differences.push(json!({
                     "a": base.round,
                     "b": other.round,
-                    "wording": td.wording,
+                    "wording": total_wording,
                     "punctuation": td.punctuation,
                     "whitespace": td.whitespace,
                     "layout": layout_diff,
@@ -750,7 +820,7 @@ fn compare_page(rounds: &[Round]) -> Value {
                     "b": other.round,
                     "wording": 0,
                     "punctuation": 0,
-                    "whitespace": 0,
+                    "whitespace": td.whitespace,
                     "layout": layout_diff,
                     "languages": langs != base_langs || scripts != base_scripts,
                 }));
