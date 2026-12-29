@@ -93,3 +93,10 @@
 * `src/journal_migrate.rs`：暂存目录全量成功后替换、旧文件仅清非新路径；slug/报告路径约束；解析错误 fail-closed；symlink 跳过。
 * `src/termbase/tbx.rs`／`write.rs`／`flow.rs`／`grade.rs`／`prescreen.rs`／`tbx_export.rs`／`audit.rs`／`analysis.rs`：`write_atomic` 委托共享实现；写锁覆盖 load→变更→save 全事务且按 token 释放；写错误传播（不再 `let _` 吞掉）。
 * `src/qchain.rs`／`checks/baseline_audit.rs`／`checks/term_pool.rs`／`checks/fidelity.rs`／`checks/en_lint.rs`／`checks/math.rs`／`drift_scan.rs`／`merkle.rs`／`summary_sync.rs`／`checks/en_source.rs`／`campaign.rs`／`checks/catalog_network.rs`／`parser.rs`／`phase12.rs`：修复假绿、越界、可触发 panic、O(n²) 与 `--no-write`／`--fetch` 互斥等（详见 ADR-0141）。
+
+## 5 2026-12-30 全仓审计修复（C-01：`sep check` 默认只读）
+
+* `src/checks/terms.rs`：`Options` 增 `write_reports`（默认 `false`）；`run_opts` 仅在 `--write`（CLI `sep check terms --write`）且非注入／非 golden 回放时写 `specs/008-terminology-campaign/results/orig-missing.txt`、`specs/013-person-attribution/results/{person-missing,person-dangling-first,person-terminal-2026-11-26}.{txt,tsv}`、`specs/058-term-full-reextraction/results/term-dangling-first.txt`；`sep check --all` 因走 `terms::run`（默认 false）而全程只读。
+* `src/cli/check.rs`：`CheckCommand::Terms` 增 `--write`（默认不写）；其余调用点（`checks/all.rs`、`backfill.rs`、`task.rs`）无需改，保持只读。
+* 规则同步：`rules/README.md`、`rules/06-governance.md`、`SECURITY.md` 改为“默认只读、显式 `--write` 才刷新并单独提交”。
+* 该行为属本书相对上游 SEP-CN 的本地补丁（上游 `check` 默认写报告）；建议上游化为“`check` 默认只读、`--write` 显式刷新”。

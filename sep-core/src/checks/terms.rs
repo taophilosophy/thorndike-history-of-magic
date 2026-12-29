@@ -950,6 +950,8 @@ pub struct Options<'a> {
     pub ledger: Option<&'a str>,
     pub pair_index: Option<&'a str>,
     pub std_index: Option<&'a str>,
+    /// 显式允许写入入库报告（默认只读；`sep check terms --write` 才置 true）。
+    pub write_reports: bool,
 }
 
 pub fn run(
@@ -968,6 +970,7 @@ pub fn run(
             ledger,
             pair_index: None,
             std_index: None,
+            write_reports: false,
         },
     )
 }
@@ -1071,7 +1074,8 @@ pub fn run_opts(root: &Path, opts: &Options) -> Envelope {
     };
     let (pair_lines, lib_lines, std_lines) = audit_pairs(&reg_rows, &mut report, &pair_path, &std_path);
     // 注入模式与 golden 回放不写清单（Python `injected` 同判；回放只验 stdout 视图）。
-    if !injected && !crate::golden::replaying() {
+    // 默认只读：`check` 不写任何入库报告；仅 `--write` 显式更新基线（2026-12-30 全仓审计 C-01）。
+    if opts.write_reports && !injected && !crate::golden::replaying() {
         write_reports(root, &report);
         write_pair_reports(
             root,
@@ -1633,6 +1637,7 @@ mod tests {
                 ledger: Some("ledger.json"),
                 pair_index: Some("missing-pair.json.gz"),
                 std_index: Some("missing-std.json.gz"),
+                write_reports: false,
             },
         )
     }
@@ -1674,6 +1679,7 @@ mod tests {
                 ledger: Some("ledger.json"),
                 pair_index: None,
                 std_index: None,
+                write_reports: false,
             },
         );
         assert_eq!(env.exit_code, EXIT_INPUT_MISSING);
@@ -1770,6 +1776,7 @@ mod tests {
                 ledger: None,
                 pair_index: Some("missing-pair.json.gz"),
                 std_index: Some("missing-std.json.gz"),
+                write_reports: false,
             },
         );
         assert_eq!(env.exit_code, EXIT_OK, "{}", error_text(&env));
@@ -1815,6 +1822,7 @@ mod tests {
                 ledger: None,
                 pair_index: Some(&pair),
                 std_index: Some("missing-std.json.gz"),
+                write_reports: false,
             },
         );
         let w = joined(&env.data, "warnings");
@@ -1852,6 +1860,7 @@ mod tests {
                 ledger: None,
                 pair_index: Some("missing-pair.json.gz"),
                 std_index: Some(&std),
+                write_reports: false,
             },
         );
         let w = joined(&env.data, "warnings");
@@ -1889,6 +1898,7 @@ mod tests {
                 ledger: None,
                 pair_index: Some(&pair),
                 std_index: Some("missing-std.json.gz"),
+                write_reports: false,
             },
         );
         let w = joined(&env.data, "warnings");

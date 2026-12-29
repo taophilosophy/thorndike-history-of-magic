@@ -62,11 +62,11 @@
 * **机器身份以 IP 区分**（两机 git 用户名同为 `ykla`）：M1 `192.168.5.6` → `pc6`，M2 `192.168.5.4` → `pc4`；标签存各克隆本地配置 `git config --local ykla.machine`，会话 ID 前缀取之（`pc6-c-s3-20261109`）。当场取法：`ipconfig | grep -a IPv4 | head -1`。批次交接用 `sep campaign release <批> --note`，接手方重新 claim。
 * **生成物冲突不手工解**：`zh/PROGRESS.md` 任取一侧后 `sep progress` 重生成；`zh/SUMMARY.md` 取并集后 `sep check summary`；账本 rebase 后重放 `sep campaign advance`（幂等）；术语表／人名表追加式书写，冲突取并集后 `sep check terms`。
 * 两机尽量不同时开工同一字母批，压低 `zh/SUMMARY.md` 与登记册的文本冲突面；本地相（`script/`、`state/`、`.secrets/`；`html/`、`en/` 已随 ADR-0027 入库）各机自持，不入库不共享。
-* **M1 的 GitHub 访问经 M2 代理**（`192.168.5.4:7890`，本机直连因 TLS 吊销检查脱机不可用）；M2 关机时 M1 无法 push/pull，需等其上线或改用局域网直连仓库应急。`sep check --all` 每次会改写 `specs/001/en-integrity-full.json` 的 `ran_at`，提交前还原，别把时间戳当改动。
+* **M1 的 GitHub 访问经 M2 代理**（`192.168.5.4:7890`，本机直连因 TLS 吊销检查脱机不可用）；M2 关机时 M1 无法 push/pull，需等其上线或改用局域网直连仓库应急。`sep check` 系列默认只读（2026-12-30 全仓审计 C-01）；仅显式 `sep check terms --write` 会刷新 `specs/008-terminology-campaign`、`specs/013-person-attribution`、`specs/058-term-full-reextraction` 下的 5 个入库报告文件；刷新后须单独提交并说明基线变更。
 
 ## 质量门与完成定义
 
-* **一键全量复核**：`sep check --all`——门禁清单以 `sep check --list-gates` 为准（`sep-core/src/checks/all.rs` 为唯一事实源，ADR-0107；本文件不复制项数，ADR-0015）；`--all` 另加基线审计、英文镜像复核与分歧深核。收工前与推审前必跑。
+* **一键全量复核**：`sep check --all`——默认只读，不写任何仓库文件（2026-12-30 修复）；门禁清单以 `sep check --list-gates` 为准（`sep-core/src/checks/all.rs` 为唯一事实源，ADR-0107；本文件不复制项数，ADR-0015）；`--all` 另加基线审计、英文镜像复核与分歧深核。收工前与推审前必跑；需要刷新入库报告时只能显式 `sep check terms --write` 并单独提交。
 * **Rust 工程门**：结构、工具链、依赖、构建、缓存、清理、发布与脚本迁移以 [05/rust-engineering.md](05/rust-engineering.md) 为准；Rust 侧 `cargo fmt --check`、`cargo test`、`cargo clippy -D warnings -D unsafe_code`、`cargo deny check`、`cargo doc -D warnings` 应全绿。
 * **文档任务 done** = 六道与 s2.4/s2.5 前置环节全部完成（状态机 `r3_reviewed → done`，含 `s2.4_termchecked`/`s2.5_checked`，ADR-0040/0043；**r3 终审仅用户显式指定的会话执行，未指定时条目停 r2_reviewed、done 冻结，ADR-0054**）+ 学术规范挂钩通过（s3/r3 自动跑 `sep check academic --docs --strict`，0 硬错误）+ `sep check style` 0 issue + markdownlint 绿 + CI 全绿。
 * **结构改动 done** = `sep check summary` 与 `sep check mulu` 报告 0 坏链 0 标题不一致；镜像覆盖按 `sep check fidelity --gate` 验收。
