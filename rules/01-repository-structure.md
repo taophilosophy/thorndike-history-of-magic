@@ -101,7 +101,7 @@
 
 ## zh/SUMMARY.md 规则
 
-> **本书覆盖（ADR-0161／ADR-0167，2026-12-29）**：本书的 `en/SUMMARY.md`、`zh/SUMMARY.md`、`ru/SUMMARY.md` 均由 `thorndike summary build` 从 `baseline/toc.json` **确定性生成**，禁手改（`check all` 的 `summary-build` 门禁实拦漂移）；行形态三分（链接行／分组行／注记行），链接行可带原书页码尾缀；`thorndike check summary` 验三语（`zh` 必查、`en`／`ru` 存在即查），链接文字 == H1 或 H1＋空格＋页码，比对忽略大小写；`zh/SUMMARY.md` 仍为 GitBook 目录唯一源（`.gitbook.yaml`）。下述 SEP-CN 词条 SUMMARY 规则仅作参照，不适用本书。
+> **本书覆盖（ADR-0161／ADR-0167／ADR-0168，2026-12-29）**：本书的 `en/SUMMARY.md`、`zh/SUMMARY.md`、`ru/SUMMARY.md` 均由 `thorndike summary build` 从 `baseline/toc.json` **确定性生成**，禁手改（`check all` 的 `summary-build` 门禁实拦漂移；该门禁并复算 `paths_count`／`section_files_count`）；行形态三分（链接行／分组行／注记行），链接行可带原书页码尾缀；`thorndike check summary` 验三语（`zh` 必查、`en`／`ru` 存在即查），链接文字 == H1 或 H1＋空格＋页码，比对忽略大小写；**目录结构唯一事实源为 `baseline/toc.json`（宪法第 III 条 v1.3.0）**，`.gitbook.yaml` 的 `summary: zh/SUMMARY.md` 仅表 GitBook 展示入口，不构成第二事实源。上述 SEP-CN 词条 SUMMARY 规则与下表 `zh/SUMMARY.md`「目录结构唯一数据源」条仅作参照，不适用本书。
 
 * 第一行 `# Table of contents` 绝对不能变更，否则 GitBook 同步失效。
 * 条目格式 `* [标题](路径)`，嵌套子条目缩进两格。

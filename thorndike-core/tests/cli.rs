@@ -120,8 +120,14 @@ CMAKE_GENERATOR = "Ninja"
     fs::write(dir.join("en/vol/a.md"), "# Introduction\n\n<!-- p.1 -->\n\nText.\n").unwrap();
     // ADR-0167：`check all` 含 `summary-build`，需 baseline/toc.json。夹具无卷结构，
     // 生成结果仅剩根链接行，与上面的 zh/SUMMARY.md 一致。
+    // ADR-0168：`summary build --check` 并复算 `structure.paths_count`／`section_files_count`；
+    // 夹具 `volumes` 为空，故两计数实测均为 0，声明须同值。
     fs::create_dir_all(dir.join("baseline")).unwrap();
-    fs::write(dir.join("baseline/toc.json"), "{\"volumes\":[]}").unwrap();
+    fs::write(
+        dir.join("baseline/toc.json"),
+        "{\"structure\":{\"paths_count\":0,\"section_files_count\":0},\"volumes\":[]}",
+    )
+    .unwrap();
     populate_sources(&dir);
     dir
 }
