@@ -1589,7 +1589,7 @@
         "front": 0,
         "forewords": 0,
         "appendices": 38,
-        "indices": 0
+        "indices": 3
       },
       "toc_pages": [
         {
@@ -2700,6 +2700,63 @@
           ],
           "path": "Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices",
           "zh_title": "附录"
+        },
+        {
+          "kind": "index_group",
+          "heading": "INDICES",
+          "items": [
+            {
+              "kind": "index",
+              "heading": "GENERAL INDEX",
+              "title": "GENERAL INDEX",
+              "zh_title": "总索引",
+              "entry_page": "776",
+              "title_page_pdf": 807,
+              "scan_page_start": 808,
+              "scan_page_end": 842,
+              "listed_in_contents": false,
+              "toc_page": null,
+              "toc_pdf_page": null,
+              "toc_side": null,
+              "path": "Volume_III_Fourteenth_and_Fifteenth_Centuries/Indices/General.md",
+              "note": "标题页 PDF 807 无页码；正文起 776"
+            },
+            {
+              "kind": "index",
+              "heading": "INDEX OF MANUSCRIPTS",
+              "title": "INDEX OF MANUSCRIPTS",
+              "zh_title": "手稿索引",
+              "entry_page": "812",
+              "title_page_pdf": 843,
+              "scan_page_start": 844,
+              "scan_page_end": 849,
+              "listed_in_contents": false,
+              "toc_page": null,
+              "toc_pdf_page": null,
+              "toc_side": null,
+              "path": "Volume_III_Fourteenth_and_Fifteenth_Centuries/Indices/Manuscripts.md",
+              "note": "标题页 PDF 843 无页码；正文起 812"
+            },
+            {
+              "kind": "index",
+              "heading": "INDEX OF INCIPITS",
+              "title": "INDEX OF INCIPITS",
+              "zh_title": "开篇辞索引",
+              "entry_page": "819",
+              "title_page_pdf": 850,
+              "scan_page_start": 851,
+              "scan_page_end": 859,
+              "listed_in_contents": false,
+              "toc_page": null,
+              "toc_pdf_page": null,
+              "toc_side": null,
+              "path": "Volume_III_Fourteenth_and_Fifteenth_Centuries/Indices/Incipits.md",
+              "note": "标题页 PDF 850 无页码；正文起 819；止于全卷末页 827"
+            }
+          ],
+          "path": "Volume_III_Fourteenth_and_Fifteenth_Centuries/Indices",
+          "zh_title": "索引",
+          "listed_in_contents": false
         }
       ],
       "zh_title": "第三卷　十四与十五世纪（上）"
@@ -2722,7 +2779,7 @@
         "front": 0,
         "forewords": 0,
         "appendices": 24,
-        "indices": 0
+        "indices": 3
       },
       "toc_pages": [
         {
@@ -3551,6 +3608,74 @@
           ],
           "path": "Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices",
           "zh_title": "附录"
+        },
+        {
+          "kind": "index_group",
+          "heading": "INDICES",
+          "items": [
+            {
+              "kind": "index",
+              "heading": "GENERAL INDEX",
+              "title": "GENERAL INDEX",
+              "zh_title": "总索引",
+              "entry_page": "712",
+              "title_page_pdf": "364R",
+              "scan_page_start": "365L",
+              "scan_page_end": "385R",
+              "listed_in_contents": false,
+              "toc_page": null,
+              "toc_pdf_page": null,
+              "toc_side": null,
+              "path": "Volume_IV_Fourteenth_and_Fifteenth_Centuries/Indices/General.md",
+              "note": "标题页 364R 无页码；对开扫描按半页计；正文起 712"
+            },
+            {
+              "kind": "index",
+              "heading": "INDEX OF MANUSCRIPTS",
+              "title": "INDEX OF MANUSCRIPTS",
+              "zh_title": "手稿索引",
+              "entry_page": "755",
+              "title_page_pdf": "386L",
+              "scan_page_start": "386R",
+              "scan_page_end": "388L",
+              "listed_in_contents": false,
+              "toc_page": null,
+              "toc_pdf_page": null,
+              "toc_side": null,
+              "path": "Volume_IV_Fourteenth_and_Fifteenth_Centuries/Indices/Manuscripts.md",
+              "note": "标题页 386L 无页码；正文起 755"
+            },
+            {
+              "kind": "index",
+              "heading": "INDEX OF INCIPITS",
+              "title": "INDEX OF INCIPITS",
+              "zh_title": "开篇辞索引",
+              "entry_page": "760",
+              "title_page_pdf": "389L",
+              "scan_page_start": "389L",
+              "scan_page_end": "392R",
+              "listed_in_contents": false,
+              "toc_page": null,
+              "toc_pdf_page": null,
+              "toc_side": null,
+              "path": "Volume_IV_Fourteenth_and_Fifteenth_Centuries/Indices/Incipits.md",
+              "note": "标题页与正文首页同在半页 389L；止于 767"
+            }
+          ],
+          "path": "Volume_IV_Fourteenth_and_Fifteenth_Centuries/Indices",
+          "zh_title": "索引",
+          "listed_in_contents": false
+        },
+        {
+          "kind": "errata",
+          "heading": "ERRATA AND ADDENDA",
+          "title": "ERRATA AND ADDENDA",
+          "zh_title": "勘误与增补",
+          "entry_page": null,
+          "scan_page": "393R",
+          "listed_in_contents": false,
+          "path": "Volume_IV_Fourteenth_and_Fifteenth_Centuries/Errata_and_Addenda.md",
+          "note": "卷四独有卷末勘误附页；标题下 VOLUME IV；无页码；22 条"
         }
       ],
       "zh_title": "第四卷　十四与十五世纪（下）"
@@ -4173,7 +4298,7 @@
         "front": 0,
         "forewords": 0,
         "appendices": 3,
-        "indices": 0
+        "indices": 3
       },
       "toc_pages": [
         {
@@ -4547,6 +4672,63 @@
           ],
           "path": "Volume_VI_The_Sixteenth_Century/Appendices",
           "zh_title": "附录"
+        },
+        {
+          "kind": "index_group",
+          "heading": "INDICES",
+          "items": [
+            {
+              "kind": "index",
+              "heading": "GENERAL INDEX",
+              "title": "GENERAL INDEX",
+              "zh_title": "总索引",
+              "entry_page": "616",
+              "title_page_pdf": 639,
+              "scan_page_start": 640,
+              "scan_page_end": 785,
+              "listed_in_contents": false,
+              "toc_page": null,
+              "toc_pdf_page": null,
+              "toc_side": null,
+              "path": "Volume_VI_The_Sixteenth_Century/Indices/General.md",
+              "note": "标题页 PDF 639 无页码、有 Gratarolo 引语；正文起 616"
+            },
+            {
+              "kind": "index",
+              "heading": "INDEX OF MANUSCRIPTS",
+              "title": "INDEX OF MANUSCRIPTS",
+              "zh_title": "手稿索引",
+              "entry_page": "763",
+              "title_page_pdf": 786,
+              "scan_page_start": 787,
+              "scan_page_end": 788,
+              "listed_in_contents": false,
+              "toc_page": null,
+              "toc_pdf_page": null,
+              "toc_side": null,
+              "path": "Volume_VI_The_Sixteenth_Century/Indices/Manuscripts.md",
+              "note": "标题页 PDF 786 无页码；正文 763–764（两页）"
+            },
+            {
+              "kind": "index",
+              "heading": "INDEX OF INCIPITS",
+              "title": "INDEX OF INCIPITS",
+              "zh_title": "开篇辞索引",
+              "entry_page": "766",
+              "title_page_pdf": 789,
+              "scan_page_start": 790,
+              "scan_page_end": 790,
+              "listed_in_contents": false,
+              "toc_page": null,
+              "toc_pdf_page": null,
+              "toc_side": null,
+              "path": "Volume_VI_The_Sixteenth_Century/Indices/Incipits.md",
+              "note": "标题页 PDF 789 无页码；正文仅 766 一页"
+            }
+          ],
+          "path": "Volume_VI_The_Sixteenth_Century/Indices",
+          "zh_title": "索引",
+          "listed_in_contents": false
         }
       ],
       "zh_title": "第六卷　十六世纪（下）"
@@ -5630,9 +5812,10 @@
       "三语镜像：zh 与 en 相对路径逐字镜像；ru 仅映射卷 I Book I–II（章 1–23；01_Introduction 置卷根、02–12 置 Book_I、13–23 置 Book_II；Foreword 改名 00_Foreword.md；无俄译的卷／编不造空目录）；zh 的 shu-yu-biao.md、ren-ming-biao.md 仍留 zh 根。",
       "摘要与 H1：每语言各自 SUMMARY.md（en/SUMMARY.md、zh/SUMMARY.md、ru/SUMMARY.md）；zh/SUMMARY.md 链接文字与对应 zh 文件 H1 逐字一致（章文件 H1：# 第N章 中文题 English Title）；卷根前置件不入 SUMMARY。",
       "章下级标题拆文件（2026-12-29 用户裁定）：若 SUMMARY 章下有更细粒度标题（`toc.json` 章 `sections` 及更深层），章改为以章为名的目录 `<NN_English_Title>/`，章文为 `00_<English_Title>.md`；最细粒度标题各为独立 `.md`，文件名＝该标题 SUMMARY 题去页码后转 slug（罗马号前缀＋英文题下划线题名，如 `I_Its_Place_in_the_History_of_Science.md`）；存在多级标题时以最细粒度为准、中间层建子目录镜像层级；节 `.md` 的 H1＝该语 SUMMARY 节标题（不带页码）；SUMMARY 节标题行由注记行改为链接行。无下级标题的章仍为单文件 `NN_English_Title.md`。",
-      "分析提要：不生成 .md，保留于本台账与章（或节）文件内。"
+      "分析提要：不生成 .md，保留于本台账与章（或节）文件内。",
+      "卷三、四、六卷末索引虽未列于初印 CONTENTS，仍建 Indices/ 子目录文件并列入 SUMMARY（ADR-0165，2026-12-29 用户裁定“建文件并入目录”）；卷四 ERRATA AND ADDENDA 建 Errata_and_Addenda.md 并列入 SUMMARY。"
     ],
-    "paths_count": 342,
+    "paths_count": 352,
     "max_path_len": 186,
     "sample_paths": [
       "Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Preface.md",
@@ -5753,7 +5936,7 @@
     }
   ],
   "unlisted_indices": {
-    "definition": "实体书中存在、但原书印刷 CONTENTS 未列的索引与卷末附加页（ADR-0162 决策 2）；不入 1:1 SUMMARY，仅登记实物存在、标题页与起止页锚（印刷页与 PDF 页），供 B／E 组转写与页码覆盖。2026-12-29 逐页实测收口：登记卷三、卷四、卷六各三本索引与卷四 ERRATA AND ADDENDA；卷五、卷七实测无卷末索引；卷八两本索引已列于 CONTENTS，故不入本表。",
+    "definition": "实体书中存在、但原书印刷 CONTENTS 未列的索引与卷末附加页（ADR-0162 决策 2）；`entries` 如实记录原书 CONTENTS 未列这一事实（`listed_in_contents=false`），供 B／E 组转写与页码覆盖。2026-12-29 用户裁定后，本表十项已按 ADR-0165 建文件并入三语 SUMMARY（Indices/ 子目录与卷四 Errata_and_Addenda.md），故本表不再表示“不入摘要”，而表示“原书目录未列”。",
     "status": "physical_present_verified",
     "verified_at": "2026-12-29",
     "entries": [

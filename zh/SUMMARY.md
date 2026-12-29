@@ -241,6 +241,10 @@
     * [36. 马泰乌斯·德·瓜林贝尔提斯《论行星之光线与相位》 768](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/36_Matthaeus_De_Guarimbertis_De_Radiis_Et_Aspectibus_Planetarum.md)
     * [37. 约翰·邦贝伦（或本贝勒斯）《炼金术之星》手稿 770](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/37_Manuscripts_of_John_Bombelen_or_Bumbeles_Stella_Alchimiae.md)
     * [38. 彼得鲁斯·德·泽伦切《论自然之秘》手稿 771](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/38_Manuscripts_of_Petrus_De_Zelence_De_Occultis_Naturae.md)
+  * \*索引
+    * [总索引 776](Volume_III_Fourteenth_and_Fifteenth_Centuries/Indices/General.md)
+    * [手稿索引 812](Volume_III_Fourteenth_and_Fifteenth_Centuries/Indices/Manuscripts.md)
+    * [开篇辞索引 819](Volume_III_Fourteenth_and_Fifteenth_Centuries/Indices/Incipits.md)
 
 ## 第4卷
 
@@ -331,6 +335,11 @@
     * [60. 让·米歇尔 701](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/60_Jean_Michel.md)
     * [61. 保罗·奥尔兰迪尼反占星术 702](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/61_Paolo_Orlandini_Against_Astrology.md)
     * [62. 圣马科的杰罗姆 703](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/62_Jerome_of_Sancto_Marcho.md)
+  * \*索引
+    * [总索引 712](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Indices/General.md)
+    * [手稿索引 755](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Indices/Manuscripts.md)
+    * [开篇辞索引 760](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Indices/Incipits.md)
+  * [勘误与增补](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Errata_and_Addenda.md)
 
 ## 第5卷
 
@@ -447,6 +456,10 @@
     * [04. 学问之士的出身 595](Volume_VI_The_Sixteenth_Century/Appendices/04_Genitures_of_Men_of_Learning.md)
     * [05. 齐马拉与《三重魔法》 599](Volume_VI_The_Sixteenth_Century/Appendices/05_Zimara_and_the_Trinum_Magicum.md)
     * [06. 十六世纪的印书人 603](Volume_VI_The_Sixteenth_Century/Appendices/06_Printers_of_the_Sixteenth_Century.md)
+  * \*索引
+    * [总索引 616](Volume_VI_The_Sixteenth_Century/Indices/General.md)
+    * [手稿索引 763](Volume_VI_The_Sixteenth_Century/Indices/Manuscripts.md)
+    * [开篇辞索引 766](Volume_VI_The_Sixteenth_Century/Indices/Incipits.md)
 
 ## 第7卷
 

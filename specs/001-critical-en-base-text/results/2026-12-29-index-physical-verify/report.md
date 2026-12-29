@@ -7,17 +7,24 @@
 
 ## 1 结论：三卷各三本索引，初印本实体皆有
 
-| 卷 | 索引 | 标题页（无页码） | 正文起（印刷／PDF） | 正文止（印刷／PDF） |
-| --: | ---- | ---------------- | ------------------- | ------------------- |
-| III | GENERAL INDEX | PDF 807 | 776／808 | 810／842 |
-| III | INDEX OF MANUSCRIPTS | PDF 843 | 812／844 | 817／849 |
-| III | INDEX OF INCIPITS | PDF 850 | 819／851 | 827／859 |
-| IV | GENERAL INDEX | PDF 364R | 712／365L | 753／385R |
-| IV | INDEX OF MANUSCRIPTS | PDF 386L | 755／386R | 758／388L |
-| IV | INDEX OF INCIPITS | PDF 389L | 760／389L | 767／392R |
-| VI | GENERAL INDEX | PDF 639 | 616／640 | 761／785 |
-| VI | INDEX OF MANUSCRIPTS | PDF 786 | 763／787 | 764／788 |
-| VI | INDEX OF INCIPITS | PDF 789 | 766／790 | 766／790 |
+**卷三**（底本 `vol3_1934_osu`）
+
+* GENERAL INDEX：标题页 PDF 807（无页码）；正文 776–810（PDF 808–842）。
+* INDEX OF MANUSCRIPTS：标题页 PDF 843（无页码）；正文 812–817（PDF 844–849）。
+* INDEX OF INCIPITS：标题页 PDF 850（无页码）；正文 819–827（PDF 851–859）。
+
+**卷四**（底本 `vol4_1934_spread`，对开扫描，左右半页分别计）
+
+* GENERAL INDEX：标题页 364R（无页码）；正文 712–753（PDF 365L–385R）。
+* INDEX OF MANUSCRIPTS：标题页 386L（无页码）；正文 755–758（PDF 386R–388L）。
+* INDEX OF INCIPITS：标题页与正文首页同在 389L；正文 760–767（PDF 389L–392R）。
+* ERRATA AND ADDENDA：PDF 393R，无页码（详见 §2 第 4 条）。
+
+**卷六**（底本 `vol6_arlima`）
+
+* GENERAL INDEX：标题页 PDF 639（无页码）；正文 616–761（PDF 640–785）。
+* INDEX OF MANUSCRIPTS：标题页 PDF 786（无页码）；正文 763–764（PDF 787–788）。
+* INDEX OF INCIPITS：标题页 PDF 789（无页码）；正文 766（PDF 790）。
 
 **无 BIBLIOGRAPHICAL INDEX**：三卷实体书均无此索引（上一轮登记的“卷三 BIBLIOGRAPHICAL INDEX 待确认”为误列，已撤销）。
 

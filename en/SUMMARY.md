@@ -241,6 +241,10 @@
     * [36. Matthaeus de Guarimbertis, *De radiis et aspectibus planetarum* 768](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/36_Matthaeus_De_Guarimbertis_De_Radiis_Et_Aspectibus_Planetarum.md)
     * [37. Manuscripts of John Bombelen or Bumbeles, *Stella alchimiae* 770](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/37_Manuscripts_of_John_Bombelen_or_Bumbeles_Stella_Alchimiae.md)
     * [38. Manuscripts of Petrus de Zelence, *De occultis naturae* 771](Volume_III_Fourteenth_and_Fifteenth_Centuries/Appendices/38_Manuscripts_of_Petrus_De_Zelence_De_Occultis_Naturae.md)
+  * \*INDICES
+    * [GENERAL INDEX 776](Volume_III_Fourteenth_and_Fifteenth_Centuries/Indices/General.md)
+    * [INDEX OF MANUSCRIPTS 812](Volume_III_Fourteenth_and_Fifteenth_Centuries/Indices/Manuscripts.md)
+    * [INDEX OF INCIPITS 819](Volume_III_Fourteenth_and_Fifteenth_Centuries/Indices/Incipits.md)
 
 ## Volume IV
 
@@ -331,6 +335,11 @@
     * [60. Jean Michel 701](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/60_Jean_Michel.md)
     * [61. Paolo Orlandini Against Astrology 702](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/61_Paolo_Orlandini_Against_Astrology.md)
     * [62. Jerome of Sancto Marcho 703](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Appendices/62_Jerome_of_Sancto_Marcho.md)
+  * \*INDICES
+    * [GENERAL INDEX 712](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Indices/General.md)
+    * [INDEX OF MANUSCRIPTS 755](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Indices/Manuscripts.md)
+    * [INDEX OF INCIPITS 760](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Indices/Incipits.md)
+  * [ERRATA AND ADDENDA](Volume_IV_Fourteenth_and_Fifteenth_Centuries/Errata_and_Addenda.md)
 
 ## Volume V
 
@@ -447,6 +456,10 @@
     * [4. Genitures of Men of Learning 595](Volume_VI_The_Sixteenth_Century/Appendices/04_Genitures_of_Men_of_Learning.md)
     * [5. Zimara and the *Trinum magicum* 599](Volume_VI_The_Sixteenth_Century/Appendices/05_Zimara_and_the_Trinum_Magicum.md)
     * [6. Printers of the Sixteenth Century 603](Volume_VI_The_Sixteenth_Century/Appendices/06_Printers_of_the_Sixteenth_Century.md)
+  * \*INDICES
+    * [GENERAL INDEX 616](Volume_VI_The_Sixteenth_Century/Indices/General.md)
+    * [INDEX OF MANUSCRIPTS 763](Volume_VI_The_Sixteenth_Century/Indices/Manuscripts.md)
+    * [INDEX OF INCIPITS 766](Volume_VI_The_Sixteenth_Century/Indices/Incipits.md)
 
 ## Volume VII
 
