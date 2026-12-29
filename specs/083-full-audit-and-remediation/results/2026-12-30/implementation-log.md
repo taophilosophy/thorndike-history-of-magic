@@ -88,3 +88,15 @@
 * **GitHub Pages 不发布点目录**：`/.well-known/security.txt` 虽已进入 Pages artifact（构建步骤 `success`、`test -s` 通过），线上仍 **404**；同产物 `build-info.json` 200。演示站 `/zola-sep/.well-known/security.txt` 同样 404。处置：两站改为 **双落盘**（`.well-known/security.txt` 与站点根 `security.txt` 各一份），`Canonical` 指向可达的根路径；主题 `static/security.txt` 与壳仓 deploy 步骤同步修改（theme `8161a48`、shell `5a93c8c`）。
 * **ruleset 的 `required_status_checks` 会拦截直推**：为满足 P-04 曾给主仓 `main` 规则集加 required checks，随即 `git push` 被拒（`repository rule violations`）——本仓工作流是**直推 main**，不经过 PR。已把该规则撤下，保留 `deletion`＋`non_fast_forward`；CI 仍逐次运行并留结果，只是不再阻断直推。若将来改为 PR 流程，可重新加回。
 * **`root-dir` 门会拒绝新增根文件**：`rust-toolchain.toml` 加入后主题 CI 的 `root-dir` 门失败（`根目录出现未列入白名单的文件`）。处置：撤回该文件（`0579baa`）；工具链版本由 CI 的 dtolnay action 提交钉值承担，不新增根文件即不触白名单。
+
+## 8 终验（三仓线上与 CI，2026-12-30 23:4x UTC）
+
+| 对象 | 结果 |
+| --- | --- |
+| 主仓 `6716930` | GitHub CI `success`（含新 `sep check layout`、`cargo test` 内 ADR/JSON 机检）、CodeQL `success`、Scorecard `success`、Markdown 格式 `success` |
+| 主题仓 `8161a48` | `build`（gates linux＋windows，含新 `fmt` 门与 `root-dir`）`success`；`Pages` `success`；`https://taophilosophy.github.io/zola-sep/build-info.json` = `8161a48` |
+| 壳仓 `5a93c8c` | `quality`／`站点部署` `success`；线上 `build-info.json` = `{"sha":"5a93c8c…","docs":"eb41ca0c…","theme":"8161a48…"}` |
+| 安全联系入口（实测 HTTP） | `https://taophilosophy.github.io/security.txt` **200**；`https://taophilosophy.github.io/zola-sep/security.txt` **200**；两站 `/.well-known/security.txt` 均 **404**（GitHub Pages 不发布点目录，属平台限制，已在两仓注明并由根路径承担） |
+| 壳仓 CodeQL | open 告警 **0**（4 条已 dismiss 并留缓解事实） |
+
+**仍需用户裁定/另行处理（不在本批）**：L 组（`RIGHTS.md` 单一法域论证、`ru/` 2018 俄译本无许可、`NOTICE` 法务表述）按指示最后处理；C-13 的 `termbase render --dry-run/--out` 未加（`cli.rs` 正被并发会话改写，改动会与其冲突；`SECURITY.md:22` 已如实描述现状）；C-14 `content.rs` unwrap 与 C-05/C-06 `rounds` 契约失配属并发会话写域，待其提交后统一验收。
