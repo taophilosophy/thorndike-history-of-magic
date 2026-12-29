@@ -31,6 +31,8 @@
 | `_sources/`、`target/`、`state/`、`script/`、`.mimosa/`、`.zcode/`、`.secrets/`、`.workbuddy/`、`.workbuddy-ai/` | 本地底本、构建产物、运行态与例外目录（ADR-0035） | 否 |
 
 > 本书的卷、编、章、附录、索引目录与文件名以 `rules/00-book-project.md` §3 与 `baseline/toc.json` 为准（ADR-0160）；上表 `en/`、`zh/` 行仅表职责。
+>
+> **一致性机检**（2026-12-30 审计 P-02，ADR-0172）：`rules/layout.json` 与本节目录表双向同源、入库容器的 `index`／`index_exempt`、`specs/` 子项准入，全部由 CI quality 的 `sep --json check layout` 实拦；本地复跑 `cargo run --locked -p sep-core --bin sep -- check layout`。新增/删除根级条目须同时改本表与 `layout.json`，否则门禁即红。
 
 ## 继承目录表（SEP-CN 原样；本书按 00-book-project §8 阅读）
 

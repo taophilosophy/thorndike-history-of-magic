@@ -1,6 +1,8 @@
 name: Markdown 格式（只读）
 
 # 最小权限；只读检查、不提供 --fix 自动改写 PR（避免机械改写；ADR-0133）。
+# Rust 格式的硬门在 ci.yml 的 quality（`cargo fmt --all -- --check`），本工作流只做 Markdown lint 的
+# 咨询面（2026-12-30 审计 P-05：其 `continue-on-error` 不会让格式回归静默通过）。
 # 工具链铁律（ADR-0156）：步骤脚本一律 pwsh，不以 GNU Bash 为默认 shell。
 permissions:
   contents: read

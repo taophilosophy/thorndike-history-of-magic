@@ -203,6 +203,7 @@
 | [0167](0167-SUMMARY生成器Rust化进工具链与三语H1门禁扩面.md) | SUMMARY 生成器 Rust 化进工具链与三语 H1 门禁扩面：新增 `thorndike summary build`（`--check` 只读比对、`--lang` 限单语），幂等原子写；en 题去原书编号前缀（对齐文件 H1）、ru 取文件 H1、zh 不变；`check summary` 由 zh 扩至三语（727 链接）；H1 比对忽略大小写；`summary-build` 并入 check all／repo；清偿 ADR-0165 第 8 条结构债 | accepted（2026-12-29） |
 | [0168](0168-宪法单一事实源修订与toc计数复算门禁.md) | 宪法第 III 条单一事实源修订（v1.3.0）与 `toc.json` 结构计数复算门禁：目录结构唯一事实源由 `zh/SUMMARY.md` 改为 `baseline/toc.json`（三语 SUMMARY 为 `summary build` 装配产物、禁手改；`.gitbook.yaml` 仅展示入口）；新增 `check_structure_counts` 复算 `paths_count`／`section_files_count`（违规码 `E_TOC_STRUCTURE_MISSING`／`E_TOC_PATHS_COUNT`／`E_TOC_SECTION_FILES`，并入 `summary-build` 门禁）；`paths_count` 352 → 351（实测值）；删除 `ru` 孤儿 `02_Plinys_Natural_History/00_Foreword.md`（ADR-0163 复制残留）；`rules/00` §3.4／§3.7 同步；6 单测 | accepted（2026-12-29） |
 | [0169](0169-rounds比较判据改造断词归并与词级差异分类.md) | `rounds compare` 判据改造：`normalize_compare` 增断词归并（连字符＋空白吃掉，不删字母）、`text_diff` 改词级 LCS 比对（原按行下标配对，行折位置不同即整体错位，实测 scan 64 真实差 2 处却报 `wording=48`）；差异段按字符性质三分类（纯空白／纯标点／其余）；判据语义不变（`wording`／`punctuation` 仍阻断共识，`whitespace` 不阻断）；无新依赖（手写 LCS，禁 `unsafe` 不变）；`rounds` 单测 11→14 | accepted（2026-12-29） |
+| [0172](0172-2026-12-30全仓审计整改裁定与新增门禁.md) | 2026-12-30 全仓与三站点审计整改裁定：`sep check` 默认只读；ADR 状态机读规范＋`tests/adr_index.rs`；`tests/json_validity.rs`；CI `sep check layout`（layout 20 红清零）；SUMMARY 控制字符拒绝＋链接计数标记；`links.yml` PR 档；主题 `cache-enabled`／`fmt` 门／security.txt 双落盘；主仓 ruleset 不加 required checks；CodeQL 4 条书面 dismiss（留缓解事实与回归条件）；法律三项与 `cli.rs` 写域项后置 | accepted（2026-12-30） |
 
 ## 编号分界与上游 ADR 处置（ADR-0131，2026-12-19）
 
