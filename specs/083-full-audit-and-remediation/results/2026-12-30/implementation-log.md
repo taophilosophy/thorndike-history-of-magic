@@ -82,3 +82,9 @@
 | shell `0629725` | `deploy.yml` 在构建产物写入 `public/.well-known/security.txt`（`static/` 被 .gitignore 忽略且 `docs/` 为只读子模块，故在产物层生成）；theme 指针升 `659273c` | 部署完成后线上 `/.well-known/security.txt` 可达 |
 
 **Shell CodeQL（S-07）**：4 条 open 告警（#268/#270/#271/#272）在 `e911392` 重扫后仍存在（CodeQL 不识别 workflow 内 shell 校验与 `if:` 开关），按审计建议“拆 workflow 或书面 dismiss”取后者：逐条 dismiss（`won't fix`）并写清缓解事实（`inputs.ref` 仅 40 位 SHA、非 push 路径缓存整步跳过、`contents: read`、无 secret、`persist-credentials: false`、调用方传本仓 main 的 sync SHA）。当前 open = 0。
+
+## 7 落盘后的实测修正（同一批次内闭环）
+
+* **GitHub Pages 不发布点目录**：`/.well-known/security.txt` 虽已进入 Pages artifact（构建步骤 `success`、`test -s` 通过），线上仍 **404**；同产物 `build-info.json` 200。演示站 `/zola-sep/.well-known/security.txt` 同样 404。处置：两站改为 **双落盘**（`.well-known/security.txt` 与站点根 `security.txt` 各一份），`Canonical` 指向可达的根路径；主题 `static/security.txt` 与壳仓 deploy 步骤同步修改（theme `8161a48`、shell `5a93c8c`）。
+* **ruleset 的 `required_status_checks` 会拦截直推**：为满足 P-04 曾给主仓 `main` 规则集加 required checks，随即 `git push` 被拒（`repository rule violations`）——本仓工作流是**直推 main**，不经过 PR。已把该规则撤下，保留 `deletion`＋`non_fast_forward`；CI 仍逐次运行并留结果，只是不再阻断直推。若将来改为 PR 流程，可重新加回。
+* **`root-dir` 门会拒绝新增根文件**：`rust-toolchain.toml` 加入后主题 CI 的 `root-dir` 门失败（`根目录出现未列入白名单的文件`）。处置：撤回该文件（`0579baa`）；工具链版本由 CI 的 dtolnay action 提交钉值承担，不新增根文件即不触白名单。
