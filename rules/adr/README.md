@@ -197,6 +197,7 @@
 | [0163](0163-章下细粒度标题独立文件与章目录.md) | 章下细粒度标题独立文件与章目录：SUMMARY 章下有更细粒度标题（当前 4 章 17 节）时，该章改为章目录 `<NN_English_Title>/`＋章文 `00_<English_Title>.md`；最细粒度节标题各为独立 `.md`（文件名＝SUMMARY 标题去页码转 slug；H1＝该语 SUMMARY 节标题不带页码）；多级时以最细粒度为准并嵌套镜像；en／zh／ru 镜像（ru 2 章 8 节）；`toc.json` 与三语 SUMMARY 同步；结构 md 327、路径 342 | accepted（2026-12-29） |
 | [0164](0164-卷末索引物理存在实测收口与后印索引机制解释.md) | 卷末索引物理存在实测收口与后印索引机制解释：卷三／四／六共 10 项（含卷四 ERRATA AND ADDENDA）逐页实测标题页与起止页，撤销卷三 BIBLIOGRAPHICAL 误列、更正卷四 724／卷六 755 为正文中页；卷五／卷七实测无卷末索引、卷八两本已列 CONTENTS；卷六后印 615／762／765 释为标题页计入页码后的编号（非后印新增），入结构仍待裁定 | accepted（2026-12-29） |
 | [0165](0165-卷末未列索引与卷四勘误附页建文件并入目录.md) | 卷末未列索引与卷四勘误附页建文件并入目录：卷三／四／六九本索引建 `Indices/{General,Manuscripts,Incipits}.md`、卷四 `Errata_and_Addenda.md` 入 SUMMARY；`incipit` 中文定名“开篇辞”（大陆无审定词、简体论文有用例，待术语员登记）；页码尾缀取初印正文起页；路径 342→352；卷四 22 条勘误登记另批 | accepted（2026-12-29） |
+| [0166](0166-出版方自印勘误页登记.md) | 出版方自印勘误页登记：新增 `comparison_type=printed_erratum` 与可选 `errata_page` 对象（witness／scan_page／text）；`reprint` 改条件必填、`default_source` 三值；`first_printing.text` 须记勘误前原印读法不得写占位；卷四 22 条入 errata-vol04（20 直改／2 出注／1 仅登记） | accepted（2026-12-29） |
 
 ## 编号分界与上游 ADR 处置（ADR-0131，2026-12-19）
 

@@ -46,10 +46,17 @@ const CLASSIFICATIONS: &[&str] = &[
 ];
 const DISPOSITIONS: &[&str] = &["direct_correct", "note", "record_only", "unresolved"];
 const STATUSES: &[&str] = &["recorded", "verified", "unresolved"];
-const DEFAULT_SOURCES: &[&str] = &["reprint", "first_printing"];
-/// 差异来源类别：两印真实异文 vs `en/` 转写偏离两印共同读法 vs 原书目录自身排印错误
-/// （`catalog_error`：各印同误、非异文，指向 CONTENTS 页而非正文；D-23／ADR-0162）。
-const COMPARISON_TYPES: &[&str] = &["printing_variant", "transcription_error", "catalog_error"];
+const DEFAULT_SOURCES: &[&str] = &["reprint", "first_printing", "errata_page"];
+/// 差异来源类别：两印真实异文、`en/` 转写偏离两印共同读法、原书目录自身排印错误
+/// （`catalog_error`：各印同误、非异文，指向 CONTENTS 页而非正文；D-23／ADR-0162）、
+/// 出版方自印勘误页（`printed_erratum`：文末 ERRATA AND ADDENDA，权威性最高，
+/// 以 `errata_page` 对象承载；ADR-0166）。
+const COMPARISON_TYPES: &[&str] = &[
+    "printing_variant",
+    "transcription_error",
+    "catalog_error",
+    "printed_erratum",
+];
 const RECORD_KEYS: &[&str] = &[
     "id",
     "volume",
@@ -58,6 +65,7 @@ const RECORD_KEYS: &[&str] = &[
     "locator",
     "first_printing",
     "reprint",
+    "errata_page",
     "default_text",
     "default_source",
     "classification",
@@ -70,6 +78,7 @@ const RECORD_KEYS: &[&str] = &[
     "notes",
 ];
 const READING_KEYS: &[&str] = &["edition", "witness", "text"];
+const ERRATA_PAGE_KEYS: &[&str] = &["witness", "scan_page", "text"];
 
 /// `thorndike errata` 子命令。
 #[derive(Debug, Clone, PartialEq, Eq, Subcommand)]
@@ -120,6 +129,14 @@ struct Reading {
     text: String,
 }
 
+/// 出版方自印勘误页（文末 `ERRATA AND ADDENDA`）给出的订正读法（ADR-0166）。
+#[derive(Debug, Clone)]
+struct ErrataPage {
+    witness: String,
+    scan_page: String,
+    text: String,
+}
+
 /// 一条已校验的勘误记录。
 #[derive(Debug, Clone)]
 struct Record {
@@ -129,7 +146,10 @@ struct Record {
     printed_page: String,
     locator: String,
     first: Reading,
-    reprint: Reading,
+    /// `printed_erratum` 时可为 `None`：以自印勘误页为第三来源，重印读法不必存在。
+    reprint: Option<Reading>,
+    /// 仅 `printed_erratum` 使用。
+    errata_page: Option<ErrataPage>,
     default_text: String,
     default_source: String,
     classification: String,
@@ -196,6 +216,24 @@ fn parse_reading(value: &Value, label: &str, errors: &mut Problems) -> Reading {
     Reading {
         edition: text_field(obj, "edition", label, false, errors),
         witness: text_field(obj, "witness", label, false, errors),
+        text: text_field(obj, "text", label, true, errors),
+    }
+}
+
+/// 解析 `errata_page` 对象（出版方自印勘误页；ADR-0166）。
+fn parse_errata_page(value: &Value, label: &str, errors: &mut Problems) -> ErrataPage {
+    let Some(obj) = value.as_object() else {
+        push(errors, "E_ERRATA_FIELD", format!("{label} 须为对象"));
+        return ErrataPage {
+            witness: String::new(),
+            scan_page: String::new(),
+            text: String::new(),
+        };
+    };
+    unknown_keys(obj, ERRATA_PAGE_KEYS, label, errors);
+    ErrataPage {
+        witness: text_field(obj, "witness", label, false, errors),
+        scan_page: text_field(obj, "scan_page", label, false, errors),
         text: text_field(obj, "text", label, true, errors),
     }
 }
@@ -277,17 +315,10 @@ fn parse_record(value: &Value) -> Result<Record, Problems> {
             }
         }
     };
-    let reprint = match obj.get("reprint") {
-        Some(v) => parse_reading(v, "reprint", &mut errors),
-        None => {
-            push(&mut errors, "E_ERRATA_FIELD", "缺少 reprint 对象");
-            Reading {
-                edition: String::new(),
-                witness: String::new(),
-                text: String::new(),
-            }
-        }
-    };
+    let reprint = obj.get("reprint").map(|v| parse_reading(v, "reprint", &mut errors));
+    let errata_page = obj
+        .get("errata_page")
+        .map(|v| parse_errata_page(v, "errata_page", &mut errors));
     let default_text = text_field(obj, "default_text", "记录", true, &mut errors);
     let default_source = text_field(obj, "default_source", "记录", false, &mut errors);
     let comparison_type_early = text_field(obj, "comparison_type", "记录", false, &mut Vec::new());
@@ -295,23 +326,45 @@ fn parse_record(value: &Value) -> Result<Record, Problems> {
         push(
             &mut errors,
             "E_ERRATA_FIELD",
-            format!("default_source 非法：{default_source}（允许 reprint／first_printing）"),
+            format!("default_source 非法：{default_source}（允许 reprint／first_printing／errata_page）"),
         );
     } else if comparison_type_early == "catalog_error" {
         // 目录排印错误：两印同误，`default_text` 是订正后的正确读法，无须等于任一印文本；
         // 仅要求两印文本相同（见后文 catalog_error 分支）。
-    } else if default_source == "reprint" && default_text != reprint.text {
-        push(
-            &mut errors,
-            "E_ERRATA_DEFAULT",
-            "default_source=reprint 时 default_text 须等于 reprint.text",
-        );
+    } else if default_source == "reprint" {
+        match &reprint {
+            Some(r) if default_text == r.text => {}
+            Some(_) => push(
+                &mut errors,
+                "E_ERRATA_DEFAULT",
+                "default_source=reprint 时 default_text 须等于 reprint.text",
+            ),
+            None => push(
+                &mut errors,
+                "E_ERRATA_DEFAULT",
+                "default_source=reprint 但缺少 reprint 对象",
+            ),
+        }
     } else if default_source == "first_printing" && default_text != first.text {
         push(
             &mut errors,
             "E_ERRATA_DEFAULT",
             "default_source=first_printing 时 default_text 须等于 first_printing.text",
         );
+    } else if default_source == "errata_page" {
+        match &errata_page {
+            Some(e) if default_text == e.text => {}
+            Some(_) => push(
+                &mut errors,
+                "E_ERRATA_DEFAULT",
+                "default_source=errata_page 时 default_text 须等于 errata_page.text",
+            ),
+            None => push(
+                &mut errors,
+                "E_ERRATA_DEFAULT",
+                "default_source=errata_page 但缺少 errata_page 对象",
+            ),
+        }
     }
     let classification = text_field(obj, "classification", "记录", false, &mut errors);
     if !classification.is_empty() && !CLASSIFICATIONS.contains(&classification.as_str()) {
@@ -367,7 +420,7 @@ fn parse_record(value: &Value) -> Result<Record, Problems> {
             &mut errors,
             "E_ERRATA_FIELD",
             format!(
-                "comparison_type 非法：{comparison_type}（允许 printing_variant／transcription_error／catalog_error）"
+                "comparison_type 非法：{comparison_type}（允许 printing_variant／transcription_error／catalog_error／printed_erratum）"
             ),
         );
     }
@@ -447,18 +500,25 @@ fn parse_record(value: &Value) -> Result<Record, Problems> {
             "classification=other 时 notes 须说明判定",
         );
     }
-    // 差异来源分三类：两印真实异文要求两读法不同；`en/` 转写偏离两印共同读法时两读法相同；
-    // 目录排印错误（catalog_error）各印同误，两读法亦相同，分类限排印类。
+    // 差异来源分四类：两印真实异文要求两读法不同；`en/` 转写偏离两印共同读法时两读法相同；
+    // 目录排印错误（catalog_error）各印同误，两读法亦相同，分类限排印类；
+    // 出版方自印勘误页（printed_erratum）以 errata_page 为第三来源，text 为订正读法。
     match comparison_type.as_str() {
-        "printing_variant"
-            if classification != "typesetting_only" && classification != "other" && first.text == reprint.text =>
-        {
-            push(
+        "printing_variant" => match &reprint {
+            Some(r) if classification != "typesetting_only" && classification != "other" && first.text == r.text => {
+                push(
+                    &mut errors,
+                    "E_ERRATA_FIELD",
+                    "comparison_type=printing_variant 要求 first_printing.text 与 reprint.text 不同",
+                );
+            }
+            None => push(
                 &mut errors,
                 "E_ERRATA_FIELD",
-                "comparison_type=printing_variant 要求 first_printing.text 与 reprint.text 不同",
-            );
-        }
+                "comparison_type=printing_variant 要求提供 reprint 对象",
+            ),
+            _ => {}
+        },
         "transcription_error"
             if !matches!(
                 classification.as_str(),
@@ -479,18 +539,52 @@ fn parse_record(value: &Value) -> Result<Record, Problems> {
                     "comparison_type=catalog_error 仅适用于目录排印类（slip_typo／typesetting_only）",
                 );
             }
-            if first.text != reprint.text {
-                push(
+            match &reprint {
+                Some(r) if first.text != r.text => push(
                     &mut errors,
                     "E_ERRATA_FIELD",
                     "comparison_type=catalog_error 要求各印同误（first_printing.text 与 reprint.text 相同）",
-                );
+                ),
+                Some(_) => {}
+                None => push(
+                    &mut errors,
+                    "E_ERRATA_FIELD",
+                    "comparison_type=catalog_error 要求提供 reprint 对象（各印同误的对照）",
+                ),
             }
             if annotation_required {
                 push(
                     &mut errors,
                     "E_ERRATA_FIELD",
                     "comparison_type=catalog_error 不作读者可见译注（annotation_required 须为 false）",
+                );
+            }
+        }
+        "printed_erratum" => {
+            // 出版方自印勘误页（ADR-0166）：必须有 errata_page；不得再要求出注以外的手滑直改
+            // ——勘误页本身即读者可见的订正声明，故处置限 direct_correct／note／record_only。
+            if errata_page.is_none() {
+                push(
+                    &mut errors,
+                    "E_ERRATA_FIELD",
+                    "comparison_type=printed_erratum 要求提供 errata_page 对象",
+                );
+            }
+            if !matches!(
+                classification.as_str(),
+                "slip_grammar"
+                    | "slip_duplication"
+                    | "slip_omission"
+                    | "slip_typo"
+                    | "substantive"
+                    | "residual_error"
+                    | "typesetting_only"
+                    | "other"
+            ) {
+                push(
+                    &mut errors,
+                    "E_ERRATA_CLASS",
+                    "comparison_type=printed_erratum 的 classification 须为合法差异性质",
                 );
             }
         }
@@ -506,6 +600,7 @@ fn parse_record(value: &Value) -> Result<Record, Problems> {
             locator,
             first,
             reprint,
+            errata_page,
             default_text,
             default_source,
             classification,
@@ -1062,6 +1157,7 @@ fn comparison_label(code: &str) -> &'static str {
         "printing_variant" => "两印异文",
         "transcription_error" => "转写偏离",
         "catalog_error" => "目录排印错误",
+        "printed_erratum" => "出版方自印勘误",
         "" => "未标",
         _ => "未知",
     }
@@ -1112,7 +1208,7 @@ fn render_markdown(records: &[Record]) -> String {
     out.push_str("2. 明显的语法疏忽、重复、漏字等“手滑”性质的错误，按翻译通行做法在译文中直接改正，通常不出注。\n");
     out.push_str("3. 仅对影响学术理解的实质性差异或残留错误出注。\n");
     out.push_str("4. 所有差异（手滑、实质性差异、残留错误与纯排版差异）均登记于本表。\n");
-    out.push_str("5. **差异来源分两类**：`printing_variant` 为两印（初印与重印／再版）真实异文，按 D-16 取重印读法；`transcription_error` 为两印读法一致而 `en/` 转写偏离，属转写缺陷、按两印共同读法改正。\n\n");
+    out.push_str("5. **差异来源分四类**：`printing_variant` 为两印（初印与重印／再版）真实异文，按 D-16 取重印读法；`transcription_error` 为两印读法一致而 `en/` 转写偏离，属转写缺陷、按两印共同读法改正；`catalog_error` 为原书目录自身排印错误（各印同误，指向 CONTENTS 页）；`printed_erratum` 为出版方自印勘误页（文末 ERRATA AND ADDENDA），以 `errata_page` 承载订正读法，权威性最高。\n\n");
     out.push_str("## 差异性质与处置判定\n\n");
     let legend_rows = vec![
         vec![
@@ -1238,23 +1334,36 @@ fn render_markdown(records: &[Record]) -> String {
         let mut cells = Vec::new();
         for record in rows {
             let evidence = record.evidence.join("；");
-            let default_source = if record.default_source == "reprint" {
-                "重印／再版"
-            } else {
-                "初印"
+            let default_source = match record.default_source.as_str() {
+                "reprint" => "重印／再版",
+                "first_printing" => "初印",
+                "errata_page" => "勘误页",
+                _ => "初印",
             };
             let mut notes = format!("登记 {}", record.recorded_at);
+            if let Some(ep) = &record.errata_page {
+                notes.push('；');
+                notes.push_str(&format!(
+                    "勘误页 {}（{}）",
+                    md_code(&ep.witness),
+                    md_plain(&ep.scan_page)
+                ));
+            }
             if !record.notes.is_empty() {
                 notes.push('；');
                 notes.push_str(&record.notes);
             }
+            let reprint_cell = match &record.reprint {
+                Some(r) => reading_cell(r),
+                None => "（未设重印本；见勘误页）".to_string(),
+            };
             cells.push(vec![
                 md_code(&record.id),
                 md_code(&record.printed_page),
                 md_plain(&record.chapter),
                 md_plain(&record.locator),
                 reading_cell(&record.first),
-                reading_cell(&record.reprint),
+                reprint_cell,
                 format!("{}（{default_source}）", md_code(&record.default_text)),
                 classification_label(&record.classification).to_string(),
                 comparison_label(&record.comparison_type).to_string(),
@@ -1385,11 +1494,11 @@ mod tests {
         a.id = "E-0002".to_string();
         a.printed_page = "10".to_string();
         a.first.text = "a".to_string();
-        a.reprint.text = "b".to_string();
+        a.reprint.as_mut().unwrap().text = "b".to_string();
         b.id = "E-0003".to_string();
         b.printed_page = "xii".to_string();
         b.first.text = "c".to_string();
-        b.reprint.text = "d".to_string();
+        b.reprint.as_mut().unwrap().text = "d".to_string();
         let first = render_markdown(&[b.clone(), a.clone()]);
         let second = render_markdown(&[a, b]);
         assert_eq!(first, second);
@@ -1660,6 +1769,56 @@ mod tests {
         );
 
         assert_eq!(comparison_label("catalog_error"), "目录排印错误");
+    }
+
+    /// ADR-0166：出版方自印勘误页（`printed_erratum`）——以 `errata_page` 为第三来源，
+    /// `reprint` 可缺省；`default_source=errata_page` 时 `default_text` 须等于勘误页读法。
+    #[test]
+    fn printed_erratum_uses_errata_page_source() {
+        let mut ok = valid_value();
+        ok.as_object_mut().unwrap().remove("reprint");
+        ok["comparison_type"] = json!("printed_erratum");
+        ok["default_source"] = json!("errata_page");
+        ok["classification"] = json!("slip_typo");
+        ok["disposition"] = json!("direct_correct");
+        ok["annotation_required"] = json!(false);
+        ok["default_text"] = json!("1549");
+        ok["errata_page"] = json!({
+            "witness": "vol4_1934_spread",
+            "scan_page": "393R",
+            "text": "1549"
+        });
+        ok["notes"] = json!("p. 395, n. 20 For 1547 read 1549");
+        assert!(codes(&ok).is_empty(), "{:?}", codes(&ok));
+
+        // 缺 errata_page 即非法
+        let mut missing = ok.clone();
+        missing.as_object_mut().unwrap().remove("errata_page");
+        assert!(
+            codes(&missing).iter().any(|c| c == "E_ERRATA_FIELD"),
+            "{:?}",
+            codes(&missing)
+        );
+
+        // default_source=errata_page 但 default_text 不等于勘误页读法
+        let mut drift = ok.clone();
+        drift["default_text"] = json!("1547");
+        assert!(
+            codes(&drift).iter().any(|c| c == "E_ERRATA_DEFAULT"),
+            "{:?}",
+            codes(&drift)
+        );
+
+        // default_source=reprint 但无 reprint 对象
+        let mut no_reprint = ok.clone();
+        no_reprint["default_source"] = json!("reprint");
+        assert!(
+            codes(&no_reprint).iter().any(|c| c == "E_ERRATA_DEFAULT"),
+            "{:?}",
+            codes(&no_reprint)
+        );
+
+        assert_eq!(comparison_label("printed_erratum"), "出版方自印勘误");
     }
 
     #[test]

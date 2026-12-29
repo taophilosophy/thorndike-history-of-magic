@@ -12,7 +12,6 @@
     "printed_page",
     "locator",
     "first_printing",
-    "reprint",
     "default_text",
     "default_source",
     "classification",
@@ -59,7 +58,8 @@
       "type": "string",
       "enum": [
         "reprint",
-        "first_printing"
+        "first_printing",
+        "errata_page"
       ]
     },
     "classification": {
@@ -117,9 +117,33 @@
       "enum": [
         "printing_variant",
         "transcription_error",
-        "catalog_error"
+        "catalog_error",
+        "printed_erratum"
       ],
-      "description": "差异来源：两印真实异文（printing_variant）、en/ 转写偏离两印共同读法（transcription_error），或原书目录 CONTENTS 自身排印错误（catalog_error；各印同误、非异文，指向目录页而非正文）"
+      "description": "差异来源：两印真实异文（printing_variant）、en/ 转写偏离两印共同读法（transcription_error）、原书目录 CONTENTS 自身排印错误（catalog_error；各印同误、非异文，指向目录页而非正文），或出版方自印勘误页（printed_erratum；文末 ERRATA AND ADDENDA，以 errata_page 承载订正读法）"
+    },
+    "errata_page": {
+      "type": "object",
+      "description": "出版方自印勘误页（仅在 comparison_type=printed_erratum 时使用）：witness 为底本 copy_id，scan_page 为该页扫描页标识，text 为勘误页给出的订正读法",
+      "additionalProperties": false,
+      "required": [
+        "witness",
+        "scan_page",
+        "text"
+      ],
+      "properties": {
+        "witness": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scan_page": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string"
+        }
+      }
     }
   },
   "$defs": {
@@ -381,6 +405,59 @@
             "const": false
           }
         }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "comparison_type": {
+            "not": {
+              "const": "printed_erratum"
+            }
+          }
+        },
+        "required": [
+          "comparison_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "reprint"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "comparison_type": {
+            "const": "printed_erratum"
+          }
+        },
+        "required": [
+          "comparison_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "errata_page"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "default_source": {
+            "const": "errata_page"
+          }
+        },
+        "required": [
+          "default_source"
+        ]
+      },
+      "then": {
+        "required": [
+          "errata_page"
+        ]
       }
     }
   ]

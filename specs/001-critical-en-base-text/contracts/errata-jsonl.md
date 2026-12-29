@@ -16,11 +16,12 @@
 3. 仅对影响学术理解的实质性差异或残留错误出注；
 4. 所有差异均登记于本表——不只登记需出注者。
 
-登记范围分三类（`comparison_type`）：
+登记范围分四类（`comparison_type`）：
 
 * `printing_variant`——两印（初版初印与重印／再版，或重印彼此之间）真实文字异文；按 D-16 取重印／再版读法。
 * `transcription_error`——两印读法一致、但 `en/` 转写偏离两印共同读法；属转写缺陷，按两印共同读法改正，仅适用于手滑类（`slip_*`）。
-* `catalog_error`——原书目录（CONTENTS）自身的排印错误：**各印同误**，两印读法相同，不属异文；`locator` 指向目录页而非正文，`classification` 限 `slip_typo`／`typesetting_only`，`disposition` 用 `record_only`，`annotation_required` 为 `false`，`default_text` 写按章序订正后的正确读法（无须等于任一印文本）。首例 E-9001 为卷 I 目录第 11 章误印 `II.`（D-23／ADR-0162）。
+* `catalog_error`——原书目录（CONTENTS）自身的排印错误：**各印同误**，两印读法相同，不属异文；`locator` 指向目录页而非正文，`classification` 限 `slip_typo`／`typesetting_only`，`disposition` 用 `record_only`，`annotation_required` 为 `false`，`default_text` 写按章序订正后的正确读法（无须等于任一印文本）。首例 E-1001 为卷 I 目录第 11 章误印 `II.`（D-23／ADR-0162）。
+* `printed_erratum`——**出版方自印勘误页**（卷末 `ERRATA AND ADDENDA`）：以 `errata_page` 对象承载订正读法，权威性最高，`reprint` 可缺省；`default_source` 取 `errata_page` 时 `default_text` 须等于 `errata_page.text`。`first_printing.text` 记**勘误前的原印读法**（如 `For 1547 read 1549` 的原印即 `1547`）。`classification` 可为本表任一合法性质；`disposition` 按性质走 direct_correct／note／record_only（ADR-0166；首例卷四 22 条）。
 
 以上均须登记已核实的正文、脚注、边注与表格文字差异；纯排版与扫描伪影单列，不进入“出注”类。当前仅录入已核实条目，随 B／C／D 组逐段比较与裁定增量补全；本表未闭合前不得宣称“全部差异已登记”。
 
@@ -59,14 +60,15 @@
 | `printed_page` | string | 是 | 初印底本印刷页标签（如 `395`、`xii`） |
 | `locator` | string | 是 | 页内位置（段、脚注键、行位或页内区域） |
 | `first_printing` | object | 是 | 初版初印读法：`edition`、`witness`（`copy_id`）、`text` |
-| `reprint` | object | 是 | 重印／再版读法：`edition`、`witness`、`text` |
-| `default_text` | string | 是 | 默认正确文本；须等于 `default_source` 指向的读法文本 |
+| `reprint` | object | 条件 | 重印／再版读法：`edition`、`witness`、`text`；`comparison_type=printed_erratum` 时可缺省，其余必填 |
+| `errata_page` | object | 条件 | 出版方自印勘误页：`witness`、`scan_page`、`text`；`comparison_type=printed_erratum` 或 `default_source=errata_page` 时必填（ADR-0166） |
+| `default_text` | string | 是 | 默认正确文本；须等于 `default_source` 指向的读法文本（`reprint`／`first_printing`／`errata_page`） |
 | `default_source` | string | 是 | `reprint`（默认，按 D-16）或 `first_printing`（仅在重印读法不成立时逐条留证） |
 | `classification` | string | 是 | 差异性质，见 §4 |
 | `annotation_required` | boolean | 是 | 读者可见译注是否必需；仅 `disposition=note` 为 `true` |
 | `disposition` | string | 是 | `direct_correct`／`note`／`record_only`／`unresolved` |
 | `status` | string | 是 | `recorded`（已登记）／`verified`（已核实）／`unresolved`（待裁定） |
-| `comparison_type` | string | 是 | 差异来源：`printing_variant`（两印真实异文）／`transcription_error`（`en/` 转写偏离两印共同读法） |
+| `comparison_type` | string | 是 | 差异来源：`printing_variant`（两印真实异文）／`transcription_error`（`en/` 转写偏离两印共同读法）／`catalog_error`（目录排印错误）／`printed_erratum`（出版方自印勘误页） |
 | `evidence` | array | 是 | 至少 1 条非空字符串；页图、转写台账、比对记录或报告路径 |
 | `recorded_at` | string | 是 | 登记日期 `YYYY-MM-DD` |
 | `notes` | string | 否 | 备注；`classification=other` 时必填 |
@@ -90,9 +92,10 @@
 
 1. `disposition=note` 当且仅当 `classification` 为 `substantive`／`residual_error` 且 `annotation_required=true`。
 2. `status=unresolved` 与 `disposition=unresolved` 必须成对出现。
-3. `default_source=reprint` 时 `default_text=reprint.text`；`default_source=first_printing` 时 `default_text=first_printing.text`。
-4. 除 `typesetting_only`／`other` 外，`first_printing.text` 与 `reprint.text` 不得相同（须构成差异）。
+3. `default_source=reprint` 时 `default_text=reprint.text`；`default_source=first_printing` 时 `default_text=first_printing.text`；`default_source=errata_page` 时 `default_text=errata_page.text`（且须有 `errata_page`）。
+4. 除 `typesetting_only`／`other` 外，`first_printing.text` 与 `reprint.text` 不得相同（须构成差异）；`comparison_type=printed_erratum` 时该条不适用（缺 `reprint` 或 `first_printing` 记原印、`errata_page` 记订正，两者构成差异）。
 5. `evidence` 非空；`recorded_at` 须为合法日期。
+6. `comparison_type=printed_erratum` 须有 `errata_page`；`first_printing.text` 记勘误前的原印读法，不得写成占位说明。
 
 ## 5 命令、输出与退出码
 
