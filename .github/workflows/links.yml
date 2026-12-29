@@ -1,6 +1,11 @@
 name: 链接检查（lychee）
 
-# 最小权限；只报告不阻断（ADR-0133）；范围由 .github/lychee.toml 单点决定。
+# 最小权限；范围由 .github/lychee.toml 单点决定。
+#
+# 两种触发面（2026-12-30 全仓审计 P-01）：
+#   1. PR：只查**站内**链接（`--offline`，确定性、不受外网抖动影响）且硬阻断——
+#      此前本工作流只能手动/定时跑，坏链只能等下个月的定时档才发现；
+#   2. 定时／手动：全量含外链，仍**只报告不阻断**（ADR-0133；外链可用性不由本书控制）。
 permissions:
   contents: read
 
@@ -8,6 +13,10 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "00 18 15 * *"
+  pull_request:
+    paths:
+      - "**/*.md"
+      - ".github/lychee.toml"
 
 jobs:
   linkChecker:
@@ -21,12 +30,13 @@ jobs:
 
       - name: Run lychee
         id: lychee
-        # fail: true 保留真实退出码；continue-on-error 让作业不阻断（报告在日志）。
-        continue-on-error: true
+        # fail: true 保留真实退出码。PR 档（--offline，仅站内）硬阻断；
+        # 定时／手动档保留全量外链，continue-on-error 让作业不阻断（报告在日志）。
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
           output: ./lychee/out.md
-          args: --config ./.github/lychee.toml --verbose --no-progress './**/*.md'
+          args: --config ./.github/lychee.toml --verbose --no-progress ${{ github.event_name == 'pull_request' && '--offline' || '' }} './**/*.md'
           fail: true
 
       - name: Archive link report
