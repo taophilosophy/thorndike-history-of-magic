@@ -472,9 +472,15 @@ fn parse_layout_ledgers(
 fn validate_layout_against_en(
     layouts: &BTreeMap<(u64, u64), LayoutPage>,
     page_slices: &BTreeMap<(u64, String), String>,
+    pre_en_volumes: &BTreeSet<u64>,
     outcome: &mut Outcome,
 ) {
     for page in layouts.values() {
+        // D-24 预转写台账（如卷四 p.261 内容形态首例）：该卷 en/ 尚无任何页锚点时，
+        // 只校验台账内部一致性，版式与 en 正文的对账待该卷转写启动后再执行。
+        if pre_en_volumes.contains(&page.volume) {
+            continue;
+        }
         let key = (page.volume, page.printed_page.clone());
         let Some(slice) = page_slices.get(&key) else {
             outcome.err(
@@ -720,7 +726,14 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
         defs_total += defs.len();
     }
 
-    validate_layout_against_en(&layouts, &page_slices, &mut outcome);
+    // 预转写卷：台账已建（如为内容形态首例建账）但 en/ 尚无任何页锚点。
+    let pre_en_volumes: BTreeSet<u64> = ledgers
+        .by_volume
+        .keys()
+        .copied()
+        .filter(|vol| !markers_by_volume.contains_key(vol))
+        .collect();
+    validate_layout_against_en(&layouts, &page_slices, &pre_en_volumes, &mut outcome);
 
     // 页级台账与 en/ 页锚点全集对账（按卷）；整卷台账缺失单独报告。
     let mut reconcile_volumes: BTreeSet<u64> = ledgers.by_volume.keys().copied().collect();
@@ -728,10 +741,18 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
     for vol in reconcile_volumes {
         let folder = registry.folders.get(&vol).map(String::as_str);
         let Some(marker_pages) = markers_by_volume.get(&vol) else {
-            outcome.err(
-                "E_TR_LEDGER_MARKER",
-                format!("第 {vol} 卷台账存在，但 en/ 中无任何页锚点"),
-            );
+            // D-24：预转写台账（该卷 en/ 尚无页锚点）不报错，记告警提示对账待启。
+            if pre_en_volumes.contains(&vol) {
+                outcome.warn(
+                    "W_TR_LEDGER_PRE_EN",
+                    format!("第 {vol} 卷台账已建但 en/ 尚无页锚点（预转写台账，跳过对账）"),
+                );
+            } else {
+                outcome.err(
+                    "E_TR_LEDGER_MARKER",
+                    format!("第 {vol} 卷台账存在，但 en/ 中无任何页锚点"),
+                );
+            }
             continue;
         };
         let Some(ledger_pages) = ledgers.by_volume.get(&vol) else {
@@ -1124,5 +1145,31 @@ mod tests {
         fs::remove_file(root.join("en/Volume_I/01.md")).unwrap();
         assert_eq!(check(&root).unwrap_err().exit_code(), 2);
         let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn pre_en_volume_layout_is_skipped_only_when_declared() {
+        let mut layouts = BTreeMap::new();
+        layouts.insert(
+            (4, 139),
+            LayoutPage {
+                volume: 4,
+                scan_page: 139,
+                printed_page: "261".to_string(),
+                running_head: None,
+                margin_headings: Vec::new(),
+                footnote_columns: 0,
+                footnotes: Vec::new(),
+            },
+        );
+        let slices = BTreeMap::new();
+        let mut pre = BTreeSet::new();
+        pre.insert(4);
+        let mut outcome = Outcome::new(json!({}));
+        validate_layout_against_en(&layouts, &slices, &pre, &mut outcome);
+        assert!(outcome.is_ok(), "{:?}", outcome.errors);
+        let mut outcome = Outcome::new(json!({}));
+        validate_layout_against_en(&layouts, &slices, &BTreeSet::new(), &mut outcome);
+        assert!(outcome.errors.iter().any(|e| e.code == "E_LAYOUT_NO_PAGE"));
     }
 }

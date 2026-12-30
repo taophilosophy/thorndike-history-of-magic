@@ -344,7 +344,8 @@ fn real_repository_governance_checks_pass() {
     );
     let value = parse_json(&out);
     assert_eq!(value["ok"], true);
-    assert_eq!(value["data"]["transcription"]["ledger_entries"], 23);
-    assert_eq!(value["data"]["transcription"]["layout_entries"], 23);
+    // 2026-12-31：卷四 p.261 预转写内容形态台账落地（D-24），23 → 24。
+    assert_eq!(value["data"]["transcription"]["ledger_entries"], 24);
+    assert_eq!(value["data"]["transcription"]["layout_entries"], 24);
     assert_eq!(value["data"]["pages"]["translated_markers"], 0);
 }
