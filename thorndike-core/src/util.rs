@@ -14,18 +14,16 @@ use crate::outcome::AppError;
 static TMP_SEQ: AtomicU64 = AtomicU64::new(0);
 
 /// 判断元数据是否为符号链接或 Windows 重解析点（junction 等，含 `0x400` 属性位）。
+#[cfg(windows)]
 fn is_symlink_or_reparse(metadata: &fs::Metadata) -> bool {
-    if metadata.file_type().is_symlink() {
-        return true;
-    }
-    #[cfg(windows)]
-    {
-        use std::os::windows::fs::MetadataExt;
-        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x400;
-        metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0
-    }
-    #[cfg(not(windows))]
-    false
+    use std::os::windows::fs::MetadataExt;
+    const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x400;
+    metadata.file_type().is_symlink() || (metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) != 0
+}
+
+#[cfg(not(windows))]
+fn is_symlink_or_reparse(metadata: &fs::Metadata) -> bool {
+    metadata.file_type().is_symlink()
 }
 
 /// 遍历时跳过的目录名（版本库、构建产物、外部依赖、底本与运行态）。
