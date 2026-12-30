@@ -49,7 +49,7 @@
 | `thorndike --json fb2 render` / `render --check` | ok（27 文件、1,372 段） |
 | `cargo test --locked -p thorndike-core` | 303 passed／0 failed（lib）＋9（CLI）＋2（TEI） |
 | markdownlint（`en/`、`zh/` 目录级剖面各 319 文件） | 0 issues |
-| `sep termbase render --kind terms | persons --check` | 均 ok |
+| `sep termbase render --kind terms|persons --check` | 均 ok |
 
 ## 5 未做／待办
 

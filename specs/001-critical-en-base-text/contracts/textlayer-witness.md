@@ -165,14 +165,12 @@
 **条 34** 目录互查：`textfree_dir`／`pages_dir` 必须存在可读；目录内每个 `.pdf`／`.jsonl` 都必须登记（否则 `E_WIT_UNREGISTERED`），每个登记项都必须在磁盘（否则 `E_WIT_FILE`）。非 `.pdf`／`.jsonl` 文件不参与互查。
 
 > **2026-12-28 修订（归档校验）**：`textfree` 明文已删并归档到 tar 包（`_sources/archive/derived-pdfs.tar`，`_sources/` 下明文不再存在）时，须给 `--archive <tar>`：
->
 > * tar 成员路径＝`textfree.path` 去掉 `_sources/` 前缀并统一 `/`；顺序扫描一次 tar（支持 POSIX ustar／GNU 长名 `L`／跳过 PAX 头，校验头校验和与截断），只对明文不在盘上的登记项流式算 SHA-256，比对 `textfree.sha256`；不符报 `E_WIT_SHA`，缺成员报 `E_WIT_FILE`；账号入 `data.archive_verified`。
 > * 给出 `--archive` 时 `textfree_dir` 可以不存在；已归档条目不再报 `W_WIT_ARCHIVED`，目录互查亦不因明文缺件报错（由逐条归档校验替代）。未给 `--archive` 时维持旧口径：明文缺件只告警 `W_WIT_ARCHIVED`、目录缺省报 `E_WIT_FILE`。
 > * 归档成员只校验 SHA-256 与成员存在性：**不**读回 PDF 核对页数（故 `textfree.pdf_pages` 实测比对与 `--textfree` 残留审计仍只对盘上明文生效；对已归档件做 `--textfree` 抽检须先从 tar 取回明文）。
 > * `data.archive` 为归档包相对 `--root` 路径，仅给出 `--archive` 时出现；`data.archive_verified` 恒出现（未给时 0）。
 >
 > **2026-12-28 修订（正本归档校验）**：原始正本已按文件名平铺归档到 `_sources/archive/originals.tar`（不压缩）并删除散落原件后，须给 `--originals <tar>`：
->
 > * 成员名＝`source.path` 的最后一个路径段（文件名）；只对明文不在盘上的 `source` 条目流式计算 SHA-256，比对 `source.sha256`；不符报 `E_WIT_SHA`，缺成员报 `E_WIT_FILE`；计数入 `data.originals_verified`，路径入 `data.originals_archive`（仅给 `--originals` 时出现）。
 > * 给出 `--originals` 时不要求原件在盘上，也不读回 PDF 核对 `source.pdf_pages`（页数守恒仍按登记的 `source.pdf_pages` 与 `textfree.pdf_pages` 比对）；未给 `--originals` 时原件缺失仍报 `E_WIT_FILE`。
 
