@@ -75,8 +75,32 @@
 * scan 63 页边两句：主会话判「正文句」，子代理判「页边提要」，1400 dpi 复核为**页边提要**（子代理对）。
 * scan 63 `55,`：主会话判「句点」，子代理判「逗号」，800 dpi 复核为**逗号**（子代理对）。
 * scan 65 `kamkal`：主会话判 `kamkal`，子代理判 `kankal`，1400 dpi 复核为 **`kankal`**（子代理对，第三字母为单拱 n，非两拱 m）。
+  * **⚠ 2026-12-30 纠正**：该裁定**推翻**。V1.2 重做三轮一致读作 `kamkal`，1600 dpi 裁切（`state/001-lane-V1.2/redo-2026-12-30/crops/p19_kankal3.png`）复核印本第三字母为**双拱 `m`**（斜体 `kamkal`）。原「1400 dpi 复核为单拱 n」属误记。证据 `results/2026-12-30-v12-batch-a-void-and-redo.md` §3。
 
 三次全是主会话 300–700 dpi 目视错、子代理像素实测对。结论：**裁定必须以窄裁切高倍率为准，整页目视不可作最终依据**；子代理若给出字形分量（笔画数、字宽、墨量）则可信度高于目视印象。
+
+## 方案 A 执行与收尾（2026-12-29／30，用户裁定「A」）
+
+用户裁定采**方案 A（重做合并行轮次的行结构）**。执行经过与最终成果合并记于此，不再分两段表述。
+
+**第一步：派四轮重做**（scan 61／63／65／66，派发提示明确要求「`lines` 每元素＝原书一行印刷文字，不得把段落压成一行」）。四页 body 行数 23／13／22／17，**行结构合规**，`rounds check` 4/4 全绿；产物落 `state/001-lane-V1.2/redo-v2/vol1_1929_dli/`。
+
+**第二步：并入正式批次后差异反增**。scan 61 `punctuation` 3→6、`wording` 0→7；scan 66 `wording` 4→7。根因不是文字错，而是**块切分与块归属未同步**：① 页边提要被前三轮混在 `body` 里，r05 已归 `margin`，正文流因此多／少两块；② 脚注切分粒度不同（scan 65 的 ² 与 ³ 在前三轮合成一块、r05 分两块；scan 66 的脚注 ² 前三轮跨块、r05 合一）。**结论**：凡重做一轮并入比较，须先统一全部轮次的块归属与切分口径。
+
+**第三步：对全部轮次统一四件事**（只做形态归一或按裁定校正，不改字词）：① 按 `MARGIN_TEXTS` 清单把混在 `body` 的页边提要改归 `margin`，并把压成一行的 margin 统一为逐印刷行；② 断词形态 `lead- ing`→`lead-ing`；③ 按显式清单校正（scan 61 `Semitic.`（**2026-12-30 纠正：原记 `,Semitic` 系把印本墨点当逗号，印本无逗号**）、scan 60 `⁴ Boll` 补 `F.`、scan 63 `pre-cribed`→`pre-scribed`、scan 65 依 800 dpi 裁定定 ²／³、scan 66 `Rossey`→`Fossey`）；④ `bucket_text` 对 margin／footnote 折叠内部空白。
+
+**第四步（2026-12-30，判据事故修复）**：审计发现 `compare_page` 只做 `other.difference(&base)` **单向差集**，且用 `BTreeSet` 当集合（重复条数被去重吞掉）——「基准轮独有页边提要／独有脚注／重复脚注条数不等」三条路径全部误判 `consensus: true`。最小夹具三例在 HEAD 上均复现假共识（本次独立复现）。修复：
+
+1. `Buckets` 的 `margins`／`footnotes` 由 `BTreeSet<String>` 改为 `BTreeMap<String, usize>`（**多重集**，保留重复条数）；
+2. 新增 `multiset_sym_diff`（双向对称差），两侧各自缺失与条数不等均计数；
+3. `differences` 每条增 `margin`／`footnote` 分项；`diff_counts` 新增 `margin`／`footnote` 两键保留**原始层计数**（`wording`／`punctuation` 亦改为按原始层累加，不再只在进入 `differences` 时记）；
+4. 补 5 项回归单测：`compare_page_detects_footnote_only_in_base_round`、`..._margin_only_in_base_round`、`..._duplicate_footnote_count_mismatch`、`multiset_sym_diff_counts_both_directions_and_duplicates`、`diff_counts_keep_original_layer_counts`。
+
+修复后三个假共识夹具全部转为 `consensus:false` 且 `diff_counts` 正确（`footnote: 2`／`margin: 2`），阴性对照（三轮一致）仍 `consensus:true`。
+
+**第五步（同批，ALTO 配置档）**：`Page@WIDTH/HEIGHT` 在 ALTO 4.4 XSD 中为 `optional`，但 NDNP OCR Profile v1.20 要求必填。取严：记录登记 `layout.page_size` 时输出并报 `W_ROUNDS_PAGE_SIZE` 提示未登记；块的 `bbox`／行的 `line_bbox` 形状合法时输出 `HPOS/VPOS/WIDTH/HEIGHT`，否则整体省略不臆造。导出件已用官方 `alto-4-4.xsd` 做真实 XSD 校验并通过（`VALID`）。
+
+**最终成果**：`rounds compare` 的 `consensus_pages` 由 0（旧判据）→ 2（scan 60、61 真共识）；其余 5 页剩余差异由 48／68／96 级降到 1–3 处可逐条裁定项；`rounds` 单测 14 → 24。
 
 ## 可判性四件套（`rules/08-intent-first.md` §14）
 
@@ -106,7 +130,7 @@
 
 **三种处置实测结果（全部未采用，见下）**：
 
-1. **重做行结构（方案 A）**——2026-12-29 实派四轮重做（scan 61／63／65／66，派发提示明确要求逐印刷行）。**行结构收益成立**：四页 body 行数 23／13／22／17，均逐印刷行；`rounds check` 四份全绿。**但文字正确性不升反降**：重做轮漏掉已裁定的 `,Semitic` 逗号、把 `kankal` 读成 `kamkal`、并把 `pre-scribed`／`sub-stances` 读成 `pre-cribed`／`sul-stances`（均为新引入错误）。评估见 `state/001-lane-V1.2/redo-v2/assessment.json`。**结论：单轮重做不继承既有裁定，OCR 随机错误独立分布，故「重做」不能替代「多轮＋裁定」**，只能作为补充轮次参与比较。
+1. **重做行结构（方案 A）**——2026-12-29 实派四轮重做（scan 61／63／65／66，派发提示明确要求逐印刷行）。**行结构收益成立**：四页 body 行数 23／13／22／17，均逐印刷行；`rounds check` 四份全绿。**但文字正确性不升反降**：重做轮漏掉已裁定的 `Semitic.`（**2026-12-30 纠正：`Semitic.` 才是印本读法，`,Semitic` 为误裁**）、把 `kamkal` 读成 `kankal`（**2026-12-30 纠正：方向相反——`kamkal` 才是印本读法**）、并把 `pre-scribed`／`sub-stances` 读成 `pre-cribed`／`sul-stances`（均为新引入错误）。评估见 `state/001-lane-V1.2/redo-v2/assessment.json`。**结论：单轮重做不继承既有裁定，OCR 随机错误独立分布，故「重做」不能替代「多轮＋裁定」**，只能作为补充轮次参与比较。
 2. **借词对清单归并（方案 B）**——实测该批共 **67 个「连字符紧接字母」词**，其中真复合词与断词无法用字符串规则区分：`Tigris-Euphrates`（真河名，错拆会破坏专名）与 `Pseudo-Callis`（实为 `Pseudo-Callisthenes` 的断词，不处理则留残迹）二者同形。曾试「两侧首字母大写即保留」的规则，会把 `Pseudo-Callis` 误判为专名。**故方案 B 在字串层面不安全**。
 3. **接受为永久待决（方案 C）**——断词差异不计入共识判据。**当前实际状态**（`normalize_compare` 只归并跨行断词，合并行断词保留差异）。
 

@@ -227,6 +227,7 @@
   2. **默认取重印／再版读法（D-16）**：`chosen_reading` 默认与 `baseline/errata/errata.jsonl` 的 `default_text` 一致（各卷已核验最新订正重印／再版；重印互异时逐条裁定）；初印读法保存为证据；证据不足或冲突记 `unresolved` 并挂起。
   3. 分类与处置：手滑类（`slip_grammar`／`slip_duplication`／`slip_omission`／`slip_typo`）直接改正、不出注；实质性差异（`substantive`）与残留错误（`residual_error`）出注；纯排版差异（`typesetting_only`）仅登记；所有差异均登记入 `baseline/errata/errata.jsonl` 并保持 `classification`／`disposition`／`annotation_required` 一致；不得静默改写。
   4. `unresolved` 逐条整理为待裁清单交用户；未裁定前不得写正本。
+  4.1 **AI 三读链（ADR-0149，2026-12-30 落地）**：常规条目由三读链终裁——一读、二读为不同子代理盲读（二读不得读一读产物与会话上下文；两读均不得以 `baseline/witnesses/textlayer/**` 为读法来源），第三读由主代理 100% 复核逐条（不得抽检）；三读全一致才落判，任一不一致转 `unresolved`，**禁止多数票**。裁定链登记入勘误表三字段 `adjudicator`／`second_read`／`escalation`；`adjudicator=ai_chain` 时 `evidence` 须含三读记录路径（`results/001-lane-V<n>/d-reads/<variant_id>.md`）。子代理禁写仓库文件，落盘仍由主代理完成。用户只收每卷七项定量摘要（`spec.md` §3.4；`results/d<卷>-adjudication-summary.json`）与 `unresolved` 全清单。
   5. 裁定写回 TEI 正本并重投影 JSONL；禁止绕过 TEI 直接改 JSONL；同步更新全局勘误表（D9／I2）。
   6. **内容形态裁定**：表格按单元格文字与结构分层（`table`／`table_structure`）；图版按图注与图版有无／错版／分段分层（`caption`／`figure`）；公式与化学式按 `printed_form`、运算符、上下标与元素顺序分层（`formula`／`chemical`）；符号按码位与字形分层（`symbol`／`glyph`）；重印现代化只在不改语义时记 `typesetting_only`，否则按 `substantive` 出注；不得以现代等价物整体替换。
 * **验收**：所有文字、表格、图版、公式与符号差异 record 覆盖率 100%；`decided` 条有 `chosen_reading` 与证据；`unresolved` 条全部处于 `escalated`；无静默改字（每条入正本的字词／结构／符号差异可回溯到 `variant_id`）；所有差异已入全局勘误表且 `thorndike errata check` 通过；TEI↔JSONL 一致。

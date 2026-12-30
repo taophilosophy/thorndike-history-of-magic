@@ -1,7 +1,7 @@
 # 001 任务勾选摘要（`tasks.md`，rev 11）
 
 * 正本：`ren-wu-shu-001.md`；验收：`spec.md` §0.5；顺序：`plan.md`；记录：`execution-log.md`
-* 状态词见任务书 §0.1。**A1–A6 已完成（A1 随 rev 2／3／5／6／7／8／9 更新；A4 不重做、不覆盖）；A5 三页试金石完成；B0、C0 完成；H1–H6 全部完成（2026-12-22／12-23）；I1、J1–J3 完成；G1、G3 完成、G2 部分完成；B6 卷 VI 首批 12 页为单轮旧流程，rev 5 合规为零、待重做；B1–B8 转平衡八路 lane（V2.1／V2.2、V1.1／V1.2、V3+4、V5+8、V6、V7）执行；A7、C1–C8、D1–D10、E0／E1–E9、F1–F5 已批准待执行；K1 已完成（2026-12-23）；K2 已完成（2026-12-28）；K3 已完成（2026-12-28）；I2、J4 待执行；L1 完成（2026-12-24，D-20：八卷普查六类 `not_applicable`；L2–L4 无对象保留）。** 现行定义共 **72** 节点（原 68＋L1–L4），已完成 **24**（2026-12-28：K1、K2、K3 计入）；历史 15／17／18／19 为中间口径，以本条为准。历史 50 节点计数（8/50）见 `results/2026-12-19-progress-and-structure-check.txt`。
+* 状态词见任务书 §0.1。**A1–A6 已完成（A1 随 rev 2／3／5／6／7／8／9 更新；A4 不重做、不覆盖）；A5 三页试金石完成；B0、C0 完成；H1–H6 全部完成（2026-12-22／12-23）；I1 完成、J1–J3 **部分完成（2026-12-30 改判，见下）**；G1、G3 完成、G2 部分完成；B6 卷 VI 首批 12 页为单轮旧流程，rev 5 合规为零、待重做；B1–B8 转平衡八路 lane（V2.1／V2.2、V1.1／V1.2、V3+4、V5+8、V6、V7）执行；A7、C1–C8、D1–D10、E0／E1–E9、F1–F5 已批准待执行；K1 已完成（2026-12-23）；K2 已完成（2026-12-28）；K3 已完成（2026-12-28）；I2、J4 待执行；L1 由 **D-24 重开**（2026-12-30，D-20 撤销：卷四 p.261 实证整页旋转排表）；L2–L4 恢复随 B／E／F 执行。** 现行定义共 **72** 节点（原 68＋L1–L4），已完成 **20**（2026-12-30 口径：K1、K2、K3 计入；L1 因 D-24 退回“重开”，J1–J3 改判“部分完成”）；历史 15／17／18／19／24 为中间口径，以本条为准。历史 50 节点计数（8/50）见 `results/2026-12-19-progress-and-structure-check.txt`。
 
 ## A 组 立项、基准、证明与 PDF 检索
 
@@ -85,9 +85,9 @@
 
 | 任务 | 状态 | 范围／验收要点 | 证据 |
 | ---- | ---- | -------------- | ---- |
-| J1 俄语 FB2 契约与 Rust 工具 | **完成（2026-12-22）** | `baseline/ru-sources.json`；`thorndike fb2 check`／`render --check`；`baseline/ru-paragraphs.jsonl` 1:1 清单；对齐账 Schema 与空骨架；`ru/README.md`、`.gitbook.yaml`、`RIGHTS.md`、`layout.json`／`rules/01` 同步 | `thorndike-core/src/fb2.rs`、`baseline/ru-sources.json`、`baseline/ru-paragraphs.jsonl`、`contracts/ru-fb2.md`、`results/2026-12-22-ru-fb2-conversion.md` |
-| J2 卷 I 第 1–12 章转换与段落守恒（Книга I） | **完成（2026-12-22）** | `ru/Volume_I.../` 前言＋第 1–12 章＋前置页；`ru/SUMMARY.md`；865 块（786 正文／6 题词／1 诗歌／72 脚注；边注 431）；源 `<p>` 与渲染段 1:1 守恒；lint 0 issue | `ru/`、`baseline/ru-paragraphs.jsonl`、`results/2026-12-22-ru-fb2-conversion.md` |
-| J3 卷 II 第 13–23 章转换与段落守恒（Книга II） | **完成（2026-12-22）** | `ru/Volume_I.../` 前言＋第 13–23 章；`ru/SUMMARY.md`；507 块（449 正文／2 题词／1 诗歌／55 脚注；边注 264）；1:1 守恒；lint 0 issue | `ru/`、`baseline/ru-paragraphs.jsonl`、`results/2026-12-22-ru-fb2-conversion.md` |
+| J1 俄语 FB2 契约与 Rust 工具 | **部分完成（2026-12-22；2026-12-30 改判）** | `baseline/ru-sources.json`；`thorndike fb2 check`／`render --check`；`baseline/ru-paragraphs.jsonl` 1:1 清单；对齐账 Schema 与空骨架；`ru/README.md`、`.gitbook.yaml`、`RIGHTS.md`、`layout.json`／`rules/01` 同步 | `thorndike-core/src/fb2.rs`、`baseline/ru-sources.json`、`baseline/ru-paragraphs.jsonl`、`contracts/ru-fb2.md`、`results/2026-12-22-ru-fb2-conversion.md` |
+| J2 卷 I 第 1–12 章转换与段落守恒（Книга I） | **部分完成（2026-12-22；2026-12-30 改判）** | `ru/Volume_I.../` 前言＋第 1–12 章＋前置页；`ru/SUMMARY.md`；865 块（786 正文／6 题词／1 诗歌／72 脚注；边注 431）；源 `<p>` 与渲染段 1:1 守恒；lint 0 issue | `ru/`、`baseline/ru-paragraphs.jsonl`、`results/2026-12-22-ru-fb2-conversion.md` |
+| J3 卷 II 第 13–23 章转换与段落守恒（Книга II） | **部分完成（2026-12-22；2026-12-30 改判）** | `ru/Volume_I.../` 前言＋第 13–23 章；`ru/SUMMARY.md`；507 块（449 正文／2 题词／1 诗歌／55 脚注；边注 264）；1:1 守恒；lint 0 issue | `ru/`、`baseline/ru-paragraphs.jsonl`、`results/2026-12-22-ru-fb2-conversion.md` |
 | J4 翻译阶段交叉比较与英俄对齐账 | 待执行（随翻译阶段） | 按章对照 `ru/`；补录 `baseline/ru-en-alignment.jsonl`；俄译本仅作参考，不作文字基准或异文裁定依据；不得据以静默改写 `en/`；对齐覆盖已译章节 | `baseline/ru-en-alignment.schema.json`、`baseline/ru-en-alignment.jsonl`、翻译批次记录 |
 
 ## K 组 PDF 文本层剥离与见证本（rev 8，ADR-0150）
@@ -102,15 +102,15 @@
 
 | 任务 | 状态 | 范围／验收要点 | 证据 |
 | ---- | ---- | -------------- | ---- |
-| L1 契约、Schema、工具与试金石 | **完成（2026-12-24，D-20）**：契约／Schema／工具／夹具＋八卷 6,271 页普查；六类逐卷记 `not_applicable`；20 项单测、clippy 通过、线覆盖 90.13%；L1 门解除，K2 门独立 | `contracts/content-forms.md`＋三份 JSON Schema 2020-12＋Rust `content check`；≥4 页试金石覆盖实际存在的类别（表格／图像／公式／特殊字符；每页 ≥3 轮；不存在类别记 `not_applicable`）；未过 L1 不得开 lane | 契约、Schema、`results/l1-trial/`、`results/2026-12-24-l1-tooling.md`、`results/2026-12-24-l1-page-survey.md` |
-| L2 随 B lane 登记与转写 | 不适用（无对象；保留） | 每页 `content_types`／`content_regions`／`content_status` 与 `content.jsonl`／`characters.jsonl`；未解释符号 0；C 前完成 | `baseline/transcription/<vol>/{content,characters}.jsonl`、`results/l2-vol<N>.json` |
-| L3 随 E 装配与资产入库 | 不适用（无对象；保留） | Markdown 表、只裁原图、`en/assets/<volume>/manifest.json`、公式定宽块；资产哈希 0 差；表格单元格守恒；E9 前完成 | `en/assets/<volume>/manifest.json`、`results/e*-content.txt` |
-| L4 随 F 独立复算 | 不适用（无对象；保留） | 内容页覆盖率 100%、表格单元格守恒、未解释符号 0、资产哈希 0 差；F5 前完成 | `results/l4-content-recount.json`、F 报告 |
+| L1 契约、Schema、工具与试金石 | **重开（2026-12-30，D-24）**：契约／Schema／工具／夹具已就位（24 项单测）；D-20 的 `not_applicable` 被卷四 p.261 证伪，真实页试金石随 lane 首遇内容形态页补做；卷四 p.261 表台账已建（`baseline/transcription/vol4/`） | `contracts/content-forms.md`＋三份 JSON Schema 2020-12＋Rust `content check`；≥4 页试金石覆盖实际存在的类别（表格／图像／公式／特殊字符；每页 ≥3 轮；不存在类别记 `not_applicable`）；未过 L1 不得开 lane | 契约、Schema、`results/l1-trial/`、`results/2026-12-24-l1-tooling.md`、`results/2026-12-24-l1-page-survey.md` |
+| L2 随 B lane 登记与转写 | 待执行（D-24 恢复，随 B lane） | 每页 `content_types`／`content_regions`／`content_status` 与 `content.jsonl`／`characters.jsonl`；未解释符号 0；C 前完成 | `baseline/transcription/<vol>/{content,characters}.jsonl`、`results/l2-vol<N>.json` |
+| L3 随 E 装配与资产入库 | 待执行（D-24 恢复，随 E） | Markdown 表、只裁原图、`en/assets/<volume>/manifest.json`、公式定宽块；资产哈希 0 差；表格单元格守恒；E9 前完成 | `en/assets/<volume>/manifest.json`、`results/e*-content.txt` |
+| L4 随 F 独立复算 | 待执行（D-24 恢复，随 F） | 内容页覆盖率 100%、表格单元格守恒、未解释符号 0、资产哈希 0 差；F5 前完成 | `results/l4-content-recount.json`、F 报告 |
 
 ## 计数口径
 
 * 有效扫描本：8（底本）＋50（`alt`）＝**58**（2026-12-22 卷 IV 收口，ADR-0144；A4 原台账 43 本保持原貌，变更见 `results/copy-registry-addendum-2026-12-21.json` 与 `results/copy-registry-addendum-2026-12-22.json`）；批准新增后以新登记为准；任务书与 `spec.md` 同口径。
 * 排除：ABBYY 5 个、calibre 电子书、`witnesses/` 文本与 OCR。
-* 轮次：A1–A6 已完成（A4 为 2026-12-18 补遗，不覆盖）；A5/B0 试金石已完成；B 组进行中；A7、C、D、E 各卷各批；F／G 收口批；H1（2026-12-23）、H2（2026-12-22）、H3（2026-12-23）、H4–H6（2026-12-23）完成；I1、J1–J3 完成（2026-12-22），I2、J4 待执行；K1 完成（2026-12-23），K2／K3 完成（2026-12-28）。
-* 节点计数：原 50 节点（A1–A7、B1–B8、C1–C8、D1–D10、E1–E9、F1–F5、G1–G3）；rev 3 补遗新增 **C0、E0**；rev 5 新增 **B0**；rev 6 新增 **H1–H6**；rev 7 新增 **I1–I2、J1–J4**；rev 8 新增 **K1–K3**；rev 9 新增 **L1–L4**；现行 **72** 节点；已完成 **24**（原 8 项＋C0＋B0＋H1–H6＋I1＋J1–J3＋L1＋K1＋K2＋K3）；I2、J4 待执行；L2–L4 不适用（无对象，保留）；历史进度 `results/2026-12-19-progress-and-structure-check.txt` 的 8/50 为历史口径，不改写。
+* 轮次：A1–A6 已完成（A4 为 2026-12-18 补遗，不覆盖）；A5/B0 试金石已完成；B 组进行中；A7、C、D、E 各卷各批；F／G 收口批；H1（2026-12-23）、H2（2026-12-22）、H3（2026-12-23）、H4–H6（2026-12-23）完成；I1 完成（2026-12-22）、J1–J3 部分完成（2026-12-30 改判），I2、J4 待执行；K1 完成（2026-12-23），K2／K3 完成（2026-12-28）。
+* 节点计数：原 50 节点（A1–A7、B1–B8、C1–C8、D1–D10、E1–E9、F1–F5、G1–G3）；rev 3 补遗新增 **C0、E0**；rev 5 新增 **B0**；rev 6 新增 **H1–H6**；rev 7 新增 **I1–I2、J1–J4**；rev 8 新增 **K1–K3**；rev 9 新增 **L1–L4**；现行 **72** 节点；已完成 **20**（原 8 项＋C0＋B0＋H1–H6＋I1＋K1＋K2＋K3；L1 于 2026-12-30 因 D-24 撤销 D-20 由“完成”退回“重开”；J1–J3 于 2026-12-30 由“完成”改判“部分完成”——`fb2 render --check` 在 HEAD 上为红：`fb2.rs` 前言路径落章目录、`ru-paragraphs.jsonl` 4 行断链，且 `check all`／CI 不含该门，故 CI 全绿掩盖红门）；I2、J4、L1–L4 待执行；历史进度 `results/2026-12-19-progress-and-structure-check.txt` 的 8/50 为历史口径，不改写。
 * B 组执行主体：rev 8 起改由平衡八路 lane（`V2.1`／`V2.2`、`V1.1`／`V1.2`、`V3+4`、`V5+8`、`V6`、`V7`）承接；lane 不改节点定义，卷内 C／D／E 责任唯一落该 lane；**双前置门**：该卷 K2 全绿（ADR-0150）且 L1 通过（D-19），方可开该卷 lane。

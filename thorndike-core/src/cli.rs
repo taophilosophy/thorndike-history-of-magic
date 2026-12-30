@@ -123,6 +123,8 @@ pub enum CheckWhat {
     Toolchain,
     /// 核对三语 SUMMARY 与 `toc.json` 生成结果一致（禁手改，ADR-0167）
     SummaryBuild,
+    /// 核对俄语 FB2 生成物与渲染结果一致（`fb2 render --check`，ADR-0170）
+    Fb2,
     /// 运行全部检查（含底本 PDF 哈希，本地/打包环境用）
     All,
     /// 运行不含底本 PDF 哈希的全部仓库检查（CI 用）
@@ -158,6 +160,13 @@ pub fn run(what: CheckWhat, root: &Path) -> Result<Outcome, AppError> {
             },
             root,
         ),
+        CheckWhat::Fb2 => crate::fb2::run(
+            &crate::fb2::Fb2What::Render {
+                registry: None,
+                check: true,
+            },
+            root,
+        ),
         CheckWhat::All => aggregate(
             root,
             &[
@@ -169,6 +178,7 @@ pub fn run(what: CheckWhat, root: &Path) -> Result<Outcome, AppError> {
                 ("pages", CheckWhat::Pages),
                 ("transcription", CheckWhat::Transcription),
                 ("summary-build", CheckWhat::SummaryBuild),
+                ("fb2", CheckWhat::Fb2),
                 ("toolchain", CheckWhat::Toolchain),
             ],
         ),
@@ -182,6 +192,7 @@ pub fn run(what: CheckWhat, root: &Path) -> Result<Outcome, AppError> {
                 ("pages", CheckWhat::Pages),
                 ("transcription", CheckWhat::Transcription),
                 ("summary-build", CheckWhat::SummaryBuild),
+                ("fb2", CheckWhat::Fb2),
                 ("toolchain", CheckWhat::Toolchain),
             ],
         ),

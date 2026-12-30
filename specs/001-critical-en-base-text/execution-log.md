@@ -381,3 +381,31 @@
 * **未决项（需用户裁定）**：合并行断词。各轮对行结构无共识（scan 63 `lines` r01=4 vs r03=41；scan 65 24 vs 40；scan 66 3 vs 36），合并行轮次把原书折行压成一行、断词写作 `intro-duced`，保留行轮次写作 `intro-\ndued`。后者违反 §3.2-3「lines 逐条对应原书印刷行」但没有比较器能安全归并（与真复合词 `Tigris-Euphrates` 无法从字符串区分）。实测 40 对断词词对（`extract_hyphen_pairs.py` 已提取）。三种处置（A 重做行结构／B 借词对清单归并／C 接受为永久待决）待裁。
 * **门禁实测**：`check all` 9 项 0 error 0 warning；`cargo test --locked` 1193＋322＋9 等全过 0 失败；`rounds check` 22/22；fmt／clippy（`-D warnings -D unsafe_code`）通过；本批 ADR 与记录 markdownlint 0 issue。
 * **证据**：`results/001-lane-V1.2/2026-12-29-batch-a-third-read.md`、`state/001-lane-V1.2/ruling-pages/ruling_scan00{60..66}.json`、`baseline/transcription/vol1/md-draft/en/_rounds/vol1_1929_dli/rounds-compare.jsonl`、ADR-0169。
+
+## 2026-12-30（V1.2 批A 方案 A 执行与共识首次达成：ADR-0169 续）
+
+* **用户裁定**：合并行断词处置采**方案 A**（重做行结构）。
+* **第一步 重做四轮**（scan 61／63／65／66，派发提示强制「`lines` 每元素＝原书一行印刷文字」）：四页 body 行数 23／13／22／17，行结构合规，`rounds check` 4/4 绿。重做轮落 `state/001-lane-V1.2/redo-v2/vol1_1929_dli/`。
+* **第二步 按既有裁定校正重做轮**（`fix_redo_v2.py`，显式清单＋fail-closed）：两条期望命中未达被正确拦下（实际文本为不带前缀的 `cribed`／`stances`，断词跨行所致），未作猜测。
+* **第三步 并入比较后发现差异反增**（scan 61 `punctuation` 3→6、`wording` 0→7）。**根因查明**：不是 r05 文字错，而是**块归属与块切分在前三轮未同步**——前三轮把页边提要混在 `body`、脚注切分粒度不同。此结论已记入 ADR-0169：凡重做一轮并入比较，须先统一全部轮次的块归属与切分口径。
+* **第四步 按该教训统一全部轮次**（只做形态归一或按裁定校正，不改字词）：①页边提要按清单归位（61 各 2 块、63／64／65／66 各 1）并统一为逐印刷行；②`lead- ing` → `lead-ing` 等断词形态统一；③按裁定校正 scan 61 `,Semitic` 与 4 处误加前导句点、scan 60 补 `F.`、scan 63 `pre-cribed`→`pre-scribed`、scan 65 按 800 dpi 裁定定 ² `Zimmern, Beiträge`／³ `Ibid., p. 161.`（r01 正确）、scan 66 `Rossey`→`Fossey`（900 dpi 确认）；④比较器 `bucket_text` 对页边／脚注增 `collapse_ws`（折叠块内折行，与断词归并同类）。
+* **成果**：`rounds compare` 的 `consensus_pages` 由 **0 → 2**（scan 60、61 达成共识，`status=consensus`）；其余 5 页剩余差异由 48／68／96 级降至 **1–3 处**，且均为可逐条裁定的真实项（非形态噪声）。`rounds` 单测 14 → 15（新增 `collapse_ws_folds_inner_whitespace`）。
+* **关键裁定（本轮新增，均有高倍裁切依据）**：scan 65 脚注序为 ¹ Jastrow／² Zimmern, Beiträge, p. 173／³ Ibid., p. 161／⁴ Fossey, p. 399（800 dpi 左栏＋右栏双裁切确认，r01 正确）；scan 66 脚注 1 为 `Fossey, p. 83.`（900 dpi 确认 F 非 R）。
+* **门禁实测**：`check repo` 0 error；`rounds check` 26/26 全绿；`rounds` 单测 15 项；fmt／clippy（`-D warnings -D unsafe_code`）通过。
+* **残留**：scan 62／63／64／65／66 各 1–3 处差异待逐条裁定或补轮。
+* **证据**：`baseline/transcription/vol1/md-draft/en/_rounds/vol1_1929_dli/rounds-compare.jsonl`（`consensus_pages=2`）、`state/001-lane-V1.2/redo-v2/assessment.json`、`state/001-lane-V1.2/crops/s65_fn_left_800.png`／`s65_footnotes_800.png`／`s66_fn1_900.png`、ADR-0169。
+
+## 2026-12-30（Q1–Q6 全批执行：比较器／ALTO／fb2／errata／D-24／V1.2 重做）
+
+* **用户授权**：用户 2026-12-30 "全部批准，今天全修"（Q1 A／Q2 A／Q3 B 轻量版／Q4 A／Q5 A／Q6 A；另批"比较器立即修"）。
+* **比较器假共识修复**（ADR-0169 追加）：`compare_page` 由单向差集 `other.difference(&base)`＋`BTreeSet` 改**多重集双向对称差**（`Buckets` 改 `BTreeMap<String,usize>`、新增 `multiset_sym_diff`）；`differences` 增 `margin`／`footnote` 分项，`diff_counts` 保留原始层计数。三最小夹具由 `consensus:true` 转正确报错，阴性对照仍共识；`rounds` 单测 14→26。
+* **判据层形态归一**（同批）：新增 `fold_space_before_superscript`（印本自身上标空白不一致：p.14 `magic.¹` vs p.15 `zation ¹`）与 `fold_apostrophes`（直／弯撇，仅两侧皆字母的 U+2019）；各配单测，原始记录不改。
+* **ALTO 配置档**：补 `Page@WIDTH/HEIGHT`（4.4 XSD 为 optional、NDNP v1.20 必填；取严，缺则 `W_ROUNDS_PAGE_SIZE`）与 `HPOS/VPOS/WIDTH/HEIGHT`（`bbox`／`line_bbox` 合法才输出，非法整段省略）；导出件用官方 `alto-4-4.xsd` 真实校验 **VALID**；4 新单测。
+* **fb2 复绿**（ADR-0170）：`foreword_path()` 由章子目录改落**编目录**；重渲 `ru/` 与 `ru-paragraphs.jsonl`（4 行断链修）；新增 `CheckWhat::Fb2` 并入 `check all`／`repo`（CI 经 `check repo` 覆盖），未显式 `--registry` 且登记缺失时跳过；3 单测＋阴性对照能拦 `E_FB2_DRIFT`；J1–J3 改判“部分完成”。
+* **勘误契约同源**（ADR-0171）：`errata.schema.json` 为单一事实源，`errata.rs` 七项同源核对（`E_ERRATA_SCHEMA_DRIFT`／`E_ERRATA_SCHEMA_MISSING`）；修 schema `record_only` 枚举（依契约 §2 第 23 行增 `slip_typo`），E-1001 转合规（36/36）；ADR-0149 三字段 `adjudicator`／`second_read`／`escalation` 全链落地（schema 5 条件分支／契约／spec §3.4／任务书／工具校验／人读表“裁定主体”列）；5 新单测。
+* **D-24 撤销 D-20**：卷四 1934 初印对开扫描页 139 右半（印刷 p.261）实证整页 90° 旋转排表 `TABULA DE PROPORTIONE ORDINIS UNIVERSORUM`（四行八栏拉丁层级矩阵），同页脚注 32 印 `For the chart see opposite page`；L1 重开、L2–L4 恢复随 B／E／F；表结构草案存 `results/2026-12-30-vol4-p261-table/content-draft.jsonl`（**不入 `baseline/transcription/`**，因卷四 lane 未开工、无 `en/` 页锚，置入受校验目录会触发 `E_LAYOUT_NO_PAGE`／`E_TR_LEDGER_MARKER`）；`content check` 增 `pending` 表格免 `render_locator`。
+* **V1.2 批 A 作废重做**（`spec.md` §7-4）：旧 staging 30 份零 R-17 元数据、p.16→p.17 跨页续注（`as-`＋`cribed`）被拆为 `footnote`／`body`；重做 7 页×3 轮＝21 份，`_sources/ocr/vol1_1929_dli/rounds/`，`rounds check` **21/21 ok**，`rounds compare` **7/7 全页共识、`diff_counts` 全空**。七项高倍裁定（`Mitteil.`／**`Ilehn`**／`p. 296`／`Ibid,`／`Assyr.-Babyl.`／**`kamkal`**／`Semitic.`），其中**三处推翻既有裁定**：`kamkal`（旧裁 `kankal`）、`Semitic.`（旧裁 `,Semitic`）、`Ilehn`（两读按常识改 `Hehn` 属违照录）。证据 `results/2026-12-30-v12-batch-a-void-and-redo.md`。
+* **建“已批裁定勘误清单”**（`results/2026-12-30-approved-rulings-errata-list.md`）：7 条待核准（`fn7-2` 伪脚注、`Budge pp. xi`、`Chaldæan`／`Aegypter`、`Havell`／`Jevons` 等），E0 前逐条回页图核准。
+* **新规格**：`specs/088-rounds-write-and-ledger-rustify/`（轮次写入与台账修复 Rust 化：lane-scope／元数据／ALTO XSD 三门＋跨页续注与脚注切分两谓词）。
+* **门禁**：`check all` **十项全绿**（新增 `fb2`）；`check repo` 绿；`cargo test --locked` 全绿（thorndike-core 347＋集成 15）；`clippy -D warnings -D unsafe_code` 绿；`fmt --check` 绿；`cargo deny check` 四类 ok；`summary build --check` 三语匹配＋`paths_count 351`／`section_files_count 17` 一致；`errata check --shards` 36 条／`schema_checks 7` 绿；`check toolchain` 绿。
+* **边界**：未改 `en/`／`zh/`／`ru/` 正文；`_sources/`／`state/` 不入库；卷四表台账草案移出受校验目录。

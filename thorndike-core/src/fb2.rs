@@ -722,11 +722,24 @@ fn chapter_path(volume_dir: &str, spec: &ChapterSpec) -> String {
 }
 
 impl BookSpec {
-    /// 前言文件在卷内的相对路径（与首章同目录；无章时置卷根）。
+    /// 前言文件在卷内的相对路径。
+    ///
+    /// 前言属**本编目录**，不属任何章目录：取首个带子目录的章，用其 `dir` 去掉末段
+    /// 得到「编目录」，再拼 `foreword_file`。示例：章
+    /// `dir=Book_I_The_Roman_Empire/02_Plinys_Natural_History`
+    /// → 前言落 `Book_I_The_Roman_Empire/00_Foreword.md`。
+    ///
+    /// 修正前此处直接返回 `format!("{}/{}", first.dir, self.foreword_file)`，把前言落进
+    /// **章目录**；ADR-0168 曾据此误删该错路径文件而未修生成器，`fb2 render --check` 因此长期红。
     fn foreword_path(&self) -> String {
-        // 前言随本编所在目录：取首个带子目录的章；卷级章（dir 为空）不参与。
         match self.chapters.iter().find(|c| !c.dir.is_empty()) {
-            Some(first) => format!("{}/{}", first.dir, self.foreword_file),
+            Some(first) => {
+                let book_dir = first
+                    .dir
+                    .rsplit_once('/')
+                    .map_or(first.dir.as_str(), |(parent, _)| parent);
+                format!("{book_dir}/{}", self.foreword_file)
+            }
             None => self.foreword_file.clone(),
         }
     }
@@ -1193,6 +1206,18 @@ pub fn run(what: &Fb2What, root: &Path) -> Result<Outcome, AppError> {
         }
         Fb2What::Render { registry, check } => {
             let reg_path = resolve(root, registry.as_deref().unwrap_or_else(|| Path::new(REGISTRY_PATH)));
+            // `--check` 且**显式登记未提供**时，登记缺失视为「本项目无俄译对照」→ 跳过而非报错。
+            // 理由：`check all`／`check repo` 要能跑在无俄译的最小夹具与裁剪环境里；
+            // 但如果用户显式给了 `--registry`，缺文件仍是错误（E_INPUT）。
+            if *check && registry.is_none() && !reg_path.exists() {
+                let mut outcome = Outcome::new(json!({
+                    "registry": REGISTRY_PATH,
+                    "skipped": true,
+                    "reason": "未登记俄语译本，跳过 FB2 生成物比对",
+                }));
+                outcome.data["written"] = json!(false);
+                return Ok(outcome);
+            }
             render_cmd(&reg_path, *check, root)
         }
     }
@@ -1201,6 +1226,68 @@ pub fn run(what: &Fb2What, root: &Path) -> Result<Outcome, AppError> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn chapter_spec(chapter: u32, dir: &str, file: &str) -> ChapterSpec {
+        ChapterSpec {
+            chapter,
+            file: file.to_string(),
+            dir: dir.to_string(),
+        }
+    }
+
+    fn book_spec(chapters: Vec<ChapterSpec>) -> BookSpec {
+        BookSpec {
+            book: 1,
+            volume: 1,
+            source: String::new(),
+            sha256: String::new(),
+            bytes: 0,
+            author: String::new(),
+            book_title: String::new(),
+            translator: String::new(),
+            publisher: String::new(),
+            place: String::new(),
+            year: String::new(),
+            isbn: String::new(),
+            foreword_file: "00_Foreword.md".to_string(),
+            foreword_label: String::new(),
+            chapters,
+        }
+    }
+
+    /// 回归（ADR-0168 误删事故）：前言必须落**编目录**，不得落章子目录。
+    /// 原实现返回 `Book_I_The_Roman_Empire/02_Plinys_Natural_History/00_Foreword.md`。
+    #[test]
+    fn foreword_goes_to_book_dir_not_chapter_subdir() {
+        let spec = book_spec(vec![
+            chapter_spec(1, "", "01_Introduction.md"),
+            chapter_spec(
+                2,
+                "Book_I_The_Roman_Empire/02_Plinys_Natural_History",
+                "00_Plinys_Natural_History.md",
+            ),
+            chapter_spec(3, "Book_I_The_Roman_Empire", "03_Seneca.md"),
+        ]);
+        assert_eq!(spec.foreword_path(), "Book_I_The_Roman_Empire/00_Foreword.md");
+    }
+
+    /// 章目录只有一层时，前言落该层。
+    #[test]
+    fn foreword_goes_to_single_level_dir() {
+        let spec = book_spec(vec![chapter_spec(
+            13,
+            "Book_II_Early_Christian_Thought",
+            "13_The_Book_of_Enoch.md",
+        )]);
+        assert_eq!(spec.foreword_path(), "Book_II_Early_Christian_Thought/00_Foreword.md");
+    }
+
+    /// 全部章都在卷根时，前言落卷根（不臆造编目录）。
+    #[test]
+    fn foreword_falls_back_to_volume_root() {
+        let spec = book_spec(vec![chapter_spec(1, "", "01_Introduction.md")]);
+        assert_eq!(spec.foreword_path(), "00_Foreword.md");
+    }
 
     fn sample_fb2() -> String {
         r##"<?xml version="1.0" encoding="UTF-8"?>

@@ -144,6 +144,52 @@
           "type": "string"
         }
       }
+    },
+    "adjudicator": {
+      "type": "string",
+      "enum": [
+        "ai_chain",
+        "user",
+        "legacy"
+      ],
+      "default": "legacy",
+      "description": "裁定主体（ADR-0149 条 3.1）：ai_chain＝三读链终裁；user＝用户对 unresolved 的裁定；legacy＝本 ADR 生效前的历史条目（缺失等同 legacy）"
+    },
+    "second_read": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "二读（盲读子代理）记录（ADR-0149 条 3.2）；adjudicator=ai_chain 时必填",
+      "required": [
+        "agent",
+        "model",
+        "chosen_reading",
+        "agrees"
+      ],
+      "properties": {
+        "agent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chosen_reading": {
+          "type": "string"
+        },
+        "agrees": {
+          "type": "boolean"
+        }
+      }
+    },
+    "escalation": {
+      "type": "string",
+      "enum": [
+        "none",
+        "to_user_pending",
+        "to_user_decided"
+      ],
+      "description": "升级状态（ADR-0149 条 3.3）：disposition=unresolved 时须 to_user_pending；adjudicator=user 时须 to_user_decided；ai_chain 且非 unresolved 为 none"
     }
   },
   "$defs": {
@@ -240,7 +286,9 @@
             "const": false
           },
           "classification": {
+            "description": "record_only 的合法性质：目录排印错误（catalog_error 走 slip_typo，契约 §2 第 23 行）与纯排版、其他三类；其余性质需 direct_correct 或 note。",
             "enum": [
+              "slip_typo",
               "typesetting_only",
               "other"
             ]
@@ -458,6 +506,124 @@
         "required": [
           "errata_page"
         ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "adjudicator": {
+            "const": "ai_chain"
+          }
+        },
+        "required": [
+          "adjudicator"
+        ]
+      },
+      "then": {
+        "required": [
+          "second_read"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "unresolved"
+          }
+        },
+        "required": [
+          "disposition"
+        ]
+      },
+      "then": {
+        "properties": {
+          "escalation": {
+            "const": "to_user_pending"
+          }
+        },
+        "required": [
+          "escalation"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "adjudicator": {
+            "const": "user"
+          }
+        },
+        "required": [
+          "adjudicator"
+        ]
+      },
+      "then": {
+        "properties": {
+          "escalation": {
+            "const": "to_user_decided"
+          }
+        },
+        "required": [
+          "escalation"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "adjudicator": {
+            "const": "ai_chain"
+          },
+          "disposition": {
+            "not": {
+              "const": "unresolved"
+            }
+          }
+        },
+        "required": [
+          "adjudicator",
+          "disposition"
+        ]
+      },
+      "then": {
+        "properties": {
+          "escalation": {
+            "const": "none"
+          }
+        },
+        "required": [
+          "escalation"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "adjudicator": {
+            "const": "ai_chain"
+          }
+        },
+        "required": [
+          "adjudicator"
+        ]
+      },
+      "then": {
+        "properties": {
+          "second_read": {
+            "required": [
+              "agent",
+              "model",
+              "chosen_reading",
+              "agrees"
+            ],
+            "properties": {
+              "agrees": {
+                "const": true
+              }
+            }
+          }
+        }
       }
     }
   ]

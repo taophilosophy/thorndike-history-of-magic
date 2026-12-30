@@ -645,8 +645,15 @@ fn parse_content_record(
     match kind {
         "table" => {
             validate_table_model(id, model, outcome);
-            if obj.get("render_locator").and_then(Value::as_object).is_none() {
-                outcome.err("E_CONTENT_FIELD", format!("表格 {id} 缺少 render_locator"));
+            // `pending` 表格尚未渲染（lane 未开工或留待后续批次），此时不要求 `render_locator`：
+            // 契约要求的是「已渲染表格可回溯到章文件」，尚未渲染时强行要求会迫使造假落点。
+            // `status=ok` 的表格仍必须给出真实存在的章文件与 table_index（见 validate_table）。
+            let status = obj.get("status").and_then(Value::as_str).unwrap_or_default();
+            if obj.get("render_locator").and_then(Value::as_object).is_none() && status != "pending" {
+                outcome.err(
+                    "E_CONTENT_FIELD",
+                    format!("表格 {id} 缺少 render_locator（status={status}；仅 pending 可缺省）"),
+                );
             }
         }
         "figure" | "music" => validate_figure_model(id, model, outcome),
@@ -2341,6 +2348,28 @@ mod tests {
         let outcome = check(&root);
         assert!(has_message(&outcome, "缺少 table_model"));
         assert!(has_message(&outcome, "缺少 render_locator"));
+        let _ = fs::remove_dir_all(&root);
+
+        // `pending` 表格（尚未渲染）允许缺 `render_locator`；`ok` 表格不允许。
+        let (root, _) = fixture("pending-no-locator");
+        rewrite_first(&root.join("baseline/transcription/vol1/content.jsonl"), |value| {
+            value.as_object_mut().unwrap().remove("render_locator");
+            value["status"] = json!("pending");
+        });
+        rewrite_first(&root.join("baseline/transcription/vol1/layout.jsonl"), |value| {
+            if let Some(regions) = value["content_regions"].as_array_mut() {
+                for region in regions {
+                    region["status"] = json!("pending");
+                }
+            }
+            value["content_status"] = json!("pending");
+        });
+        let outcome = check(&root);
+        assert!(
+            !has_message(&outcome, "缺少 render_locator"),
+            "pending 表格不应要求 render_locator：{:?}",
+            outcome.errors
+        );
         let _ = fs::remove_dir_all(&root);
     }
 

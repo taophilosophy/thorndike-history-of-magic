@@ -328,6 +328,22 @@ fn validate_ok_content(blocks: &[Value], text: &str, layout: &Value, relpath: &s
         {
             outcome.err("E_ROUNDS_FNCOL", format!("{relpath}: layout.footnote_columns 应为 0–2"));
         }
+        // ALTO 4.4 的 `Page@WIDTH/HEIGHT` 在 XSD 中为 optional，但 NDNP OCR Profile v1.20
+        // 要求必填。本仓库按配置档从严，但分两级：已登记 `layout.page_size` 而形状非法 → 报错；
+        // 整页未登记 → 报警告（存量记录均未登记，若一律报错会使全部既有轮次无法校验）。
+        let size = layout.get("page_size");
+        let (width, height) = page_size(layout);
+        if size.is_some() && (width.is_none() || height.is_none()) {
+            outcome.err(
+                "E_ROUNDS_PAGE_SIZE",
+                format!("{relpath}: layout.page_size 须为 {{width, height}} 两个正数"),
+            );
+        } else if size.is_none() {
+            outcome.warn(
+                "W_ROUNDS_PAGE_SIZE",
+                format!("{relpath}: 未登记 layout.page_size，导出的 ALTO 将缺 NDNP 配置档要求的 Page@WIDTH/HEIGHT"),
+            );
+        }
     }
     let mut parts: Vec<String> = Vec::new();
     let mut last_order = 0u64;
@@ -528,7 +544,71 @@ fn normalize_compare(text: &str) -> String {
             }
         }
     }
+    fold_space_before_superscript(&fold_apostrophes(&out))
+}
+
+/// 归一单引号／撇号字形（ADR-0169 追加，2026-12-30）。
+///
+/// 印本用直撇（`Ti'i`、`man's`），各轮时而录作弯撇（`Ti’i`、`man’s`）。直／弯属字形
+/// 观测差，不改变词形与检索结果（Unicode 等价折叠即按此处理），故比较层统一折为直撇
+/// U+0027；原始记录仍逐页照录（不改数据）。
+///
+/// **不**折叠成对的中文引号（`“”‘’` 作为引号出现时），只折叠作为撇号出现的 U+2019
+/// ——判定依据：U+2019 前后均为字母或位于字母与字母之间（`Ti’i`／`man’s`／`students’`）。
+fn fold_apostrophes(text: &str) -> String {
+    let chars: Vec<char> = text.chars().collect();
+    let mut out = String::with_capacity(text.len());
+    for (i, &ch) in chars.iter().enumerate() {
+        if ch == '\u{2019}' {
+            let prev_alpha = i > 0 && chars[i - 1].is_alphanumeric();
+            let next_alpha = i + 1 < chars.len() && chars[i + 1].is_alphanumeric();
+            if prev_alpha && next_alpha {
+                out.push('\'');
+                continue;
+            }
+        }
+        out.push(ch);
+    }
     out
+}
+
+/// 去掉**上标数字前**的空白（ADR-0169 追加，2026-12-30）。
+///
+/// 印本自身形态不一致：p.14 正文作 `magic.¹`（紧接），p.15 正文作 `zation ¹`（一空格），
+/// 脚注区印本作 `¹Budge`／`²Lippmann`（紧接）。三者差别只在**上标与其宿主词之间**，
+/// 属排版观测差而非文字异读。故比较层只折叠「宿主 + 空格 + 上标」这一处，
+/// **不动上标之后的空白**（`¹ Budge` 里 `Budge` 是新词，空格须保留）。
+/// 原始记录仍逐页照录，不改数据。
+fn fold_space_before_superscript(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut pending_space = false;
+    for ch in text.chars() {
+        if ch == ' ' {
+            pending_space = true;
+            continue;
+        }
+        if is_superscript_digit(ch) {
+            pending_space = false; // 上标前的空白丢弃
+        } else {
+            if pending_space {
+                out.push(' ');
+            }
+            pending_space = false;
+        }
+        out.push(ch);
+    }
+    if pending_space {
+        out.push(' ');
+    }
+    out
+}
+
+/// Unicode 上标数字：U+2070–U+2079，另加 Latin-1 的 `²`(U+00B2)、`³`(U+00B3)、`¹`(U+00B9)。
+///
+/// 印本与各轮实际混用两套码位：`¹²³` 常作 U+00B9／00B2／00B3，其后缀 `⁴…⁹` 作 U+2074…；
+/// 判上标只按字形，不按码位分区。
+fn is_superscript_digit(ch: char) -> bool {
+    ('\u{2070}'..='\u{2079}').contains(&ch) || matches!(ch, '\u{00B9}' | '\u{00B2}' | '\u{00B3}')
 }
 
 fn is_punct(c: char) -> bool {
@@ -661,31 +741,64 @@ fn punct_only_change(a: &[char], b: &[char]) -> bool {
 struct Buckets {
     /// 正文／标题／引文／等按出现顺序拼接的流（块序有意义）。
     flow: String,
-    /// 页边小标题（无序集合）。
-    margins: BTreeSet<String>,
-    /// 脚注（无序集合）。
-    footnotes: BTreeSet<String>,
+    /// 页边小标题（无序**多重集**，保留重复条数）。
+    margins: BTreeMap<String, usize>,
+    /// 脚注（无序**多重集**，保留重复条数）。
+    footnotes: BTreeMap<String, usize>,
+}
+
+/// 多重集增删：零计数即移除，避免留下 `count: 0` 的空条目。
+fn bump(map: &mut BTreeMap<String, usize>, key: &str, delta: isize) {
+    let next = map.get(key).copied().unwrap_or(0).saturating_add_signed(delta);
+    if next == 0 {
+        map.remove(key);
+    } else {
+        map.insert(key.to_string(), next);
+    }
+}
+
+/// 多重集**双向**差：返回（只在前者出现的内容及条数，只在后者出现的内容及条数）。
+///
+/// ADR-0169 事故根因即此处：原实现只做 `other.difference(&base)` **单向**差集，
+/// 并把 `BTreeSet` 当集合用（同类块重复条数被去重吞掉），于是「基准轮有、其余轮都漏掉」
+/// 的页边提要／脚注／重复脚注三条路径全部漏报，`consensus` 判真。
+/// 现改为按条计数的对称差：两侧各自缺失都必须报出，重复条数不等也必须报出。
+fn multiset_sym_diff(a: &BTreeMap<String, usize>, b: &BTreeMap<String, usize>) -> (usize, usize) {
+    let mut only_a = 0usize;
+    let mut only_b = 0usize;
+    for (key, count_a) in a {
+        let count_b = b.get(key).copied().unwrap_or(0);
+        if count_a > &count_b {
+            only_a += count_a - count_b;
+        }
+    }
+    for (key, count_b) in b {
+        let count_a = a.get(key).copied().unwrap_or(0);
+        if count_b > &count_a {
+            only_b += count_b - count_a;
+        }
+    }
+    (only_a, only_b)
 }
 
 /// 把一轮记录分桶，供 `compare_page` 分别比较。
 ///
 /// 页边小标题与脚注在页内的**位置**属版式观测差（各轮常放在段前／段后不同处），
-/// 故按集合比较；正文类按顺序比较。入桶前统一过 [`normalize_compare`]（NFC＋断词归并），
-/// 否则 `Baby-lon` 与 `Baby-\nlon` 会被当成两个不同条目（实测旧实现即如此误报）。
+/// 故按集合比较；正文类按顺序比较。入桶前统一过 [`normalize_compare`]（NFC＋跨行断词归并），
+/// 并对**页边／脚注**额外折叠内部空白（ADR-0169 追加）：
+/// 这两类块在页内的折行位置同样是观测差（实测 scan 63 脚注 ³ 在不同轮次分别写作
+/// `pp. 301-2.  On liver…`（单行双空格）与 `pp. 301-2. On liver…`（换行）），
+/// 若只归一断词而留换行，集合比较仍判不等。正文流保留换行（供分词，不影响词级比较）。
 fn bucket_text(round: &Round) -> Buckets {
     let mut flow = String::new();
-    let mut margins = BTreeSet::new();
-    let mut footnotes = BTreeSet::new();
+    let mut margins = BTreeMap::new();
+    let mut footnotes = BTreeMap::new();
     for block in &round.blocks {
         let text = block.get("text").and_then(Value::as_str).unwrap_or("");
-        let norm = normalize_compare(text);
+        let norm = collapse_ws(&normalize_compare(text));
         match block.get("kind").and_then(Value::as_str).unwrap_or("body") {
-            "margin" => {
-                margins.insert(norm);
-            }
-            "footnote" => {
-                footnotes.insert(norm);
-            }
+            "margin" => bump(&mut margins, &norm, 1),
+            "footnote" => bump(&mut footnotes, &norm, 1),
             _ => {
                 if !flow.is_empty() {
                     flow.push('\n');
@@ -699,6 +812,11 @@ fn bucket_text(round: &Round) -> Buckets {
         margins,
         footnotes,
     }
+}
+
+/// 把连续空白（含换行）折叠为单个空格，并去掉首尾空白。
+fn collapse_ws(text: &str) -> String {
+    text.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
 /// 版式签名（ADR-0169 修订）：只取**必然应有共识**的三个结构量。
@@ -767,23 +885,18 @@ fn compare_page(rounds: &[Round]) -> Value {
                 has_language_diff = true;
                 diff_counts.insert("language", diff_counts.get("language").copied().unwrap_or(0) + 1);
             }
-            // 正文按流水比较；页边小标题与脚注按**集合**比较（ADR-0169）：
+            // 正文按流水比较；页边小标题与脚注按**多重集**比较（ADR-0169）：
             // 各轮对这些块在页内的先后位置本无共识（`margin` 常被放到段前／段后），
-            // 位置差属版式观测差，不是文字异读；其文字有无缺失仍必须被抓到。
+            // 位置差属版式观测差，不是文字异读；其文字有无缺失或重复条数不等必须被抓到。
             let base_b = bucket_text(base);
             let other_b = bucket_text(other);
             let td = text_diff(&base_b.flow, &other_b.flow);
-            // 页边与脚注：多出的条目按条计为 wording（缺失文字必须报出）
-            let mut bucket_missing = TextDiff::default();
-            for extra in other_b.margins.difference(&base_b.margins) {
-                let _ = text_diff(extra, "");
-                bucket_missing.wording += 1;
-            }
-            for extra in other_b.footnotes.difference(&base_b.footnotes) {
-                let _ = text_diff(extra, "");
-                bucket_missing.wording += 1;
-            }
-            let total_wording = td.wording + bucket_missing.wording;
+            // 页边与脚注：**双向**对称差，两侧各自缺失的条目都按条计（ADR-0169 事故修复）。
+            let (margin_only_base, margin_only_other) = multiset_sym_diff(&base_b.margins, &other_b.margins);
+            let (footnote_only_base, footnote_only_other) = multiset_sym_diff(&base_b.footnotes, &other_b.footnotes);
+            let margin_missing = margin_only_base + margin_only_other;
+            let footnote_missing = footnote_only_base + footnote_only_other;
+            let total_wording = td.wording + margin_missing + footnote_missing;
             // ADR-0169 决策 4：`whitespace`（含断词归并后仍存的空白差）不计为实质差异，
             // 只统计进 `diff_counts` 供人工查看，不产生 `differences`、不阻断共识。
             let substantive = total_wording + td.punctuation;
@@ -793,19 +906,18 @@ fn compare_page(rounds: &[Round]) -> Value {
                     diff_counts.get("layout").copied().unwrap_or(0) + td.whitespace,
                 );
             }
+            // 原始层计数：不论是否进入 `differences`，各类按条数累加，供人工与审计复算。
+            for (key, value) in [
+                ("wording", td.wording),
+                ("punctuation", td.punctuation),
+                ("margin", margin_missing),
+                ("footnote", footnote_missing),
+            ] {
+                if value > 0 {
+                    diff_counts.insert(key, diff_counts.get(key).copied().unwrap_or(0) + value);
+                }
+            }
             if substantive > 0 {
-                if total_wording > 0 {
-                    diff_counts.insert(
-                        "wording",
-                        diff_counts.get("wording").copied().unwrap_or(0) + total_wording,
-                    );
-                }
-                if td.punctuation > 0 {
-                    diff_counts.insert(
-                        "punctuation",
-                        diff_counts.get("punctuation").copied().unwrap_or(0) + td.punctuation,
-                    );
-                }
                 differences.push(json!({
                     "a": base.round,
                     "b": other.round,
@@ -814,6 +926,8 @@ fn compare_page(rounds: &[Round]) -> Value {
                     "whitespace": td.whitespace,
                     "layout": layout_diff,
                     "languages": langs != base_langs || scripts != base_scripts,
+                    "margin": margin_missing,
+                    "footnote": footnote_missing,
                 }));
             } else if layout_diff || langs != base_langs || scripts != base_scripts {
                 differences.push(json!({
@@ -824,6 +938,8 @@ fn compare_page(rounds: &[Round]) -> Value {
                     "whitespace": td.whitespace,
                     "layout": layout_diff,
                     "languages": langs != base_langs || scripts != base_scripts,
+                    "margin": 0,
+                    "footnote": 0,
                 }));
             }
         }
@@ -994,6 +1110,10 @@ fn alto_xml(round: &Round) -> String {
             kinds_used.insert(kind.to_string());
         }
     }
+    // NDNP OCR Profile v1.20 要求 `Page` 必带 `HEIGHT`／`WIDTH`（读取 `layout.page_size`，
+    // `{width, height}`，单位为 `MeasurementUnit` 所述像素）；缺此可选字段时不臆造尺寸，
+    // 由 `rounds check` 的 `E_ROUNDS_PAGE_SIZE` 报缺，导出只输出已确知的值。
+    let (page_width, page_height) = page_size(&round.layout);
     let mut full = String::new();
     full.push_str("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
     full.push_str("<alto xmlns=\"http://www.loc.gov/standards/alto/ns-v4#\" SCHEMAVERSION=\"4.4\">\n");
@@ -1020,6 +1140,12 @@ fn alto_xml(round: &Round) -> String {
         xml_escape(&round.printed_page),
         xml_escape(&first_lang)
     ));
+    if let Some(width) = page_width {
+        full.push_str(&format!(" WIDTH=\"{width}\""));
+    }
+    if let Some(height) = page_height {
+        full.push_str(&format!(" HEIGHT=\"{height}\""));
+    }
     if !other.is_empty() {
         full.push_str(&format!(" OTHERLANGS=\"{}\"", xml_escape(&other.join(" "))));
     }
@@ -1033,20 +1159,36 @@ fn alto_xml(round: &Round) -> String {
             .and_then(Value::as_array)
             .cloned()
             .unwrap_or_default();
+        // 块与行的几何属性（HPOS／VPOS／WIDTH／HEIGHT）在 ALTO 4.4 均为 optional；
+        // 记录里带 `bbox: [x, y, w, h]` 时按 HPOS/VPOS/WIDTH/HEIGHT 输出，无则省略不臆造。
+        let block_bbox = block
+            .get("bbox")
+            .and_then(Value::as_array)
+            .and_then(|values| bbox_of(values));
         full.push_str(&format!(
-            "        <TextBlock ID=\"block_{order}\" LANG=\"{}\" BASEDIRECTION=\"{}\" TAGREFS=\"kind_{}\">\n",
+            "        <TextBlock ID=\"block_{order}\" LANG=\"{}\" BASEDIRECTION=\"{}\" TAGREFS=\"kind_{}\"",
             xml_escape(lang),
             base_direction(lang),
             xml_escape(kind)
         ));
+        push_bbox(&mut full, block_bbox);
+        full.push_str(">\n");
         for (line_idx, line) in lines.iter().enumerate() {
             let content = line.as_str().unwrap_or("");
+            let line_bbox = block
+                .get("line_bbox")
+                .and_then(Value::as_array)
+                .and_then(|arr| arr.get(line_idx))
+                .and_then(Value::as_array)
+                .and_then(|values| bbox_of(values));
             full.push_str(&format!(
-                "          <TextLine ID=\"block_{order}_line_{}\" LANG=\"{}\" BASEDIRECTION=\"{}\">\n",
+                "          <TextLine ID=\"block_{order}_line_{}\" LANG=\"{}\" BASEDIRECTION=\"{}\"",
                 line_idx + 1,
                 xml_escape(lang),
                 base_direction(lang)
             ));
+            push_bbox(&mut full, line_bbox);
+            full.push_str(">\n");
             full.push_str(&format!(
                 "            <String ID=\"block_{order}_line_{}_str_1\" CONTENT=\"{}\" LANG=\"{}\"/>\n",
                 line_idx + 1,
@@ -1059,6 +1201,44 @@ fn alto_xml(round: &Round) -> String {
     }
     full.push_str("      </PrintSpace>\n    </Page>\n  </Layout>\n</alto>\n");
     full
+}
+
+/// 从 `layout.page_size` 取 `(width, height)`；非正数或缺字段视作未登记。
+fn page_size(layout: &Value) -> (Option<f64>, Option<f64>) {
+    let Some(size) = layout.get("page_size").and_then(Value::as_object) else {
+        return (None, None);
+    };
+    let pick = |key: &str| {
+        size.get(key)
+            .and_then(Value::as_f64)
+            .filter(|value| value.is_finite() && *value > 0.0)
+    };
+    (pick("width"), pick("height"))
+}
+
+/// `[x, y, w, h]` → `(hpos, vpos, width, height)`；长度或数值非法则视为未登记。
+fn bbox_of(values: &[Value]) -> Option<(f64, f64, f64, f64)> {
+    if values.len() != 4 {
+        return None;
+    }
+    let parsed: Vec<f64> = values.iter().filter_map(Value::as_f64).collect();
+    if parsed.len() != 4 || parsed.iter().any(|value| !value.is_finite() || *value < 0.0) {
+        return None;
+    }
+    let (width, height) = (parsed[2], parsed[3]);
+    if width <= 0.0 || height <= 0.0 {
+        return None;
+    }
+    Some((parsed[0], parsed[1], width, height))
+}
+
+/// 把 `(hpos, vpos, width, height)` 写成 ALTO 几何属性片段（含前导空格）。
+fn push_bbox(out: &mut String, bbox: Option<(f64, f64, f64, f64)>) {
+    if let Some((hpos, vpos, width, height)) = bbox {
+        out.push_str(&format!(
+            " HPOS=\"{hpos}\" VPOS=\"{vpos}\" WIDTH=\"{width}\" HEIGHT=\"{height}\""
+        ));
+    }
 }
 
 fn alto_cmd(file: &Path, out: &Path, root: &Path) -> Result<Outcome, AppError> {
@@ -1154,6 +1334,39 @@ mod tests {
         assert_eq!(td.whitespace, 1);
     }
 
+    /// ADR-0169 追加：撇号直／弯属字形观测差，比较层归一（不改原始记录）。
+    #[test]
+    fn normalize_compare_folds_apostrophes() {
+        assert_eq!(
+            normalize_compare("Ti’i or headaches"),
+            normalize_compare("Ti'i or headaches")
+        );
+        assert_eq!(normalize_compare("a man’s fate"), normalize_compare("a man's fate"));
+        assert_eq!(normalize_compare("Ti’i"), "Ti'i");
+        // 成对引号中的右单引号前不是字母（作为收引号）时不折叠。
+        assert_eq!(normalize_compare("he said ‘quoted’ text"), "he said ‘quoted’ text");
+        // 中文右双引号不在折叠范围。
+        assert_eq!(normalize_compare("称“魔法”"), "称“魔法”");
+    }
+
+    /// ADR-0169 追加：上标前的空白属排版观测差，比较层归一（不改原始记录）。
+    #[test]
+    fn normalize_compare_folds_space_before_superscript() {
+        // 宿主词与上标之间的空白折叠：`magic. ¹` 与 `magic.¹` 等价。
+        assert_eq!(
+            normalize_compare("magic.¹ Belief"),
+            normalize_compare("magic. ¹ Belief")
+        );
+        assert_eq!(normalize_compare("zation ¹ the"), normalize_compare("zation¹ the"));
+        assert_eq!(normalize_compare("magic.¹ Belief"), "magic.¹ Belief");
+        // 上标在行首时其后接的是新词，空格必须保留（`¹ Budge` ≠ `¹Budge`）。
+        assert_eq!(normalize_compare("¹ Budge, pp. 214-5."), "¹ Budge, pp. 214-5.");
+        assert_ne!(normalize_compare("¹ Budge"), normalize_compare("¹Budge"));
+        // 非上标处的空格必须保留（否则会把两个词粘成一个）。
+        assert_eq!(normalize_compare("magic and"), "magic and");
+        assert_ne!(normalize_compare("magic and"), normalize_compare("magicand"));
+    }
+
     #[test]
     fn normalize_compare_merges_hyphenated_line_breaks() {
         // ADR-0169：行末断词只吃空白、保留连字符，跨行与同行两种形态归一。
@@ -1184,6 +1397,109 @@ mod tests {
         assert_eq!(td.wording, 1, "变音符差异属真实异读，须计入 wording");
         let td = text_diff("sumably", "surnably");
         assert_eq!(td.wording, 1);
+    }
+
+    #[test]
+    fn collapse_ws_folds_inner_whitespace() {
+        // ADR-0169 追加：页边／脚注块在页内的折行位置属观测差，集合比较前折叠空白。
+        assert_eq!(collapse_ws("pp. 301-2.  On liver"), "pp. 301-2. On liver");
+        assert_eq!(collapse_ws("pp. 301-2.\nOn liver"), "pp. 301-2. On liver");
+        assert_eq!(collapse_ws("  a \n\t b  "), "a b");
+    }
+
+    /// 造一个「正文 magic + 指定页边／脚注块」的轮次，供假共识回归测试。
+    fn round_with_buckets(round: u64, margins: &[&str], footnotes: &[&str]) -> Round {
+        let mut base = sample_round();
+        base.round = round;
+        let mut blocks = vec![
+            json!({"order": 1, "kind": "heading", "lang": "en", "lines": ["CHAPTER XXXI"], "text": "CHAPTER XXXI"}),
+            json!({"order": 2, "kind": "body", "lang": "en", "lines": ["magic"], "text": "magic"}),
+        ];
+        let mut text = String::from("CHAPTER XXXI\n\nmagic");
+        for (i, m) in margins.iter().enumerate() {
+            blocks.push(json!({"order": 3 + i, "kind": "margin", "lang": "en", "lines": [m], "text": m}));
+            text.push_str("\n\n");
+            text.push_str(m);
+        }
+        for (i, f) in footnotes.iter().enumerate() {
+            blocks.push(json!({
+                "order": 3 + margins.len() + i, "kind": "footnote", "lang": "en", "lines": [f], "text": f
+            }));
+            text.push_str("\n\n");
+            text.push_str(f);
+        }
+        base.blocks = blocks;
+        base.text = text;
+        base
+    }
+
+    /// ADR-0169 事故回归 1：基准轮独有脚注、其余轮省略时，**不得**判共识。
+    ///
+    /// 原实现用 `other.difference(&base)` 单向差集，基准轮多出的条目永不报出，
+    /// 三份最小夹具全部返回 `consensus: true`、`differences: []`。
+    #[test]
+    fn compare_page_detects_footnote_only_in_base_round() {
+        let r1 = round_with_buckets(1, &[], &["1 Ibid."]);
+        let r2 = round_with_buckets(2, &[], &[]);
+        let r3 = round_with_buckets(3, &[], &[]);
+        let value = compare_page(&[r1, r2, r3]);
+        assert_eq!(value["consensus"], false, "基准轮独有脚注必须判非共识：{value}");
+        assert_eq!(value["status"], "needs_extra_round");
+        assert!(value["diff_counts"]["footnote"].as_u64().unwrap_or(0) >= 1);
+    }
+
+    /// ADR-0169 事故回归 2：基准轮独有页边小标题时，**不得**判共识。
+    #[test]
+    fn compare_page_detects_margin_only_in_base_round() {
+        let r1 = round_with_buckets(1, &["MARGINAL NOTE"], &[]);
+        let r2 = round_with_buckets(2, &[], &[]);
+        let r3 = round_with_buckets(3, &[], &[]);
+        let value = compare_page(&[r1, r2, r3]);
+        assert_eq!(value["consensus"], false, "基准轮独有页边提要必须判非共识：{value}");
+        assert!(value["diff_counts"]["margin"].as_u64().unwrap_or(0) >= 1);
+    }
+
+    /// ADR-0169 事故回归 3：同为重复脚注，条数不等（两条 vs 一条）时，**不得**判共识。
+    ///
+    /// 原实现把 `BTreeSet` 当集合用，`2 Idem.` 被去重吞掉，重复条数差漏报。
+    #[test]
+    fn compare_page_detects_duplicate_footnote_count_mismatch() {
+        let r1 = round_with_buckets(1, &[], &["1 Ibid.", "2 Idem."]);
+        let r2 = round_with_buckets(2, &[], &["1 Ibid."]);
+        let r3 = round_with_buckets(3, &[], &["1 Ibid."]);
+        let value = compare_page(&[r1, r2, r3]);
+        assert_eq!(value["consensus"], false, "重复脚注条数不等必须判非共识：{value}");
+        assert!(value["diff_counts"]["footnote"].as_u64().unwrap_or(0) >= 1);
+    }
+
+    /// 多重集对称差：两侧各自缺失都要计数，且按条数而非去重后条目数。
+    #[test]
+    fn multiset_sym_diff_counts_both_directions_and_duplicates() {
+        let mut a = BTreeMap::new();
+        bump(&mut a, "x", 2);
+        bump(&mut a, "y", 1);
+        let mut b = BTreeMap::new();
+        bump(&mut b, "x", 1);
+        bump(&mut b, "z", 3);
+        let (only_a, only_b) = multiset_sym_diff(&a, &b);
+        assert_eq!(only_a, 2, "y 一条 + x 多出的一条");
+        assert_eq!(only_b, 3, "z 三条");
+        // 增删至零即移除，不留 count:0 条目
+        bump(&mut a, "y", -1);
+        assert!(!a.contains_key("y"));
+        assert_eq!(a.len(), 1);
+    }
+
+    /// 原始层计数必须保留：`wording` 之外的 `margin`／`footnote` 单独成键。
+    #[test]
+    fn diff_counts_keep_original_layer_counts() {
+        let r1 = round_with_buckets(1, &["Note A"], &["1 Ibid."]);
+        let r2 = round_with_buckets(2, &[], &[]);
+        let r3 = round_with_buckets(3, &[], &[]);
+        let value = compare_page(&[r1, r2, r3]);
+        let counts = &value["diff_counts"];
+        assert_eq!(counts["margin"], 2, "两条其它轮均缺页边提要（各配一轮）：{counts}");
+        assert_eq!(counts["footnote"], 2, "两条其它轮均缺脚注：{counts}");
     }
 
     #[test]
@@ -1219,6 +1535,71 @@ mod tests {
         assert!(xml.contains("<TextLine ID=\"block_1_line_1\""));
         assert!(xml.contains("<String ID=\"block_1_line_1_str_1\" CONTENT=\"CHAPTER XXXI\""));
         assert!(xml.contains("OTHERLANGS=\"la\""));
+    }
+
+    /// NDNP 配置档要求 `Page@WIDTH/HEIGHT`：登记了 `layout.page_size` 时必须输出。
+    #[test]
+    fn alto_emits_page_size_and_block_geometry_when_registered() {
+        let mut round = sample_round();
+        round.layout["page_size"] = json!({"width": 1700.0, "height": 2500.0});
+        round.blocks[1]["bbox"] = json!([100.0, 200.0, 800.0, 400.0]);
+        round.blocks[1]["line_bbox"] = json!([[110.0, 210.0, 300.0, 40.0]]);
+        let xml = alto_xml(&round);
+        assert!(xml.contains(" WIDTH=\"1700\""), "缺 Page@WIDTH：{xml}");
+        assert!(xml.contains(" HEIGHT=\"2500\""), "缺 Page@HEIGHT：{xml}");
+        assert!(
+            xml.contains("HPOS=\"100\" VPOS=\"200\" WIDTH=\"800\" HEIGHT=\"400\""),
+            "缺 TextBlock 几何：{xml}"
+        );
+        assert!(
+            xml.contains("HPOS=\"110\" VPOS=\"210\" WIDTH=\"300\" HEIGHT=\"40\""),
+            "缺 TextLine 几何：{xml}"
+        );
+    }
+
+    /// 未登记尺寸时**不得臆造**（省略属性），避免导出伪几何。
+    #[test]
+    fn alto_omits_geometry_when_not_registered() {
+        let xml = alto_xml(&sample_round());
+        assert!(!xml.contains(" WIDTH=\""), "未登记尺寸却输出了宽度：{xml}");
+        assert!(!xml.contains(" HEIGHT=\""), "未登记尺寸却输出了高度：{xml}");
+        assert!(!xml.contains("HPOS="), "未登记 bbox 却输出了 HPOS：{xml}");
+    }
+
+    /// 几何字段形状非法时视为未登记，不产出半截属性。
+    #[test]
+    fn bbox_of_rejects_malformed_values() {
+        assert_eq!(
+            bbox_of(&[json!(1.0), json!(2.0), json!(3.0), json!(4.0)]),
+            Some((1.0, 2.0, 3.0, 4.0))
+        );
+        assert_eq!(bbox_of(&[json!(1.0), json!(2.0), json!(3.0)]), None, "长度不足");
+        assert_eq!(
+            bbox_of(&[json!(1.0), json!(2.0), json!(0.0), json!(4.0)]),
+            None,
+            "宽度非正"
+        );
+        assert_eq!(
+            bbox_of(&[json!(-1.0), json!(2.0), json!(3.0), json!(4.0)]),
+            None,
+            "负坐标"
+        );
+        assert_eq!(
+            bbox_of(&[json!("a"), json!(2.0), json!(3.0), json!(4.0)]),
+            None,
+            "非数值"
+        );
+    }
+
+    #[test]
+    fn page_size_requires_positive_finite_numbers() {
+        let layout = json!({"page_size": {"width": 1700.0, "height": 2500.0}});
+        assert_eq!(page_size(&layout), (Some(1700.0), Some(2500.0)));
+        let layout = json!({"page_size": {"width": 0.0, "height": 2500.0}});
+        assert_eq!(page_size(&layout), (None, Some(2500.0)));
+        let layout = json!({"page_size": {"height": 2500.0}});
+        assert_eq!(page_size(&layout), (None, Some(2500.0)));
+        assert_eq!(page_size(&json!({})), (None, None));
     }
 
     #[test]

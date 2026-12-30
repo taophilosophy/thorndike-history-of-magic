@@ -41,14 +41,20 @@
 
 * 分组键：`(copy_id, scan_page)`；同一组内 `round` 重复即 `E_ROUNDS_DUP`，重复项不参与共识。
 * 共识：**至少 3 个不同轮号**的 `ok` 记录，正文、标点、结构（`layout_signature`）、语言／文字集合全部一致，且无 `[unclear]`／`[?]` 标记；否则 `needs_extra_round`。
+* **页边与脚注按多重集双向对称差比较**（ADR-0169 事故修复，2026-12-30）：两类块在页内位置属版式观测差，故不按流比；但**两侧各自缺失的条目与重复条数不等都必须报出**。原实现只做 `other.difference(&base)` 单向差集并用 `BTreeSet` 去重，导致「基准轮独有脚注／独有页边提要／重复脚注条数不等」三条路径全部误判共识（最小夹具三例均已作为回归单测固化）。
+* `diff_counts` 保留**原始层计数**：`wording`（正文流）、`punctuation`、`margin`、`footnote` 四键各自累加原始条数，不因是否进入 `differences` 而省略；`layout` 仍含 `layout_signature` 差与 `whitespace` 计数。
+* `differences` 每条含 `margin`／`footnote` 分项条数，供逐条裁定定位。
 * 输出 `rounds-compare.jsonl` 按分组确定性排序；同一输入两次运行字节一致。
 
 ## 5 ALTO 4.4 导出（`rounds alto`）
 
-* 根 `alto`（`ns-v4`，`SCHEMAVERSION=4.4`）；`Page` 含 `PHYSICAL_IMG_NR`／`PRINTED_IMG_NR`／`LANG`／`OTHERLANGS`／`BASEDIRECTION`。
+* 根 `alto`（`ns-v4`，`SCHEMAVERSION=4.4`）；`Page` 必带 `ID`（`page_1`）与 `PHYSICAL_IMG_NR`（ALTO 4.4 XSD 中唯一两个 `use="required"` 的属性），并输出 `PRINTED_IMG_NR`／`LANG`／`OTHERLANGS`／`BASEDIRECTION`。
+* **`Page@WIDTH/HEIGHT`**：ALTO 4.4 XSD 为 `use="optional"`，但 NDNP OCR Profile v1.20 要求必填。取严执行：记录登记 `layout.page_size`（`{width, height}` 正数）时按 `MeasurementUnit`（像素）输出；未登记时省略且不臆造，由 `rounds check` 报 `W_ROUNDS_PAGE_SIZE`。
+* **几何属性**：块的 `bbox`（`[x, y, w, h]`）与行的 `line_bbox`（`[[x, y, w, h], …]`，按行下标）存在且形状合法时，输出 `HPOS`／`VPOS`／`WIDTH`／`HEIGHT`；缺失或非法（长度不为 4、非数值、负坐标、宽高非正）一律视为未登记并整体省略，不产出半截属性。ALTO 4.4 中这些属性均为 `use="optional"`，故省略仍 schema-valid。
 * `TextBlock` 的 `TAGREFS` 与 `Tags/OtherTag@ID` 使用 `kind_<kind>`；`OtherTag@ID` 与 `LABEL` 均做 XML 转义。
 * 文本中的 `&`、`<`、`>`、`"`、`'` 转义；XML 1.0 不允许的控制字符（除 Tab／LF／CR 外 < 0x20）在导出前剔除，保证输出可解析。
 * 导出只读输入，`--out` 原子写。
+* **验证证据**：导出件已用官方 `alto-4-4.xsd`（`altoxml/schema` v4）做真实 XSD 校验，`VALID`（2026-12-30）。该 XSD `import` 的 xlink schema 取自 `https://www.w3.org/1999/xlink.xsd` 并为 `xlink:simpleLink` 补语义等价别名（该 2008 版将简单链接属性组名为 `simpleAttrs`；loc.gov 的 2003 版不可达）。
 
 ## 6 退出码
 

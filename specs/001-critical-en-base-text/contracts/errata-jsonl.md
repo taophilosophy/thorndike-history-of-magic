@@ -49,7 +49,6 @@
 * `E-9001`–`E-9999` 不分配（未来批次或全局条目留用）；新号落在卷号区间外即 `E_ERRATA_ID_RANGE`。
 * `id` 在全库（跨八分片、含装配产物）唯一；同一卷内按追加顺序递增，不要求数值连续。`E-0000` 等零号非法。
 
-
 ## 3 记录字段
 
 | 字段 | 类型 | 必填 | 说明 |
@@ -72,6 +71,9 @@
 | `evidence` | array | 是 | 至少 1 条非空字符串；页图、转写台账、比对记录或报告路径 |
 | `recorded_at` | string | 是 | 登记日期 `YYYY-MM-DD` |
 | `notes` | string | 否 | 备注；`classification=other` 时必填 |
+| `adjudicator` | string | 否 | 裁定主体（ADR-0149 条 3.1）：`ai_chain`（三读链终裁）／`user`（用户对 `unresolved` 的裁定）／`legacy`（本 ADR 生效前的历史条目；缺失等同 `legacy`） |
+| `second_read` | object | 条件 | 二读（盲读子代理）记录（ADR-0149 条 3.2）：`agent`、`model`、`chosen_reading`、`agrees`；`adjudicator=ai_chain` 时必填，且 `disposition≠unresolved` 时须 `agrees=true`；`disposition=unresolved` 允许 `agrees=false` |
+| `escalation` | string | 条件 | 升级状态（ADR-0149 条 3.3）：`none`／`to_user_pending`／`to_user_decided`；`disposition=unresolved` 时须 `to_user_pending`；`adjudicator=user` 时须 `to_user_decided`；`adjudicator=ai_chain` 且非 `unresolved` 时为 `none` |
 
 `first_printing`／`reprint` 对象字段：`edition`（印次全称）、`witness`（扫描本 `copy_id` 或底本标识）、`text`（该印次读法，允许为空串表示无字）。
 

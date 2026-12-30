@@ -1,7 +1,7 @@
 # 001 — 多版本直读转写、逐段校勘与 `en/` 学术底本建立
 
 * 编号：`specs/001-critical-en-base-text`；立项日期：2026-12-16；**rev 2 重写：2026-12-18**；2026-12-19 文本同步（ADR-0131／0132）；**rev 3 全量复核补遗修订：2026-12-20（不执行任务）**；**rev 4 底本升级：2026-12-21（D-13）**；**rev 5 多轮独立直读与多语种结构存储修订：2026-12-21（D-14／ADR-0143）**；**rev 6 审计整改剩余任务编入：2026-12-21（D-15；新增 H 组 H1–H6，不执行新任务）**；**rev 7 全局勘误表、默认正确文本原则与俄语译本对照：2026-12-22（D-16／D-17／D-18；新增 I、J 组；D-06 文字基准部分由 D-16 修订）**；**rev 8 八路并行与文本层见证：2026-12-23（ADR-0147～0150；平衡八路 lane；新增 K 组 K1–K3；节点 65→68；卷 IV 改印页当量）**；**rev 9 内容形态适配：2026-12-23（D-19；新增 L 组 L1–L4、R-20–R-26 与 §2.3 第 8–14 条；节点 68→72；不执行任务）**；**rev 10 L1 收口：2026-12-24（D-20；八卷普查未发现六类内容形态，逐卷记 `not_applicable`；节点 72、已完成 21；不执行新任务）**；**rev 11 页边段落小标题重分类与字段迁移：2026-12-26（D-22；页边短文字不是注释；`layout.jsonl` `margin_notes`→`margin_headings`，`en/` 保持段首加粗 run-in；不执行新任务）**
-* **状态**：rev 8（2026-12-23：落实八路并行执行覆盖层、新增 K 组 K1–K3（PDF 文本层剥离与见证本）、统一节点计数口径、卷 IV 改按印页当量计价）；**rev 9（2026-12-23：内容形态适配——表格、图像与其他媒体、数学公式与化学式、特殊字符及其他特别内容；新增 L 组 L1–L4；本修订只改规则与任务，不执行）**；执行进度：已完成 A1–A6、C0、B0、H1–H6、I1、J1–J3、G1、G3、L1、K1、K2、K3；节点 **72**、已完成 **24**（历史 15／17／18／19 为中间口径，以本条为准；A5 三页试金石计入 A5，B6 首批 12 页为旧单轮流程、不合 rev 5，不计节点完成，待重做）；B1–B8 为平衡八路 lane 主战场，rev 5 合规进度为零；A7 不挡卷 III／VII／VIII；C1–C8、D1–D10、E0／E1–E9、F1–F5 已批准待执行；I2、J4 待执行；L1 已完成（D-20：契约／Schema／工具／夹具＋八卷 6,271 页普查，六类逐卷记 `not_applicable`）；L2–L4 无对象，保留为保险；G2 部分完成
+* **状态**：**rev 12（2026-12-30）**：D-20 撤销（D-24）致 L1 重开、L2–L4 恢复；V1.2 批 A 按 §7-4 作废重做并达 7/7 共识；ADR-0149 三字段落地；节点 72、已完成 **20**。rev 8（2026-12-23：落实八路并行执行覆盖层、新增 K 组 K1–K3（PDF 文本层剥离与见证本）、统一节点计数口径、卷 IV 改按印页当量计价）；**rev 9（2026-12-23：内容形态适配——表格、图像与其他媒体、数学公式与化学式、特殊字符及其他特别内容；新增 L 组 L1–L4；本修订只改规则与任务，不执行）**；执行进度：已完成 A1–A6、C0、B0、H1–H6、I1、J1–J3、G1、G3、L1、K1、K2、K3；节点 **72**、已完成 **20**（历史 15／17／18／19／24 为中间口径，以本条为准；A5 三页试金石计入 A5，B6 首批 12 页为旧单轮流程、不合 rev 5，不计节点完成，待重做）；B1–B8 为平衡八路 lane 主战场，rev 5 合规进度为零；A7 不挡卷 III／VII／VIII；C1–C8、D1–D10、E0／E1–E9、F1–F5 已批准待执行；I2、J4 待执行；L1 由 D-24 **重开**（D-20 撤销）；L2–L4 恢复随 B／E／F 执行；G2 部分完成
 * 承办：主会话（`rules/06-governance.md` ADR-0034 主代理单干；OCR 轮次执行按用户 2026-12-21 裁定在 2026-12-31 前成对调用 OCR1／OCR2，见 D-14）
 * 上位：`.specify/memory/constitution.md`（v1.3.0）、`rules/00-book-project.md`（本书覆盖层）、`rules/01`、`04`、`05/rust-engineering.md`、`06`、`07`、`08`、`09`、`10`、`11`、`baseline/sources.json`、`baseline/alt-sources.json`、ADR-0130、ADR-0131、ADR-0132、ADR-0134、ADR-0135、ADR-0136、ADR-0137、ADR-0138、ADR-0139、ADR-0140、ADR-0141、ADR-0142、ADR-0143、ADR-0144、ADR-0145、ADR-0146、ADR-0159、ADR-0160、ADR-0161、ADR-0162、ADR-0163、ADR-0164、ADR-0165、ADR-0166、ADR-0167、ADR-0168；`baseline/errata/errata.jsonl`、`baseline/ru-sources.json`；关联 `specs/081-sep-cn-full-reuse-and-flow-rehearsal/`、`specs/082-quality-debt-remediation/`
 * 文件关系：`ren-wu-shu-001.md` 为任务正文与操作规则；本文件管方向、需求、标准基线与验收定义；`plan.md` 管阶段顺序与回退；`tasks.md` 为任务勾选摘要；`execution-log.md` 为只追加执行记录。冲突时以本文件任务定义与 `rules/00-book-project.md` 为准；规则冲突时以覆盖层与 ADR 为准
@@ -52,9 +52,10 @@
 | D-17 | 2026-12-22 | 俄语出版译本对照转换 | 用户在 `_sources/` 放置俄语出版译本 `1.fb2`（Книга I，第 1–12 章）、`2.fb2`（Книга II，第 13–23 章；Елена Ламанова 译，Клуб Касталия，2018）作翻译阶段交叉比较；裁定 `ru/` 入库公开、镜像 en/zh 卷结构并独立 `ru/SUMMARY.md`、转换保真 1:1＋可扩展对齐账、新增 001 J 组与 Rust `thorndike fb2` 工具（ADR-0146）；俄译本仅覆盖原书卷 I 第 1–23 章，第 24–34 章与本项目卷 II–VIII 无俄译 | 有效 |
 | D-18 | 2026-12-22 | 卷 IV 收口、证据补齐与提交授权 | 用户批准：接手卷 IV 底本升级收口为 8＋50＝58（ADR-0144）；补齐 ADR-0143 与 B0 试金石证据；采用“先派 OCR1／OCR2 成对做 H1、同时做 H2／H3”的并行顺序；收口后按主题小步中文提交并推送、核对 `origin/main`（H6） | 有效 |
 | D-19 | 2026-12-23 | 书中可能内容形态的专门适配 | 用户指示“修订001任务书，专门适配书中可能存在的 1、表格，图片或其他媒体内容。2、数学公式，化学式。3、特殊字符。4、其他需要特别注意的内容”；本修订据此新增内容形态分类、台账、呈现与门禁（R-20–R-26、§2.3 第 8–14 条、任务书 §1.1 与 `content-forms.md` §1–9、L 组 L1–L4），口径为印本保真、只裁原图、不重绘、不现代化、不近形替换、不以“排不出来”删改；本修订不执行任务 | 有效 |
-| D-20 | 2026-12-24 | L1 内容形态普查与收口 | 用户 2026-12-24 “继续”（承接上一轮“拟记 `not_applicable` 待确认”的建议）：批准八卷六类内容形态记 `not_applicable`；L1 以“契约＋Schema＋工具＋合成夹具＋八卷 6,271 页普查”收口；L1 lane 前置门解除，K2 门独立生效；L2–L4 无对象，保留为保险；不写 `en/`、`zh/`、`baseline/transcription/` | 有效 |
+| D-20 | 2026-12-24 | L1 内容形态普查与收口 | 用户 2026-12-24 “继续”（承接上一轮“拟记 `not_applicable` 待确认”的建议）：批准八卷六类内容形态记 `not_applicable`；L1 以“契约＋Schema＋工具＋合成夹具＋八卷 6,271 页普查”收口；L1 lane 前置门解除，K2 门独立生效；L2–L4 无对象，保留为保险；不写 `en/`、`zh/`、`baseline/transcription/` | **已撤销（D-24）** |
 
 | D-22 | 2026-12-26 | 页边短文字身份重判为页边段落小标题 | 用户 2026-12-26 批准：本书注释全部在页底（通常双栏、可跨栏续排）；页边与段首齐平的短文字不是边注／注释，而是**页边段落小标题（side-head）**。`layout.jsonl` 字段 `margin_notes`→`margin_headings`；`spec.md` 的段落 kind 增 `side_head`，真页边注用 `margin_note`；`en/` 继续以段首加粗 run-in 短句呈现；未来 `zh/` 按段落小标题呈现，不转脚注 | 有效 |
+| D-24 | 2026-12-30 | 撤销 D-20，L1 重开 | 用户 2026-12-30 裁定（Q1 选项 A，“全部批准，今天全修”）：D-20 的 `not_applicable` 事实前提被证伪——卷四 1934 初印对开扫描页 139 右半（印刷 p.261）为整页 90° 旋转排表 `TABULA DE PROPORTIONE ORDINIS UNIVERSORUM`（四行八栏拉丁层级矩阵），同页脚注 32 印 `For the chart see opposite page`。撤销全卷 `not_applicable`；L1 重开，L2–L4 恢复随 B／E／F 执行；卷四 p.261 立即建表台账（`baseline/transcription/vol4/`）；其余卷改以图形侧普查补检 | 有效 |
 
 ### 0.3 目标
 
@@ -167,7 +168,7 @@
 * **执行覆盖层**：平衡八路；`V2`／`V1` 各切两段（两卷合计 47.0%），`III＋IV`、`V＋VIII` 各并一路（单卷仅 7.2–8.2%）；lane 不改任务节点定义，只改执行主体与写域。
 * **并路规则**：`V3+4`、`V5+8` 卷内按序推进，**卷间不混写**；C／D／E 的汇合点仍按卷唯一。
 * **页当量**：卷 IV 对开 393 图按 786 印页计（§1.1 表）；上表已折算。
-* **放行门**：每卷须 K2 全绿（页数守恒、页图同哈希、双轨**词级 token 覆盖达该卷标定门槛**，见 ADR-0150 附表：卷 VI 0.99，卷 I／II 按实测降标）方可开该卷 lane；L1 已于 2026-12-24 按 D-20 收口（八卷普查未发现六类内容形态，逐卷记 `not_applicable`），不再单列内容形态试金石门；渲染源只许 `_sources/clean/`（ADR-0150）。卷 II／VI 底本无文本层，其见证本取自对校**多本交叉**（≥2 本、producer 不同），底本剥离记 no-op。
+* **放行门**：每卷须 K2 全绿（页数守恒、页图同哈希、双轨**词级 token 覆盖达该卷标定门槛**，见 ADR-0150 附表：卷 VI 0.99，卷 I／II 按实测降标）方可开该卷 lane；L1 已按 **D-24**（2026-12-30）重开（D-20 撤销：卷四 p.261 实证整页旋转排表），内容形态试金石门随 L2–L4 与 B／E／F 执行恢复；渲染源只许 `_sources/clean/`（ADR-0150）。卷 II／VI 底本无文本层，其见证本取自对校**多本交叉**（≥2 本、producer 不同），底本剥离记 no-op。
 * **写域**：lane 只写本卷 `_sources/ocr/<copy_id>/`、`baseline/transcription/<vol>/`、`baseline/witnesses/<vol>/`、`baseline/errata/shards/errata-vol<NN>.jsonl`、`results/001-lane-V<n>/`；`en/`、`thorndike-core/`、`errata.jsonl`、两份登记与四件套由主会话单点（ADR-0147）。
 * **关键路径**：最长段 16.5%（V3+4），B 段加速上限 150,756／24,882＝**6.1×**；按卷整包八路仅 3.41×。
 * **冻结**：拆分期间冻结 `rules/`、两份 sources 登记与 lint 配置；变更须 ADR 并广播全部 lane。
@@ -275,7 +276,7 @@
 * **公式与符号差异**：公式排布、运算符、上下标与化学式元素顺序／大小写差异记 `formula`／`chemical`；码位或字形差异记 `symbol`／`glyph`；重印把历史记号现代化时，只有不改变语义的纯排印差异记 `typesetting_only`，否则按 `substantive` 逐条裁定，不得整体套用现代写法。
 * **1929 订正二印与各后印**：其 corrections 逐条进入比较、登记与裁定；按 D-16 作为默认正确文本来源，但仍须逐条留读法与证据，不得跳过登记或整体套改。
 * **原书误植**：初印自身误植、重印已更正者记为手滑类并直接改正（`default_text` 取重印读法）；重印仍残留或重印未改者记 `residual_error` 并出注；无证据分歧记 `unresolved` 挂起。
-* **待裁升级**：`unresolved` 逐条整理候选读法、各副本证据与建议，交用户逐条裁定；未裁定前不得写入 `en/`。
+* **待裁升级**（ADR-0149，2026-12-30 落地）：常规条目由 AI 三读链终裁（一读、二读不同子代理盲读，第三读主代理 100% 复核；三读全一致才落判，任一不一致转 `unresolved`，禁止多数票）；`unresolved` 逐条整理候选读法、各副本证据与建议，交用户逐条裁定；未裁定前不得写入 `en/`。裁定链承载于勘误表三字段 `adjudicator`（`ai_chain`／`user`／`legacy`）、`second_read`（`agent`／`model`／`chosen_reading`／`agrees`）、`escalation`（`none`／`to_user_pending`／`to_user_decided`）；历史条目缺失等同 `legacy`，不补三读记录。`adjudicator=ai_chain` 时 `evidence` 须含三读记录路径（`results/001-lane-V<n>/d-reads/<variant_id>.md`）。
 * **记录落点**：`baseline/witnesses/<volume>/variants.tei.xml`、`variants.jsonl`、`summary.md`；全部差异另入全局勘误表 `baseline/errata/errata.jsonl`（机器）与 `errata.md`（生成人读）。
 * **书末索引、书目、附录**是否作为正本 `en/` 交付章节待用户裁定；全量转写与对照仍按全页执行。
 
@@ -401,3 +402,4 @@ rev 9 补注（2026-12-23）：ISO 80000-2（数学符号）与 ISO 80000-9（�
 | rev 9 | 2026-12-23 | 落实 D-19 内容形态适配：新增 R-20–R-26、§2.3 第 8–14 条（表格／图像与媒体／数学公式／化学式与炼金符号／特殊字符／其他特别内容）、`content.jsonl`＋`characters.jsonl`＋`en/assets/manifest.json` 台账、L 组 L1–L4；同步 L1 为 lane 前置、标准筛查结论与 F 组内容形态复算；节点 68→72；不执行任务 | `execution-log.md` 2026-12-23 条、本规格 §2.3 第 8–14 条、任务书 §1.1 与 `content-forms.md` §1–9 |
 | rev 10 | 2026-12-24 | 落实 D-20：L1 收口——八卷 6,271 页三路普查未发现 `table`／`figure`／`formula`／`chemical`／`symbol_run`／`music`，逐卷记 `not_applicable`；L1 由 lane 前置门转为已收口；L2–L4 无对象保留；节点 72、已完成 21；不执行新任务 | `results/2026-12-24-l1-content-census.md`、`results/2026-12-24-l1-not-applicable.json`、`execution-log.md` 2026-12-24 条 |
 | rev 11 | 2026-12-26 | 落实 D-22：页边与段首齐平的短文字重判为**页边段落小标题（side-head，不是注释）**；`layout.jsonl` 字段 `margin_notes`→`margin_headings`；`spec.md` 段落 kind 增 `side_head`／`margin_note`；`en/` 保持段首加粗 run-in，未来 `zh/` 按段落小标题处理 | `results/2026-12-26-margin-headings-reclassification.md`、`execution-log.md` 2026-12-26 条 |
+| rev 12 | 2026-12-30 | 撤销 D-20（D-24），L1 重开、L2–L4 恢复随 B／E／F；V1.2 批 A 按 §7-4 作废重做（21 份记录 R-17 全字段、`rounds check` 21/21、`compare` 7/7 共识）；ADR-0149 三字段落地（§3.4 待裁升级条）；节点 72、已完成 **20**（L1 退回“重开”、J1–J3 改判“部分完成”） | `results/2026-12-30-d20-supersede-l1-reopen.md`、`results/2026-12-30-v12-batch-a-void-and-redo.md`、`results/2026-12-30-j1-j3-status-and-fb2-fix.md` |

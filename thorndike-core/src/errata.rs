@@ -76,6 +76,31 @@ const RECORD_KEYS: &[&str] = &[
     "evidence",
     "recorded_at",
     "notes",
+    "adjudicator",
+    "second_read",
+    "escalation",
+];
+/// 裁定主体（ADR-0149 条 3.1）。
+const ADJUDICATORS: &[&str] = &["ai_chain", "user", "legacy"];
+/// 升级状态（ADR-0149 条 3.3）。
+const ESCALATIONS: &[&str] = &["none", "to_user_pending", "to_user_decided"];
+/// 记录顶层**必填**字段；须与 `errata.schema.json` 的 `required` 完全一致（ADR-0171 同源校验）。
+const RECORD_REQUIRED: &[&str] = &[
+    "id",
+    "volume",
+    "chapter",
+    "printed_page",
+    "locator",
+    "first_printing",
+    "default_text",
+    "default_source",
+    "classification",
+    "annotation_required",
+    "disposition",
+    "status",
+    "evidence",
+    "recorded_at",
+    "comparison_type",
 ];
 const READING_KEYS: &[&str] = &["edition", "witness", "text"];
 const ERRATA_PAGE_KEYS: &[&str] = &["witness", "scan_page", "text"];
@@ -160,6 +185,21 @@ struct Record {
     evidence: Vec<String>,
     recorded_at: String,
     notes: String,
+    /// 裁定主体（ADR-0149 条 3.1）；缺失等同 `legacy`。
+    adjudicator: String,
+    /// 二读记录（ADR-0149 条 3.2）；仅 `adjudicator=ai_chain` 必填。
+    second_read: Option<SecondRead>,
+    /// 升级状态（ADR-0149 条 3.3）。
+    escalation: String,
+}
+
+/// 二读（盲读子代理）记录。
+#[derive(Debug, Clone)]
+struct SecondRead {
+    agent: String,
+    model: String,
+    chosen_reading: String,
+    agrees: bool,
 }
 
 type Problems = Vec<(String, String)>;
@@ -177,6 +217,47 @@ fn unknown_keys(obj: &Map<String, Value>, allowed: &[&str], label: &str, errors:
         }
     }
     ok
+}
+
+/// 解析二读记录（ADR-0149 条 3.2）：`agent`、`model`、`chosen_reading`、`agrees`。
+fn parse_second_read(value: &Value, errors: &mut Problems) -> SecondRead {
+    let Some(obj) = value.as_object() else {
+        push(errors, "E_ERRATA_READ", "second_read 须为对象");
+        return SecondRead {
+            agent: String::new(),
+            model: String::new(),
+            chosen_reading: String::new(),
+            agrees: false,
+        };
+    };
+    unknown_keys(
+        obj,
+        &["agent", "model", "chosen_reading", "agrees"],
+        "second_read",
+        errors,
+    );
+    let agent = text_field(obj, "agent", "second_read", false, errors);
+    let model = text_field(obj, "model", "second_read", false, errors);
+    let chosen_reading = match obj.get("chosen_reading") {
+        Some(Value::String(s)) => s.clone(),
+        _ => {
+            push(errors, "E_ERRATA_READ", "second_read.chosen_reading 须为字符串");
+            String::new()
+        }
+    };
+    let agrees = match obj.get("agrees").and_then(Value::as_bool) {
+        Some(value) => value,
+        None => {
+            push(errors, "E_ERRATA_READ", "second_read.agrees 须为布尔值");
+            false
+        }
+    };
+    SecondRead {
+        agent,
+        model,
+        chosen_reading,
+        agrees,
+    }
 }
 
 fn text_field(obj: &Map<String, Value>, key: &str, label: &str, allow_empty: bool, errors: &mut Problems) -> String {
@@ -591,6 +672,79 @@ fn parse_record(value: &Value) -> Result<Record, Problems> {
         _ => {}
     }
 
+    // 三读链（ADR-0149 条 3）：裁定主体、二读记录与升级状态。三者为**可选**字段
+    // （历史条目缺失等同 legacy，见条 3.5），故不能用 `text_field`（后者缺失即报错）。
+    let adjudicator = match obj.get("adjudicator") {
+        None => "legacy".to_string(),
+        Some(Value::String(s)) if ADJUDICATORS.contains(&s.as_str()) => s.clone(),
+        Some(Value::String(s)) => {
+            push(
+                &mut errors,
+                "E_ERRATA_FIELD",
+                format!("adjudicator 非法：{s}（允许 ai_chain／user／legacy）"),
+            );
+            s.clone()
+        }
+        Some(_) => {
+            push(&mut errors, "E_ERRATA_FIELD", "记录.adjudicator 须为字符串");
+            "legacy".to_string()
+        }
+    };
+    let second_read = obj.get("second_read").map(|v| parse_second_read(v, &mut errors));
+    let escalation_given = obj.get("escalation").is_some();
+    let escalation = match obj.get("escalation") {
+        None => "none".to_string(),
+        Some(Value::String(s)) if ESCALATIONS.contains(&s.as_str()) => s.clone(),
+        Some(Value::String(s)) => {
+            push(
+                &mut errors,
+                "E_ERRATA_FIELD",
+                format!("escalation 非法：{s}（允许 none／to_user_pending／to_user_decided）"),
+            );
+            s.clone()
+        }
+        Some(_) => {
+            push(&mut errors, "E_ERRATA_FIELD", "记录.escalation 须为字符串");
+            "none".to_string()
+        }
+    };
+    if adjudicator == "ai_chain" {
+        match &second_read {
+            None => push(
+                &mut errors,
+                "E_ERRATA_READ",
+                "adjudicator=ai_chain 要求 second_read 记录（ADR-0149 条 3.2）",
+            ),
+            Some(read) if disposition != "unresolved" && !read.agrees => push(
+                &mut errors,
+                "E_ERRATA_READ",
+                "adjudicator=ai_chain 且 disposition≠unresolved 时 second_read.agrees 须为 true",
+            ),
+            Some(_) => {}
+        }
+    }
+    match (disposition.as_str(), adjudicator.as_str()) {
+        // ADR-0149 条 3.5：三字段仅在新裁定记录上强制；历史/未填记录的
+        // disposition=unresolved 不应因缺 escalation 被误判（存量记录先于本 ADR）。
+        _ if !escalation_given => {}
+        ("unresolved", _) if escalation != "to_user_pending" => push(
+            &mut errors,
+            "E_ERRATA_READ",
+            "disposition=unresolved 要求 escalation=to_user_pending（ADR-0149 条 3.3）",
+        ),
+        (_, "user") if escalation != "to_user_decided" => push(
+            &mut errors,
+            "E_ERRATA_READ",
+            "adjudicator=user 要求 escalation=to_user_decided",
+        ),
+        (disposition, "ai_chain") if disposition != "unresolved" && escalation != "none" => push(
+            &mut errors,
+            "E_ERRATA_READ",
+            "adjudicator=ai_chain 且非 unresolved 要求 escalation=none",
+        ),
+        _ => {}
+    }
+
     if errors.is_empty() {
         Ok(Record {
             id,
@@ -611,6 +765,9 @@ fn parse_record(value: &Value) -> Result<Record, Problems> {
             evidence,
             recorded_at,
             notes,
+            adjudicator,
+            second_read,
+            escalation,
         })
     } else {
         Err(errors)
@@ -878,7 +1035,110 @@ fn check_shards(dir: &Path, root: &Path) -> Result<Outcome, AppError> {
     let note_required = entries.iter().filter(|e| e.record.annotation_required).count();
     outcome.data["records"] = json!(entries.len());
     outcome.data["note_required"] = json!(note_required);
+    // 机器契约 `errata.schema.json` 与本模块硬编码常量的一致性核对（ADR-0171）：
+    // 历史上两者各自演化，导致 schema 允许的 `catalog_error`+`record_only`+`slip_typo`
+    // 被 schema 自身另一分支排除（E-1001 长期不合规而工具全绿）。此检查令两侧不再漂移。
+    check_schema_consistency(root, &mut outcome)?;
     Ok(outcome)
+}
+
+/// `errata.schema.json` 的相对路径。
+const SCHEMA_PATH: &str = "baseline/errata/errata.schema.json";
+
+/// 核对 schema 的枚举／必需字段与本模块常量一致；不一致即 `E_ERRATA_SCHEMA_DRIFT`。
+///
+/// 只读取判定契约的机读部分（`required`、`properties` 的 `enum`），不实现通用 JSON Schema 求值；
+/// 通用求值由审计脚本与 CI 另跑（见 `results/`）。缺失 schema 文件本身即错误，避免静默跳过。
+fn check_schema_consistency(root: &Path, outcome: &mut Outcome) -> Result<(), AppError> {
+    let path = root.join(SCHEMA_PATH);
+    if !path.is_file() {
+        outcome.err(
+            "E_ERRATA_SCHEMA_MISSING",
+            format!("{SCHEMA_PATH} 缺失；记录契约须与工具同源（ADR-0171）"),
+        );
+        return Ok(());
+    }
+    let text = fs::read_to_string(&path).map_err(|e| AppError::Data(format!("无法读取 {SCHEMA_PATH}: {e}")))?;
+    let schema: Value =
+        serde_json::from_str(&text).map_err(|e| AppError::Data(format!("{SCHEMA_PATH} 不是有效 JSON: {e}")))?;
+    let mut checks = 0usize;
+    let mut schema_required: Vec<&str> = Vec::new();
+    if let Some(list) = schema.get("required").and_then(Value::as_array) {
+        schema_required = list.iter().filter_map(Value::as_str).collect();
+    }
+    // 记录顶层必需字段：schema 的 `required` 必须全在 `RECORD_KEYS` 内，且两者集合相等
+    // （Rust 侧多出的键会导致 `unknown_keys` 误报，少掉的键会导致漏检）。
+    let rust_required: BTreeSet<&str> = RECORD_REQUIRED.iter().copied().collect();
+    let schema_set: BTreeSet<&str> = schema_required.iter().copied().collect();
+    if rust_required != schema_set {
+        let only_rust: Vec<&&str> = rust_required.difference(&schema_set).collect();
+        let only_schema: Vec<&&str> = schema_set.difference(&rust_required).collect();
+        outcome.err(
+            "E_ERRATA_SCHEMA_DRIFT",
+            format!("必需字段不一致：仅工具 {only_rust:?}，仅 schema {only_schema:?}"),
+        );
+    }
+    checks += 1;
+    // 枚举一致性
+    for (key, expected) in [
+        ("classification", CLASSIFICATIONS),
+        ("disposition", DISPOSITIONS),
+        ("status", STATUSES),
+        ("default_source", DEFAULT_SOURCES),
+        ("comparison_type", COMPARISON_TYPES),
+    ] {
+        let schema_enum: Vec<&str> = schema
+            .get("properties")
+            .and_then(|p| p.get(key))
+            .and_then(|p| p.get("enum"))
+            .and_then(Value::as_array)
+            .map(|list| list.iter().filter_map(Value::as_str).collect())
+            .unwrap_or_default();
+        let rust_set: BTreeSet<&str> = expected.iter().copied().collect();
+        let schema_enum_set: BTreeSet<&str> = schema_enum.iter().copied().collect();
+        checks += 1;
+        if rust_set != schema_enum_set {
+            outcome.err(
+                "E_ERRATA_SCHEMA_DRIFT",
+                format!("枚举 {key} 不一致：工具 {expected:?}，schema {schema_enum:?}"),
+            );
+        }
+    }
+    // `printed_erratum` 的 `reprint` 豁免必须两侧一致：schema 若要求 reprint 必填，
+    // 则 22 条卷四自印勘误全部不合规（ADR-0166 明确可缺省）。
+    let printed_exempt = schema
+        .get("allOf")
+        .and_then(Value::as_array)
+        .map(|branches| {
+            branches.iter().all(|branch| {
+                let require_reprint = branch
+                    .get("if")
+                    .and_then(|c| c.get("properties"))
+                    .and_then(|p| p.get("comparison_type"))
+                    .and_then(|c| c.get("not"))
+                    .and_then(|c| c.get("const"))
+                    .and_then(Value::as_str)
+                    == Some("printed_erratum");
+                if !require_reprint {
+                    return true;
+                }
+                branch
+                    .get("then")
+                    .and_then(|t| t.get("required"))
+                    .and_then(Value::as_array)
+                    .is_some_and(|list| list.iter().any(|v| v.as_str() == Some("reprint")))
+            })
+        })
+        .unwrap_or(false);
+    checks += 1;
+    if !printed_exempt {
+        outcome.err(
+            "E_ERRATA_SCHEMA_DRIFT",
+            "schema 未按 ADR-0166 让 printed_erratum 免填 reprint（条件分支缺失或语义不符）",
+        );
+    }
+    outcome.data["schema_checks"] = json!(checks);
+    Ok(())
 }
 
 fn render_file(input: &Path, output: &Path, check: bool, root: &Path) -> Result<Outcome, AppError> {
@@ -1143,6 +1403,26 @@ fn disposition_label(code: &str) -> &'static str {
     }
 }
 
+/// 裁定主体标签（ADR-0149 条 3.1）。
+fn adjudicator_label(code: &str) -> &'static str {
+    match code {
+        "ai_chain" => "AI 三读链",
+        "user" => "用户裁定",
+        "legacy" => "历史条目",
+        _ => "未知",
+    }
+}
+
+/// 升级状态标签（ADR-0149 条 3.3）。
+fn escalation_label(code: &str) -> &'static str {
+    match code {
+        "none" => "无",
+        "to_user_pending" => "待交用户",
+        "to_user_decided" => "用户已裁",
+        _ => "未知",
+    }
+}
+
 fn status_label(code: &str) -> &'static str {
     match code {
         "recorded" => "已登记",
@@ -1322,6 +1602,7 @@ fn render_markdown(records: &[Record]) -> String {
         "差异来源",
         "处置",
         "状态",
+        "裁定主体",
         "凭证",
         "登记与备注",
     ];
@@ -1353,6 +1634,20 @@ fn render_markdown(records: &[Record]) -> String {
                 notes.push('；');
                 notes.push_str(&record.notes);
             }
+            // 三读链（ADR-0149）：裁定主体与二读一致性、升级状态须在人读表可见。
+            let mut chain = adjudicator_label(&record.adjudicator).to_string();
+            if let Some(read) = &record.second_read {
+                chain.push_str(&format!(
+                    "（二读 {} {}：{}；读法 {}）",
+                    md_plain(&read.agent),
+                    md_plain(&read.model),
+                    if read.agrees { "一致" } else { "不一致" },
+                    md_code(&read.chosen_reading)
+                ));
+            }
+            if record.escalation != "none" {
+                chain.push_str(&format!("〔{}〕", escalation_label(&record.escalation)));
+            }
             let reprint_cell = match &record.reprint {
                 Some(r) => reading_cell(r),
                 None => "（未设重印本；见勘误页）".to_string(),
@@ -1369,6 +1664,7 @@ fn render_markdown(records: &[Record]) -> String {
                 comparison_label(&record.comparison_type).to_string(),
                 disposition_label(&record.disposition).to_string(),
                 status_label(&record.status).to_string(),
+                chain,
                 md_plain(&evidence),
                 md_plain(&notes),
             ]);
@@ -1844,7 +2140,20 @@ mod tests {
         let root = std::env::temp_dir().join(format!("thorndike-errata-{}-{}", tag, std::process::id()));
         let _ = fs::remove_dir_all(&root);
         fs::create_dir_all(root.join(DEFAULT_SHARDS)).unwrap();
+        // ADR-0171：`check --shards` 会核对真实 schema 与本模块常量是否同源。
+        // 测试根也须带同一份 schema，否则恒报 `E_ERRATA_SCHEMA_MISSING`，测出的是噪声而非被测语义。
+        seed_schema(&root);
         root
+    }
+
+    /// 把仓库内真实 `errata.schema.json` 复制进测试根。
+    fn seed_schema(root: &Path) {
+        let src = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../baseline/errata/errata.schema.json");
+        let dst_dir = root.join("baseline/errata");
+        fs::create_dir_all(&dst_dir).unwrap();
+        if src.is_file() {
+            fs::copy(&src, dst_dir.join("errata.schema.json")).unwrap();
+        }
     }
 
     fn shards_of(root: &Path) -> PathBuf {
@@ -1906,6 +2215,124 @@ mod tests {
         assert!(!id_in_range("E-9001", 8), "E-9001 起不分配");
         assert!(!id_in_range("E-0000", 1));
         assert!(!id_in_range("X-1", 1));
+    }
+
+    #[test]
+    /// ADR-0171：schema 与工具常量同源；清空枚举即须报漂移（E-1001 冲突的根因防线）。
+    fn schema_drift_in_enum_is_reported() {
+        let root = temp_root("schema-drift");
+        seed_shards(&root, &[], &[]);
+        let schema_path = root.join("baseline/errata/errata.schema.json");
+        let mut schema: Value = serde_json::from_str(&fs::read_to_string(&schema_path).unwrap()).unwrap();
+        schema["properties"]["disposition"]["enum"] = json!(["direct_correct", "note", "record_only"]);
+        fs::write(&schema_path, schema.to_string()).unwrap();
+        let outcome = run(&check_shards_args(), &root).unwrap();
+        assert!(
+            outcome.errors.iter().any(|e| e.code == "E_ERRATA_SCHEMA_DRIFT"),
+            "{:?}",
+            outcome.errors
+        );
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    /// 缺 schema 文件本身即错误（同源契约不可静默缺失）。
+    #[test]
+    fn missing_schema_file_is_error() {
+        let root = temp_root("schema-missing");
+        seed_shards(&root, &[], &[]);
+        fs::remove_file(root.join("baseline/errata/errata.schema.json")).unwrap();
+        let outcome = run(&check_shards_args(), &root).unwrap();
+        assert!(
+            outcome.errors.iter().any(|e| e.code == "E_ERRATA_SCHEMA_MISSING"),
+            "{:?}",
+            outcome.errors
+        );
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    /// ADR-0149 条 3.1／3.5：三字段缺失等同 `legacy`，历史记录不得因此被判非法。
+    #[test]
+    fn legacy_record_without_chain_fields_is_ok() {
+        let value = valid_value();
+        let record = parse_record(&value).unwrap();
+        assert_eq!(record.adjudicator, "legacy");
+        assert_eq!(record.escalation, "none");
+        assert!(record.second_read.is_none());
+    }
+
+    /// ADR-0149 条 3.2：`ai_chain` 必须带 `second_read`，且非 unresolved 须 `agrees=true`。
+    #[test]
+    fn ai_chain_requires_second_read_and_agreement() {
+        let mut value = valid_value();
+        value["adjudicator"] = json!("ai_chain");
+        value["escalation"] = json!("none");
+        let err = parse_record(&value).unwrap_err();
+        assert!(
+            err.iter().any(|(code, _)| code == "E_ERRATA_READ"),
+            "缺 second_read 须报 E_ERRATA_READ：{err:?}"
+        );
+        value["second_read"] = json!({
+            "agent": "OCR2", "model": "m", "chosen_reading": "Paris, 1547", "agrees": false
+        });
+        let err = parse_record(&value).unwrap_err();
+        assert!(
+            err.iter()
+                .any(|(code, msg)| code == "E_ERRATA_READ" && msg.contains("agrees")),
+            "agrees=false 须被拒：{err:?}"
+        );
+        value["second_read"]["agrees"] = json!(true);
+        let record = parse_record(&value).unwrap();
+        assert_eq!(record.adjudicator, "ai_chain");
+        assert!(record.second_read.as_ref().is_some_and(|r| r.agrees));
+    }
+
+    /// ADR-0149 条 3.3：`disposition=unresolved` 须 `escalation=to_user_pending`。
+    #[test]
+    fn unresolved_requires_pending_escalation() {
+        let mut value = valid_value();
+        value["disposition"] = json!("unresolved");
+        value["status"] = json!("unresolved");
+        value["escalation"] = json!("none");
+        let err = parse_record(&value).unwrap_err();
+        assert!(
+            err.iter()
+                .any(|(code, msg)| code == "E_ERRATA_READ" && msg.contains("to_user_pending")),
+            "{err:?}"
+        );
+        value["escalation"] = json!("to_user_pending");
+        assert!(parse_record(&value).is_ok());
+    }
+
+    /// ADR-0149 条 3.3：`adjudicator=user` 须 `to_user_decided`。
+    #[test]
+    fn user_adjudication_requires_decided_escalation() {
+        let mut value = valid_value();
+        value["adjudicator"] = json!("user");
+        value["escalation"] = json!("to_user_pending");
+        let err = parse_record(&value).unwrap_err();
+        assert!(
+            err.iter()
+                .any(|(code, msg)| code == "E_ERRATA_READ" && msg.contains("to_user_decided")),
+            "{err:?}"
+        );
+        value["escalation"] = json!("to_user_decided");
+        assert!(parse_record(&value).is_ok());
+    }
+
+    /// 人读表须体现裁定主体与二读一致性（否则三字段只是存量数据，无人可见）。
+    #[test]
+    fn markdown_shows_adjudicator_and_second_read() {
+        let mut value = valid_value();
+        value["adjudicator"] = json!("ai_chain");
+        value["second_read"] = json!({
+            "agent": "OCR3", "model": "m2", "chosen_reading": "Paris, 1547", "agrees": true
+        });
+        let record = parse_record(&value).unwrap();
+        let md = render_markdown(&[record]);
+        assert!(md.contains("裁定主体"), "表头须含裁定主体：{md}");
+        assert!(md.contains("AI 三读链"), "{md}");
+        assert!(md.contains("OCR3"), "二读代理须可见：{md}");
+        assert!(md.contains("一致"), "{md}");
     }
 
     #[test]
