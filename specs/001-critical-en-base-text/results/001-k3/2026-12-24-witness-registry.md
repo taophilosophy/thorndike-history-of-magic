@@ -21,7 +21,7 @@
 | registry | `baseline/witnesses/textlayer/registry.json`，45 条＝入册数；标定 `pass` 13／`uncalibrated` 32／`excluded` 内 `not_used` 1；另按 ADR-0150 条 2.2 记 `producer`／`page_label_start`／`strip`／`textfree`（剥离副本哈希） |
 | 登记册补登 | `baseline/sources.json` **+8 条** `text_layer`（8/8 卷，既有值冲突 0）；`baseline/alt-sources.json` **+0**（50 本 2026-12-22 已登记，与探测逐本一致，改值 0） |
 | 门禁 | `check repo` **0**、`check junk` **0**、`check doc-size` **0**（另跑 `check sources` **0**，证明两份登记仍与 58 本 PDF 自洽） |
-| `git status --porcelain baseline/` | ` M baseline/sources.json`、`?? baseline/witnesses/textlayer/`（无第三项；`alt-sources.json` 无 diff，理由见 §5.2） |
+| `git status --porcelain baseline/` | `M baseline/sources.json`、`?? baseline/witnesses/textlayer/`（无第三项；`alt-sources.json` 无 diff，理由见 §5.2） |
 
 ---
 
@@ -212,10 +212,12 @@
 | `./target/release/thorndike.exe check sources`（附加，不在验收项内） | **0** | `ok`（58 本登记与磁盘 PDF 哈希逐本相符，含 50 条对校 `text_layer` 枚举校验） |
 
 `git status --porcelain baseline/`：
+
 ```
  M baseline/sources.json
 ?? baseline/witnesses/textlayer/
 ```
+
 （无第三项。`alt-sources.json` 零改动，见 §5.2。）
 
 ---
