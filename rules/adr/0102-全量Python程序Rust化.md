@@ -30,10 +30,10 @@
 
 ## 后果
 
-* 工作量与语义风险显著上升；`yuanwen`／`parser` 的 Unicode、HTML、正则回退语义须逐条重放。
-* 064 的“迁移收益”论述不再适用；070 以 parity 与删除 Python 为验收，不以性能为唯一理由。
-* `pyproject.toml`／`uv` 的 Python 工具链在最终批次后退役；测试改用 Rust `cargo test`（或保留最小 Python 测试直至删除）。
-* 与 069 的 TBX 全 Rust 目标一致；070 合并执行。
+- 工作量与语义风险显著上升；`yuanwen`／`parser` 的 Unicode、HTML、正则回退语义须逐条重放。
+- 064 的“迁移收益”论述不再适用；070 以 parity 与删除 Python 为验收，不以性能为唯一理由。
+- `pyproject.toml`／`uv` 的 Python 工具链在最终批次后退役；测试改用 Rust `cargo test`（或保留最小 Python 测试直至删除）。
+- 与 069 的 TBX 全 Rust 目标一致；070 合并执行。
 
 ## 试金石（≥3）
 

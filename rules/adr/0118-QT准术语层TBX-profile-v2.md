@@ -38,28 +38,28 @@
 
 ## 取代链
 
-* 落实 ADR-0106：TBX 是登记表唯一机器载体；本 ADR 新增第三类载体，不改变 terms／persons 的写者与序列化纪律。
-* 落实 ADR-0079／ADR-0087：Q 层沿用六轴字段与“原文列留 — 为终态”，Q-T 不另造字段。
-* 不取代其他 ADR；`shu-yu-biao.md` 的单一事实源地位不变（quotations 不是其数据源）。
+- 落实 ADR-0106：TBX 是登记表唯一机器载体；本 ADR 新增第三类载体，不改变 terms／persons 的写者与序列化纪律。
+- 落实 ADR-0079／ADR-0087：Q 层沿用六轴字段与“原文列留 — 为终态”，Q-T 不另造字段。
+- 不取代其他 ADR；`shu-yu-biao.md` 的单一事实源地位不变（quotations 不是其数据源）。
 
 ## 后果
 
-* **正面**：整句／套语有了不污染术语库的合法承载；Q 与 Q-T 边界可机检；上限 200 防止 TBX 退化为语料库；独立文件使写面与两表隔离。
-* **负面／跟进**：新增一个 Kind 与文件，`termbase` 子命令、profile 文档、检查器需同步；`cogito ergo sum` 等既有命题式术语仍在 T 层，属历史登记，将来是否迁移需另裁；Q-T 候选池很小（入册 2 条），后续新译件出现新套语时按本 ADR 续录。
-* **回退**：删除 `quotations.tbx` 与 Kind 分支即撤销；两表未动，回退不影响术语与人名。
+- **正面**：整句／套语有了不污染术语库的合法承载；Q 与 Q-T 边界可机检；上限 200 防止 TBX 退化为语料库；独立文件使写面与两表隔离。
+- **负面／跟进**：新增一个 Kind 与文件，`termbase` 子命令、profile 文档、检查器需同步；`cogito ergo sum` 等既有命题式术语仍在 T 层，属历史登记，将来是否迁移需另裁；Q-T 候选池很小（入册 2 条），后续新译件出现新套语时按本 ADR 续录。
+- **回退**：删除 `quotations.tbx` 与 Kind 分支即撤销；两表未动，回退不影响术语与人名。
 
 ## 证据
 
-* `specs/073-residual-consolidation/results/f2-candidates.tsv`（候选筛选全表）
-* `specs/073-residual-consolidation/results/f2-verdicts.tsv`（逐条审定与凭证）
-* `baseline/termbase/quotations.tbx`、`baseline/termbase/tbx-profile.md` v2 节
-* `sep termbase check --kind quotations --idempotent` 输出
+- `specs/073-residual-consolidation/results/f2-candidates.tsv`（候选筛选全表）
+- `specs/073-residual-consolidation/results/f2-verdicts.tsv`（逐条审定与凭证）
+- `baseline/termbase/quotations.tbx`、`baseline/termbase/tbx-profile.md` v2 节
+- `sep termbase check --kind quotations --idempotent` 输出
 
 ## 参考
 
-* 宪法 III（单一事实源）、VII（知难行易）
-* 071 §3.1–3.5（三层分治与 DC-1／DC-3）；073 任务书 F2
-* ADR-0079（引文六轴）、ADR-0086（TBX 序列化）、ADR-0087（原文列终态）、ADR-0106（TBX 唯一载体）
-* 标准条款级对标（不认证）：ISO 1087:2019（术语是 designation）、ISO 704:2022（概念指称可含固定短语）、ISO 30042:2019／GB/T 44227-2024（TBX-Core）
+- 宪法 III（单一事实源）、VII（知难行易）
+- 071 §3.1–3.5（三层分治与 DC-1／DC-3）；073 任务书 F2
+- ADR-0079（引文六轴）、ADR-0086（TBX 序列化）、ADR-0087（原文列终态）、ADR-0106（TBX 唯一载体）
+- 标准条款级对标（不认证）：ISO 1087:2019（术语是 designation）、ISO 704:2022（概念指称可含固定短语）、ISO 30042:2019／GB/T 44227-2024（TBX-Core）
 
 2026-12-19 勘误注记：入册 1 条（另有留候 2 条），原‘入册 2 条’为笔误，不改原决定。

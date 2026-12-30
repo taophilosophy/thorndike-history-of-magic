@@ -17,7 +17,7 @@
 
 ## 后果
 
-* 迁移期双轨：Rust 门先入 `rust.yml` 冒烟与 `checks.yml`；Python 门保留至对账绿，门禁不减少。
-* `rules/05/ci-workflows.md` 与 `specs/070` tasks 同步；删除工作流属破坏性动作，逐项记录对账证据。
-* 已完成的第一个门：`sep check catalog-network --gate` 与 Python 五门对账，G1／G3／G4／G5 输出逐字段相等，G2 仅 `detail` 文案不同、`ok` 相同。
-* 回退：删除的工作流可从 git 历史恢复；本 ADR 撤销须另立 ADR。
+- 迁移期双轨：Rust 门先入 `rust.yml` 冒烟与 `checks.yml`；Python 门保留至对账绿，门禁不减少。
+- `rules/05/ci-workflows.md` 与 `specs/070` tasks 同步；删除工作流属破坏性动作，逐项记录对账证据。
+- 已完成的第一个门：`sep check catalog-network --gate` 与 Python 五门对账，G1／G3／G4／G5 输出逐字段相等，G2 仅 `detail` 文案不同、`ok` 相同。
+- 回退：删除的工作流可从 git 历史恢复；本 ADR 撤销须另立 ADR。

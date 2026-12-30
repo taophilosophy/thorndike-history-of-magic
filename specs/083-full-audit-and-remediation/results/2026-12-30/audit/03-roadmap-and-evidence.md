@@ -1,14 +1,14 @@
 # 全仓与双站点只读审计报告（2026-12-30）
 
-* **审计对象（三仓）**
+- **审计对象（三仓）**
   1. 主仓 `C:/Users/ykla/Documents/GitHub/thorndike-history-of-magic`（`6b9da429682a97cd3f33f39cce3632afc0fd8579`，`HEAD`，2,064 个受跟踪文件）
   2. 部署站源仓 `taophilosophy/taophilosophy.github.io` → <https://taophilosophy.github.io/>（本地只读克隆 `1f247d19`＝线上 `build-info.json` 所指；远端 `main`＝`6bff9591cfb8d3bc6e81b8fe531f9747d56b1739`）
   3. 演示站源仓 `taophilosophy/zola-sep` → <https://taophilosophy.github.io/zola-sep/>（`5240875378016b4cbdb2fd8015fbdc2d9834759d`，本地 `HEAD`＝远端 `main`＝线上 `build-info.json` 主题子模块指针）
-* **审计性质**：评估类只读审计（`rules/08-intent-first.md` §14）。未修改任何受控文件、代码、台账或 `state/`，未提交、未推送。全部证据与脚本落在 `target/`（gitignore）内，并以只读方式访问 `_sources/` 与临时目录；审计前后主仓 `git status --porcelain` 哈希一致（`bfe882eb…`，仅含并发会话的未提交改动，见 §2.2）。
-* **审计窗口**：2026-12-30 01:34–03:56（+08:00，UTC 2026-12-29 17:34–19:56）。
-* **交付物位置**：本报告与 `evidence/` 证据包在 `target/audit-report/`（不入库、不影响 `check repo` / `check junk`）。
-* **实施记录**：用户 2026-12-30 批准执行（法律项与 `ru/` 去留暂缓），实际提交、验证与剩余项见同目录 `2026-12-30-implementation-log.md`。
-* **标准筛查（`rules/08-intent-first.md` §13）**：命中并引用 ISO/IEC/IEEE 15939:2017、GB/T 32424-2015（测量口径）；ISO/IEC 21778:2017、JSON Schema 2020-12（JSON/JSONL 契约，含 `jsonschema 4.26.0` Draft 2020-12 独立校验）；ISO 15489-1:2016、GB/T 26162-2021（记录可追溯）；ISO 8601-1:2019、GB/T 7408.1-2023（时间戳）；BCP 47（RFC 5646/5647）、ISO 639:2023、ISO 15924:2022（语言/文字标签）；ALTO XML 4.4 XSD（`altoxml/schema v4/alto-4-4.xsd` 实测校验）与 TEI P5（`tei check`）；Unicode UAX #15（NFC 比较键）；WCAG 2.1 AA／2.2 AA（axe-core 4.14 规则集，含 2.5.8 target-size）；GitHub Actions 安全基线（SHA 钉版、最小权限、Secret scanning push protection）；美国 17 U.S.C. §302/§304 版权保护期（法域评估参照）。ISO 17100／ISO 5060／GB/T 19363.1 属翻译产出阶段，本阶段不适用。
+- **审计性质**：评估类只读审计（`rules/08-intent-first.md` §14）。未修改任何受控文件、代码、台账或 `state/`，未提交、未推送。全部证据与脚本落在 `target/`（gitignore）内，并以只读方式访问 `_sources/` 与临时目录；审计前后主仓 `git status --porcelain` 哈希一致（`bfe882eb…`，仅含并发会话的未提交改动，见 §2.2）。
+- **审计窗口**：2026-12-30 01:34–03:56（+08:00，UTC 2026-12-29 17:34–19:56）。
+- **交付物位置**：本报告与 `evidence/` 证据包在 `target/audit-report/`（不入库、不影响 `check repo` / `check junk`）。
+- **实施记录**：用户 2026-12-30 批准执行（法律项与 `ru/` 去留暂缓），实际提交、验证与剩余项见同目录 `2026-12-30-implementation-log.md`。
+- **标准筛查（`rules/08-intent-first.md` §13）**：命中并引用 ISO/IEC/IEEE 15939:2017、GB/T 32424-2015（测量口径）；ISO/IEC 21778:2017、JSON Schema 2020-12（JSON/JSONL 契约，含 `jsonschema 4.26.0` Draft 2020-12 独立校验）；ISO 15489-1:2016、GB/T 26162-2021（记录可追溯）；ISO 8601-1:2019、GB/T 7408.1-2023（时间戳）；BCP 47（RFC 5646/5647）、ISO 639:2023、ISO 15924:2022（语言/文字标签）；ALTO XML 4.4 XSD（`altoxml/schema v4/alto-4-4.xsd` 实测校验）与 TEI P5（`tei check`）；Unicode UAX #15（NFC 比较键）；WCAG 2.1 AA／2.2 AA（axe-core 4.14 规则集，含 2.5.8 target-size）；GitHub Actions 安全基线（SHA 钉版、最小权限、Secret scanning push protection）；美国 17 U.S.C. §302/§304 版权保护期（法域评估参照）。ISO 17100／ISO 5060／GB/T 19363.1 属翻译产出阶段，本阶段不适用。
 
 > 本文为 2026-12-30 全仓与三站点审计报告分册：三、覆盖矩阵、修复路线图与证据索引（§7–§10）。总索引见 `00-INDEX.md`；报告原文按 § 连续。
 
@@ -79,12 +79,12 @@
 
 ## 9. 审计限制与未验证项（诚实声明）
 
-* **未在本会话重跑的重活**：84 水印的 PyMuPDF 49,859 页全量复算（引 `specs/084` 验收留档 + 本会话 25 单测随 `cargo test` 通过）；`cargo test` 的 `zola-sep` 376 测与主仓 1,546 测之外，未对 `sep-core` 140+ 文件逐行重读（按 ADR-0134 冻结复用约定以门禁/覆盖率/上游 diff 抽检）。
-* **采样性**：生产站外链仅抽 120/18,137；线上字节一致性随机 50 页（非全量线上 7,396 页抓回，全量是基于本地同提交重建产物离线审计＋50 随机页字节比较，校验线上与本地一致）；浏览器只跑 Chrome 159（未跑 Firefox/Safari/Edge）；无屏幕阅读器真实走查；移动端只测 375×667 Chrome 6 页。
-* **未查外部数据库**：美国版权续展登记未逐卷查（需联网查 Stanford Copyright Renewal Database / Catalog of Copyright Entries）；`tiny_http` 0.12.2 修复版仅 `--dry-run` 验证兼容未实际升级（修复由用户执行）。
-* **并发会话**：工作树持续被另一会话修改（`--audit` 结束 03:56 时 `git status` 仍有 11 M）；`target/release/thorndike.exe` 已是对方 03:23 构建物，本报告全部 HEAD 结果均来自隔离 `head-src`；对工作树 WIP 的评估仅截至 03:56。
-* **非断言**：本报告未对译文（`zh/`）语义做六轴审校（`zh/` 现仅 305 章骨架，翻译阶段未启）；未对 SEP-CN 文档内容正确性做全量审查（站点审计仅限其站点形态与配置）。
-* **GitHub Pages 缓存**：线上 `build-info`、HTTP 头取自 19:49–19:56 UTC 的单次快照；边缘缓存节点可能短时不同。
+- **未在本会话重跑的重活**：84 水印的 PyMuPDF 49,859 页全量复算（引 `specs/084` 验收留档 + 本会话 25 单测随 `cargo test` 通过）；`cargo test` 的 `zola-sep` 376 测与主仓 1,546 测之外，未对 `sep-core` 140+ 文件逐行重读（按 ADR-0134 冻结复用约定以门禁/覆盖率/上游 diff 抽检）。
+- **采样性**：生产站外链仅抽 120/18,137；线上字节一致性随机 50 页（非全量线上 7,396 页抓回，全量是基于本地同提交重建产物离线审计＋50 随机页字节比较，校验线上与本地一致）；浏览器只跑 Chrome 159（未跑 Firefox/Safari/Edge）；无屏幕阅读器真实走查；移动端只测 375×667 Chrome 6 页。
+- **未查外部数据库**：美国版权续展登记未逐卷查（需联网查 Stanford Copyright Renewal Database / Catalog of Copyright Entries）；`tiny_http` 0.12.2 修复版仅 `--dry-run` 验证兼容未实际升级（修复由用户执行）。
+- **并发会话**：工作树持续被另一会话修改（`--audit` 结束 03:56 时 `git status` 仍有 11 M）；`target/release/thorndike.exe` 已是对方 03:23 构建物，本报告全部 HEAD 结果均来自隔离 `head-src`；对工作树 WIP 的评估仅截至 03:56。
+- **非断言**：本报告未对译文（`zh/`）语义做六轴审校（`zh/` 现仅 305 章骨架，翻译阶段未启）；未对 SEP-CN 文档内容正确性做全量审查（站点审计仅限其站点形态与配置）。
+- **GitHub Pages 缓存**：线上 `build-info`、HTTP 头取自 19:49–19:56 UTC 的单次快照；边缘缓存节点可能短时不同。
 
 ## 10. 证据索引与复现命令
 

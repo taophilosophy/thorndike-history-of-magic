@@ -1,7 +1,7 @@
 # 2026-12-30 审计整改实施记录（用户批准后执行）
 
-* 用户指令：**全部批准，但不管 ru 去留，法律问题最后再说**。据此执行 P0/P1 中不涉及 L 组（RIGHTS/ru/NOTICE 法务）的整改；L-01/L-02/L-04 及 NOTICE 法务表述暂缓。
-* 原则：未改动并发会话的未提交文件（`CHANGELOG.md`、`errata.*`、`rounds.rs`、`fb2.rs`、`content.rs`、`spec/tasks/plan/任务书`、`rules/adr/README.md` 等仍保持原状）；每次只 `git add` 本批相关文件；主仓改动已推送 `origin/main`。
+- 用户指令：**全部批准，但不管 ru 去留，法律问题最后再说**。据此执行 P0/P1 中不涉及 L 组（RIGHTS/ru/NOTICE 法务）的整改；L-01/L-02/L-04 及 NOTICE 法务表述暂缓。
+- 原则：未改动并发会话的未提交文件（`CHANGELOG.md`、`errata.*`、`rounds.rs`、`fb2.rs`、`content.rs`、`spec/tasks/plan/任务书`、`rules/adr/README.md` 等仍保持原状）；每次只 `git add` 本批相关文件；主仓改动已推送 `origin/main`。
 
 ## 1 主仓提交（`origin/main` 已推送）
 
@@ -39,8 +39,8 @@
 
 ## 4 GitHub 平台设置
 
-* 主仓 `thorndike-history-of-magic`：`actions/permissions/workflow` = `default_workflow_permissions=read`、`can_approve_pull_request_reviews=false`；`actions/permissions` = `allowed_actions=selected`、`sha_pinning_required=true`；selected allowlist：GitHub-owned + `Swatinem/rust-cache@*`、`dtolnay/rust-toolchain@*`、`lycheeverse/lychee-action@*`、`ossf/scorecard-action@*`、`oven-sh/setup-bun@*`。
-* `taophilosophy.github.io` 与 `zola-sep`：各建 `main-protection` ruleset（`deletion`、`non_fast_forward`；id `30830961` / `30830967`），`secret_scanning_push_protection=enabled`。
+- 主仓 `thorndike-history-of-magic`：`actions/permissions/workflow` = `default_workflow_permissions=read`、`can_approve_pull_request_reviews=false`；`actions/permissions` = `allowed_actions=selected`、`sha_pinning_required=true`；selected allowlist：GitHub-owned + `Swatinem/rust-cache@*`、`dtolnay/rust-toolchain@*`、`lycheeverse/lychee-action@*`、`ossf/scorecard-action@*`、`oven-sh/setup-bun@*`。
+- `taophilosophy.github.io` 与 `zola-sep`：各建 `main-protection` ruleset（`deletion`、`non_fast_forward`；id `30830961` / `30830967`），`secret_scanning_push_protection=enabled`。
 
 ## 5 仍未完成 / 明确暂缓（不得误报为已修复）
 
@@ -56,17 +56,17 @@
 
 ## 6 复核入口
 
-* 主仓净克隆最终验证：`target/audit-work/logs/verify-head-gates2.log`（fmt/test/clippy/check repo 全 0）。
-* 主仓 CI：`gh run list --repo taophilosophy/thorndike-history-of-magic --limit 5`（`52621284246` CI success）。
-* 生产站：<https://taophilosophy.github.io/build-info.json>；部署 run `52618919577`；浏览器复测 `target/audit-report/evidence/browser-reports/prod-postfix.json`。
-* 演示站：<https://taophilosophy.github.io/zola-sep/build-info.json>；CI `52616843718`；Pages `52617772783`。
+- 主仓净克隆最终验证：`target/audit-work/logs/verify-head-gates2.log`（fmt/test/clippy/check repo 全 0）。
+- 主仓 CI：`gh run list --repo taophilosophy/thorndike-history-of-magic --limit 5`（`52621284246` CI success）。
+- 生产站：<https://taophilosophy.github.io/build-info.json>；部署 run `52618919577`；浏览器复测 `target/audit-report/evidence/browser-reports/prod-postfix.json`。
+- 演示站：<https://taophilosophy.github.io/zola-sep/build-info.json>；CI `52616843718`；Pages `52617772783`。
 
 ## 5 第二批（2026-12-30 晚间；主仓 `87d774b`、`1cb2385`、`d8085db`、`dc87c82`）
 
 | 提交 | 内容 | 验证 |
 | --- | --- | --- |
 | `87d774b` | **D-07**：`rules/adr/README.md` 增“机读规范”（`proposed`／`accepted`／`superseded` 三词与历史写法映射）；ADR-0093 头部由 `superseded（复核独立性部分…）` 改为 `accepted（复核独立性部分由 ADR-0103 取代）`＋正文修订注；新增 `thorndike-core/tests/adr_index.rs`（头部↔索引一致、README 规范存在、历史写法归一 3 测试）。**D-08**：截断的 `textfree-check-vol1.json` 改名 `textfree-check-vol1.partial`（内容逐字保留）＋K3 报告 §11 记录；新增 `tests/json_validity.rs`（`git ls-files '*.json'` 全量 `serde_json` 解析）。**P-02**：`rules/layout.json` 15 个入库容器补 `index`／`index_exempt`（zh／en 以 `SUMMARY.md` 为索引）；`rules/01` 补 `.git`／`.markdownlint/` 两行；CI quality 增 `sep check layout` 步骤 | `sep check layout` **20 红 → 0**（L2 2＋L3 15＋L4 3 全清）；`adr_index` 3/3、`json_validity` 1/1；`cargo clippy -D warnings -D unsafe_code` 0；GitHub CI `52628447646`（`1cb2385`）**success**（含新 layout 门） |
-| `1cb2385` | **C-11 收口**：`qchain.rs` 六轴 `tool` 由 Python 文件名改为真实执行器 `sep audit cite | logic | …`；`sync_guard.rs` 判弃改 `git patch-id --stable` 主判据（同标题不同补丁不再误判“未丢”，patch-id 不可得时回退标题并记 `rewritten`），`rebase_in_progress` 改 `git rev-parse --git-path`（链接工作树可用）；**C-12** 口径边界入`BOOK-ADAPTATION.md`（`sep check quotes` 与 `thorndike check quotes` 非同一判定面） | `sep-core --lib` **1,195 passed / 0 failed**；`sync_guard` 单测 8→11；`clippy -p sep-core --all-targets` 0；`qchain` 4/4 |
+| `1cb2385` | **C-11 收口**：`qchain.rs` 六轴 `tool` 由 Python 文件名改为真实执行器 `sep audit cite|logic|…`；`sync_guard.rs` 判弃改 `git patch-id --stable` 主判据（同标题不同补丁不再误判“未丢”，patch-id 不可得时回退标题并记 `rewritten`），`rebase_in_progress` 改 `git rev-parse --git-path`（链接工作树可用）；**C-12** 口径边界入 `BOOK-ADAPTATION.md`（`sep check quotes` 与 `thorndike check quotes` 非同一判定面） | `sep-core --lib` **1,195 passed / 0 failed**；`sync_guard` 单测 8→11；`clippy -p sep-core --all-targets` 0；`qchain` 4/4 |
 | `d8085db` | **P-01**：`links.yml` 增 `pull_request`（`paths` 为 `**/*.md` 与 `.github/lychee.toml`）档，PR 走 `--offline` 站内检查并**硬阻断**；定时／手动仍只报告（`continue-on-error` 仅非 PR 生效） | YAML 通过；PR 档行为待首个 PR 实证（不影响 main 推送） |
 | `dc87c82` | 归档本次审计：`specs/083-full-audit-and-remediation/results/2026-12-30/`（`audit/00-INDEX.md`＋三册＋`consolidated-metrics.json`＋`implementation-log.md`）；原单文件 119,425 字节超 `check doc-size` 100 KB 上限，按 § 拆三册（内容逐字保留） | `check doc-size` 419 文件 0 issue |
 

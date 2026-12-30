@@ -1,9 +1,9 @@
 # SEP-CN TBX profile（v1）
 
-* 版本：`profileVersion=1`；排序 profile：`sortProfile=v1`
-* 日期：2026-12-01；依据：ADR-0106、ADR-0086、ADR-0094、`specs/069-tbx-standardization`
-* 适用：`baseline/termbase/terms.tbx`（`sep-cn/term`）与 `baseline/termbase/persons.tbx`（`sep-cn/person`）
-* 状态：WP-01 冻结。字段、序、id 或序列化有变即 bump 版本并记迁移；不得静默改。
+- 版本：`profileVersion=1`；排序 profile：`sortProfile=v1`
+- 日期：2026-12-01；依据：ADR-0106、ADR-0086、ADR-0094、`specs/069-tbx-standardization`
+- 适用：`baseline/termbase/terms.tbx`（`sep-cn/term`）与 `baseline/termbase/persons.tbx`（`sep-cn/person`）
+- 状态：WP-01 冻结。字段、序、id 或序列化有变即 bump 版本并记迁移；不得静默改。
 
 ## 1 文件与根
 
@@ -27,9 +27,9 @@
 </tbxHeader>
 ```
 
-* `sourceDesc` 文本：术语表固定为 `SEP-CN 术语表（zh/shu-yu-biao.md＋baseline/term-concepts.md）`；人名表固定为 `SEP-CN 人名表（zh/ren-ming-biao.md）`。
-* `encodingDesc/p` 为单行计数摘要；五项均以十进制整数写入，`;` 分隔，末项无分号。
-* `profile`：术语 `sep-cn/term`，人名 `sep-cn/person`；`profileVersion`／`sortProfile` 与本节版本一致。
+- `sourceDesc` 文本：术语表固定为 `SEP-CN 术语表（zh/shu-yu-biao.md＋baseline/term-concepts.md）`；人名表固定为 `SEP-CN 人名表（zh/ren-ming-biao.md）`。
+- `encodingDesc/p` 为单行计数摘要；五项均以十进制整数写入，`; ` 分隔，末项无分号。
+- `profile`：术语 `sep-cn/term`，人名 `sep-cn/person`；`profileVersion`／`sortProfile` 与本节版本一致。
 
 ## 3 条目与字段序
 
@@ -57,10 +57,10 @@
 | 18 | `nationality` | 籍属 | 不写 | 可选 | 空值纪律同源 |
 | 19 | `life` | 生卒 | 不写 | 可选 | 空值纪律同源 |
 
-* `langSec` 序：先源语 `langSec`，后 `zh-Hans`；各一。源语为空或 `—` 时不写源语 `langSec`。
-* 属性序：`conceptEntry` 只有 `id`；`langSec` 只有 `xml:lang`；`descrip` 只有 `type`。
-* `section` 与 `order` 决定条目序：按 `section` 的 UTF-8 字节序、再按 `order` 升序；同名节内保持源行序。
-* `formerId` 与 `key` 的 id 规则：`@id`＝`t-`／`p-`＋`sha256(key)` 前 16 位小写十六进制；键改后旧 id 入 `formerId`，不删旧记录。
+- `langSec` 序：先源语 `langSec`，后 `zh-Hans`；各一。源语为空或 `—` 时不写源语 `langSec`。
+- 属性序：`conceptEntry` 只有 `id`；`langSec` 只有 `xml:lang`；`descrip` 只有 `type`。
+- `section` 与 `order` 决定条目序：按 `section` 的 UTF-8 字节序、再按 `order` 升序；同名节内保持源行序。
+- `formerId` 与 `key` 的 id 规则：`@id`＝`t-`／`p-`＋`sha256(key)` 前 16 位小写十六进制；键改后旧 id 入 `formerId`，不删旧记录。
 
 ## 4 源语言判定（`xml:lang`）
 
@@ -83,12 +83,12 @@
 
 ## 5 空值与计数
 
-* 空值集合：`""`、`—`、`-`、`－`（前后空白先剥）。空值省略 `descrip`，不写占位。
-* `owner_missing`：抽取无法给出负责人的条目数；本轮两表无 owner 列，统一默认 `术语员`，故为 0，报告中注明口径。
-* `basis_missing`：依据列为空的行数。
-* `und_lang`：源语言判定为 `und` 的条目数。
-* `keys_unique`：按 key 去重后的条目数；与 `entries` 不等即数据错误。
-* `encodingDesc` 的五项必须与正文复算一致；`check` 复算不符即失败。
+- 空值集合：`""`、`—`、`-`、`－`（前后空白先剥）。空值省略 `descrip`，不写占位。
+- `owner_missing`：抽取无法给出负责人的条目数；本轮两表无 owner 列，统一默认 `术语员`，故为 0，报告中注明口径。
+- `basis_missing`：依据列为空的行数。
+- `und_lang`：源语言判定为 `und` 的条目数。
+- `keys_unique`：按 key 去重后的条目数；与 `entries` 不等即数据错误。
+- `encodingDesc` 的五项必须与正文复算一致；`check` 复算不符即失败。
 
 ## 6 变更程序
 
@@ -98,10 +98,11 @@
 
 ## 7 profile v2：Q-T 准术语层（`quotations.tbx`，ADR-0118，2026-12-05）
 
-* 适用：`baseline/termbase/quotations.tbx`（`sep-cn/quotation`，`profileVersion=2`）。`terms.tbx`／`persons.tbx` 字段序未变，继续 `profileVersion=1`。
-* 定位：学界当作概念单位反复引用的非英文短句／套语；上限 **200** 条；`status` 只可 `candidate`（审定后转 `current`）。
-* 条目仍为 `conceptEntry`，`@id`＝`q-`＋`sha256(key)` 前 16 位，`view`=`quotation`；`descrip type="quotation">true` 为类型标记。
-* 字段序：`key` → `quotation` → `formerId` → `subjectField` → `definition` → `relatedConcept` → `source` → `context` → `status` → `date` → `owner` → `view` → `section` → `order`（空值省略）。
-* 必填：key／source（原句）／target（中文译法）／source（依据）／definition（概念内涵，禁句义直译）／subjectField（只取受控表）／context（原句全文与出处）／date／owner；status=`candidate`。
-* 不入正文首现括注（`check terms` 不扫本文件）；`render` 拒绝 quotations，`zh/shu-yu-biao.md` 不出现 Q-T 条目。
-* 与 Q 层分离：Q 台账在 `baseline/citations/citations.json`；同一片段同一 hash 不得双登记（`citation-overlap` 门）。
+- 适用：`baseline/termbase/quotations.tbx`（`sep-cn/quotation`，`profileVersion=2`）。`terms.tbx`／`persons.tbx` 字段序未变，继续 `profileVersion=1`。
+- 定位：学界当作概念单位反复引用的非英文短句／套语；上限 **200** 条；`status` 只可 `candidate`（审定后转 `current`）。
+- 条目仍为 `conceptEntry`，`@id`＝`q-`＋`sha256(key)` 前 16 位，`view`=`quotation`；`descrip type="quotation">true` 为类型标记。
+- 字段序：`key` → `quotation` → `formerId` → `subjectField` → `definition` → `relatedConcept` → `source` → `context` → `status` → `date` → `owner` → `view` → `section` → `order`（空值省略）。
+- 必填：key／source（原句）／target（中文译法）／source（依据）／definition（概念内涵，禁句义直译）／subjectField（只取受控表）／context（原句全文与出处）／date／owner；status=`candidate`。
+- 不入正文首现括注（`check terms` 不扫本文件）；`render` 拒绝 quotations，`zh/shu-yu-biao.md` 不出现 Q-T 条目。
+- 与 Q 层分离：Q 台账在 `baseline/citations/citations.json`；同一片段同一 hash 不得双登记（`citation-overlap` 门）。
+

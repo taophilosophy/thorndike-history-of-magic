@@ -19,7 +19,7 @@
 
 ## 后果
 
-* 两份 MD 由事实源变为生成物；读取器继续读 MD，迁移期输出应不变。
-* 载体表述须同步 `rules/03`、`rules/01` 与宪法 III；旧 ADR 不改写，由本 ADR 承接。
-* 全量切换前仍以两 MD 为可用视图；parity 未过不得删 Python、不得宣布切换完成。
-* 新增 `baseline/termbase/` 目录与 profile 文档；不新增根级条目，不新增数据库或 JSON 层。
+- 两份 MD 由事实源变为生成物；读取器继续读 MD，迁移期输出应不变。
+- 载体表述须同步 `rules/03`、`rules/01` 与宪法 III；旧 ADR 不改写，由本 ADR 承接。
+- 全量切换前仍以两 MD 为可用视图；parity 未过不得删 Python、不得宣布切换完成。
+- 新增 `baseline/termbase/` 目录与 profile 文档；不新增根级条目，不新增数据库或 JSON 层。

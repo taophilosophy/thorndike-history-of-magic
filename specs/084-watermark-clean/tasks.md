@@ -17,7 +17,7 @@
 | ID | 任务 | 产出 | 验收 | 状态 |
 | ---- | ---- | ---- | ---- | ---- |
 | T-10 | `thorndike wm` 命令族落地（`census`／`clean`／`verify`／`extract`），薄 CLI ＋可测库 API | `thorndike-core/src/wm.rs`、`cli.rs` 接线 | `clippy -D warnings -D unsafe_code` 零告警；`--help` 四子命令可列 | done |
-| T-11 | `wm census --kind object | baked`：对象级形态、载体分类、`b1_img` 下钻 | 逐本台账 JSONL | AC-01：58 本 49,859 行、`bad=0`，与上游台账页数一致 | done |
+| T-11 | `wm census --kind object|baked`：对象级形态、载体分类、`b1_img` 下钻 | 逐本台账 JSONL | AC-01：58 本 49,859 行、`bad=0`，与上游台账页数一致 | done |
 | T-12 | `wm census --kind mrc`：34 本全量 `/SMask` ＋前景层解码（替代 80 页抽样） | MRC 台账 | AC-07：全部页 `sm_done`／`fg_sampled` 为真 | done（偏差：以 PyMuPDF 全量扫描替代 Rust 子命令，`2026-12-27-full-review.md`） |
 | T-13 | 单测：合成夹具覆盖四类载体、`non_cleanable` 分支、路径围栏、缺输入退出码 | `wm::tests` | 新增用例通过；行覆盖 ≥90% | done（wm 25 单测） |
 

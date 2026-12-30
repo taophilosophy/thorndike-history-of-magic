@@ -22,7 +22,7 @@
 | `source_en.sha256` | 字符串 | 源段文本 SHA-256 |
 | `step1` | 字符串 | 忠实初译（不改写、不增删） |
 | `step2` | 字符串 | 语言优化稿（D-1…D-16 及目标语规范） |
-| `review` | 对象 | `{"verdict": "pass | issues", "issues": [...], "reviewer": "...", "evidence": "..."}` |
+| `review` | 对象 | `{"verdict": "pass|issues", "issues": [...], "reviewer": "...", "evidence": "..."}` |
 | `prompt_sha256` | 字符串 | 本批提示词模板哈希 |
 | `model` | 字符串 | 模型标识与版本 |
 | `terms_sha256` | 字符串 | 本批术语快照哈希 |

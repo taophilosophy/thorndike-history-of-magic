@@ -29,7 +29,7 @@
 | `zong-zhi-xing-shu.md` | `specs/043-pipeline-axioms/results/master-execution-plan-2026-11-18.md` | 公理化验证（043） |
 | `mu-lu-tiaomu-ti-li-gui-fan-jian-yi-shu.md` | `specs/059-toc-title-normalize/results/toc-title-style-proposal-2026-11-25.md` | 标题体例实施（059） |
 
-1. **活引用同步**（断链清零）：
+3. **活引用同步**（断链清零）：
    * `rules/layout.json`、`rules/01-repository-structure.md`：注销登记（见决策 1）。
    * `tools/check_doc_size.py`、`sep-core/src/checks/doc_size.rs`：`SCAN_DIRS` 删 `jian-yi-shu`（归档件仍在 `specs` 扫描面内，单体治理不豁免）。
    * `tools/check_academic.py`、`sep-core/src/checks/academic.rs`：`EXCLUDE_DIRS` 删 `jian-yi-shu`（`specs` 本就在排除面内）。
@@ -37,7 +37,7 @@
    * `tools/tests/test_rust_parity.py`、`tools/golden/cases/check_style/meta.json`、`tools/golden/cases/check_style/expected.json`：样式样本改指新路径。
    * `tools/golden/cases/check_summary/expected.json`：orphan 由 29 降为 20（删 9 个 `jian-yi-shu/*.md`）。
    * `specs/043-pipeline-axioms/spec.md`、`specs/059-toc-title-normalize/spec.md`：上位／互认指针改为新路径并注明归档来源。
-2. **历史引用不改**：ADR-0004/0007/0015/0067/0068/0076/0078 的路径、`specs/016` 执行记录、`specs/001/dir-rebuild/` 与 `specs/007/results/` 历史扫描件、`specs/064` 的任务书与迁移计划、`zh/qian-yan/` 项目日志、`specs/003` FR-001 的排除目录清单，均按“ADR 与执行记录只追加”保留原样；它们的旧路径是轨迹，不是活指针。
+4. **历史引用不改**：ADR-0004/0007/0015/0067/0068/0076/0078 的路径、`specs/016` 执行记录、`specs/001/dir-rebuild/` 与 `specs/007/results/` 历史扫描件、`specs/064` 的任务书与迁移计划、`zh/qian-yan/` 项目日志、`specs/003` FR-001 的排除目录清单，均按“ADR 与执行记录只追加”保留原样；它们的旧路径是轨迹，不是活指针。
 
 ## 替代方案
 
