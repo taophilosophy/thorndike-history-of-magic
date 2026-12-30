@@ -6,7 +6,7 @@
 * 英文底本：`en/` 为据扫描页逐页转写的忠实原文，保留原书页码锚点。
 * 中文译本：`zh/` 与 `en/` 路径逐字镜像，原书页码以脚注承载。
 * 工程治理：沿用 SEP-CN 项目的规则、任务状态机、术语与审校流程及 Rust 工具链；项目特定约定见 `rules/00-book-project.md`。
-* 许可与版权：[RIGHTS.md](RIGHTS.md)、[NOTICE](NOTICE)、[LICENSE](LICENSE)。
+* 许可与版权：[RIGHTS.md](RIGHTS.md)、[NOTICE](NOTICE)、[LICENSE](LICENSE)。**许可分层**：`LICENSE`（BSD-2-Clause）只覆盖代码与项目自有文本；原著转写随原著在各法域状态而定，俄译本 `ru/` 为无许可的内部校对材料，扫描件不入库——详见 `RIGHTS.md` §1 与 `NOTICE` §2。
 
 ## 当前阶段
 

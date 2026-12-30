@@ -1,22 +1,59 @@
 # 归属与第三方材料
 
-1. 原著
-   - 书名：A History of Magic and Experimental Science
-   - 作者：Lynn Thorndike（1882—1965）
-   - 出版：New York: Macmillan, 1923；New York: Columbia University Press, 1934—1958
-   - 本项目为简体中文翻译与校勘工程；原书在中华人民共和国境内已进入公有领域，见 `RIGHTS.md`。
+> 2026-12-30 重写（全仓审计 L-03，ADR-0172）：原第 1–3 条与登记事实不符（未提 5 本 HathiTrust 底本、未提卷 IV 的本地未署名扫描、把 IGNCA（仅对校）写成底本来源、`sep-core` 的改动规模表述失真、完全未提俄译本）。本版按 `baseline/sources.json`、`baseline/alt-sources.json`、`baseline/ru-sources.json` 与 `sep-core/` 实测重写。版权与公开边界见 `RIGHTS.md`。
 
-2. SEP-CN 项目
-   - 来源：https://github.com/taophilosophy/SEP-CN
-   - 许可：BSD-2-Clause
-   - 本项目沿用其规则库、ADR、任务状态机、术语与审校流程、GitBook 组织方式与 Rust 工具链设计；`rules/` 目录为 SEP-CN 对应内容的复用副本，项目特定覆盖见 `rules/00-book-project.md`。
-   - `sep-core/` 为 SEP-CN `sep-core`（commit `9c61660f9`）的完全独立副本（只加 59 处 `#[ignore]` 与 `BOOK-ADAPTATION.md`）；`baseline/termbase/` 术语／人名库、`tools/data/` 六轴数据表与 `zh/shu-yu-biao.md`、`zh/ren-ming-biao.md` 取自同一提交快照；`specs/{005,030,039,063,069,070,073}/spec.md` 为核心文本复刻，均注明来源（ADR-0134／0135／0136）。
+## 1 原著
 
-3. 扫描底本
-   - 各卷图像底本来自 Internet Archive 的 Digital Library of India 扫描件、ARLIMA 上传的 Google 扫描件，以及 IGNCA 中央考古图书馆（Central Archaeological Library, ASI）扫描件（经 Wayback Machine 存档获取）。
-   - 来源、哈希与页数登记于 `baseline/sources.json`；扫描件本身不纳入公开仓库。
+* 书名：*A History of Magic and Experimental Science*（八卷）
+* 作者：Lynn Thorndike（1882-07-24 — 1965-12-28）
+* 出版：New York: Macmillan, 1923（卷 I–II）；New York: Columbia University Press, 1934（卷 III–IV）、1941（卷 V–VI）、1958（卷 VII–VIII）
+* 本项目为简体中文翻译与原文治理工程，不是原著出版方，也不代表其立场。
+* 权利状态**分法域**：中国大陆自 2016-01-01 起公有领域；美国按 95 年保护期保守判定——卷 I–II 已公有领域（2019-01-01），卷 III–IV 约 2030-01-01、卷 V–VI 约 2037-01-01、卷 VII–VIII 约 2054-01-01；欧盟 2036-01-01。逐卷依据与公开边界见 `RIGHTS.md` §2–§4。
 
-4. 工具与依赖
-   - Rust 依赖及其许可见 `Cargo.lock` 与 `deny.toml` 的检查结果。
+## 2 本仓内容的许可分层
 
-如发现归属遗漏或错误，请通过仓库 issue 反馈。
+* 代码与工具（`thorndike-core/`、`sep-core/` 的本副本、`tools/data/`、CI 脚本）：BSD-2-Clause（`LICENSE`）。
+* 项目自有文本（`zh/` 译文、`rules/`、`specs/`、`baseline/` 清单与记录）：BSD-2-Clause，另有声明者除外。
+* 原著文本（`en/` 转写）：复原文本，随原著在各法域状态而定；本项目不对原著主张新版权。
+* 俄语译本（`ru/`）：**无许可**，见 §4；扫描件：不入库，见 §3 与 `RIGHTS.md` §6。
+
+## 3 扫描底本（8 本；文件不入库，仅登记哈希与页数）
+
+| 卷 | 底本来源 | 标识 |
+| --- | --- | --- |
+| I | HathiTrust / University of Michigan（Google 扫描） | `mdp.39015017128631` |
+| II | Internet Archive / Digital Library of India | `in.ernet.dli.2015.201717` |
+| III | HathiTrust / Ohio State University | `osu.32435027039825` |
+| IV | 未署名来源 PDF（本地接收，文件名 `4-1934.pdf`；ABBYY FineReader 8.0 扫描制作，2007-01-08） | `local-4-1934` |
+| V | HathiTrust / Ohio State University | `osu.32435027039809` |
+| VI | Internet Archive / ARLIMA（Google 扫描） | `ahistoryofmagicthorn6` |
+| VII | HathiTrust / Ohio State University | `osu.32435027039783` |
+| VIII | HathiTrust / Ohio State University | `osu.32435027039775` |
+
+* 8 本中 **5 本为 HathiTrust**（卷 I、III、V、VII、VIII），1 本 Internet Archive/DLI（卷 II），1 本 Internet Archive/ARLIMA（卷 VI），1 本为本地接收的未署名 ABBYY 扫描（卷 IV）。
+* 对校本（50 本）另登记于 `baseline/alt-sources.json`；学校／机构馆藏与 Digital Library of India、ARLIMA、IGNCA 等来源只在**对校**层面出现（IGNCA 不是任何一卷的底本来源）。
+* 数字化方使用条款与“只外发文本、不外发图像”的边界见 `RIGHTS.md` §6。
+
+## 4 俄语出版译本（`ru/`）
+
+* 译本：*История магии и экспериментальной науки*，Елена Ламанова 译，Клуб Касталия（Москва），2018 年。
+  * Книга I：第 1–12 章（源 `1.fb2`，无 ISBN 登记值）；Книга II：第 13–23 章（源 `2.fb2`，ISBN 978-5-519-60640-0）。
+* 著作权归译者与出版者所有；本仓**未取得许可**，也不授予任何再许可。
+* 用途：仅作中文翻译阶段的**内部校对对照**；`ru/` 不进入任何站点发布产物（`.gitbook.yaml` 只指向 `zh/SUMMARY.md`，`ru/SUMMARY.md` 为独立目录）。不得随镜像、打包或站点对外分发。
+* 残留风险与异议处置见 `RIGHTS.md` §5 与 §7。
+
+## 5 SEP-CN 项目
+
+* 来源：<https://github.com/taophilosophy/SEP-CN>；许可：BSD-2-Clause。
+* 复用范围：规则库与 ADR（`rules/`，本书覆盖层见 `rules/00-book-project.md`）、任务状态机、术语与审校流程、GitBook 组织方式、Rust 工具链设计；`specs/005／030／039／063／069／070／073` 等核心规格文本复刻（ADR-0134／0135／0136）。
+* `sep-core/`：以上游 `9c61660f9` 为基线的**完全独立副本**。实测：上游 161 个跟踪文件 → 本仓 **164** 个（新增 `BOOK-ADAPTATION.md`、`src/atomic_file.rs`、`src/ledger.rs`）；比较范围内 **74 个文件有差异**，其中仅 15 个是纯 `#[ignore]` 标注，其余含本地适配（只读化、错误显式化、patch-id 判据等）。逐项见 `sep-core/BOOK-ADAPTATION.md` 与 `sep-core/README.md`。
+* `baseline/termbase/` 术语／人名库与 `tools/data/` 六轴数据表取自同一提交快照；`zh/shu-yu-biao.md`、`zh/ren-ming-biao.md` 为其装配产物（ADR-0135）。
+
+## 6 工具与依赖
+
+* Rust 依赖及其许可：见 `Cargo.lock`、`deny.toml` 与 CI 的 `cargo deny check` 结果。
+* 站点仓（`taophilosophy.github.io`、`zola-sep`）的第三方材料另行登记（各自 `NOTICE`／`LICENSE`）。
+
+## 7 反馈
+
+如发现归属遗漏、来源标注错误或权利异议，请通过仓库 issue 或 GitHub 私密安全公告联系；处置流程见 `RIGHTS.md` §7。

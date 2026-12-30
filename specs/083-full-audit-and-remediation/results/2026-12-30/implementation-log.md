@@ -143,3 +143,15 @@
 | 关键标记快照（11 项） | `write_reports` 默认值、三语 `summary-links` 标记、layout 15 个 index、ADR-0172 行、CI layout 步骤、主题 `fmt` 门、壳仓 security.txt 步骤、`links.yml` PR 触发——全部在位 |
 | 站点运行 | 壳仓部署 `5a93c8c` success（线上 `build-info.json` 已随定时同步推进到 `0221f21b`／docs `7572be0a`／theme `8161a48`）；主题 `8161a48` build＋Pages success；`/security.txt` 与 `/zola-sep/security.txt` 均 200 |
 | 并发会话状态 | 其 21 个文件＋7 组未跟踪目录仍**未提交**，本轮未触碰；其提交后需按 `05-regression-guard.md` §3 复跑 |
+
+## 11 法律三项补全（用户“先把法律三项补上……ru 仅用于校对，不会直接公开到网站上”，2026-12-30 10:0x CST）
+
+| 条目 | 处置 | 落点 |
+| --- | --- | --- |
+| L-01 | `RIGHTS.md` 重写为**分法域**版本：中国（2016-01-01 公有领域）、美国（逐卷状态表：I–II 2019-01-01；III–IV 约 2030；V–VI 约 2037；VII–VIII 约 2054，取“视同已续展”的保守口径并写明理由与可修订路径）、欧盟（2036-01-01）；公开仓库内容边界落为 **A 可公开／B 有限摘录（单卷 ≤12 页、仅前置页）／C 不公开（III–VIII 正文连续转写与译文）** 三层 | `RIGHTS.md` §1–§4 |
+| L-02 | `ru/` 按所有者指示定为“**仅内部校对对照、不进入任何站点发布产物、无许可、不得随镜像/打包/站点分发**”；残余风险（公开仓库仍可获取）如实记录，异议即按 `RIGHTS.md` §7 下架 | `ru/README.md`、`RIGHTS.md` §5、`NOTICE` §4 |
+| L-03 | `NOTICE` 按 `sources.json`／`alt-sources.json`／`ru-sources.json`／`sep-core/` 实测重写：8 本底本 = 5 HathiTrust（I／III／V／VII／VIII）＋卷 II IA/DLI＋卷 VI IA/ARLIMA＋卷 IV 本地未署名 ABBYY；**IGNCA 仅对校、不是底本**；`sep-core` 记为上游 161→本仓 164 文件、74 个有差异、其中 15 个纯 `#[ignore]`、新增 3 文件（`BOOK-ADAPTATION.md`／`src/atomic_file.rs`／`src/ledger.rs`） | `NOTICE` §1–§7 |
+| L-04 | `README` 许可条目与 `CITATION.cff`（`license-url`＋注释）写明“`LICENSE` 的 BSD-2-Clause 只覆盖代码与项目自有文本；原著转写、俄译本与扫描件另按 `RIGHTS.md`／`NOTICE`” | `README.md`、`CITATION.cff`、`RIGHTS.md` §1 |
+| 防回归 | CI quality 增 `Legal boundary watch (vol III–VIII body text)`：扫 `en/` 卷 III–VIII 各文件 `<!-- p. -->` 锚数，单文件 >12 即 `::warning::`（**不阻断**本地继续转写，公开前须有许可或到达公版日）。本地以 PowerShell 5.1 实测：匹配 241 个文件、0 个越限、卷 VI 前置摘录 6 个锚 | `.github/workflows/ci.yml` |
+
+**未做（有意）**：不删除 `ru/` 正文、不删除卷 VI 的 6 页前置摘录、不改提交历史——三者在 A/B 层或经所有者明确保留；`RIGHTS.md` 已把边界写死，越界由 CI 告警提示。**验证**：`check doc-size` 419 文件 0 issue、`check junk` 0 error、`CITATION.cff` YAML 解析通过、`ru/README.md` 与 `RIGHTS/NOTICE` 三处表述一致。
