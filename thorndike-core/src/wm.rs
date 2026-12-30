@@ -11,7 +11,10 @@
 //! 约束：源 PDF 只读；输出另存；`#![forbid(unsafe_code)]` 由 crate 级属性保证。
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+use std::fs;
+use std::io;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 
 use lopdf::content::{Content, Operation};
 use lopdf::{Dictionary, Document, Object, ObjectId};
@@ -145,6 +148,149 @@ fn resolve(root: &Path, path: &Path) -> PathBuf {
 
 fn data_error(message: impl Into<String>) -> AppError {
     AppError::Data(message.into())
+}
+
+static TMP_SEQ: AtomicU64 = AtomicU64::new(0);
+
+/// 目标是否为符号链接或 Windows 重解析点（junction 等）。
+fn is_symlink_or_reparse(metadata: &fs::Metadata) -> bool {
+    if metadata.file_type().is_symlink() {
+        return true;
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt;
+        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x400;
+        return metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0;
+    }
+    #[cfg(not(windows))]
+    false
+}
+
+fn normalized_path_string(path: &Path) -> String {
+    let text = path.to_string_lossy().replace('\\', "/");
+    text.strip_prefix("//?/").unwrap_or(&text).to_string()
+}
+
+/// 规范化目标路径：已存在则 canonicalize；不存在则 canonicalize 父目录后拼接文件名（不创建任何目录）。
+fn normalized_existing_or_parent(path: &Path) -> Option<String> {
+    if let Ok(canonical) = fs::canonicalize(path) {
+        return Some(normalized_path_string(&canonical));
+    }
+    let absolute = if path.is_absolute() {
+        path.to_path_buf()
+    } else {
+        std::env::current_dir().ok()?.join(path)
+    };
+    let name = absolute.file_name()?;
+    let parent = absolute.parent()?;
+    let canonical_parent = fs::canonicalize(parent).ok()?;
+    Some(normalized_path_string(&canonical_parent.join(name)))
+}
+
+/// 守卫：拒绝输出与任一输入指向同一文件（含 `./` 别名、大小写变体与硬链接/符号链接同一目标）。
+fn ensure_output_distinct_from_inputs(output: &Path, inputs: &[&Path]) -> Result<(), AppError> {
+    for input in inputs {
+        let same = match (
+            normalized_existing_or_parent(output),
+            normalized_existing_or_parent(input),
+        ) {
+            (Some(out), Some(inp)) => {
+                #[cfg(windows)]
+                {
+                    out.eq_ignore_ascii_case(&inp)
+                }
+                #[cfg(not(windows))]
+                {
+                    out == inp
+                }
+            }
+            _ => crate::util::same_file(output, input),
+        };
+        if same {
+            return Err(data_error(format!(
+                "输出不得与输入文件相同（拒绝覆盖源 PDF）：{} ↔ {}",
+                output.display(),
+                input.display()
+            )));
+        }
+    }
+    Ok(())
+}
+
+struct TempPathGuard {
+    path: PathBuf,
+    keep: bool,
+}
+
+impl Drop for TempPathGuard {
+    fn drop(&mut self) {
+        if !self.keep {
+            let _ = fs::remove_file(&self.path);
+        }
+    }
+}
+
+/// `fs::rename` 直接原子替换目标（绝不先删目标），遇到短暂占用最多重试 3 次（每次退避 20ms）。
+fn rename_replace(tmp: &Path, out: &Path) -> io::Result<()> {
+    let mut last_err = None;
+    for attempt in 0..4u32 {
+        match fs::rename(tmp, out) {
+            Ok(()) => return Ok(()),
+            Err(err) => {
+                last_err = Some(err);
+                if attempt < 3 {
+                    std::thread::sleep(std::time::Duration::from_millis(20));
+                }
+            }
+        }
+    }
+    Err(last_err.unwrap_or_else(|| io::Error::other("rename 失败")))
+}
+
+/// PDF 原子另存：建父目录 → 同目录 `create_new` 临时文件 `save_to` + fsync → rename 替换目标。
+fn save_pdf_atomic(doc: &mut Document, out: &Path) -> Result<(), AppError> {
+    if let Ok(metadata) = fs::symlink_metadata(out)
+        && is_symlink_or_reparse(&metadata)
+    {
+        return Err(data_error(format!("拒绝写入符号链接/重解析点目标：{}", out.display())));
+    }
+    if let Some(parent) = out.parent()
+        && !parent.as_os_str().is_empty()
+    {
+        fs::create_dir_all(parent)
+            .map_err(|err| data_error(format!("创建输出目录失败 {}：{err}", parent.display())))?;
+    }
+    let file_name = out.file_name().and_then(|n| n.to_str()).unwrap_or("output.pdf");
+    let stamp = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_nanos());
+    let mut attempts = 0u32;
+    let (tmp, mut file) = loop {
+        let seq = TMP_SEQ.fetch_add(1, Ordering::Relaxed);
+        let tmp = out.with_file_name(format!(".{file_name}.tmp-{}-{stamp}-{seq}", std::process::id()));
+        match fs::OpenOptions::new().write(true).create_new(true).open(&tmp) {
+            Ok(file) => break (tmp, file),
+            Err(err) if err.kind() == io::ErrorKind::AlreadyExists && attempts < 16 => attempts += 1,
+            Err(err) => return Err(data_error(format!("创建临时输出文件失败 {}：{err}", tmp.display()))),
+        }
+    };
+    let mut guard = TempPathGuard {
+        path: tmp.clone(),
+        keep: false,
+    };
+    let result = (|| {
+        doc.save_to(&mut file)
+            .map_err(|err| data_error(format!("清洗文件写入临时文件失败 {}：{err}", out.display())))?;
+        file.sync_all()
+            .map_err(|err| data_error(format!("清洗文件刷盘失败 {}：{err}", out.display())))?;
+        drop(file);
+        rename_replace(&tmp, out).map_err(|err| data_error(format!("清洗文件落盘失败 {}：{err}", out.display())))
+    })();
+    if result.is_ok() {
+        guard.keep = true;
+    }
+    result
 }
 
 /// 向 `Outcome.data` 对象插入一项（本模块自用，与各域模块的私有同名 helper 同惯例）。
@@ -416,6 +562,9 @@ fn page_box_mismatch(doc: &Document, page_id: ObjectId) -> bool {
 }
 
 fn census_cmd(pdfs: &[PathBuf], out: &Path, root: &Path) -> Result<Outcome, AppError> {
+    let resolved_inputs: Vec<PathBuf> = pdfs.iter().map(|pdf| resolve(root, pdf)).collect();
+    let input_refs: Vec<&Path> = resolved_inputs.iter().map(PathBuf::as_path).collect();
+    ensure_output_distinct_from_inputs(out, &input_refs)?;
     let mut records = Vec::new();
     let mut failures = Vec::new();
     for pdf in pdfs {
@@ -466,6 +615,7 @@ fn census_cmd(pdfs: &[PathBuf], out: &Path, root: &Path) -> Result<Outcome, AppE
 
 /// 抽取水印模板：记录图像字典参数与原始压缩流哈希，供烘焙类配准使用。
 fn extract_cmd(pdf: &Path, out: &Path, root: &Path) -> Result<Outcome, AppError> {
+    ensure_output_distinct_from_inputs(out, &[pdf])?;
     if !pdf.is_file() {
         return Err(AppError::Missing(format!("PDF 不存在：{}", rel(root, pdf))));
     }
@@ -542,11 +692,10 @@ fn extract_cmd(pdf: &Path, out: &Path, root: &Path) -> Result<Outcome, AppError>
 }
 
 fn clean_cmd(pdf: &Path, out: &Path, kind: &str, stats: &Path, root: &Path) -> Result<Outcome, AppError> {
+    ensure_output_distinct_from_inputs(out, &[pdf, stats])?;
+    ensure_output_distinct_from_inputs(stats, &[pdf])?;
     if !pdf.is_file() {
         return Err(AppError::Missing(format!("PDF 不存在：{}", rel(root, pdf))));
-    }
-    if crate::util::same_file(pdf, out) {
-        return Err(data_error("wm clean 输出不得覆盖源 PDF"));
     }
     match kind {
         "object" => clean_object(pdf, out, stats, root),
@@ -902,6 +1051,8 @@ fn invert_baked_band(samples: &mut [u8], width: usize, band_top: usize, band_h: 
 /// 烘焙类清洗：仅处理 `FlateDecode` + 单通道（`DeviceGray`）的整页主图，
 /// 逐页反解底带；不可分离页标 `non_cleanable` 并跳过。
 fn clean_baked(pdf: &Path, out: &Path, stats: &Path, root: &Path) -> Result<Outcome, AppError> {
+    ensure_output_distinct_from_inputs(out, &[pdf, stats])?;
+    ensure_output_distinct_from_inputs(stats, &[pdf])?;
     let mut doc = Document::load(pdf).map_err(|err| data_error(format!("PDF 读取失败：{err}")))?;
     let pages = doc.get_pages();
     let page_count = pages.len();
@@ -1002,8 +1153,7 @@ fn clean_baked(pdf: &Path, out: &Path, stats: &Path, root: &Path) -> Result<Outc
     }
 
     let pruned = doc.prune_objects();
-    doc.save(out)
-        .map_err(|err| data_error(format!("清洗文件落盘失败 {}：{err}", rel(root, out))))?;
+    save_pdf_atomic(&mut doc, out)?;
     let (sha, bytes) = sha256_file(out).map_err(|err| data_error(format!("输出哈希失败：{err}")))?;
 
     let stats_value = json!({
@@ -1298,6 +1448,8 @@ fn inner_watermark_names(doc: &Document, form_id: ObjectId) -> HashSet<Vec<u8>> 
 
 /// 对象类清洗：删水印 `Do` 与资源项，全量重写。
 fn clean_object(pdf: &Path, out: &Path, stats: &Path, root: &Path) -> Result<Outcome, AppError> {
+    ensure_output_distinct_from_inputs(out, &[pdf, stats])?;
+    ensure_output_distinct_from_inputs(stats, &[pdf])?;
     let mut doc = Document::load(pdf).map_err(|err| data_error(format!("PDF 读取失败：{err}")))?;
     let pages = doc.get_pages();
     let page_count = pages.len();
@@ -1409,8 +1561,7 @@ fn clean_object(pdf: &Path, out: &Path, stats: &Path, root: &Path) -> Result<Out
     }
 
     let pruned = doc.prune_objects();
-    doc.save(out)
-        .map_err(|err| data_error(format!("清洗文件落盘失败 {}：{err}", rel(root, out))))?;
+    save_pdf_atomic(&mut doc, out)?;
 
     let (sha, bytes) = sha256_file(out).map_err(|err| data_error(format!("输出哈希失败：{err}")))?;
     let stats_value = json!({
@@ -1444,6 +1595,7 @@ fn clean_object(pdf: &Path, out: &Path, stats: &Path, root: &Path) -> Result<Out
 }
 
 fn verify_cmd(pdf: &Path, cleaned: &Path, out: &Path, root: &Path) -> Result<Outcome, AppError> {
+    ensure_output_distinct_from_inputs(out, &[pdf, cleaned])?;
     for path in [pdf, cleaned] {
         if !path.is_file() {
             return Err(AppError::Missing(format!("PDF 不存在：{}", rel(root, path))));
@@ -2357,5 +2509,144 @@ mod tests {
         assert_eq!(paeth(0, 255, 0), 255); // p=255，pb=0 最小
         assert_eq!(paeth(0, 0, 255), 0); // p=-255，pc=「|-255-255|=255」与 pa=255 并列，pa≤pc 取 a
         assert_eq!(paeth(5, 5, 5), 5); // p=5，三者皆 0，按 a 优先
+    }
+
+    struct TempDirGuard(PathBuf);
+
+    impl Drop for TempDirGuard {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+
+    fn assert_no_tmp_leftover(dir: &Path) {
+        let mut stack = vec![dir.to_path_buf()];
+        while let Some(current) = stack.pop() {
+            for entry in std::fs::read_dir(&current).unwrap().flatten() {
+                let path = entry.path();
+                if path.is_dir() {
+                    stack.push(path);
+                } else {
+                    let name = entry.file_name().to_string_lossy().to_string();
+                    assert!(!name.contains(".tmp-"), "不应残留临时文件：{}", path.display());
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn clean_stats_and_out_colliding_with_source_pdf_are_refused() {
+        let dir = temp_dir("wm-collide-clean");
+        let _guard = TempDirGuard(dir.clone());
+        let src = dir.join("src.pdf");
+        synth_pdf(&src);
+        let before = std::fs::read(&src).unwrap();
+
+        // 1) 位置参数统计输出路径 --stats 与源 PDF 相同
+        let err = clean_cmd(&src, &dir.join("clean.pdf"), "object", &src, Path::new(".")).unwrap_err();
+        assert_eq!(err.exit_code(), 3);
+
+        // 2) 通过 run 分派：./ 别名与 src.pdf 同文件
+        let err = run(
+            &WmWhat::Clean {
+                pdf: PathBuf::from("src.pdf"),
+                out: dir.join("clean.pdf"),
+                kind: "object".to_string(),
+                stats: PathBuf::from("./src.pdf"),
+            },
+            &dir,
+        )
+        .unwrap_err();
+        assert_eq!(err.exit_code(), 3);
+
+        // 3) --out 与源 PDF 的 ./ 别名
+        let dot_src = dir.join(".");
+        let err = clean_cmd(
+            &src,
+            &dot_src.join("src.pdf"),
+            "object",
+            &dir.join("st.json"),
+            Path::new("."),
+        )
+        .unwrap_err();
+        assert_eq!(err.exit_code(), 3);
+
+        #[cfg(windows)]
+        {
+            // 4) 大小写变体 SRC.PDF
+            let upper = dir.join("SRC.PDF");
+            assert!(clean_cmd(&src, &upper, "object", &dir.join("st.json"), Path::new(".")).is_err());
+            assert!(clean_cmd(&src, &dir.join("o.pdf"), "object", &upper, Path::new(".")).is_err());
+        }
+
+        assert_eq!(std::fs::read(&src).unwrap(), before, "源 PDF 字节不得被改动");
+        assert!(!dir.join("st.json").exists());
+        assert_no_tmp_leftover(&dir);
+    }
+
+    #[test]
+    fn census_and_verify_out_colliding_with_inputs_are_refused() {
+        let dir = temp_dir("wm-collide-other");
+        let _guard = TempDirGuard(dir.clone());
+        let src = dir.join("src.pdf");
+        synth_pdf(&src);
+        let before = std::fs::read(&src).unwrap();
+
+        let err = census_cmd(&[src.clone()], &src, Path::new(".")).unwrap_err();
+        assert_eq!(err.exit_code(), 3);
+        let err = run(
+            &WmWhat::Census {
+                pdfs: vec![src.clone()],
+                out: src.clone(),
+            },
+            &dir,
+        )
+        .unwrap_err();
+        assert_eq!(err.exit_code(), 3);
+
+        let cleaned = dir.join("cleaned.pdf");
+        std::fs::copy(&src, &cleaned).unwrap();
+        let err = verify_cmd(&src, &cleaned, &src, Path::new(".")).unwrap_err();
+        assert_eq!(err.exit_code(), 3);
+        let err = verify_cmd(&src, &cleaned, &cleaned, Path::new(".")).unwrap_err();
+        assert_eq!(err.exit_code(), 3);
+
+        let extract_err = extract_cmd(&src, &src, Path::new(".")).unwrap_err();
+        assert_eq!(extract_err.exit_code(), 3);
+
+        assert_eq!(
+            std::fs::read(&src).unwrap(),
+            before,
+            "census/verify/extract 不得覆盖输入 PDF"
+        );
+        assert_no_tmp_leftover(&dir);
+    }
+
+    #[test]
+    fn clean_creates_missing_nested_parent_dirs_atomically_without_leftovers() {
+        let dir = temp_dir("wm-nested-out");
+        let _guard = TempDirGuard(dir.clone());
+        let src = dir.join("src.pdf");
+        synth_pdf(&src);
+
+        for kind in ["object", "baked"] {
+            let out = dir.join(kind).join("out/sub/clean.pdf");
+            let stats = dir.join(kind).join("stats/deep/st.json");
+            let outcome = clean_cmd(&src, &out, kind, &stats, Path::new(".")).unwrap();
+            assert!(outcome.is_ok());
+            let reopened = Document::load(&out).unwrap();
+            assert_eq!(reopened.get_pages().len(), 1);
+            assert!(stats.is_file());
+            assert_no_tmp_leftover(&dir);
+        }
+
+        // 已存在的不同路径目标正常原子替换
+        let existing = dir.join("existing.pdf");
+        std::fs::write(&existing, b"stale content").unwrap();
+        let stats = dir.join("existing-stats.json");
+        clean_cmd(&src, &existing, "object", &stats, Path::new(".")).unwrap();
+        let reopened = Document::load(&existing).unwrap();
+        assert_eq!(reopened.get_pages().len(), 1);
+        assert_no_tmp_leftover(&dir);
     }
 }
