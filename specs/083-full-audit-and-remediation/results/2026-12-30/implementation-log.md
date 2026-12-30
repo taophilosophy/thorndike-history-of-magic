@@ -155,3 +155,5 @@
 | 防回归 | CI quality 增 `Legal boundary watch (vol III–VIII body text)`：扫 `en/` 卷 III–VIII 各文件 `<!-- p. -->` 锚数，单文件 >12 即 `::warning::`（**不阻断**本地继续转写，公开前须有许可或到达公版日）。本地以 PowerShell 5.1 实测：匹配 241 个文件、0 个越限、卷 VI 前置摘录 6 个锚 | `.github/workflows/ci.yml` |
 
 **未做（有意）**：不删除 `ru/` 正文、不删除卷 VI 的 6 页前置摘录、不改提交历史——三者在 A/B 层或经所有者明确保留；`RIGHTS.md` 已把边界写死，越界由 CI 告警提示。**验证**：`check doc-size` 419 文件 0 issue、`check junk` 0 error、`CITATION.cff` YAML 解析通过、`ru/README.md` 与 `RIGHTS/NOTICE` 三处表述一致。
+
+**同批一致性修正**：`baseline/sources.json` 的 `rights_basis` 补“托管地美国／欧盟逐卷评估见 `RIGHTS.md` §2–§4、III–VIII 保守视同受保护”；ADR-0146 追加补记（原“入库公开”按 2026-12-30 指示读作“入库仅供内部校对”，与 `RIGHTS.md` §5／`NOTICE` §4 对齐，不改历史、不删正文）。`tests/json_validity` 对更新后的 `sources.json` 1/1 通过；`check doc-size` 419 文件 0 issue；CI 的 `Legal boundary watch` 在 `72f0559` 实跑输出“vol III–VIII 无越过 B 层的正文页锚”（无告警），run `52662041142` success。
