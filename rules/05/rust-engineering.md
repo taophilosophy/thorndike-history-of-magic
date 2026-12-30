@@ -38,24 +38,24 @@
 **R4.1** CI 应跑 `cargo fmt --all -- --check`、`cargo build --release --locked`、`cargo test --locked`、`cargo clippy --all-targets --locked -- -D warnings -D unsafe_code`、`cargo doc --no-deps`（`RUSTDOCFLAGS=-D warnings`）。
 **R4.2** `unsafe` 应一律禁止；crate 级 `#![forbid(unsafe_code)]`、`[workspace.lints.rust] unsafe_code = "forbid"` 与 CI 的 `-D unsafe_code` 应同时存在。
 **R4.3** 行为变更应先有黄金／差分／性质测试；`sep golden --all` 应为 31/31 或在变更说明中逐项登记。
-**R4.4** release 二进制应 ≤10 MB；超出应以 `cargo bloat` 报告并给出裁剪方案，不应静默放宽预算。
-- owner：§4；判定器：Rust CI、`sep golden --all`、`results/t065-bloat.md`；偏离出口：ADR。
+**R4.4** release 二进制按 crate 分档预算（ADR-0173）：`thorndike` ≤10 MB、`sep` ≤16 MB（含完整上游命令面）；超出应以 `cargo bloat` 报告并给出裁剪方案，不应静默放宽预算。
+- owner：§4；判定器：Rust CI、`cargo bloat --release --crates`、`specs/089-cache-build-cleanup-optimization/results/2026-12-31-cache-build-metrics.json`；偏离出口：ADR。
 
 ## 5 缓存
 
-**R5.1** 缓存应按 ADR-0111 表 1 分类；每类应有路径、所有者、默认动作、预算、保留期、保护级、失效条件。
+**R5.1** 缓存应按 ADR-0111 表 1 与 ADR-0173 本书落点分类；每类应有路径、所有者、默认动作、预算、保留期、保护级、失效条件；预算按类别去重核算于 `class_budgets`（`rust-build` 合计 4 GiB，含根 `target` 各子目录，保留 `target/release`）。
 **R5.2** CI 缓存键应含 OS＋`rustc -V`＋`Cargo.lock` 哈希＋profile／target；不应缓存整仓 `target`；`restore-keys` 不应跨工具链误命中。
-**R5.3** 应每周做一次净构复验（清 `target` 与 CI 缓存跑全门）；连续 4 周无“缓存假绿”才可宣称稳定。
-**R5.4** 超预算应只告警并写报告；不应自动删除；`--go` 应显式。
-- owner：§5；判定器：`sep clean --cache --json`、CI job summary、`results/cache-policy.md`；偏离出口：ADR-0111。
+**R5.3** 应每周做一次净构复验（无缓存作业清 `target` 跑全门，见 `.github/workflows/ci.yml` 的 `clean-build`）；连续 4 周无“缓存假绿”才可宣称稳定。
+**R5.4** 超预算应只告警（`W_CACHE_OVER_BUDGET`）并写报告；不应自动删除；`--go` 应显式。
+- owner：§5；判定器：`sep clean --cache --json`、CI job summary、`specs/089-cache-build-cleanup-optimization/spec.md` §3.1；偏离出口：ADR-0111、ADR-0173。
 
 ## 6 清理
 
-**R6.1** `sep clean --cache` 应默认干跑；`--go` 才删除；应覆盖构建、测试、运行报告、会话草稿、工具缓存、站点缓存／产物、Python 缓存与 CI 工件。
-**R6.2** `.secrets/`、`.env`、`en/`、`html/`、`zh/`、`baseline/` 应受保护；符号链接目标、仓外路径、未登记目录应拒绝。
+**R6.1** `sep clean --cache` 应默认干跑；`--go` 才删除；应覆盖构建、测试、运行报告、会话草稿、工具缓存、站点缓存／产物、Python 缓存与 CI 工件；`--include-site` 对站点候选生效。
+**R6.2** `.secrets/`、`.env`、`en/`、`zh/`、`baseline/`、`_sources/`、`.specify/` 应受保护；`REQUIRED_PATHS` 按本书实际存在性核验（不含上游 `html/`）；符号链接目标、仓外路径、未登记目录应拒绝。
 **R6.3** 删除前应输出 path／files／bytes／budget／over_budget／retention／eligible／reason；失败应逐项报告，不应静默跳过。
-**R6.4** `check junk` 与 `sep clean --check --strict` 应双绿；根目录白名单变更应同提交更新 `rules/layout.json` 与 `rules/01` 表。
-- owner：§6；判定器：`sep clean --cache --json`、`sep clean --check --strict`、`sep check junk`、`results/cleanup-policy.md`；偏离出口：ADR-0111。
+**R6.4** `check junk` 与 `sep clean --check --strict` 应双绿，后者并入 CI 硬门（ADR-0173）；根目录白名单变更应同提交更新 `rules/layout.json` 与 `rules/01` 表。
+- owner：§6；判定器：`sep clean --cache --json`、`sep clean --check --strict`、`sep check junk`、`specs/089-cache-build-cleanup-optimization/spec.md` §3.3；偏离出口：ADR-0111、ADR-0173。
 
 ## 7 CI 第三方白名单
 
@@ -77,7 +77,7 @@
 
 **R9.1** 标准采用“条款级对标，不认证”（Q3 裁 A）；不应声称 ISO／GB 认证或等级保护测评。
 **R9.2** 标准号、版本、现行状态应按 `rules/03` 核证后写入 `rules/standards.json`；未核证只写“候选”。
-**R9.3** 软件工程与供应链标准的条款承接、证据与缺口见 `specs/070-full-rust-migration/results/engineering-standards-matrix.md`；ISO/IEC 25010 仅用于 `sep-core` 工具质量，不用于译文质量。
+**R9.3** 软件工程与供应链标准的条款承接、证据与缺口见 `specs/089-cache-build-cleanup-optimization/spec.md` §1 与 `results/2026-12-31-audit-ledger.md`（继承 SEP-CN 的 `specs/070-full-rust-migration/results/*.md` 路径在本书不存在，按 `rules/00` §8 读作参照）；ISO/IEC 25010 仅用于 `sep-core` 工具质量，不用于译文质量。
 - owner：§9；判定器：`sep check standards`、`sep check standards-table --check`；偏离出口：`rules/standards.json` 的 `deviations`／`not_adopted`。
 
 ## 10 证据与偏离

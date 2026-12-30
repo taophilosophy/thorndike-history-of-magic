@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+* 全仓逐项审计与缓存／构建／清理治理（2026-12-31，ADR-0173／`specs/089`）：修 ADR-0170 引入的 fb2 缺源 CI 红灯（`W_FB2_SOURCE_MISSING` 显式跳过、源在位完整比对）；修 `sep clean --check --strict` 恒红（`html` 保护件适配本书）与 `sep clean --cache` 漏报根 `target` 51.6 GiB、空转 `--include-site`、超预算无告警；`sep clean --check --strict` 并入 CI 硬门；`[profile.dev]` 调试信息瘦身；CI 缓存键含 `rustc -V` 并增每周无缓存净构复验；模块化 release 预算（thorndike ≤10 MB／sep ≤16 MB）；逐项台账与既往 48 项＋X 组重审入库。
+
 ### Security
 
 * 全仓审计与仓库卫生（2026-12-25，ADR-0154／`specs/083`）：移出 61 项误入库文件（15 个 `specs/**/results/**/*.py`、40 个与 `baseline/witnesses/textlayer/` 重复的 `stage/` 文件、6 个 `.out/.err` 日志，本地文件保留）；新增 `thorndike check junk` Git 索引卫生门禁（控制字符／反斜杠／`..`／段尾空格或点号、`.py`、`.pdf`、>10 MiB、重复路径）；GitHub `main` ruleset 增 `non_fast_forward`，启用 secret scanning push protection；SonarCloud 质量门由 ERROR 恢复 **OK**、未解决问题 **14 → 0**。
@@ -46,6 +50,7 @@
 * `rules/adr/0131`–`0133` 与 `specs/001-critical-en-base-text` 文本同步记录。
 
 * OCR 产物即 Markdown 与分语言 markdownlint 剖面（2026-12-25，ADR-0153）：Markdown 为 en／ru／zh 正文正本，TEI P5／ALTO 4.4／JSONL 保留为审计证据层；新增 `.markdownlint/base.markdownlint.jsonc` 共享核心与 `en/`、`ru/`、`zh/` 目录级剖面；全部 OCR 轮次与草稿转 Markdown 后按语言剖面把关。
+
 ### Changed
 
 * 宪法 **v1.1.2**（2026-12-25，ADR-0154）：第 I 条文字基准同步 ADR-0145（默认正确文本取各卷最新订正重印／再版读法，初版初印保留为底本扫描记录与页锚基准）。
@@ -66,6 +71,7 @@
 * 标准登记联网复核记录（2026-12-19，见评估记录；“待核”条目已更新状态、来源与检索日）。
 
 * 页边段落小标题重分类（2026-12-26，D-22）：本书页边与段首齐平的短文字不是注释，重定为页边段落小标题（side-head）；`layout.jsonl` `margin_notes`→`margin_headings`，`transcription.rs` 校验与测试同步；`en/` 保持段首加粗 run-in；证据 `results/2026-12-26-margin-headings-reclassification.md`。
+
 ### Fixed
 
 * 扫描件水印清洗更正与终验收口（2026-12-28，ADR-0155／`specs/084-watermark-clean`）：修复烘焙类水印“Google”字标深色墨残留（标准墨色 min=49、放大变体墨色 min=9，108 页）与深色内容重叠页。改「字标区」（0.25–0.45×页宽、距底 ≤220 px）阈值 9 判据；`verify` 增字标区深色残留硬判据；新增深色重叠闭运算判据（字标区 `<9` 掩码半径 20 px 方窗，重叠 >0 即 `non_cleanable`），7 页（vol7 p26、vol1-3915 p2、vol6-arlima p748、vol3 p88、vol7 p40、vol6-osu p787、vol6-arlima p750）按 FR-04 不硬清；`verify` 要求不可清洗页主图逐像素未动；`wm` 单测 25 项。重洗 5 本后终态：烘焙 11 本 9,506 页＝**9,453 页清洗＋53 页 `non_cleanable`**（46 JPEG 封面书票＋7 深色重叠），对象 2 本 1,910 页清洗（另 2 页无载体），45 本／38,441 页零载体登记，合计 49,859 页。终验：PyMuPDF 13/13 逐页全绿（底带外零差异、原 0／255 零改动、底带非二值 0、字标区一致、不可清洗页未动）、Xpdf 文本层 13/13 逐字节相同、守恒 13/13、幂等 13/13、`check sources` ok；证据 `specs/084-watermark-clean/results/2026-12-28-overlap-fix-acceptance.md`（取代 2026-12-27 验收报告）。

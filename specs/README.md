@@ -14,6 +14,8 @@
 * **085** — [085-toolchain-ironlaw](085-toolchain-ironlaw/spec.md)：工具链铁律与工具链／依赖升级（LLVM 原生、淘汰 MSVC 通道、禁 GNU；ADR-0156）。状态：**已完成（2026-12-27）**（main 推送 `1bb4ace`，CI 四工作流全绿；工具链切换、依赖升级、门禁与本机清理已执行；仅余两项需管理员权限的残余卸载待执行，见规格“本机清理执行记录”）。
 * **086** — [086-witness-registry-align](086-witness-registry-align/spec.md)：witness 登记册与检查器契约对齐（K 组补正）。根因三重：registry 生成器（Python）违约、契约条 20 路径与判重规则不兼容逐本子目录布局、registry 漏登 3 本 `strip=no-op` 副本。以 `thorndike witness registry` 重塑 48 条＋澄清契约条 20＋修正检查器四处口径。状态：**已完成（2026-12-27）**；`witness check` 首次跑绿（0 error、22 `W_WIT_ARCHIVED` 告警）。**2026-12-28 续**：`textfree` 明文删后改用 `witness check --archive`（归档 tar 流式校验，48 件全绿、0 error／0 warning）。
 * **087** — [087-book-llm-prompt-ledger](087-book-llm-prompt-ledger/spec.md)：书籍版 LLM 初译提示词与 JSONL 分治账本（承 SEP-CN ADR-0139／0140，本书 ADR-0157）。状态：规范与模板就位（`fan-yi-mu-ban.md` v1.0，ST1／ST2／ST3＋D-1…D-16＋页锚 `[^pgN]`／脚注 `[^fnN]`／圈号守恒）；`sep-core` 已移植账本与门禁强校验（T-4 done，`0bf23bb`），只读账本预演通过（T-5 done，2026-12-28，`results/2026-12-28-ledger-preflight.md`）；收口 T-6 完成（2026-12-28，`3e613ad`／`81c7d71`，CI 52288164015 全绿）；中译暂停期不启用六轴硬门，试金石待中译恢复后另批。
+* **088** — [088-rounds-write-and-ledger-rustify](088-rounds-write-and-ledger-rustify/spec.md)：轮次写入与台账修复 Rust 化（三门前置于 `rounds write`／`check`／`alto --validate`；用户 2026-12-30 裁定 Q6 选项 A 批准）。状态：已批待执行，本批 089 不实施。
+* **089** — [089-cache-build-cleanup-optimization](089-cache-build-cleanup-optimization/spec.md)：全仓逐项审计、缓存／构建／垃圾清理治理优化与既往重审（ADR-0173；用户 2026-12-31 逐项裁定 Q1–Q8）。状态：实施中；逐项台账 `results/2026-12-31-audit-ledger.md`、既往重审 `results/2026-12-31-prior-audit-rereview.md`。
 
 ## SEP-CN 流程规格复刻（参照文本；ADR-0136）
 

@@ -1,0 +1,86 @@
+{
+  "schema": "thorndike-cache-build-metrics/1",
+  "baseline": {
+    "head": "989283e605eaeeb65d6608588a6c0c3711d969fe",
+    "cargo_lock_sha256": "bf7ecbba7d2dddd052d87e702e14c3d4839b75f5ed0dbfec520596fe3a68de6e",
+    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "host": "x86_64-pc-windows-gnullvm",
+    "tracked_files": 2088,
+    "rust_files": 180,
+    "lock_packages": 171,
+    "coverage": {
+      "thorndike_core": { "lines": 18802, "total": 20646, "percent": 91.07 },
+      "sep_core": { "lines": 48435, "total": 65914, "percent": 73.48 }
+    },
+    "release_binaries_bytes": {
+      "thorndike.exe": 5550592,
+      "sep.exe": 14342656
+    },
+    "disk_bytes": {
+      "target": 51626868144,
+      "target_debug": 21767100000,
+      "target_audit_work": 20072000000,
+      "target_llvm_cov_target": 5756000000,
+      "target_gnullvm_trial": 2331000000,
+      "target_release": 1633000000,
+      "_sources": 19327000000,
+      "state": 4331786027,
+      "script": 24128363,
+      "mimosa": 83360069,
+      "cargo_registry": 2684354560
+    },
+    "budgets_bytes": {
+      "rust_build": 4294967296,
+      "build_accel": 2147483648,
+      "tool_cache": 1073741824,
+      "run_report": 1073741824,
+      "session_draft": 1073741824,
+      "python_cache": 104857600,
+      "site_cache": 1073741824,
+      "thorndike_release": 10485760,
+      "sep_release": 16777216
+    },
+    "ci": {
+      "head_run": 52793821672,
+      "conclusion": "failure",
+      "failed_test": "real_repository_governance_checks_pass",
+      "error": "E_INPUT: fb2: 无法读取 _sources/1.fb2"
+    },
+    "clean_cache_candidates": 4,
+    "clean_strict_issues": ["保护件缺失：html"],
+    "clean_strict_junk_targets": 39,
+    "state_expired_over_30d": 0,
+    "script_expired_over_7d": { "files": 7, "bytes": 9493 }
+  },
+  "after": {
+    "head": "待本批提交",
+    "target_bytes": 1610612736,
+    "target_gib_approx": 1.5,
+    "_sources_bytes_unchanged": 18716653245,
+    "freed_bytes": 52057196817,
+    "freed_gib": 48.48,
+    "deleted_items": 71,
+    "release_binaries_bytes": {
+      "thorndike.exe": 5555712,
+      "sep.exe": 14349312
+    },
+    "gates": {
+      "check_toolchain": 0,
+      "sep_check_layout": 0,
+      "sep_clean_check_strict": 0,
+      "check_repo": 0,
+      "check_repo_fb2_matches": true,
+      "sep_clean_cache_warnings": ["W_CACHE_OVER_BUDGET"]
+    }
+  },
+  "decisions": {
+    "Q1": "fb2 缺源显式跳过并告警；源在位时完整比对",
+    "Q2": "最小适配 sep-core/src/checks/clean.rs 并并入 CI 硬门",
+    "Q3": "逐项复核后删除 A+B+C 组；_sources/ 与 state/ 保留期内文件零改动",
+    "Q4": "[profile.dev] 调试信息瘦身 + CI 缓存键与每周净构复验",
+    "Q5": "按 crate/模块拆分预算：thorndike ≤10 MB、sep ≤16 MB",
+    "Q6": "新建 specs/089 并完整入库",
+    "Q7": "仅实施缓存/构建/清理相关＋CI 红灯＋文档口径同步",
+    "Q8": "小步中文提交直推 main 并验证 GitHub CI"
+  }
+}

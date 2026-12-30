@@ -14,6 +14,7 @@
 | `.github/workflows/format.yml` | markdownlint 只读作业（ADR-0133；`defaults.run.shell: pwsh`，ADR-0156）：pull_request 用 pwsh 收集改动 Markdown（`git diff --name-only`＋`Where-Object` 排除 `en/` 与禁改区，`Set-Content` 落 `$env:RUNNER_TEMP\lint-files.txt`），以 `bunx markdownlint-cli2@0.25.0` 只读检查（告警级）；push main／workflow_dispatch 只读全量默认规则面与 en／ru／zh 三条硬门；不提供 `--fix` 自动改写 PR（避免机械改写；修复由人工会话执行）。 | pull_request / push main / 手动 |
 | `.github/dependabot.yml` | Cargo 依赖与 GitHub Actions 每周一 04:00 UTC 自动升级 PR（每类最多 5 个未合 PR） | weekly |
 
+* **2026-12-31 缓存与清理治理增补（ADR-0173／specs/089）**：`ci.yml` 两处 `rust-cache` 的 `key` 显式含 OS＋`rustc -V`＋`rust-toolchain.toml`／`Cargo.lock` 哈希，`restore-keys` 限于同 `rustc -V` 前缀以防跨工具链误命中；quality 作业新增 `sep --json clean --cache --json`（告警级预算报告，超预算发 `W_CACHE_OVER_BUDGET`）、`sep --json clean --check --strict`（硬门，与 `thorndike --json check junk` 双绿）；新增 `clean-build` 作业，仅在定时／手动触发时无缓存净构复验（`cargo clean` 后跑 fmt／clippy／release build／test／`check toolchain`／`sep clean --check --strict`），落实 R5.3。
 * `markdownlint` 自 2026-12-17 起纳入 CI（只读；不得对 `en/` 或 `zh/` 运行 `--fix`；配置以根 `.markdownlint-cli2.jsonc` 为准，ADR-0121）。`en/` 只读为硬门（2026-12-21 复测 9 文件 0 issue）；默认规则面对全仓只读为告警级，**2026-12-23 在 0.24.2 上复测基线为 44,068 issues／120 files**（主要为 MD055 表头/分隔管对齐 28,358、MD056 表格列数 14,183、MD060 1,020 等历史表格式债，登记 R11 专项），不得将其表述为“仅继承表格式告警”，也不得新增问题不计数；0.25.0 升版后基线以首次 CI 日志为准。本地实跑入口：`bun run "$HOME/.bun/install/global/node_modules/markdownlint-cli2/markdownlint-cli2-bin.mjs" --config .markdownlint-cli2.jsonc`（本机 `bunx` 包装损坏，直接用 `bun run`，见 2026-12-18 复核）；联网环境可用 `bun x markdownlint-cli2@0.25.0`。
 * 第三方 action 白名单（`rules/05/rust-engineering.md` §7，ADR-0128／ADR-0133）：格式类（markdownlint-cli2）、分析类（dependabot、dependency-review、lychee、CodeQL、Scorecard；`dependency-review` 为 PR 阻断式例外，其余只产报告）、构建支持类（actions/checkout、actions/upload-artifact、dtolnay/rust-toolchain、Swatinem/rust-cache、oven-sh/setup-bun、github/codeql-action）、PDF（weasyprint／mdconv，本书未用）。构建支持类的理由与替代：checkout／toolchain／cache 为 Rust 构建必需（替代为手工 `git`／`rustup`／`sccache`，维护成本更高），setup-bun 仅用于 markdownlint 运行时（替代为固定本地二进制或 `bun x` 联网下载，前者可复现更好），upload-artifact 用于 SARIF 归档（替代为仅日志，丢失结构化告警）。新增 action 须钉 SHA；分析类不默认阻断。
 * `check repo` 不含 `_sources/` 底本哈希（CI 无底本）；本地全量用 `thorndike check all`，`sources` 含 8 底本与 50 对校本（58 本口径；`baseline/alt-sources.json`；2026-12-21 经 D-13／ADR-0138 由 43 扩增、经 ADR-0139／0140 复核更正为 57，2026-12-22 经 D-18／ADR-0144 卷 IV 收口为 58）；术语／人名门禁为 `sep termbase` 六项。CI 工具版本钉（`CARGO_DENY_VERSION`／`CARGO_LLVM_COV_VERSION`／`BUN_VERSION`／`MARKDOWNLINT_CLI2_VERSION`）与残余供应链风险见 ADR-0141、`DEPENDENCIES.md`；`check repo` 自 ADR-0156 起含第 8 项 `check toolchain`。
@@ -49,6 +50,8 @@
 | `./target/release/thorndike --json check toolchain` | 工具链铁律门禁（活体宿主＋配置＋工作流＋deny；ADR-0156） |
 | `cargo run --locked --release -- check repo` | 仓库门禁（项数以 `check repo --json` 为准，不含底本哈希） |
 | `./target/release/sep --json check layout` | `rules/layout.json` ≡ `rules/01` 目录表、入库容器 index／豁免、specs 子项准入（ADR-0172；本地同命令可直接复跑） |
+| `./target/release/sep --json clean --cache --json` | 缓存分类预算报告（adr-0111／0173；超预算只告警 `W_CACHE_OVER_BUDGET`） |
+| `./target/release/sep --json clean --check --strict` | 临时物与保护件硬门（R6.4；与 `thorndike check junk` 双绿） |
 | `cargo run --locked --release -- check all` | 本地全量（需 `_sources/` 底本与对校本在位） |
 
 * 二进制、`target/`、`_sources/`、`state/`、`script/` 不得入库（`.gitignore`）；CI 无 bin 入库断言（可另立）但 `check junk` 以 `rules/layout.json` 为单一源核查根目录。

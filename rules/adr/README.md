@@ -206,6 +206,7 @@
 | [0170](0170-FB2前言路径修正与render-check并入仓库门禁.md) | FB2 前言路径修正与 `fb2 render --check` 并入仓库门禁：`foreword_path()` 落**编目录**（原落章子目录，ADR-0168 执行补遗误删错路径文件却未修生成器）；重渲 `ru/` 与 `ru-paragraphs.jsonl`（4 行断链）；新增 `CheckWhat::Fb2` 并入 `check all`／`check repo`（CI 经 `check repo` 覆盖），登记缺失且未显式 `--registry` 时跳过；J1–J3 改判“部分完成”；3 单测＋阴性对照 | accepted（2026-12-30） |
 | [0171](0171-勘误记录契约与工具同源.md) | 勘误记录契约与工具同源：`errata.schema.json` 为单一事实源，`errata.rs` 枚举／必需字段常量须与之一致（7 项同源核对，`E_ERRATA_SCHEMA_DRIFT`／`E_ERRATA_SCHEMA_MISSING`）；修 schema `record_only` 分支枚举（增 `slip_typo`，依契约 §2 第 23 行），E-1001 由不合规转合规（36/36）；ADR-0149 三字段 `adjudicator`／`second_read`／`escalation` 落地（schema 5 条条件分支、契约、spec §3.4、任务书、`errata.rs` 校验、人读表“裁定主体”列）；5 单测 | accepted（2026-12-30） |
 | [0172](0172-2026-12-30全仓审计整改裁定与新增门禁.md) | 2026-12-30 全仓与三站点审计整改裁定：`sep check` 默认只读；ADR 状态机读规范＋`tests/adr_index.rs`；`tests/json_validity.rs`；CI `sep check layout`（layout 20 红清零）；SUMMARY 控制字符拒绝＋链接计数标记；`links.yml` PR 档；主题 `cache-enabled`／`fmt` 门／security.txt 双落盘；主仓 ruleset 不加 required checks；CodeQL 4 条书面 dismiss（留缓解事实与回归条件）；法律三项与 `cli.rs` 写域项后置 | accepted（2026-12-30） |
+| [0173](0173-缓存构建与清理治理的本书适配.md) | 缓存、构建与清理治理的本书适配（089 审计整改）：fb2 缺源显式跳过＋告警修 CI 红灯；最小适配 `sep-core/src/checks/clean.rs`（去 `html`、补根 `target` 分级候选、实现 `--include-site`、超预算告警、`_sources` 跳过）；`sep clean --check --strict` 并入 CI 硬门；`[profile.dev]` 调试信息瘦身；模块化 release 预算（thorndike ≤10 MB／sep ≤16 MB）；CI 缓存键含 rustc 与周净构复验 | accepted（2026-12-31） |
 
 ## 编号分界与上游 ADR 处置（ADR-0131，2026-12-19）
 

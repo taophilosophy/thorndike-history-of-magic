@@ -127,7 +127,7 @@ P5 G-Proof 按 `results/t173-academic-checklist.md` 逐项验收：copyedit、pa
 
 | 标准／框架 | 承接正文 | 判定器／证据 | 状态 |
 | ---- | ---- | ---- | ---- |
-| ISO/IEC 25010:2023 | `rules/05/rust-engineering.md` §4 | `cargo test`／`clippy`／`bloat`；`results/t065-bloat.md` | 仅工具质量；候选 |
+| ISO/IEC 25010:2023 | `rules/05/rust-engineering.md` §4 | `cargo test`／`clippy`／`bloat`；`specs/089-cache-build-cleanup-optimization/results/2026-12-31-cache-build-metrics.json` | 仅工具质量；候选 |
 | ISO/IEC 25040:2024 | `rules/05/rust-engineering.md` §10 | 基线、预算、复算记录 | 候选；2011 版已撤销 |
 | ISO/IEC/IEEE 29119 系列 | `rules/05/rust-engineering.md` §4 | 单测、黄金、parity 报告 | 候选 |
 | ISO/IEC 5055:2021 | `rules/05/rust-engineering.md` §4 | clippy 基线、结构度量 | 候选 |
@@ -140,4 +140,4 @@ P5 G-Proof 按 `results/t173-academic-checklist.md` 逐项验收：copyedit、pa
 | GB/T 38674-2020 | `rules/05/rust-engineering.md` §4 | clippy、错误码、审计 | 候选；复审结论待核 |
 | GB/T 22239-2019 | — | — | 不采纳（静态站＋CLI，非定级对象） |
 
-矩阵与缺口见 `specs/070-full-rust-migration/results/engineering-standards-matrix.md`；不得在未核证时写“符合某标准”。
+矩阵与缺口见 `specs/089-cache-build-cleanup-optimization/spec.md` §1 与 `results/2026-12-31-audit-ledger.md`（上游 `specs/070/results/engineering-standards-matrix.md` 在本书不适用）；不得在未核证时写“符合某标准”。

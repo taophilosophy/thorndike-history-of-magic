@@ -1,0 +1,178 @@
+{
+  "tool": "sep",
+  "command": "clean",
+  "ok": false,
+  "exit_code": 1,
+  "warnings": [],
+  "errors": [
+    {
+      "level": "error",
+      "code": "E_CLEAN",
+      "message": "1 项问题"
+    }
+  ],
+  "data": {
+    "targets": [
+      {
+        "path": "specs/001-critical-en-base-text/results/001-k2/logs/extract_v1.log",
+        "kind": "file"
+      },
+      {
+        "path": "specs/001-critical-en-base-text/results/001-k2/logs/extract_v2.log",
+        "kind": "file"
+      },
+      {
+        "path": "specs/001-critical-en-base-text/results/001-k2/logs/extract_v6.log",
+        "kind": "file"
+      },
+      {
+        "path": "specs/001-critical-en-base-text/results/001-k2/logs/probe_A.log",
+        "kind": "file"
+      },
+      {
+        "path": "specs/001-critical-en-base-text/results/001-k2/logs/probe_B.log",
+        "kind": "file"
+      },
+      {
+        "path": "specs/001-critical-en-base-text/results/001-k2/logs/strip_A.log",
+        "kind": "file"
+      },
+      {
+        "path": "specs/001-critical-en-base-text/results/001-k2/logs/strip_B.log",
+        "kind": "file"
+      },
+      {
+        "path": "specs/001-critical-en-base-text/results/001-k3-vol4fix/scripts/__pycache__",
+        "kind": "dir"
+      },
+      {
+        "path": "state/001-lane-V1.1/__pycache__",
+        "kind": "dir"
+      },
+      {
+        "path": "state/001-lane-V1.2/__pycache__",
+        "kind": "dir"
+      },
+      {
+        "path": "state/build-c0.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/build-release-2026-12-20.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/cargo-test-2026-12-20.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/cargo-test-2026-12-20b.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/cargo-test-2026-12-20c.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/cargo-test-2026-12-20d.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/cargo-test-2026-12-20e.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/clippy-2026-12-20.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/clippy-c0.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/deny-c0.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/deny-check.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/doc-2026-12-20.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/doc-c0.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/download_candidates_2026-12-18.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/fmt-c0.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/fmt-check.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/fmt-check2.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/l1-ink.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/render-hash-audit.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/t2.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/t3.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/test-c0.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/test-final-2026-12-20.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/thorndike-test.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/toc-alt/crosscheck.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/toc-alt/locate.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/toc-alt/render-all.log",
+        "kind": "file"
+      },
+      {
+        "path": "state/toc-alt/render.log",
+        "kind": "file"
+      },
+      {
+        "path": "target",
+        "kind": "dir"
+      }
+    ],
+    "issues": [
+      "保护件缺失：html"
+    ],
+    "ok": false
+  }
+}

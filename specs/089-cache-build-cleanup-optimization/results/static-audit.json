@@ -1,0 +1,4014 @@
+{
+  "baseline": {
+    "head": "989283e605eaeeb65d6608588a6c0c3711d969fe",
+    "tracked": 2088,
+    "timestamp": "2026-12-30T16:54:33.510Z"
+  },
+  "jsonErrors": [],
+  "jsonlErrors": [],
+  "utf8Errors": [
+    "specs/001-critical-en-base-text/results/l1-trial/fixture-root/en/assets/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/v1-p13-f01.png"
+  ],
+  "bom": [],
+  "crlf": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "baseline/errata/errata.schema.json",
+    "baseline/toc.json",
+    "baseline/transcription/vol1/pages.jsonl",
+    "baseline/witnesses/textlayer/registry.json",
+    "rules/05/site.md",
+    "rules/09-process-standard.md",
+    "rules/README.md",
+    "rules/adr/0048-术语落地差异处置标准.md",
+    "rules/adr/0049-孤立希腊字母文字化体例.md",
+    "rules/adr/0063-中文体例归一入s2.4双轴与转换保真不变量.md",
+    "rules/adr/0074-术语在线解禁重抓.md",
+    "rules/adr/0138-底本升级为初版初印高清扫描.md",
+    "rules/adr/0139-历史对校本筛查与全量保留.md",
+    "rules/adr/0169-rounds比较判据改造断词归并与词级差异分类.md",
+    "rules/reference/translation-methodology/08-templates/00-translation-brief.md",
+    "rules/reference/translation-methodology/08-templates/01-terminology-record.md",
+    "rules/reference/translation-methodology/08-templates/02-style-decision.md",
+    "rules/reference/translation-methodology/08-templates/03-review-report.md",
+    "rules/reference/translation-methodology/08-templates/04-quality-scorecard.md",
+    "rules/reference/translation-methodology/08-templates/05-defect-log.md",
+    "rules/reference/translation-methodology/08-templates/06-delivery-signoff.md",
+    "rules/reference/translation-methodology/08-templates/07-task-book.md",
+    "rules/reference/translation-methodology/08-templates/08-four-piece-set.md",
+    "rules/standards.json",
+    "sep-core/src/checks/terms.rs",
+    "specs/001-critical-en-base-text/execution-log.md",
+    "specs/001-critical-en-base-text/plan.md",
+    "specs/001-critical-en-base-text/results/001-k1/2026-12-23-textlayer-probe.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/summary.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol3_1934_osu.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol3_1934_zl-28b2561b.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol3_1934_zl-5c157f2b.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol3_1934_zl-804aec2b.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol3_1960_ignca38120.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol4_1934_ignca38121.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol4_1934_spread.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol4_1934_zl-64265af4.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol4_1934_zl-6770f786.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol4_1960_dli.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol5_1941_ignca38122.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol5_1941_osu.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol5_1941_zl-0e7c0126.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol5_1941_zl-2fe8da3e.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol5_1959_dli.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol7_1958_ignca38124.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol7_1958_osu.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol7_1958_zl-31471eed.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol7_1958_zl-4839cbdb.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol7_1958_zl-59e7c4ca.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol7_1958_zl-74cf406c.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol7_1958_zl-b6d05d67.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol8_1958_ignca38125.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol8_1958_osu.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol8_1958_zl-50e12d2c.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol8_1958_zl-611995c7.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/audit/vol8_1958_zl-b3ff962c.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/check/vol3_1934_osu.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/check/vol3_1934_zl-28b2561b.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/check/vol3_1934_zl-5c157f2b.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/check/vol3_1934_zl-804aec2b.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/check/vol4_1934_spread.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/check/vol4_1934_zl-64265af4.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/check/vol4_1934_zl-6770f786.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/check/vol5_1941_osu.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/check/vol5_1941_zl-0e7c0126.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/check/vol5_1941_zl-2fe8da3e.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/check/vol7_1958_osu.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/check/vol7_1958_zl-31471eed.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/check/vol7_1958_zl-4839cbdb.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/check/vol7_1958_zl-59e7c4ca.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/check/vol7_1958_zl-74cf406c.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/check/vol7_1958_zl-b6d05d67.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/check/vol8_1958_osu.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/check/vol8_1958_zl-50e12d2c.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/check/vol8_1958_zl-611995c7.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/check/vol8_1958_zl-b3ff962c.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/check_all.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/check_summary.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/extract_summary.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/reextract_summary.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/logs/strip_summary.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/manifest.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/parity/summary.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/parity/summary_vol4_1934_spread.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/registry.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/registry/vol3_1934_osu.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/registry/vol3_1934_zl-28b2561b.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/registry/vol3_1934_zl-5c157f2b.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/registry/vol3_1934_zl-804aec2b.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/registry/vol4_1934_spread.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/registry/vol4_1934_zl-64265af4.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/registry/vol4_1934_zl-6770f786.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/registry/vol5_1941_osu.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/registry/vol5_1941_zl-0e7c0126.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/registry/vol5_1941_zl-2fe8da3e.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/registry/vol7_1958_osu.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/registry/vol7_1958_zl-31471eed.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/registry/vol7_1958_zl-4839cbdb.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/registry/vol7_1958_zl-59e7c4ca.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/registry/vol7_1958_zl-74cf406c.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/registry/vol7_1958_zl-b6d05d67.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/registry/vol8_1958_osu.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/registry/vol8_1958_zl-50e12d2c.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/registry/vol8_1958_zl-611995c7.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/registry/vol8_1958_zl-b3ff962c.json",
+    "specs/001-critical-en-base-text/results/001-k2-wave2/report_stats.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/summary.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol1_1923_bedrosian.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol1_1923_bwb-c0abp560.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol1_1923_northeastern.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol1_1923_princeton.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol1_1923_umich-39015004052919.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol1_1923_umich-39015019194565.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol1_1923_umich.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol1_1923_zl-71cc84ad.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol1_1929_dli.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol1_1929_zl-a67d0506.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol2_1923_bedrosian.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol2_1923_bwb-c0abp563.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol2_1923_bwb-s0bfn076.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol2_1923_bwb-y0eby618.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol2_1923_dli.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol2_1923_ia-historyofmagicex0002unse.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol2_1923_northeastern.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol2_1923_princeton.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol2_1923_umich-39015019175507.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol2_1923_zl-41d3531f.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol2_1923_zl-8630a075.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol2_1923_zl-c28b08ae.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol2_1923_zl-f79b2d45.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol2_1929_arlima.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol6_1941_ignca38123.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol6_1941_osu-32435027039791.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol6_1941_zl-3b0ba1ff.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol6_1941_zl-effb2b4e.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol6_1941_zl-f53c1ccb.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol6_1941_zl-fda0694d.json",
+    "specs/001-critical-en-base-text/results/001-k2/audit/vol6_arlima.json",
+    "specs/001-critical-en-base-text/results/001-k2/logs/hashes.json",
+    "specs/001-critical-en-base-text/results/001-k2/logs/per_copy.json",
+    "specs/001-critical-en-base-text/results/001-k2/manifest.json",
+    "specs/001-critical-en-base-text/results/001-k2/parity/summary.json",
+    "specs/001-critical-en-base-text/results/001-k2/parity/summary_vol1_1923_bedrosian.json",
+    "specs/001-critical-en-base-text/results/001-k2/registry.json",
+    "specs/001-critical-en-base-text/results/001-k3-vol4fix/before-30p.json",
+    "specs/001-critical-en-base-text/results/001-k3-vol4fix/before-30p.jsonl",
+    "specs/001-critical-en-base-text/results/001-k3-vol4fix/both-30p.json",
+    "specs/001-critical-en-base-text/results/001-k3-vol4fix/both-30p.jsonl",
+    "specs/001-critical-en-base-text/results/001-k3-vol4fix/k020-30p.json",
+    "specs/001-critical-en-base-text/results/001-k3-vol4fix/k020-30p.jsonl",
+    "specs/001-critical-en-base-text/results/001-k3-vol4fix/scripts/probe_gap.json",
+    "specs/001-critical-en-base-text/results/001-lane-V1.1/2026-12-29-b0-third-read-adjudication.json",
+    "specs/001-critical-en-base-text/results/001-lane-V1.2/transcription-plan.md",
+    "specs/001-critical-en-base-text/results/2026-12-24-l1-not-applicable.json",
+    "specs/001-critical-en-base-text/results/2026-12-28-toc-crosscheck/checks.txt",
+    "specs/001-critical-en-base-text/results/2026-12-28-toc-crosscheck/crosscheck.json",
+    "specs/001-critical-en-base-text/results/2026-12-28-toc-ocr/checks.txt",
+    "specs/001-critical-en-base-text/results/2026-12-28-toc-structure/checks.txt",
+    "specs/001-critical-en-base-text/results/2026-12-28-toc-structure/paths.tsv",
+    "specs/001-critical-en-base-text/results/2026-12-28-toc-structure/report.md",
+    "specs/001-critical-en-base-text/results/2026-12-29-summary-one-to-one/checks.txt",
+    "specs/001-critical-en-base-text/results/2026-12-29-toc-translation/checks.txt",
+    "specs/001-critical-en-base-text/results/2026-12-29-toc-translation/terms-used.tsv",
+    "specs/001-critical-en-base-text/results/2026-12-29-toc-translation/translation.tsv",
+    "specs/001-critical-en-base-text/results/2026-12-30-approved-rulings-errata-list.md",
+    "specs/001-critical-en-base-text/results/2026-12-30-vol4-p261-table/content-draft.jsonl",
+    "specs/001-critical-en-base-text/results/copy-registry-addendum-2026-12-21.json",
+    "specs/001-critical-en-base-text/results/l1-trial/fixture-root/en/assets/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/v1-p13-f01.png",
+    "specs/001-critical-en-base-text/spec.md",
+    "specs/001-critical-en-base-text/tasks.md",
+    "specs/083-full-audit-and-remediation/results/2026-12-30/consolidated-metrics.json",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/00_Front_Matter.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/01_The_Outlook_at_the_Opening_of_the_Fourteenth_Century.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/02_John_XXII_and_the_Occult_Arts.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/03_Alchemy_of_the_Later_Middle_Ages.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/04_Alchemical_Works_Ascribed_to_Arnald_of_Villanova.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/05_John_Dastin_Alchemist.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/06_Perscrutator.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/07_Exafrenon_and_Icocedron.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/08_Weather_Records.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/09_The_Precious_New_Pearl_of_Petrus_Bonus_Lombardus_of_Ferrara.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/10_The_Speculum_Alchimiae_of_Nicolaus_De_Comitibus.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/11_Ortolanus_and_His_Influence.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/12_Andalo_Di_Negro_and_Profatius_Judaeus.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/13_Paolo_Dabbaco_Dagomari.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/14_Petrarch_and_Some_Friars.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/15_Augustine_of_Trent.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/16_Gentile_Da_Foligno_and_Fourteenth_Century_Medicine.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/17_John_of_Saxony_and_John_De_Lineriis.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/18_Firminus_De_Bellavalle.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/19_Geoffrey_of_Meaux.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/20_John_De_Murs_and_the_Conjunction_of_1345.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/21_John_of_Eschenden.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/22_John_of_Rupescissa.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/23_Calculator_and_the_Rise_of_Mathematical_Physics.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/24_John_De_Dondis_and_Scientific_Measurement.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/25_Oresme_on_Astrology.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/26_Oresme_on_Magic_and_Fascination.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/27_Oresme_on_Marvels_of_Nature.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/28_Henry_of_Hesse.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/29_Other_Opponents_of_the_Occult.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/30_Guy_De_Chauliac_and_His_Contemporaries.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/31_Works_on_Poisons.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/32_Encyclopedias_of_the_Fourteenth_Century.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/33_An_Anonymous_Treatise_in_Six_Books_on_Metaphysics_and_Natural_Philosophy.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/34_Astrology_of_the_Later_Fourteenth_Century.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/35_Antonius_De_Monte_Ulmi.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/36_The_Alchemical_Correspondence_of_Thomas_of_Bologna_and_Bernard_of_Treves.md",
+    "zh/Volume_III_Fourteenth_and_Fifteenth_Centuries/37_Other_Alchemy_of_the_Later_Fourteenth_Century.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/00_Front_Matter.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/35_The_Early_Scholastics.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/36_Adelard_of_Bath.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/37_William_of_Conches.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/38_Some_Twelfth_Century_Translators_Chiefly_of_Astrology_from_the_Arabic.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/39_Bernard_Silvester_Astrology_and_Geomancy.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/40_Saint_Hildegard_of_Bingen.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/41_John_of_Salisbury.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/42_Daniel_of_Morley_and_Roger_of_Hereford.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/43_Alexander_Neckam_on_the_Natures_of_Things.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/44_Moses_Maimonides.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/45_Hermetic_Books_in_the_Middle_Ages.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/46_Kiranides.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/47_Prester_John_and_the_Marvels_of_India.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/48_The_Pseudo_Aristotle.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/49_Solomon_and_the_Ars_Notoria.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_IV_The_Twelfth_Century/50_Ancient_and_Medieval_Dream_Books.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/00_Foreword.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/51_Michael_Scot.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/52_William_of_Auvergne.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/53_Thomas_of_Cantimpre.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/54_Bartholomew_of_England.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/55_Robert_Grosseteste.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/56_Vincent_of_Beauvais.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/57_Early_Thirteenth_Century_Medicine.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/58_Petrus_Hispanus.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/59_Albertus_Magnus/00_Albertus_Magnus.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/60_Thomas_Aquinas.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/61_Roger_Bacon/00_Roger_Bacon.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/62_The_Speculum_Astronomiae.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/63_Three_Treatises_Ascribed_to_Albert.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/64_Experiments_and_Secrets.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/65_Experiments_and_Secrets.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/66_Picatrix.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/67_Guido_Bonatti_and_Bartholomew_of_Parma.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/68_Arnald_of_Villanova.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/69_Raymond_Lull.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/70_Peter_of_Abano.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/71_Cecco_D_Ascoli.md",
+    "zh/Volume_II_The_First_Thirteen_Centuries_of_Our_Era/Book_V_The_Thirteenth_Century/72_Conclusion.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/00_Front_Matter.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/38_The_Lullian_Alchemical_Collection.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/39_Blasius_of_Parma.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/40_Jacobus_Angelus_on_the_Comet_of_1402.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/41_Astrological_Prediction.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/42_Pierre_D_Ailly.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/43_Jean_Gerson.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/44_Astrological_Surgery_and_Medicine.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/45_Giovanni_Da_Fontana.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/46_Michael_Savonarola.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/47_Antonio_Guaineri.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/48_John_De_Fundis_and_Giorgio_Anselmi.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/49_Nicholas_of_Hungary_and_Niccolo_De_Comitibus.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/50_Theology_and_Astrology.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/51_Censors_of_Superstition.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/52_Two_Liberal_Inquisitors.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/53_Alchemy_Through_the_Fifteenth_Century.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/54_Conrad_Heingarter_of_Zurich_as_an_Astrologer.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/55_Conrad_Heingarter_as_a_Physician.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/56_Humanism_in_Relation_to_Natural_and_Occult_Science.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/57_Comets_and_Courts.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/58_Astrological_Predictions.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/59_Magic_in_Dispute_I.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/60_Magic_in_Dispute_II.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/61_Astrology_at_Bay_I.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/62_Astrology_at_Bay_II.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/63_Ficino_the_Philosophaster.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/64_Jerome_Torrella_on_Astrological_Images.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/65_A_Physician_of_Florence.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/66_The_Attack_on_Pliny.md",
+    "zh/Volume_IV_Fourteenth_and_Fifteenth_Centuries/67_Conclusion.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/00_Front_Matter.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/01_Introduction.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Abbreviations.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/24_The_Story_of_Nectanebus_or_the_Alexander_Legend_in_the_Early_Middle_Ages.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/25_Post_Classical_Medicine.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/26_Pseudo_Literature_in_Natural_Science.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/27_Other_Early_Medieval_Learning.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/28_Arabic_Occult_Science_of_the_Ninth_Century.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/29_Latin_Astrology_and_Divination_Especially_in_the_Ninth_Tenth_and_Eleventh_Centuries.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/30_Gerbert_and_the_Introduction_of_Arabic_Astrology.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/31_Anglo_Saxon_Salernitan_and_Other_Latin_Medicine_in_Manuscripts_from_the_Ninth_to_the_Twelfth_Century.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/32_Constantinus_Africanus_C_1015_1087.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/33_Treatises_on_the_Arts_Before_the_Introduction_of_Arabic_Alchemy.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_III_The_Early_Middle_Ages/34_Marbod.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/00_Foreword.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/13_The_Book_of_Enoch.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/14_Philo_Judaeus.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/15_The_Gnostics.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/16_The_Christian_Apocrypha.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/17_Recognitions_of_Clement_and_Simon_Magus.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/18_The_Confession_of_Cyprian.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/19_Origen_and_Celsus.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/20_Other_Christian_Discussion_Before_Augustine.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/21_Christianity_and_Natural_Science.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/22_Augustine_on_Magic_and_Astrology.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_II_Early_Christian_Thought/23_Fusion_of_Pagan_and_Christian_Thought.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/00_Foreword.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/02_Plinys_Natural_History/00_Plinys_Natural_History.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/03_Seneca_and_Ptolemy_Natural_Divination_and_Astrology.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/04_Galen/00_Galen.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/05_Ancient_Applied_Science_and_Magic.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/06_Plutarchs_Essays.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/07_Apuleius_of_Madaura.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/08_Philostratus_Life_of_Apollonius_of_Tyana.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/09_Attacks_upon_Superstition.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/10_Spurious_Mystic_Writings.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/11_Neo_Platonism.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/12_Aelian_Solinus_and_Horapollo.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Designation_of_Manuscripts.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/List_of_Works_Frequently_Cited_by_Author_and_Date_of_Publication_or_Brief_Title.md",
+    "zh/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Preface.md",
+    "zh/Volume_VIII_The_Seventeenth_Century/00_Front_Matter.md",
+    "zh/Volume_VIII_The_Seventeenth_Century/24_Natural_History_Especially_of_Animals.md",
+    "zh/Volume_VIII_The_Seventeenth_Century/25_Botany.md",
+    "zh/Volume_VIII_The_Seventeenth_Century/26_Pharmacy.md",
+    "zh/Volume_VIII_The_Seventeenth_Century/27_Chemical_Courses_and_Manuals.md",
+    "zh/Volume_VIII_The_Seventeenth_Century/28_Robert_Boyle.md",
+    "zh/Volume_VIII_The_Seventeenth_Century/29_Other_Exponents_of_Experimentation.md",
+    "zh/Volume_VIII_The_Seventeenth_Century/30_Academies_and_Scientific_Societies.md",
+    "zh/Volume_VIII_The_Seventeenth_Century/31_Miscellaneous_and_Popular_Science.md",
+    "zh/Volume_VIII_The_Seventeenth_Century/32_Astrology_After_1650.md",
+    "zh/Volume_VIII_The_Seventeenth_Century/33_Alchemy_and_Chemistry_After_1650.md",
+    "zh/Volume_VIII_The_Seventeenth_Century/34_Medicine_and_Physiology.md",
+    "zh/Volume_VIII_The_Seventeenth_Century/35_Physiognomy.md",
+    "zh/Volume_VIII_The_Seventeenth_Century/36_Divination.md",
+    "zh/Volume_VIII_The_Seventeenth_Century/37_Mental_Disease_and_Magic.md",
+    "zh/Volume_VIII_The_Seventeenth_Century/38_Illicit_Magic.md",
+    "zh/Volume_VIII_The_Seventeenth_Century/39_Sir_Isaac_Newton.md",
+    "zh/Volume_VIII_The_Seventeenth_Century/40_The_Last_Decade.md",
+    "zh/Volume_VIII_The_Seventeenth_Century/General_Index.md",
+    "zh/Volume_VIII_The_Seventeenth_Century/Index_of_Manuscripts.md",
+    "zh/Volume_VII_The_Seventeenth_Century/00_Front_Matter.md",
+    "zh/Volume_VII_The_Seventeenth_Century/01_Backward_Glances.md",
+    "zh/Volume_VII_The_Seventeenth_Century/02_Kepler_and_Galileo.md",
+    "zh/Volume_VII_The_Seventeenth_Century/03_Their_Contemporaries.md",
+    "zh/Volume_VII_The_Seventeenth_Century/04_Francis_Bacon.md",
+    "zh/Volume_VII_The_Seventeenth_Century/05_Astrology_to_1650.md",
+    "zh/Volume_VII_The_Seventeenth_Century/06_Alchemy_and_Iatro_Chemistry_to_1650.md",
+    "zh/Volume_VII_The_Seventeenth_Century/07_Daniel_Sennert.md",
+    "zh/Volume_VII_The_Seventeenth_Century/08_Van_Helmont.md",
+    "zh/Volume_VII_The_Seventeenth_Century/09_Mineralogy.md",
+    "zh/Volume_VII_The_Seventeenth_Century/10_Natural_Magic.md",
+    "zh/Volume_VII_The_Seventeenth_Century/11_Discussion_of_Magic_in_Portugal_and_Spain.md",
+    "zh/Volume_VII_The_Seventeenth_Century/12_Interest_in_the_Occult_at_German_Universities.md",
+    "zh/Volume_VII_The_Seventeenth_Century/13_The_Cursus_Philosophicus_or_Physicus_Before_Descartes.md",
+    "zh/Volume_VII_The_Seventeenth_Century/14_Mersenne_and_Gassendi.md",
+    "zh/Volume_VII_The_Seventeenth_Century/15_The_Scotist_Revival.md",
+    "zh/Volume_VII_The_Seventeenth_Century/16_Morins_Astrologia_Gallica.md",
+    "zh/Volume_VII_The_Seventeenth_Century/17_Drebbel_and_Digby.md",
+    "zh/Volume_VII_The_Seventeenth_Century/18_Harvey_and_Patin.md",
+    "zh/Volume_VII_The_Seventeenth_Century/19_Descartes.md",
+    "zh/Volume_VII_The_Seventeenth_Century/20_The_Underground_World_of_Kircher_and_Becher.md",
+    "zh/Volume_VII_The_Seventeenth_Century/21_Artificial_Magic_and_Technology.md",
+    "zh/Volume_VII_The_Seventeenth_Century/22_Huygens.md",
+    "zh/Volume_VII_The_Seventeenth_Century/23_Physics_and_Astronomy_After_Descartes.md",
+    "zh/Volume_VI_The_Sixteenth_Century/00_Front_Matter.md",
+    "zh/Volume_VI_The_Sixteenth_Century/31_Post_Copernican_Astronomy.md",
+    "zh/Volume_VI_The_Sixteenth_Century/32_The_New_Stars.md",
+    "zh/Volume_VI_The_Sixteenth_Century/33_Astrology_After_1550.md",
+    "zh/Volume_VI_The_Sixteenth_Century/34_The_Catholic_Reaction.md",
+    "zh/Volume_VI_The_Sixteenth_Century/35_Adversaries_of_Astrology.md",
+    "zh/Volume_VI_The_Sixteenth_Century/36_Medicine_After_1550.md",
+    "zh/Volume_VI_The_Sixteenth_Century/37_Libavius_and_Chemical_Controversy.md",
+    "zh/Volume_VI_The_Sixteenth_Century/38_The_Sixteenth_Century_Naturalists.md",
+    "zh/Volume_VI_The_Sixteenth_Century/39_The_Lore_of_Gems.md",
+    "zh/Volume_VI_The_Sixteenth_Century/40_Cesalpino_S_View_of_Nature.md",
+    "zh/Volume_VI_The_Sixteenth_Century/41_Efforts_Towards_a_Christian_Philosophy_of_Nature.md",
+    "zh/Volume_VI_The_Sixteenth_Century/42_For_and_Against_Aristotle.md",
+    "zh/Volume_VI_The_Sixteenth_Century/43_Natural_Philosophy_and_Natural_Magic.md",
+    "zh/Volume_VI_The_Sixteenth_Century/44_Mystic_Philosophy.md",
+    "zh/Volume_VI_The_Sixteenth_Century/45_Divination.md",
+    "zh/Volume_VI_The_Sixteenth_Century/46_The_Literature_of_Witchcraft_and_Magic_After_Wier.md",
+    "zh/Volume_VI_The_Sixteenth_Century/47_The_Sceptic_and_the_Atheist.md",
+    "zh/Volume_VI_The_Sixteenth_Century/48_Summary_and_by_Products.md",
+    "zh/Volume_V_The_Sixteenth_Century/00_Front_Matter.md",
+    "zh/Volume_V_The_Sixteenth_Century/01_Intellectual_Conditions_and_Characteristics_of_the_Sixteenth_Century.md",
+    "zh/Volume_V_The_Sixteenth_Century/02_Leonardo_Da_Vinci.md",
+    "zh/Volume_V_The_Sixteenth_Century/03_Achillini.md",
+    "zh/Volume_V_The_Sixteenth_Century/04_Cocles_and_Chiromancy.md",
+    "zh/Volume_V_The_Sixteenth_Century/05_Nifo_and_Demons.md",
+    "zh/Volume_V_The_Sixteenth_Century/06_Pomponazzi_on_Incantations.md",
+    "zh/Volume_V_The_Sixteenth_Century/07_Symphorien_Champier.md",
+    "zh/Volume_V_The_Sixteenth_Century/08_Agrippa_and_Occult_Philosophy.md",
+    "zh/Volume_V_The_Sixteenth_Century/09_Varied_Approaches_to_Natural_Philosophy.md",
+    "zh/Volume_V_The_Sixteenth_Century/10_Astrology_of_the_Early_Century.md",
+    "zh/Volume_V_The_Sixteenth_Century/11_The_Conjunction_of_1524.md",
+    "zh/Volume_V_The_Sixteenth_Century/12_Astrology_at_Bologna.md",
+    "zh/Volume_V_The_Sixteenth_Century/13_The_Court_of_Paul_III.md",
+    "zh/Volume_V_The_Sixteenth_Century/14_Astronomy_and_Astrology_at_Paris.md",
+    "zh/Volume_V_The_Sixteenth_Century/15_Astrology_Elsewhere.md",
+    "zh/Volume_V_The_Sixteenth_Century/16_The_Aftermath_of_Regiomontanus.md",
+    "zh/Volume_V_The_Sixteenth_Century/17_The_Circle_of_Melanchthon.md",
+    "zh/Volume_V_The_Sixteenth_Century/18_The_Copernican_Theory.md",
+    "zh/Volume_V_The_Sixteenth_Century/19_German_Medicine.md",
+    "zh/Volume_V_The_Sixteenth_Century/20_Brasavola_and_Pharmacy.md",
+    "zh/Volume_V_The_Sixteenth_Century/21_Poisons_Fascination_and_Hydrophobia.md",
+    "zh/Volume_V_The_Sixteenth_Century/22_Fracastoro_1478_1553.md",
+    "zh/Volume_V_The_Sixteenth_Century/23_Anatomy_from_Carpi_to_Vesalius.md",
+    "zh/Volume_V_The_Sixteenth_Century/24_Alchemy_During_the_First_Half_of_the_Sixteenth_Century.md",
+    "zh/Volume_V_The_Sixteenth_Century/25_Elements_and_Occult_Virtues.md",
+    "zh/Volume_V_The_Sixteenth_Century/26_Cardan.md",
+    "zh/Volume_V_The_Sixteenth_Century/27_Three_Technologists.md",
+    "zh/Volume_V_The_Sixteenth_Century/28_Gratarolo.md",
+    "zh/Volume_V_The_Sixteenth_Century/29_The_Paracelsan_Revival.md",
+    "zh/Volume_V_The_Sixteenth_Century/30_Thomas_Erastus.md"
+  ],
+  "adrStatus": [
+    {
+      "num": "0001",
+      "status": "accepted",
+      "rel": "rules/adr/0001-建立全局治理目录.md"
+    },
+    {
+      "num": "0002",
+      "status": "accepted",
+      "rel": "rules/adr/0002-项目管理加固.md"
+    },
+    {
+      "num": "0003",
+      "status": "accepted",
+      "rel": "rules/adr/0003-垃圾清理机制.md"
+    },
+    {
+      "num": "0004",
+      "status": "accepted",
+      "rel": "rules/adr/0004-单体文件治理.md"
+    },
+    {
+      "num": "0005",
+      "status": "accepted（部分被取代：a–z",
+      "rel": "rules/adr/0005-目录重建.md"
+    },
+    {
+      "num": "0006",
+      "status": "MISSING",
+      "rel": "rules/adr/0006-学术规范流程.md"
+    },
+    {
+      "num": "0007",
+      "status": "accepted（部分被取代：词条目录化",
+      "rel": "rules/adr/0007-上游同构重建.md"
+    },
+    {
+      "num": "0008",
+      "status": "accepted（部分被取代：根级",
+      "rel": "rules/adr/0008-词条文件化.md"
+    },
+    {
+      "num": "0009",
+      "status": "accepted",
+      "rel": "rules/adr/0009-AZ字母目录.md"
+    },
+    {
+      "num": "0010",
+      "status": "accepted",
+      "rel": "rules/adr/0010-yuanwen图片相对引用.md"
+    },
+    {
+      "num": "0011",
+      "status": "accepted",
+      "rel": "rules/adr/0011-引文原文语言与中文文献翻译.md"
+    },
+    {
+      "num": "0012",
+      "status": "accepted",
+      "rel": "rules/adr/0012-译名依据源与人名表拆分.md"
+    },
+    {
+      "num": "0013",
+      "status": "accepted",
+      "rel": "rules/adr/0013-阿拉伯伊斯兰人名与术语体例.md"
+    },
+    {
+      "num": "0014",
+      "status": "accepted",
+      "rel": "rules/adr/0014-包管理统一bun弃用npm.md"
+    },
+    {
+      "num": "0015",
+      "status": "accepted",
+      "rel": "rules/adr/0015-仓库Wiki折叠退役.md"
+    },
+    {
+      "num": "0016",
+      "status": "accepted",
+      "rel": "rules/adr/0016-规则体系一致性收口.md"
+    },
+    {
+      "num": "0017",
+      "status": "MISSING",
+      "rel": "rules/adr/0017-参考文献双形态澄清.md"
+    },
+    {
+      "num": "0018",
+      "status": "accepted",
+      "rel": "rules/adr/0018-知难行易全局规则.md"
+    },
+    {
+      "num": "0019",
+      "status": "accepted",
+      "rel": "rules/adr/0019-渲染产物级门禁与生成器源修复.md"
+    },
+    {
+      "num": "0020",
+      "status": "MISSING",
+      "rel": "rules/adr/0020-译文语言质量门禁.md"
+    },
+    {
+      "num": "0021",
+      "status": "MISSING",
+      "rel": "rules/adr/0021-LLM辅助初译协议.md"
+    },
+    {
+      "num": "0022",
+      "status": "MISSING",
+      "rel": "rules/adr/0022-现代学者人名体例澄清.md"
+    },
+    {
+      "num": "0023",
+      "status": "accepted",
+      "rel": "rules/adr/0023-根目录白名单与散件归置.md"
+    },
+    {
+      "num": "0024",
+      "status": "accepted",
+      "rel": "rules/adr/0024-标题同步改本地门禁与CI只读校验.md"
+    },
+    {
+      "num": "0025",
+      "status": "MISSING",
+      "rel": "rules/adr/0025-disability译名按域分用.md"
+    },
+    {
+      "num": "0026",
+      "status": "MISSING",
+      "rel": "rules/adr/0026-双机双克隆工作区.md"
+    },
+    {
+      "num": "0027",
+      "status": "MISSING",
+      "rel": "rules/adr/0027-原始物入库.md"
+    },
+    {
+      "num": "0028",
+      "status": "MISSING",
+      "rel": "rules/adr/0028-双机定岗分工与同步积压线.md"
+    },
+    {
+      "num": "0029",
+      "status": "MISSING",
+      "rel": "rules/adr/0029-文本卫生入闸与登记册防回归.md"
+    },
+    {
+      "num": "0030",
+      "status": "MISSING",
+      "rel": "rules/adr/0030-原文列取证来源扩展与人名表豁免.md"
+    },
+    {
+      "num": "0031",
+      "status": "MISSING",
+      "rel": "rules/adr/0031-人名表籍属生卒取证来源扩展.md"
+    },
+    {
+      "num": "0032",
+      "status": "MISSING",
+      "rel": "rules/adr/0032-工具链基线更新与图片引用入闸.md"
+    },
+    {
+      "num": "0033",
+      "status": "MISSING",
+      "rel": "rules/adr/0033-译文语体门禁.md"
+    },
+    {
+      "num": "0034",
+      "status": "MISSING",
+      "rel": "rules/adr/0034-主代理单干禁调子代理.md"
+    },
+    {
+      "num": "0035",
+      "status": "MISSING",
+      "rel": "rules/adr/0035-工作区态目录豁免.md"
+    },
+    {
+      "num": "0036",
+      "status": "MISSING",
+      "rel": "rules/adr/0036-词汇表并网与登记册改名.md"
+    },
+    {
+      "num": "0037",
+      "status": "MISSING",
+      "rel": "rules/adr/0037-表格与图片体例.md"
+    },
+    {
+      "num": "0038",
+      "status": "MISSING",
+      "rel": "rules/adr/0038-en源头勘误与全量重转.md"
+    },
+    {
+      "num": "0039",
+      "status": "accepted",
+      "rel": "rules/adr/0039-知难行易充分落实与返工防线.md"
+    },
+    {
+      "num": "0040",
+      "status": "MISSING",
+      "rel": "rules/adr/0040-审计已译环节与题注编号.md"
+    },
+    {
+      "num": "0041",
+      "status": "MISSING",
+      "rel": "rules/adr/0041-标准对齐基线与偏离登记.md"
+    },
+    {
+      "num": "0042",
+      "status": "MISSING",
+      "rel": "rules/adr/0042-标准文献启发式研读入开工门禁.md"
+    },
+    {
+      "num": "0043",
+      "status": "MISSING",
+      "rel": "rules/adr/0043-s2.5-checked前置阶段合并与全量回退.md"
+    },
+    {
+      "num": "0044",
+      "status": "MISSING",
+      "rel": "rules/adr/0044-流程过程标准化.md"
+    },
+    {
+      "num": "0045",
+      "status": "MISSING",
+      "rel": "rules/adr/0045-原始物双账语义与分歧账.md"
+    },
+    {
+      "num": "0046",
+      "status": "MISSING",
+      "rel": "rules/adr/0046-流程增补格式配对与一致性检查.md"
+    },
+    {
+      "num": "0047",
+      "status": "MISSING",
+      "rel": "rules/adr/0047-独立形态审校流程.md"
+    },
+    {
+      "num": "0048",
+      "status": "MISSING",
+      "rel": "rules/adr/0048-术语落地差异处置标准.md"
+    },
+    {
+      "num": "0049",
+      "status": "MISSING",
+      "rel": "rules/adr/0049-孤立希腊字母文字化体例.md"
+    },
+    {
+      "num": "0050",
+      "status": "MISSING",
+      "rel": "rules/adr/0050-上游更新引发的置空返工.md"
+    },
+    {
+      "num": "0051",
+      "status": "MISSING",
+      "rel": "rules/adr/0051-reopen分类与在途上游同步绕过.md"
+    },
+    {
+      "num": "0052",
+      "status": "MISSING",
+      "rel": "rules/adr/0052-源审计前置与HTML本体核查.md"
+    },
+    {
+      "num": "0053",
+      "status": "MISSING",
+      "rel": "rules/adr/0053-全量done回炉重走前置环节.md"
+    },
+    {
+      "num": "0054",
+      "status": "MISSING",
+      "rel": "rules/adr/0054-终审须用户显式指定会话.md"
+    },
+    {
+      "num": "0055",
+      "status": "MISSING",
+      "rel": "rules/adr/0055-构建壳与内容仓分权.md"
+    },
+    {
+      "num": "0056",
+      "status": "MISSING",
+      "rel": "rules/adr/0056-GitBook双语双空间变体.md"
+    },
+    {
+      "num": "0057",
+      "status": "MISSING",
+      "rel": "rules/adr/0057-SUMMARY占位母行去链接.md"
+    },
+    {
+      "num": "0058",
+      "status": "MISSING",
+      "rel": "rules/adr/0058-语体留痕步级时点口径.md"
+    },
+    {
+      "num": "0059",
+      "status": "MISSING",
+      "rel": "rules/adr/0059-提交即推自动推送.md"
+    },
+    {
+      "num": "0060",
+      "status": "MISSING",
+      "rel": "rules/adr/0060-别名行去链接.md"
+    },
+    {
+      "num": "0061",
+      "status": "MISSING",
+      "rel": "rules/adr/0061-CI同类合并为矩阵.md"
+    },
+    {
+      "num": "0062",
+      "status": "MISSING",
+      "rel": "rules/adr/0062-en原始物文字冻结与全局勘误表.md"
+    },
+    {
+      "num": "0063",
+      "status": "MISSING",
+      "rel": "rules/adr/0063-中文体例归一入s2.4双轴与转换保真不变量.md"
+    },
+    {
+      "num": "0064",
+      "status": "MISSING",
+      "rel": "rules/adr/0064-站点部署定时同步.md"
+    },
+    {
+      "num": "0065",
+      "status": "MISSING",
+      "rel": "rules/adr/0065-译者注释节与圈号锚点.md"
+    },
+    {
+      "num": "0066",
+      "status": "MISSING",
+      "rel": "rules/adr/0066-规则体系一致性收口与定岗取消收编.md"
+    },
+    {
+      "num": "0067",
+      "status": "MISSING",
+      "rel": "rules/adr/0067-目录布局单一源与容器规范.md"
+    },
+    {
+      "num": "0068",
+      "status": "MISSING",
+      "rel": "rules/adr/0068-日志为事实状态为视图.md"
+    },
+    {
+      "num": "0069",
+      "status": "MISSING",
+      "rel": "rules/adr/0069-废除礼貌抓取间隔规则.md"
+    },
+    {
+      "num": "0070",
+      "status": "MISSING",
+      "rel": "rules/adr/0070-机检为筛人审为判.md"
+    },
+    {
+      "num": "0071",
+      "status": "MISSING",
+      "rel": "rules/adr/0071-规范对齐全局落地与公理化.md"
+    },
+    {
+      "num": "0072",
+      "status": "MISSING",
+      "rel": "rules/adr/0072-最佳建议立项与不进行全量翻译边界.md"
+    },
+    {
+      "num": "0073",
+      "status": "MISSING",
+      "rel": "rules/adr/0073-判据与执行机制同视图原则.md"
+    },
+    {
+      "num": "0074",
+      "status": "MISSING",
+      "rel": "rules/adr/0074-术语在线解禁重抓.md"
+    },
+    {
+      "num": "0075",
+      "status": "MISSING",
+      "rel": "rules/adr/0075-存量回补与跨机收编账务.md"
+    },
+    {
+      "num": "0076",
+      "status": "MISSING",
+      "rel": "rules/adr/0076-英文侧审计产物三类目制.md"
+    },
+    {
+      "num": "0077",
+      "status": "MISSING",
+      "rel": "rules/adr/0077-页面级逆向装配与装配补集池.md"
+    },
+    {
+      "num": "0078",
+      "status": "MISSING",
+      "rel": "rules/adr/0078-目录条目标题体例判据.md"
+    },
+    {
+      "num": "0079",
+      "status": "MISSING",
+      "rel": "rules/adr/0079-六轴独立质量工序与状态机v3.md"
+    },
+    {
+      "num": "0080",
+      "status": "accepted",
+      "rel": "rules/adr/0080-节点标识三层与状态名统一.md"
+    },
+    {
+      "num": "0081",
+      "status": "superseded（0082，2026-11-25：用户追加授权置空翻译历史，纪元机制撤除；置空正文与游标归零的决策仍有效）",
+      "rel": "rules/adr/0081-全库置空与进度纪元.md"
+    },
+    {
+      "num": "0082",
+      "status": "accepted",
+      "rel": "rules/adr/0082-置空翻译历史.md"
+    },
+    {
+      "num": "0083",
+      "status": "accepted",
+      "rel": "rules/adr/0083-规范登记册分层与版本校正.md"
+    },
+    {
+      "num": "0084",
+      "status": "accepted",
+      "rel": "rules/adr/0084-三审分离译后编辑定位与记录偏离.md"
+    },
+    {
+      "num": "0085",
+      "status": "accepted",
+      "rel": "rules/adr/0085-补丁三出口判据与出处二分类.md"
+    },
+    {
+      "num": "0086",
+      "status": "accepted",
+      "rel": "rules/adr/0086-标准条款锚点补遗与项目规格机检.md"
+    },
+    {
+      "num": "0087",
+      "status": "accepted",
+      "rel": "rules/adr/0087-非英语原文列查无留空为终态且输出降为提醒.md"
+    },
+    {
+      "num": "0088",
+      "status": "accepted",
+      "rel": "rules/adr/0088-术语在线审定引用须配对.md"
+    },
+    {
+      "num": "0089",
+      "status": "accepted",
+      "rel": "rules/adr/0089-标准文件术语库引用同用配对判据.md"
+    },
+    {
+      "num": "0090",
+      "status": "accepted",
+      "rel": "rules/adr/0090-配对判据收紧与引证库名如实机检.md"
+    },
+    {
+      "num": "0091",
+      "status": "accepted",
+      "rel": "rules/adr/0091-人名表籍属生卒查无留空为终态.md"
+    },
+    {
+      "num": "0092",
+      "status": "accepted",
+      "rel": "rules/adr/0092-文档形态三分与规则作用域派生.md"
+    },
+    {
+      "num": "0093",
+      "status": "accepted（复核独立性部分由",
+      "rel": "rules/adr/0093-项目规格扩展与四审分离.md"
+    },
+    {
+      "num": "0094",
+      "status": "accepted",
+      "rel": "rules/adr/0094-TBX概念库与机器生产治理.md"
+    },
+    {
+      "num": "0095",
+      "status": "accepted（双评强制部分被",
+      "rel": "rules/adr/0095-ISO5060评分卡与学术编校清单.md"
+    },
+    {
+      "num": "0096",
+      "status": "accepted",
+      "rel": "rules/adr/0096-记录归档度量与AI治理.md"
+    },
+    {
+      "num": "0097",
+      "status": "accepted",
+      "rel": "rules/adr/0097-阶段轨与线级标记登记.md"
+    },
+    {
+      "num": "0098",
+      "status": "superseded（0126，2026-12-17：Python",
+      "rel": "rules/adr/0098-Python项目根文件.md"
+    },
+    {
+      "num": "0099",
+      "status": "accepted",
+      "rel": "rules/adr/0099-Rust内核工程根目录.md"
+    },
+    {
+      "num": "0100",
+      "status": "accepted",
+      "rel": "rules/adr/0100-本地运行态根目录登记.md"
+    },
+    {
+      "num": "0101",
+      "status": "accepted",
+      "rel": "rules/adr/0101-R5抓取依赖与CDLA许可准入.md"
+    },
+    {
+      "num": "0102",
+      "status": "accepted",
+      "rel": "rules/adr/0102-全量Python程序Rust化.md"
+    },
+    {
+      "num": "0103",
+      "status": "accepted",
+      "rel": "rules/adr/0103-全项目双审豁免.md"
+    },
+    {
+      "num": "0104",
+      "status": "accepted",
+      "rel": "rules/adr/0104-缓存与构建体积治理.md"
+    },
+    {
+      "num": "0105",
+      "status": "accepted",
+      "rel": "rules/adr/0105-源审计候选定性豁免清单与变更程序.md"
+    },
+    {
+      "num": "0106",
+      "status": "accepted",
+      "rel": "rules/adr/0106-登记表TBX唯一机器载体与Markdown装配化.md"
+    },
+    {
+      "num": "0107",
+      "status": "accepted",
+      "rel": "rules/adr/0107-CI全Rust与重复工作流废除.md"
+    },
+    {
+      "num": "0108",
+      "status": "accepted",
+      "rel": "rules/adr/0108-workspace与lib-bin结构.md"
+    },
+    {
+      "num": "0109",
+      "status": "accepted",
+      "rel": "rules/adr/0109-工具链滚动stable.md"
+    },
+    {
+      "num": "0110",
+      "status": "accepted",
+      "rel": "rules/adr/0110-依赖与供应链治理.md"
+    },
+    {
+      "num": "0111",
+      "status": "accepted",
+      "rel": "rules/adr/0111-缓存与产物治理.md"
+    },
+    {
+      "num": "0112",
+      "status": "accepted",
+      "rel": "rules/adr/0112-supplement并入词条原子单位与阶段扩面.md"
+    },
+    {
+      "num": "0113",
+      "status": "accepted",
+      "rel": "rules/adr/0113-T037术语在线通道显式留项.md"
+    },
+    {
+      "num": "0114",
+      "status": "accepted",
+      "rel": "rules/adr/0114-jian-yi-shu注销与建议书拆入规格凭证.md"
+    },
+    {
+      "num": "0115",
+      "status": "accepted",
+      "rel": "rules/adr/0115-图片两套制.md"
+    },
+    {
+      "num": "0116",
+      "status": "accepted",
+      "rel": "rules/adr/0116-P11别名行判据改判.md"
+    },
+    {
+      "num": "0117",
+      "status": "accepted",
+      "rel": "rules/adr/0117-TBX切换公告与回退预案.md"
+    },
+    {
+      "num": "0118",
+      "status": "accepted",
+      "rel": "rules/adr/0118-QT准术语层TBX-profile-v2.md"
+    },
+    {
+      "num": "0119",
+      "status": "accepted",
+      "rel": "rules/adr/0119-跨机并发写分支合并策略.md"
+    },
+    {
+      "num": "0120",
+      "status": "MISSING",
+      "rel": "rules/adr/0120-en-markdown千文件变动前置批准.md"
+    },
+    {
+      "num": "0121",
+      "status": "MISSING",
+      "rel": "rules/adr/0121-Markdown-lint中英共用与转换链集成.md"
+    },
+    {
+      "num": "0122",
+      "status": "MISSING",
+      "rel": "rules/adr/0122-en-Related-Entries本地交叉引用.md"
+    },
+    {
+      "num": "0123",
+      "status": "MISSING",
+      "rel": "rules/adr/0123-主题通用化与按卷TOC.md"
+    },
+    {
+      "num": "0124",
+      "status": "MISSING",
+      "rel": "rules/adr/0124-数学渲染单文件MathJax-3.2.2.md"
+    },
+    {
+      "num": "0125",
+      "status": "MISSING",
+      "rel": "rules/adr/0125-恢复MathJax-4与自托管字形.md"
+    },
+    {
+      "num": "0126",
+      "status": "accepted",
+      "rel": "rules/adr/0126-术语在线通道冻结退役与Python面清零.md"
+    },
+    {
+      "num": "0127",
+      "status": "accepted",
+      "rel": "rules/adr/0127-规则再基线与本书适配.md"
+    },
+    {
+      "num": "0128",
+      "status": "accepted",
+      "rel": "rules/adr/0128-二次再基线与CI真实化.md"
+    },
+    {
+      "num": "0129",
+      "status": "accepted",
+      "rel": "rules/adr/0129-TBX-profile与空库纪律.md"
+    },
+    {
+      "num": "0130",
+      "status": "accepted",
+      "rel": "rules/adr/0130-文字基准统一为初版初印.md"
+    },
+    {
+      "num": "0131",
+      "status": "accepted",
+      "rel": "rules/adr/0131-三次再基线与规则体系修订.md"
+    },
+    {
+      "num": "0132",
+      "status": "accepted",
+      "rel": "rules/adr/0132-六轴工具复用与规格索引.md"
+    },
+    {
+      "num": "0133",
+      "status": "accepted",
+      "rel": "rules/adr/0133-CI治理增强与标准联网复核.md"
+    },
+    {
+      "num": "0134",
+      "status": "accepted",
+      "rel": "rules/adr/0134-四次再基线与sep-core全量独立复用.md"
+    },
+    {
+      "num": "0135",
+      "status": "accepted",
+      "rel": "rules/adr/0135-术语人名库快照与termbase引擎复刻.md"
+    },
+    {
+      "num": "0136",
+      "status": "accepted",
+      "rel": "rules/adr/0136-流程规格复刻与技能迁移及CI门禁适配.md"
+    },
+    {
+      "num": "0137",
+      "status": "accepted",
+      "rel": "rules/adr/0137-001参照标准补登与标准表同步.md"
+    },
+    {
+      "num": "0138",
+      "status": "accepted",
+      "rel": "rules/adr/0138-底本升级为初版初印高清扫描.md"
+    },
+    {
+      "num": "0139",
+      "status": "accepted",
+      "rel": "rules/adr/0139-历史对校本筛查与全量保留.md"
+    },
+    {
+      "num": "0140",
+      "status": "accepted",
+      "rel": "rules/adr/0140-底本完整性复核与卷I-II底本更正.md"
+    },
+    {
+      "num": "0141",
+      "status": "accepted",
+      "rel": "rules/adr/0141-全仓安全审计整改与sep-core本地安全补丁.md"
+    },
+    {
+      "num": "0142",
+      "status": "accepted",
+      "rel": "rules/adr/0142-质量债专项Markdown与sep-core重复逻辑.md"
+    },
+    {
+      "num": "0143",
+      "status": "accepted",
+      "rel": "rules/adr/0143-001多轮独立直读与多语种结构存储.md"
+    },
+    {
+      "num": "0144",
+      "status": "accepted",
+      "rel": "rules/adr/0144-卷IV底本升级为1934初版初印对开扫描.md"
+    },
+    {
+      "num": "0145",
+      "status": "accepted",
+      "rel": "rules/adr/0145-全局勘误表与默认正确文本原则修订.md"
+    },
+    {
+      "num": "0146",
+      "status": "accepted",
+      "rel": "rules/adr/0146-俄语出版译本对照ru结构与段落清单.md"
+    },
+    {
+      "num": "0147",
+      "status": "已批（2026-12-24）",
+      "rel": "rules/adr/0147-八路并行执行与写域.md"
+    },
+    {
+      "num": "0148",
+      "status": "已批（2026-12-24）",
+      "rel": "rules/adr/0148-errata按卷分片与号段.md"
+    },
+    {
+      "num": "0149",
+      "status": "已批（2026-12-24）",
+      "rel": "rules/adr/0149-D组AI终裁与三读.md"
+    },
+    {
+      "num": "0150",
+      "status": "已批（2026-12-24）",
+      "rel": "rules/adr/0150-文本层见证与唯一渲染源.md"
+    },
+    {
+      "num": "0151",
+      "status": "已批（2026-12-24）",
+      "rel": "rules/adr/0151-ADR-0150实施状态更新（witness已交付与落盘句失效）.md"
+    },
+    {
+      "num": "0152",
+      "status": "已批（2026-12-24）",
+      "rel": "rules/adr/0152-K2实测驱动的判据层与体积订正（新增L6归一层）.md"
+    },
+    {
+      "num": "0153",
+      "status": "已批（2026-12-25）",
+      "rel": "rules/adr/0153-OCR产物即Markdown与分语言markdownlint剖面.md"
+    },
+    {
+      "num": "0154",
+      "status": "已批（2026-12-25，用户当轮批准全量审计与子代理）",
+      "rel": "rules/adr/0154-全仓审计与规范化整改.md"
+    },
+    {
+      "num": "0155",
+      "status": "已批（2026-12-26",
+      "rel": "rules/adr/0155-扫描件水印的文件层清洗.md"
+    },
+    {
+      "num": "0156",
+      "status": "已批（2026-12-26",
+      "rel": "rules/adr/0156-工具链铁律LLVM原生与工具链依赖升级.md"
+    },
+    {
+      "num": "0157",
+      "status": "accepted（2026-12-28）",
+      "rel": "rules/adr/0157-五次再基线与书籍版去欧化账本落地.md"
+    },
+    {
+      "num": "0158",
+      "status": "已批（2026-12-28",
+      "rel": "rules/adr/0158-源文件单层化与正本归档.md"
+    },
+    {
+      "num": "0159",
+      "status": "已批（2026-12-29",
+      "rel": "rules/adr/0159-OCR子代理口径与配额统一.md"
+    },
+    {
+      "num": "0160",
+      "status": "已批（2026-12-29",
+      "rel": "rules/adr/0160-目录结构定稿与多卷归属.md"
+    },
+    {
+      "num": "0161",
+      "status": "accepted",
+      "rel": "rules/adr/0161-SUMMARY一比一复刻原书目录与行形态三分.md"
+    },
+    {
+      "num": "0162",
+      "status": "accepted",
+      "rel": "rules/adr/0162-目录排印错误登记与未列索引后印索引.md"
+    },
+    {
+      "num": "0163",
+      "status": "accepted",
+      "rel": "rules/adr/0163-章下细粒度标题独立文件与章目录.md"
+    },
+    {
+      "num": "0164",
+      "status": "accepted",
+      "rel": "rules/adr/0164-卷末索引物理存在实测收口与后印索引机制解释.md"
+    },
+    {
+      "num": "0165",
+      "status": "accepted",
+      "rel": "rules/adr/0165-卷末未列索引与卷四勘误附页建文件并入目录.md"
+    },
+    {
+      "num": "0166",
+      "status": "accepted",
+      "rel": "rules/adr/0166-出版方自印勘误页登记.md"
+    },
+    {
+      "num": "0167",
+      "status": "accepted",
+      "rel": "rules/adr/0167-SUMMARY生成器Rust化进工具链与三语H1门禁扩面.md"
+    },
+    {
+      "num": "0168",
+      "status": "accepted",
+      "rel": "rules/adr/0168-宪法单一事实源修订与toc计数复算门禁.md"
+    },
+    {
+      "num": "0169",
+      "status": "accepted",
+      "rel": "rules/adr/0169-rounds比较判据改造断词归并与词级差异分类.md"
+    },
+    {
+      "num": "0170",
+      "status": "accepted",
+      "rel": "rules/adr/0170-FB2前言路径修正与render-check并入仓库门禁.md"
+    },
+    {
+      "num": "0171",
+      "status": "accepted",
+      "rel": "rules/adr/0171-勘误记录契约与工具同源.md"
+    },
+    {
+      "num": "0172",
+      "status": "accepted",
+      "rel": "rules/adr/0172-2026-12-30全仓审计整改裁定与新增门禁.md"
+    }
+  ],
+  "adrIndexIssues": [],
+  "rustPatterns": {
+    "unwrap": {
+      "count": 2503,
+      "hits": [
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 36,
+          "text": "LazyLock::new(|| Regex::new(r\"^<(?:p|ul|ol|blockquote|table|div|figure|dl|pre|h[1-6])\\b\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 37,
+          "text": "static ACK_HEAD_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"^Acknowl\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 38,
+          "text": "static WRAP_TOKEN_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?s)<a\\b[^>]*>.*?</a>|<[^>]*>|[^<]+\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 39,
+          "text": "static LEFT_TAG_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?:^</[^>]*>)|(?:<[^>]*?/>)\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 40,
+          "text": "static P_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?s)<p>\\n?(.*?)</p>\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 41,
+          "text": "static LI_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?s)<li>(.*?)</li>\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 42,
+          "text": "static TABLE_OPEN_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?i)^<table([^>]*)>\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 43,
+          "text": "static TABLE_CLOSE_TAIL_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?i)</table\\s*>\\s*$\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 44,
+          "text": "static CAPTION_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?s)<caption[^>]*>.*?</caption>\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 45,
+          "text": "static TR_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?s)<tr[^>]*>(.*?)</tr>\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 46,
+          "text": "static CELL_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?s)<t[hd][^>]*>(.*?)</t[hd]>\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 47,
+          "text": "static LI_OPEN_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?i)<li([^>]*)>\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 48,
+          "text": "static UL_OPEN_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?i)<ul([^>]*)>\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 49,
+          "text": "static TOC_TAIL_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?s)</div>\\s*(.*)$\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 52,
+          "text": ".unwrap()"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 55,
+          "text": "LazyLock::new(|| Regex::new(r\"(?s)<tr><td[^>]*>(.*?)</td><td[^>]*>(.*?)</td></tr>\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 57,
+          "text": "LazyLock::new(|| Regex::new(r\"(?s)<tr>\\s*<td>(.*?)</td>\\s*<td>(.*?)</td>\\s*</tr>\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 58,
+          "text": "static ACAD_HREF_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#\"<a href=\"(https?://[^\"]*)\"\"#).unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 59,
+          "text": "static REL_P_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?s)<p>(.*?)</p>\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 60,
+          "text": "static REL_CMT_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?s)<!--.*?-->\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 61,
+          "text": "static REL_TAG_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"<[^>]*>\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 62,
+          "text": "static REL_ENT_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"&[A-Za-z]+;|&#\\d+;\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 63,
+          "text": "static REL_WS_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"[\\s|]+\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 64,
+          "text": "static STRONG_EM_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"</?(?:strong|em|b)>\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 658,
+          "text": "let whole = m.get(0).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 670,
+          "text": "let uwhole = mu.get(0).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 37,
+          "text": "LazyLock::new(|| Regex::new(r#\"<meta name=\"citation_title\" content=\"([^\"]*)\"\"#).unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 39,
+          "text": "LazyLock::new(|| Regex::new(r#\"<meta name=\"citation_author\" content=\"([^\"]*)\"\"#).unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 45,
+          "text": "LazyLock::new(|| Regex::new(r\"\\[((?:[^\\[\\]]|\\[[^\\[\\]]*\\])*)\\]\\([^)]*\\)\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/codec.rs",
+          "line": 270,
+          "text": "assert_eq!(unbitmap(&seq, kinds.len()).unwrap(), kinds);"
+        },
+        {
+          "rel": "sep-core/src/assembly/ledger.rs",
+          "line": 6,
+          "text": "static TABLE_TAG_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?i)<table\\b[^>]*>|</table\\s*>\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/ledger.rs",
+          "line": 7,
+          "text": "static CMT_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?s)<!--.*?-->\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/page_layout.rs",
+          "line": 15,
+          "text": "static META_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#\"<meta name=\"([^\"]*)\" content=\"([^\"]*)\"\"#).unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/page_layout.rs",
+          "line": 16,
+          "text": "static TITLE_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?s)<title>\\n(.*?)\\n</title>\\n\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/page_layout.rs",
+          "line": 21,
+          "text": ".unwrap()"
+        },
+        {
+          "rel": "sep-core/src/assembly/page_layout.rs",
+          "line": 24,
+          "text": "LazyLock::new(|| Regex::new(r#\"&lt;<a href=\"m&#97;ilto:([^\"]*)\"><em>(.*?)</em></a>&gt;\"#).unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/page_layout.rs",
+          "line": 26,
+          "text": "LazyLock::new(|| Regex::new(r#\"^<a href=\"([^\"]*)\" target=\"other\">([^<]*)</a>$\"#).unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/page_layout.rs",
+          "line": 99,
+          "text": ".map(|c| c.get(0).unwrap().start())"
+        },
+        {
+          "rel": "sep-core/src/assembly/page_layout.rs",
+          "line": 105,
+          "text": ".map(|c| c.get(0).unwrap().end())"
+        },
+        {
+          "rel": "sep-core/src/assembly/pool.rs",
+          "line": 21,
+          "text": "static TOKEN_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?s)<!--.*?-->|<[^>]*>|[^<]+\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/pool.rs",
+          "line": 24,
+          "text": "Regex::new(&format!(r\"^(?:</?(?:{tags})\\b[^>]*>)$\")).unwrap()"
+        },
+        {
+          "rel": "sep-core/src/assembly/pool.rs",
+          "line": 26,
+          "text": "static WS_SPLIT_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"\\s+|[^\\s]+\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/pool.rs",
+          "line": 27,
+          "text": "static WS_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"\\s+\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/pool.rs",
+          "line": 28,
+          "text": "static CMT_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?s)<!--.*?-->\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/pool.rs",
+          "line": 29,
+          "text": "static TAG_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"<[^>]*>\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/pool.rs",
+          "line": 30,
+          "text": "static ENT_TOK_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"&[A-Za-z#0-9]+;|[\\s\\S]\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 18,
+          "text": "static MD_HEAD_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"^(#{1,6})\\s+(.*?)\\s*$\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 19,
+          "text": "static MD_DEF_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?s)^\\[\\^([^\\]\\s]+)\\]:(.*)$\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 20,
+          "text": "static MD_LIST_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"^(\\s*)([-*+]|\\d+[.])(?:\\s+(.*))?$\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 21,
+          "text": "static OL_ITEM_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"^(\\d+)\\.(?:\\s+(.*))?$\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 22,
+          "text": "static UL_ITEM_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"^[-*+](?:\\s+(.*))?$\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 23,
+          "text": "static PUBINFO_LINE_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"\\*\\*First published[^*]*\\*\\*\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 24,
+          "text": "static HEAD_LINE_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"^\\s*#{1,6}\\s\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 25,
+          "text": "static AUTHOR_LINE_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"^\\*[^*]+\\*$\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 26,
+          "text": "static CAPTION_LINE_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"^\\s*\\*[^*\\n]\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 27,
+          "text": "static MK_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"^\\s*(?:>\\s*)*\\d+[.)] \").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 29,
+          "text": "LazyLock::new(|| Regex::new(r\"\\[((?:[^\\[\\]]|\\[[^\\[\\]]*\\])*)\\]\\((?:[^()\\s]|\\([^()]*\\))*\\)\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 31,
+          "text": "LazyLock::new(|| Regex::new(r\"\\[((?:[^\\[\\]]|\\[[^\\[\\]]*\\])*)\\]\\(((?:[^()\\s]|\\([^()]*\\))*)\\)\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 33,
+          "text": "LazyLock::new(|| Regex::new(r\"\\A\\.\\./assets/[A-Za-z0-9-]+/([A-Za-z0-9._%+-]+)\\z\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 34,
+          "text": "static NOTE_MD_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"\\Anotes\\.html#note-(.+)\\z\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 36,
+          "text": "LazyLock::new(|| Regex::new(r\"\\A([A-Za-z0-9_-]+)\\.([A-Za-z0-9_-]+)\\.md\\z\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 37,
+          "text": "static BARE_HTML_FRAG_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"\\A[A-Za-z0-9._-]+\\.html#.+\\z\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 38,
+          "text": "static MD_URL_MD_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"\\A[a-z0-9_-]+(\\.[A-Za-z0-9_-]+)*\\.md\\z\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 39,
+          "text": "static MD_URL_HTML_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"\\A[A-Za-z0-9._-]+\\.html(#.+)?\\z\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 40,
+          "text": "static GREEK_WORD_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"\\A[A-Za-z\\u{0370}-\\u{03FF}]+\\z\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 41,
+          "text": "static ITAL_SENT_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"\\x15(\\d+)\\x15\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 42,
+          "text": "static CAPTION_MD_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?s)\\A\\*(.+)\\*\\z\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 43,
+          "text": "static STRIP_SUP_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?s)\\A<sup>\\s*\\[(.*)\\]\\s*</sup>\\z\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 44,
+          "text": "static STAR3_PREFIX_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"\\*\\*\\*([^*\\n]+)\\*\\*\\*\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 45,
+          "text": "static STAR2_PREFIX_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"\\*\\*([^*\\n]+)\\*\\*\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 46,
+          "text": "static STAR1_PREFIX_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"\\*([^*\\n]+)\\*\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 47,
+          "text": "static NEST_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"^>(?:\\s|$)\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 49,
+          "text": "LazyLock::new(|| Regex::new(r#\"(?i)(<img\\b[^>]*\\ssrc=\")\\.\\./assets/[a-z0-9-]+/\"#).unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 50,
+          "text": "static MATH_GREEK_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"\\\\([A-Za-z]+)|[\\u{0370}-\\u{03FF}]\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 51,
+          "text": "static CITE_ANY_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"\\[\\^[^\\]]*\\]\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 52,
+          "text": "static VIS_NUM_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"\\[\\d+\\]\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 53,
+          "text": "static DOLLAR_SPAN_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"\\$[^$]*\\$\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 54,
+          "text": "static WS_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"\\s+\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 104,
+          "text": "static LEAD_BQ_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"^(?:>\\s*)+\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 105,
+          "text": "static LEAD_MARK_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"^(?:\\d+|[a-z]{1,3})[.)]|^[-+]\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 959,
+          "text": "buf.push(*rev.get(&c).unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 967,
+          "text": "buf.push(*rev.get(&c).unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 1225,
+          "text": "i = e.unwrap() + 1;"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 1440,
+          "text": "&& (!star_space(*bc.last().unwrap())"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 1444,
+          "text": "let next_tight = !after.is_empty() && !star_space(after.chars().next().unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 1567,
+          "text": "runs.push((isnest.unwrap(), std::mem::take(&mut rc)));"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 1573,
+          "text": "runs.push((isnest.unwrap(), rc));"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 1835,
+          "text": "static PIPE_SEP_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"^[\\s:|-]+$\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 1935,
+          "text": "items.last_mut().unwrap().blocks.push(ListBlock::Table(rows));"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 1940,
+          "text": "items.last_mut().unwrap().blocks.push(ListBlock::Para(s2));"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 2631,
+          "text": ".unwrap()"
+        },
+        {
+          "rel": "sep-core/src/atomic_file.rs",
+          "line": 81,
+          "text": "write_atomic(&path, b\"one\").unwrap();"
+        },
+        {
+          "rel": "sep-core/src/atomic_file.rs",
+          "line": 82,
+          "text": "assert_eq!(fs::read(&path).unwrap(), b\"one\");"
+        },
+        {
+          "rel": "sep-core/src/atomic_file.rs",
+          "line": 83,
+          "text": "write_atomic(&path, b\"two\").unwrap();"
+        },
+        {
+          "rel": "sep-core/src/atomic_file.rs",
+          "line": 84,
+          "text": "assert_eq!(fs::read(&path).unwrap(), b\"two\");"
+        },
+        {
+          "rel": "sep-core/src/atomic_file.rs",
+          "line": 86,
+          "text": ".unwrap()"
+        },
+        {
+          "rel": "sep-core/src/atomic_file.rs",
+          "line": 98,
+          "text": "fs::create_dir_all(&dir).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/atomic_file.rs",
+          "line": 100,
+          "text": "fs::write(&victim, b\"keep\").unwrap();"
+        },
+        {
+          "rel": "sep-core/src/atomic_file.rs",
+          "line": 102,
+          "text": "std::os::unix::fs::symlink(&victim, &target).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/atomic_file.rs",
+          "line": 103,
+          "text": "write_atomic(&target, b\"new\").unwrap();"
+        },
+        {
+          "rel": "sep-core/src/atomic_file.rs",
+          "line": 104,
+          "text": "assert_eq!(fs::read(&victim).unwrap(), b\"keep\");"
+        },
+        {
+          "rel": "sep-core/src/atomic_file.rs",
+          "line": 105,
+          "text": "assert_eq!(fs::read(&target).unwrap(), b\"new\");"
+        },
+        {
+          "rel": "sep-core/src/atomic_file.rs",
+          "line": 106,
+          "text": "assert!(!fs::symlink_metadata(&target).unwrap().file_type().is_symlink());"
+        },
+        {
+          "rel": "sep-core/src/axis.rs",
+          "line": 14,
+          "text": "static FENCE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?ms)^[ \\t]*```.*?^[ \\t]*```\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/axis.rs",
+          "line": 15,
+          "text": "static INLINE_CODE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"`[^`\\n]*`\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/axis.rs",
+          "line": 16,
+          "text": "static MATH: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"\\$\\$.*?\\$\\$|\\$[^$\\n]{1,400}\\$\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/axis.rs",
+          "line": 17,
+          "text": "static URL: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"https?://\\S+\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/axis.rs",
+          "line": 18,
+          "text": "static HTML_COMMENT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"(?s)<!--.*?-->\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/axis.rs",
+          "line": 20,
+          "text": "LazyLock::new(|| Regex::new(r\"(?im)^#{1,3}\\s*(参考文献|References|Bibliography|Works Cited)\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/axis.rs",
+          "line": 21,
+          "text": "static HEADING: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"^\\s{0,3}#{1,6}\\s\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/axis.rs",
+          "line": 22,
+          "text": "static TABLE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"^\\s*\\|\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/axis.rs",
+          "line": 23,
+          "text": "static LIST: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"^\\s*(?:[*+-]|\\d+[.)])\\s\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/axis.rs",
+          "line": 24,
+          "text": "static FOOTDEF: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"^\\s*\\[\\^[^\\]]+\\]:\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/axis.rs",
+          "line": 25,
+          "text": "static QUOTEBLOCK: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"^\\s*>\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/axis.rs",
+          "line": 26,
+          "text": "static H2_LINE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"^##\\s+.*$\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/axis.rs",
+          "line": 27,
+          "text": "static QUOTE_PAIR: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"[“]([^”\\n]{2,600})[”]\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/axis.rs",
+          "line": 28,
+          "text": "static HAN_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(&format!(\"[{HAN}]\")).unwrap());"
+        },
+        {
+          "rel": "sep-core/src/axis.rs",
+          "line": 29,
+          "text": "static KANA_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"[\\u3040-\\u30ff]\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/axis.rs",
+          "line": 30,
+          "text": "static GREEK_MATH_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"[\\^\\\\=₂³]|\\d\\s*\\^\").unwrap());"
+        },
+        {
+          "rel": "sep-core/src/axis.rs",
+          "line": 31,
+          "text": "static WORDS_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r\"[A-Za-zÀ-ÿĀ-ſ]+\").unwrap());"
+        }
+      ]
+    },
+    "expect": {
+      "count": 820,
+      "hits": [
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 592,
+          "text": "let (lv, txt) = head_of(head).expect(\"致谢标题\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 1129,
+          "text": "let (_, head_txt) = head_of(head).expect(\"学术工具标题\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 1192,
+          "text": "let (_, txt) = head_of(head).expect(\"OIR 标题\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 1280,
+          "text": "let (_, txt) = head_of(head).expect(\"相关条目标题\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/article.rs",
+          "line": 1345,
+          "text": "let out = build(html, &ledger).expect(\"build\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 413,
+          "text": ".expect(\"clock\")"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 423,
+          "text": "fs::create_dir_all(&root).expect(\"dir\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 424,
+          "text": "fs::write(root.join(\"bom.txt\"), \"\\u{feff}hello\").expect(\"write\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 425,
+          "text": "assert_eq!(read_text(&root.join(\"bom.txt\")).expect(\"read\"), \"hello\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 427,
+          "text": "fs::remove_dir_all(&root).expect(\"cleanup\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 433,
+          "text": "fs::create_dir_all(root.join(\"baseline\")).expect(\"dir\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 438,
+          "text": ".expect(\"write\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 439,
+          "text": "let map = load_baseline(&root).expect(\"baseline\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 442,
+          "text": "fs::write(root.join(\"baseline/entries.json\"), \"not json\").expect(\"bad\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 444,
+          "text": "fs::remove_dir_all(&root).expect(\"cleanup\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 453,
+          "text": "assert!(d[\"md\"].as_str().expect(\"md\").contains(\"原文甲\"));"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 454,
+          "text": "assert!(d[\"asm\"].as_str().expect(\"asm\").contains(\"组装乙\"));"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 461,
+          "text": "write_json(&p, &json!({\"a\": 1})).expect(\"write\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 462,
+          "text": "let text = fs::read_to_string(&p).expect(\"read\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 464,
+          "text": "assert_eq!(serde_json::from_str::<Value>(&text).expect(\"json\")[\"a\"], 1);"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 465,
+          "text": "fs::remove_dir_all(&root).expect(\"cleanup\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 471,
+          "text": ".expect(\"仓库根\")"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 489,
+          "text": "fs::create_dir_all(root.join(\"baseline\")).expect(\"baseline\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 490,
+          "text": "fs::create_dir_all(root.join(\"html/hashtml\")).expect(\"html\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 491,
+          "text": "fs::write(root.join(\"html/hashtml/index.html\"), \"<html></html>\").expect(\"html\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 501,
+          "text": ".expect(\"entries\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 502,
+          "text": "let baseline = load_baseline(&root).expect(\"baseline\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 514,
+          "text": "fs::remove_dir_all(&root).expect(\"cleanup\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 523,
+          "text": "let baseline = load_baseline(&repo).expect(\"baseline\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 524,
+          "text": "let patches = crate::yuanwen::patches::load(&repo).expect(\"patches\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 536,
+          "text": "fs::create_dir_all(root.join(\"baseline/en-patches\")).expect(\"patches\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 537,
+          "text": "fs::write(root.join(\"baseline/en-patches/INDEX.json\"), \"{}\").expect(\"index\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 538,
+          "text": "fs::create_dir_all(root.join(\"en\")).expect(\"en\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 539,
+          "text": "fs::write(root.join(\"en/ghost.md\"), \"# Ghost\\n\").expect(\"ghost md\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 540,
+          "text": "fs::create_dir_all(root.join(\"html/alpha\")).expect(\"html\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 545,
+          "text": ".expect(\"html\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 546,
+          "text": "fs::write(root.join(\"en/alpha.md\"), \"# Alpha\\n\\nnot a real entry body\\n\").expect(\"md\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 555,
+          "text": ".expect(\"entries\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 568,
+          "text": "let payload: Value = serde_json::from_str(&fs::read_to_string(&out).expect(\"out\")).expect(\"json\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 573,
+          "text": ".expect(\"entries\")"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 577,
+          "text": "fs::remove_dir_all(&root).expect(\"cleanup\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 583,
+          "text": "fs::create_dir_all(root.join(\"baseline/en-patches\")).expect(\"patches\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 584,
+          "text": "fs::write(root.join(\"baseline/en-patches/INDEX.json\"), \"{}\").expect(\"index\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 585,
+          "text": "fs::write(root.join(\"baseline/entries.json\"), json!({\"entries\": []}).to_string()).expect(\"entries\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 592,
+          "text": "let payload: Value = serde_json::from_str(&fs::read_to_string(&out).expect(\"out\")).expect(\"json\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 594,
+          "text": "fs::remove_dir_all(&root).expect(\"cleanup\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 600,
+          "text": "fs::create_dir_all(root.join(\"baseline\")).expect(\"baseline\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 601,
+          "text": "fs::write(root.join(\"baseline/entries.json\"), json!({\"entries\": []}).to_string()).expect(\"entries\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 610,
+          "text": "fs::create_dir_all(root.join(\"en\")).expect(\"en\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 611,
+          "text": "fs::write(root.join(\"en/leucippus.md\"), \"# Leucippus\\n\\n## A\\n\\n## B\\n\\n### C\\n\").expect(\"md\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 616,
+          "text": ".expect(\"entries\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 624,
+          "text": "fs::remove_dir_all(&root).expect(\"cleanup\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 629,
+          "text": "fs::create_dir_all(root.join(\"baseline/en-template/skeleton\")).expect(\"skel\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 630,
+          "text": "fs::write(root.join(\"baseline/en-template/page-layout.json\"), layout.to_string()).expect(\"layout\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 636,
+          "text": ".expect(\"ledger\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 637,
+          "text": "fs::write(root.join(\"baseline/entries.json\"), json!({\"entries\": []}).to_string()).expect(\"entries\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 648,
+          "text": "let payload: Value = serde_json::from_str(&fs::read_to_string(&out).expect(\"out\")).expect(\"json\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 656,
+          "text": "fs::remove_dir_all(&root).expect(\"cleanup\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 669,
+          "text": "let payload: Value = serde_json::from_str(&fs::read_to_string(&out).expect(\"out\")).expect(\"json\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 671,
+          "text": "fs::remove_dir_all(&root).expect(\"cleanup\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/codec.rs",
+          "line": 260,
+          "text": "let packed = pack_u(&x, &idx).expect(\"pack\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/codec.rs",
+          "line": 261,
+          "text": "let out = unpack_u(&packed, &entries).expect(\"unpack\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/codec.rs",
+          "line": 294,
+          "text": "let packed = pack_pool(&codec_payload(patches), &idx, &dsha).expect(\"pack\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/codec.rs",
+          "line": 295,
+          "text": "let unpacked = unpack_pool(&packed, &entries).expect(\"unpack\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/codec.rs",
+          "line": 309,
+          "text": "let packed = pack_pool(&codec_payload(json!([p])), &idx, &dsha).expect(\"pack\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/codec.rs",
+          "line": 315,
+          "text": "let packed2 = pack_pool(&codec_payload(json!([p2.clone()])), &idx, &dsha).expect(\"pack\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/codec.rs",
+          "line": 318,
+          "text": "assert_eq!(Value::Array(unpack_u(out, &entries).expect(\"unpack\")), p2[\"items\"]);"
+        },
+        {
+          "rel": "sep-core/src/assembly/mod.rs",
+          "line": 29,
+          "text": ".expect(\"仓库根\")"
+        },
+        {
+          "rel": "sep-core/src/assembly/mod.rs",
+          "line": 39,
+          "text": "let raw = read(&p).expect(\"读 H0\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/mod.rs",
+          "line": 40,
+          "text": "let sp = split_page(&raw).expect(\"切分\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/mod.rs",
+          "line": 72,
+          "text": "let entries = super::codec::load_dict(&root.join(DICT_FILE)).expect(\"字典自校验\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/mod.rs",
+          "line": 84,
+          "text": "let flat = std::fs::read_to_string(dir.join(format!(\"{slug}.flat.html\"))).expect(\"flat\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/mod.rs",
+          "line": 86,
+          "text": "&std::fs::read_to_string(dir.join(format!(\"{slug}.ledger.json\"))).expect(\"ledger\"),"
+        },
+        {
+          "rel": "sep-core/src/assembly/mod.rs",
+          "line": 88,
+          "text": ".expect(\"ledger json\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/mod.rs",
+          "line": 89,
+          "text": "let expected = std::fs::read_to_string(dir.join(format!(\"{slug}.expected.html\"))).expect(\"expected\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/mod.rs",
+          "line": 90,
+          "text": "let got = super::article::build(&flat, &ledger).expect(\"build\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/page.rs",
+          "line": 345,
+          "text": ".expect(\"clock\")"
+        },
+        {
+          "rel": "sep-core/src/assembly/page.rs",
+          "line": 355,
+          "text": "fs::create_dir_all(parent).expect(\"mkdir\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/page.rs",
+          "line": 357,
+          "text": "fs::write(p, content).expect(\"write\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/page.rs",
+          "line": 368,
+          "text": "let v = load_json(&root.join(\"ok.json\")).expect(\"ok\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/page.rs",
+          "line": 370,
+          "text": "fs::remove_dir_all(&root).expect(\"cleanup\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/page.rs",
+          "line": 388,
+          "text": "let skel = preload_skeletons(&root).expect(\"skel\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/page.rs",
+          "line": 393,
+          "text": "fs::remove_dir_all(&root).expect(\"cleanup\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/page.rs",
+          "line": 415,
+          "text": "let lib = Library::new(&root).expect(\"lib\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/page.rs",
+          "line": 419,
+          "text": "let (page, info) = lib.assemble(\"demo\").expect(\"assemble\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/page.rs",
+          "line": 422,
+          "text": "let (page, info) = lib.assemble(\"nope\").expect(\"assemble\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/page.rs",
+          "line": 425,
+          "text": "fs::remove_dir_all(&root).expect(\"cleanup\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/page.rs",
+          "line": 442,
+          "text": "fs::create_dir_all(root.join(\"baseline/en-template/skeleton\")).expect(\"skeleton dir\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/page.rs",
+          "line": 443,
+          "text": "let lib = Library::new(&root).expect(\"lib\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/page.rs",
+          "line": 447,
+          "text": "fs::remove_dir_all(&root).expect(\"cleanup\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/page_layout.rs",
+          "line": 200,
+          "text": "let last = authors.last().expect(\"render_copyright 需至少一位作者\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/page_layout.rs",
+          "line": 274,
+          "text": "let (year, parsed) = parse_copyright(&block).expect(\"应解析\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/page_layout.rs",
+          "line": 295,
+          "text": "let sp = split_page(t).expect(\"应切分\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/pool.rs",
+          "line": 616,
+          "text": "let out = apply_patches(asm, &patches).expect(\"apply\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/pool.rs",
+          "line": 629,
+          "text": "let es = ent_spans(\"&nbsp;\", \" \").expect(\"空白类实体差\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 1356,
+          "text": "let start = marks.remove(kind).expect(\"未开标记\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 2619,
+          "text": ".expect(\"仓库根\")"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 2823,
+          "text": "let meta: Value = serde_json::from_str(&read(&dir.join(format!(\"{slug}.meta.json\")))).expect(\"meta\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 2835,
+          "text": "let ledger: Value = serde_json::from_str(&read(&dir.join(format!(\"{slug}.ledger.json\")))).expect(\"ledger\");"
+        },
+        {
+          "rel": "sep-core/src/bin/sep.rs",
+          "line": 13,
+          "text": ".expect(\"启动主线程失败\")"
+        },
+        {
+          "rel": "sep-core/src/campaign.rs",
+          "line": 91,
+          "text": "v.serialize(&mut ser).expect(\"serialize\");"
+        },
+        {
+          "rel": "sep-core/src/campaign.rs",
+          "line": 92,
+          "text": "String::from_utf8(buf).expect(\"utf8\")"
+        },
+        {
+          "rel": "sep-core/src/campaign.rs",
+          "line": 105,
+          "text": "d[\"batches\"].as_object_mut().expect(\"batches object\")"
+        },
+        {
+          "rel": "sep-core/src/campaign.rs",
+          "line": 515,
+          "text": "let nanos = SystemTime::now().duration_since(UNIX_EPOCH).expect(\"clock\").as_nanos();"
+        },
+        {
+          "rel": "sep-core/src/campaign.rs",
+          "line": 524,
+          "text": "std::fs::create_dir_all(parent).expect(\"mkdir\");"
+        },
+        {
+          "rel": "sep-core/src/campaign.rs",
+          "line": 526,
+          "text": "std::fs::write(p, content).expect(\"write\");"
+        },
+        {
+          "rel": "sep-core/src/campaign.rs",
+          "line": 549,
+          "text": "let e = summary_entries(&root).expect(\"entries\");"
+        },
+        {
+          "rel": "sep-core/src/campaign.rs",
+          "line": 554,
+          "text": "fs::remove_file(root.join(\"zh/SUMMARY.md\")).expect(\"rm\");"
+        },
+        {
+          "rel": "sep-core/src/campaign.rs",
+          "line": 556,
+          "text": "fs::remove_dir_all(&root).expect(\"cleanup\");"
+        },
+        {
+          "rel": "sep-core/src/campaign.rs",
+          "line": 573,
+          "text": "let rows = env.data[\"rows\"].as_array().expect(\"rows\");"
+        },
+        {
+          "rel": "sep-core/src/campaign.rs",
+          "line": 574,
+          "text": "let a = rows.iter().find(|r| r[\"batch\"] == \"a\").expect(\"a row\");"
+        },
+        {
+          "rel": "sep-core/src/campaign.rs",
+          "line": 675,
+          "text": "fs::remove_dir_all(&root).expect(\"cleanup\");"
+        },
+        {
+          "rel": "sep-core/src/catalog_bundle.rs",
+          "line": 198,
+          "text": ".expect(\"clock\")"
+        },
+        {
+          "rel": "sep-core/src/catalog_bundle.rs",
+          "line": 208,
+          "text": "std::fs::create_dir_all(parent).expect(\"mkdir\");"
+        },
+        {
+          "rel": "sep-core/src/catalog_bundle.rs",
+          "line": 210,
+          "text": "std::fs::write(p, content).expect(\"write\");"
+        },
+        {
+          "rel": "sep-core/src/catalog_bundle.rs",
+          "line": 236,
+          "text": "let bundle = scan_package(&root, \"demo\").expect(\"scan\");"
+        },
+        {
+          "rel": "sep-core/src/catalog_bundle.rs",
+          "line": 245,
+          "text": "assert!(scan_package(&root, \"nope\").expect(\"scan\").is_empty());"
+        },
+        {
+          "rel": "sep-core/src/catalog_bundle.rs",
+          "line": 246,
+          "text": "std::fs::remove_dir_all(&root).expect(\"cleanup\");"
+        },
+        {
+          "rel": "sep-core/src/catalog_bundle.rs",
+          "line": 264,
+          "text": "assert_eq!(env.data[\"changed\"].as_array().expect(\"changed\").len(), 2);"
+        },
+        {
+          "rel": "sep-core/src/catalog_bundle.rs",
+          "line": 267,
+          "text": "let before = std::fs::read_to_string(root.join(\"baseline/catalog.json\")).expect(\"read\");"
+        }
+      ]
+    },
+    "panic": {
+      "count": 17,
+      "hits": [
+        {
+          "rel": "sep-core/src/assembly/mod.rs",
+          "line": 103,
+          "text": "panic!("
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 2624,
+          "text": "std::fs::read_to_string(p).unwrap_or_else(|e| panic!(\"读 {} 失败：{e}\", p.display()))"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 2682,
+          "text": "panic!("
+        },
+        {
+          "rel": "sep-core/src/journal.rs",
+          "line": 359,
+          "text": ".unwrap_or_else(|| panic!(\"{spelling} 应可解析\"));"
+        },
+        {
+          "rel": "sep-core/src/parser.rs",
+          "line": 913,
+          "text": "std::fs::read_to_string(&p).unwrap_or_else(|e| panic!(\"读夹具 {} 失败: {e}\", p.display()))"
+        },
+        {
+          "rel": "sep-core/src/parser.rs",
+          "line": 1122,
+          "text": ".unwrap_or_else(|| panic!(\"曾被吞没的集群首子词条缺失: {slug}\"));"
+        },
+        {
+          "rel": "sep-core/src/phase12.rs",
+          "line": 1361,
+          "text": "other => panic!(\"unexpected command: {other:?}\"),"
+        },
+        {
+          "rel": "sep-core/tests/a_group_evidence.rs",
+          "line": 23,
+          "text": "let text = fs::read_to_string(path).unwrap_or_else(|e| panic!(\"读 {} 失败: {e}\", path.display()));"
+        },
+        {
+          "rel": "sep-core/tests/a_group_evidence.rs",
+          "line": 24,
+          "text": "serde_json::from_str(&text).unwrap_or_else(|e| panic!(\"解析 {} 失败: {e}\", path.display()))"
+        },
+        {
+          "rel": "sep-core/tests/a_group_evidence.rs",
+          "line": 114,
+          "text": ".unwrap_or_else(|| panic!(\"缺 slug: {}\", p.display()));"
+        },
+        {
+          "rel": "thorndike-core/src/errata.rs",
+          "line": 2523,
+          "text": "other => panic!(\"unexpected: {other:?}\"),"
+        },
+        {
+          "rel": "thorndike-core/src/errata.rs",
+          "line": 2536,
+          "text": "other => panic!(\"unexpected: {other:?}\"),"
+        },
+        {
+          "rel": "thorndike-core/src/witness.rs",
+          "line": 4831,
+          "text": "_ => panic!(\"witness check 未注册\"),"
+        },
+        {
+          "rel": "thorndike-core/src/witness.rs",
+          "line": 5001,
+          "text": "_ => panic!(\"多余的登记条目\"),"
+        },
+        {
+          "rel": "thorndike-core/tests/adr_index.rs",
+          "line": 98,
+          "text": "let raw = header_status(&text).unwrap_or_else(|| panic!(\"{name} 头部缺少 `状态` 行（前 10 行内）\"));"
+        },
+        {
+          "rel": "thorndike-core/tests/adr_index.rs",
+          "line": 100,
+          "text": ".unwrap_or_else(|| panic!(\"{name} 状态 `{raw}` 无法归一到 proposed/accepted/superseded\"));"
+        },
+        {
+          "rel": "thorndike-core/tests/adr_index.rs",
+          "line": 143,
+          "text": ".unwrap_or_else(|| panic!(\"索引行 {id} 的状态 `{}` 无法归一\", cells[2].trim()))"
+        }
+      ]
+    },
+    "todo": {
+      "count": 0,
+      "hits": []
+    },
+    "unimplemented": {
+      "count": 0,
+      "hits": []
+    },
+    "unsafe": {
+      "count": 2,
+      "hits": [
+        {
+          "rel": "sep-core/src/task.rs",
+          "line": 7,
+          "text": "//! 硬约束：零 unsafe（crate 级 `forbid(unsafe_code)`）；写入走"
+        },
+        {
+          "rel": "thorndike-core/src/content.rs",
+          "line": 2612,
+          "text": "\"m-file-unsafe\","
+        }
+      ]
+    },
+    "allowAttr": {
+      "count": 16,
+      "hits": [
+        {
+          "rel": "sep-core/src/checks/roundtrip_drift.rs",
+          "line": 66,
+          "text": "#[allow(clippy::too_many_arguments)]"
+        },
+        {
+          "rel": "sep-core/src/checks/terms.rs",
+          "line": 91,
+          "text": "#[allow(dead_code)]"
+        },
+        {
+          "rel": "sep-core/src/cli/mod.rs",
+          "line": 117,
+          "text": "#[allow(clippy::large_enum_variant)]"
+        },
+        {
+          "rel": "sep-core/src/cli/ops.rs",
+          "line": 15,
+          "text": "#[allow(clippy::large_enum_variant)]"
+        },
+        {
+          "rel": "sep-core/src/detect_updates.rs",
+          "line": 408,
+          "text": "#[allow(clippy::too_many_arguments)]"
+        },
+        {
+          "rel": "sep-core/src/parser.rs",
+          "line": 518,
+          "text": "#[allow(dead_code)]"
+        },
+        {
+          "rel": "sep-core/src/task.rs",
+          "line": 1417,
+          "text": "#[allow(clippy::too_many_arguments)]"
+        },
+        {
+          "rel": "sep-core/src/term_pairing.rs",
+          "line": 123,
+          "text": "#[allow(dead_code)]"
+        },
+        {
+          "rel": "sep-core/src/termbase/mod.rs",
+          "line": 30,
+          "text": "#[allow(clippy::large_enum_variant)]"
+        },
+        {
+          "rel": "sep-core/src/termbase/tbx_export.rs",
+          "line": 626,
+          "text": "#[allow(clippy::too_many_arguments)]"
+        },
+        {
+          "rel": "sep-core/src/yuanwen.rs",
+          "line": 87,
+          "text": "#[allow(dead_code)]"
+        },
+        {
+          "rel": "sep-core/src/yuanwen.rs",
+          "line": 165,
+          "text": "#[allow(dead_code)]"
+        },
+        {
+          "rel": "sep-core/src/yuanwen/list.rs",
+          "line": 27,
+          "text": "#[allow(dead_code)] // render_blocks 接入前仅测试使用"
+        },
+        {
+          "rel": "sep-core/src/yuanwen/table.rs",
+          "line": 323,
+          "text": "#[allow(dead_code)] // render_blocks 接入前仅测试使用"
+        },
+        {
+          "rel": "thorndike-core/src/rounds.rs",
+          "line": 93,
+          "text": "#[allow(dead_code)]"
+        },
+        {
+          "rel": "thorndike-core/src/tei.rs",
+          "line": 302,
+          "text": "#[allow(clippy::too_many_arguments)]"
+        }
+      ]
+    },
+    "dbg": {
+      "count": 0,
+      "hits": []
+    },
+    "println": {
+      "count": 5,
+      "hits": [
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 2766,
+          "text": "println!(\"MD {:?} -> {:?}\", md, html);"
+        },
+        {
+          "rel": "sep-core/src/cli/mod.rs",
+          "line": 435,
+          "text": "Ok(text) => println!(\"{text}\"),"
+        },
+        {
+          "rel": "sep-core/src/cli/mod.rs",
+          "line": 443,
+          "text": "println!(\"{}\", serde_json::to_string_pretty(&envelope.data).unwrap_or_default());"
+        },
+        {
+          "rel": "thorndike-core/src/witness.rs",
+          "line": 3729,
+          "text": "println!(\"===== page {pno} spans={}\", common.spans.len());"
+        },
+        {
+          "rel": "thorndike-core/src/witness.rs",
+          "line": 3731,
+          "text": "println!("
+        }
+      ]
+    },
+    "eprintln": {
+      "count": 25,
+      "hits": [
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 297,
+          "text": "eprintln!(\"[assemble] 慢件 {:.1}s {slug}\", dt.as_secs_f64());"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 301,
+          "text": "eprintln!(\"[assemble] {k}/{total}\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/mod.rs",
+          "line": 80,
+          "text": "eprintln!(\"跳过：无 state/t056-ab-fixtures（本地生成，不入库）\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 2805,
+          "text": "eprintln!(\"跳过：无 state/t056-ra-fixtures（本地生成，不入库）\");"
+        },
+        {
+          "rel": "sep-core/src/checks/gen_en_summary.rs",
+          "line": 166,
+          "text": "eprintln!(\"SKIP {href:<40} {why} | {}\", title.chars().take(60).collect::<String>());"
+        },
+        {
+          "rel": "sep-core/src/cli/mod.rs",
+          "line": 437,
+          "text": "eprintln!(\"sep: 序列化失败：{err}\");"
+        },
+        {
+          "rel": "sep-core/src/cli/mod.rs",
+          "line": 447,
+          "text": "eprintln!(\"warning[{}]: {}\", warning.code, warning.message);"
+        },
+        {
+          "rel": "sep-core/src/cli/mod.rs",
+          "line": 450,
+          "text": "eprintln!(\"error[{}]: {}\", error.code, error.message);"
+        },
+        {
+          "rel": "sep-core/src/compare.rs",
+          "line": 623,
+          "text": "eprintln!(\"[compare] {slug}: {} 处变更\", changes.len());"
+        },
+        {
+          "rel": "sep-core/src/drift_scan.rs",
+          "line": 99,
+          "text": "eprintln!(\"[drift_scan] {total} 词条，{channels} 路并发\");"
+        },
+        {
+          "rel": "sep-core/src/http.rs",
+          "line": 117,
+          "text": "eprintln!(\"warn: 创建 http-log 目录失败：{error}\");"
+        },
+        {
+          "rel": "sep-core/src/http.rs",
+          "line": 127,
+          "text": "eprintln!(\"warn: 写入 http-log.jsonl 失败：{error}\");"
+        },
+        {
+          "rel": "sep-core/src/http.rs",
+          "line": 130,
+          "text": "Err(error) => eprintln!(\"warn: 打开 http-log.jsonl 失败：{error}\"),"
+        },
+        {
+          "rel": "sep-core/src/mech_audit.rs",
+          "line": 153,
+          "text": "eprintln!(\"!! {slug}: 未找到词条文件\");"
+        },
+        {
+          "rel": "sep-core/src/yuanwen.rs",
+          "line": 920,
+          "text": "eprintln!("
+        },
+        {
+          "rel": "sep-core/src/yuanwen.rs",
+          "line": 931,
+          "text": "eprintln!(\"convert.all {}/{} ok={} failed={}\", done, total, ok, failed.len());"
+        },
+        {
+          "rel": "sep-core/src/yuanwen.rs",
+          "line": 985,
+          "text": "eprintln!(\"[check-all] {n}/{} last={slug}\", slugs.len());"
+        },
+        {
+          "rel": "sep-core/src/yuanwen/patches.rs",
+          "line": 392,
+          "text": "eprintln!(\"TEXT-LAYER {} 补丁 {} 改动词符或词序，禁入池\", p.slug, p.id);"
+        },
+        {
+          "rel": "sep-core/src/yuanwen/patches.rs",
+          "line": 403,
+          "text": "eprintln!(\"MISSING FILE {}（补丁 {}）\", p.file, p.id);"
+        },
+        {
+          "rel": "sep-core/src/yuanwen/patches.rs",
+          "line": 411,
+          "text": "eprintln!("
+        },
+        {
+          "rel": "sep-core/src/yuanwen/patches.rs",
+          "line": 425,
+          "text": "eprintln!(\"{}\", String::from_utf8_lossy(&o.stderr).trim());"
+        },
+        {
+          "rel": "sep-core/src/yuanwen/patches.rs",
+          "line": 427,
+          "text": "eprintln!(\"GIT-CHECK {} 补丁 {} 上下文不适用\", p.slug, p.id);"
+        },
+        {
+          "rel": "sep-core/src/yuanwen/patches.rs",
+          "line": 438,
+          "text": "eprintln!("
+        },
+        {
+          "rel": "sep-core/src/yuanwen/patches.rs",
+          "line": 450,
+          "text": "eprintln!(\"INDEX {msg}\");"
+        },
+        {
+          "rel": "thorndike-core/src/termbase.rs",
+          "line": 1649,
+          "text": "eprintln!(\"跳过符号链接测试：当前 Windows 环境未授予创建符号链接的权限\");"
+        }
+      ]
+    },
+    "fsRemove": {
+      "count": 62,
+      "hits": [
+        {
+          "rel": "sep-core/src/assembly/pool.rs",
+          "line": 576,
+          "text": "let _ = std::fs::remove_file(p);"
+        },
+        {
+          "rel": "sep-core/src/atomic_file.rs",
+          "line": 58,
+          "text": "let _ = fs::remove_file(&tmp);"
+        },
+        {
+          "rel": "sep-core/src/campaign.rs",
+          "line": 554,
+          "text": "fs::remove_file(root.join(\"zh/SUMMARY.md\")).expect(\"rm\");"
+        },
+        {
+          "rel": "sep-core/src/catalog_snapshot.rs",
+          "line": 469,
+          "text": "fs::remove_file(root.join(\".github/sep-baseline/official-snapshot.json\")).expect(\"rm\");"
+        },
+        {
+          "rel": "sep-core/src/checks/citations_ledger.rs",
+          "line": 1820,
+          "text": "fs::remove_file(mirror_path(&root)).expect(\"remove mirror\");"
+        },
+        {
+          "rel": "sep-core/src/checks/clean.rs",
+          "line": 241,
+          "text": "fs::remove_file(&path)"
+        },
+        {
+          "rel": "sep-core/src/checks/clean.rs",
+          "line": 357,
+          "text": "fs::remove_file(f).map_err(|e| format!(\"{}：{e}\", f.display()))?;"
+        },
+        {
+          "rel": "sep-core/src/checks/clean.rs",
+          "line": 371,
+          "text": "let _ = fs::remove_dir(&dir);"
+        },
+        {
+          "rel": "sep-core/src/checks/clean.rs",
+          "line": 725,
+          "text": "fs::remove_file(root.join(\"zh/SUMMARY.md\")).expect(\"删 SUMMARY 失败\");"
+        },
+        {
+          "rel": "sep-core/src/checks/en_integrity.rs",
+          "line": 831,
+          "text": "fs::remove_file(t.0.join(\"html/alpha/fig1.png\")).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/checks/en_integrity.rs",
+          "line": 841,
+          "text": "fs::remove_file(t2.0.join(\"html/alpha/fig1.png\")).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/checks/en_integrity.rs",
+          "line": 849,
+          "text": "fs::remove_file(t.0.join(\"html/beta/fig-shared.png\")).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/checks/en_integrity.rs",
+          "line": 936,
+          "text": "fs::remove_file(t2.0.join(\"html/gam/BN/x.png\")).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/checks/en_integrity.rs",
+          "line": 1004,
+          "text": "fs::remove_file(t.0.join(\"html/alpha/fig1.png\")).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/checks/gen_en_summary.rs",
+          "line": 288,
+          "text": "fs::remove_file(root.join(\"zh/SUMMARY.md\")).expect(\"rm\");"
+        },
+        {
+          "rel": "sep-core/src/checks/images.rs",
+          "line": 418,
+          "text": "let _ = std::fs::remove_file(&out_path);"
+        },
+        {
+          "rel": "sep-core/src/checks/terms.rs",
+          "line": 781,
+          "text": "let _ = fs::remove_file(&tmp);"
+        },
+        {
+          "rel": "sep-core/src/checks/terms.rs",
+          "line": 790,
+          "text": "let _ = fs::remove_file(&tmp);"
+        },
+        {
+          "rel": "sep-core/src/fetch.rs",
+          "line": 448,
+          "text": "let _ = fs::remove_file(p);"
+        },
+        {
+          "rel": "sep-core/src/fetch.rs",
+          "line": 450,
+          "text": "let _ = fs::remove_dir(&dir);"
+        },
+        {
+          "rel": "sep-core/src/journal_migrate.rs",
+          "line": 333,
+          "text": "if let Err(err) = std::fs::remove_file(&p) {"
+        },
+        {
+          "rel": "sep-core/src/journal_view.rs",
+          "line": 195,
+          "text": "std::fs::remove_file(root.join(\"rules\").join(\"pipeline.json\")).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/rebuild_catalog.rs",
+          "line": 743,
+          "text": "let _ = std::fs::remove_file(&outside);"
+        },
+        {
+          "rel": "sep-core/src/registry_azsort.rs",
+          "line": 348,
+          "text": "let _ = std::fs::remove_file(&tmp);"
+        },
+        {
+          "rel": "sep-core/src/registry_azsort.rs",
+          "line": 519,
+          "text": "let _ = std::fs::remove_file(&path);"
+        },
+        {
+          "rel": "sep-core/src/summary_sync.rs",
+          "line": 558,
+          "text": "let _ = std::fs::remove_file(&full);"
+        },
+        {
+          "rel": "sep-core/src/task.rs",
+          "line": 2414,
+          "text": "fs::remove_file(root.join(\"tasks/a/a.json\")).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/termbase/flow.rs",
+          "line": 436,
+          "text": "std::fs::remove_file(root.join(\"zh/shu-yu-biao.md\")).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/termbase/flow.rs",
+          "line": 440,
+          "text": "std::fs::remove_file(root.join(\"zh/ren-ming-biao.md\")).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/termbase/flow.rs",
+          "line": 444,
+          "text": "std::fs::remove_file(root.join(\"tasks/term-pool.json\")).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/termbase/tbx_export.rs",
+          "line": 989,
+          "text": "std::fs::remove_file(root.join(\"zh/shu-yu-biao.md\")).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/termbase/write.rs",
+          "line": 79,
+          "text": "let _ = fs::remove_file(&path);"
+        },
+        {
+          "rel": "sep-core/src/termbase/write.rs",
+          "line": 111,
+          "text": "let _ = fs::remove_file(&self.path);"
+        },
+        {
+          "rel": "sep-core/src/yuanwen.rs",
+          "line": 822,
+          "text": "&& let Err(err) = std::fs::remove_file(&dst)"
+        },
+        {
+          "rel": "sep-core/tests/d7_closure.rs",
+          "line": 196,
+          "text": "let _ = fs::remove_file(&tmp);"
+        },
+        {
+          "rel": "sep-core/tests/proptest_termbase.rs",
+          "line": 103,
+          "text": "let _ = std::fs::remove_file(&path);"
+        },
+        {
+          "rel": "sep-core/tests/proptest_termbase.rs",
+          "line": 108,
+          "text": "let _ = std::fs::remove_file(&path);"
+        },
+        {
+          "rel": "thorndike-core/src/checks/sources.rs",
+          "line": 812,
+          "text": "fs::remove_file(root.join(\"_sources/vol-3.pdf\")).unwrap();"
+        },
+        {
+          "rel": "thorndike-core/src/checks/sources.rs",
+          "line": 890,
+          "text": "fs::remove_file(full).unwrap();"
+        },
+        {
+          "rel": "thorndike-core/src/checks/sources.rs",
+          "line": 898,
+          "text": "fs::remove_file(full).unwrap();"
+        },
+        {
+          "rel": "thorndike-core/src/checks/toolchain.rs",
+          "line": 1085,
+          "text": "std::fs::remove_file(root.join(\".cargo/config.toml\")).unwrap();"
+        },
+        {
+          "rel": "thorndike-core/src/checks/transcription.rs",
+          "line": 913,
+          "text": "fs::remove_file(root.join(\"baseline/transcription/vol1/pages.jsonl\")).unwrap();"
+        },
+        {
+          "rel": "thorndike-core/src/checks/transcription.rs",
+          "line": 949,
+          "text": "fs::remove_file(root.join(\"baseline/sources.json\")).unwrap();"
+        },
+        {
+          "rel": "thorndike-core/src/checks/transcription.rs",
+          "line": 1077,
+          "text": "fs::remove_file(root.join(\"baseline/transcription/vol1/layout.jsonl\")).unwrap();"
+        },
+        {
+          "rel": "thorndike-core/src/checks/transcription.rs",
+          "line": 1124,
+          "text": "fs::remove_file(root.join(\"en/Volume_I/01.md\")).unwrap();"
+        },
+        {
+          "rel": "thorndike-core/src/content.rs",
+          "line": 2020,
+          "text": "fs::remove_file(root.join(\"baseline/transcription/vol1/pages.jsonl\")).unwrap();"
+        },
+        {
+          "rel": "thorndike-core/src/content.rs",
+          "line": 2268,
+          "text": "fs::remove_file(root.join(\"en/assets\").join(VOLUME_FOLDERS[0]).join(\"manifest.json\")).unwrap();"
+        },
+        {
+          "rel": "thorndike-core/src/errata.rs",
+          "line": 1301,
+          "text": "let _ = fs::remove_file(&tmp);"
+        },
+        {
+          "rel": "thorndike-core/src/errata.rs",
+          "line": 2243,
+          "text": "fs::remove_file(root.join(\"baseline/errata/errata.schema.json\")).unwrap();"
+        },
+        {
+          "rel": "thorndike-core/src/errata.rs",
+          "line": 2491,
+          "text": "fs::remove_file(shard_path(&shards_of(&root), 3)).unwrap();"
+        },
+        {
+          "rel": "thorndike-core/src/rounds.rs",
+          "line": 1789,
+          "text": "fs::remove_file(root.join(\"rounds/r1.jsonl\")).unwrap();"
+        },
+        {
+          "rel": "thorndike-core/src/termbase.rs",
+          "line": 867,
+          "text": "let _ = fs::remove_file(&temp);"
+        },
+        {
+          "rel": "thorndike-core/src/termbase.rs",
+          "line": 892,
+          "text": "let _ = fs::remove_file(&self.temp);"
+        },
+        {
+          "rel": "thorndike-core/src/util.rs",
+          "line": 114,
+          "text": "let _ = fs::remove_file(&self.path);"
+        },
+        {
+          "rel": "thorndike-core/src/witness.rs",
+          "line": 1365,
+          "text": "let _ = fs::remove_file(&tmp);"
+        },
+        {
+          "rel": "thorndike-core/src/witness.rs",
+          "line": 1373,
+          "text": "let _ = fs::remove_file(&tmp);"
+        },
+        {
+          "rel": "thorndike-core/src/witness.rs",
+          "line": 1400,
+          "text": "let _ = fs::remove_file(&tmp);"
+        },
+        {
+          "rel": "thorndike-core/src/witness.rs",
+          "line": 4019,
+          "text": "fs::remove_file(&textfree).unwrap();"
+        },
+        {
+          "rel": "thorndike-core/src/witness.rs",
+          "line": 4130,
+          "text": "fs::remove_file(&source).unwrap();"
+        },
+        {
+          "rel": "thorndike-core/src/wm.rs",
+          "line": 227,
+          "text": "let _ = fs::remove_file(&self.path);"
+        },
+        {
+          "rel": "thorndike-core/tests/cli.rs",
+          "line": 253,
+          "text": "fs::remove_file(root.join(\"zh/SUMMARY.md\")).unwrap();"
+        },
+        {
+          "rel": "thorndike-core/tests/cli.rs",
+          "line": 283,
+          "text": "fs::remove_file(root.join(\"baseline/sources.json\")).unwrap();"
+        }
+      ]
+    },
+    "hardcodeUser": {
+      "count": 1,
+      "hits": [
+        {
+          "rel": "sep-core/src/rebuild_catalog.rs",
+          "line": 609,
+          "text": "let win = \"C:\\\\Users\\\\x\\\\SEP-CN\\\\en\\\\_catalog\\\\20261114T231750Z-contents.html\";"
+        }
+      ]
+    },
+    "blockingRead": {
+      "count": 404,
+      "hits": [
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 54,
+          "text": "let s = std::fs::read_to_string(path).map_err(|e| format!(\"读 {} 失败：{e}\", path.display()))?;"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 462,
+          "text": "let text = fs::read_to_string(&p).expect(\"read\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 568,
+          "text": "let payload: Value = serde_json::from_str(&fs::read_to_string(&out).expect(\"out\")).expect(\"json\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 592,
+          "text": "let payload: Value = serde_json::from_str(&fs::read_to_string(&out).expect(\"out\")).expect(\"json\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 648,
+          "text": "let payload: Value = serde_json::from_str(&fs::read_to_string(&out).expect(\"out\")).expect(\"json\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/cli.rs",
+          "line": 669,
+          "text": "let payload: Value = serde_json::from_str(&fs::read_to_string(&out).expect(\"out\")).expect(\"json\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/codec.rs",
+          "line": 206,
+          "text": "let text = std::fs::read_to_string(path).map_err(|e| format!(\"字典不可读：{e}\"))?;"
+        },
+        {
+          "rel": "sep-core/src/assembly/mod.rs",
+          "line": 84,
+          "text": "let flat = std::fs::read_to_string(dir.join(format!(\"{slug}.flat.html\"))).expect(\"flat\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/mod.rs",
+          "line": 86,
+          "text": "&std::fs::read_to_string(dir.join(format!(\"{slug}.ledger.json\"))).expect(\"ledger\"),"
+        },
+        {
+          "rel": "sep-core/src/assembly/mod.rs",
+          "line": 89,
+          "text": "let expected = std::fs::read_to_string(dir.join(format!(\"{slug}.expected.html\"))).expect(\"expected\");"
+        },
+        {
+          "rel": "sep-core/src/assembly/page.rs",
+          "line": 27,
+          "text": "let text = std::fs::read_to_string(path).map_err(|e| format!(\"读 {} 失败：{e}\", path.display()))?;"
+        },
+        {
+          "rel": "sep-core/src/assembly/page.rs",
+          "line": 47,
+          "text": "let text = std::fs::read_to_string(e.path()).map_err(|err| format!(\"读 {} 失败：{err}\", e.path().display()))?;"
+        },
+        {
+          "rel": "sep-core/src/assembly/page.rs",
+          "line": 119,
+          "text": "let md0 = std::fs::read_to_string(&md_path).map_err(|e| format!(\"读 {} 失败：{e}\", md_path.display()))?;"
+        },
+        {
+          "rel": "sep-core/src/assembly/page_layout.rs",
+          "line": 50,
+          "text": "std::fs::read_to_string(path)"
+        },
+        {
+          "rel": "sep-core/src/assembly/pool.rs",
+          "line": 542,
+          "text": "let text = std::fs::read_to_string(&p).map_err(|e| format!(\"池不可读：{e}\"))?;"
+        },
+        {
+          "rel": "sep-core/src/assembly/reassemble.rs",
+          "line": 2624,
+          "text": "std::fs::read_to_string(p).unwrap_or_else(|e| panic!(\"读 {} 失败：{e}\", p.display()))"
+        },
+        {
+          "rel": "sep-core/src/backfill.rs",
+          "line": 115,
+          "text": "let text = fs::read_to_string(p).ok()?;"
+        },
+        {
+          "rel": "sep-core/src/backfill.rs",
+          "line": 120,
+          "text": "let text = fs::read_to_string(root.join(\"rules/pipeline.json\")).unwrap_or_default();"
+        },
+        {
+          "rel": "sep-core/src/backfill.rs",
+          "line": 456,
+          "text": "let before = fs::read_to_string(root.join(\"journal/a/a.ndjson\")).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/backfill.rs",
+          "line": 458,
+          "text": "let after = fs::read_to_string(root.join(\"journal/a/a.ndjson\")).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/backfill.rs",
+          "line": 461,
+          "text": "let mut task: Value = serde_json::from_str(&fs::read_to_string(root.join(\"tasks/a/a.json\")).unwrap()).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/campaign.rs",
+          "line": 74,
+          "text": "let text = std::fs::read_to_string(path).map_err(|e| format!(\"{}: {e}\", path.display()))?;"
+        },
+        {
+          "rel": "sep-core/src/campaign.rs",
+          "line": 122,
+          "text": "let text = std::fs::read_to_string(&p).map_err(|e| format!(\"{}: {e}\", p.display()))?;"
+        },
+        {
+          "rel": "sep-core/src/campaign.rs",
+          "line": 139,
+          "text": "let text = std::fs::read_to_string(&p).map_err(|e| format!(\"{}: {e}\", p.display()))?;"
+        },
+        {
+          "rel": "sep-core/src/campaign.rs",
+          "line": 167,
+          "text": "&& let Ok(text) = std::fs::read_to_string(&tp)"
+        },
+        {
+          "rel": "sep-core/src/catalog_bundle.rs",
+          "line": 66,
+          "text": "let raw = match std::fs::read_to_string(&catalog_path) {"
+        },
+        {
+          "rel": "sep-core/src/catalog_bundle.rs",
+          "line": 267,
+          "text": "let before = std::fs::read_to_string(root.join(\"baseline/catalog.json\")).expect(\"read\");"
+        },
+        {
+          "rel": "sep-core/src/catalog_bundle.rs",
+          "line": 280,
+          "text": "serde_json::from_str(&std::fs::read_to_string(root.join(\"baseline/catalog.json\")).unwrap()).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/catalog_bundle.rs",
+          "line": 283,
+          "text": "serde_json::from_str(&std::fs::read_to_string(root.join(\"baseline/bundles.json\")).unwrap()).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/catalog_snapshot.rs",
+          "line": 157,
+          "text": "let readback = fs::read_to_string(path).map_err(|e| format!(\"读回基线失败: {e}\"))?;"
+        },
+        {
+          "rel": "sep-core/src/catalog_snapshot.rs",
+          "line": 201,
+          "text": "let base: Value = match fs::read_to_string(&base_path)"
+        },
+        {
+          "rel": "sep-core/src/catalog_snapshot.rs",
+          "line": 459,
+          "text": "let text = fs::read_to_string(root.join(\".github/sep-baseline/official-snapshot.json\")).expect(\"read\");"
+        },
+        {
+          "rel": "sep-core/src/checks/baseline_audit.rs",
+          "line": 16,
+          "text": "let Ok(text) = std::fs::read_to_string(path) else {"
+        },
+        {
+          "rel": "sep-core/src/checks/baseline_audit.rs",
+          "line": 35,
+          "text": "let text = match std::fs::read_to_string(&path) {"
+        },
+        {
+          "rel": "sep-core/src/checks/biblio.rs",
+          "line": 101,
+          "text": "let raw = std::fs::read_to_string(p).ok()?;"
+        },
+        {
+          "rel": "sep-core/src/checks/biblio.rs",
+          "line": 138,
+          "text": "let entries_text = std::fs::read_to_string(root.join(\"baseline/entries.json\"));"
+        },
+        {
+          "rel": "sep-core/src/checks/catalog.rs",
+          "line": 24,
+          "text": "let text = fs::read_to_string(path).map_err(|e| format!(\"{} 不可读：{e}\", path.display()))?;"
+        },
+        {
+          "rel": "sep-core/src/checks/catalog.rs",
+          "line": 262,
+          "text": "let text = fs::read_to_string(path).map_err(|e| e.to_string())?;"
+        },
+        {
+          "rel": "sep-core/src/checks/catalog.rs",
+          "line": 340,
+          "text": "let orig = match fs::read_to_string(root.join(\"zh\").join(\"mu-lu-s.md\")) {"
+        },
+        {
+          "rel": "sep-core/src/checks/catalog.rs",
+          "line": 434,
+          "text": "let summary_text = fs::read_to_string(root.join(\"zh\").join(\"SUMMARY.md\")).unwrap_or_default();"
+        },
+        {
+          "rel": "sep-core/src/checks/catalog.rs",
+          "line": 640,
+          "text": "let old = fs::read_to_string(&target).unwrap_or_default();"
+        },
+        {
+          "rel": "sep-core/src/checks/catalog.rs",
+          "line": 677,
+          "text": "let text = fs::read_to_string(root.join(\"zh\").join(\"SUMMARY.md\")).map_err(|e| e.to_string())?;"
+        },
+        {
+          "rel": "sep-core/src/checks/catalog_network.rs",
+          "line": 31,
+          "text": "std::fs::read_to_string(&path).map_err(|e| format!(\"读 {} 失败: {e}\", path.display()))"
+        },
+        {
+          "rel": "sep-core/src/checks/citation_overlap.rs",
+          "line": 36,
+          "text": "let text = std::fs::read_to_string(root.join(\"baseline/citations/citations.json\"))?;"
+        },
+        {
+          "rel": "sep-core/src/checks/citations_ledger.rs",
+          "line": 1253,
+          "text": "let text = fs::read_to_string(ledger_path(root)).expect(\"read ledger\");"
+        },
+        {
+          "rel": "sep-core/src/checks/citations_ledger.rs",
+          "line": 1423,
+          "text": "let text1 = fs::read_to_string(ledger_path(&root)).expect(\"read built ledger\");"
+        },
+        {
+          "rel": "sep-core/src/checks/citations_ledger.rs",
+          "line": 1567,
+          "text": "let text2 = fs::read_to_string(ledger_path(&root)).expect(\"read built ledger 2\");"
+        },
+        {
+          "rel": "sep-core/src/checks/citations_ledger.rs",
+          "line": 1602,
+          "text": "assert_eq!(fs::read_to_string(ledger_path(&root)).expect(\"read old ledger\"), old);"
+        },
+        {
+          "rel": "sep-core/src/checks/citations_ledger.rs",
+          "line": 1712,
+          "text": "let ledger_text = fs::read_to_string(ledger_path(&root)).expect(\"ledger\");"
+        },
+        {
+          "rel": "sep-core/src/checks/citations_ledger.rs",
+          "line": 1714,
+          "text": "let mirror_text = fs::read_to_string(mirror_path(&root)).expect(\"mirror\");"
+        },
+        {
+          "rel": "sep-core/src/checks/citations_ledger.rs",
+          "line": 1755,
+          "text": "let base_text = fs::read_to_string(ledger_path(&root)).expect(\"ledger\");"
+        },
+        {
+          "rel": "sep-core/src/checks/citations_ledger.rs",
+          "line": 1848,
+          "text": "let text = fs::read_to_string(&path).expect(\"read repo ledger\");"
+        },
+        {
+          "rel": "sep-core/src/checks/cite.rs",
+          "line": 655,
+          "text": "let text = std::fs::read_to_string(&zp).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/checks/divergence.rs",
+          "line": 32,
+          "text": "let text = std::fs::read_to_string(root.join(\"baseline\").join(\"entries.json\")).ok()?;"
+        },
+        {
+          "rel": "sep-core/src/checks/divergence.rs",
+          "line": 63,
+          "text": "std::fs::read_to_string(p)"
+        },
+        {
+          "rel": "sep-core/src/checks/divergence.rs",
+          "line": 193,
+          "text": "std::fs::read_to_string(p)"
+        },
+        {
+          "rel": "sep-core/src/checks/divergence.rs",
+          "line": 267,
+          "text": "let text = std::fs::read_to_string(root.join(\"baseline\").join(\"entries.json\")).ok()?;"
+        },
+        {
+          "rel": "sep-core/src/checks/divergence.rs",
+          "line": 602,
+          "text": "if let Ok(text) = std::fs::read_to_string(&epath)"
+        },
+        {
+          "rel": "sep-core/src/checks/divergence.rs",
+          "line": 952,
+          "text": "serde_json::from_str(&std::fs::read_to_string(root.join(\"baseline/en-errata/divergences.json\")).unwrap())"
+        },
+        {
+          "rel": "sep-core/src/checks/divergence.rs",
+          "line": 1099,
+          "text": "serde_json::from_str(&std::fs::read_to_string(root.join(\"baseline/entries.json\")).unwrap()).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/checks/divergence.rs",
+          "line": 1102,
+          "text": "serde_json::from_str(&std::fs::read_to_string(root.join(\"baseline/en-errata/divergences.json\")).unwrap())"
+        },
+        {
+          "rel": "sep-core/src/checks/doc_shape.rs",
+          "line": 72,
+          "text": "let Ok(text) = std::fs::read_to_string(&p) else {"
+        },
+        {
+          "rel": "sep-core/src/checks/doc_shape.rs",
+          "line": 88,
+          "text": "let Ok(text) = std::fs::read_to_string(&pj) else {"
+        },
+        {
+          "rel": "sep-core/src/checks/en_integrity.rs",
+          "line": 171,
+          "text": "let Ok(text) = fs::read_to_string(&pf) else {"
+        },
+        {
+          "rel": "sep-core/src/checks/en_integrity.rs",
+          "line": 189,
+          "text": "let text = fs::read_to_string(path).ok()?;"
+        },
+        {
+          "rel": "sep-core/src/checks/en_lint.rs",
+          "line": 124,
+          "text": "let Ok(text) = std::fs::read_to_string(&path) else {"
+        },
+        {
+          "rel": "sep-core/src/checks/en_lint.rs",
+          "line": 655,
+          "text": "let text = match std::fs::read_to_string(&fp) {"
+        },
+        {
+          "rel": "sep-core/src/checks/en_lint_anchor.rs",
+          "line": 112,
+          "text": "let Ok(text) = std::fs::read_to_string(&path) else {"
+        },
+        {
+          "rel": "sep-core/src/checks/en_lint_anchor.rs",
+          "line": 184,
+          "text": "std::fs::read_to_string(path).is_ok_and(|text| notes_section_defines(&text, &label))"
+        },
+        {
+          "rel": "sep-core/src/checks/en_source.rs",
+          "line": 538,
+          "text": "fs::read_to_string(path)"
+        },
+        {
+          "rel": "sep-core/src/checks/en_source.rs",
+          "line": 661,
+          "text": "let Ok(raw) = fs::read_to_string(&path) else {"
+        },
+        {
+          "rel": "sep-core/src/checks/en_source.rs",
+          "line": 700,
+          "text": "let text = fs::read_to_string(root.join(\"baseline\").join(\"entries.json\")).ok()?;"
+        },
+        {
+          "rel": "sep-core/src/checks/false_positives.rs",
+          "line": 42,
+          "text": "let Ok(text) = std::fs::read_to_string(&path) else {"
+        },
+        {
+          "rel": "sep-core/src/checks/fidelity.rs",
+          "line": 127,
+          "text": "let Ok(text) = fs::read_to_string(path) else {"
+        },
+        {
+          "rel": "sep-core/src/checks/format_closure.rs",
+          "line": 146,
+          "text": "let text = match std::fs::read_to_string(&fp) {"
+        },
+        {
+          "rel": "sep-core/src/checks/gen_en_summary.rs",
+          "line": 64,
+          "text": "let src = std::fs::read_to_string(summary_path).map_err(|e| e.to_string())?;"
+        },
+        {
+          "rel": "sep-core/src/checks/gen_en_summary.rs",
+          "line": 174,
+          "text": "let old = std::fs::read_to_string(&target).ok();"
+        },
+        {
+          "rel": "sep-core/src/checks/images.rs",
+          "line": 257,
+          "text": "let Ok(text) = std::fs::read_to_string(path) else {"
+        },
+        {
+          "rel": "sep-core/src/checks/junk.rs",
+          "line": 66,
+          "text": "let text = fs::read_to_string(&path).map_err(|e| format!(\"rules/layout.json 缺失或不可读（ADR-0067）：{e}\"))?;"
+        },
+        {
+          "rel": "sep-core/src/checks/junk.rs",
+          "line": 313,
+          "text": "let text = fs::read_to_string(root.join(\"rules/layout.json\")).expect(\"读 layout.json 失败\");"
+        },
+        {
+          "rel": "sep-core/src/checks/layout.rs",
+          "line": 20,
+          "text": "let text = std::fs::read_to_string(&p).map_err(|e| format!(\"读 {} 失败: {e}\", p.display()))?;"
+        },
+        {
+          "rel": "sep-core/src/checks/layout.rs",
+          "line": 59,
+          "text": "let text = std::fs::read_to_string(&p).map_err(|e| format!(\"读 {} 失败: {e}\", p.display()))?;"
+        },
+        {
+          "rel": "sep-core/src/checks/math.rs",
+          "line": 72,
+          "text": "let md = match std::fs::read_to_string(&md_path) {"
+        },
+        {
+          "rel": "sep-core/src/checks/math.rs",
+          "line": 89,
+          "text": "if let Ok(html) = std::fs::read_to_string(&idx) {"
+        },
+        {
+          "rel": "sep-core/src/checks/math.rs",
+          "line": 96,
+          "text": "if let Ok(n) = std::fs::read_to_string(notes) {"
+        },
+        {
+          "rel": "sep-core/src/checks/math.rs",
+          "line": 134,
+          "text": "let text = match std::fs::read_to_string(&path) {"
+        },
+        {
+          "rel": "sep-core/src/checks/mulu.rs",
+          "line": 58,
+          "text": "std::fs::read_to_string(&p).map_err(|e| format!(\"读 {} 失败: {e}\", p.display()))"
+        },
+        {
+          "rel": "sep-core/src/checks/pairs.rs",
+          "line": 770,
+          "text": "let Ok(reg) = fs::read_to_string(root.join(\"rules\").join(\"naming.json\")) else {"
+        },
+        {
+          "rel": "sep-core/src/checks/pairs.rs",
+          "line": 795,
+          "text": "let text = fs::read_to_string(cand).ok()?;"
+        },
+        {
+          "rel": "sep-core/src/checks/python_zero.rs",
+          "line": 57,
+          "text": "let text = fs::read_to_string(&path).map_err(|e| format!(\"读冻结清单失败 {}: {e}\", path.display()))?;"
+        },
+        {
+          "rel": "sep-core/src/checks/python_zero.rs",
+          "line": 147,
+          "text": "let Ok(text) = fs::read_to_string(root.join(p)) else {"
+        },
+        {
+          "rel": "sep-core/src/checks/quotes.rs",
+          "line": 113,
+          "text": "let text = fs::read_to_string(&path).map_err(|err| ((*rel).clone(), err.to_string()))?;"
+        },
+        {
+          "rel": "sep-core/src/checks/render_artifacts.rs",
+          "line": 21,
+          "text": "let raw = std::fs::read_to_string(path).unwrap_or_default();"
+        },
+        {
+          "rel": "sep-core/src/checks/roundtrip_drift.rs",
+          "line": 13,
+          "text": "std::fs::read_to_string(path)"
+        },
+        {
+          "rel": "sep-core/src/checks/roundtrip_drift.rs",
+          "line": 460,
+          "text": "let md = std::fs::read_to_string(root.join(\"out/report.md\")).expect(\"md\");"
+        },
+        {
+          "rel": "sep-core/src/checks/roundtrip_drift.rs",
+          "line": 476,
+          "text": "let md = std::fs::read_to_string(root.join(\"out/i2.md\")).expect(\"md\");"
+        },
+        {
+          "rel": "sep-core/src/checks/stages.rs",
+          "line": 46,
+          "text": "let text = fs::read_to_string(path).map_err(|e| format!(\"{} 不可读：{e}\", path.display()))?;"
+        },
+        {
+          "rel": "sep-core/src/checks/stages.rs",
+          "line": 97,
+          "text": "let src = fs::read_to_string(&path).unwrap_or_default();"
+        },
+        {
+          "rel": "sep-core/src/checks/stages.rs",
+          "line": 701,
+          "text": ".filter_map(|p| fs::read_to_string(p).ok())"
+        },
+        {
+          "rel": "sep-core/src/checks/stages.rs",
+          "line": 717,
+          "text": ".filter_map(|p| fs::read_to_string(p).ok())"
+        },
+        {
+          "rel": "sep-core/src/checks/stages.rs",
+          "line": 1265,
+          "text": "let text = fs::read_to_string(e.path()).unwrap_or_default();"
+        },
+        {
+          "rel": "sep-core/src/checks/stages.rs",
+          "line": 1313,
+          "text": "let Ok(text) = fs::read_to_string(p) else {"
+        },
+        {
+          "rel": "sep-core/src/checks/stages.rs",
+          "line": 1338,
+          "text": "let Ok(text) = fs::read_to_string(p) else {"
+        },
+        {
+          "rel": "sep-core/src/checks/stages.rs",
+          "line": 1384,
+          "text": "let text = fs::read_to_string(repo_root().join(\"rules/naming.json\")).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/checks/stages.rs",
+          "line": 1438,
+          "text": "let text = fs::read_to_string(repo_root().join(\"rules/pipeline.json\")).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/checks/standard_monitor.rs",
+          "line": 50,
+          "text": "let text = match std::fs::read_to_string(&path) {"
+        },
+        {
+          "rel": "sep-core/src/checks/standards.rs",
+          "line": 64,
+          "text": "&& let Ok(text) = std::fs::read_to_string(&p)"
+        },
+        {
+          "rel": "sep-core/src/checks/standards.rs",
+          "line": 101,
+          "text": "let text = match std::fs::read_to_string(&p) {"
+        },
+        {
+          "rel": "sep-core/src/checks/standards_table.rs",
+          "line": 15,
+          "text": "let text = std::fs::read_to_string(&p).map_err(|e| format!(\"读 {} 失败: {e}\", p.display()))?;"
+        },
+        {
+          "rel": "sep-core/src/checks/standards_table.rs",
+          "line": 48,
+          "text": "let text = match std::fs::read_to_string(&readme) {"
+        },
+        {
+          "rel": "sep-core/src/checks/standards_table.rs",
+          "line": 153,
+          "text": "let before = fs::read_to_string(root.join(\"rules/README.md\")).expect(\"read\");"
+        },
+        {
+          "rel": "sep-core/src/checks/standards_table.rs",
+          "line": 159,
+          "text": "let after = fs::read_to_string(root.join(\"rules/README.md\")).expect(\"read\");"
+        },
+        {
+          "rel": "sep-core/src/checks/summary.rs",
+          "line": 107,
+          "text": "let Ok(text) = fs::read_to_string(path) else {"
+        },
+        {
+          "rel": "sep-core/src/checks/summary.rs",
+          "line": 139,
+          "text": "let text = fs::read_to_string(path).ok()?;"
+        },
+        {
+          "rel": "sep-core/src/checks/summary.rs",
+          "line": 222,
+          "text": "let Ok(text) = fs::read_to_string(&summary) else {"
+        },
+        {
+          "rel": "sep-core/src/checks/summary.rs",
+          "line": 284,
+          "text": "let Ok(text) = fs::read_to_string(&summary_path) else {"
+        },
+        {
+          "rel": "sep-core/src/checks/summary.rs",
+          "line": 460,
+          "text": "let Ok(content) = fs::read_to_string(&full) else {"
+        },
+        {
+          "rel": "sep-core/src/checks/summary.rs",
+          "line": 660,
+          "text": "let text = std::fs::read_to_string(root.join(\"zh/k/korean-buddhism.md\")).unwrap();"
+        },
+        {
+          "rel": "sep-core/src/checks/tables_images.rs",
+          "line": 139,
+          "text": "let Ok(text) = std::fs::read_to_string(path) else {"
+        },
+        {
+          "rel": "sep-core/src/checks/tables_images.rs",
+          "line": 353,
+          "text": "let Ok(text) = std::fs::read_to_string(&p) else {"
+        }
+      ]
+    }
+  },
+  "markdownLinks": [
+    {
+      "rel": "ru/README.md",
+      "target": "url",
+      "line": 18
+    },
+    {
+      "rel": "rules/00-book-project.md",
+      "target": "路径",
+      "line": 111
+    },
+    {
+      "rel": "rules/01-repository-structure.md",
+      "target": "路径",
+      "line": 111
+    },
+    {
+      "rel": "rules/02-style.md",
+      "target": "…",
+      "line": 39
+    },
+    {
+      "rel": "rules/05/tools.md",
+      "target": "`链接残留、数学哨兵",
+      "line": 48
+    },
+    {
+      "rel": "rules/adr/0057-SUMMARY占位母行去链接.md",
+      "target": "`）仍按",
+      "line": 24
+    },
+    {
+      "rel": "rules/adr/0161-SUMMARY一比一复刻原书目录与行形态三分.md",
+      "target": "路径",
+      "line": 28
+    },
+    {
+      "rel": "rules/adr/0163-章下细粒度标题独立文件与章目录.md",
+      "target": "<节路径>",
+      "line": 26
+    },
+    {
+      "rel": "rules/reference/translation-methodology/00-guide/02-normative-hierarchy.md",
+      "target": "文件相对路径",
+      "line": 90
+    },
+    {
+      "rel": "rules/reference/translation-methodology/03-process/03-drafting.md",
+      "target": "url",
+      "line": 63
+    },
+    {
+      "rel": "rules/reference/translation-methodology/04-standards/06-markdown-output.md",
+      "target": "URL",
+      "line": 92
+    },
+    {
+      "rel": "rules/reference/translation-methodology/04-standards/06-markdown-output.md",
+      "target": "相对路径",
+      "line": 102
+    },
+    {
+      "rel": "rules/reference/translation-methodology/05-source-formats/00-general-and-fidelity.md",
+      "target": "path",
+      "line": 144
+    },
+    {
+      "rel": "rules/reference/translation-methodology/05-source-formats/02-asciidoc.md",
+      "target": "path",
+      "line": 44
+    },
+    {
+      "rel": "rules/reference/translation-methodology/05-source-formats/02-asciidoc.md",
+      "target": "path",
+      "line": 106
+    },
+    {
+      "rel": "specs/001-critical-en-base-text/content-forms.md",
+      "target": "../assets/<volume>/<file>",
+      "line": 92
+    },
+    {
+      "rel": "specs/001-critical-en-base-text/content-forms.md",
+      "target": "../assets/<volume>/<file>",
+      "line": 170
+    },
+    {
+      "rel": "specs/001-critical-en-base-text/contracts/ru-fb2.md",
+      "target": "url",
+      "line": 22
+    },
+    {
+      "rel": "specs/001-critical-en-base-text/results/2026-12-29-toc-translation/report.md",
+      "target": "…",
+      "line": 11
+    },
+    {
+      "rel": "specs/001-critical-en-base-text/spec.md",
+      "target": "../assets/<volume>/<file>",
+      "line": 220
+    }
+  ],
+  "config": {
+    "directDeps": [
+      "members",
+      "resolver",
+      "edition",
+      "license",
+      "pyipaddress-rs",
+      "base64",
+      "clap",
+      "fancy-regex",
+      "flate2",
+      "lopdf",
+      "tokio",
+      "rayon",
+      "regex",
+      "roxmltree",
+      "serde",
+      "serde_json",
+      "sha1",
+      "sha2",
+      "unicode-normalization",
+      "unicode-casefold",
+      "ureq",
+      "unsafe_code",
+      "all",
+      "unused_dependencies",
+      "lto",
+      "codegen-units",
+      "strip",
+      "panic",
+      "trim-paths"
+    ],
+    "lockPackages": 171,
+    "depsMdHas": [
+      "members",
+      "resolver",
+      "edition",
+      "unsafe_code",
+      "lto",
+      "codegen-units",
+      "strip",
+      "panic"
+    ],
+    "ciWorkflows": [
+      "ci.yml",
+      "codeql.yml",
+      "format.yml",
+      "links.yml",
+      "scorecard.yml"
+    ],
+    "adrLatest": [
+      "0168-宪法单一事实源修订与toc计数复算门禁.md",
+      "0169-rounds比较判据改造断词归并与词级差异分类.md",
+      "0170-FB2前言路径修正与render-check并入仓库门禁.md",
+      "0171-勘误记录契约与工具同源.md",
+      "0172-2026-12-30全仓审计整改裁定与新增门禁.md"
+    ]
+  },
+  "counts": {
+    "adr": {
+      "total": 172,
+      "byStatus": {
+        "accepted": 86,
+        "accepted（部分被取代：a–z": 1,
+        "MISSING": 65,
+        "accepted（部分被取代：词条目录化": 1,
+        "accepted（部分被取代：根级": 1,
+        "superseded（0082，2026-11-25：用户追加授权置空翻译历史，纪元机制撤除；置空正文与游标归零的决策仍有效）": 1,
+        "accepted（复核独立性部分由": 1,
+        "accepted（双评强制部分被": 1,
+        "superseded（0126，2026-12-17：Python": 1,
+        "已批（2026-12-24）": 6,
+        "已批（2026-12-25）": 1,
+        "已批（2026-12-25，用户当轮批准全量审计与子代理）": 1,
+        "已批（2026-12-26": 2,
+        "accepted（2026-12-28）": 1,
+        "已批（2026-12-28": 1,
+        "已批（2026-12-29": 2
+      }
+    },
+    "rustFiles": 180,
+    "byExt": {
+      ".autocorrectrc": 1,
+      ".toml": 9,
+      ".editorconfig": 1,
+      ".gitattributes": 1,
+      ".yaml": 2,
+      "CODEOWNERS": 1,
+      ".yml": 10,
+      ".md": 1225,
+      ".gitignore": 2,
+      ".jsonc": 5,
+      ".properties": 1,
+      ".cff": 1,
+      ".lock": 1,
+      "LICENSE": 1,
+      "NOTICE": 1,
+      ".json": 392,
+      ".jsonl": 148,
+      ".tbx": 3,
+      ".rng": 2,
+      ".rs": 180,
+      ".txt": 20,
+      ".proptest-regressions": 2,
+      ".lean": 1,
+      "lean-toolchain": 1,
+      ".tsv": 71,
+      ".partial": 1,
+      ".xml": 4,
+      ".png": 1
+    }
+  }
+}
