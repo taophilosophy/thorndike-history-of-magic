@@ -161,7 +161,7 @@ fn is_symlink_or_reparse(metadata: &fs::Metadata) -> bool {
     {
         use std::os::windows::fs::MetadataExt;
         const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x400;
-        return metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0;
+        metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0
     }
     #[cfg(not(windows))]
     false
@@ -2592,7 +2592,7 @@ mod tests {
         synth_pdf(&src);
         let before = std::fs::read(&src).unwrap();
 
-        let err = census_cmd(&[src.clone()], &src, Path::new(".")).unwrap_err();
+        let err = census_cmd(std::slice::from_ref(&src), &src, Path::new(".")).unwrap_err();
         assert_eq!(err.exit_code(), 3);
         let err = run(
             &WmWhat::Census {
