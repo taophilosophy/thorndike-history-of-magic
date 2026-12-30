@@ -1218,6 +1218,33 @@ pub fn run(what: &Fb2What, root: &Path) -> Result<Outcome, AppError> {
                 outcome.data["written"] = json!(false);
                 return Ok(outcome);
             }
+            // ADR-0173：注册表在位但本地源 FB2 不在位（CI 无 `_sources/1.fb2`／`2.fb2`，
+            // 且按权利口径不入库）时，显式跳过并告警，而非以 E_INPUT 让 check repo／CI 变红。
+            // 源在位时仍由 render_cmd 做完整字节数／SHA-256／渲染比对；显式 --registry 不受此豁免。
+            if *check && registry.is_none() {
+                let reg = load_registry(&reg_path, root)?;
+                let missing: Vec<String> = reg
+                    .books
+                    .iter()
+                    .map(|b| b.source.as_str())
+                    .filter(|s| !resolve(root, Path::new(s)).is_file())
+                    .map(ToString::to_string)
+                    .collect();
+                if !missing.is_empty() {
+                    let mut outcome = Outcome::new(json!({
+                        "registry": rel(root, &reg_path),
+                        "skipped": true,
+                        "reason": "本地源 FB2 缺失，跳过 FB2 生成物比对",
+                        "missing_sources": missing,
+                    }));
+                    outcome.data["written"] = json!(false);
+                    outcome.warn(
+                        "W_FB2_SOURCE_MISSING",
+                        "登记源 FB2 不在本地；跳过 FB2 生成物比对（本地 _sources/ 在位时执行完整比对）",
+                    );
+                    return Ok(outcome);
+                }
+            }
             render_cmd(&reg_path, *check, root)
         }
     }
@@ -1466,6 +1493,84 @@ mod tests {
         )
         .unwrap();
         assert!(single.is_ok(), "{:?}", single.errors);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn render_check_skips_when_source_missing_without_writing() {
+        let root = temp_root("missing-source");
+        let text = sample_fb2();
+        let reg = json!({
+            "schema": "thorndike-ru-sources/v1",
+            "generated_at": "2026-12-22",
+            "output_dir": "ru",
+            "volume_dir": "ru/Volume_I_Test",
+            "front_matter_file": "00_Front_Matter.md",
+            "summary_file": "ru/SUMMARY.md",
+            "manifest_file": "baseline/ru-paragraphs.jsonl",
+            "books": [{
+                "book": 1,
+                "volume": 1,
+                "source": "_sources/1.fb2",
+                "sha256": sha256_hex(text.as_bytes()),
+                "bytes": text.len(),
+                "author": "A",
+                "book_title": "T",
+                "translator": "Tr",
+                "publisher": "P",
+                "place": "M",
+                "year": "2018",
+                "isbn": "",
+                "foreword_file": "Book_I_Foreword.md",
+                "foreword_label": "ПРЕДИСЛОВИЕ",
+                "chapters": [{"chapter": 1, "file": "01_Introduction.md", "title_en": "Introduction"}]
+            }]
+        });
+        fs::write(root.join("baseline/ru-sources.json"), reg.to_string()).unwrap();
+        let skipped = run(
+            &Fb2What::Render {
+                registry: None,
+                check: true,
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(skipped.is_ok(), "{:?}", skipped.errors);
+        assert_eq!(skipped.data["skipped"], true);
+        assert_eq!(skipped.data["written"], false);
+        assert_eq!(skipped.data["missing_sources"][0], "_sources/1.fb2");
+        assert!(skipped.warnings.iter().any(|w| w.code == "W_FB2_SOURCE_MISSING"));
+        // 显式 --registry 不受缺源豁免：仍为 E_INPUT
+        let explicit = run(
+            &Fb2What::Render {
+                registry: Some(PathBuf::from("baseline/ru-sources.json")),
+                check: true,
+            },
+            &root,
+        );
+        assert!(matches!(explicit, Err(crate::outcome::AppError::Missing(_))));
+        // 源补回后恢复完整比对
+        fs::write(root.join("_sources/1.fb2"), &text).unwrap();
+        let full = run(
+            &Fb2What::Render {
+                registry: None,
+                check: false,
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(full.is_ok(), "{:?}", full.errors);
+        let checked = run(
+            &Fb2What::Render {
+                registry: None,
+                check: true,
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(checked.is_ok(), "{:?}", checked.errors);
+        assert_eq!(checked.data["matches"], true);
+        assert!(checked.data.get("skipped").is_none());
         let _ = fs::remove_dir_all(&root);
     }
 
