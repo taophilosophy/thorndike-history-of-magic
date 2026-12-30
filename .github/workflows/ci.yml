@@ -44,9 +44,15 @@ jobs:
         with:
           toolchain: stable
           components: rustfmt, clippy, llvm-tools
+      - name: Expose rustc version for cache key (ADR-0173)
+        run: |
+          $rustc = (& rustc -V) -replace '\s+', '-'
+          "RUSTC_KEY=$rustc" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3 (peeled commit)
         with:
-          key: ${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+          key: ${{ runner.os }}-${{ env.RUSTC_KEY }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ env.RUSTC_KEY }}-
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Expose toolchain llvm-tools on PATH (llvm-ar; ADR-0156)
         run: |
@@ -113,8 +119,40 @@ jobs:
       # 属 sep-core 判定器（ADR-0067），与 thorndike 门禁分列，避免 crate 间依赖。
       - name: Layout single-source consistency (sep check layout)
         run: ./target/release/sep --json check layout
+      - name: Cache budget report (advisory; ADR-0173)
+        run: ./target/release/sep --json clean --cache --json
+      - name: Clean strict gate (ADR-0173; R6.4)
+        run: ./target/release/sep --json clean --check --strict
       - name: Repository governance checks
         run: ./target/release/thorndike --json check repo
+
+  clean-build:
+    name: Weekly clean-build verification (R5.3 / ADR-0173)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+          components: rustfmt, clippy, llvm-tools
+      - name: Expose toolchain llvm-tools on PATH (llvm-ar; ADR-0156)
+        run: |
+          $bin = Join-Path (& rustc --print sysroot).Trim() "lib/rustlib/x86_64-unknown-linux-gnu/bin"
+          if (-not (Test-Path (Join-Path $bin "llvm-ar"))) { throw "llvm-ar missing under $bin" }
+          $bin | Add-Content -Path $env:GITHUB_PATH
+      - name: Clean build without cache (R5.3)
+        run: |
+          cargo clean
+          cargo fmt --all -- --check
+          cargo clippy --all-targets --locked -- -D warnings -D unsafe_code
+          cargo build --release --locked
+          cargo test --locked
+          ./target/release/thorndike --json check toolchain
+          ./target/release/sep --json clean --check --strict
 
   windows-gnullvm:
     name: Windows gnullvm (LLVM-native; ADR-0156)
@@ -150,9 +188,15 @@ jobs:
             throw "llvm-mingw driver missing: $bin"
           }
           $bin | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+      - name: Expose rustc version for cache key (ADR-0173)
+        run: |
+          $rustc = (& rustc -V) -replace '\s+', '-'
+          "RUSTC_KEY=$rustc" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3 (peeled commit)
         with:
-          key: ${{ runner.os }}-gnullvm-${{ hashFiles('Cargo.lock') }}
+          key: ${{ runner.os }}-gnullvm-${{ env.RUSTC_KEY }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-gnullvm-${{ env.RUSTC_KEY }}-
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Toolchain attestation (LLVM-native; ADR-0156)
         run: |

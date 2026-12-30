@@ -35,6 +35,14 @@ all = { level = "warn", priority = -1 }
 [workspace.lints.cargo]
 unused_dependencies = "deny"
 
+# 开发／测试产物瘦身（ADR-0173）：仅保留工作区 crate 行号表，第三方依赖不生成调试信息；
+# 避免 target/debug 与 target/debug/build 膨胀至 20 GiB 量级。release 档不受影响。
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = 0
+
 [profile.release]
 lto = "thin"
 codegen-units = 1
