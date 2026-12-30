@@ -14,4 +14,5 @@
 
 * `../consolidated-metrics.json`：报告中全部数字的唯一底稿（逐项带测量来源）。
 * `../implementation-log.md`：整改实施台账（提交 SHA、验证命令、线上验证与未完成项）。
+* [`../legal-assessment.md`](../legal-assessment.md)：法律状态评估（分法域、逐卷、方法与备选方案；**评估存档，不构成发布限制**）。
 * 分册正文中的 `target/audit-report/evidence/…` 为审计期本地证据包路径（未入库，含浏览器原始 JSON、门禁输出与复算脚本清单）。

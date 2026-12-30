@@ -113,27 +113,6 @@ jobs:
       # 属 sep-core 判定器（ADR-0067），与 thorndike 门禁分列，避免 crate 间依赖。
       - name: Layout single-source consistency (sep check layout)
         run: ./target/release/sep --json check layout
-      # 法律边界巡检（RIGHTS.md §4，ADR-0172）：卷 III–VIII 在美国公版日之前，
-      # 公开仓库只允许目录/标题骨架与 B 层有限摘录（单卷 ≤12 页、仅前置页）。
-      # 这里对“单文件页锚 > 12”告警而不阻断：本地非公开工作副本可继续转写，
-      # 公开前须满足公版日期或取得书面许可；告警即提示该文件已越过 B 层。
-      - name: Legal boundary watch (vol III–VIII body text)
-        run: |
-          $limit = 12
-          $files = git ls-files "en/**/*.md" | Where-Object { $_ -match '^en/Volume_(III|IV|V|VI|VII|VIII)_' }
-          $bad = @()
-          foreach ($f in $files) {
-            $n = 0
-            if (Test-Path -LiteralPath $f) {
-              $n = @(Select-String -LiteralPath $f -Pattern '<!-- p\.' -AllMatches | ForEach-Object { $_.Matches.Count }) | Measure-Object -Sum | ForEach-Object { $_.Sum }
-            }
-            if ([int]$n -gt $limit) { $bad += "$f ($n pages)" }
-          }
-          if ($bad.Count -gt 0) {
-            $bad | ForEach-Object { Write-Host "::warning title=Legal boundary::$_ 卷 III–VIII 页锚超过 B 层上限（RIGHTS.md §4；未取得许可前不得公开全文）" }
-          } else {
-            Write-Host "legal boundary: vol III–VIII 无越过 B 层的正文页锚"
-          }
       - name: Repository governance checks
         run: ./target/release/thorndike --json check repo
 

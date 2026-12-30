@@ -6,7 +6,7 @@
 
 | 条目 | 状态 | 落点／说明 |
 | --- | --- | --- |
-| L-01／L-02／L-03／L-04 | **已修（2026-12-30 追加）** | `RIGHTS.md` 重写为分法域（中／美／欧）＋逐卷美国状态表＋A／B／C 公开边界（`RIGHTS.md` §3–§4）；`ru/` 按所有者指示定为“仅内部校对、不进入站点发布产物、无许可”，`ru/README.md`／`RIGHTS.md` §5／`NOTICE` §4 三处一致；`NOTICE` 按登记实测重写（5 本 HathiTrust、卷 IV 本地未署名 ABBYY、IGNCA 仅对校、`sep-core` 161→164／74 差异／15 纯 `#[ignore]`）；`README` 与 `CITATION.cff` 写明许可分层；CI 增“卷 III–VIII 正文页锚 >12 告警”的非阻断巡检 |
+| L-01／L-02／L-03／L-04 | **已修（2026-12-30 追加）** | `RIGHTS.md` 重写为分法域（中／美／欧）＋逐卷美国状态表＋状态评估（`RIGHTS.md` §1；明细与方法存档 `../legal-assessment.md`，不设 A／B／C 或页数上限）；`ru/` 按所有者指示定为“仅内部校对、不进入站点发布产物、无许可”，`ru/README.md`／`RIGHTS.md` §5／`NOTICE` §4 三处一致；`NOTICE` 按登记实测重写（5 本 HathiTrust、卷 IV 本地未署名 ABBYY、IGNCA 仅对校、`sep-core` 161→164／74 差异／15 纯 `#[ignore]`）；`README` 与 `CITATION.cff` 写明许可分层；评估仅作存档、不设发布限制（10:54 已删除 A／B／C 边界与 CI 告警步骤） |
 | P-01 | 已修 | `d8085db`：`links.yml` 增 PR 档（`--offline` 站内、硬阻断），定时／手动仍只报告 |
 | P-02 | 已修 | `87d774b`：`rules/layout.json` 15 容器补 `index`／`index_exempt`、`rules/01` 补 2 行、CI 增 `sep check layout`；**20 红 → 0** |
 | P-03 | 已修 | GitHub API：默认 token 权限 `read`、禁自动批准 PR 审查、`allowed_actions=selected`＋`sha_pinning_required` |

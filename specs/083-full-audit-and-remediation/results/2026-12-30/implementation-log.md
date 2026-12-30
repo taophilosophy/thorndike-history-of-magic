@@ -157,3 +157,15 @@
 **未做（有意）**：不删除 `ru/` 正文、不删除卷 VI 的 6 页前置摘录、不改提交历史——三者在 A/B 层或经所有者明确保留；`RIGHTS.md` 已把边界写死，越界由 CI 告警提示。**验证**：`check doc-size` 419 文件 0 issue、`check junk` 0 error、`CITATION.cff` YAML 解析通过、`ru/README.md` 与 `RIGHTS/NOTICE` 三处表述一致。
 
 **同批一致性修正**：`baseline/sources.json` 的 `rights_basis` 补“托管地美国／欧盟逐卷评估见 `RIGHTS.md` §2–§4、III–VIII 保守视同受保护”；ADR-0146 追加补记（原“入库公开”按 2026-12-30 指示读作“入库仅供内部校对”，与 `RIGHTS.md` §5／`NOTICE` §4 对齐，不改历史、不删正文）。`tests/json_validity` 对更新后的 `sources.json` 1/1 通过；`check doc-size` 419 文件 0 issue；CI 的 `Legal boundary watch` 在 `72f0559` 实跑输出“vol III–VIII 无越过 B 层的正文页锚”（无告警），run `52662041142` success。
+
+## 12 撤回限制（用户“删除你做的限制，仅评估存档”，2026-12-30 10:54 CST）
+
+| 撤回项 | 处置 |
+| --- | --- |
+| `RIGHTS.md` 的 A／B／C 发布边界（含“C 不公开”，III–VIII 正文须本地非公开副本、B 层 ≤12 页上限） | **删除**；`RIGHTS.md` 改为状态评估＋归属说明，明确“不施加发布限制，发布范围由所有者决定” |
+| `ru/` 的“不得随镜像/打包/站点对外分发”禁令（`RIGHTS.md` §5／`NOTICE` §4／`ru/README.md` 三处） | **删除**；保留事实性说明“仅内部校对、站点不引用 `ru/`” |
+| CI `Legal boundary watch (vol III–VIII body text)`（单文件页锚 >12 告警） | **删除整个步骤**（`ci.yml` 已恢复为 `sep check layout` → `check repo` 的原顺序；YAML 校验通过） |
+| `baseline/sources.json` 的“公开只限目录/骨架与 B 层有限摘录” | **删除**；改为指向 `legal-assessment.md` 并注明“评估仅存档，不构成发布限制” |
+| 法律分析本身 | **移入存档**：`specs/083-full-audit-and-remediation/results/2026-12-30/legal-assessment.md`（分法域、逐卷、方法、备选方案、残余风险）；`00-INDEX.md` 已列链接 |
+
+**同步修订**：ADR-0172 的 L-01 条由“已处置＋A／B／C”改为“已评估＋评估存档”，并追加 10:54 撤回记录；ADR-0146 补记去掉禁令表述（“是否对外分发由所有者决定”）；审计 `04-remediation-status.md` 的 L 行改为“状态评估／评估仅作存档、不设发布限制”；`AGENTS.md` 去掉 A／B／C 措辞。
