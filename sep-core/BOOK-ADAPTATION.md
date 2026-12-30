@@ -103,3 +103,10 @@
 * 同批 C-11：`src/http.rs` 的 `log_record` 写入失败不再 `let _` 静默吞掉，改为 stderr 告警（日志是旁证，不阻断 `sep fetch` 主流程）。
 * 2026-12-30 第二批 C-11：`src/qchain.rs` 六轴节点 `tool` 字段由历史 Python 文件名改为真实执行器 `sep audit cite|logic|grammar|register|measure|punct`（六器自 064 T090 起由 Rust 承接，旧值会让下游误报“执行了 Python 脚本”）；`src/sync_guard.rs` 判弃判据由 subject 多重集改为 `git patch-id --stable` 为主判据（同标题不同补丁不再被误判为“未丢”，patch-id 不可得或被冲突解决改写时按标题配对并记入 `rewritten` 供人工复核），`rebase_in_progress` 改用 `git rev-parse --git-path rebase-merge|rebase-apply`（链接工作树下 `.git` 是文件，旧 `root/.git` 探测恒 false）。单测 8→11。
 * 2026-12-30 C-12（口径边界，不改代码）：`sep check quotes` 是 SEP-CN 全语料扫描器，覆盖本仓 `.specify/skills`、`rules/adr`、TBX 生成表等支撑目录（实测 120 处直角引号），本书的引号口径由 `thorndike check quotes` 只扫 `zh/` 正文（实测 0 处）承担；两者不是同一判定面，`sep check --all` 因此不会全绿，不得据此判定书籍体例不合规。
+
+## 6 2026-12-31 缓存与清理治理本书适配（ADR-0173／specs/089）
+
+* `src/checks/clean.rs`：保护件分 `REQUIRED_PATHS`（本书存在性锚点：去上游 `html`，增 `rules`／`specs`／`Cargo.toml`）与 `PROTECTED_PATHS`（禁止删除前缀：增 `_sources`／`.specify`）；`SKIP_DIRS` 增 `_sources` 与 `target`（`target` 为 `rules/layout.json` 登记的构建产物目录，归 `run_cache` 分级核算，不再作未登记垃圾报红，避免 CI 构建后 strict 门必红）；`run_cache` 候选补根 `target` 分级子目录（保留 `target/release`）、`en/.mimosa` 与站点缓存／产物，实现此前空转的 `--include-site`；预算按类别去重核算于 `class_budgets`，超预算发 `W_CACHE_OVER_BUDGET` 警告而不自动删除。
+* `src/cli/mod.rs`：`--include-target` 帮助文案同步为“保留 target/release 两二进制”。
+* `src/checks/all.rs`：注释去掉已不适用本书的 `tools/check_all.py` 引用。
+* 该行为属本书相对上游 SEP-CN 的受控本地补丁，再基线时须逐项比对；不得把上游 `html/` 目录假设重新引入本书。

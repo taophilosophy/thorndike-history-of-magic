@@ -164,7 +164,7 @@ pub enum Command {
         /// 缓存清理模式（默认干跑）
         #[arg(long)]
         cache: bool,
-        /// 允许删除 sep-core/target（丢失增量编译与 release 二进制）
+        /// 允许删除 target 子目录与 sep-core/target（保留 target/release 两二进制）
         #[arg(long)]
         include_target: bool,
         /// 允许删除 .mimosa 安全扫描缓存（约 90 万文件）

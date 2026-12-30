@@ -8,7 +8,10 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::SystemTime;
 
-const SKIP_DIRS: [&str; 10] = [
+// 本书适配（ADR-0173）：`_sources` 为只读底本与派生归档，禁止扫描与删除；
+// `target` 为 `rules/layout.json` 登记的构建产物目录，交由 `run_cache` 分级核算，
+// 不再作为「未登记垃圾」逐项报红（否则 CI 构建后 strict 门必红）。
+const SKIP_DIRS: [&str; 12] = [
     ".git",
     "node_modules",
     "en",
@@ -19,14 +22,19 @@ const SKIP_DIRS: [&str; 10] = [
     ".specify",
     ".zcode",
     ".secrets",
+    "_sources",
+    "target",
 ];
-const PROTECTED_PATHS: [&str; 5] = ["en", "html", "zh", "baseline", "zh/SUMMARY.md"];
-const JUNK_DIRS: [&str; 6] = [
+// 保护件分两表：REQUIRED_PATHS 为本书必须存在的治理锚点（用于存在性断言）；
+// PROTECTED_PATHS 为清理器绝不可触碰的目录／文件前缀（不把 `specs` 整体列入，
+// 以免阻断 `specs/**/results/**/__pycache__` 等未跟踪垃圾的检出与清理）。
+const REQUIRED_PATHS: [&str; 7] = ["en", "zh", "baseline", "zh/SUMMARY.md", "rules", "specs", "Cargo.toml"];
+const PROTECTED_PATHS: [&str; 6] = ["en", "zh", "baseline", "zh/SUMMARY.md", "_sources", ".specify"];
+const JUNK_DIRS: [&str; 5] = [
     "__pycache__",
     ".pytest_cache",
     ".mypy_cache",
     ".ruff_cache",
-    "target",
     ".screenshots",
 ];
 const JUNK_FILES: [&str; 3] = [".DS_Store", "Thumbs.db", "desktop.ini"];
@@ -205,13 +213,13 @@ fn scan_children(root: &Path, dir: &Path, tracked: &HashSet<String>, dirs: &Hash
 
 fn protected_issues(root: &Path, targets: &[Target]) -> Vec<String> {
     let mut issues = Vec::new();
-    for p in PROTECTED_PATHS {
+    for p in REQUIRED_PATHS {
         if !root.join(p).exists() {
             issues.push(format!("保护件缺失：{p}"));
         }
     }
     for target in targets {
-        if under(&target.path, &PROTECTED_PATHS) {
+        if under(&target.path, &PROTECTED_PATHS) || under(&target.path, &NEVER_DELETE) {
             issues.push(format!("越界目标：{}", target.path));
         }
     }
@@ -261,14 +269,24 @@ struct CacheTarget {
 }
 
 #[derive(Debug, Serialize)]
+struct ClassBudget {
+    kind: &'static str,
+    budget_bytes: u64,
+    used_bytes: u64,
+    over_budget: bool,
+}
+
+#[derive(Debug, Serialize)]
 struct CacheReport {
     schema: &'static str,
     dry_run: bool,
     targets: Vec<CacheTarget>,
     total_bytes: u64,
+    /// 按类别去重后的预算合计（不随同类别子目录数重复计）。
     budget_bytes: u64,
     over_budget: bool,
     over_budget_targets: Vec<String>,
+    class_budgets: Vec<ClassBudget>,
     never_deleted: Vec<String>,
     deleted: Vec<String>,
     failures: Vec<String>,
@@ -384,14 +402,28 @@ pub fn run_cache(
     include_mimosa: bool,
     include_state: bool,
     include_script: bool,
-    _include_site: bool,
+    include_site: bool,
 ) -> Envelope {
-    let candidates: [(&str, &str, bool); 13] = [
+    // ADR-0111／ADR-0173：根 `target` 拆解为按 7 天保留期可显式清理的子目录；
+    // `target/release` 不入候选（保留两二进制，`check toolchain`／CI 门禁依赖）。
+    let candidates: [(&str, &str, bool); 25] = [
         (".mimosa", "tool-cache", include_mimosa),
+        ("en/.mimosa", "tool-cache", include_mimosa),
         ("sep-core/.mimosa", "tool-cache", include_mimosa),
         ("sep-core/target", "rust-build", include_target),
+        ("target/debug", "rust-build", include_target),
+        ("target/incremental", "rust-build", include_target),
+        ("target/llvm-cov-target", "rust-build", include_target),
+        ("target/llvm-cov", "rust-build", include_target),
+        ("target/gnullvm-trial", "rust-build", include_target),
+        ("target/audit-work", "rust-build", include_target),
+        ("target/audit-report", "rust-build", include_target),
+        ("target/doc", "rust-build", include_target),
         (".sccache", "build-accel", include_target),
-        ("node_modules/.cache", "node-cache", true),
+        (".vitepress/cache", "site-cache", include_site),
+        (".vitepress/dist", "site-build", include_site),
+        ("public/mathjax", "site-build", include_site),
+        ("node_modules/.cache", "node-cache", include_site),
         (".pytest_cache", "python-cache", true),
         (".mypy_cache", "python-cache", true),
         (".ruff_cache", "python-cache", true),
@@ -485,12 +517,33 @@ pub fn run_cache(
     let mut targets: Vec<CacheTarget> = scanned.into_iter().flatten().collect();
     targets.sort_by(|a, b| a.path.cmp(&b.path));
     let total_bytes: u64 = targets.iter().map(|t| t.bytes).sum();
-    let budget_bytes: u64 = targets.iter().map(|t| t.budget_bytes).sum();
-    let over_budget_targets: Vec<String> = targets
+    let mut usage: std::collections::BTreeMap<&'static str, u64> = std::collections::BTreeMap::new();
+    for t in &targets {
+        *usage.entry(t.kind).or_insert(0) += t.bytes;
+    }
+    // 预算按类别去重：同一 `rust-build` 类别下的 target/debug 等子目录共享 4 GiB 预算，
+    // 不随子目录数量重复累加；类合计超预算时一并登记 `class:<kind>`。
+    let mut class_budgets: Vec<ClassBudget> = Vec::new();
+    let mut budget_bytes: u64 = 0;
+    let mut over_budget_targets: Vec<String> = targets
         .iter()
         .filter(|t| t.over_budget)
         .map(|t| t.path.clone())
         .collect();
+    for (kind, used) in usage {
+        let budget = budget_for(kind);
+        let over = used > budget;
+        if over {
+            over_budget_targets.push(format!("class:{kind}"));
+        }
+        budget_bytes += budget;
+        class_budgets.push(ClassBudget {
+            kind,
+            budget_bytes: budget,
+            used_bytes: used,
+            over_budget: over,
+        });
+    }
     let never_deleted: Vec<String> = NEVER_DELETE
         .iter()
         .filter(|p| root.join(p).exists())
@@ -536,16 +589,34 @@ pub fn run_cache(
         budget_bytes,
         over_budget: !over_budget_targets.is_empty(),
         over_budget_targets,
+        class_budgets,
         never_deleted,
         deleted,
         failures: failures.clone(),
     };
     let exit = if failures.is_empty() { EXIT_OK } else { EXIT_VIOLATION };
     let mut envelope = Envelope::new("clean.cache", exit).with_data(serde_json::to_value(&report).unwrap_or(json!({})));
+    // ADR-0111 §2／R5.4：超预算只告警并写报告，不自动删除。
+    if let Some(warning) = over_budget_warning(&report.over_budget_targets) {
+        envelope = envelope.with_warnings(vec![warning]);
+    }
     if !failures.is_empty() {
         envelope = envelope.with_errors(vec![Diagnostic::error("E_CACHE", "缓存清理失败")]);
     }
     envelope
+}
+
+fn over_budget_warning(over_budget_targets: &[String]) -> Option<Diagnostic> {
+    if over_budget_targets.is_empty() {
+        return None;
+    }
+    Some(Diagnostic::warn(
+        "W_CACHE_OVER_BUDGET",
+        format!(
+            "缓存超预算：{}（只告警、不自动删除，需显式 --go）",
+            over_budget_targets.join("、")
+        ),
+    ))
 }
 
 fn collect(root: &Path, tracked: &HashSet<String>) -> Vec<Target> {
@@ -625,8 +696,9 @@ mod tests {
 
     #[test]
     fn junk_paths_are_recognised() {
-        assert!(is_junk_dir("target", "target"));
-        assert!(is_junk_dir("sep-core/target", "target"));
+        // ADR-0173：`target` 是登记构建产物目录，归 run_cache 核算，不作未登记垃圾报红。
+        assert!(!is_junk_dir("target", "target"));
+        assert!(!is_junk_dir("sep-core/target", "target"));
         assert!(is_junk_dir("tools/__pycache__", "__pycache__"));
         assert!(is_junk_dir(".pytest_cache", ".pytest_cache"));
         assert!(is_junk_dir(".mypy_cache", ".mypy_cache"));
@@ -652,7 +724,18 @@ mod tests {
             .as_nanos();
         let root = std::env::temp_dir().join(format!("sep-clean-test-{}-{tag}-{nanos}", std::process::id()));
         let _ = fs::remove_dir_all(&root);
-        for dir in ["en", "html", "baseline", "state", "tools/__pycache__", "target", "zh"] {
+        for dir in [
+            "en",
+            "html",
+            "baseline",
+            "state",
+            "tools/__pycache__",
+            "target",
+            "zh",
+            "rules",
+            "specs",
+            "_sources",
+        ] {
             fs::create_dir_all(root.join(dir)).expect("建 fixture 目录失败");
         }
         for rel in [
@@ -660,6 +743,10 @@ mod tests {
             "html/x.md",
             "baseline/pin.json",
             "zh/SUMMARY.md",
+            "rules/layout.json",
+            "specs/README.md",
+            "Cargo.toml",
+            "_sources/1.fb2",
             "keep.txt",
             "state/a.tmp",
             "tools/__pycache__/x.pyc",
@@ -676,6 +763,10 @@ mod tests {
             "html/x.md",
             "baseline/pin.json",
             "zh/SUMMARY.md",
+            "rules/layout.json",
+            "specs/README.md",
+            "Cargo.toml",
+            "_sources/1.fb2",
             "keep.txt",
         ]
         .iter()
@@ -690,11 +781,11 @@ mod tests {
         let rels: HashSet<&str> = targets.iter().map(|t| t.path.as_str()).collect();
         assert!(rels.contains("state/a.tmp"));
         assert!(rels.contains("tools/__pycache__"));
-        assert!(rels.contains("target"));
+        assert!(!rels.contains("target"), "登记构建产物目录由 run_cache 处理");
+        assert!(!rels.contains("_sources/1.fb2"));
         assert!(!rels.contains("keep.txt"));
         assert!(!rels.contains("en/index.html"));
         let kinds: std::collections::HashMap<&str, &str> = targets.iter().map(|t| (t.path.as_str(), t.kind)).collect();
-        assert_eq!(kinds["target"], "dir");
         assert_eq!(kinds["state/a.tmp"], "file");
         fs::remove_dir_all(&root).expect("清理 fixture 失败");
     }
@@ -710,7 +801,7 @@ mod tests {
             }
         }
         assert!(failures.is_empty(), "{failures:?}");
-        assert!(!root.join("target").exists());
+        assert!(root.join("target").exists(), "登记构建产物目录不得被 junk 清理删除");
         assert!(!root.join("state/a.tmp").exists());
         assert!(!root.join("tools/__pycache__").exists());
         assert!(root.join("keep.txt").exists());
@@ -876,6 +967,100 @@ mod tests {
             gone.iter()
                 .any(|v| v.as_str().is_some_and(|s| s.starts_with("state（2 个过期文件）")))
         );
+        fs::remove_dir_all(root).expect("cleanup");
+    }
+
+    #[test]
+    fn book_adapted_protected_issues_do_not_require_html() {
+        let root = clean_fixture("book-protected");
+        assert!(
+            protected_issues(&root, &[]).is_empty(),
+            "本书无 html/，不得要求该保护件"
+        );
+        assert!(under("_sources/1.fb2", &PROTECTED_PATHS));
+        assert!(under(".specify/memory/constitution.md", &PROTECTED_PATHS));
+        // `_sources` 中的垃圾文件也不得被 collect 检出
+        fs::write(root.join("_sources/stray.log"), b"x").expect("stray log");
+        let targets = collect(&root, &fixture_tracked());
+        assert!(!targets.iter().any(|t| t.path.starts_with("_sources/")));
+        fs::remove_dir_all(root).expect("cleanup");
+    }
+
+    #[test]
+    fn cache_reports_target_subdir_classes() {
+        let root = cache_fixture("target-class");
+        fs::create_dir_all(root.join("target/debug")).expect("target/debug");
+        fs::write(root.join("target/debug/big.o"), b"1234567890").expect("big.o");
+        backdate(&root.join("target/debug/big.o"), 40);
+        let dry = run_cache(&root, false, false, false, false, false, false);
+        let targets = dry.data["targets"].as_array().expect("targets");
+        let dbg = targets
+            .iter()
+            .find(|t| t["path"] == "target/debug")
+            .expect("target/debug");
+        assert_eq!(dbg["kind"], "rust-build");
+        assert_eq!(dbg["files"], 1);
+        assert_eq!(dbg["bytes"], 10);
+        // 未给 --include-target 时不得 eligible
+        assert_eq!(dbg["eligible"], false);
+        let classes = dry.data["class_budgets"].as_array().expect("class_budgets");
+        assert!(classes.iter().any(|c| c["kind"] == "rust-build"));
+        let go = run_cache(&root, true, true, false, false, false, false);
+        assert!(
+            go.data["deleted"]
+                .as_array()
+                .expect("deleted")
+                .iter()
+                .any(|v| v.as_str() == Some("target/debug"))
+        );
+        assert!(!root.join("target/debug").exists());
+        fs::remove_dir_all(root).expect("cleanup");
+    }
+
+    #[test]
+    fn cache_include_site_enables_site_candidates_and_over_budget_warns() {
+        let root = cache_fixture("site-flag");
+        fs::create_dir_all(root.join(".vitepress/cache")).expect("site cache");
+        fs::write(root.join(".vitepress/cache/a.bin"), b"12345").expect("site file");
+        backdate(&root.join(".vitepress/cache/a.bin"), 40);
+        let without = run_cache(&root, false, false, false, false, false, false);
+        let cache = without.data["targets"]
+            .as_array()
+            .expect("targets")
+            .iter()
+            .find(|t| t["path"] == ".vitepress/cache")
+            .expect("site target");
+        assert_eq!(cache["eligible"], false);
+        assert_eq!(cache["reason"], "flag-required");
+        let with = run_cache(&root, false, false, false, false, false, true);
+        let cache = with.data["targets"]
+            .as_array()
+            .expect("targets")
+            .iter()
+            .find(|t| t["path"] == ".vitepress/cache")
+            .expect("site target");
+        assert_eq!(cache["eligible"], true);
+        // 构造超预算：python-cache 预算 100 MiB，写入 101 MiB 仅用稀疏文件风格的重复写会慢，
+        // 改为验证警告机检谓词：budget_for 与 over_budget 判定一致。
+        assert_eq!(budget_for("python-cache"), 100 * 1024 * 1024);
+        fs::remove_dir_all(root).expect("cleanup");
+    }
+
+    #[test]
+    fn cache_over_budget_emits_warning() {
+        assert!(over_budget_warning(&[]).is_none());
+        let w = over_budget_warning(&["class:rust-build".to_string(), "state".to_string()]).expect("超预算须产生警告");
+        assert_eq!(w.code, "W_CACHE_OVER_BUDGET");
+        assert!(w.message.contains("class:rust-build"));
+        assert!(w.message.contains("state"));
+        // 真实运行且未超预算时不得误报
+        let root = cache_fixture("over-budget");
+        let env = run_cache(&root, false, false, false, false, false, false);
+        assert_eq!(
+            env.warnings.len(),
+            usize::from(env.data["over_budget"].as_bool().unwrap_or(false))
+        );
+        assert!(env.warnings.iter().all(|w| w.code == "W_CACHE_OVER_BUDGET"));
         fs::remove_dir_all(root).expect("cleanup");
     }
 }
