@@ -50,11 +50,38 @@ pub const DIFF_KINDS: &[&str] = &[
 /// `thorndike rounds` 子命令。
 #[derive(Debug, Clone, PartialEq, Eq, Subcommand)]
 pub enum RoundsWhat {
-    /// 校验一轮或多轮记录（字段、标签、block／text 一致性）
+    /// 校验一轮或多轮记录（字段、标签、block／text、R-17 元数据与跨页结构）
     Check {
         /// 轮次 JSON 文件或目录（目录递归收集 `*.json`）
         #[arg(required = true)]
         paths: Vec<PathBuf>,
+        /// 强制每份记录具备完整 R-17 元数据（088 门 2；缺省对含部分元数据的批次强校验）
+        #[arg(long)]
+        require_r17: bool,
+    },
+    /// 经 lane-scope 与 R-17 元数据强制写入一轮记录（088 门 1／2）
+    Write {
+        /// lane 标识（ADR-0147 平衡八路，如 V1.1／V1.2／V3+4）
+        #[arg(long)]
+        lane: String,
+        /// 副本标识（须在 58 本登记内且属该 lane 卷域）
+        #[arg(long)]
+        copy: String,
+        /// 输入轮次 JSON 文件（只读）
+        #[arg(long)]
+        in_file: PathBuf,
+        /// 渲染页图 PNG 路径（image_sha256 由此计算，不接受输入或外部传入）
+        #[arg(long)]
+        image: PathBuf,
+        /// 会话标识
+        #[arg(long)]
+        session_id: String,
+        /// 产出模型标识
+        #[arg(long)]
+        model: String,
+        /// ISO 8601 时间戳
+        #[arg(long)]
+        created_at: String,
     },
     /// 按页比较各轮记录并输出确定性 JSONL
     Compare {
@@ -72,6 +99,12 @@ pub enum RoundsWhat {
         /// 输出 ALTO XML 路径
         #[arg(long)]
         out: PathBuf,
+        /// 导出后用内置官方 ALTO 4.4 XSD 派生校验（088 门 3）
+        #[arg(long)]
+        validate: bool,
+        /// 外部 ALTO 4.4 XSD 路径（缺省用内置 `thorndike-core/data/alto-4-4.xsd`）
+        #[arg(long)]
+        xsd: Option<PathBuf>,
     },
 }
 
@@ -103,9 +136,38 @@ impl Round {
 /// 按子命令分派。
 pub fn run(what: &RoundsWhat, root: &Path) -> Result<Outcome, AppError> {
     match what {
-        RoundsWhat::Check { paths } => check_cmd(paths, root),
+        RoundsWhat::Check { paths, require_r17 } => check_cmd(paths, *require_r17, root),
+        RoundsWhat::Write {
+            lane,
+            copy,
+            in_file,
+            image,
+            session_id,
+            model,
+            created_at,
+        } => write_cmd(
+            lane,
+            copy,
+            &resolve(root, in_file),
+            &resolve(root, image),
+            session_id,
+            model,
+            created_at,
+            root,
+        ),
         RoundsWhat::Compare { paths, out } => compare_cmd(paths, &resolve(root, out), root),
-        RoundsWhat::Alto { file, out } => alto_cmd(&resolve(root, file), &resolve(root, out), root),
+        RoundsWhat::Alto {
+            file,
+            out,
+            validate,
+            xsd,
+        } => alto_cmd(
+            &resolve(root, file),
+            &resolve(root, out),
+            *validate,
+            xsd.as_deref().map(|p| resolve(root, p)),
+            root,
+        ),
     }
 }
 
@@ -480,14 +542,32 @@ pub fn is_script_code(code: &str) -> bool {
     bytes.len() == 4 && bytes[0].is_ascii_uppercase() && bytes[1..].iter().all(u8::is_ascii_lowercase)
 }
 
-fn check_cmd(paths: &[PathBuf], root: &Path) -> Result<Outcome, AppError> {
+fn check_cmd(paths: &[PathBuf], require_r17: bool, root: &Path) -> Result<Outcome, AppError> {
     let files = collect_json(paths, root)?;
     if files.is_empty() {
         return Err(AppError::Missing("未找到轮次 JSON 文件".to_string()));
     }
     let mut outcome = Outcome::new(json!({}));
     let mut rounds = Vec::new();
+    let mut raw_records: Vec<(String, Value)> = Vec::new();
     for file in &files {
+        let relpath = rel(root, file);
+        let text = match read_text(file, &relpath) {
+            Ok(t) => t,
+            Err(err) => {
+                outcome.err("E_ROUNDS_READ", format!("{relpath}: {err}"));
+                continue;
+            }
+        };
+        let value: Value = match serde_json::from_str(&text) {
+            Ok(v) => v,
+            Err(err) => {
+                outcome.err("E_ROUNDS_JSON", format!("{relpath}: 非法 JSON: {err}"));
+                continue;
+            }
+        };
+        crate::lane_guard::validate_r17(&value, &relpath, &mut outcome, require_r17);
+        raw_records.push((relpath.clone(), value));
         if let Some(round) = parse_round(file, root, &mut outcome) {
             rounds.push(round);
         }
@@ -504,12 +584,94 @@ fn check_cmd(paths: &[PathBuf], root: &Path) -> Result<Outcome, AppError> {
         }
         *statuses.entry(round.status.clone()).or_default() += 1;
     }
+    // 088 附加谓词：跨页续注一致性与脚注切分口径。
+    crate::lane_guard::validate_continuation(&raw_records, &mut outcome);
+    crate::lane_guard::validate_footnote_split(&raw_records, &mut outcome);
     outcome.data = json!({
         "files": files.len(),
         "valid": rounds.len(),
         "statuses": statuses,
+        "require_r17": require_r17,
     });
     Ok(outcome)
+}
+
+/// 088 门 1／2：`rounds write` 落点由 lane＋copy 登记推导，不接受任意 `--out`；
+/// 强制 R-17 五字段并由 PNG 实测与规范化哈希自算 image_sha256／output_sha256。
+#[allow(clippy::too_many_arguments)]
+fn write_cmd(
+    lane: &str,
+    copy: &str,
+    in_file: &Path,
+    image: &Path,
+    session_id: &str,
+    model: &str,
+    created_at: &str,
+    root: &Path,
+) -> Result<Outcome, AppError> {
+    let copies = crate::lane_guard::registered_copies(root)?;
+    if let Some(err) = crate::lane_guard::lane_scope_error(lane, copy, &copies) {
+        return Err(AppError::Data(err));
+    }
+    if !crate::lane_guard::is_iso8601(created_at) {
+        return Err(AppError::Data("E_ROUNDS_META: created_at 非 ISO 8601".to_string()));
+    }
+    if session_id.trim().is_empty() || model.trim().is_empty() {
+        return Err(AppError::Data("E_ROUNDS_META: session_id／model 不得为空".to_string()));
+    }
+    let png = fs::read(image).map_err(|e| AppError::Missing(format!("无法读取渲染页图 {}: {e}", rel(root, image))))?;
+    if png.len() < 8 || &png[..8] != b"\x89PNG\r\n\x1a\n" {
+        return Err(AppError::Data(format!(
+            "E_ROUNDS_META: {} 非 PNG 页图",
+            rel(root, image)
+        )));
+    }
+    let image_sha256 = crate::lane_guard::sha256_bytes(&png);
+    let text = read_text(in_file, &rel(root, in_file))?;
+    let input: Value =
+        serde_json::from_str(&text).map_err(|e| AppError::Data(format!("{} 非法 JSON: {e}", rel(root, in_file))))?;
+    let obj = input
+        .as_object()
+        .ok_or_else(|| AppError::Data("E_ROUNDS_OBJECT: 输入轮次顶层须为 JSON 对象".to_string()))?;
+    let volume = obj.get("volume").and_then(Value::as_u64).unwrap_or(0);
+    let scan_page = obj.get("scan_page").and_then(Value::as_u64).unwrap_or(0);
+    let round = obj.get("round").and_then(Value::as_u64).unwrap_or(0);
+    if volume == 0 || scan_page == 0 || round == 0 {
+        return Err(AppError::Data(
+            "E_ROUNDS_FIELD: volume／scan_page／round 须为正整数".to_string(),
+        ));
+    }
+    if copies.get(copy) != Some(&volume) {
+        return Err(AppError::Data(format!(
+            "E_LANE_SCOPE: copy {copy} 登记卷 {} ≠ 记录卷 {volume}",
+            copies.get(copy).copied().unwrap_or(0)
+        )));
+    }
+    let record = crate::lane_guard::build_r17_object(&input, session_id, model, created_at, &image_sha256);
+    let mut outcome = Outcome::new(json!({}));
+    crate::lane_guard::validate_r17(&record, &rel(root, in_file), &mut outcome, true);
+    if !outcome.is_ok() {
+        return Ok(outcome);
+    }
+    // 先做结构校验，再写盘；拒绝把坏记录写入 lane 目录。
+    let dir = root.join("_sources/ocr").join(copy).join("rounds");
+    let filename = format!("r{round:02}_scan_{scan_page:04}.json");
+    let out = dir.join(&filename);
+    let canon = crate::lane_guard::canonical_json(&record);
+    let rendered = format!("{canon}\n");
+    fs::create_dir_all(&dir).map_err(|e| AppError::Data(format!("创建 lane 目录失败: {e}")))?;
+    crate::util::write_atomic(&out, rendered.as_bytes())
+        .map_err(|e| AppError::Data(format!("写 {} 失败: {e}", rel(root, &out))))?;
+    let mut result = Outcome::new(json!({
+        "lane": lane,
+        "copy": copy,
+        "path": rel(root, &out),
+        "image_sha256": image_sha256,
+        "output_sha256": record["output_sha256"],
+        "written": true,
+    }));
+    result.merge(outcome);
+    Ok(result)
 }
 
 /// 分隔符级差异（字素与空白不敏感以外的原始字符比较）。
@@ -1241,7 +1403,7 @@ fn push_bbox(out: &mut String, bbox: Option<(f64, f64, f64, f64)>) {
     }
 }
 
-fn alto_cmd(file: &Path, out: &Path, root: &Path) -> Result<Outcome, AppError> {
+fn alto_cmd(file: &Path, out: &Path, validate: bool, xsd: Option<PathBuf>, root: &Path) -> Result<Outcome, AppError> {
     let mut outcome = Outcome::new(json!({}));
     let Some(round) = parse_round(file, root, &mut outcome) else {
         insert_data(&mut outcome, "written", json!(false));
@@ -1250,6 +1412,18 @@ fn alto_cmd(file: &Path, out: &Path, root: &Path) -> Result<Outcome, AppError> {
     insert_data(&mut outcome, "file", json!(rel(root, file)));
     insert_data(&mut outcome, "out", json!(rel(root, out)));
     let xml = alto_xml(&round);
+    let xsd_text = match xsd {
+        Some(path) => read_text(&path, &rel(root, &path))?,
+        None => crate::lane_guard::ALTO_XSD.to_string(),
+    };
+    if validate {
+        if let Err(err) = crate::lane_guard::validate_alto_44(&xml, &xsd_text) {
+            outcome.err("E_ROUNDS_ALTO_INVALID", err);
+            insert_data(&mut outcome, "written", json!(false));
+            return Ok(outcome);
+        }
+        insert_data(&mut outcome, "xsd_valid", json!(true));
+    }
     if let Some(parent) = out.parent()
         && !parent.as_os_str().is_empty()
     {
@@ -1641,6 +1815,7 @@ mod tests {
         let checked = run(
             &RoundsWhat::Check {
                 paths: vec![PathBuf::from("rounds")],
+                require_r17: false,
             },
             &root,
         )
@@ -1680,6 +1855,8 @@ mod tests {
             &RoundsWhat::Alto {
                 file: PathBuf::from("rounds/a1.json"),
                 out: PathBuf::from("out/a1.xml"),
+                validate: false,
+                xsd: None,
             },
             &root,
         )
@@ -1699,12 +1876,20 @@ mod tests {
         let err = run(
             &RoundsWhat::Check {
                 paths: vec![PathBuf::from("nope")],
+                require_r17: false,
             },
             &root,
         )
         .unwrap_err();
         assert_eq!(err.exit_code(), 2);
-        let empty = run(&RoundsWhat::Check { paths: vec![] }, &root).unwrap_err();
+        let empty = run(
+            &RoundsWhat::Check {
+                paths: vec![],
+                require_r17: false,
+            },
+            &root,
+        )
+        .unwrap_err();
         assert_eq!(empty.exit_code(), 2, "空路径须 fail-closed");
         let _ = fs::remove_dir_all(&root);
     }
@@ -1720,6 +1905,7 @@ mod tests {
         let checked = run(
             &RoundsWhat::Check {
                 paths: vec![PathBuf::from("rounds")],
+                require_r17: false,
             },
             &root,
         )
@@ -1778,6 +1964,7 @@ mod tests {
         let checked = run(
             &RoundsWhat::Check {
                 paths: vec![PathBuf::from("rounds")],
+                require_r17: false,
             },
             &root,
         )
@@ -1790,11 +1977,155 @@ mod tests {
         let bad = run(
             &RoundsWhat::Check {
                 paths: vec![PathBuf::from("rounds")],
+                require_r17: false,
             },
             &root,
         )
         .unwrap();
         assert!(bad.errors.iter().any(|e| e.code == "E_ROUNDS_JSON"), "{:?}", bad.errors);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    fn write_gate_root() -> PathBuf {
+        let root = std::env::temp_dir().join(format!("thorndike-rounds-write-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("baseline")).unwrap();
+        fs::create_dir_all(root.join("_sources/ocr/vol6_arlima")).unwrap();
+        fs::write(
+            root.join("baseline/sources.json"),
+            r#"{"volumes":[{"volume":6,"witness":{"file":"_sources/vol6_arlima.pdf"}}]}"#,
+        )
+        .unwrap();
+        fs::write(root.join("baseline/alt-sources.json"), r#"{"copies":[]}"#).unwrap();
+        fs::write(root.join("in.json"), SAMPLE).unwrap();
+        // 最小合法 PNG 头即可通过格式判定
+        fs::write(root.join("page.png"), b"\x89PNG\r\n\x1a\npayload").unwrap();
+        root
+    }
+
+    #[test]
+    fn write_gate_enforces_lane_scope_and_r17_metadata() {
+        let root = write_gate_root();
+        let ok = run(
+            &RoundsWhat::Write {
+                lane: "V6".into(),
+                copy: "vol6_arlima".into(),
+                in_file: PathBuf::from("in.json"),
+                image: PathBuf::from("page.png"),
+                session_id: "s1".into(),
+                model: "m1".into(),
+                created_at: "2026-12-31T04:00:00Z".into(),
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(ok.is_ok(), "{:?}", ok.errors);
+        let written = root.join("_sources/ocr/vol6_arlima/rounds/r01_scan_0027.json");
+        let text = fs::read_to_string(&written).unwrap();
+        let value: Value = serde_json::from_str(&text).unwrap();
+        assert_eq!(value["session_id"], "s1");
+        assert_eq!(value["model"], "m1");
+        assert_eq!(value["image_sha256"].as_str().unwrap().len(), 64);
+        assert_eq!(value["output_sha256"].as_str().unwrap().len(), 64);
+        // 写入产物须通过 check --require-r17
+        let checked = run(
+            &RoundsWhat::Check {
+                paths: vec![PathBuf::from("_sources/ocr/vol6_arlima/rounds")],
+                require_r17: true,
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(checked.is_ok(), "{:?}", checked.errors);
+
+        // 跨 lane：卷 VI copy 写入 V1.1 → E_LANE_SCOPE
+        let cross = run(
+            &RoundsWhat::Write {
+                lane: "V1.1".into(),
+                copy: "vol6_arlima".into(),
+                in_file: PathBuf::from("in.json"),
+                image: PathBuf::from("page.png"),
+                session_id: "s1".into(),
+                model: "m1".into(),
+                created_at: "2026-12-31T04:00:00Z".into(),
+            },
+            &root,
+        );
+        assert!(cross.is_err());
+        // 非 ISO 时间戳拒绝
+        let bad_time = run(
+            &RoundsWhat::Write {
+                lane: "V6".into(),
+                copy: "vol6_arlima".into(),
+                in_file: PathBuf::from("in.json"),
+                image: PathBuf::from("page.png"),
+                session_id: "s1".into(),
+                model: "m1".into(),
+                created_at: "2026-12-31 04:00:00".into(),
+            },
+            &root,
+        );
+        assert!(bad_time.is_err());
+        // 非 PNG 页图拒绝
+        fs::write(root.join("not.png"), b"not a png").unwrap();
+        let bad_png = run(
+            &RoundsWhat::Write {
+                lane: "V6".into(),
+                copy: "vol6_arlima".into(),
+                in_file: PathBuf::from("in.json"),
+                image: PathBuf::from("not.png"),
+                session_id: "s1".into(),
+                model: "m1".into(),
+                created_at: "2026-12-31T04:00:00Z".into(),
+            },
+            &root,
+        );
+        assert!(bad_png.is_err());
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn check_require_r17_flags_legacy_and_alto_validate_passes() {
+        let root = std::env::temp_dir().join(format!("thorndike-rounds-r17-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("rounds")).unwrap();
+        fs::write(root.join("rounds/r1.json"), SAMPLE).unwrap();
+        let legacy = run(
+            &RoundsWhat::Check {
+                paths: vec![PathBuf::from("rounds")],
+                require_r17: true,
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(
+            legacy.errors.iter().any(|e| e.code == "E_ROUNDS_META"),
+            "{:?}",
+            legacy.errors
+        );
+        let auto = run(
+            &RoundsWhat::Check {
+                paths: vec![PathBuf::from("rounds")],
+                require_r17: false,
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(auto.is_ok(), "{:?}", auto.errors);
+        assert!(auto.warnings.iter().any(|w| w.code == "W_ROUNDS_META_ABSENT"));
+
+        let alto = run(
+            &RoundsWhat::Alto {
+                file: PathBuf::from("rounds/r1.json"),
+                out: PathBuf::from("out/r1.xml"),
+                validate: true,
+                xsd: None,
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(alto.is_ok(), "{:?}", alto.errors);
+        assert_eq!(alto.data["xsd_valid"], true);
         let _ = fs::remove_dir_all(&root);
     }
 }

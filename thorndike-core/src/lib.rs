@@ -23,6 +23,8 @@ pub mod cli;
 pub mod content;
 pub mod errata;
 pub mod fb2;
+pub mod lane;
+pub mod lane_guard;
 pub mod outcome;
 pub mod rounds;
 pub mod summary;

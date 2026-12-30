@@ -6,6 +6,10 @@
 
 ### Fixed
 
+* C-10／D-06 落地（2026-12-31）：卷四 p.261 整页 90° 旋转排表 `TABULA DE PROPORTIONE ORDINIS UNIVERSORUM` 经 220 dpi 旋转目视复核，建 `baseline/transcription/vol4/{pages,layout,content,characters}.jsonl`（5 行×6 列 30 格、`status=pending` 待 lane 渲染补 `render_locator`）；`check transcription` 增预转写卷识别（`W_TR_LEDGER_PRE_EN`，不再误报 `E_LAYOUT_NO_PAGE`／`E_TR_LEDGER_MARKER`）；001 四件套同步 D-24／D-21／D-23／ADR-0159 取代注与 L1／L2–L4 状态，修 H3–H5 证据路径与 I2 勘误计数。
+
+* 088 五门 Rust 化（2026-12-31）：`thorndike rounds write`（lane-scope 白名单＋R-17 五字段强制＋PNG 实测 `image_sha256`＋规范化 `output_sha256`＋原子写）、`rounds check` 增 R-17／跨页续注 `E_ROUNDS_CONTINUATION`／脚注切分 `E_ROUNDS_FN_SPLIT` 三谓词、`rounds alto --validate` 以内置官方 ALTO 4.4 XSD 派生校验（`thorndike-core/data/alto-4-4.xsd`，失败 `E_ROUNDS_ALTO_INVALID`）、`thorndike lane log --append/--check` 哈希链批次日志；删除 `state/001-lane-V1.2/` 四个已迁移 Python 脚本；新增 9 项单测，真实 V1.2 重做批 21/21 通过。
+
 * 全仓逐项审计与缓存／构建／清理治理（2026-12-31，ADR-0173／`specs/089`）：修 ADR-0170 引入的 fb2 缺源 CI 红灯（`W_FB2_SOURCE_MISSING` 显式跳过、源在位完整比对）；修 `sep clean --check --strict` 恒红（`html` 保护件适配本书）与 `sep clean --cache` 漏报根 `target` 51.6 GiB、空转 `--include-site`、超预算无告警；`sep clean --check --strict` 并入 CI 硬门；`[profile.dev]` 调试信息瘦身；CI 缓存键含 `rustc -V` 并增每周无缓存净构复验；模块化 release 预算（thorndike ≤10 MB／sep ≤16 MB）；逐项台账与既往 48 项＋X 组重审入库。
 
 ### Security

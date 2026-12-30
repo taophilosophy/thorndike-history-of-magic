@@ -91,6 +91,12 @@ pub enum Command {
         #[command(subcommand)]
         what: crate::summary::SummaryWhat,
     },
+    /// lane 批次日志的哈希链追加与复算（088 T-5）
+    Lane {
+        /// 要执行的子命令
+        #[command(subcommand)]
+        what: crate::lane::LaneWhat,
+    },
 }
 
 /// `termbase` 子命令。
@@ -253,6 +259,7 @@ pub fn execute(cli: &Cli) -> CliOutput {
         Command::Content { what } => crate::content::run(what, &cli.root),
         Command::Wm { what } => crate::wm::run(what, &cli.root),
         Command::Summary { what } => crate::summary::run(what, &cli.root),
+        Command::Lane { what } => crate::lane::run(what, &cli.root),
     };
     match result {
         Ok(outcome) => {
