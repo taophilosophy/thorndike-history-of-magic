@@ -19,7 +19,7 @@
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fs::{self, File};
-use std::io::{BufReader, Read, Write};
+use std::io::{BufReader, Read};
 use std::path::{Path, PathBuf};
 
 use clap::Subcommand;
@@ -164,46 +164,9 @@ fn sha256_text(text: &str) -> String {
     sha256_hex(text.as_bytes())
 }
 
+/// 原子写盘统一委托 [`crate::util::write_atomic`]（先建父目录、同目录唯一临时文件、fsync 后直接 rename）。
 fn write_atomic(out: &Path, bytes: &[u8]) -> std::io::Result<()> {
-    let file_name = out.file_name().and_then(|name| name.to_str()).unwrap_or("witness-out");
-    let stamp = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map_or(0, |duration| duration.as_nanos());
-    let tmp = out.with_file_name(format!(".{file_name}.tmp-{}-{stamp}", std::process::id()));
-    let mut file = fs::OpenOptions::new().write(true).create_new(true).open(&tmp)?;
-    let mut fail: Option<std::io::Error> = None;
-    if let Err(err) = file.write_all(bytes) {
-        fail = Some(err);
-    }
-    if fail.is_none()
-        && let Err(err) = file.sync_all()
-    {
-        fail = Some(err);
-    }
-    drop(file);
-    if fail.is_none() {
-        match fs::read(&tmp) {
-            Ok(back) if back == bytes => {}
-            Ok(_) => fail = Some(std::io::Error::other("写入自校验失败：临时文件内容不符")),
-            Err(err) => fail = Some(err),
-        }
-    }
-    if let Some(err) = fail {
-        let _ = fs::remove_file(&tmp);
-        return Err(err);
-    }
-    if let Some(parent) = out.parent()
-        && !parent.as_os_str().is_empty()
-        && let Err(err) = fs::create_dir_all(parent)
-    {
-        let _ = fs::remove_file(&tmp);
-        return Err(err);
-    }
-    if let Err(err) = fs::rename(&tmp, out) {
-        let _ = fs::remove_file(&tmp);
-        return Err(err);
-    }
-    Ok(())
+    crate::util::write_atomic(out, bytes)
 }
 
 // ---------------------------------------------------------------------------
@@ -3801,6 +3764,55 @@ mod tests {
             3
         );
         assert!(pdf.is_file(), "源 PDF 不得被破坏");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn extract_and_project_write_to_missing_nested_parent_dirs() {
+        let root = temp_dir("nested-out");
+        let pdf = root.join("fresh_src.pdf");
+        build_pdf(&pdf, true, false);
+        let ledger = root.join("out/a/b/res.jsonl");
+        assert!(!ledger.parent().unwrap().exists());
+
+        let outcome = extract_cmd(&pdf, &ledger, None, &root).unwrap();
+        assert!(outcome.is_ok(), "错误：{:?}", outcome.errors);
+        assert_eq!(outcome.data["written"], true);
+        let ledger_text = fs::read_to_string(&ledger).unwrap();
+        assert!(!ledger_text.trim().is_empty());
+        for line in ledger_text.lines() {
+            let _: Value = serde_json::from_str(line).unwrap();
+        }
+
+        // 再次覆盖同一已存在目标（原子替换）并验证流式投影同样支持多级新目录
+        let outcome2 = extract_cmd(&pdf, &ledger, Some("1"), &root).unwrap();
+        assert!(outcome2.is_ok());
+        let project_out = root.join("proj/new/deep/proj.jsonl");
+        let p_outcome = project_cmd(&ledger, &project_out, &root).unwrap();
+        assert!(p_outcome.is_ok(), "投影错误：{:?}", p_outcome.errors);
+        assert_eq!(p_outcome.data["written"], true);
+        let proj_text = fs::read_to_string(&project_out).unwrap();
+        assert!(!proj_text.trim().is_empty());
+        for line in proj_text.lines() {
+            let _: Value = serde_json::from_str(line).unwrap();
+        }
+
+        // 无 .tmp 残留
+        let mut stack = vec![root.join("out"), root.join("proj")];
+        while let Some(dir) = stack.pop() {
+            for entry in fs::read_dir(dir).unwrap().flatten() {
+                let p = entry.path();
+                if p.is_dir() {
+                    stack.push(p);
+                } else {
+                    assert!(
+                        !entry.file_name().to_string_lossy().contains(".tmp-"),
+                        "残留临时文件：{}",
+                        p.display()
+                    );
+                }
+            }
+        }
         let _ = fs::remove_dir_all(&root);
     }
 

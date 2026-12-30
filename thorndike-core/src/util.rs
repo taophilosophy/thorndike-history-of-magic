@@ -13,6 +13,21 @@ use crate::outcome::AppError;
 
 static TMP_SEQ: AtomicU64 = AtomicU64::new(0);
 
+/// 判断元数据是否为符号链接或 Windows 重解析点（junction 等，含 `0x400` 属性位）。
+fn is_symlink_or_reparse(metadata: &fs::Metadata) -> bool {
+    if metadata.file_type().is_symlink() {
+        return true;
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt;
+        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x400;
+        return metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0;
+    }
+    #[cfg(not(windows))]
+    false
+}
+
 /// 遍历时跳过的目录名（版本库、构建产物、外部依赖、底本与运行态）。
 const SKIP_DIRS: &[&str] = &[".git", "target", "node_modules", "_sources", ".mimosa"];
 
@@ -25,7 +40,7 @@ pub fn collect_files(dir: &Path, ext: &str, out: &mut Vec<PathBuf>) {
     let Ok(metadata) = fs::symlink_metadata(dir) else {
         return;
     };
-    if !metadata.is_dir() || metadata.file_type().is_symlink() {
+    if !metadata.is_dir() || is_symlink_or_reparse(&metadata) {
         return;
     }
     let Ok(start) = fs::canonicalize(dir) else {
@@ -53,7 +68,7 @@ fn collect_dir(dir: &Path, ext: &str, out: &mut Vec<PathBuf>, start: &Path, visi
         let Ok(metadata) = fs::symlink_metadata(&path) else {
             continue;
         };
-        if metadata.file_type().is_symlink() {
+        if is_symlink_or_reparse(&metadata) {
             continue;
         }
         if metadata.is_dir() {
@@ -89,10 +104,55 @@ pub fn read_text(path: &Path, label: &str) -> Result<String, AppError> {
     })
 }
 
-/// 原子替换写文件：同目录 `create_new` 唯一临时文件 → 写入并 fsync → 读回比对 → rename。
+/// 临时文件 RAII 守卫：未完成 rename 前 drop 自动清理，避免失败路径残留 `.tmp-*`。
+struct TempFileGuard {
+    path: PathBuf,
+    committed: bool,
+}
+
+impl Drop for TempFileGuard {
+    fn drop(&mut self) {
+        if !self.committed {
+            let _ = fs::remove_file(&self.path);
+        }
+    }
+}
+
+/// `fs::rename` 直接原子替换目标（绝不先删目标），遇到短暂占用最多重试 3 次（每次退避 20ms）。
+fn rename_replace(tmp: &Path, out: &Path) -> io::Result<()> {
+    let mut last_err = None;
+    for attempt in 0..4u32 {
+        match fs::rename(tmp, out) {
+            Ok(()) => return Ok(()),
+            Err(err) => {
+                last_err = Some(err);
+                if attempt < 3 {
+                    std::thread::sleep(std::time::Duration::from_millis(20));
+                }
+            }
+        }
+    }
+    Err(last_err.unwrap_or_else(|| io::Error::other("rename 失败")))
+}
+
+/// 原子替换写文件：先建父目录 → 同目录 `create_new` 唯一临时文件 → 写入并 fsync → 流式哈希校验 → rename。
 ///
-/// 不预先删除目标文件，也不跟随目标符号链接写入其指向的文件；失败时尽力清理临时文件并保留原目标。
+/// 不预先删除目标文件；目标若已存在且为符号链接或 Windows 重解析点（如 junction），直接拒绝写入；
+/// 校验通过流式 SHA-256 比对（64KB 缓冲）而非整文件读回内存；失败由 RAII 清理临时文件并保留原目标。
 pub fn write_atomic(out: &Path, bytes: &[u8]) -> io::Result<()> {
+    if let Ok(metadata) = fs::symlink_metadata(out)
+        && is_symlink_or_reparse(&metadata)
+    {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            format!("拒绝写入符号链接或重解析点目标：{}", out.display()),
+        ));
+    }
+    if let Some(parent) = out.parent()
+        && !parent.as_os_str().is_empty()
+    {
+        fs::create_dir_all(parent)?;
+    }
     let file_name = out.file_name().and_then(|n| n.to_str()).unwrap_or("output");
     let stamp = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
@@ -109,32 +169,20 @@ pub fn write_atomic(out: &Path, bytes: &[u8]) -> io::Result<()> {
             Err(err) => return Err(err),
         }
     };
-    let mut fail: Option<io::Error> = None;
-    if let Err(err) = file.write_all(bytes) {
-        fail = Some(err);
-    }
-    if fail.is_none()
-        && let Err(err) = file.sync_all()
-    {
-        fail = Some(err);
-    }
+    let mut guard = TempFileGuard {
+        path: tmp.clone(),
+        committed: false,
+    };
+    file.write_all(bytes)?;
+    file.sync_all()?;
     drop(file);
-    if fail.is_none() {
-        match fs::read(&tmp) {
-            Ok(back) if back == bytes => {}
-            Ok(_) => fail = Some(io::Error::other("写入自校验失败：临时文件内容不符")),
-            Err(err) => fail = Some(err),
-        }
+    let (back_sha, back_len) = sha256_file(&tmp)?;
+    let (expected_sha, expected_len) = sha256_bytes(bytes);
+    if back_sha != expected_sha || back_len != expected_len {
+        return Err(io::Error::other("写入自校验失败：临时文件哈希或长度不符"));
     }
-    if fail.is_none()
-        && let Err(err) = fs::rename(&tmp, out)
-    {
-        fail = Some(err);
-    }
-    if let Some(err) = fail {
-        let _ = fs::remove_file(&tmp);
-        return Err(err);
-    }
+    rename_replace(&tmp, out)?;
+    guard.committed = true;
     Ok(())
 }
 
@@ -142,33 +190,49 @@ fn normalized_existing_or_parent(path: &Path) -> PathBuf {
     if let Ok(canonical) = fs::canonicalize(path) {
         return canonical;
     }
-    if let Some(parent) = path.parent()
-        && let Some(name) = path.file_name()
+    let absolute = if path.is_absolute() {
+        path.to_path_buf()
+    } else {
+        match std::env::current_dir() {
+            Ok(cwd) => cwd.join(path),
+            Err(_) => path.to_path_buf(),
+        }
+    };
+    if let Some(parent) = absolute.parent()
+        && let Some(name) = absolute.file_name()
         && let Ok(canonical_parent) = fs::canonicalize(parent)
     {
         return canonical_parent.join(name);
     }
-    path.components().collect()
+    absolute.components().collect()
 }
 
-/// 判断两个路径是否指向同一文件（先 canonicalize 处理符号链接与 `..`，不存在时按父目录 canonicalize 归一）。
-///
-/// 用于写盘前拒绝 `--out` 与输入源文件指向同一位置。
-#[must_use]
-pub fn same_file(a: &Path, b: &Path) -> bool {
-    if let (Ok(ca), Ok(cb)) = (fs::canonicalize(a), fs::canonicalize(b)) {
-        return ca == cb;
-    }
-    let na = normalized_existing_or_parent(a);
-    let nb = normalized_existing_or_parent(b);
+fn path_eq_normalized(a: &Path, b: &Path) -> bool {
+    let normalize = |p: &Path| {
+        let text = p.to_string_lossy().replace('\\', "/");
+        text.strip_prefix("//?/").unwrap_or(&text).to_string()
+    };
+    let na = normalize(a);
+    let nb = normalize(b);
     #[cfg(windows)]
     {
-        na.to_string_lossy().eq_ignore_ascii_case(&nb.to_string_lossy())
+        na.eq_ignore_ascii_case(&nb)
     }
     #[cfg(not(windows))]
     {
         na == nb
     }
+}
+
+/// 判断两个路径是否指向同一文件（先 canonicalize 处理符号链接与 `..`，不存在时按父目录 canonicalize 归一）。
+///
+/// Windows 下比较忽略大小写并统一分隔符。用于写盘前拒绝 `--out` 与输入源文件指向同一位置。
+#[must_use]
+pub fn same_file(a: &Path, b: &Path) -> bool {
+    if let (Ok(ca), Ok(cb)) = (fs::canonicalize(a), fs::canonicalize(b)) {
+        return path_eq_normalized(&ca, &cb);
+    }
+    path_eq_normalized(&normalized_existing_or_parent(a), &normalized_existing_or_parent(b))
 }
 
 /// 读取 JSON 对象中的字符串字段（缺失或非字符串时为空串）。
@@ -454,8 +518,9 @@ mod tests {
             .collect();
         assert!(leftover.is_empty(), "{leftover:?}");
 
-        let missing_parent = dir.join("no-such-dir").join("out.jsonl");
-        assert!(write_atomic(&missing_parent, b"x").is_err());
+        let missing_parent = dir.join("no-such-dir/sub").join("out.jsonl");
+        write_atomic(&missing_parent, b"x").unwrap();
+        assert_eq!(fs::read(&missing_parent).unwrap(), b"x");
 
         let existing_dir_target = dir.join("adir");
         fs::create_dir_all(&existing_dir_target).unwrap();
@@ -479,6 +544,43 @@ mod tests {
         assert!(same_file(&a, &dir.join("sub/../a.pdf")));
         assert!(!same_file(&a, &dir.join("b.pdf")));
         assert!(same_file(&dir.join("b.pdf"), &dir.join("./b.pdf")));
+        #[cfg(windows)]
+        assert!(same_file(&a, &dir.join("A.PDF")));
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn write_atomic_refuses_symlink_target() {
+        let root = temp_dir("atomic-symlink");
+        let target = root.join("victim.txt");
+        fs::write(&target, b"victim").unwrap();
+        let link = root.join("link.txt");
+        // Windows 普通账户默认无创建符号链接特权；无特权时本用例不适用。
+        if std::os::windows::fs::symlink_file(&target, &link).is_err() {
+            let _ = fs::remove_dir_all(&root);
+            return;
+        }
+        let err = write_atomic(&link, b"attack").unwrap_err();
+        assert_eq!(err.kind(), io::ErrorKind::InvalidInput);
+        assert_eq!(fs::read(&target).unwrap(), b"victim", "不得跟随符号链接覆写指向文件");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn write_atomic_large_payload_replaces_atomically_without_leftover_tmp() {
+        let root = temp_dir("atomic-large");
+        let target = root.join("big.jsonl");
+        fs::write(&target, vec![0u8; 8 * 1024 * 1024]).unwrap();
+        let payload: Vec<u8> = (0..5 * 1024 * 1024).map(|i| (i % 251) as u8).collect();
+        write_atomic(&target, &payload).unwrap();
+        assert_eq!(sha256_file(&target).unwrap(), sha256_bytes(&payload));
+        let leftover: Vec<_> = fs::read_dir(&root)
+            .unwrap()
+            .flatten()
+            .filter(|e| e.file_name().to_string_lossy().contains(".tmp-"))
+            .collect();
+        assert!(leftover.is_empty(), "{leftover:?}");
+        let _ = fs::remove_dir_all(&root);
     }
 }
