@@ -8,9 +8,9 @@
 
 候选：
 
-- A：保持单 crate，只拆模块。改动最小，但 CLI 仍与实现耦合，`main.rs` 难以降到 300 行，公共 API 不可测。
-- B：workspace＋单 crate。统一 profiles／lints／dependencies，但 `main.rs` 单点问题仍在。
-- C：workspace＋lib＋bin。C1 建根 workspace；C2 拆 `src/lib.rs`、`src/bin/sep.rs` 与 `cli/*` 域。
+* A：保持单 crate，只拆模块。改动最小，但 CLI 仍与实现耦合，`main.rs` 难以降到 300 行，公共 API 不可测。
+* B：workspace＋单 crate。统一 profiles／lints／dependencies，但 `main.rs` 单点问题仍在。
+* C：workspace＋lib＋bin。C1 建根 workspace；C2 拆 `src/lib.rs`、`src/bin/sep.rs` 与 `cli/*` 域。
 
 ## 决策
 
@@ -22,7 +22,7 @@
 
 ## 后果
 
-- 正面：CLI 与实现解耦；单测可直接调 lib；`main.rs` 可读性提升；后续 T068／T069 的脚本与 CI 迁移有稳定 API 面。
-- 负面：一次性大改，`crate::{Diagnostic, Envelope, EXIT_*}` 的导入路径需随库迁移；`main.rs` 尾部单测需改指 lib；`tests/golden.rs` 仍以 `CARGO_BIN_EXE_sep` 驱动，不受影响但需回归。
-- 风险：`Command` 枚举过大（已有 `large_enum_variant` 允许），拆分时若按域复制枚举，可能造成 CLI 与 lib 双份定义；本 ADR 要求命令枚举只留 `bin/sep.rs` 或 `cli/mod.rs` 一处。
-- 跟进：C1 完成后先跑 `cargo metadata --no-deps` 与 `sep check junk`；C2 每拆一个域跑一次 212 测试与黄金；T064 完成后再开 T065 的工具链改动，避免共享面冲突。
+* 正面：CLI 与实现解耦；单测可直接调 lib；`main.rs` 可读性提升；后续 T068／T069 的脚本与 CI 迁移有稳定 API 面。
+* 负面：一次性大改，`crate::{Diagnostic, Envelope, EXIT_*}` 的导入路径需随库迁移；`main.rs` 尾部单测需改指 lib；`tests/golden.rs` 仍以 `CARGO_BIN_EXE_sep` 驱动，不受影响但需回归。
+* 风险：`Command` 枚举过大（已有 `large_enum_variant` 允许），拆分时若按域复制枚举，可能造成 CLI 与 lib 双份定义；本 ADR 要求命令枚举只留 `bin/sep.rs` 或 `cli/mod.rs` 一处。
+* 跟进：C1 完成后先跑 `cargo metadata --no-deps` 与 `sep check junk`；C2 每拆一个域跑一次 212 测试与黄金；T064 完成后再开 T065 的工具链改动，避免共享面冲突。

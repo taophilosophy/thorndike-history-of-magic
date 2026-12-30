@@ -44,8 +44,8 @@ because it violates the following Content Security Policy directive: "script-src
 
 ## 后果
 
-- 正面：公式在任何网络与 CSP 下确定性渲染；静态包减少 4.6 MB；第三方清单与版本一一对应。
-- 负面：3.2.2 为 2022 年版本，新 TeX 扩展用不上；体积比 v4 核心大 60 KB（仍低于预算）。
-- 边界：升级到 MathJax 4 须另立 ADR，先给出字形自托管清单与体积账。
-- 证据：`specs/079-theme-generalization/results/execution-log-2026-12-10.md`、
+* 正面：公式在任何网络与 CSP 下确定性渲染；静态包减少 4.6 MB；第三方清单与版本一一对应。
+* 负面：3.2.2 为 2022 年版本，新 TeX 扩展用不上；体积比 v4 核心大 60 KB（仍低于预算）。
+* 边界：升级到 MathJax 4 须另立 ADR，先给出字形自托管清单与体积账。
+* 证据：`specs/079-theme-generalization/results/execution-log-2026-12-10.md`、
   `perf-2026-12-09.md`（字体/TTFB 结论不变）。

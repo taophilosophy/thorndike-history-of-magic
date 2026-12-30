@@ -39,10 +39,10 @@ ADR-0124 于同日把主题从 MathJax 4.1.3 降到 3.2.2，理由是 v4 的 SVG
 
 ## 后果
 
-- 正面：保持最新引擎与无障碍能力；零外联；字形完整（含 calligraphic/greek/cyrillic 等
+* 正面：保持最新引擎与无障碍能力；零外联；字形完整（含 calligraphic/greek/cyrillic 等
   按需分片），不再有“首次遇字形才静默失败”的隐患。
-- 负面：主题 `static/` 增加约 14.5 MB（字体 10.7 MB＋SRE 4.6 MB，均为静态体积，
+* 负面：主题 `static/` 增加约 14.5 MB（字体 10.7 MB＋SRE 4.6 MB，均为静态体积，
   实际传输按需）；预算新增一项。
-- 边界：未收 CHTML 字形（纯 SVG 站；若未来允许切换渲染器需补 `chtml/woff2/`）。
-- 证据：`specs/079-theme-generalization/results/execution-log-2026-12-10.md`、
+* 边界：未收 CHTML 字形（纯 SVG 站；若未来允许切换渲染器需补 `chtml/woff2/`）。
+* 证据：`specs/079-theme-generalization/results/execution-log-2026-12-10.md`、
   `results/perf-2026-12-09.md` §6。

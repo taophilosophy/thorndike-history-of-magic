@@ -1,9 +1,9 @@
 # SEP-CN 人名 TBX profile（`sep-cn/person`）
 
-- 版本：`profileVersion=1`；排序 `sortProfile=v1`（与人名表同步；字段序未变不 bump）
-- 日期：2026-12-05（T088）；依据：ADR-0106、ADR-0117、069 spec §11 TBD-02、073-DC（T050 记例外）
-- 载体：`baseline/termbase/persons.tbx`；渲染产物 `zh/ren-ming-biao.md`（禁手改）
-- 基础规范：`tbx-profile.md`（v1）§1–§6 共同约束；本文件只列人名论域扩展与字段语义
+* 版本：`profileVersion=1`；排序 `sortProfile=v1`（与人名表同步；字段序未变不 bump）
+* 日期：2026-12-05（T088）；依据：ADR-0106、ADR-0117、069 spec §11 TBD-02、073-DC（T050 记例外）
+* 载体：`baseline/termbase/persons.tbx`；渲染产物 `zh/ren-ming-biao.md`（禁手改）
+* 基础规范：`tbx-profile.md`（v1）§1–§6 共同约束；本文件只列人名论域扩展与字段语义
 
 ## 1 论域与根
 
@@ -40,9 +40,9 @@
 
 ## 3 空值纪律
 
-- 空值集合：`""`、`—`、`-`、`－`（先剥前后空白）；空值省略字段，不写占位。
-- `alias` 多值内的 `；` 不转义、不拆分；`check` 只验良构与必填。
-- 人名条目不得写 `relatedConcept`；`definition` 只允许固定值 `人名条目`（T050 例外），新增其他定义须先改本 profile 并 bump。
+* 空值集合：`""`、`—`、`-`、`－`（先剥前后空白）；空值省略字段，不写占位。
+* `alias` 多值内的 `；` 不转义、不拆分；`check` 只验良构与必填。
+* 人名条目不得写 `relatedConcept`；`definition` 只允许固定值 `人名条目`（T050 例外），新增其他定义须先改本 profile 并 bump。
 
 ## 4 与人名登记册的对应
 

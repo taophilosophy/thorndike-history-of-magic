@@ -34,7 +34,7 @@
 | DoS | `witness --pages 1-4000000000` 先展开后校验（OOM）；`content` 超大 `rows/cols` 二维分配；`q` 栈无上限；Form 递归错误被标 `empty`；TEI `xpath` 兄弟扫描 O(N²)；`rounds` 目录 symlink 环。 | 页码范围展开前校验、表格尺寸上限＋格点集、`MAX_GS_DEPTH`、递归超限归 `garbage`、一次遍历兄弟索引、遍历防符号链接与深度上限。 |
 | 语义漏洞 | `page as u32`/`from,to as u32` 截断；`footnote_columns as u8` 使 256→0 绕过；`valid_date` 接受 `2026-02-31`；TEI 无命名空间与 NCName 校验、`from>to` 回退通过；`rounds` 重复轮号可伪共识；ALTO `OtherTag ID` 未转义。 | 全部改为 `try_from`／日历校验／TEI 命名空间与 NCName／`span_matches` 统一数值比较；重复轮号去重并报 `E_ROUNDS_DUP`；ALTO 属性与控制字符净化。 |
 | 内容比对 | `content` 单元格文本按“非空序列”比较，列位置互换仍通过。 | 改为按 `(row, col)` 网格映射比较并输出差异位置。 |
-| 文档漂移 | 宪法／`AGENTS.md`／`rules/README` 仍写“初版初印为文字基准”，与 ADR-0145／`rules/00` §1.2 冲突；`rules/00` §8.7 与 `rules/README` 写六轴“未实施”；`rules/05` 适配注把已实现的 `sep sync|clean|golden` 写作“未实现”。 | 宪法 v1.1.2 同步 ADR-0145；AGENTS／rules README／rules 00／rules 05 修订；`contracts/rounds-jsonl.md` 补建（原模块文档引用悬空）。 |
+| 文档漂移 | 宪法／`AGENTS.md`／`rules/README` 仍写“初版初印为文字基准”，与 ADR-0145／`rules/00` §1.2 冲突；`rules/00` §8.7 与 `rules/README` 写六轴“未实施”；`rules/05` 适配注把已实现的 `sep sync | clean | golden` 写作“未实现”。 | 宪法 v1.1.2 同步 ADR-0145；AGENTS／rules README／rules 00／rules 05 修订；`contracts/rounds-jsonl.md` 补建（原模块文档引用悬空）。 |
 | Markdown lint | 44,865 条中 42,880 条只来自两个 `.tpl.md` 行模板（`@@ROW:id@@` 被当表格行）；余量 1,985 条中 1,280 条为 MD060 `compact` 表格管道对齐，`--fix` 不可修，等宽填充又与 `compact` 语义冲突。 | **按用户 2026-12-25「跳过 lint 项目」指示暂停**；不保留未完成配置改动；根因、尝试与失败原因留档本规格与 ADR-0154，供后续专项（ADR-0153 会话）处理。 |
 
 ## 3 已完成提交（origin/main）

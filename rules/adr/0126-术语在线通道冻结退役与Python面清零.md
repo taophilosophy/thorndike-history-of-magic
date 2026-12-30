@@ -17,9 +17,9 @@
 
 ## 后果
 
-- 正面：`tools/*.py` 归零，A3.2 退役、A3.3 零 Python 门禁、A3.8 `python-zero` 门可按“仓内可执行面清零”收口；不再为休眠通道保留 Python 依赖面。
-- 负面：术语在线重抓能力仅存于 Git 历史；若需要复用须重新恢复并补试金石（ADR-0113 第 3 条）。
-- 跟进：A3.4 移除 `unittest` 门与 CI Python 面（CodeQL python、`checks.yml` setup-python、`sonar.yml` python 规则键）；`rules/05/tools.md`／`rules/03-terminology.md` 的命令与消费面表述同步。
+* 正面：`tools/*.py` 归零，A3.2 退役、A3.3 零 Python 门禁、A3.8 `python-zero` 门可按“仓内可执行面清零”收口；不再为休眠通道保留 Python 依赖面。
+* 负面：术语在线重抓能力仅存于 Git 历史；若需要复用须重新恢复并补试金石（ADR-0113 第 3 条）。
+* 跟进：A3.4 移除 `unittest` 门与 CI Python 面（CodeQL python、`checks.yml` setup-python、`sonar.yml` python 规则键）；`rules/05/tools.md`／`rules/03-terminology.md` 的命令与消费面表述同步。
 
 ## 补记（2026-12-17，A3.4 落地）
 

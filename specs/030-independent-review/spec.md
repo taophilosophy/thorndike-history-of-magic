@@ -21,7 +21,7 @@
 | 类 | 判据 | 权威 | 基线 2026-11-15 |
 | ---- | ---- | ---- | ---- |
 | `bib-heading-form` | 参考文献节名须为 `## 参考文献`；旧形态 `## References（引用注释）`／`## References`／`## Bibliography` 一律改；en 有文献节而 zh 缺节亦报 | rules/07、ADR-0017 | 1 处 / 1 件 |
-| `pubinfo-form` | 出版信息行须为 `*首次发表于 YYYY 年 M 月 D 日…*`（可 `> ` 前缀）；非斜体（`**…**`、裸行）为违例；且**与 en 源有无一致**——en 有 First published 而 zh 缺、或反之，均报 | rules/02、ADR-0017 | 4 处 / 3 件 |
+| `pubinfo-form` | 出版信息行须为 `*首次发表于 YYYY 年 M 月 D 日…*`（可 `>` 前缀）；非斜体（`**…**`、裸行）为违例；且**与 en 源有无一致**——en 有 First published 而 zh 缺、或反之，均报 | rules/02、ADR-0017 | 4 处 / 3 件 |
 | `bib-subsection` | en 书目含 `Primary Sources`／`Secondary Sources` 分类时，zh 参考文献须保留分类子标题（`### 主要文献`／`### 次要文献`），否则条目分类信息在译文层丢失 | 本流程首立（ADR-0047） | 42 处 / 42 件 |
 | `style` | `check_style` 全则（引号、空格、HTML 残留、italic-cjk 等），`quote-spacing` 除外（单列） | rules/02、ADR-0020 | 58 处 / 18 件 |
 | `quote-adjacent` | 引号↔西文/数字邻接须半角空格（`check_style` 规则 `quote-spacing`）；脚注键、链接、词内转写撇号已遮蔽 | rules/02 引号条款 | 50 处 / 34 件 |

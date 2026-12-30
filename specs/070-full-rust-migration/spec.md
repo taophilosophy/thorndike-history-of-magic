@@ -2,12 +2,12 @@
 
 > 本书适配注（ADR-0136，2026-12-20）：本文件复刻自 SEP-CN `specs/070-full-rust-migration/spec.md`（commit `9c61660f9`，BSD-2-Clause，归属见 `NOTICE`），为本书参照文本；只复刻核心规格文本，任务书、波次记录与 `results/` 属 SEP-CN 战役数据，未携入本仓、不充本书证据。文中 SEP-CN 专有路径与对象（`html/`、`yuanwen`、`entries`、`tools/` 等）按 `rules/00-book-project.md` §8 读作对应或豁免；冲突时以 `rules/00-book-project.md` 与 `rules/` 为准。本文件不构成本书活任务，直角引号按用户体例改弯引号。
 
-- 编号：`specs/070-full-rust-migration`；立项日期：2026-12-01
-- **状态**：rev 3（2026-12-03 增补 Rust 工程治理任务书与 T063–T070；用户 2026-12-03 批准开工，T063 已完成；rev 2 为 2026-12-01 全量复核 064 后并入 E2E 残留 G13／G14／G26／G28／G29／G31／G32／G33、形态门与状态同步；rev 1 经用户 2026-12-01 批准：合并 064 剩余与 069 全部剩余；所有 `tools/*.py` 与 1.1／1.2／1.3 全链按 Rust 重写；全项目双审豁免；新增缓存清理机制并立刻执行）
-- **2026-12-04 合并裁定**：按用户指令，070 剩余任务并入 `specs/073-residual-consolidation`；**本卡转历史正本，不再单独执行**。已完成项保留为证据；剩余项以 073 为唯一任务源。
-- 承办：主会话（ADR-0034 主代理单干）
-- 上位：宪法、`rules/`、ADR-0039、ADR-0102（全量 Rust 化）、ADR-0103（双审豁免）、ADR-0104（缓存治理）
-- 取代范围：`specs/064-flow-spec-audit` 的未执行工作包 T179–T181 与 2026-12-01 全量复核残留（G13／G14／G26／G28／G29／G31／G32／G33、形态门、状态同步）；`specs/069-tbx-standardization` 全部 74 项未执行任务
+* 编号：`specs/070-full-rust-migration`；立项日期：2026-12-01
+* **状态**：rev 3（2026-12-03 增补 Rust 工程治理任务书与 T063–T070；用户 2026-12-03 批准开工，T063 已完成；rev 2 为 2026-12-01 全量复核 064 后并入 E2E 残留 G13／G14／G26／G28／G29／G31／G32／G33、形态门与状态同步；rev 1 经用户 2026-12-01 批准：合并 064 剩余与 069 全部剩余；所有 `tools/*.py` 与 1.1／1.2／1.3 全链按 Rust 重写；全项目双审豁免；新增缓存清理机制并立刻执行）
+* **2026-12-04 合并裁定**：按用户指令，070 剩余任务并入 `specs/073-residual-consolidation`；**本卡转历史正本，不再单独执行**。已完成项保留为证据；剩余项以 073 为唯一任务源。
+* 承办：主会话（ADR-0034 主代理单干）
+* 上位：宪法、`rules/`、ADR-0039、ADR-0102（全量 Rust 化）、ADR-0103（双审豁免）、ADR-0104（缓存治理）
+* 取代范围：`specs/064-flow-spec-audit` 的未执行工作包 T179–T181 与 2026-12-01 全量复核残留（G13／G14／G26／G28／G29／G31／G32／G33、形态门、状态同步）；`specs/069-tbx-standardization` 全部 74 项未执行任务
 
 ## 0 方向声明（rules/08 §1）
 
@@ -22,8 +22,8 @@
 
 ### 0.2 非目标
 
-- 不改写 `html/`（ADR-0062 冻结）；不删除历史 ADR／任务记录；不伪造 EP-05／EP-06 指标；不引入数据库（069 已废弃五库）；不改变 Bun/VitePress 站点栈。
-- 不追溯修改已完成的 064 R0–R7 结论；只在其上继续。
+* 不改写 `html/`（ADR-0062 冻结）；不删除历史 ADR／任务记录；不伪造 EP-05／EP-06 指标；不引入数据库（069 已废弃五库）；不改变 Bun/VitePress 站点栈。
+* 不追溯修改已完成的 064 R0–R7 结论；只在其上继续。
 
 ### 0.3 验收判据
 
@@ -77,9 +77,9 @@ G27 由 q1 §3／C-3／C-4b 闭合；G30 由 ADR-0103 关闭；G34 早已闭合�
 
 ### 2.1 阶段链（1.1／1.2／1.3）
 
-- **1.1 `mirror.catalog-recheck`**：`fetch_catalog`／`fetch_entry`／`rebuild_catalog`／`summary_sync`／`sync_official_snapshot`／`catalog_drift`／`check_catalog_network`／`spec_index`（目录侧）。
-- **1.2 `mirror.refetch-recheck`**：`yuanwen`／`parser`／`extract_text`／`en_patch_lib`／`check_en_patches`／`divergence`／`roundtrip_drift`／`rebuild_dir`／`gen_en_summary`／`check_render_artifacts`（`en_integrity`／`fidelity` 已 Rust）。
-- **1.3 `mirror.change-settle`**：`compare`／`detect_updates`／`task_ops`／`journal_lib`／`journal_migrate`／`journal_view`／`repair_loop`／`replay_state`／`migrate_exec`／`progress`／`stage_of`。
+* **1.1 `mirror.catalog-recheck`**：`fetch_catalog`／`fetch_entry`／`rebuild_catalog`／`summary_sync`／`sync_official_snapshot`／`catalog_drift`／`check_catalog_network`／`spec_index`（目录侧）。
+* **1.2 `mirror.refetch-recheck`**：`yuanwen`／`parser`／`extract_text`／`en_patch_lib`／`check_en_patches`／`divergence`／`roundtrip_drift`／`rebuild_dir`／`gen_en_summary`／`check_render_artifacts`（`en_integrity`／`fidelity` 已 Rust）。
+* **1.3 `mirror.change-settle`**：`compare`／`detect_updates`／`task_ops`／`journal_lib`／`journal_migrate`／`journal_view`／`repair_loop`／`replay_state`／`migrate_exec`／`progress`／`stage_of`。
 
 **判据**：三链的输入快照/账本可复算；Rust 与 Python 同输入输出字节或规范化 JSON 全等；删 Python 后无运行时调用。
 
@@ -99,16 +99,16 @@ G27 由 q1 §3／C-3／C-4b 闭合；G30 由 ADR-0103 关闭；G34 早已闭合�
 
 ## 3 双审豁免落地
 
-- ADR-0103 已立；`rules/04` 第 125 行、`rules/10` §4 评估者条、`rules/README` 偏离表、ADR-0093／ADR-0095 状态同步。
-- 同一 actor 可完成 tr-02…sg-03；`task_ops` 与 `check_academic` 移除 actor 分离硬拒；evidence 记录“单审/同人”。
-- EP-04 校准改为单评＋方法/局限；不得称“统计一致性”。
+* ADR-0103 已立；`rules/04` 第 125 行、`rules/10` §4 评估者条、`rules/README` 偏离表、ADR-0093／ADR-0095 状态同步。
+* 同一 actor 可完成 tr-02…sg-03；`task_ops` 与 `check_academic` 移除 actor 分离硬拒；evidence 记录“单审/同人”。
+* EP-04 校准改为单评＋方法/局限；不得称“统计一致性”。
 
 ## 4 缓存与构建体积
 
-- `sep clean --cache`：白名单、干跑默认、`--go` 删除、`.mimosa`／`target` 显式开关；报告 schema `sep-cn-cache-report/1`。
-- 构建：release 保持 thin LTO＋strip＋单 codegen unit，并采纳 `panic="abort"`（2026-12-01 实测 9,267,200 → 6,396,416 字节，−31.0%；见 `results/cache-2026-12-01.md`）；CI 缓存只保 registry 与必要 target 子目录；禁止整仓 target 缓存。
-- 首轮清理：干跑报告已落 `results/cache-2026-12-01.md`；实际删除待用户确认（`.mimosa` 约 7.95 GB、`target` 约 2.54 GB 需显式开关）。
-- 二进制入库：`.gitignore` 显式忽略 `/sep-core/target/`、`*.exe`／`*.pdb`／`*.dll`／`*.rlib`／`*.rmeta`／`*.dSYM/`；`check_junk` 与 `rust.yml` 的 `git ls-files` 断言双拦。
+* `sep clean --cache`：白名单、干跑默认、`--go` 删除、`.mimosa`／`target` 显式开关；报告 schema `sep-cn-cache-report/1`。
+* 构建：release 保持 thin LTO＋strip＋单 codegen unit，并采纳 `panic="abort"`（2026-12-01 实测 9,267,200 → 6,396,416 字节，−31.0%；见 `results/cache-2026-12-01.md`）；CI 缓存只保 registry 与必要 target 子目录；禁止整仓 target 缓存。
+* 首轮清理：干跑报告已落 `results/cache-2026-12-01.md`；实际删除待用户确认（`.mimosa` 约 7.95 GB、`target` 约 2.54 GB 需显式开关）。
+* 二进制入库：`.gitignore` 显式忽略 `/sep-core/target/`、`*.exe`／`*.pdb`／`*.dll`／`*.rlib`／`*.rmeta`／`*.dSYM/`；`check_junk` 与 `rust.yml` 的 `git ls-files` 断言双拦。
 
 ## 5 执行顺序
 
@@ -118,17 +118,17 @@ W0 治理/合并 → W4 缓存首轮（立即）→ W3 1.1 链 → W3 1.2 转换
 
 ## 6 开放项
 
-- **TBD-00**：2026-12-04 用户销项（确认无此需求）。
-- **EP-05／EP-06**：2026-12-04 用户注销（不再执行，不作欠账；历史阻塞记录与 schema 保留）。
-- MQM 2.0 版本选择已在 EP-04 中定为 Linear Calibrated；其余 069 TBD-01—08 与标准采购仍待外部输入。
-- 064 残留：G14 已裁定全量普查（不抽样，1873 件全部候选），排期执行；G28 已建五段基准；G13 已立 ADR-0105。
-- 069 T083 的 TBD-01—08 仍需逐项裁定；070 不代裁。
+* **TBD-00**：2026-12-04 用户销项（确认无此需求）。
+* **EP-05／EP-06**：2026-12-04 用户注销（不再执行，不作欠账；历史阻塞记录与 schema 保留）。
+* MQM 2.0 版本选择已在 EP-04 中定为 Linear Calibrated；其余 069 TBD-01—08 与标准采购仍待外部输入。
+* 064 残留：G14 已裁定全量普查（不抽样，1873 件全部候选），排期执行；G28 已建五段基准；G13 已立 ADR-0105。
+* 069 T083 的 TBD-01—08 仍需逐项裁定；070 不代裁。
 
 ## 7 Rust 工程治理（2026-12-03 增补，暂不执行）
 
-- **任务正本**：`ren-wu-shu-rust-engineering.md`；任务 T063–T070（摘要见 `tasks.md` W6）。
-- **范围**：`sep-core` 结构与工程管理（workspace／lib＋bin、依赖、构建、缓存、产物、清理、发布、开源治理、标准对标）；本地长期脚本与 CI 的全面 Rust 化（CI 必要第三方工具白名单除外）。不含译文、`en/`／`html/`、站点栈。
-- **验收**：以任务书 §0.4 总表与 §3 各任务判据为准；关键红线为 Tier A＋B 脚本 Python 计数 0、白名单外工作流无 `setup-python`／`python tools/`、`sep check --list-gates` 25 门全 Rust、缓存／清理有预算与净构复验、标准矩阵无“未核证即符合”。
-- **顺序**：T063（基线／标准／ADR）→ T064–T067（结构／构建／缓存／清理，可并行但共享面串行）→ T068（本地脚本）→ T069（CI）→ T070（规则合入 rules／AGENTS.md）→ T060–T062 收口。
-- **前置裁定**：Q1–Q8 已于 2026-12-03 全部裁定（A／B／A／C／C／B／C／A；详见任务书 §10 与 `results/w6-rulings.md`）；用户 2026-12-03 批准开工。T063 的 4 份 ADR（0108–0111）已 accepted，T064–T070 可动结构、依赖白名单、缓存策略与工作流。
-- **关系**：T063 复用并扩展 `rules/standards.json`；T068 承接 T039／T031／T034／T056／T040；T069 承接 T055 与 `create-pdf` 豁免（2026-12-03 裁定）；T070 把 W6 结论合入 `rules/` 与 `AGENTS.md`；T060–T062 的最终验证与收口覆盖 W6。
+* **任务正本**：`ren-wu-shu-rust-engineering.md`；任务 T063–T070（摘要见 `tasks.md` W6）。
+* **范围**：`sep-core` 结构与工程管理（workspace／lib＋bin、依赖、构建、缓存、产物、清理、发布、开源治理、标准对标）；本地长期脚本与 CI 的全面 Rust 化（CI 必要第三方工具白名单除外）。不含译文、`en/`／`html/`、站点栈。
+* **验收**：以任务书 §0.4 总表与 §3 各任务判据为准；关键红线为 Tier A＋B 脚本 Python 计数 0、白名单外工作流无 `setup-python`／`python tools/`、`sep check --list-gates` 25 门全 Rust、缓存／清理有预算与净构复验、标准矩阵无“未核证即符合”。
+* **顺序**：T063（基线／标准／ADR）→ T064–T067（结构／构建／缓存／清理，可并行但共享面串行）→ T068（本地脚本）→ T069（CI）→ T070（规则合入 rules／AGENTS.md）→ T060–T062 收口。
+* **前置裁定**：Q1–Q8 已于 2026-12-03 全部裁定（A／B／A／C／C／B／C／A；详见任务书 §10 与 `results/w6-rulings.md`）；用户 2026-12-03 批准开工。T063 的 4 份 ADR（0108–0111）已 accepted，T064–T070 可动结构、依赖白名单、缓存策略与工作流。
+* **关系**：T063 复用并扩展 `rules/standards.json`；T068 承接 T039／T031／T034／T056／T040；T069 承接 T055 与 `create-pdf` 豁免（2026-12-03 裁定）；T070 把 W6 结论合入 `rules/` 与 `AGENTS.md`；T060–T062 的最终验证与收口覆盖 W6。
