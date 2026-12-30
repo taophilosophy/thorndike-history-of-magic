@@ -32,9 +32,15 @@ cargo llvm-cov --locked --workspace --summary-only
 ./target/release/thorndike --json check toolchain
 # 仓库门禁（CI 同口径，不含底本 PDF 哈希）
 cargo run --locked --release -- check repo
+# 目录布局单一事实源（rules/layout.json ≡ rules/01 目录表；2026-12-30 审计 P-02，ADR-0172）
+cargo run --locked --release -p sep-core --bin sep -- check layout
 # 本地全量门禁（需 _sources/ 内八卷 PDF 在位）
 cargo run --locked --release -- check all
 ```
+
+> **改目录、改标题、改规则时另跑**：`cargo run --locked -p thorndike-core --bin thorndike -- summary build --check`（`toc.json` 是结构唯一事实源）、`cargo run --locked -p sep-core --bin sep -- check layout`（根级条目/容器 index）、`cargo test --locked -p thorndike-core --test adr_index`（ADR 状态与索引）。三条都是 CI 实拦项，本地先跑可避免“推上去才知道红”。
+>
+> 回归防线与常见误判（Pages 点目录、ruleset 拦截直推、`root-dir` 白名单、CodeQL 缓存判定）见 `specs/083-full-audit-and-remediation/results/2026-12-30/audit/05-regression-guard.md`。
 
 ## 提交规范
 

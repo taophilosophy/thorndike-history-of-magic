@@ -121,3 +121,25 @@
 | `sep --json check layout` | exit 0（`L2_missing_in_table`／`L3_no_index`／`L4_specs_violation` 全空，declared=50） |
 
 **三仓线上复核（复核时点）**：`https://taophilosophy.github.io/security.txt` **200**、`/zola-sep/security.txt` **200**；两站 `/.well-known/security.txt` **404**（Pages 不发布点目录，已在 ADR-0172 与两仓代码注释记录）；生产 `build-info.json` = `5a93c8c`／`eb41ca0c`／`8161a48`；演示 `build-info.json` = `8161a48`。
+
+## 10 复核与防回归补遗（用户“复核，避免回归，同时补遗”，2026-12-30 09:2x CST）
+
+**新增防线**
+
+| 落点 | 内容 |
+| --- | --- |
+| 主题仓 `e65d68d` | `tests/deploy-smoke.toml` 增 `/security.txt` 用例（`Contact:`＋`Canonical:` 字面量）：`site build --check` 即验，防止“产物里的安全入口悄悄消失”。本地 `sepctl site build --check` 通过（smoke 15 条、linkcheck 38 页 2,215 链接 0 断） |
+| 主仓 `CONTRIBUTING.md` | “本地验证”增 `sep check layout` 与三条改动前的必跑命令（summary／layout／adr_index），并指向本守卫文档 |
+| 主仓 `specs/083/.../audit/05-regression-guard.md` | 回归防线总表：11 条不变量 → 门禁 → 本地复跑；6 条平台/工具误判（Pages 点目录、ruleset 拦直推、`root-dir` 白名单、CodeQL 不识别 shell 校验、`sep check quotes` 口径、`--write` 显式化）；并发写域 5 组文件的提交后复跑清单；推送前五条命令 |
+
+**复核（含并发会话未提交工作树的只读复跑）**
+
+| 项 | 结果 |
+| --- | --- |
+| `tests/adr_index`（工作树，含其 0170／0171 与 README 行） | 3/3 通过 |
+| `tests/json_validity`（工作树，含其改过的 `errata.schema.json`） | 1/1 通过 |
+| `sep --json check layout` | exit 0（L2／L3／L4 全空） |
+| `summary build --check`／`check summary` | 均 exit 0 |
+| 关键标记快照（11 项） | `write_reports` 默认值、三语 `summary-links` 标记、layout 15 个 index、ADR-0172 行、CI layout 步骤、主题 `fmt` 门、壳仓 security.txt 步骤、`links.yml` PR 触发——全部在位 |
+| 站点运行 | 壳仓部署 `5a93c8c` success（线上 `build-info.json` 已随定时同步推进到 `0221f21b`／docs `7572be0a`／theme `8161a48`）；主题 `8161a48` build＋Pages success；`/security.txt` 与 `/zola-sep/security.txt` 均 200 |
+| 并发会话状态 | 其 21 个文件＋7 组未跟踪目录仍**未提交**，本轮未触碰；其提交后需按 `05-regression-guard.md` §3 复跑 |
