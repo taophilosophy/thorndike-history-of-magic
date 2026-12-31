@@ -68,7 +68,13 @@ impl ClassPolicy {
 }
 
 fn parse(text: &str) -> Policy {
-    serde_json::from_str(text).expect("rules/clean-policy.json 必须是合法策略 JSON（编译期嵌入）")
+    match serde_json::from_str(text) {
+        Ok(policy) => policy,
+        Err(err) => {
+            eprintln!("E_CLEAN_POLICY: rules/clean-policy.json 非法：{err}");
+            std::process::exit(3);
+        }
+    }
 }
 
 /// 全局只读策略（首次调用时解析）。

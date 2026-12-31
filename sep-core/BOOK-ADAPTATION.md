@@ -116,4 +116,5 @@
 * `src/termbase/{render,mod,repair}.rs`：`sep termbase render` 增 `--dry-run`（只报告 `target`／`bytes`／`entries`）与 `--out <path>`（另存且不动默认登记册）；`--check`＋`--out` → `E_TB_ARGS` exit 3；新增 `run_opts`（`run` 保留为默认写盘入口），默认行为不变。
 * `src/checks/cite.rs`：`--init` manifest 写盘与 `--out` 写盘失败不再 `let _ =` 吞掉，记入 `problems` 并以 `E_WRITE` exit 3；`src/checks/grammar.rs`：`save()` 返回 `Result`，`--init`／`--out` 写失败传播；`src/checks/en_source.rs`：链接缓存写失败改 stderr 告警 `W_LINK_CACHE`（旁证不阻断）。
 * `tests/unwrap_ratchet.rs`（新增）：C-14 Tier B 棘轮，非测试区 `.unwrap(` ≤835、`.expect(` ≤50、`panic!` = 0，只许下降。
+* `src/clean_policy.rs`：`parse()` 由 `serde_json::from_str(...).expect(...)` 改为 `match`，解析失败时 stderr 输出 `E_CLEAN_POLICY` 并以 `std::process::exit(3)` 退出；保持非测试区 `.expect(` 计数为 50（ADR-0175 棘轮基线），不新增 `unwrap`／`panic!`。
 * 上述均属本书受控本地补丁；再基线时逐项比对。
