@@ -248,3 +248,10 @@ free will、human being、prime matter）③连字符与词干重复残片 ④�
 
 * 术语登记不改变 `baseline/` 的版本钉；登记发生在译文定稿前，凭证是登记册的提交历史。
 * 三审三校中三校（体例）的登记册一致性检查可人工执行；工具化校验已落地为 `sep check terms --docs`（登记册“首现”驱动的正文定点核对，告警级，specs/002），反向缺口用 `sep termbase coverage`（英文源出现、中文零变体＝未落实）与 `sep termbase relations`（重名／别名／一词多义／匿名）复核；告警按上节“告警三出口”收口。
+
+## 跨项目双向同步（ADR-0177；specs/091）
+
+* **命令**：`thorndike termbase sync pull [--from <SEP-CN>] [--dry-run]`（读 SEP-CN 两 TBX → 按键三路合并 → 写本地 TBX → 重渲染两 MD → 刷新 `baseline/termbase/sync.json`）；`push [--to <SEP-CN>] [--apply]`（本地新增／修改写入 SEP-CN 两 TBX 并重渲染其两 MD；默认干跑）；`status`（本地清单漂移、上游 HEAD 漂移与待合并／待推送项）。
+* **合并口径**：以清单 `entries` 的逐键逻辑哈希为基准；两侧相同→保留、仅上游变→取上游、仅本地变→留本地、两侧都变且不同→冲突保留本地并告警 `W_TB_SYNC_CONFLICT` 待人工裁定、仅上游有→上游新增（基准存在且未变＝本地删除，保留上游并告警）、仅本地有→本地新增（基准存在且未变＝上游删除）。本地独有条目接在最大 `order` 之后分配行序。
+* **门禁**：`thorndike check termbase-sync`（并入 `check repo`／`check all`）校验清单 12 件逐件 sha256 与本地一致；上游缺源告警跳过（`W_TB_SYNC_UPSTREAM_MISSING`），上游 HEAD 前移告警（`W_TB_SYNC_UPSTREAM_AHEAD`）。
+* **纪律**：本地手工改 TBX（如 `sep termbase add`）后须跑一次 `pull` 刷新清单，否则门禁报 `E_TB_SYNC_DRIFT`；`push --apply` 是“SEP-CN 只读”硬约束的唯一例外路径（仅两 TBX 与两渲染 MD），写前须 `tbx::validate` 通过；推送不删除上游条目。

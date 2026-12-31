@@ -1,0 +1,42 @@
+# 091 首次术语／人名同步证据（2027-01-01）
+
+## 1 首次三路合并（`thorndike termbase sync pull --from C:/Users/ykla/Documents/SEP-CN`）
+
+* 上游：SEP-CN `8b7c7707e736f7d6d1f635f2372cec2cce261847`（术语库工作区与 HEAD 一致）
+* 同步时间：`2026-12-31T17:16:34Z`（清单 `synced_at`）
+* 基准：首次无清单，以本地当前 TBX（`9c61660f9` 快照）自播种
+
+| 表 | 合并后条目 | 新增 | 更新 | 删除 | 冲突 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| terms | 11,339 | 1,314 | 473 | 7 | 0 |
+| persons | 4,960 | 26 | 9 | 0 | 0 |
+
+## 2 逐字节一致（sha256，本地 = SEP-CN）
+
+| 文件 | sha256 |
+| --- | --- |
+| `baseline/termbase/terms.tbx` | `4dbf5c4bb94e412067bef94b19c871518e907213dc026ec678f8d6981400f41b` |
+| `baseline/termbase/persons.tbx` | `9e554d2b2c80b4019716f14165ab75b2a2601823a9d380b15cc48ececa51e56d` |
+| `zh/shu-yu-biao.md` | `292adda49620068650d53bb335d78855dd3244e518afa2f7d0fed16b727c5029` |
+| `zh/ren-ming-biao.md` | `ed19e77f14eaf5482b08fc95328f6c040fd7658c6327ace4ff3520644c47d6a5` |
+
+同步清单 `baseline/termbase/sync.json`：757,082 字节，schema `thorndike-termbase-sync/1`，12 件逐件 sha256＋逐键逻辑哈希。
+
+## 3 引擎与门禁（再基线后）
+
+| 命令 | 结果 |
+| --- | --- |
+| `sep --json termbase check --kind terms --idempotent` | `ok: true`，`entries: 11339`，`idempotent: true` |
+| `sep --json termbase check --kind persons --idempotent` | `ok: true`，`entries: 4960` |
+| `sep --json termbase render --kind terms --check` | `ok: true`，`up_to_date: true` |
+| `sep --json termbase render --kind persons --check` | `ok: true`，`up_to_date: true` |
+| `sep --json termbase check-md --kind terms`／`persons` | 均 `ok: true` |
+| `thorndike --json check termbase-sync` | `ok: true`，`files_checked: 12`，`files_total: 12` |
+| `thorndike --json check repo` | `ok: true`，`exit_code: 0` |
+
+## 4 sep-core 再基线测试
+
+* `cargo test -p sep-core --lib`：1,625 通过、0 失败、64 忽略（依赖 SEP-CN 语料，BOOK-ADAPTATION §2）
+* 集成测试：全部通过（`a_group_evidence`／`d7_closure`／`e1_l1`／`e2_l3`／`e3_l4`／`e4_l5`／`e5_pool`／`golden`／`i31_alias`／`i33_l2`／`p02_collision_parity`／`term_collision_notes` 中依赖语料的用例已 `#[ignore]`）
+* `cargo test -p thorndike-core`：全绿（lib 383 通过、1 忽略；集成 9＋1＋2＋3 通过）
+* `cargo clippy --locked -p sep-core --all-targets -- -D warnings -D unsafe_code`：通过

@@ -96,7 +96,8 @@ zh/ 与 en/ 逐字镜像；下为卷 I 示例：
 
 3.4 `en/` 与 `zh/` 的卷、编、章、附录、索引相对路径逐字镜像；`ru/` 仅映射卷一 Book I–II（章 1–23，ADR-0160-7）；`zh/SUMMARY.md` 链接文字与对应 `zh/` 文件 H1 逐字一致，中文标题显示于其链接文字。三语 SUMMARY 与单一事实源见 §3.7（宪法第 III 条 v1.3.0）。
 
-3.5 登记册（ADR-0127，承 ADR-0106）：术语与人名的**唯一机器事实源**为 `baseline/termbase/terms.tbx` 与 `baseline/termbase/persons.tbx`（TBX-Core；本书已复用 SEP-CN `9c61660f9` 快照，保留 `sep-cn/term`／`sep-cn/person` 剖面，ADR-0135）；`zh/shu-yu-biao.md` 与 `zh/ren-ming-biao.md` 是 `sep termbase render` 生成的装配产物，**禁手改**；`sep termbase check --kind terms|persons --idempotent`、`sep termbase render --kind terms|persons --check`、`sep termbase check-md --kind terms|persons` 验 TBX 与装配产物一致性。TBX 剖面以 `baseline/termbase/tbx-profile.md`、`tbx-person-profile.md`（SEP-CN 原样）为准。新增术语／人名须先入 TBX，再重渲染。后续 I 组（SEP-CN 073-I）增量待后续按快照同步。
+3.5 登记册（ADR-0127，承 ADR-0106）：术语与人名的**唯一机器事实源**为 `baseline/termbase/terms.tbx` 与 `baseline/termbase/persons.tbx`（TBX-Core；已再基线至 SEP-CN 当前 HEAD，保留 `sep-cn/term`／`sep-cn/person` 剖面，ADR-0135／ADR-0177）；`zh/shu-yu-biao.md` 与 `zh/ren-ming-biao.md` 是 `sep termbase render` 生成的装配产物，**禁手改**；`sep termbase check|render --check|check-md` 验 TBX 与装配产物一致性。TBX 剖面以 `baseline/termbase/tbx-profile.md`、`tbx-person-profile.md`（SEP-CN 原样）为准。新增术语／人名须先入 TBX，再重渲染。
+**跨项目双向同步（ADR-0177）**：`thorndike termbase sync pull|push|status`＋清单 `baseline/termbase/sync.json`；`push --apply` 为 SEP-CN 只读例外。
 
 3.6 页面 H1（ADR-0161）：
 

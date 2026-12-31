@@ -17,6 +17,7 @@
 * **088** — [088-rounds-write-and-ledger-rustify](088-rounds-write-and-ledger-rustify/spec.md)：轮次写入与台账修复 Rust 化（`rounds write` lane-scope＋R-17 元数据＋原子写、`rounds check` 三谓词、`rounds alto --validate` 内置 ALTO 4.4 XSD 派生校验、`lane log --append/--check` 哈希链）。状态：**实施中（2026-12-31）**：T-1／T-2／T-3／T-5 已落地并实测（真实 V1.2 重做批 21/21 绿、ALTO `xsd_valid=true`）；T-4 四个具名脚本已删除，其余 lane 本地草稿脚本待各 lane 归档。
 * **089** — [089-cache-build-cleanup-optimization](089-cache-build-cleanup-optimization/spec.md)：全仓逐项审计、缓存／构建／垃圾清理治理优化与既往重审（ADR-0173；用户 2026-12-31 逐项裁定 Q1–Q8）。状态：实施中；逐项台账 `results/2026-12-31-audit-ledger.md`、既往重审 `results/2026-12-31-prior-audit-rereview.md`。
 * **090** — [090-second-round-deep-audit](090-second-round-deep-audit/spec.md)：第二轮逐模块深审、C-13 `termbase render --dry-run/--out` 与 C-14 unwrap 分区治理（ADR-0175；用户 2026-12-31 全选工作线）。状态：实施中；台账 `results/2026-12-31-second-audit-ledger.md`。
+* **091** — [091-termbase-cross-project-sync](091-termbase-cross-project-sync/spec.md)：术语／人名 TBX 跨项目双向同步与 `sep-core` 整仓再基线（ADR-0177；用户 2026-12-31 四项逐条选定）。状态：**已完成（2026-12-31）**；首次三路合并后术语 11,339／人名 4,960，与 SEP-CN 逐字节一致；`thorndike termbase sync pull|push|status` 与 `check termbase-sync` 已落地。
 
 ## SEP-CN 流程规格复刻（参照文本；ADR-0136）
 
