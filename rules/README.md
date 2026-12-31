@@ -165,6 +165,7 @@
 | 多文字处理 | Unicode UAX #29（Unicode 18.0.0） | 现行（Unicode 18.0.0，Revision 49，2026-09-01） | specs/001-critical-en-base-text/spec.md |
 | 多文字处理 | Unicode UAX #9（Unicode 18.0.0） | 现行（Unicode 18.0.0，Revision 52，2026-09-01） | specs/001-critical-en-base-text/spec.md |
 | 机器可读存储 | ISO/IEC 21778:2017 | 现行（Edition 1，2017-11；2023-03-06 系统性复审确认 90.93） | specs/001-critical-en-base-text/spec.md |
+| AI 治理 | OWASP AISVS 1.01 | 现行（stable 1.01；1.02-dev 开发中） | rules/06 |
 <!-- standards:end -->
 
 **偏离登记**（单一事实源 `rules/standards.json` 的 `deviations`）：①引号与西文/数字间保留半角空格（偏离 CY/T 154-2017 8.2）；②着重号以加粗替代、中文不用斜体；③参考文献骨架、数学定界符与单位照录（豁免 GB/T 7714、GB 3100、GB/T 15834 连接号）；④三审前两审与初译同人的偏离已撤销（ADR-0093：译者≠初审≠复审≠终审，无补偿）；⑤2026-11-25 之前的 journal 与 steps 历史已按用户授权清空（ADR-0082／0084 D4=B，此后恢复只追加）；⑥全项目双审豁免（ADR-0103，2026-12-01）：四审 actor 分离与双评强制取消，单审须记录方法与局限，偏离 ISO 17100 5.3.3／GB/T 19363.1／ISO 5060 §4。
@@ -176,7 +177,7 @@
 * 新任务或需求含糊 → 先写方向声明（用户到底要什么、目标/非目标、验收判据），再选手段（[08](08-intent-first.md)）。
 * 动笔前 → 先筛查适用标准：已登记清单（本文件“规范性引用标准”节）命中即引条款号；未登记域先检索 ISO/IEEE/国标/官方文档，吃透到条款级并落地；判“无适用”也留筛查结论（[08](08-intent-first.md) §13，ADR-0042）。
 * 批量批次（波次/战役）开工 → 先立卡钉基准、列作废条件；新手段先小样本试金石；自报完成须独立复算；返工先按四元组归因登记（specs/004 §五）再返工，同一缺口二次发案必须升级防线（[08](08-intent-first.md) §9–12，ADR-0039）。
-* 想用子代理（`Agent`／`Task`／workflow 扇出）跑任务 → 不许：主代理单干，翻译/检索/核对/工具一律主会话亲自做；仅当用户本轮提示词显式批准才可派发（[06](06-governance.md) §子代理禁用，ADR-0034）。
+* 想用子代理（`Agent`／`Task`／workflow 扇出）跑任务 → 默认不许：主代理单干；仅当用户本轮提示词显式批准（写明范围、不继承）或落在 `rules/06` §子代理禁用“现行期间性授权”表内（OCR／三读一读二读／只读探测／F1：实例数、并发数、波次数不设上限，只读、禁写仓库文件，期限以 `specs/001-critical-en-base-text/results/lane-phase.json` 为准且 ≤ 2027-03-31）才可派发；台账 `batch-log.jsonl`，`batch-log.md` 为 `thorndike lane log render` 生成物（[06](06-governance.md) §子代理禁用，ADR-0034／ADR-0176）。
 * 改标题 → **只改 `baseline/toc.json`**（`zh_title` 等），再跑 `thorndike summary build` 重生成三语 SUMMARY（生成物禁手改，ADR-0167／0168）；各文件 H1 须与目录条目文字一致，`thorndike check summary` 只读校验三语（本书无 `--sync-headers` 入口；SEP-CN 的 `sep check summary --sync-headers` 按 §8 不适用），CI 不写回（[01](01-repository-structure.md)、ADR-0024）。
 * 新术语／新人名 → 先入 `baseline/termbase/terms.tbx`／`persons.tbx`（TBX 唯一机器源；`sep-cn` 剖面快照，ADR-0135），再 `sep termbase render --kind terms|persons` 重渲染 `zh/shu-yu-biao.md`／`zh/ren-ming-biao.md`；两 MD 禁手改（[00](00-book-project.md) §3.5、[03](03-terminology.md)、ADR-0127／ADR-0129／ADR-0135）。
 * 登记译法与正文不一致 / `sep check terms --docs` 告警 → 先按 D1–D5 定性再处置（修复／登记／豁免），**不得机械替换**；涉译法抉择或登记改动须联网查证留凭证（[03](03-terminology.md)、[ADR-0048](adr/0048-术语落地差异处置标准.md)）。本书术语／人名门禁当前以 `sep termbase check --kind terms|persons --idempotent`、`sep termbase render --kind terms|persons --check`、`sep termbase check-md --kind terms|persons` 承担（ADR-0135）。

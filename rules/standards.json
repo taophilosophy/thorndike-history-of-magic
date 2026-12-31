@@ -1429,6 +1429,19 @@
    "owner": "specs/001-critical-en-base-text/spec.md",
    "source": "iso.org/standard/71616.html",
    "checked": "2026-12-21"
+  },
+  {
+   "id": "C106",
+   "std": "OWASP AISVS 1.01",
+   "std_key": [
+    "OWASP AISVS"
+   ],
+   "title": "OWASP Artificial Intelligence Security Verification Standard（AI 安全验证标准）",
+   "status": "现行（stable 1.01；1.02-dev 开发中）",
+   "domain": "AI 治理",
+   "owner": "rules/06",
+   "source": "github.com/OWASP/AISVS",
+   "checked": "2026-12-31"
   }
  ],
  "adopted": [
@@ -1657,6 +1670,14 @@
    "basis": "用户 2026-12-01 裁定（全项目双审豁免）",
    "adr": "0103",
    "scope": "全项目翻译与评估流程"
+  },
+  {
+   "id": "V07",
+   "std": "OWASP AISVS 1.01 C9.1.1／C9.1.2",
+   "deviation": "子代理实例数、并发数与波次数不设上限（不设 per-tool 配额／执行限额）；以只读边界、哈希链台账、批次后 git 核对与 15 分钟停滞止损补偿",
+   "basis": "用户 2026-12-31 裁定“解除任何子代理个数限制”（ADR-0176 R1）",
+   "adr": "0176",
+   "scope": "并行期子代理（OCR／三读一读二读／只读探测／F1）"
   }
  ],
  "not_adopted": [

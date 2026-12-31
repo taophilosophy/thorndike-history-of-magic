@@ -409,3 +409,15 @@
 * **新规格**：`specs/088-rounds-write-and-ledger-rustify/`（轮次写入与台账修复 Rust 化：lane-scope／元数据／ALTO XSD 三门＋跨页续注与脚注切分两谓词）。
 * **门禁**：`check all` **十项全绿**（新增 `fb2`）；`check repo` 绿；`cargo test --locked` 全绿（thorndike-core 347＋集成 15）；`clippy -D warnings -D unsafe_code` 绿；`fmt --check` 绿；`cargo deny check` 四类 ok；`summary build --check` 三语匹配＋`paths_count 351`／`section_files_count 17` 一致；`errata check --shards` 36 条／`schema_checks 7` 绿；`check toolchain` 绿。
 * **边界**：未改 `en/`／`zh/`／`ru/` 正文；`_sources/`／`state/` 不入库；卷四表台账草案移出受校验目录。
+
+## 2026-12-31（子代理规则去上限化与 ADR-0176 落地：R1–R14）
+
+* **用户裁定**：2026-12-31 逐条批准 R1–R14；四问口径＝仅取消数字上限（保留 ADR-0034 默认禁止与期间性授权框架）、保留独立性下限、期限保留 2027-03-31 复评、`batch-log.jsonl` 为准＋`batch-log.md` 由 `thorndike lane log render` 生成；提交方式分步提交并推送。
+* **规则**：新立 `rules/adr/0176-子代理授权总则与去上限化.md`；ADR-0143／0147／0149／0159 加修订注（旧数字上限与“配额”措辞改读，原文保留）；`rules/06-governance.md` §子代理禁用增“现行期间性授权”表；`rules/README.md` 快速判例与标准表（cited 104）；`AGENTS.md` 硬约束速览增“子代理”行。
+* **状态源**：`specs/001-critical-en-base-text/results/lane-phase.json`（schema `thorndike-lane-phase/v1`，`phase=active`，`expires_at=2027-03-31T23:59:59+08:00`，history 自 2026-12-23 起；`sep check layout` 要求规格根不得放 JSON，故落 `results/`）。
+* **工具**：`thorndike-core/src/lane.rs` 增 `lane log event`（`subagent`／`violation` 结构化事件，必填字段校验）与 `lane log render [--check]`（确定性生成 `batch-log.md`，append/event 自动重渲染）；新增 `thorndike-core/src/checks/subagent_policy.rs` 与 `CheckWhat::SubagentPolicy`（`check subagent-policy` 并入 `check repo`／`check all`；错误码 `E_SUBAGENT_PHASE`／`APPROVAL`／`VIOLATION`／`RENDER`，告警 `W_SUBAGENT_PHASE_EXPIRED`）；新增 9 项测试（8 单测＋lane event/render 往返）及 CLI 夹具更新。
+* **台账回填**：V1.1 旧手写 `batch-log.md` 移存 `batch-B0-detail.md`，回填 3 条 `subagent` 事件（r01–r03 33／r04 11／r05–r06 22，共 66 次，`reconstructed=true`）；V1.2 回填 2 条（旧批 30 份 staging 作废＋2026-12-30 重做 21 次调用，`reconstructed=true`）；两 lane `batch-log.md` 由工具生成（链尾：V1.1 `2085af9d…`、V1.2 `c71458e8…`）。
+* **规格同步**：`spec.md` 与 `ren-wu-shu-001.md` 升 rev 14；清理旧“成对调用 OCR1／OCR2（至多 10 对）”表述为现行口径；承办行、§2.3 0a、R-17、B 组第 4 条同步。
+* **标准**：`rules/standards.json` 增 `cited` C106（OWASP AISVS 1.01）与 `deviations` V07（不设子代理个数上限的显式偏离，补偿控制见 ADR-0176）；`sep check standards` 4/4、`standards-table` ok、`layout` ok。
+* **门禁实测**：`cargo test --locked -p thorndike-core` 通过（lib 373 passed／1 ignored＋集成 15 passed）；`cargo fmt --all -- --check` 通过；`clippy --all-targets --locked -- -D warnings -D unsafe_code` 通过；`cargo deny check` 四类 ok；`cargo llvm-cov -p thorndike-core --fail-under-lines 90` 通过；`thorndike check repo` ok（0 error，1 既有 warning `W_TR_LEDGER_PRE_EN`）；`thorndike check all` ok（11 项含 `subagent-policy`，58 本底本／对校全验）；`json_validity` 通过。
+* **证据**：`results/2026-12-31-subagent-policy-adr-0176.md`、`results/lane-phase.json`、`results/001-lane-V1.1/{batch-log.jsonl,batch-log.md,batch-B0-detail.md}`、`results/001-lane-V1.2/{batch-log.jsonl,batch-log.md}`、ADR-0176。
