@@ -11,16 +11,18 @@ use std::time::SystemTime;
 // 本书适配（ADR-0173）：`_sources` 为只读底本与派生归档，禁止扫描与删除；
 // `target` 为 `rules/layout.json` 登记的构建产物目录，交由 `run_cache` 分级核算，
 // 不再作为「未登记垃圾」逐项报红（否则 CI 构建后 strict 门必红）。
-const SKIP_DIRS: [&str; 12] = [
+const SKIP_DIRS: [&str; 14] = [
     ".git",
     "node_modules",
     "en",
     "html",
+    "ru",
     "zh",
     "baseline",
     "script",
     ".specify",
     ".zcode",
+    ".mimosa",
     ".secrets",
     "_sources",
     "target",
@@ -42,24 +44,11 @@ const JUNK_SUFFIXES: [&str; 6] = [".pyc", ".pyo", ".tmp", ".bak", ".swp", ".log"
 const NEVER_DELETE: [&str; 2] = [".secrets", ".env"];
 
 fn budget_for(kind: &str) -> u64 {
-    match kind {
-        "rust-build" => 4 * 1024 * 1024 * 1024,
-        "build-accel" => 2 * 1024 * 1024 * 1024,
-        "tool-cache" | "site-cache" | "site-build" | "node-cache" | "session-draft" | "run-report" => {
-            1024 * 1024 * 1024
-        }
-        "python-cache" => 100 * 1024 * 1024,
-        _ => 1024 * 1024 * 1024,
-    }
+    crate::clean_policy::budget_bytes(kind)
 }
 
 fn retention_days_for(kind: &str) -> u32 {
-    match kind {
-        "run-report" => 30,
-        "rust-build" | "build-accel" | "site-cache" | "site-build" | "node-cache" | "python-cache" => 7,
-        "tool-cache" | "session-draft" => 7,
-        _ => 7,
-    }
+    crate::clean_policy::retention_days(kind)
 }
 
 #[derive(Debug, Serialize, Clone)]
@@ -693,6 +682,34 @@ pub fn run(root: &Path, _check: bool, strict: bool, go: bool) -> Envelope {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn constants_match_clean_policy_single_source() {
+        // ADR-0174：规则文件 rules/clean-policy.json 是唯一事实源，清理器常量须与之一致。
+        let p = crate::clean_policy::policy();
+        assert_eq!(
+            REQUIRED_PATHS.iter().map(|s| s.to_string()).collect::<Vec<_>>(),
+            p.required_paths
+        );
+        assert_eq!(
+            PROTECTED_PATHS.iter().map(|s| s.to_string()).collect::<Vec<_>>(),
+            p.protected_paths
+        );
+        assert_eq!(
+            NEVER_DELETE.iter().map(|s| s.to_string()).collect::<Vec<_>>(),
+            p.never_delete
+        );
+        assert_eq!(SKIP_DIRS.iter().map(|s| s.to_string()).collect::<Vec<_>>(), p.skip_dirs);
+        assert_eq!(JUNK_DIRS.iter().map(|s| s.to_string()).collect::<Vec<_>>(), p.junk.dirs);
+        assert_eq!(
+            JUNK_FILES.iter().map(|s| s.to_string()).collect::<Vec<_>>(),
+            p.junk.files
+        );
+        assert_eq!(
+            JUNK_SUFFIXES.iter().map(|s| s.to_string()).collect::<Vec<_>>(),
+            p.junk.suffixes
+        );
+    }
 
     #[test]
     fn junk_paths_are_recognised() {

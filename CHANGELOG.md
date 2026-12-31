@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+* 2026-12-31 方法论 v3.0.0 对齐与工程治理修订（ADR-0174）：参考副本升级为同源 Agent Skill 布局；`rules/04` 增本书适配注、开工询问、证据四件套、采纳与裁剪登记；`rules/09` 增 P0–P10 映射；`ci.yml` 周净构补 deny／doc／覆盖率、缓存键补 profile／target、`cargo-deny`／`cargo-llvm-cov` 改用钉版 `taiki-e/install-action`；新增 `rules/clean-policy.json` 与 `sep-core/src/clean_policy.rs`（清理策略单源，`clean.rs` 预算／保留期与常量由策略驱动并加一致性单测）；`DEPENDENCIES.md` 登记 ALTO XSD；`rules/05` 与 `rules/README` 同步。
+
 ### Fixed
 
 * C-10／D-06 落地（2026-12-31）：卷四 p.261 整页 90° 旋转排表 `TABULA DE PROPORTIONE ORDINIS UNIVERSORUM` 经 220 dpi 旋转目视复核，建 `baseline/transcription/vol4/{pages,layout,content,characters}.jsonl`（5 行×6 列 30 格、`status=pending` 待 lane 渲染补 `render_locator`）；`check transcription` 增预转写卷识别（`W_TR_LEDGER_PRE_EN`，不再误报 `E_LAYOUT_NO_PAGE`／`E_TR_LEDGER_MARKER`）；001 四件套同步 D-24／D-21／D-23／ADR-0159 取代注与 L1／L2–L4 状态，修 H3–H5 证据路径与 I2 勘误计数。

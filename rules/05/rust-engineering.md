@@ -43,15 +43,15 @@
 
 ## 5 缓存
 
-**R5.1** 缓存应按 ADR-0111 表 1 与 ADR-0173 本书落点分类；每类应有路径、所有者、默认动作、预算、保留期、保护级、失效条件；预算按类别去重核算于 `class_budgets`（`rust-build` 合计 4 GiB，含根 `target` 各子目录，保留 `target/release`）。
+**R5.1** 缓存应按 ADR-0111 表 1、ADR-0173 本书落点与 `rules/clean-policy.json`（唯一机器事实源，ADR-0174）分类；每类应有路径、所有者、默认动作、预算、保留期、保护级、失效条件；预算按类别去重核算于 `class_budgets`（`rust-build` 合计 4 GiB，含根 `target` 各子目录，保留 `target/release`）。
 **R5.2** CI 缓存键应含 OS＋`rustc -V`＋`Cargo.lock` 哈希＋profile／target；不应缓存整仓 `target`；`restore-keys` 不应跨工具链误命中。
-**R5.3** 应每周做一次净构复验（无缓存作业清 `target` 跑全门，见 `.github/workflows/ci.yml` 的 `clean-build`）；连续 4 周无“缓存假绿”才可宣称稳定。
+**R5.3** 应每周做一次净构复验（无缓存作业清 `target` 跑全门：fmt／clippy／release build／test／doc／deny／覆盖率／`check toolchain`／`sep clean --check --strict`，见 `.github/workflows/ci.yml` 的 `clean-build`）；连续 4 周无“缓存假绿”才可宣称稳定。
 **R5.4** 超预算应只告警（`W_CACHE_OVER_BUDGET`）并写报告；不应自动删除；`--go` 应显式。
 - owner：§5；判定器：`sep clean --cache --json`、CI job summary、`specs/089-cache-build-cleanup-optimization/spec.md` §3.1；偏离出口：ADR-0111、ADR-0173。
 
 ## 6 清理
 
-**R6.1** `sep clean --cache` 应默认干跑；`--go` 才删除；应覆盖构建、测试、运行报告、会话草稿、工具缓存、站点缓存／产物、Python 缓存与 CI 工件；`--include-site` 对站点候选生效。
+**R6.1** `sep clean --cache` 应默认干跑；`--go` 才删除；应覆盖构建、测试、运行报告、会话草稿、工具缓存、站点缓存／产物、Python 缓存与 CI 工件；`--include-site` 对站点候选生效；分类、预算、保留期、保护名单以 `rules/clean-policy.json` 为唯一事实源（`sep-core/src/clean_policy.rs` 编译期嵌入，单测校验与磁盘一致）。
 **R6.2** `.secrets/`、`.env`、`en/`、`zh/`、`baseline/`、`_sources/`、`.specify/` 应受保护；`REQUIRED_PATHS` 按本书实际存在性核验（不含上游 `html/`）；符号链接目标、仓外路径、未登记目录应拒绝。
 **R6.3** 删除前应输出 path／files／bytes／budget／over_budget／retention／eligible／reason；失败应逐项报告，不应静默跳过。
 **R6.4** `check junk` 与 `sep clean --check --strict` 应双绿，后者并入 CI 硬门（ADR-0173）；根目录白名单变更应同提交更新 `rules/layout.json` 与 `rules/01` 表。
@@ -59,7 +59,7 @@
 
 ## 7 CI 第三方白名单
 
-**R7.1** 白名单分四类：格式（markdownlint-cli2／autocorrect／md-padding）、分析（lychee／CodeQL／Scorecard；含 `lycheeverse/lychee-action`、`github/codeql-action`、`ossf/scorecard-action`）、**构建支持（actions/checkout／actions/upload-artifact／dtolnay/rust-toolchain／Swatinem/rust-cache／oven-sh/setup-bun，ADR-0128／ADR-0133）**、PDF（weasyprint／mdconv）。每项应在 `rules/05/ci-workflows.md` 注明理由与替代方案。
+**R7.1** 白名单分四类：格式（markdownlint-cli2／autocorrect／md-padding）、分析（lychee／CodeQL／Scorecard；含 `lycheeverse/lychee-action`、`github/codeql-action`、`ossf/scorecard-action`）、**构建支持（actions/checkout／actions/upload-artifact／dtolnay/rust-toolchain／Swatinem/rust-cache／oven-sh/setup-bun／taiki-e/install-action，ADR-0128／ADR-0133／ADR-0174）**、PDF（weasyprint／mdconv）。每项应在 `rules/05/ci-workflows.md` 注明理由与替代方案。
 **R7.2** 白名单外不应出现 `setup-python`、以 `python` 直接调用 `tools/` 下脚本或内联 Python；`create-pdf.yml` 按 2026-12-03 裁定豁免。
 **R7.3** `Auto-Assign` 与 GitHub 平台 action 不占白名单名额，但不应承载门禁判据；`cargo-deny-action` 应改直跑 `cargo deny` 或显式钉版并说明。`dependency-review` 的 PR 阻断为 ADR-0128 登记的例外。
 **R7.4** 新增第三方 action 应钉 SHA；分析类只产报告，不阻断，除非另立 ADR（`dependency-review` 的 `fail-on-severity: moderate` 例外见 ADR-0128）。

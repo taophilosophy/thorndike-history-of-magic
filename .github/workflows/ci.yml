@@ -50,9 +50,9 @@ jobs:
           "RUSTC_KEY=$rustc" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3 (peeled commit)
         with:
-          key: ${{ runner.os }}-${{ env.RUSTC_KEY }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          key: ${{ runner.os }}-${{ env.RUSTC_KEY }}-linux-release-test-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
           restore-keys: |
-            ${{ runner.os }}-${{ env.RUSTC_KEY }}-
+            ${{ runner.os }}-${{ env.RUSTC_KEY }}-linux-release-test-
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Expose toolchain llvm-tools on PATH (llvm-ar; ADR-0156)
         run: |
@@ -91,11 +91,15 @@ jobs:
       - name: Rustdoc
         run: cargo doc --no-deps --locked
       - name: Install cargo-deny
-        run: cargo install cargo-deny --version "$env:CARGO_DENY_VERSION"
+        uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+        with:
+          tool: cargo-deny@${{ env.CARGO_DENY_VERSION }}
       - name: Deny advisories, bans, licenses, sources
-        run: cargo deny check
+        run: cargo deny --locked check
       - name: Install cargo-llvm-cov
-        run: cargo install cargo-llvm-cov --version "$env:CARGO_LLVM_COV_VERSION"
+        uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+        with:
+          tool: cargo-llvm-cov@${{ env.CARGO_LLVM_COV_VERSION }}
       - name: Coverage thorndike-core (lines >= 90%)
         run: |
           New-Item -ItemType Directory -Force target/llvm-cov | Out-Null
@@ -130,7 +134,7 @@ jobs:
     name: Weekly clean-build verification (R5.3 / ADR-0173)
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -144,13 +148,26 @@ jobs:
           $bin = Join-Path (& rustc --print sysroot).Trim() "lib/rustlib/x86_64-unknown-linux-gnu/bin"
           if (-not (Test-Path (Join-Path $bin "llvm-ar"))) { throw "llvm-ar missing under $bin" }
           $bin | Add-Content -Path $env:GITHUB_PATH
-      - name: Clean build without cache (R5.3)
+      - name: Install cargo-deny
+        uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+        with:
+          tool: cargo-deny@${{ env.CARGO_DENY_VERSION }}
+      - name: Install cargo-llvm-cov
+        uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+        with:
+          tool: cargo-llvm-cov@${{ env.CARGO_LLVM_COV_VERSION }}
+      - name: Clean build without cache (R5.3; full gates)
         run: |
           cargo clean
           cargo fmt --all -- --check
           cargo clippy --all-targets --locked -- -D warnings -D unsafe_code
           cargo build --release --locked
           cargo test --locked
+          cargo doc --no-deps --locked
+          cargo deny --locked check
+          New-Item -ItemType Directory -Force target/llvm-cov | Out-Null
+          cargo llvm-cov --locked --workspace --exclude sep-core --lcov --output-path target/llvm-cov/thorndike.info --fail-under-lines 90
+          cargo llvm-cov --locked -p sep-core --lcov --output-path target/llvm-cov/sep.info --fail-under-lines 60
           ./target/release/thorndike --json check toolchain
           ./target/release/sep --json clean --check --strict
 
@@ -194,9 +211,9 @@ jobs:
           "RUSTC_KEY=$rustc" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3 (peeled commit)
         with:
-          key: ${{ runner.os }}-gnullvm-${{ env.RUSTC_KEY }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          key: ${{ runner.os }}-gnullvm-${{ env.RUSTC_KEY }}-release-test-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
           restore-keys: |
-            ${{ runner.os }}-gnullvm-${{ env.RUSTC_KEY }}-
+            ${{ runner.os }}-gnullvm-${{ env.RUSTC_KEY }}-release-test-
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Toolchain attestation (LLVM-native; ADR-0156)
         run: |

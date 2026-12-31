@@ -15,6 +15,12 @@
 | 独立 LLVM | 23.1.7（Windows x64 最新可得：`winget` 源最高 23.1.7；官方 `llvmorg-23.1.8` 仅发 Linux 与 woa64.msi，无 Windows x64 安装包；2026-12-27 核实） | 仅作通用工具（`C:\Program Files\LLVM\bin`）；Rust 覆盖率工具用工具链自带 `llvm-tools`（LLVM 23.1.8）；llvm-mingw 20261215 亦为 clang 23.1.8 |
 | 发布可复现 | `[profile.release] trim-paths = "object"`（Cargo 1.101，RFC 3127） | 脱敏产物内嵌路径；lld 默认确定性、不设 `/Brepro` |
 
+## 数据与工具资源
+
+| 项 | 来源／版本 | 说明 |
+| ---- | ---- | ---- |
+| `thorndike-core/data/alto-4-4.xsd` | ALTO Editorial Board 官方 ALTO 4.4 XSD（全球放弃版权） | `include_str!` 内置，用于 `rounds alto --validate` 派生校验；NOTICE 已登记归属；ADR-0174 |
+
 ## thorndike-core（二进制 `thorndike`）
 
 | 依赖 | 锁定版本（声明） | 用途 | 许可证 | 替代方案 | 构建/体积影响 |
