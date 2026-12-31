@@ -11,14 +11,20 @@
 | terms | 11,339 | 1,314 | 473 | 7 | 0 |
 | persons | 4,960 | 26 | 9 | 0 | 0 |
 
+## 1.1 增量 pull（同日，上游在会话期间前移）
+
+* 上游 HEAD 前移 `8b7c7707` → `e8e7901e`（另一会话在改 SEP-CN），人名表新增 20 条更新。
+* 第二次 `pull`（清单基准，非自播种）：terms 无变化；persons 更新 20／新增 0／删除 0／冲突 0。
+* 结果仍与上游逐字节一致；清单 `upstream_commit = e8e7901e…`，`synced_at = 2026-12-31T20:21:15Z`。
+
 ## 2 逐字节一致（sha256，本地 = SEP-CN）
 
 | 文件 | sha256 |
 | --- | --- |
 | `baseline/termbase/terms.tbx` | `4dbf5c4bb94e412067bef94b19c871518e907213dc026ec678f8d6981400f41b` |
-| `baseline/termbase/persons.tbx` | `9e554d2b2c80b4019716f14165ab75b2a2601823a9d380b15cc48ececa51e56d` |
+| `baseline/termbase/persons.tbx` | `e3876f54744e7329c85b606fdbfb2cf1e01973d81691a162e710570b00f86ce5`（首次同步时为 `9e554d2b…`） |
 | `zh/shu-yu-biao.md` | `292adda49620068650d53bb335d78855dd3244e518afa2f7d0fed16b727c5029` |
-| `zh/ren-ming-biao.md` | `ed19e77f14eaf5482b08fc95328f6c040fd7658c6327ace4ff3520644c47d6a5` |
+| `zh/ren-ming-biao.md` | `8ca37baa51466fa2aa0ce0dabe1f45f4687d6e7ded31acafc338db5f5a62f9f6`（首次同步时为 `ed19e77f…`） |
 
 同步清单 `baseline/termbase/sync.json`：757,082 字节，schema `thorndike-termbase-sync/1`，12 件逐件 sha256＋逐键逻辑哈希。
 
