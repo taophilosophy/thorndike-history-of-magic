@@ -1,8 +1,8 @@
 {
   "schema": "thorndike-termbase-sync/1",
   "upstream_repo": "C:/Users/ykla/Documents/SEP-CN",
-  "upstream_commit": "e8e7901e1a27540c8685f96fe0d00753e402a8c7",
-  "synced_at": "2026-12-31T20:21:15Z",
+  "upstream_commit": "eecd634f60a031785a746364d48c1968cc08be99",
+  "synced_at": "2026-12-31T21:43:37Z",
   "files": {
     "baseline/termbase/audit.jsonl": {
       "sha256": "61d90f3b35cdadea866d8dda010c4f7614227060d1c5b51366568dadb95967a0"
