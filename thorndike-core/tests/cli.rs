@@ -148,6 +148,21 @@ CMAKE_GENERATOR = "Ninja"
         .to_string(),
     )
     .unwrap();
+    // ADR-0177：`check all` 含 `termbase-sync`，需同步清单；夹具无上游，清单为空表。
+    fs::create_dir_all(dir.join("baseline/termbase")).unwrap();
+    fs::write(
+        dir.join("baseline/termbase/sync.json"),
+        json!({
+            "schema": "thorndike-termbase-sync/1",
+            "upstream_repo": "",
+            "upstream_commit": "",
+            "synced_at": "",
+            "files": {},
+            "entries": {}
+        })
+        .to_string(),
+    )
+    .unwrap();
     populate_sources(&dir);
     dir
 }

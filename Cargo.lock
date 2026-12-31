@@ -1183,6 +1183,7 @@ dependencies = [
  "lopdf",
  "regex",
  "roxmltree",
+ "sep-core",
  "serde_json",
  "sha2",
  "unicode-normalization",

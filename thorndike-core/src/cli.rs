@@ -102,12 +102,18 @@ pub enum Command {
 }
 
 /// `termbase` 子命令。
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Subcommand)]
+#[derive(Debug, Clone, PartialEq, Eq, Subcommand)]
 pub enum TermbaseWhat {
     /// 校验 TBX 与装配产物一致性
     Check,
     /// 由 TBX 渲染两份 Markdown 登记册
     Render,
+    /// 术语／人名 TBX 跨项目双向同步（ADR-0177）
+    Sync {
+        /// 要执行的同步子命令
+        #[command(subcommand)]
+        what: crate::termbase_sync::SyncWhat,
+    },
 }
 
 /// 判据检查项。
@@ -135,6 +141,8 @@ pub enum CheckWhat {
     Fb2,
     /// 校验子代理期间性授权与台账（`lane-phase.json`、`batch-log.jsonl`／`.md`，ADR-0176）
     SubagentPolicy,
+    /// 校验术语／人名同步清单与本地一致、上游漂移（`baseline/termbase/sync.json`，ADR-0177）
+    TermbaseSync,
     /// 运行全部检查（含底本 PDF 哈希，本地/打包环境用）
     All,
     /// 运行不含底本 PDF 哈希的全部仓库检查（CI 用）
@@ -164,6 +172,7 @@ pub fn run(what: CheckWhat, root: &Path) -> Result<Outcome, AppError> {
         CheckWhat::Transcription => checks::transcription::check(root),
         CheckWhat::Toolchain => checks::toolchain::check(root),
         CheckWhat::SubagentPolicy => checks::subagent_policy::check(root),
+        CheckWhat::TermbaseSync => crate::termbase_sync::check(root),
         CheckWhat::SummaryBuild => crate::summary::run(
             &crate::summary::SummaryWhat::Build {
                 check: true,
@@ -192,6 +201,7 @@ pub fn run(what: CheckWhat, root: &Path) -> Result<Outcome, AppError> {
                 ("fb2", CheckWhat::Fb2),
                 ("toolchain", CheckWhat::Toolchain),
                 ("subagent-policy", CheckWhat::SubagentPolicy),
+                ("termbase-sync", CheckWhat::TermbaseSync),
             ],
         ),
         CheckWhat::Repo => aggregate(
@@ -207,6 +217,7 @@ pub fn run(what: CheckWhat, root: &Path) -> Result<Outcome, AppError> {
                 ("fb2", CheckWhat::Fb2),
                 ("toolchain", CheckWhat::Toolchain),
                 ("subagent-policy", CheckWhat::SubagentPolicy),
+                ("termbase-sync", CheckWhat::TermbaseSync),
             ],
         ),
     }
@@ -257,7 +268,7 @@ fn render_text(outcome: &Outcome) -> String {
 pub fn execute(cli: &Cli) -> CliOutput {
     let result = match &cli.command {
         Command::Check { what } => run(*what, &cli.root),
-        Command::Termbase { what } => crate::termbase::run(*what, &cli.root),
+        Command::Termbase { what } => crate::termbase::run(what.clone(), &cli.root),
         Command::Tei { what } => crate::tei::run(what, &cli.root),
         Command::Rounds { what } => crate::rounds::run(what, &cli.root),
         Command::Errata { what } => crate::errata::run(what, &cli.root),
@@ -320,7 +331,7 @@ impl Cli {
     #[must_use]
     pub fn termbase_what(&self) -> Option<TermbaseWhat> {
         match &self.command {
-            Command::Termbase { what } => Some(*what),
+            Command::Termbase { what } => Some(what.clone()),
             _ => None,
         }
     }

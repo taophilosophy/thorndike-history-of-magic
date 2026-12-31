@@ -32,6 +32,7 @@ pub mod rounds;
 pub mod summary;
 pub mod tei;
 pub mod termbase;
+pub mod termbase_sync;
 pub mod util;
 pub mod witness;
 pub mod wm;

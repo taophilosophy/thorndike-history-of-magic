@@ -322,6 +322,8 @@
 | ʿAbd al-Jabbār | عبد الجبار | 阿卜杜·贾巴尔（穆尔太齐赖派） | 波斯（阿萨达巴德）／穆阿塔齐拉 | 935–1025 | 语料回收（arabic-islamic-*） | A 档裁定（008 池裁定 2026-10-28）；学界通行译名 | 2026-10-28 |
 | ʿAbd al-Laṭīf al-Baghdādī | عبداللطيف البغدادي；Abd al-Latif（简形） | 阿卜杜勒·拉蒂夫·巴格达迪 | 巴格达／伊斯兰哲学 | 1162–1231 | theology-aristotle；语料回收（全目录） | 学界惯例（12–13 世纪巴格达学者）；凭证 2026-11-08；籍属/生卒联网查证：Wikidata Q307277（2026-11-20 查，凭证 verify-2026-11-20-people.tsv）；合并：原“Abd al-Latif（首现 语料回收（全目录），词汇表并网迁入）”与本人同指，生卒同为 1162–1231；简形入别名（2026-11-22 查，凭证 arabic-batch2-2026-11-22.tsv） | 2026-11-22 |
 | ʿAyn al-Quḍāt | — | 艾因·古达特（哈马丹的艾因·古达特；亦作“艾因·库扎特”） | 波斯／伊斯兰神秘主义 | 1098–1131 | al-qudat；语料回收（arabic-islamic-mysticism） | 学界惯例（SUMMARY 定名沿用；波斯苏菲哲学家）；2026-11-08 重复行合并：正形从 SUMMARY 题名“艾因·古达特”，旧行“艾因·库扎特”并此；籍属/生卒联网查证：Wikidata Q4115024（2026-11-20 查，凭证 verify-2026-11-20-people.tsv） | 2026-11-20 |
+| Alexander Crum Brown | — | 亚历山大·克鲁姆·布朗 | 英国 | 1838–1932 | chemistry | 原文 en/c/chemistry.md:208 明载生卒 | 2026-12-29 |
+| Agnesina, Jacopo | — | 雅各波·阿涅西纳 | 意大利 | 1983– | I-c-b5 | 音译（早期近代哲学史，安东尼·柯林斯研究）；IdRef 157247244（1983 生、意大利）＋个人 CV 核；首见 collins | 2026-12-29 |
 
 ## B
 
@@ -554,7 +556,8 @@
 | Boehm, Rudolf | — | Rudolf Boehm（现代学者，保留英文） | 德国 | 1927–2019 | jaspers | ADR-0022：无通行汉名者保留英文（脚注文献作者）；凭证 2026-11-09；籍属/生卒联网查证：GND 规范标目 gnd 123059526（2026-11-14 查，凭证 verify-2026-11-14-gnd-c.tsv） | 2026-11-14 |
 | Boehner, Philotheus | — | Philotheus Boehner（现代学者，保留英文） | 美国／神学 | 1901–1955 | william-sherwood | ADR-0022（中世纪逻辑研究）；籍属/生卒联网查证：GND 规范标目 gnd 123448735（2026-11-14 查，凭证 verify-2026-11-14-gnd-c.tsv） | 2026-11-14 |
 | Boethius of Dacia | — | 达西亚的波爱修斯 | 丹麦／法国 | d. 1284 | obligationes | 学界惯例（13 世纪）；凭证 2026-11-07；籍属/生卒联网查证：GND 规范标目 gnd 119228599（2026-11-14 查，凭证 verify-2026-11-14-gnd-c.tsv） | 2026-11-14 |
-| Boethius, Anicius | Anicius Manlius Severinus Boethius；Boethius, Anicius Manlius Severinus；Boethius；波爱修 | 波爱修斯 | 罗马 | 约 477–524 | evil-kinds-origins | 用户 2026-12-29 裁定主形「波爱修斯」；全名条 Boethius, Anicius Manlius Severinus 与本条同为安尼修斯·曼利乌斯·塞维利努斯·波爱修斯（《哲学的慰藉》作者），按 rules/03 同指异名并键；全名标准形依「正反误用手册」作阿尼修斯·曼利乌斯·塞维利努斯·波爱修斯；籍属/生卒 GND gnd 11851282X（2026-11-14 凭证 verify-2026-11-14-gnd-c.tsv）；与达西亚的波爱修斯异人 | 2026-12-29 |
+| Boethius, Anicius | Anicius Manlius Severinus Boethius | 波爱修 | 罗马 | 约 477–524 | evil-kinds-origins | 学界通行（《哲学的慰藉》作者；与达西亚的波爱修斯异人） | 2026-11-12 |
+| Boethius, Anicius Manlius Severinus | — | 亚尼修·玛理乌斯·塞味利诺·波爱修斯 | 罗马帝国／文学 | 480–524 | 语料回收（全目录） | 学界惯例（SUMMARY 定名沿用；学界通行汉译）；凭证 2026-11-04；籍属/生卒联网查证：GND 规范标目 gnd 11851282X（2026-11-14 查，凭证 verify-2026-11-14-gnd-c.tsv）；审定库无相关命中（termonline-all 凭证 2026-11-14） | 2026-11-14 |
 | Boethus of Sidon | — | 西顿的博埃图斯 | 腓尼基西顿（逍遥派）／哲学 | fl. 1 世纪 | porphyry | 学界通行汉译（1 世纪逍遥派哲学家；SEP 源文作 1st century B.C.）；凭证 2026-11-11 | 2026-11-11 |
 | Boffa, Maurice | — | Boffa（无通行汉名，保留英文原名） | 比利时 | 1939–2014 | quine-nf | 无通行汉名，保留英文原名；凭证 2026-11-09 | 2026-11-09 |
 | Boghossian, Paul / Paul Boghossian | Paul Boghossian | 保罗·博格霍西安 | 美国／亚美尼亚裔／哲学 | 1957– | 语料回收（specs/058 全库提取） | 学界通行音译；籍属/生卒联网查证：Wikidata Q2625853（2026-11-22 查，凭证 people-wikidata-2026-11-22-b2.tsv） | 2026-11-22 |
@@ -652,7 +655,7 @@
 | Brown, Dan | — | 丹·布朗 | 美国 | 1964– | experimental-aesthetics | 现代作家通行汉名（《达·芬奇密码》作者） | 2026-11-09 |
 | Brown, Stuart Gerry | — | 布朗 | 美国 | 1912–1991 | hume-aesthetics | 学界惯例音译（本词条引用文献作者；正文以姓行文）；凭证 2026-11-08；籍属/生卒联网查证：GND 规范标目 gnd 1136483128（2026-11-14 查，凭证 verify-2026-11-14-gnd-d.tsv） | 2026-11-14 |
 | Brown, Thomas | — | 托马斯·布朗 | 英国 | 1778–1820 | 语料回收（molyneux-problem 首译） | 学界通行汉译（苏格兰常识学派心理学家）；审定库无相关命中（凭证 2026-11-06）；籍属/生卒联网查证：GND 规范标目 gnd 117635413（2026-11-20 查，凭证 verify-2026-11-20-gnd-a.tsv） | 2026-11-20 |
-| Bruce Bridgeman | — | 布里奇曼（首现括注 Bruce Bridgeman；心理学家，与物理学家珀西·布里奇曼 Percy Bridgman 同姓异人） | — | 1944–2016 | action-perception | 学界通行汉译；审定库无相关命中（termonline-standard 匿名通道，2026-11-01）；2026-11-09 反向校对加同姓异人注；籍属/生卒联网查证：Wikidata Q88013152（2026-11-20 查，凭证 verify-2026-11-20-people.tsv）；籍属/生卒联网佐证：Wikidata 标目 Q88013152（Bruce Bridgeman）（2026-11-22 查，凭证 wd-verdict-2026-11-22.tsv）；籍属/生卒联网查证：Wikidata Q88013152（2026-11-23 查，凭证 backfill-auto-2026-11-23.tsv） | 2026-11-22 |
+| Bruce Bridgeman | — | 布里奇曼（首现括注 Bruce Bridgeman；心理学家，与物理学家珀西·布里奇曼 Percy Bridgman 同姓异人） | — | 1944–2016 | action-perception | 学界通行汉译；审定库无相关命中（termonline-standard 匿名通道，2026-11-01）；2026-11-09 反向校对加同姓异人注；籍属/生卒联网查证：Wikidata Q88013152（2026-11-20 查，凭证 verify-2026-11-20-people.tsv）；籍属/生卒联网佐证：Wikidata 标目 Q88013152（Bruce Bridgeman）（2026-11-22 查，凭证 wd-verdict-2026-11-22.tsv）；籍属/生卒联网查证：Wikidata Q88013152（2026-11-23 查，凭证 backfill-auto-2026-11-23.tsv）；撞形处置 2026-12-28：同形异义（跨概念或跨传统），按条目语境区分，不合并；Bruce Bridgeman 与 Percy Bridgman 异人同译 | 2026-11-22 |
 | Brucioli, Antonio | — | 安东尼奥·布鲁乔利 | 意大利 | 1498–1566 | natphil-ren | 本词条首译（圣经与亚里士多德著作方言译者）；凭证 2026-11-10 | 2026-11-10 |
 | Brucker, Johann Jacob | — | 约翰·雅各布·布鲁克 | 德国／神学 | 1696–1770 | 语料回收（全目录） | 学界惯例（十八世纪哲学史家，《批判哲学史》作者；通行音译）；凭证 2026-11-09；籍属/生卒联网查证：GND 规范标目 gnd 116725966（2026-11-14 查，凭证 verify-2026-11-14-gnd-d.tsv） | 2026-11-14 |
 | Bruckner, Anton | — | 安东·布鲁克纳 | 奥地利 | 1824–1896 | ehrenfels | 学界千年通行汉译（作曲家；与 Brueckner／Brukner 异人）；凭证 2026-11-13 | 2026-11-13 |
@@ -706,6 +709,8 @@
 | Butler, Joseph / Joseph Butler | Bishop Joseph Butler | 约瑟夫·巴特勒 | 英国／神学 | 1692–1752 | bradley-moral；leibniz-ethics | 学界通行汉译（英国道德哲学家）；凭证 2026-11-08；2026-11-13 重复行合并（旧键 `Joseph Butler`）；籍属/生卒联网查证：GND 规范标目 gnd 118518119（2026-11-14 查，凭证 verify-2026-11-14-gnd-d.tsv）；别名“Bishop Joseph Butler”为 058 语料形，与前项同一人（2026-11-24 核对，凭证 people-alias-2026-11-24-b11.tsv）；主教头衔形 | 2026-11-14 |
 | Butterfield, Herbert | — | 赫伯特·巴特菲尔德 | 英国 | 1900–1979 | oakeshott | 学界通行汉译（《历史的辉格解释》中译本）；凭证 2026-11-07；籍属/生卒联网查证：GND 规范标目 gnd 118675079（2026-11-14 查，凭证 verify-2026-11-14-gnd-d.tsv） | 2026-11-14 |
 | Byron, Lord | — | 拜伦 | 英国／文学 | 1788–1824 | environmental-aesthetics | 千年通行（拜伦勋爵）；籍属/生卒联网查证：GND 规范标目 gnd 118518208（2026-11-14 查，凭证 verify-2026-11-14-gnd-d.tsv） | 2026-11-14 |
+| Bertrando Spaventa | — | 贝尔特拉多·斯帕文塔 | 意大利 | 1817–1883 | croce | 学界通行汉译；意大利黑格尔主义代表 | 2026-12-29 |
+| Boden, Margaret A. | — | 玛格丽特·博登 | 英国 | 1936–2025 | I-c-b5 | 学界通行音译（认知科学与 AI 哲学家，萨塞克斯大学）；英国学术院讣传（1936-11-26 生／2025-07-18 卒）＋Wikipedia 核；首见 chance-randomness | 2026-12-29 |
 
 ## C
 
@@ -954,7 +959,7 @@
 | Collier, Arthur | — | 阿瑟·科利尔 | 英国 | 1680–1732 | john-norris | 学界通行汉译（诺里斯后学）；籍属/生卒联网查证：Wikidata Q1960921（2026-11-20 查，凭证 verify-2026-11-20-people.tsv） | 2026-11-20 |
 | Collingwood, R.G. | Robin George Collingwood | 柯林武德 | 英国／史学 | 1889–1943 | oakeshott | SUMMARY 定名沿用（c/collingwood.md）；凭证 2026-11-07；籍属/生卒联网查证：GND 规范标目 gnd 118676636（2026-11-14 查，凭证 verify-2026-11-14-gnd-f.tsv）；别名“Robin George Collingwood”为 058 语料形，与前项同一人（2026-11-24 核对，凭证 people-alias-2026-11-24-b11.tsv）；名形全写 | 2026-11-14 |
 | Collins, Anthony | — | 安东尼·柯林斯 | 英国 | 1676–1729 | lady-masham | 学界通行汉译（自由思想家）；籍属/生卒联网查证：Wikidata Q573040（2026-11-20 查，凭证 verify-2026-11-20-people.tsv） | 2026-11-20 |
-| Collins, John | — | 约翰·柯林斯 | — | — | newton | 学界通行音译（17 世纪英国数学通信枢纽；与自由思想家 Anthony Collins 异人）；凭证 2026-11-08；2026-11-24 复核：与 Collins, John (philosophy of language)（当代语言哲学家，Columbia）同译名异人（17 世纪数学通信枢纽 vs 当代），合法并存（凭证 people-dup-triage-2026-11-24.md） | 2026-11-08 |
+| Collins, John | — | 约翰·柯林斯 | — | — | newton | 学界通行音译（17 世纪英国数学通信枢纽；与自由思想家 Anthony Collins 异人）；凭证 2026-11-08；2026-11-24 复核：与 Collins, John (philosophy of language)（当代语言哲学家，Columbia）同译名异人（17 世纪数学通信枢纽 vs 当代），合法并存（凭证 people-dup-triage-2026-11-24.md）；撞形处置 2026-12-28：同形异义（跨概念或跨传统），按条目语境区分，不合并；Collins, John 两行疑同一人重复登记，须回源核（不改动）；2026-11-24 复核已定性异人合法并存（17 世纪数学通信枢纽 vs 当代语言哲学家 Columbia；people-dup-triage-2026-11-24.md），旧“疑同人重复”留项关闭 | 2026-11-08 |
 | Collins, John (philosophy of language) | — | 约翰·柯林斯 | — | — | idiolects | 音译（当代语言哲学家，与 17 世纪 John Collins 异人）；凭证 2026-11-11；2026-11-24 复核：与 Collins, John（17 世纪英国数学通信枢纽）同译名异人，合法并存（凭证 people-dup-triage-2026-11-24.md） | 2026-11-11 |
 | Colonna, Landolfo | — | 兰多尔福·科隆纳 | 意大利（罗马） | 1250–1331 | marsilius-padua | 学界通行音译（《论帝国的状态与变迁》作者；与 Sciarra Colonna 同族异人）；凭证 2026-11-08；籍属/生卒联网查证：Wikidata Q26251997（2026-11-21 查，凭证 verify-2026-11-20-people.tsv） | 2026-11-21 |
 | Colonna, Sciarra | — | 夏拉·科隆纳 | 罗马 | 约 1270–1329 | marsilius-padua | 学界通行音译（罗马贵族，1328 年为路德维希加冕）；凭证 2026-11-08 | 2026-11-08 |
@@ -1047,6 +1052,7 @@
 | Curti, (Cardinal) | — | 库尔蒂枢机 | — | — | autrecourt | 音译（审判法官，埃利亚的彼得·库尔蒂枢机） | 2026-11-06 |
 | Cuvier, Georges | — | 居维叶 | 法国／博物学 | 1769–1832 | origin-descent | 学界通行汉译（《化石骨骼研究》作者）；凭证 2026-11-07；籍属/生卒联网查证：GND 规范标目 gnd 118677578（2026-11-14 查，凭证 verify-2026-11-14-gnd-f.tsv）；籍属/生卒联网查证：SEP 原文 en/evolution-before-darwin:1397（2026-11-21 查，凭证 verify-2026-11-20-people.tsv） | 2026-11-21 |
 | Czeżowski, Tadeusz | — | Tadeusz Czeżowski（无通行汉名，保留英文原名） | 波兰 | 1889–1981 | lvov-warsaw | 无通行汉名，保留英文原名；凭证 2026-11-09；籍属/生卒联网查证：GND 规范标目 gnd 124696406（2026-11-14 查，凭证 verify-2026-11-14-gnd-f.tsv） | 2026-11-14 |
+| Claudia Card | — | 克劳迪娅·卡德 | 美国 | 1940–2015 | concept-evil | 检索 2026-12-29（威大纪念页） | 2026-12-29 |
 
 ## D
 
@@ -1104,10 +1110,10 @@
 | David Thomas | — | 大卫·托马斯 | — | — | locke-on-medicine | 通行译名（索尔兹伯里医生，洛克友人） | 2026-11-05 |
 | David Velleman | — | 大卫·维勒曼 | 美国 | 1952– | 语料回收（全目录） | 学界惯例（行动哲学/康德伦理学）；凭证 2026-11-01；籍属/生卒联网查证：Wikidata Q1620273（2026-11-20 查，凭证 verify-2026-11-20-people.tsv） | 2026-11-20 |
 | Davidowicz, Klaus S. | — | 克劳斯·达维多维奇 | 奥地利 | 1963– | scholem | 德语名音译；凭证 2026-11-08 | 2026-11-08 |
-| Davidson, Donald | — | 戴维森 | 美国 | 1917–2003 | truth-coherence | 学界通行汉译（语言哲学；融贯论与知识）；凭证 2026-11-07；籍属/生卒联网查证：GND 规范标目 gnd 118827480（2026-11-20 查，凭证 verify-2026-11-20-gnd-a.tsv） | 2026-11-20 |
+| Davidson, Donald | — | 戴维森 | 美国 | 1917–2003 | truth-coherence | 学界通行汉译（语言哲学；融贯论与知识）；凭证 2026-11-07；籍属/生卒联网查证：GND 规范标目 gnd 118827480（2026-11-20 查，凭证 verify-2026-11-20-gnd-a.tsv）；撞形处置 2026-12-28：同形异义（跨概念或跨传统），按条目语境区分，不合并；Donald Davidson 与 Maria Davidson 异人同姓 | 2026-11-20 |
 | Davidson, Maria | — | 戴维森（Maria Davidson；本词条引用文献作者，与语言哲学家 Donald Davidson 同姓异人） | 美国 | 1972– | erotic-art | 学界惯例音译（本词条引用文献作者）；2026-11-09 反向校对加同姓异人注；籍属/生卒联网查证：GND 规范标目 gnd 1048579387（2026-11-14 查，凭证 verify-2026-11-14-gnd-f.tsv） | 2026-11-14 |
 | Davies, Emily | — | 埃米莉·戴维斯 | 英国 | 1830–1921 | george-eliot | 音译（剑桥首所女子学院创办人） | 2026-11-12 |
-| Davies, Stephen | Stephen Davies | 斯蒂芬·戴维斯 | 新西兰／美学 | 1950– | erotic-art；语料回收（specs/058 全库提取） | 学界通行（分析美学）；籍属/生卒联网查证：GND 规范标目 gnd 13332821X（2026-11-20 查，凭证 verify-2026-11-20-gnd-a.tsv）；2026-11-24 复核：合并同人异键：合写键与 “Stephen Davies” 重排形同指一人（分析美学，Q7609025）；该行 slug 并入（凭证 people-dup-triage-2026-11-24.md）；2026-11-24 复核：与美国宗教哲学家 Davis, Stephen T.（1940– ，GND 136192661）同译名异人（Davies/Davis 异姓），合法并存（凭证 people-dup-triage-2026-11-24.md） | 2026-11-20 |
+| Davies, Stephen | Stephen Davies | 斯蒂芬·戴维斯 | 新西兰／美学 | 1950– | erotic-art；语料回收（specs/058 全库提取） | 学界通行（分析美学）；籍属/生卒联网查证：GND 规范标目 gnd 13332821X（2026-11-20 查，凭证 verify-2026-11-20-gnd-a.tsv）；2026-11-24 复核：合并同人异键：合写键与 “Stephen Davies” 重排形同指一人（分析美学，Q7609025）；该行 slug 并入（凭证 people-dup-triage-2026-11-24.md）；2026-11-24 复核：与美国宗教哲学家 Davis, Stephen T.（1940– ，GND 136192661）同译名异人（Davies/Davis 异姓），合法并存（凭证 people-dup-triage-2026-11-24.md）；撞形处置 2026-12-28：同形异义（跨概念或跨传统），按条目语境区分，不合并；Davies, Stephen 与 Davis, Stephen T. 异人 | 2026-11-20 |
 | Davis, Stephen T. | — | 斯蒂芬·戴维斯 | 美国 | 1940– | omniscience | 学界惯例音译；凭证 2026-11-09；籍属/生卒联网查证：GND 规范标目 gnd 136192661（2026-11-20 查，凭证 verify-2026-11-20-gnd-a.tsv）；2026-11-24 复核：与新西兰分析美学家 Davies, Stephen（1950– ，Q7609025）同译名异人（Davis/Davies 异姓；宗教哲学 vs 美学），合法并存（凭证 people-dup-triage-2026-11-24.md） | 2026-11-20 |
 | Dawānī, Jalāl al-Dīn | — | 贾拉尔丁·达瓦尼 | 伊朗／神学 | 1427–1502 | arabic-islamic-mysticism | 设拉子学派通行音译；籍属/生卒联网查证：GND 规范标目 gnd 100643574（2026-11-14 查，凭证 verify-2026-11-14-gnd-f.tsv） | 2026-11-14 |
 | Dawkins, Richard | — | 理查德·道金斯 | 英国 | 1941– | biology-philosophy | 学界通行汉译；凭证 2026-11-07；籍属/生卒联网查证：GND 规范标目 gnd 120434059（2026-11-20 查，凭证 verify-2026-11-20-gnd-a.tsv） | 2026-11-20 |
@@ -1269,6 +1275,9 @@
 | Dworkin, Ronald / Ronald Dworkin | — | 罗纳德·德沃金 | 美国 | 1931–2013 | hegel-social-political；justice-healthcareaccess | 学界通行汉译；2026-11-13 重复行合并（旧键 `Ronald Dworkin`）；籍属/生卒联网查证：Wikidata Q319803（2026-11-20 查，凭证 verify-2026-11-20-people.tsv） | 2026-11-20 |
 | d’Entrèves, Alessandro Passerin | — | 亚历山德罗·帕塞林·登特列夫 | 意大利／法哲学家 | 1902–1985 | grotius | 学界通行汉译（《自然法》作者，中译本作“登特列夫”）；凭证 2026-11-12 | 2026-11-12 |
 | d’Este, Bianca Maria | — | 比安卡·玛丽亚·德斯特 | — | — | gianfrancesco-pico | 音译（传主之母） | 2026-11-09 |
+| David Vander Laan | — | 戴维·范德兰 | 美国 | — | concept-evil | 暂拟汉译；宗教认识论学者 | 2026-12-29 |
+| Damon, William | — | 威廉·戴蒙 | 美国 | 1944– | I-c-b5 | 音译（发展心理学，斯坦福荣休教授）；Wikipedia＋Stanford Profiles 核；首见 collective-intentionality | 2026-12-29 |
+| Desmaizeaux, Pierre | — | 皮埃尔·德迈佐 | 法国／英国 | 约 1673–1745 | I-c-b5 | 音译（胡格诺派文人，贝勒译者与传记作者，1708 归化英国）；Wikipedia＋Lumières.Lausanne（约 1673 生／1745-07-11 卒伦敦）核；首见 collins | 2026-12-29 |
 
 ## E
 
@@ -1394,6 +1403,7 @@
 | Ewens, Warren John | — | 沃伦·约翰·尤文斯 | 澳大利亚／美国 | 1932– | ecological-genetics | 学界通行汉译（群体遗传学家，W. Ewens）；凭证 2026-11-10 | 2026-11-10 |
 | Exner, Franz | — | 弗朗茨·埃克斯纳 | 奥地利 | 1846–1910 | ehrenfels | 学界通行音译（维也纳心理学家）；凭证 2026-11-13 | 2026-11-13 |
 | Ezra | — | 以斯拉 | — | — | god-necessary-being | 《圣经》和合本通行译名（《尼希米记》9:6 引文） | 2026-11-09 |
+| Erich Fromm | — | 埃里希·弗洛姆 | 德国／美国 | 1900–1980 | critical-theory | 学界通行汉译（《爱的艺术》《逃避自由》通行）；籍属/生卒检索 2026-12-29 | 2026-12-29 |
 
 ## F
 
@@ -1829,8 +1839,9 @@
 | Guzman, Juan Carlos | — | Juan Carlos Guzman（无通行汉名，保留英文原名） | — | — | logic-linear | 无通行汉名，保留英文原名；凭证 2026-11-10 | 2026-11-09 |
 | Gyekye, Kwame | — | 夸梅·吉耶凯 | 加纳 | 1939–2019 | african-ethics | 学界通行音译（本词条作者）；凭证 2026-11-09；籍属/生卒联网查证：GND 规范标目 gnd 1194847978（2026-11-20 查，凭证 verify-2026-11-20-gnd-a.tsv） | 2026-11-20 |
 | Gyeltsapjé | — | 贾曹杰·达玛仁钦 | 西藏（后藏） | 1364–1432 | epistemology-language-tibetan | 佛学界通行（rGyal tshab rje）。生卒/籍属查证 2026-11-22：Treasury of Lives 与 Encyclopedia of Buddhism 作 1364–1432，生于卫藏（Tsang），宗喀巴弟子、首任甘丹赤巴 | 2026-11-22 |
-
 | Gautama(正理) | गौतम | 乔答摩（正理） | 古印度／正理派 | 约 2 世纪 | jaina-philosophy | 梵音自拟（《逻辑经》作者；与悉达多·乔达摩、因陀罗菩提·乔答摩分立） | 2026-12-05 |
+| Grant Lamond | — | 格兰特·拉蒙德 | 英国 | — | coercion | 暂拟汉译，生卒未详；牛津法哲学家 | 2026-12-29 |
+
 ## H
 
 | 原文 | 别名 | 译法 | 籍属 | 生卒 | 首现（slug 或书目） | 依据 | 裁定日期 |
@@ -1946,7 +1957,7 @@
 | Heizer, Michael | — | 迈克尔·海泽 | 美国 | 1944– | environmental-aesthetics | 学界惯例音译（大地艺术）；籍属/生卒联网查证：GND 规范标目 gnd 119112531（2026-11-14 查，凭证 verify-2026-11-14-gnd-k.tsv） | 2026-11-14 |
 | Held, Carsten | — | Carsten Held（现代学者，保留英文） | 德国 | 1963– | necessary-sufficient | ADR-0012 体例：现代学者保留英文；凭证 2026-11-09；籍属/生卒联网查证：GND 规范标目 gnd 1016978278（2026-11-14 查，凭证 verify-2026-11-14-gnd-k.tsv） | 2026-11-14 |
 | Held, David | — | 戴维·赫尔德 | 英国 | 1951–2019 | global-democracy | 音译（世界主义民主主要倡导者）；学界亦作“赫尔德”；籍属/生卒联网查证：GND 规范标目 gnd 128866462（2026-11-20 查，凭证 verify-2026-11-20-gnd-a.tsv） | 2026-11-20 |
-| Helen of Troy | — | 海伦 | — | — | diodorus-cronus | 学界千年通行汉译（史诗人物；“海伦曾有三个丈夫”为过去时命题反例）；与 Helene 行异人；凭证 2026-11-07 | 2026-11-07 |
+| Helen of Troy | — | 海伦 | — | — | diodorus-cronus | 学界千年通行汉译（史诗人物；“海伦曾有三个丈夫”为过去时命题反例）；与 Helene 行异人；凭证 2026-11-07；撞形处置 2026-12-28：同形异义（跨概念或跨传统），按条目语境区分，不合并；Helen of Troy 与 Helene 异指 | 2026-11-07 |
 | Helen Steward | — | 海伦·斯图尔德 | 英国 | 1965– | 语料回收（全目录） | 学界通行译名；籍属/生卒联网查证：Wikidata Q21175257（2026-11-24 查，凭证 people-wikidata-2026-11-24-b21.tsv）；自由意志与行动哲学（《A Metaphysics for Freedom》） | 2026-11-24 |
 | Helene | — | 海伦 | — | — | descartes-works | 音译（笛卡尔家仆，弗朗辛之母）；2026-11-24 复核：与史诗人物 Helen of Troy 同译名异人（笛卡尔家仆 vs 神话人物），合法并存（凭证 people-dup-triage-2026-11-24.md） | 2026-11-06 |
 | Hélène Cixous | — | 埃莱娜·西苏 | 法国（生于阿尔及利亚） | 1937– | 语料回收（全目录） | 学界通行音译；籍属/生卒联网查证：Wikidata Q234964（2026-11-24 查，凭证 people-wikidata-2026-11-24-b12.tsv）；女性写作（écriture féminine） | 2026-11-24 |
@@ -2150,8 +2161,8 @@
 | Hyman Minsky | — | 海曼·明斯基 | 美国／经济学 | 1919–1996 | luxemburg | 学界通行汉译（金融不稳定假说）；籍属/生卒联网查证：GND 规范标目 gnd 119125536（2026-11-14 查，凭证 verify-2026-11-14-gnd-l.tsv）；审定库无相关命中（termonline-all 凭证 2026-11-14） | 2026-11-14 |
 | Hypatia | — | 希帕提娅 | 拜占庭（亚历山大里亚） | 约360–415 | wisdom-analytic | 学界通行汉译（亚历山大里亚数学家）；凭证 2026-11-07；籍属/生卒联网查证：Wikidata Q11903（2026-11-20 查，凭证 verify-2026-11-20-people.tsv） | 2026-11-20 |
 | Hyppolite, Jean | — | 让·伊波利特 | 法国 | 1907–1968 | ricoeur | 学界通行汉译（黑格尔研究，利科在斯特拉斯堡的前任）；凭证 2026-11-11 | 2026-11-11 |
-
 | Hipparchus(毕达哥拉斯派) | Ἵππαρχος | 希帕尔科斯 | 古希腊／毕达哥拉斯派 | 约前 4 世纪 | bessarion | 本词条首译（吕西斯书信受信人；与天文学家希帕恰斯 Hipparchus of Nicaea 异人分立）；凭证 2026-11-12 | 2026-12-05 |
+
 ## I
 
 | 原文 | 别名 | 译法 | 籍属 | 生卒 | 首现（slug 或书目） | 依据 | 裁定日期 |
@@ -2319,7 +2330,7 @@
 | Johann Gottlob Krüger | Johann Gottlob Krüger | 约翰·戈特洛布·克吕格 | 德国 | 1715–1759 | 18thGerman-preKant | 学界通行汉译；凭证 2026-11-05；审定库无相关命中（termonline-all 凭证 2026-11-14）；籍属/生卒联网查证：Wikidata Q1694228（2026-11-20 查，凭证 verify-2026-11-20-people.tsv） | 2026-11-20 |
 | Johann Heinrich Lambert | — | 约翰·海因里希·兰伯特 | 德国／米卢斯 | 1728–1777 | leibniz-logic-influence | 学界通行汉译；审定库无相关命中（termonline-all 凭证 2026-11-14）；籍属/生卒联网查证：SEP 原文 en/kant:442（2026-11-20 查，凭证 verify-2026-11-20-people.tsv） | 2026-11-20 |
 | Johann Wolfgang von Goethe | — | 歌德 | 德国 | 1749–1832 | landmann-kalischer | 千年通行译名（德国古典时代文学宗师；本表从简式通称）；籍属/生卒联网查证：Wikidata Q5879（2026-11-20 查，凭证 verify-2026-11-20-people.tsv） | 2026-11-20 |
-| Johann-Friedrich of Pfalz-Hilpoltstein | — | 约翰·弗里德里希（普法尔茨-希尔波尔特施泰因伯爵） | 德国 | 1587–1644 | johann-sturm | 学界通行（新教诸侯，1644 年卒） | 2026-11-25 |
+| Johann-Friedrich of Pfalz-Hilpoltstein | — | 约翰·弗里德里希（普法尔茨-希尔波尔特施泰因伯爵） | 德国 | 1587–1644 | johann-sturm | 学界通行（新教诸侯，1644 年卒）；撞形处置 2026-12-28：同形异义（跨概念或跨传统），按条目语境区分，不合并；Johann Friedrich 与 Johann-Friedrich of Pfalz-Hilpoltstein 异人 | 2026-11-25 |
 | Johanna Charlotte Unzer (née Ziegler) | Johanna Charlotte Unzer (née Ziegler) | 约翰娜·夏洛特·翁策尔（娘家姓齐格勒） | 德国 | 1725–1782 | 18thGerman-preKant | 学界通行汉译；凭证 2026-11-05；审定库无相关命中（termonline-all 凭证 2026-11-14）；籍属/生卒联网查证：Wikidata Q1458154（2026-11-20 查，凭证 verify-2026-11-20-people.tsv） | 2026-11-20 |
 | Johannes Pagus | — | 约翰内斯·帕古斯 | 法国 | 13 世纪 | peter-spain | 本词条首译（中世纪逻辑家，无通行汉名）；凭证 2026-11-09 | 2026-11-09 |
 | Johansson, Marcus | — | 马库斯·约翰松 | 瑞典 | — | it-moral-values | 学界通行音译（虚拟行为伦理）；凭证 2026-11-10 | 2026-11-10 |
@@ -2405,6 +2416,7 @@
 | Jutla, Charanjit S. | — | Charanjit S. Jutla（无通行汉名，保留英文原名） | — | — | logic-dynamic | 无通行汉名，保留英文原名；凭证 2026-11-10 | 2026-11-09 |
 | Juzhi | — | 俱胝 | — | — | buddhism-chan | 佛学界通行汉译（俱胝和尚，一指禅） | 2026-11-05 |
 | ’Jam mgon ’Ju Mi pham | — | 蒋贡·米滂·嘉措 | 康区／藏传宁玛 | 1846–1912 | srigupta | 藏传通行音译（亦作麦彭）；源文 mgya mtsho 为 rgya mtsho 误植，译名从正字 | 2026-11-13 |
+| John Gray | — | 约翰·格雷 | 英国 | 1948– | croce | 学界通行汉译（《自由主义的两张面孔》通行）；检索 2026-12-29 | 2026-12-29 |
 
 ## K
 
@@ -3097,7 +3109,7 @@
 | Menedemus of Pyrrha | — | 皮拉的门内德穆 | 古希腊（皮拉） | 约前350– | xenocrates | 学界通行汉译（老学园成员）；籍属/生卒联网查证：Wikidata Q981586（2026-11-21 查，凭证 verify-2026-11-20-people.tsv） | 2026-11-21 |
 | Menéndez Pelayo, Marcelino | — | 马塞利诺·梅嫩德斯·佩拉约 | 西班牙／学者 | 1856–1912 | gomez-pereira | 学界通行汉译（《西班牙科学》作者）；凭证 2026-11-12 | 2026-11-12 |
 | Menexene | — | 墨涅克塞涅 | — | — | dialectical-school | 学界通行汉译（狄奥多罗斯之女，据称逻辑学家）；凭证 2026-11-07 | 2026-11-07 |
-| Menger, Carl | — | 卡尔·门格尔 | 奥地利 | 1840–1921 | ehrenfels | 学界通行汉译（奥地利经济学派创始人；与数学家 Menger, Karl 同译名异人）；凭证 2026-11-13 | 2026-11-13 |
+| Menger, Carl | — | 卡尔·门格尔 | 奥地利 | 1840–1921 | ehrenfels | 学界通行汉译（奥地利经济学派创始人；与数学家 Menger, Karl 同译名异人）；凭证 2026-11-13；撞形处置 2026-12-28：同形异义（跨概念或跨传统），按条目语境区分，不合并；Carl Menger 与 Karl Menger 同名异人 | 2026-11-13 |
 | Menger, Karl | — | 卡尔·门格尔 | 奥地利／美国 | 1902–1985 | brouwer | 学界通行音译（维也纳学圈数学家）；凭证 2026-11-12；2026-11-24 复核：与经济学家 Menger, Carl（1840–1921，奥地利经济学派创始人）同译名异人（数学家 vs 经济学家），合法并存（凭证 people-dup-triage-2026-11-24.md） | 2026-11-12 |
 | Mengzi | Mencius | 孟子 | 中国（战国·邹） | 约前372–前289 | han-dynasty | 人名形；书名形另见术语表 Mencius；籍属/生卒联网查证：Wikidata Q188903（2026-11-21 查，凭证 verify-2026-11-20-people.tsv）；别名“Mencius”为 058 语料形，与前项同一人（2026-11-24 核对，凭证 people-alias-2026-11-24-b20.tsv）；拉丁化名 Mencius 即孟子（Mengzi） | 2026-11-21 |
 | Menkiti, Ifeanyi | — | 伊费安尼·门基蒂 | 美国 | 1940–2019 | african-ethics | 学界通行音译（人格论）；凭证 2026-11-09；籍属/生卒联网查证：GND 规范标目 gnd 1258290936（2026-11-20 查，凭证 verify-2026-11-20-gnd-a.tsv） | 2026-11-20 |
@@ -3267,6 +3279,8 @@
 | Muyskens, James L. | — | 詹姆斯·缪斯肯斯 | — | 1942– | faith | 音译（《希望的充足性》作者）；凭证 2026-11-11；籍属/生卒联网查证：Wikidata Q113730084（2026-11-21 查，凭证 verify-2026-11-20-people.tsv）；籍属/生卒联网佐证：GND 标目 1147178615（Muyskens, James L.）（2026-11-22 查，凭证 gnd-verdict-2026-11-22.tsv）；籍属/生卒终态：GND 无 country 或日期（[19XX] 残码）、来源页无载（2026-11-26 查）；按 ADR-0091 留空为终态；缺项收口 2026-11-26 | 2026-11-26 |
 | Myers, David N. | — | 戴维·迈尔斯 | 美国 | 1960– | scholem | 构词直译（犹太史学史）；凭证 2026-11-08 | 2026-11-08 |
 | Myhill, John | — | Myhill（现代学者，保留英文） | 美国 | 1928– | intuitionism | ADR-0022：无通行汉名者保留英文（构造集合论）；凭证 2026-11-10 | 2026-11-10 |
+| Maria Rosa Dalla Costa | — | 玛丽亚罗莎·达拉·科斯塔 | 意大利 | 1943– | cognitive-disability | 学界通行汉译；自治主义女性主义代表 | 2026-12-29 |
+| Miller, Seumas | — | 谢默斯·米勒 | 澳大利亚 | 1953– | I-c-b5 | 音译（社会行动哲学与应用伦理）；Wikidata Q112491198 生年 1953＋Charles Sturt University 与 Oxford Uehiro 页面核；首见 collective-intentionality | 2026-12-29 |
 
 ## N
 
@@ -3735,6 +3749,10 @@
 | Pyrrho | — | 皮浪 | 古希腊（埃利斯） | 约前360–前270 | timon-phlius | 学界通行汉译（伊利斯人，古希腊怀疑论开创者）；SUMMARY 定名；凭证 2026-11-07；籍属/生卒联网查证：Wikidata Q192313（2026-11-21 查，凭证 verify-2026-11-20-people.tsv） | 2026-11-21 |
 | Pythagoras | — | 毕达哥拉斯 | 古希腊（萨莫斯） | 约前570–前495 | alcmaeon | 知网系查证无收录（GB 标准库凭证在案 2026-10-28）；审定库复核一致（termonline-all 浏览器通道凭证 2026-10-29）；籍属/生卒联网查证：Wikidata Q10261（2026-11-21 查，凭证 verify-2026-11-20-people.tsv） | 2026-11-21 |
 | Pythodorus | — | 皮托多鲁斯 | 希腊／雅典政要，对话人物 | — | zeno-elea | 学界惯例音译（《巴门尼德篇》对话人物、柏拉图报告来源）；凭证 2026-11-09 | 2026-11-09 |
+| Peter Vanderschraaf | — | 彼得·范德施拉夫 | 美国 | fl. 1990年代–2020年代 | convention | 暂拟汉译，待回源；首见 convention:43 | 2026-12-29 |
+| Philipp von Platz | — | 菲利普·冯·普拉茨 | 德国 | — | conscience | 暂拟汉译；当代学者 | 2026-12-29 |
+| Peter A. French | — | 彼得·弗伦奇 | 美国 | 1942– | collective-responsibility | 检索 2026-12-29（ASU 页面） | 2026-12-29 |
+| Prah Ruger, Jennifer | — | 詹妮弗·普拉·鲁格 | 美国 | 1966– | I-c-b5 | 音译（全球卫生伦理；宾夕法尼亚大学 Amartya Sen 讲席）；Penn 页面＋Exa 人物库（1966 生、美国籍）核；首见 capability-approach | 2026-12-29 |
 
 ## Q
 
@@ -3976,6 +3994,7 @@
 | Rutherforth, Thomas | — | 托马斯·拉瑟福思 | 英国 | 1712–1771 | cockburn | 学界惯例（剑桥神学家与道德哲学家，音译转写；无通行汉名）；凭证 2026-11-07；籍属/生卒联网查证：Wikidata Q7793697（2026-11-21 查，凭证 verify-2026-11-20-people.tsv） | 2026-11-21 |
 | Ryan, Todd | — | 托德·瑞安 | 美国 | 1967– | bayle | 学界通行音译（培尔笛卡尔主义研究）；籍属/生卒联网查证：GND 规范标目 gnd 140053263（2026-11-20 查，凭证 verify-2026-11-20-people.tsv） | 2026-11-20 |
 | Ryle, Gilbert | — | 吉尔伯特·赖尔 | 英国 | 1900–1976 | behaviorism | 学界通行汉译（《心的概念》作者）；籍属/生卒联网查证：GND 规范标目 gnd 118793845（2026-11-20 查，凭证 verify-2026-11-20-gnd-a.tsv） | 2026-11-20 |
+| Rahel Jaeggi | — | 拉埃尔·耶吉 | 瑞士／德国 | 1967– | cassirer | 学界通行汉译（批判理论第三代代表）；籍属/生卒检索 2026-12-29（HU Berlin 主页／Wikipedia） | 2026-12-29 |
 
 ## S
 
@@ -4417,8 +4436,12 @@
 | Szilágyi, K. | K. Szilágyi | K. 西拉吉（首现括注 Szilágyi） | — | — | abraham-daud | 匈牙利语通行音译；审定库无相关命中（termonline-standard 匿名通道，2026-11-01） | 2026-11-01 |
 | Sztejnbarg, Dina | — | Dina Sztejnbarg（无通行汉名，保留英文原名） | 波兰 | 1901–1997 | lvov-warsaw | 无通行汉名，保留英文原名；凭证 2026-11-09；籍属/生卒联网查证：Wikidata Q11719826（2026-11-21 查，凭证 verify-2026-11-20-people.tsv） | 2026-11-21 |
 | Słupecki, Jerzy | — | Jerzy Słupecki（无通行汉名，保留英文原名） | 波兰 | 1904–1987 | lvov-warsaw | 无通行汉名，保留英文原名；凭证 2026-11-09；籍属/生卒联网查证：GND 规范标目 gnd 1067943757（2026-11-20 查，凭证 verify-2026-11-20-gnd-a.tsv） | 2026-11-20 |
-
 | Samantabhadra(耆那) | समन्तभद्र | 萨曼塔巴德拉 | 印度（耆那教） | 530–590 | jayaraasi | 梵音自拟；与佛教“普贤”别，故不取普贤；生卒据 SEP 原文 en/jaina-philosophy 括注：原文括注 530–590 CE（Digambara 作者）（2026-11-22 回读，凭证 en-harvest-2026-11-22.tsv）。籍属查证 2026-11-22：耆那教论师 | 2026-12-05 |
+| Stephen Langton | — | 斯蒂芬·兰顿 | 英国 | 约1150–1228 | conscience-medieval | 学界通行汉译；坎特伯雷大主教、良心学说史关键人物；b2 已判 person_line | 2026-12-29 |
+| Stevan Harnad | — | 斯特凡·哈尔纳德 | 加拿大 | 1940– | chinese-room | 学界通行汉译；认知科学与开放获取运动代表；检索 2026-12-29 | 2026-12-29 |
+| Silvio Spaventa | — | 西尔维奥·斯帕文塔 | 意大利 | 1822–1893 | croce | 学界通行汉译；意大利政治家、Bertrando 之兄 | 2026-12-29 |
+| Stephen Wolfram | — | 斯蒂芬·沃尔夫勒姆 | 英国／美国 | 1959– | cellular-automata | 检索 2026-12-29（果壳网专访与 stephenwolfram.com 年表：1959-08-29 生于伦敦） | 2026-12-29 |
+
 ## T
 
 | 原文 | 别名 | 译法 | 籍属 | 生卒 | 首现（slug 或书目） | 依据 | 裁定日期 |
@@ -4589,6 +4612,8 @@
 | Tycho Brahe | — | 第谷·布拉赫 | 丹麦 | 1546–1601 | 语料回收（全目录） | 学界通行汉译；审定库无相关命中（termonline-all 浏览器通道，2026-10-31）；籍属/生卒联网查证：SEP 原文 en/copernicus:854（2026-11-21 查，凭证 verify-2026-11-20-people.tsv） | 2026-11-21 |
 | Tychonoff, Andrey | — | 安德雷·吉洪诺夫 | 俄国／苏联 | 1906–1993 | axiom-choice | 学界通行汉译（吉洪诺夫定理）；凭证 2026-11-13 | 2026-11-13 |
 | Tye, Michael / Michael Tye | Michael Tye | 迈克尔·泰 | 美国／心灵哲学 | 1950– | 语料回收（specs/058 全库提取） | 学界通行音译；籍属/生卒联网查证：Wikidata Q708836（2026-11-22 查，凭证 people-wikidata-2026-11-22-b2.tsv） | 2026-11-22 |
+| Tuomela, Raimo | — | 雷莫·图奥梅拉 | 芬兰 | 1940–2020 | I-c-b5 | 音译（社会哲学与集体意向性；赫尔辛基大学）；Wikipedia＋BnF 规范标目（1940-10-09／2020-11-22，Helsinki）＋芬兰语 Wikipedia 核；首见 collective-intentionality | 2026-12-29 |
+| Talbot, Ann | — | 安·塔尔博特 | 英国 | 当代 | I-c-b5 | 音译（洛克与旅行文献研究）；Academia 页面（牛津）＋Brill 作者简介（2008 博尔顿大学博士）核，生年未见；首见 collins | 2026-12-29 |
 
 ## U
 
@@ -4712,8 +4737,8 @@
 | Vossius, Gerardus (Vos, Gerrit Janszoon) | — | 福修斯（赫里特·扬松·福斯） | 荷兰／古典学者 | 1577–1649 | johann-sturm | 学界通行汉译（Vossius 为拉丁名）；凭证 2026-11-10 | 2026-11-10 |
 | Vyāsa | व्यास | 毗耶娑 | 古印度／《瑜伽经》注释者 | 约 5–6 世纪 | concept-emotion-india | 学界通行汉译（Yoga-bhāṣya 作者）；凭证 2026-11-12 concept-emotion-india r2 | 2026-11-12 |
 | Vygotsky, Lev | — | 列夫·维果茨基 | 苏联 | 1896–1934 | innateness-cognition | 学界通行汉译（社会文化理论）；凭证 2026-11-12 | 2026-11-12 |
-
 | Vardhamāna(新正理) | वर्द्धमान | 跋达摩那 | 古印度／新正理 | 约 13 世纪 | early-modern-india | 梵音自拟（《真理思择摩尼》疏家；与耆那祖师同名 Vardhamāna 分立）；凭证 2026-11-10 | 2026-12-05 |
+
 ## W
 
 | 原文 | 别名 | 译法 | 籍属 | 生卒 | 首现（slug 或书目） | 依据 | 裁定日期 |
@@ -4858,7 +4883,7 @@
 | Wilkins, John | — | 约翰·威尔金斯 | 英格兰 | 1614–1672 | ontology-is | 学界通行汉译（《论真实字符与哲学语言》作者，自然神学家）；凭证 2026-11-11 | 2026-11-11 |
 | Wilkinson, Gerald S. | — | 杰拉尔德·威尔金森 | 美国 | — | altruism-biological | 音译（无通行汉名；吸血蝙蝠互惠食物分享研究；与 computing-history 的 Jim Wilkinson 分立）；凭证 2026-11-12 | 2026-11-12 |
 | Wilkinson, Karina | — | Karina Wilkinson（无通行汉名，保留英文原名） | — | — | logic-massexpress | 无通行汉名，保留英文原名；凭证 2026-11-10 | 2026-11-09 |
-| Wilkinson, Martin | — | Wilkinson（无通行汉名，保留英文原名） | 英国 | 1968– | organ-donation | ADR-0022：无通行汉名者保留英文（词条作者，H1 随 SUMMARY）；籍属/生卒联网查证：Wikidata Q53066551（2026-11-20 查，凭证 verify-2026-11-20-people.tsv） | 2026-11-20 |
+| Wilkinson, Martin | — | Wilkinson（无通行汉名，保留英文原名） | 英国 | 1968– | organ-donation | ADR-0022：无通行汉名者保留英文（词条作者，H1 随 SUMMARY）；籍属/生卒联网查证：Wikidata Q53066551（2026-11-20 查，凭证 verify-2026-11-20-people.tsv）；撞形豁免 2026-12-28：异人（三位学者共享英文姓氏 Wilkinson，原名保留不译），不合并 | 2026-11-20 |
 | Wilkinson, Stephen | — | Wilkinson（无通行汉名，保留英文原名） | 英国 | 1965– | organ-donation | ADR-0022：无通行汉名者保留英文（词条作者；正文 “S. Wilkinson” 同）；籍属/生卒联网查证：GND 规范标目 gnd 173667996（2026-11-20 查，凭证 verify-2026-11-20-gnd-a.tsv） | 2026-11-20 |
 | Wilkinson, T.M. | — | Wilkinson（无通行汉名，保留英文原名） | — | 1968– | organ-donation | ADR-0022：无通行汉名者保留英文（同名异人，引用组照录）；籍属/生卒联网查证：Wikidata Q112475996（2026-11-21 查，凭证 verify-2026-11-20-people.tsv）；籍属/生卒联网佐证：GND 标目 1018777687（Wilkinson, T. M.）（2026-11-22 查，凭证 gnd-verdict-2026-11-22.tsv） | 2026-11-22 |
 | Willard, Dallas | — | 达拉斯·威拉德 | 美国／现象学 | 1935–2013 | reinach | 学界通行汉译（现象学译者）；凭证 2026-11-09 | 2026-11-09 |
@@ -4938,6 +4963,7 @@
 | Wundt, Wilhelm / Wilhelm Wundt | — | 威廉·冯特 | 德国 | 1832–1920 | 语料回收（全目录）；bodily-awareness | 学界千年通行汉译（实验心理学创始人）；凭证 2026-11-07；2026-11-13 重复行合并（旧键 `Wilhelm Wundt`）；籍属/生卒联网查证：GND 规范标目 gnd 11863562X（2026-11-20 查，凭证 verify-2026-11-20-people.tsv） | 2026-11-20 |
 | Wynn, Karen | — | 卡伦·温 | 美国 | 1962– | innateness-cognition | 音译（婴儿数认知）；凭证 2026-11-12；籍属/生卒联网查证：Wikidata Q3812977（2026-11-21 查，凭证 verify-2026-11-20-people.tsv） | 2026-11-21 |
 | Wynn-Williams, C. E. | — | C. E. 温-威廉斯 | 英国 | 1903–1979 | computing-history | 学界通行音译（剑桥卡文迪什实验室闸流管计数器设计者）；凭证 2026-11-10 | 2026-11-09 |
+| William Morris | — | 威廉·莫里斯 | 英国 | 1834–1896 | croce | 学界通行汉译；工艺美术运动与社会主义者 | 2026-12-29 |
 
 ## X
 

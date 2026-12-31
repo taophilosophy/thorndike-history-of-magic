@@ -962,6 +962,7 @@ pub fn run(what: TermbaseWhat, root: &Path) -> Result<Outcome, AppError> {
     match what {
         TermbaseWhat::Check => check(root),
         TermbaseWhat::Render => render(root),
+        TermbaseWhat::Sync { what } => crate::termbase_sync::run(&what, root),
     }
 }
 
