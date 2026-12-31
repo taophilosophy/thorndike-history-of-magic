@@ -17,8 +17,13 @@ fn sha256_hex(bytes: &[u8]) -> String {
     Sha256::digest(bytes).iter().map(|b| format!("{b:02x}")).collect()
 }
 
-static SECTION_RE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"(?is)<h2[^>]*>\s*<a[^>]*\bid="([^"]*)"[^>]*>(.*?)</a>\s*</h2>"#).unwrap());
+// SEP 词条 h2 节标题的三种标记形态：2026-12 上游改版 `<h2 id="…">Title</h2>`；
+// 旧页 `<h2><a name="…">Title</a></h2>`；历史 `<h2><a id="…">Title</a></h2>`。
+// 旧实现只认 `<h2><a id="…">`，新旧两侧都不匹配 → 整篇退化为单节 (intro)。
+static H2_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"(?is)<h2\b[^>]*>(.*?)</h2>"#).unwrap());
+static ATTR_ID_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"(?is)(?:\s|^)id\s*=\s*"([^"]*)""#).unwrap());
+static ATTR_NAME_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"(?is)(?:\s|^)name\s*=\s*"([^"]*)""#).unwrap());
+static INNER_A_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"(?is)<a\b[^>]*>"#).unwrap());
 static TAG_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"<[^>]+>").unwrap());
 static HEAD_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)<!--\s*BEGIN ARTICLE HTML\s*-->").unwrap());
 static TAIL_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)<!--\s*END ARTICLE HTML\s*-->").unwrap());
@@ -26,6 +31,8 @@ static P_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?is)<p[^>]*>(.*?)<
 static WS_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\s+").unwrap());
 static HEADING_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^##\s+(.*)$").unwrap());
 static NORM_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[\s（）()]+").unwrap());
+static TOKEN_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[\p{L}\p{N}]+").unwrap());
+static HREF_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"(?is)href\s*=\s*"([^"]*)""#).unwrap());
 
 const SPECIAL: [&str; 4] = [
     "References",
@@ -48,6 +55,33 @@ struct Section {
     paras: Vec<String>,
 }
 
+/// 扫描 h2 节标题：锚取 h2 自身 `id`，否则取内层 `<a>` 的 `id`／`name`；
+/// 标题取 h2 内文去标签。无锚 h2 跳过（不构成节，与旧行为一致）。
+fn section_marks(article: &str) -> Vec<(String, String, usize, usize)> {
+    let mut out = Vec::new();
+    for c in H2_RE.captures_iter(article) {
+        let Some(whole) = c.get(0) else { continue };
+        let inner = c.get(1).map(|m| m.as_str()).unwrap_or("");
+        let text = whole.as_str();
+        let open_end = text.find('>').map(|i| i + 1).unwrap_or(0);
+        let open = &text[..open_end];
+        let mut anchor = ATTR_ID_RE.captures(open).map(|m| m[1].to_string());
+        if anchor.is_none()
+            && let Some(a) = INNER_A_RE.captures(inner)
+        {
+            anchor = ATTR_ID_RE
+                .captures(&a[0])
+                .map(|m| m[1].to_string())
+                .or_else(|| ATTR_NAME_RE.captures(&a[0]).map(|m| m[1].to_string()));
+        }
+        let Some(anchor) = anchor.filter(|s| !s.is_empty()) else {
+            continue;
+        };
+        out.push((anchor, strip_tags(inner), whole.start(), whole.end()));
+    }
+    out
+}
+
 fn parse_sections(html: &str) -> Vec<Section> {
     let m = HEAD_RE.find(html);
     let e = TAIL_RE.find(html);
@@ -55,13 +89,7 @@ fn parse_sections(html: &str) -> Vec<Section> {
         (Some(h), Some(t)) if h.end() <= t.start() => &html[h.end()..t.start()],
         _ => html,
     };
-    let marks: Vec<(String, String, usize, usize)> = SECTION_RE
-        .captures_iter(article)
-        .map(|c| {
-            let whole = c.get(0).unwrap();
-            (c[1].to_string(), strip_tags(&c[2]), whole.start(), whole.end())
-        })
-        .collect();
+    let marks: Vec<(String, String, usize, usize)> = section_marks(article);
     if marks.is_empty() {
         let intro = strip_tags(article);
         return vec![Section {
@@ -233,6 +261,119 @@ pub(crate) fn opcodes_autojunk(a: &[String], b: &[String]) -> Vec<(&'static str,
 
 fn excerpt(s: &str, n: usize) -> String {
     s.chars().take(n).collect()
+}
+
+fn tokenize(s: &str) -> Vec<String> {
+    TOKEN_RE.find_iter(s).map(|m| m.as_str().to_string()).collect()
+}
+
+/// 元数据指纹（ADR-0151 T2）：题名／作者／pubinfo 三处。
+fn metadata_fingerprint(html: &str) -> Value {
+    let e = crate::parser::parse_entry(html);
+    let pubinfo = e["blocks"]
+        .as_array()
+        .and_then(|a| a.iter().find(|b| b["type"] == "pubinfo"))
+        .cloned()
+        .unwrap_or(Value::Null);
+    json!({"title": e["title"], "authors": e["authors"], "pubinfo": pubinfo})
+}
+
+fn link_targets(html: &str) -> std::collections::BTreeSet<String> {
+    HREF_RE.captures_iter(html).map(|c| c[1].to_string()).collect()
+}
+
+/// 变更摘要与建议级（ADR-0151 §2 阈值：T4 词元 ≤5 同段；T5 ≤5 段且 ≤15% 词元；其余 T6）。
+/// 建议级为人审裁定的起点，不是裁定；机检不可得时从重。
+fn change_summary(
+    old_secs: &[Section],
+    new_secs: &[Section],
+    old_html: &str,
+    new_html: &str,
+    changes: &[Value],
+) -> Value {
+    let old_by: HashMap<&str, &Section> = old_secs.iter().map(|s| (s.anchor.as_str(), s)).collect();
+    let new_by: HashMap<&str, &Section> = new_secs.iter().map(|s| (s.anchor.as_str(), s)).collect();
+    let sections_added = new_secs
+        .iter()
+        .filter(|s| !old_by.contains_key(s.anchor.as_str()))
+        .count();
+    let sections_removed = old_secs
+        .iter()
+        .filter(|s| !new_by.contains_key(s.anchor.as_str()))
+        .count();
+    let mut changed_paragraphs = 0usize;
+    let mut changed_tokens = 0usize;
+    for s in new_secs {
+        let Some(o) = old_by.get(s.anchor.as_str()) else {
+            continue;
+        };
+        for (tag, i1, i2, j1, j2) in opcodes(&o.paras, &s.paras) {
+            if tag == "equal" {
+                continue;
+            }
+            changed_paragraphs += (i2 - i1).max(j2 - j1);
+            let a = tokenize(&o.paras[i1..i2].join(" "));
+            let b = tokenize(&s.paras[j1..j2].join(" "));
+            for (t, a1, a2, b1, b2) in opcodes_autojunk(&a, &b) {
+                if t != "equal" {
+                    changed_tokens += (a2 - a1).max(b2 - b1);
+                }
+            }
+        }
+    }
+    let total_tokens: usize = new_secs
+        .iter()
+        .flat_map(|s| s.paras.iter())
+        .map(|p| TOKEN_RE.find_iter(p).count())
+        .sum();
+    let token_ratio = if total_tokens == 0 {
+        0.0
+    } else {
+        changed_tokens as f64 / total_tokens as f64
+    };
+    let metadata_changed = metadata_fingerprint(old_html) != metadata_fingerprint(new_html);
+    let links_changed = link_targets(old_html) != link_targets(new_html);
+    let changed_anchors: std::collections::BTreeSet<&str> =
+        changes.iter().filter_map(|c| c["anchor"].as_str()).collect();
+    let titles_all_oir = !changes.is_empty()
+        && changes.iter().all(|c| {
+            c["title"]
+                .as_str()
+                .is_some_and(|t| t.starts_with("Other Internet Resources"))
+        });
+    let suggested = if changes.is_empty() {
+        if metadata_changed {
+            "T2"
+        } else if links_changed {
+            "T3"
+        } else {
+            "T1"
+        }
+    } else if sections_added > 0 || sections_removed > 0 {
+        "T6"
+    } else if titles_all_oir {
+        "T3"
+    } else if metadata_changed && changed_paragraphs <= 1 && changed_tokens <= 20 {
+        "T2"
+    } else if changed_tokens <= 5 && changed_paragraphs <= 1 {
+        "T4"
+    } else if changed_paragraphs <= 5 && token_ratio <= 0.15 {
+        "T5"
+    } else {
+        "T6"
+    };
+    json!({
+        "sections_added": sections_added,
+        "sections_removed": sections_removed,
+        "changed_sections": changed_anchors.len(),
+        "changed_paragraphs": changed_paragraphs,
+        "changed_tokens": changed_tokens,
+        "total_tokens": total_tokens,
+        "token_ratio": (token_ratio * 10000.0).round() / 10000.0,
+        "metadata_changed": metadata_changed,
+        "links_changed": links_changed,
+        "suggested_tier": suggested,
+    })
 }
 
 fn diff_sections(old: &[Section], new: &[Section]) -> Vec<Value> {
@@ -415,7 +556,7 @@ fn pristine_html(root: &Path, slug: &str, rec: &Value) -> Result<String, Value> 
     let Some(d) = divergence_for(root, &old_path, pin.as_deref()) else {
         return Err(json!({
             "slug": slug,
-            "error": "本地 en/ 副本与原始钉不符且未登记分歧：先 tools/divergence.py verify/register（ADR-0045）",
+            "error": "本地 en/ 副本与原始钉不符且未登记分歧：先 `sep check divergence`（verify/register，ADR-0045）",
         }));
     };
     let rel = old_path
@@ -430,10 +571,13 @@ fn pristine_html(root: &Path, slug: &str, rec: &Value) -> Result<String, Value> 
         .output();
     match out {
         Ok(o) if o.status.success() => Ok(String::from_utf8_lossy(&o.stdout).to_string()),
-        _ => Err(json!({
-            "slug": slug,
-            "error": format!("原始字节不可取（base_commit {}，需完整 git 历史）", &base[..base.len().min(10)]),
-        })),
+        _ => {
+            let head: String = base.chars().take(10).collect();
+            Err(json!({
+                "slug": slug,
+                "error": format!("原始字节不可取（base_commit {head}，需完整 git 历史）"),
+            }))
+        }
     }
 }
 
@@ -443,13 +587,22 @@ fn relpath(root: &Path, p: &Path) -> String {
 
 /// 变更文件落 `specs/001-sep-sync-pipeline/compare/<slug>.json`。
 /// 主文变更与 supplement-only 变更共用，避免后者只留在 envelope 里。
-fn write_change_file(root: &Path, slug: &str, result: &mut Value) {
+fn write_change_file(root: &Path, slug: &str, result: &mut Value) -> Result<(), String> {
     let outdir = root.join("specs").join("001-sep-sync-pipeline").join("compare");
-    let _ = std::fs::create_dir_all(&outdir);
+    std::fs::create_dir_all(&outdir).map_err(|e| format!("建 {} 失败：{e}", outdir.display()))?;
     let out_path = outdir.join(format!("{slug}.json"));
-    let text = serde_json::to_string_pretty(result).unwrap_or_default() + "\n";
-    let _ = std::fs::write(&out_path, text);
+    let text = serde_json::to_string_pretty(result).map_err(|e| format!("序列化变更文件失败：{e}"))? + "\n";
+    crate::atomic_file::write_atomic_str(&out_path, &text)
+        .map_err(|e| format!("写 {} 失败：{e}", out_path.display()))?;
     result["changes_file"] = json!(relpath(root, &out_path));
+    Ok(())
+}
+
+fn write_change_error(slug: &str, err: &str) -> (Value, i32) {
+    (
+        json!({"slug": slug, "error": format!("E_WRITE: 写变更文件失败：{err}")}),
+        EXIT_DATA_ERROR,
+    )
 }
 
 /// 多包共享次级页的归属包（ADR-0112 裁定 A）：只由归属包建账，引用包不报。
@@ -536,6 +689,9 @@ fn compare_bundle(slug: &str, rec: &Value, bundle_dir: &Path) -> Vec<Value> {
 }
 
 fn compare_slug(root: &Path, slug: &str, new_html: Option<&str>, bundle_dir: Option<&Path>) -> (Value, i32) {
+    if !crate::slug::is_valid(slug) {
+        return (json!({"slug": slug, "error": format!("非法 slug: {slug:?}")}), 2);
+    }
     if let Some(dir) = bundle_dir
         && !dir.is_dir()
     {
@@ -557,7 +713,7 @@ fn compare_slug(root: &Path, slug: &str, new_html: Option<&str>, bundle_dir: Opt
         .find(|r| r["slug"].as_str() == Some(slug))
     else {
         return (
-            json!({"slug": slug, "error": format!("词条不在 baseline，先 fetch_entry.py {slug}")}),
+            json!({"slug": slug, "error": format!("词条不在 baseline，先 `sep fetch entry {slug}`")}),
             2,
         );
     };
@@ -569,7 +725,14 @@ fn compare_slug(root: &Path, slug: &str, new_html: Option<&str>, bundle_dir: Opt
         .or_else(|| rec["zh_doc"].as_str())
         .unwrap_or("");
     let tmp = if let Some(p) = new_html {
-        PathBuf::from(p)
+        let path = PathBuf::from(p);
+        if !path.is_file() {
+            return (
+                json!({"slug": slug, "error": format!("--html 文件不存在或不可读：{}", path.display())}),
+                2,
+            );
+        }
+        path
     } else {
         let dir = root.join("script").join("tmp");
         let _ = std::fs::create_dir_all(&dir);
@@ -599,7 +762,9 @@ fn compare_slug(root: &Path, slug: &str, new_html: Option<&str>, bundle_dir: Opt
                 "compared_at": crate::summary_sync::utcnow_iso(),
                 "supplement_changes": supplement_changes,
             });
-            write_change_file(root, slug, &mut result);
+            if let Err(err) = write_change_file(root, slug, &mut result) {
+                return write_change_error(slug, &err);
+            }
             return (result, 1);
         }
         return (
@@ -611,7 +776,19 @@ fn compare_slug(root: &Path, slug: &str, new_html: Option<&str>, bundle_dir: Opt
         Ok(t) => t,
         Err(e) => return (e, 2),
     };
-    let new_text = String::from_utf8_lossy(&std::fs::read(&tmp).unwrap_or_default()).to_string();
+    let Ok(new_bytes) = std::fs::read(&tmp) else {
+        return (
+            json!({"slug": slug, "error": format!("新 HTML 不可读：{}", tmp.display())}),
+            2,
+        );
+    };
+    if new_bytes.is_empty() {
+        return (
+            json!({"slug": slug, "error": format!("新 HTML 为空（拒绝按空文本比较）：{}", tmp.display())}),
+            2,
+        );
+    }
+    let new_text = String::from_utf8_lossy(&new_bytes).to_string();
     let old_secs = parse_sections(&pristine);
     let new_secs = parse_sections(&new_text);
     let mut changes = diff_sections(&old_secs, &new_secs);
@@ -620,7 +797,12 @@ fn compare_slug(root: &Path, slug: &str, new_html: Option<&str>, bundle_dir: Opt
     let main_changed = !changes.is_empty();
     let changed = main_changed || !supplement_changes.is_empty();
     let anchors: std::collections::HashSet<&str> = changes.iter().filter_map(|c| c["anchor"].as_str()).collect();
-    eprintln!("[compare] {slug}: {} 处变更", changes.len());
+    let summary = change_summary(&old_secs, &new_secs, &pristine, &new_text, &changes);
+    eprintln!(
+        "[compare] {slug}: {} 处变更（建议级 {}）",
+        changes.len(),
+        summary["suggested_tier"].as_str().unwrap_or("—")
+    );
     let mut result = json!({
         "slug": slug,
         "changed": changed,
@@ -628,11 +810,12 @@ fn compare_slug(root: &Path, slug: &str, new_html: Option<&str>, bundle_dir: Opt
         "compared_at": crate::summary_sync::utcnow_iso(),
         "new_snapshot": relpath(root, &tmp),
         "sections_changed": anchors.len(),
+        "summary": summary,
         "changes": changes,
         "supplement_changes": supplement_changes,
     });
-    if changed {
-        write_change_file(root, slug, &mut result);
+    if changed && let Err(err) = write_change_file(root, slug, &mut result) {
+        return write_change_error(slug, &err);
     }
     (result, if changed { 1 } else { 0 })
 }
@@ -675,7 +858,22 @@ pub fn run(
     }
     let env = Envelope::new("compare", code).with_data(data);
     if code == EXIT_DATA_ERROR {
-        env.with_errors(vec![Diagnostic::error("E_COMPARE", "比较失败")])
+        let mut errors: Vec<Diagnostic> = results
+            .iter()
+            .filter_map(|r| r["error"].as_str())
+            .map(|e| {
+                let code = if e.starts_with("E_WRITE") {
+                    "E_WRITE"
+                } else {
+                    "E_COMPARE"
+                };
+                Diagnostic::error(code, e.to_string())
+            })
+            .collect();
+        if errors.is_empty() {
+            errors.push(Diagnostic::error("E_COMPARE", "比较失败"));
+        }
+        env.with_errors(errors)
     } else {
         env
     }
@@ -719,6 +917,81 @@ mod tests {
         assert_eq!(secs[1].anchor, "s1");
         assert_eq!(secs[1].paras[0], "first");
         assert_eq!(secs[2].title, "Two");
+    }
+
+    #[test]
+    fn parse_sections_old_name_anchor_and_new_h2_id() {
+        // 旧页形态：<h2><a name="…">Title</a></h2>
+        let old = r#"<!-- BEGIN ARTICLE HTML -->
+<p>intro</p>
+<h2><a name="s1">One</a></h2><p>first</p>
+<h2><a name="s2">Two</a></h2><p>second</p>
+<!-- END ARTICLE HTML -->"#;
+        let secs = parse_sections(old);
+        assert_eq!(secs.len(), 3);
+        assert_eq!(secs[1].anchor, "s1");
+        assert_eq!(secs[1].title, "One");
+        assert_eq!(secs[2].anchor, "s2");
+        // 新页形态：<h2 id="…">Title</h2>
+        let new = r#"<!-- BEGIN ARTICLE HTML -->
+<p>intro</p>
+<h2 id="s1">One</h2><p>first</p>
+<h2 id="s2">Two</h2><p>second</p>
+<!-- END ARTICLE HTML -->"#;
+        let secs2 = parse_sections(new);
+        assert_eq!(secs2.len(), 3);
+        assert_eq!(secs2[1].anchor, "s1");
+        assert_eq!(secs2[1].title, "One");
+        assert_eq!(secs2[2].anchor, "s2");
+        // 跨形态同锚同文：节级差集为空（改版只换标记不应报变更）
+        assert!(diff_sections(&secs, &secs2).is_empty());
+    }
+
+    #[test]
+    fn parse_sections_h2_without_anchor_skipped() {
+        let html = r#"<!-- BEGIN ARTICLE HTML -->
+<p>intro</p>
+<h2>No anchor</h2><p>body</p>
+<h2 id="s1">One</h2><p>first</p>
+<!-- END ARTICLE HTML -->"#;
+        let secs = parse_sections(html);
+        assert_eq!(secs.len(), 2);
+        assert_eq!(secs[1].anchor, "s1");
+        assert_eq!(secs[1].title, "One");
+    }
+
+    #[test]
+    fn change_summary_suggested_tiers() {
+        let old = "<html><head><meta name=\"citation_author\" content=\"A\" /></head><body><!-- BEGIN ARTICLE HTML -->\n<h2 id=\"s1\">One</h2><p>alpha beta gamma delta epsilon zeta eta theta iota kappa <a href=\"https://example.com/old\">link</a></p>\n<h2 id=\"s2\">Two</h2><p>lambda mu nu xi omicron pi rho sigma tau upsilon</p>\n<!-- END ARTICLE HTML --></body></html>";
+        let old_secs = parse_sections(old);
+        let tier = |new: &str| -> Value {
+            let ns = parse_sections(new);
+            let ch = diff_sections(&old_secs, &ns);
+            change_summary(&old_secs, &ns, old, new, &ch)
+        };
+        // T1 格式层：仅标记变（文本流相同）
+        let s = tier(&old.replace("<h2 id=\"s1\">", "<h2 class=\"x\" id=\"s1\">"));
+        assert_eq!(s["suggested_tier"], "T1", "{s}");
+        // T3 链接层：仅 href 变
+        let s = tier(&old.replace("https://example.com/old", "https://example.com/new"));
+        assert_eq!(s["suggested_tier"], "T3", "{s}");
+        // T2 元数据层：仅作者变
+        let s = tier(&old.replace("content=\"A\"", "content=\"B\""));
+        assert_eq!(s["suggested_tier"], "T2", "{s}");
+        // T4 字词层：同段一词之改
+        let s = tier(&old.replace("alpha", "alfa"));
+        assert_eq!(s["suggested_tier"], "T4", "{s}");
+        assert_eq!(s["changed_tokens"], 1, "{s}");
+        // T5 段节层：两段各一词之改
+        let s = tier(&old.replace("alpha", "alfa").replace("lambda", "lamda"));
+        assert_eq!(s["suggested_tier"], "T5", "{s}");
+        // T6 全量层：新增一节
+        let s = tier(&old.replace(
+            "<!-- END ARTICLE HTML -->",
+            "<h2 id=\"s3\">Three</h2><p>new section</p>\n<!-- END ARTICLE HTML -->",
+        ));
+        assert_eq!(s["suggested_tier"], "T6", "{s}");
+        assert_eq!(s["sections_added"], 1, "{s}");
     }
 
     #[test]
@@ -915,5 +1188,131 @@ mod tests {
         assert_eq!(changes[0]["zh_line"], 3);
         assert_eq!(changes[0]["zh_section"], "3. Third Section");
         std::fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn compare_slug_rejects_invalid_slug_before_path_use() {
+        for bad in ["../x", "a/b", "-lead", ""] {
+            let (res, code) = compare_slug(Path::new("."), bad, None, None);
+            assert_eq!(code, 2, "slug {bad:?}");
+            assert!(res["error"].as_str().unwrap_or("").contains("非法 slug"), "{res}");
+        }
+    }
+
+    fn compare_fixture(tag: &str) -> std::path::PathBuf {
+        let root = std::env::temp_dir().join(format!(
+            "sep-compare-{tag}-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|d| d.as_nanos())
+                .unwrap_or(0)
+        ));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(root.join("baseline")).unwrap();
+        std::fs::create_dir_all(root.join("html").join("alpha")).unwrap();
+        let pristine = HTML_TWO_SECTIONS.as_bytes();
+        std::fs::write(root.join("html").join("alpha").join("index.html"), pristine).unwrap();
+        let entries = json!({"entries": [{
+            "slug": "alpha",
+            "zh_doc": "",
+            "files": [{
+                "path": "html/alpha/index.html",
+                "sha256": sha256_hex(pristine),
+                "kind": "main"
+            }]
+        }]});
+        std::fs::write(
+            root.join("baseline").join("entries.json"),
+            serde_json::to_string_pretty(&entries).unwrap(),
+        )
+        .unwrap();
+        root
+    }
+
+    /// C-40：--html 不存在必须报输入错误（退出码 2），不得按空文本比出“整篇删除”。
+    #[test]
+    fn compare_slug_missing_html_input_is_error_not_all_removed() {
+        let root = compare_fixture("missing-html");
+        let missing = root.join("no-such-input.html");
+        let (res, code) = compare_slug(&root, "alpha", Some(missing.to_str().unwrap()), None);
+        assert_eq!(code, 2, "{res}");
+        assert!(
+            res["error"].as_str().unwrap_or("").contains("不存在"),
+            "缺 --html 应报输入错误：{res}"
+        );
+        assert!(res.get("changed").is_none(), "不得产出 changed 结果：{res}");
+        assert!(!root.join("specs").exists(), "不得写变更文件");
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// C-40：空 --html 文件不得被当成“旧文全部移除”。
+    #[test]
+    fn compare_slug_empty_html_input_is_error_not_all_removed() {
+        let root = compare_fixture("empty-html");
+        let empty = root.join("empty.html");
+        std::fs::write(&empty, b"").unwrap();
+        let (res, code) = compare_slug(&root, "alpha", Some(empty.to_str().unwrap()), None);
+        assert_eq!(code, 2, "{res}");
+        assert!(res["error"].as_str().unwrap_or("").contains("为空"), "{res}");
+        assert!(res.get("changed").is_none(), "{res}");
+        assert!(!root.join("specs").exists(), "不得写变更文件");
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn compare_slug_change_file_write_failure_reports_e_write() {
+        let root = compare_fixture("write-fail");
+        let input = root.join("revised.html");
+        let modified = HTML_TWO_SECTIONS.replace("第二段。", "第二段（修订）。");
+        std::fs::write(&input, modified).unwrap();
+        // specs 是文件 → 变更文件目录无法创建
+        std::fs::write(root.join("specs"), "blocker").unwrap();
+        let (res, code) = compare_slug(&root, "alpha", Some(input.to_str().unwrap()), None);
+        assert_eq!(code, EXIT_DATA_ERROR, "{res}");
+        assert!(res["error"].as_str().unwrap_or("").starts_with("E_WRITE"), "{res}");
+        assert!(res.get("changes_file").is_none(), "写失败不得声称 changes_file：{res}");
+        let env = run(
+            &root,
+            &["alpha".to_string()],
+            Some(input.to_str().unwrap()),
+            None,
+            false,
+        );
+        assert_eq!(env.exit_code, EXIT_DATA_ERROR, "{:?}", env.errors);
+        assert!(env.errors.iter().any(|e| e.code == "E_WRITE"), "{:?}", env.errors);
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// C-42：base_commit 含非 ASCII 时错误信封不得按字节切片 panic。
+    #[test]
+    fn pristine_html_non_ascii_base_commit_does_not_panic() {
+        let root = compare_fixture("non-ascii-base");
+        let pin = sha256_hex(HTML_TWO_SECTIONS.as_bytes());
+        // 本地 html 与钉不符 → 走 divergence 分支；base_commit 为非法提交名且含多字节字符。
+        std::fs::write(root.join("html").join("alpha").join("index.html"), b"tampered").unwrap();
+        std::fs::create_dir_all(root.join("baseline").join("en-errata")).unwrap();
+        let base_commit = "中文基线提交（非 ASCII）";
+        let div = json!({"divergences": [{
+            "path": "html/alpha/index.html",
+            "upstream_sha256": pin,
+            "base_commit": base_commit,
+        }]});
+        std::fs::write(
+            root.join("baseline").join("en-errata").join("divergences.json"),
+            serde_json::to_string_pretty(&div).unwrap(),
+        )
+        .unwrap();
+        let rec = json!({"files": [{
+            "path": "html/alpha/index.html",
+            "sha256": pin.clone(),
+            "kind": "main",
+        }]});
+        let err = pristine_html(&root, "alpha", &rec).expect_err("git show 失败应返回错误信封");
+        let msg = err["error"].as_str().unwrap_or("");
+        assert!(msg.contains("base_commit"), "{msg}");
+        let head: String = base_commit.chars().take(10).collect();
+        assert!(msg.contains(&head), "应含截断的 10 个字符：{msg}");
+        let _ = std::fs::remove_dir_all(&root);
     }
 }

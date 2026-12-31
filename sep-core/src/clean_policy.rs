@@ -1,4 +1,4 @@
-//! 缓存／产物／垃圾清理策略的单一机器事实源加载器（ADR-0174）。
+//! 缓存／产物／垃圾清理策略的单一机器事实源加载器（ADR-0147）。
 //!
 //! `rules/clean-policy.json` 在编译期以 `include_str!` 嵌入，运行期解析为只读策略表；
 //! `checks::clean` 与 `checks::junk` 共用同一份分类、预算、保留期与保护名单，避免
@@ -18,7 +18,6 @@ pub(crate) struct Policy {
     pub adr: String,
     pub updated: String,
     pub units: String,
-    pub required_paths: Vec<String>,
     pub protected_root_dirs: Vec<String>,
     pub protected_paths: Vec<String>,
     pub never_delete: Vec<String>,
@@ -29,7 +28,6 @@ pub(crate) struct Policy {
 }
 
 #[derive(Debug, Deserialize)]
-#[allow(dead_code)] // 字段由 clean.rs 常量一致性单测校验
 pub(crate) struct JunkPolicy {
     pub dirs: Vec<String>,
     pub files: Vec<String>,
@@ -43,7 +41,7 @@ pub(crate) struct ClassPolicy {
     pub paths: Vec<String>,
     pub budget_mib: u64,
     pub retention_days: u32,
-    /// `dir`＝整目录；`rust-target`＝仅 debug／incremental／llvm-cov-target 子树；`per-file`＝按 mtime 逐文件。
+    /// `dir`＝整目录；`rust-target`＝仅 debug／incremental 子树；`per-file`＝按 mtime 逐文件。
     pub mode: String,
     /// 空串＝无需开关；否则为 `include-target`／`include-mimosa`／`include-state`／`include-script`／`include-site`。
     pub flag: String,
@@ -53,7 +51,6 @@ pub(crate) struct ClassPolicy {
 }
 
 #[derive(Debug, Deserialize, Clone)]
-#[allow(dead_code)] // 仓外缓存策略字段由单测与文档校验，当前 clean.rs 不读取
 pub(crate) struct OutsidePolicy {
     pub name: String,
     pub home_subpath: String,
@@ -68,13 +65,7 @@ impl ClassPolicy {
 }
 
 fn parse(text: &str) -> Policy {
-    match serde_json::from_str(text) {
-        Ok(policy) => policy,
-        Err(err) => {
-            eprintln!("E_CLEAN_POLICY: rules/clean-policy.json 非法：{err}");
-            std::process::exit(3);
-        }
-    }
+    serde_json::from_str(text).expect("rules/clean-policy.json 必须是合法策略 JSON（编译期嵌入）")
 }
 
 /// 全局只读策略（首次调用时解析）。
@@ -82,21 +73,20 @@ pub(crate) fn policy() -> &'static Policy {
     static POLICY: OnceLock<Policy> = OnceLock::new();
     POLICY.get_or_init(|| {
         let p = parse(POLICY_JSON);
-        assert_eq!(p.schema, "thorndike-clean-policy/1", "clean-policy schema 版本不符");
+        assert_eq!(p.schema, "sep-cn-clean-policy/1", "clean-policy schema 版本不符");
         p
     })
 }
 
+/// 按 kind 取类（089 SEP-058：不再为未知 kind 提供 1 MiB／7 天静默兜底；
+/// 调用方直接持有 `ClassPolicy`，拼错类名在编译期／策略单测即暴露）。
 pub(crate) fn class(kind: &str) -> Option<&'static ClassPolicy> {
     policy().classes.iter().find(|c| c.kind == kind)
 }
 
-pub(crate) fn budget_bytes(kind: &str) -> u64 {
-    class(kind).map_or(1024 * 1024, ClassPolicy::budget_bytes)
-}
-
-pub(crate) fn retention_days(kind: &str) -> u32 {
-    class(kind).map_or(7, |c| c.retention_days)
+/// 策略内必备类（合成候选如 `.vitepress/dist-*` 的类由策略保证存在，缺类即数据错误）。
+pub(crate) fn require_class(kind: &str) -> &'static ClassPolicy {
+    class(kind).unwrap_or_else(|| panic!("rules/clean-policy.json 缺少 class：{kind}"))
 }
 
 #[cfg(test)]
@@ -120,7 +110,7 @@ mod tests {
     #[test]
     fn policy_is_well_formed() {
         let p = policy();
-        assert!(p.adr.contains("ADR-0174"));
+        assert!(p.adr.contains("ADR-0147"));
         assert!(!p.classes.is_empty());
         assert!(!p.protected_paths.is_empty());
         assert!(!p.never_delete.is_empty());
@@ -155,11 +145,12 @@ mod tests {
 
     #[test]
     fn budgets_match_adr_0111() {
-        assert_eq!(budget_bytes("rust-build"), 4 * 1024 * 1024 * 1024);
-        assert_eq!(budget_bytes("build-accel"), 2 * 1024 * 1024 * 1024);
-        assert_eq!(budget_bytes("tool-cache"), 1024 * 1024 * 1024);
-        assert_eq!(budget_bytes("python-cache"), 100 * 1024 * 1024);
-        assert_eq!(retention_days("run-report"), 30);
-        assert_eq!(retention_days("session-draft"), 7);
+        assert_eq!(require_class("rust-build").budget_bytes(), 4 * 1024 * 1024 * 1024);
+        assert_eq!(require_class("build-accel").budget_bytes(), 2 * 1024 * 1024 * 1024);
+        assert_eq!(require_class("tool-cache").budget_bytes(), 1024 * 1024 * 1024);
+        assert_eq!(require_class("python-cache").budget_bytes(), 100 * 1024 * 1024);
+        assert_eq!(require_class("run-report").retention_days, 30);
+        assert_eq!(require_class("session-draft").retention_days, 7);
+        assert!(class("no-such-kind").is_none(), "未知 kind 不得被静默兜底");
     }
 }

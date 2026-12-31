@@ -114,7 +114,6 @@ pub struct Cli {
 }
 
 #[derive(Debug, Subcommand)]
-#[allow(clippy::large_enum_variant)]
 pub enum Command {
     /// 判据检查（R3–R4 迁移）
     Check {
@@ -179,6 +178,9 @@ pub enum Command {
         /// 允许删除站点产物（.vitepress/dist、public/mathjax）
         #[arg(long)]
         include_site: bool,
+        /// 缓存模式下无视保留期，立即清理 rust-build 的 debug／incremental（仍保留 release）
+        #[arg(long)]
+        force: bool,
     },
     /// 六轴审计（R7 迁移）
     Audit {
@@ -203,7 +205,7 @@ pub enum Command {
         #[command(subcommand)]
         command: TaskCommand,
     },
-    /// LLM 初译 JSONL 账本（承 SEP-CN ADR-0140）
+    /// LLM 初译 JSONL 账本（ADR-0140）
     Ledger {
         #[command(subcommand)]
         command: crate::ledger::LedgerCommand,
@@ -212,6 +214,11 @@ pub enum Command {
     Sync {
         #[command(subcommand)]
         command: SyncCommand,
+    },
+    /// 子代理切片校验与边界审计（ADR-0153）
+    Slice {
+        #[command(subcommand)]
+        command: crate::slice::SliceCommand,
     },
     /// 全量回源 sha 核对（1.3 阶段迁移，批量只读审计）
     DriftScan {
@@ -312,6 +319,11 @@ pub enum Command {
         #[arg(long)]
         quiet: bool,
     },
+    /// 多语种译本对照归档（083；ADR-0132）
+    Xref {
+        #[command(subcommand)]
+        command: crate::xref::XrefCommand,
+    },
     /// 目录与规格索引（1.1 阶段迁移）
     Specs {
         #[command(subcommand)]
@@ -387,7 +399,7 @@ pub enum Command {
         /// 结果目录（默认 specs/062-phase12-recheck/results）
         #[arg(long = "out-dir")]
         out_dir: Option<PathBuf>,
-        /// 干跑：不写任何文件
+        /// 干跑：不写任何文件（须与 --no-fetch 同用）
         #[arg(long = "no-write")]
         no_write: bool,
     },
@@ -411,6 +423,8 @@ pub(crate) fn dispatch(command: Command, root: &Path) -> Envelope {
         | Command::DetectUpdates { .. } => fetch::dispatch(command, root),
         Command::Termbase { .. } | Command::Merkle { .. } | Command::Registry { .. } => term::dispatch(command, root),
         Command::Catalog { .. } | Command::Specs { .. } | Command::Convert { .. } => catalog::dispatch(command, root),
+        Command::Xref { .. } => crate::xref::dispatch(&command, root),
+        Command::Slice { command } => crate::slice::run(root, command.clone()),
         Command::Journal { .. } => journal::dispatch(command, root),
         Command::Ledger { command } => crate::ledger::run(root, command.clone()),
         Command::Clean { .. }

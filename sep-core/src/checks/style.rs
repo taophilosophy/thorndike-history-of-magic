@@ -1,4 +1,3 @@
-#![allow(clippy::collapsible_if, clippy::too_many_arguments)]
 //! `sep check style`：体例检查（064 T082；宪法 VI / FR-015）。
 //!
 //! 逐行移植 `tools/check_style.py`。17 处 lookaround 按 T080 处置表保留原式，
@@ -15,6 +14,8 @@ use std::sync::LazyLock;
 
 const HAN: &str = r"\u4e00-\u9fff\u3400-\u4dbf";
 const AFTER_PUNCT: &str = "，。、；：？！）】》”’…—（《,.!?)]}";
+
+type CheckFileResult = Result<(Vec<Issue>, Vec<Issue>), String>;
 
 static HTML_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"</?[a-zA-Z][^>]*>").unwrap());
 static ASCIIART_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\b(?:xref|link):[^\s\[]*\[").unwrap());
@@ -99,10 +100,10 @@ struct Report {
     warnings: Option<Vec<Issue>>,
 }
 
-fn read_text(path: &Path) -> Option<String> {
-    let bytes = fs::read(path).ok()?;
+fn read_text(path: &Path) -> std::io::Result<String> {
+    let bytes = fs::read(path)?;
     let bytes = bytes.strip_prefix(&[0xef, 0xbb, 0xbf]).unwrap_or(&bytes);
-    Some(String::from_utf8_lossy(bytes).to_string())
+    Ok(String::from_utf8_lossy(bytes).to_string())
 }
 
 /// Python `str.splitlines()` 的切分面（\n、\r\n、\r、\v、\f、\x1c-\x1e、\x85、\u2028、\u2029）。
@@ -205,6 +206,17 @@ fn py_char_repr(c: char) -> String {
 
 /// 命中处前后各取 pad 个字符（避免按字节切在 CJK 中间）。
 fn window(text: &str, start: usize, end: usize, pad: usize) -> String {
+    let mut start = start.min(text.len());
+    while start > 0 && !text.is_char_boundary(start) {
+        start -= 1;
+    }
+    let mut end = end.min(text.len());
+    while end < text.len() && !text.is_char_boundary(end) {
+        end += 1;
+    }
+    if start > end {
+        start = end;
+    }
     let pre: String = text[..start]
         .chars()
         .rev()
@@ -228,20 +240,18 @@ fn mask_start_quote(seg: &str) -> String {
         if chars.get(i) == Some(&'A') {
             continue;
         }
-        if chars.get(i) == Some(&'\u{2018}') {
-            if let Some(close) = seg
+        if chars.get(i) == Some(&'\u{2018}')
+            && let Some(close) = seg
                 .chars()
                 .enumerate()
                 .skip(i + 1)
                 .find(|(_, c)| *c == '\u{2019}')
                 .map(|(k, _)| k)
-            {
-                if chars.get(close) != Some(&'A') {
-                    chars[i] = 'A';
-                    chars[close] = 'A';
-                    continue;
-                }
-            }
+            && chars.get(close) != Some(&'A')
+        {
+            chars[i] = 'A';
+            chars[close] = 'A';
+            continue;
         }
         chars[i] = 'A';
     }
@@ -316,7 +326,35 @@ fn connector_line(path: &str, lineno: usize, line: &str, warnings: &mut Vec<Issu
     }
 }
 
+/// 单行检查（测试与独立调用用）：引号配对状态以本行起止，结束时不配对即报。
+#[cfg(test)]
 fn check_line(path: &str, lineno: usize, line: &str, issues: &mut Vec<Issue>) {
+    let mut parity = [0i32; 2];
+    check_line_tracked(path, lineno, line, issues, &mut parity);
+    report_unbalanced(path, lineno, &mut parity, issues, line);
+}
+
+/// 跨行引号配对状态（089 SEP-041）：`[双引号, 单引号]` 深度跨行保持，不再逐行误报合法跨行引文。
+fn report_unbalanced(path: &str, lineno: usize, parity: &mut [i32; 2], issues: &mut Vec<Issue>, sample: &str) {
+    let pairs = [('\u{201c}', '\u{201d}'), ('\u{2018}', '\u{2019}')];
+    for (idx, (lo, hi)) in pairs.into_iter().enumerate() {
+        let depth = parity[idx];
+        if depth != 0 {
+            issues.push(Issue {
+                path: path.to_string(),
+                line: lineno,
+                rule: "curly-quotes",
+                detail: format!(
+                    "引号不成对（{lo}…{hi} 差 {depth}）: {}",
+                    sample.trim().chars().take(40).collect::<String>()
+                ),
+            });
+            parity[idx] = 0;
+        }
+    }
+}
+
+fn check_line_tracked(path: &str, lineno: usize, line: &str, issues: &mut Vec<Issue>, parity: &mut [i32; 2]) {
     for (is_code, seg) in segments(line) {
         if is_code || seg.is_empty() {
             continue;
@@ -367,39 +405,31 @@ fn check_line(path: &str, lineno: usize, line: &str, issues: &mut Vec<Issue>) {
                     rule: "quote-spacing",
                     detail: format!(
                         "引号与西文/数字之间缺半角空格: …{}…",
-                        window(&seg, m.start(), m.end(), 8)
+                        window(&qs, m.start(), m.end(), 8)
                     ),
                 });
             }
         }
-        for (lo, hi) in [('\u{201c}', '\u{201d}'), ('\u{2018}', '\u{2019}')] {
-            let mut depth = 0i32;
+        for (idx, (lo, hi)) in [('\u{201c}', '\u{201d}'), ('\u{2018}', '\u{2019}')]
+            .into_iter()
+            .enumerate()
+        {
+            let depth = &mut parity[idx];
             for ch in stripped.chars() {
                 if ch == lo {
-                    depth += 1;
+                    *depth += 1;
                 } else if ch == hi {
-                    depth -= 1;
-                    if depth < 0 {
+                    *depth -= 1;
+                    if *depth < 0 {
                         issues.push(Issue {
                             path: path.to_string(),
                             line: lineno,
                             rule: "curly-quotes",
                             detail: format!("右引号先于左引号: {}", seg.trim().chars().take(40).collect::<String>()),
                         });
-                        depth = 0;
+                        *depth = 0;
                     }
                 }
-            }
-            if depth != 0 {
-                issues.push(Issue {
-                    path: path.to_string(),
-                    line: lineno,
-                    rule: "curly-quotes",
-                    detail: format!(
-                        "引号不成对（{lo}…{hi} 差 {depth}）: {}",
-                        seg.trim().chars().take(40).collect::<String>()
-                    ),
-                });
             }
         }
         // italic-cjk
@@ -443,45 +473,47 @@ fn check_line(path: &str, lineno: usize, line: &str, issues: &mut Vec<Issue>) {
                 None
             };
             let after = seg[end..].chars().next();
-            if let Some(b) = before {
-                if !" \t".contains(b) && !"（“‘【《—…，。、；：？！）】》”’".contains(b) {
-                    let s0 = seg[..start]
-                        .chars()
-                        .rev()
-                        .take(8)
-                        .collect::<Vec<_>>()
-                        .into_iter()
-                        .rev()
-                        .collect::<String>();
-                    issues.push(Issue {
-                        path: path.to_string(),
-                        line: lineno,
-                        rule: "bold-spacing",
-                        detail: format!(
-                            "** 前缺空格: …{}",
-                            format!("{s0}{}", &seg[start..end]).chars().take(30).collect::<String>()
-                        ),
-                    });
-                }
+            if let Some(b) = before
+                && !" \t".contains(b)
+                && !"（“‘【《—…，。、；：？！）】》”’".contains(b)
+            {
+                let s0 = seg[..start]
+                    .chars()
+                    .rev()
+                    .take(8)
+                    .collect::<Vec<_>>()
+                    .into_iter()
+                    .rev()
+                    .collect::<String>();
+                issues.push(Issue {
+                    path: path.to_string(),
+                    line: lineno,
+                    rule: "bold-spacing",
+                    detail: format!(
+                        "** 前缺空格: …{}",
+                        format!("{s0}{}", &seg[start..end]).chars().take(30).collect::<String>()
+                    ),
+                });
             }
-            if let Some(a) = after {
-                if !" \t".contains(a) && !AFTER_PUNCT.contains(a) {
-                    let tail: String = seg[start..].chars().take(seg[start..end].chars().count() + 8).collect();
-                    let last30: String = tail
-                        .chars()
-                        .rev()
-                        .take(30)
-                        .collect::<Vec<_>>()
-                        .into_iter()
-                        .rev()
-                        .collect();
-                    issues.push(Issue {
-                        path: path.to_string(),
-                        line: lineno,
-                        rule: "bold-spacing",
-                        detail: format!("** 后缺空格: {last30}…"),
-                    });
-                }
+            if let Some(a) = after
+                && !" \t".contains(a)
+                && !AFTER_PUNCT.contains(a)
+            {
+                let tail: String = seg[start..].chars().take(seg[start..end].chars().count() + 8).collect();
+                let last30: String = tail
+                    .chars()
+                    .rev()
+                    .take(30)
+                    .collect::<Vec<_>>()
+                    .into_iter()
+                    .rev()
+                    .collect();
+                issues.push(Issue {
+                    path: path.to_string(),
+                    line: lineno,
+                    rule: "bold-spacing",
+                    detail: format!("** 后缺空格: {last30}…"),
+                });
             }
         }
         // cjk-spacing
@@ -545,15 +577,16 @@ fn replace_if_space(re: &Regex, text: &str) -> String {
     out
 }
 
-fn check_file(path: &str, root: &Path, connector: bool) -> (Vec<Issue>, Vec<Issue>) {
+fn check_file(path: &str, root: &Path, connector: bool) -> Result<(Vec<Issue>, Vec<Issue>), String> {
     let mut issues = Vec::new();
     let mut warnings = Vec::new();
-    let Some(text) = read_text(&root.join(path)) else {
-        return (issues, warnings);
-    };
+    let text = read_text(&root.join(path)).map_err(|e| format!("读取 {path} 失败：{e}"))?;
     let mut fence_open = false;
     let mut in_bib = false;
     let mut bib_lvl = 0usize;
+    let mut parity = [0i32; 2];
+    let mut last_line = String::new();
+    let mut last_lineno = 0usize;
     for (i, line) in splitlines(&text).into_iter().enumerate() {
         let lineno = i + 1;
         if line.trim_start().starts_with("```") {
@@ -595,20 +628,26 @@ fn check_file(path: &str, root: &Path, connector: bool) -> (Vec<Issue>, Vec<Issu
         if connector && !in_bib {
             connector_line(path, lineno, line, &mut warnings);
         }
-        check_line(path, lineno, line, &mut issues);
+        check_line_tracked(path, lineno, line, &mut issues, &mut parity);
+        last_line = line.to_string();
+        last_lineno = lineno;
     }
-    (issues, warnings)
+    report_unbalanced(path, last_lineno, &mut parity, &mut issues, &last_line);
+    Ok((issues, warnings))
 }
 
-fn collect_md(path: &Path, out: &mut Vec<PathBuf>) {
+fn collect_md(path: &Path, out: &mut Vec<PathBuf>) -> Result<(), String> {
     if path.is_dir() {
-        let mut entries: Vec<PathBuf> = fs::read_dir(path)
-            .map(|r| r.flatten().map(|e| e.path()).collect())
-            .unwrap_or_default();
+        let rd = fs::read_dir(path).map_err(|e| format!("读取目录 {} 失败：{e}", path.display()))?;
+        let mut entries: Vec<PathBuf> = Vec::new();
+        for entry in rd {
+            let entry = entry.map_err(|e| format!("读取目录项 {} 失败：{e}", path.display()))?;
+            entries.push(entry.path());
+        }
         entries.sort();
         for p in entries {
             if p.is_dir() {
-                collect_md(&p, out);
+                collect_md(&p, out)?;
             } else if p.extension().is_some_and(|e| e == "md") {
                 out.push(p);
             }
@@ -616,6 +655,7 @@ fn collect_md(path: &Path, out: &mut Vec<PathBuf>) {
     } else if path.exists() {
         out.push(path.to_path_buf());
     }
+    Ok(())
 }
 
 pub fn run(root: &Path, paths: &[String], connector: bool) -> Envelope {
@@ -624,6 +664,8 @@ pub fn run(root: &Path, paths: &[String], connector: bool) -> Envelope {
             .with_errors(vec![Diagnostic::error("E_INPUT", "用法: sep check style <路径>...")]);
     }
     let mut files: Vec<String> = Vec::new();
+    let mut missing: Vec<String> = Vec::new();
+    let mut collect_errors: Vec<String> = Vec::new();
     for raw in paths {
         let p = if Path::new(raw).is_absolute() {
             PathBuf::from(raw)
@@ -631,11 +673,15 @@ pub fn run(root: &Path, paths: &[String], connector: bool) -> Envelope {
             root.join(raw)
         };
         if !p.exists() {
+            missing.push(raw.clone());
             continue;
         }
         let before = files.len();
         let mut collected = Vec::new();
-        collect_md(&p, &mut collected);
+        if let Err(e) = collect_md(&p, &mut collected) {
+            collect_errors.push(e);
+            continue;
+        }
         for f in collected {
             let rel = f
                 .strip_prefix(root)
@@ -643,21 +689,43 @@ pub fn run(root: &Path, paths: &[String], connector: bool) -> Envelope {
                 .unwrap_or_else(|_| f.to_string_lossy().replace('\\', "/"));
             files.push(rel);
         }
-        if files.len() == before && p.exists() && p.is_file() {
+        if files.len() == before && p.is_file() {
             files.push(raw.replace('\\', "/"));
         }
+    }
+    if !missing.is_empty() || !collect_errors.is_empty() {
+        let mut errors: Vec<Diagnostic> = missing
+            .iter()
+            .map(|p| Diagnostic::error("E_INPUT_MISSING", format!("找不到文件：{p}")))
+            .collect();
+        errors.extend(collect_errors.into_iter().map(|e| Diagnostic::error("E_READ", e)));
+        return Envelope::new("check.style", EXIT_INPUT_MISSING).with_errors(errors);
     }
     // 显式路径一个可检文件都没产出时不空跑绿灯（H3；部分存在时以 files 为准照常检查）。
     if files.is_empty() {
         return Envelope::new("check.style", EXIT_INPUT_MISSING)
             .with_errors(vec![Diagnostic::error("E_INPUT", "指定路径均不存在或不含可检文件")]);
     }
-    let results: Vec<(Vec<Issue>, Vec<Issue>)> = files.par_iter().map(|f| check_file(f, root, connector)).collect();
+    let results: Vec<CheckFileResult> = files.par_iter().map(|f| check_file(f, root, connector)).collect();
     let mut issues = Vec::new();
     let mut warnings = Vec::new();
-    for (file_issues, file_warnings) in &results {
-        issues.extend(file_issues.clone());
-        warnings.extend(file_warnings.clone());
+    let mut read_errors = Vec::new();
+    for result in &results {
+        match result {
+            Ok((file_issues, file_warnings)) => {
+                issues.extend(file_issues.clone());
+                warnings.extend(file_warnings.clone());
+            }
+            Err(e) => read_errors.push(e.clone()),
+        }
+    }
+    if !read_errors.is_empty() {
+        return Envelope::new("check.style", EXIT_INPUT_MISSING).with_errors(
+            read_errors
+                .into_iter()
+                .map(|e| Diagnostic::error("E_READ", e))
+                .collect(),
+        );
     }
     let nfiles = files.len();
     let exit = if issues.is_empty() { EXIT_OK } else { EXIT_VIOLATION };
@@ -753,7 +821,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&root);
         std::fs::create_dir_all(&root).unwrap();
         std::fs::write(root.join("t.md"), text).unwrap();
-        let (issues, _warnings) = check_file("t.md", &root, false);
+        let (issues, _warnings) = check_file("t.md", &root, false).expect("check_file 应可读");
         let _ = std::fs::remove_dir_all(&root);
         issues.into_iter().map(|i| i.rule).collect()
     }
@@ -835,6 +903,75 @@ mod tests {
 
     #[test]
     fn real_unpaired_quote_still_flagged() {
-        assert!(file_issues("unpaired", "观点：有一种‘义务’……去做事情”。\n").contains(&"curly-quotes"));
+        assert!(file_issues("unpaired", "观点：有一种‘义务’……去做事情”。").contains(&"curly-quotes"));
+    }
+
+    #[test]
+    fn multiline_quote_pair_is_not_flagged() {
+        // 089 SEP-041：合法跨行引文不应逐行误报。
+        let rules = file_issues(
+            "multiline-quote",
+            "他说“第一行没有闭合\n第二行仍然在里面”。正文继续。\n",
+        );
+        assert!(rules.is_empty(), "{rules:?}");
+    }
+
+    #[test]
+    fn multiline_unclosed_quote_is_flagged_at_file_end() {
+        let rules = file_issues("multiline-unclosed", "他说“第一行\n第二行仍然没有闭合。\n");
+        assert!(rules.contains(&"curly-quotes"), "{rules:?}");
+    }
+
+    /// B-49：显式路径不存在必须输入缺失，不得空集判净。
+    #[test]
+    fn missing_explicit_path_is_input_missing() {
+        let env = run(Path::new("."), &["definitely/not/here.md".to_string()], false);
+        assert_eq!(env.exit_code, EXIT_INPUT_MISSING, "{env:?}");
+        assert!(
+            env.errors.iter().any(|e| e.code == "E_INPUT_MISSING"),
+            "{:?}",
+            env.errors
+        );
+    }
+
+    /// B-49：显式存在的空目录仍是合法空集合，按既有契约退出 0。
+    #[test]
+    #[ignore = "本书 H3（ADR-0175）：显式空目录 fail-closed，见 missing_inputs_fail_closed"]
+    fn existing_empty_directory_is_ok() {
+        let root = std::env::temp_dir().join(format!("sep-style-empty-dir-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(&root).unwrap();
+        let env = run(&root, &[".".to_string()], false);
+        assert_eq!(env.exit_code, EXIT_OK, "{env:?}");
+        assert_eq!(env.data["files"], 0);
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// B-50：文件存在但读取失败（用目录占位触发 I/O 错误）必须显式报错，不得判净。
+    #[test]
+    fn unreadable_file_is_error_not_clean() {
+        let root = std::env::temp_dir().join(format!("sep-style-unreadable-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(root.join("not-a-file.md")).unwrap();
+        let err = check_file("not-a-file.md", &root, false).expect_err("读取目录应失败");
+        assert!(err.contains("读取"), "{err}");
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// N5：quote-spacing 的窗口必须按遮蔽串取字节，且不能切在中文引号中间。
+    #[test]
+    fn window_handles_char_boundaries_and_quote_spacing_uses_masked_text() {
+        let s = "右“引号”与x相邻";
+        assert!(window(s, 0, s.len(), 8).contains('引'));
+        let mut issues = Vec::new();
+        let mut parity = [0i32; 2];
+        check_line_tracked(
+            "zh/x/demo.md",
+            1,
+            "前置中文“引号”紧贴x以及后文。",
+            &mut issues,
+            &mut parity,
+        );
+        report_unbalanced("zh/x/demo.md", 1, &mut parity, &mut issues, "末行");
     }
 }

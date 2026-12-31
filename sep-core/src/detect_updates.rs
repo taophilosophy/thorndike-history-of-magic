@@ -404,23 +404,38 @@ fn render_queue_md(doc: &Value) -> String {
     l.join("\n")
 }
 
+/// `sep detect-updates` 的运行参数（具名结构，避免长参数列表）。
+pub struct RunArgs<'a> {
+    pub new_html: Option<&'a str>,
+    pub feed: Option<&'a str>,
+    pub months: i64,
+    pub archinfo: bool,
+    pub archinfo_max: usize,
+    pub only: Option<&'a [String]>,
+    pub out: Option<&'a str>,
+    pub md: Option<&'a str>,
+    pub verify_web: bool,
+    pub no_write: bool,
+    pub en_lint_gate: bool,
+    pub quiet: bool,
+}
+
 /// CLI 入口：`sep detect-updates ...`。
-#[allow(clippy::too_many_arguments)]
-pub fn run(
-    root: &Path,
-    new_html: Option<&str>,
-    feed: Option<&str>,
-    months: i64,
-    archinfo: bool,
-    archinfo_max: usize,
-    only: Option<&[String]>,
-    out: Option<&str>,
-    md: Option<&str>,
-    verify_web: bool,
-    no_write: bool,
-    en_lint_gate: bool,
-    quiet: bool,
-) -> Envelope {
+pub fn run(root: &Path, args: RunArgs<'_>) -> Envelope {
+    let RunArgs {
+        new_html,
+        feed,
+        months,
+        archinfo,
+        archinfo_max,
+        only,
+        out,
+        md,
+        verify_web,
+        no_write,
+        en_lint_gate,
+        quiet,
+    } = args;
     let mut sources = serde_json::Map::new();
     let text = match new_html {
         Some(p) => {
@@ -469,7 +484,15 @@ pub fn run(
 
     let feed_items = match feed {
         Some(p) => {
-            let t = std::fs::read_to_string(p).unwrap_or_default();
+            let t = match std::fs::read_to_string(p) {
+                Ok(t) => t,
+                Err(e) => {
+                    return Envelope::new("detect-updates", EXIT_INPUT_MISSING).with_errors(vec![Diagnostic::error(
+                        "E_INPUT_MISSING",
+                        format!("显式 --feed 不可读：{p}（{e}）"),
+                    )]);
+                }
+            };
             let f = parse_feed(&t);
             sources.insert(
                 "feed".into(),
@@ -560,7 +583,7 @@ pub fn run(
             let _ = std::fs::create_dir_all(parent);
         }
         let text = serde_json::to_string_pretty(&doc).unwrap_or_default() + "\n";
-        if let Err(e) = std::fs::write(&dst, text) {
+        if let Err(e) = crate::atomic_file::write_atomic_str(&dst, &text) {
             return Envelope::new("detect-updates", EXIT_DATA_ERROR)
                 .with_errors(vec![Diagnostic::error("E_WRITE", e.to_string())]);
         }
@@ -572,7 +595,10 @@ pub fn run(
         } else {
             root.join(md)
         };
-        let _ = std::fs::write(dst, render_queue_md(&doc) + "\n");
+        if let Err(e) = crate::atomic_file::write_atomic_str(&dst, &(render_queue_md(&doc) + "\n")) {
+            return Envelope::new("detect-updates", EXIT_DATA_ERROR)
+                .with_errors(vec![Diagnostic::error("E_WRITE", format!("写队列 Markdown 失败：{e}"))]);
+        }
     }
     // 1.3 门（073-A2.5b）：队列中本地有 en 件的复检；默认只报告，
     // `--en-lint-gate` 时超限退出码 1（队列自身不改变退出码）。
@@ -704,5 +730,61 @@ mod tests {
         assert!(q.iter().any(|r| r["slug"] == "hamann" && r["action"] == "update"));
         let ham = q.iter().find(|r| r["slug"] == "hamann").unwrap();
         assert!(ham["sources"].as_array().unwrap().len() >= 2, "{ham}");
+    }
+
+    /// C-47：显式 --feed 路径缺失或不可读必须硬错，不得静默记 unavailable 后成功。
+    #[test]
+    fn explicit_unreadable_feed_is_input_missing() {
+        let nanos = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos())
+            .unwrap_or(0);
+        let root = std::env::temp_dir().join(format!("sep-detect-feed-{}-{nanos}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(root.join("baseline")).unwrap();
+        std::fs::write(root.join("baseline/entries.json"), r#"{"entries": []}"#).unwrap();
+        let html = root.join("new.html");
+        std::fs::write(
+            &html,
+            r#"<ul><li><a href="entries/old/"><strong>Old</strong></a> [NEW: <em>January 02, 2020</em>]</li></ul>"#,
+        )
+        .unwrap();
+        let feed = root.join("missing-sep.xml");
+        let new_html = html.to_str().unwrap();
+        let feed_path = feed.to_str().unwrap();
+        fn args<'a>(new_html: &'a str, feed: &'a str) -> RunArgs<'a> {
+            RunArgs {
+                new_html: Some(new_html),
+                feed: Some(feed),
+                months: 3,
+                archinfo: false,
+                archinfo_max: 0,
+                only: None,
+                out: None,
+                md: None,
+                verify_web: false,
+                no_write: true,
+                en_lint_gate: false,
+                quiet: false,
+            }
+        }
+        let env = run(&root, args(new_html, feed_path));
+        assert_eq!(env.exit_code, EXIT_INPUT_MISSING, "{:?}", env.errors);
+        assert!(
+            env.errors
+                .iter()
+                .any(|e| e.code == "E_INPUT_MISSING" && e.message.contains("missing-sep.xml")),
+            "{:?}",
+            env.errors
+        );
+        std::fs::write(&feed, b"\xff\xfe").unwrap();
+        let env = run(&root, args(new_html, feed_path));
+        assert_eq!(env.exit_code, EXIT_INPUT_MISSING, "{:?}", env.errors);
+        assert!(
+            env.errors.iter().any(|e| e.code == "E_INPUT_MISSING"),
+            "{:?}",
+            env.errors
+        );
+        let _ = std::fs::remove_dir_all(&root);
     }
 }

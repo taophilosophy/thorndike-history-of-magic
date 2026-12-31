@@ -81,17 +81,20 @@ fn table_paths(root: &Path) -> Result<BTreeSet<String>, String> {
     Ok(paths)
 }
 
-fn check_l1(root: &Path, declared: &BTreeSet<String>) -> Vec<String> {
-    let Ok(rd) = std::fs::read_dir(root) else {
-        return Vec::new();
-    };
-    let mut out: Vec<String> = rd
-        .filter_map(|e| e.ok())
-        .filter_map(|e| e.file_name().into_string().ok())
-        .filter(|n| !declared.contains(n))
-        .collect();
+fn check_l1(root: &Path, declared: &BTreeSet<String>) -> Result<Vec<String>, String> {
+    let rd = std::fs::read_dir(root).map_err(|e| format!("读根目录失败：{e}"))?;
+    let mut out = Vec::new();
+    for entry in rd {
+        let entry = entry.map_err(|e| format!("遍历根目录失败：{e}"))?;
+        let Some(name) = entry.file_name().into_string().ok() else {
+            return Err(format!("根目录条目名非 UTF-8：{}", entry.path().display()));
+        };
+        if !declared.contains(&name) {
+            out.push(name);
+        }
+    }
     out.sort();
-    out
+    Ok(out)
 }
 
 fn check_l3(root: &Path, layout: &Value) -> Vec<Value> {
@@ -156,6 +159,7 @@ fn check_l4(root: &Path, layout: &Value) -> (Vec<Value>, Vec<Value>) {
     let mut hard: Vec<Value> = Vec::new();
     let mut warn: Vec<Value> = Vec::new();
     let Ok(rd) = std::fs::read_dir(&base) else {
+        hard.push(json!(["specs/", "目录不可读"]));
         return (hard, warn);
     };
     let mut names: Vec<String> = rd
@@ -187,7 +191,10 @@ fn check_l4(root: &Path, layout: &Value) -> (Vec<Value>, Vec<Value>) {
                 }
                 (dirs, files)
             }
-            Err(_) => continue,
+            Err(e) => {
+                hard.push(json!([rel, format!("子目录不可读：{e}")]));
+                continue;
+            }
         };
         let exc = legacy.get(&rel);
         for c in dirs.intersection(&forbidden) {
@@ -246,7 +253,10 @@ pub fn run(root: &Path) -> Envelope {
         Ok(v) => v,
         Err(err) => return err_env(err),
     };
-    let l1 = check_l1(root, &declared);
+    let l1 = match check_l1(root, &declared) {
+        Ok(v) => v,
+        Err(err) => return err_env(err),
+    };
     let (l2_missing, l2_extra) = check_l2(&declared, &table);
     let l3 = check_l3(root, &layout);
     let (l4, l4_warn) = check_l4(root, &layout);
@@ -305,7 +315,7 @@ mod tests {
         std::fs::create_dir_all(root.join("zh")).unwrap();
         std::fs::create_dir_all(root.join("extra")).unwrap();
         let declared: std::collections::BTreeSet<String> = ["zh".to_string()].into_iter().collect();
-        let bad = check_l1(&root, &declared);
+        let bad = check_l1(&root, &declared).expect("根目录可读");
         assert_eq!(bad, vec!["extra".to_string()]);
         let _ = std::fs::remove_dir_all(&root);
     }
@@ -336,7 +346,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
     fn declared_paths_cover_containers() {
         let declared = declared_paths(&repo_layout());
         for p in ["rules", "specs", "en", "html", "zh", ".github", "AGENTS.md"] {
@@ -384,7 +394,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
     fn l4_root_json_flagged_and_exception_allowed() {
         let root = temp("l4-json");
         mk_spec(&root, "001-demo", &["spec.md", "ledger.json"]);
@@ -405,7 +415,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
     fn l4_execution_log_pair_and_bad_dirname() {
         let root = temp("l4-pair");
         mk_spec(&root, "001-demo", &["spec.md", "execution-log.md", "execution-log/"]);

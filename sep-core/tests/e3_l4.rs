@@ -17,7 +17,7 @@ fn rows(text: &str) -> Vec<Vec<&str>> {
 }
 
 #[test]
-#[ignore]
+#[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
 fn l4_pool_all_classified_and_q_list_matches() {
     let root = repo_root();
     let base = root.join("specs/073-residual-consolidation/results");

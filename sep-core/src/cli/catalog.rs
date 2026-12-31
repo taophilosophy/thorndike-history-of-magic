@@ -82,6 +82,8 @@ pub enum CatalogCommand {
     },
     /// mu-lu-s 去重
     MuLuSDedupe,
+    /// mu-lu-s 归类账重建：从 zh/mu-lu-s.md 抽 rows＋骨架写 baseline/mulu-map.json
+    BuildMulu,
     /// 存量文件名 → slug 改名计划（dry-run JSON）
     MigratePlan,
 }
@@ -146,6 +148,9 @@ pub enum ConvertCommand {
         /// 与 en/ 的归一镜像（ADR-0121）比对（12-07 全量归一后的生产口径）
         #[arg(long)]
         normalize: bool,
+        /// 显式允许 tasks/ 下无任务（默认拒绝零检查通过）
+        #[arg(long = "allow-empty")]
+        allow_empty: bool,
     },
     /// zh/SUMMARY.md → en/SUMMARY.md 镜像（默认 dry-run）
     Summary {
@@ -192,6 +197,7 @@ pub(super) fn dispatch(command: Command, root: &Path) -> Envelope {
                 crate::summary_sync::apply_rename(root, &slug, &new_slug, yes)
             }
             CatalogCommand::MuLuSDedupe => crate::summary_sync::mu_lu_s_dedupe(root),
+            CatalogCommand::BuildMulu => crate::summary_sync::build_mulu(root),
             CatalogCommand::MigratePlan => crate::summary_sync::migrate_plan(root),
         },
         Command::Specs { command } => match command {
@@ -211,7 +217,9 @@ pub(super) fn dispatch(command: Command, root: &Path) -> Envelope {
             ConvertCommand::All { write, normalize, from } => {
                 crate::yuanwen::convert_all(root, write, normalize, from.as_deref())
             }
-            ConvertCommand::CheckAll { normalize } => crate::yuanwen::check_all(root, normalize),
+            ConvertCommand::CheckAll { normalize, allow_empty } => {
+                crate::yuanwen::check_all_with(root, normalize, allow_empty)
+            }
             ConvertCommand::Summary { write } => crate::yuanwen::write_summary(root, write),
         },
         other => wrong_domain("catalog", &other),

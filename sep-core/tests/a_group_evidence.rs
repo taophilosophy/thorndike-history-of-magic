@@ -25,7 +25,7 @@ fn read_json(path: &Path) -> Value {
 }
 
 #[test]
-#[ignore]
+#[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
 fn a5_1_gap_tsv_verdicts_and_entries_consistent() {
     let root = repo_root();
     let gap_path = root.join("specs/073-residual-consolidation/results/supplement-ledger-gap.tsv");
@@ -75,7 +75,7 @@ fn a5_1_gap_tsv_verdicts_and_entries_consistent() {
 }
 
 #[test]
-#[ignore]
+#[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
 fn a5_2_catalog_bundle_complete_and_projection_consistent() {
     let root = repo_root();
     let catalog = read_json(&root.join("baseline/catalog.json"));
@@ -94,7 +94,7 @@ fn a5_2_catalog_bundle_complete_and_projection_consistent() {
 }
 
 #[test]
-#[ignore]
+#[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
 fn a5_6_tasks_have_new_fields_and_no_legacy_zh_doc() {
     let root = repo_root();
     let mut count = 0usize;
@@ -128,7 +128,7 @@ fn a5_6_tasks_have_new_fields_and_no_legacy_zh_doc() {
 }
 
 #[test]
-#[ignore]
+#[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
 fn a1_5_a1_6_anchor_evidence_snapshot_consistent() {
     let root = repo_root();
     let base = root.join("specs/073-residual-consolidation/results");

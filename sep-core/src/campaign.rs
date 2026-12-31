@@ -72,16 +72,11 @@ fn load_ledger(path: &Path) -> Result<Value, String> {
         return Ok(json!({"version": 1, "batches": {}}));
     }
     let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
-    let doc: Value = serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
-    if !doc.is_object() {
-        return Err(format!("{} 根须为 JSON 对象", path.display()));
+    let v: Value = serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
+    if !v.is_object() {
+        return Err(format!("{}: ledger 顶层须为 JSON 对象", path.display()));
     }
-    if let Some(batches) = doc.get("batches")
-        && !batches.is_object()
-    {
-        return Err(format!("{} 的 batches 须为 JSON 对象", path.display()));
-    }
-    Ok(doc)
+    Ok(v)
 }
 
 fn to_indent1<T: Serialize>(v: &T) -> String {
@@ -92,10 +87,19 @@ fn to_indent1<T: Serialize>(v: &T) -> String {
     String::from_utf8(buf).expect("utf8")
 }
 
+/// 同目录临时文件写入后 rename；rename 失败时清理临时文件，不留半截目标。
+/// 同目录唯一临时文件原子替换；绝不先删目标正本，失败由 guard 清理临时文件。
+fn write_atomic(path: &Path, text: &str) -> Result<(), String> {
+    crate::atomic_file::write_atomic_str(path, text).map_err(|e| format!("替换失败 {}：{e}", path.display()))
+}
+
 fn save_ledger(path: &Path, d: &mut Value) -> Result<(), String> {
+    if !d.is_object() {
+        return Err(format!("{}: ledger 顶层须为 JSON 对象，拒绝写入", path.display()));
+    }
     d["updated_at"] = Value::String(crate::task::now_iso());
     let text = format!("{}\n", to_indent1(d));
-    crate::atomic_file::write_atomic(path, text.as_bytes()).map_err(|e| format!("{}: {e}", path.display()))
+    write_atomic(path, &text)
 }
 
 fn batches_mut(d: &mut Value) -> &mut Map<String, Value> {
@@ -146,7 +150,13 @@ fn baseline_slugs(root: &Path) -> Result<HashSet<String>, String> {
         .collect())
 }
 
-fn batch_counts(root: &Path, letter: &str, entries: &[(String, String)], base: &HashSet<String>) -> Counts {
+fn batch_counts(
+    root: &Path,
+    letter: &str,
+    entries: &[(String, String)],
+    base: &HashSet<String>,
+    warnings: &mut Vec<Diagnostic>,
+) -> Counts {
     let mut total = 0;
     let mut baseline = 0;
     let mut yuanwen = 0;
@@ -163,12 +173,26 @@ fn batch_counts(root: &Path, letter: &str, entries: &[(String, String)], base: &
             yuanwen += 1;
         }
         let tp = root.join("tasks").join(letter).join(format!("{slug}.json"));
-        if tp.is_file()
-            && let Ok(text) = std::fs::read_to_string(&tp)
-            && let Ok(v) = serde_json::from_str::<Value>(&text)
-            && v.get("state").and_then(Value::as_str) == Some("done")
-        {
-            done += 1;
+        match std::fs::read_to_string(&tp) {
+            Ok(text) => match serde_json::from_str::<Value>(&text) {
+                Ok(v) => match v.get("state").and_then(Value::as_str) {
+                    Some("done") => done += 1,
+                    Some(_) => {}
+                    None => warnings.push(Diagnostic::warn(
+                        "W_TASK_PARSE",
+                        format!("{}: 任务状态缺少 state 字段", rel(root, &tp)),
+                    )),
+                },
+                Err(e) => warnings.push(Diagnostic::warn(
+                    "W_TASK_PARSE",
+                    format!("{}: 任务状态 JSON 不可解析：{e}", rel(root, &tp)),
+                )),
+            },
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+            Err(e) => warnings.push(Diagnostic::warn(
+                "W_TASK_READ",
+                format!("{}: 任务状态读取失败：{e}", rel(root, &tp)),
+            )),
         }
     }
     Counts {
@@ -285,9 +309,10 @@ pub fn run(root: &Path, command: CampaignCommand) -> Envelope {
             let mut rows = Vec::new();
             let mut total_all = 0usize;
             let mut done_all = 0usize;
+            let mut warnings: Vec<Diagnostic> = Vec::new();
             for b in &keys {
                 let meta = d["batches"].get(b).cloned().unwrap_or(json!({}));
-                let c = batch_counts(root, b, &entries, &base);
+                let c = batch_counts(root, b, &entries, &base, &mut warnings);
                 total_all += c.total;
                 done_all += c.done;
                 rows.push(json!({
@@ -306,13 +331,15 @@ pub fn run(root: &Path, command: CampaignCommand) -> Envelope {
             } else {
                 0.0
             };
-            Envelope::new("campaign.status", EXIT_OK).with_data(json!({
-                "rows": rows,
-                "batches": keys.len(),
-                "total": total_all,
-                "done": done_all,
-                "pct": format!("{pct:.1}"),
-            }))
+            Envelope::new("campaign.status", EXIT_OK)
+                .with_warnings(warnings)
+                .with_data(json!({
+                    "rows": rows,
+                    "batches": keys.len(),
+                    "total": total_all,
+                    "done": done_all,
+                    "pct": format!("{pct:.1}"),
+                }))
         }
         CampaignCommand::Claim { batch, session, force } => {
             if !BATCH_RE.is_match(&batch) {
@@ -368,6 +395,9 @@ pub fn run(root: &Path, command: CampaignCommand) -> Envelope {
             }))
         }
         CampaignCommand::Release { batch } => {
+            if !BATCH_RE.is_match(&batch) {
+                return error_json("campaign.release", 2, "批次必须是 1 或 a–z".to_string());
+            }
             let mut d = match load_ledger(&path) {
                 Ok(v) => v,
                 Err(e) => return err("campaign.release", EXIT_DATA_ERROR, e),
@@ -389,6 +419,9 @@ pub fn run(root: &Path, command: CampaignCommand) -> Envelope {
             Envelope::new("campaign.release", EXIT_OK).with_data(json!({"released": batch}))
         }
         CampaignCommand::Advance { batch, phase, note } => {
+            if !BATCH_RE.is_match(&batch) {
+                return error_json("campaign.advance", 2, "批次必须是 1 或 a–z".to_string());
+            }
             if !PHASES.contains(&phase.as_str()) {
                 return error_json("campaign.advance", 2, format!("phase 必须是 {}", PHASES.join("/")));
             }
@@ -442,6 +475,7 @@ pub fn run(root: &Path, command: CampaignCommand) -> Envelope {
                 Err(e) => return err("campaign.next", EXIT_INPUT_MISSING, e),
             };
             let want = phase.filter(|p| PHASES.contains(&p.as_str()));
+            let mut warnings: Vec<Diagnostic> = Vec::new();
             for b in BATCHES {
                 let meta = d["batches"].get(b).cloned().unwrap_or(json!({}));
                 if meta.get("claimed_by").and_then(Value::as_str).is_some() {
@@ -450,7 +484,7 @@ pub fn run(root: &Path, command: CampaignCommand) -> Envelope {
                 if meta.get("phase").and_then(Value::as_str) == Some("done") {
                     continue;
                 }
-                let c = batch_counts(root, b, &entries, &base);
+                let c = batch_counts(root, b, &entries, &base, &mut warnings);
                 if c.done >= c.total && c.total > 0 {
                     continue;
                 }
@@ -460,14 +494,18 @@ pub fn run(root: &Path, command: CampaignCommand) -> Envelope {
                         continue;
                     }
                 }
-                return Envelope::new("campaign.next", EXIT_OK).with_data(json!({
-                    "batch": b,
-                    "phase": meta.get("phase").and_then(Value::as_str).unwrap_or("pending"),
-                    "counts": c,
-                    "tool": "见 specs/005/parallel-design.md 阶段-工具表",
-                }));
+                return Envelope::new("campaign.next", EXIT_OK)
+                    .with_warnings(warnings)
+                    .with_data(json!({
+                        "batch": b,
+                        "phase": meta.get("phase").and_then(Value::as_str).unwrap_or("pending"),
+                        "counts": c,
+                        "tool": "见 specs/005/parallel-design.md 阶段-工具表",
+                    }));
             }
-            Envelope::new("campaign.next", EXIT_OK).with_data(json!({"note": "无可建议批次（全部完成或已认领）"}))
+            Envelope::new("campaign.next", EXIT_OK)
+                .with_warnings(warnings)
+                .with_data(json!({"note": "无可建议批次（全部完成或已认领）"}))
         }
         CampaignCommand::Slugs { batch } => {
             if !BATCH_RE.is_match(&batch) {
@@ -682,6 +720,126 @@ mod tests {
         assert_eq!(env.exit_code, EXIT_INPUT_MISSING);
         let env = run(&root, CampaignCommand::Next { phase: None });
         assert_eq!(env.exit_code, EXIT_INPUT_MISSING);
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn write_atomic_replaces_and_leaves_no_temp() {
+        let root = unique("atomic");
+        let p = root.join("ledger.json");
+        write_atomic(&p, "{\"v\":1}\n").expect("first write");
+        write_atomic(&p, "{\"v\":2}\n").expect("replace");
+        assert_eq!(fs::read_to_string(&p).expect("read"), "{\"v\":2}\n");
+        let names: Vec<String> = fs::read_dir(&root)
+            .expect("dir")
+            .filter_map(Result::ok)
+            .map(|e| e.file_name().to_string_lossy().to_string())
+            .collect();
+        assert_eq!(names, vec!["ledger.json".to_string()], "{names:?}");
+        // 目标为目录时应显式失败，并清掉临时文件
+        let dir_target = root.join("as-dir");
+        fs::create_dir_all(&dir_target).expect("mkdir");
+        assert!(write_atomic(&dir_target, "x").is_err());
+        let leftovers: Vec<String> = fs::read_dir(&root)
+            .expect("dir")
+            .filter_map(Result::ok)
+            .map(|e| e.file_name().to_string_lossy().to_string())
+            .filter(|n| n.ends_with(".tmp"))
+            .collect();
+        assert!(leftovers.is_empty(), "{leftovers:?}");
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn save_ledger_roundtrips_without_temp_residue() {
+        let root = fixture("ledger-atomic");
+        let env = run(&root, CampaignCommand::Init);
+        assert_eq!(env.exit_code, EXIT_OK);
+        let dir = root.join("specs/005-translation-campaign");
+        let ledger = dir.join("ledger.json");
+        let v: Value = serde_json::from_str(&fs::read_to_string(&ledger).expect("ledger")).expect("valid json");
+        assert_eq!(v["version"], 1);
+        assert!(v["updated_at"].is_string());
+        let mut d = v;
+        d["batches"]["a"]["phase"] = json!("fetch");
+        save_ledger(&ledger, &mut d).expect("save");
+        let names: Vec<String> = fs::read_dir(&dir)
+            .expect("dir")
+            .filter_map(Result::ok)
+            .map(|e| e.file_name().to_string_lossy().to_string())
+            .collect();
+        assert_eq!(names, vec!["ledger.json".to_string()], "{names:?}");
+        let saved: Value = serde_json::from_str(&fs::read_to_string(&ledger).expect("re-read")).expect("valid");
+        assert_eq!(saved["batches"]["a"]["phase"], "fetch");
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn advance_and_release_reject_invalid_batch() {
+        let root = fixture("batch-validate");
+        let env = run(&root, CampaignCommand::Init);
+        assert_eq!(env.exit_code, EXIT_OK);
+        let bad = run(
+            &root,
+            CampaignCommand::Advance {
+                batch: "bogus".to_string(),
+                phase: "fetch".to_string(),
+                note: None,
+            },
+        );
+        assert_eq!(bad.exit_code, 2);
+        let bad = run(
+            &root,
+            CampaignCommand::Release {
+                batch: "bogus".to_string(),
+            },
+        );
+        assert_eq!(bad.exit_code, 2);
+        let ledger_text = fs::read_to_string(root.join("specs/005-translation-campaign/ledger.json")).expect("ledger");
+        let ledger: Value = serde_json::from_str(&ledger_text).expect("json");
+        assert!(ledger["batches"].get("bogus").is_none(), "{ledger}");
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn status_surfaces_corrupt_or_unreadable_task_files() {
+        let root = unique("task-errors");
+        write(
+            &root,
+            "zh/SUMMARY.md",
+            "# Table of contents\n\n* [Alpha](a/alpha.md)\n* [A-two](a/a-two.md)\n",
+        );
+        write(
+            &root,
+            "baseline/entries.json",
+            &json!({"entries": [{"slug": "alpha"}, {"slug": "a-two"}]}).to_string(),
+        );
+        write(&root, "tasks/a/alpha.json", "{not json");
+        fs::create_dir_all(root.join("tasks/a/a-two.json")).expect("mkdir");
+        let env = run(
+            &root,
+            CampaignCommand::Status {
+                batch: Some("a".to_string()),
+            },
+        );
+        assert_eq!(env.exit_code, EXIT_OK);
+        assert_eq!(env.data["total"], 2);
+        assert_eq!(env.data["done"], 0);
+        assert_eq!(env.warnings.len(), 2, "{:?}", env.warnings);
+        assert!(
+            env.warnings
+                .iter()
+                .any(|w| w.code == "W_TASK_PARSE" && w.message.contains("alpha.json")),
+            "{:?}",
+            env.warnings
+        );
+        assert!(
+            env.warnings
+                .iter()
+                .any(|w| w.code == "W_TASK_READ" && w.message.contains("a-two.json")),
+            "{:?}",
+            env.warnings
+        );
         fs::remove_dir_all(&root).ok();
     }
 }

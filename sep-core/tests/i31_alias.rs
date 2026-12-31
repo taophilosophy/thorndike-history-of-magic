@@ -60,6 +60,7 @@ fn strip_note(alias: &str) -> &str {
 }
 
 #[test]
+#[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
 fn multi_value_person_aliases_have_no_cross_name_collision() {
     let root = repo_root();
     let terms = entries(&fs::read_to_string(root.join("baseline/termbase/terms.tbx")).expect("读 terms.tbx 失败"));
@@ -85,8 +86,7 @@ fn multi_value_person_aliases_have_no_cross_name_collision() {
         .filter(|(_, alias)| alias.contains('；'))
         .cloned()
         .collect();
-    // 6 条：`764fd02`（波爱修斯主形并键）后由 5 增至 6；golden 随术语登记同步。
-    assert_eq!(multi.len(), 6, "persons 多值 alias 应为 6 条");
+    assert_eq!(multi.len(), 5, "persons 多值 alias 应为 5 条");
 
     for (key, alias) in &multi {
         for a in aliases(alias) {

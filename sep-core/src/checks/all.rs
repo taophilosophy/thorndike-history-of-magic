@@ -45,7 +45,7 @@ fn jobs() -> Vec<Job> {
         ("en-patches", |root| {
             crate::yuanwen::patches::check(root, None, None, true, true, false)
         }),
-        ("style", |root| crate::checks::pairs::run(root, true, true, &[])),
+        ("pairs", |root| crate::checks::pairs::run(root, true, true, &[])),
         ("ledger", |root| crate::checks::taskfile::run(root, true)),
         ("catalog-net", |root| crate::checks::catalog_network::run(root, true)),
         ("standards", |root| crate::checks::standards::run(root)),
@@ -57,9 +57,14 @@ fn jobs() -> Vec<Job> {
             crate::checks::term_concepts::run(root, None, None, "2026-12-01", true)
         }),
         ("term-anchor", |root| crate::checks::term_anchor::run(root, 2.0)),
+        ("termbase-parity", crate::termbase::local_parity_gate),
+        ("collision-parity", crate::checks::collision_parity::run),
         ("citation-overlap", |root| crate::checks::citation_overlap::run(root)),
         ("python-zero", |root| crate::checks::python_zero::run(root)),
+        ("subagent-policy", crate::checks::subagent_policy::run),
         ("toc-titles", |root| crate::checks::toc_titles::run(root)),
+        ("xref", crate::xref::run),
+        ("golden", crate::golden::gate),
     ]
 }
 
@@ -69,8 +74,10 @@ struct Outcome {
     duration_ms: u128,
 }
 
-/// CI 门禁矩阵（本书对应 `.github/workflows/ci.yml` 与 `rules/05/ci-workflows.md`；
-/// 原 SEP-CN `tools/check_all.py` 不适用本书，R-14 零 Python）。`run` 用 `./sep`。
+/// CI 门禁矩阵（单源：`gates()` 即 `sep check --list-gates` 的唯一事实源；与 [`jobs`] 键集一致）。
+/// `run` 字段适配 CI 作业布局：二进制放在 `state/`，故全部门禁写作 `state/sep ...`；
+/// 本地请直接运行 `sep check <key>`（或 `sep check --all`），不要把 `run` 当本地 shell 命令。
+/// 089 SEP-043：旧注释中的 `tools/check_all.py` 与 `./sep` 均已退役，不再存在。
 pub fn gates() -> Vec<(&'static str, &'static str, &'static str)> {
     vec![
         ("summary", "SUMMARY 结构审计", "sep check summary"),
@@ -98,7 +105,11 @@ pub fn gates() -> Vec<(&'static str, &'static str, &'static str)> {
             "补丁池合法性（命中/准入/INDEX/公共性）",
             "sep check en-patches --strict",
         ),
-        ("style", "中文体例归一", "sep check pairs --gate --all"),
+        (
+            "pairs",
+            "中文体例归一（pairs，不含 style）",
+            "sep check pairs --gate --all",
+        ),
         ("ledger", "账实一致性", "sep check taskfile --strict"),
         ("catalog-net", "目录四方重放网络", "sep check catalog-network --gate"),
         ("standards", "规范登记册一致性", "sep check standards"),
@@ -107,12 +118,22 @@ pub fn gates() -> Vec<(&'static str, &'static str, &'static str)> {
         (
             "term-concepts",
             "术语概念层（ADR-0084 D5=B）",
-            "sep check term-concepts",
+            "sep check term-concepts --strict",
         ),
         (
             "term-anchor",
             "锚点零命中率（073-A1.9）",
             "sep check term-anchor --threshold 2.0",
+        ),
+        (
+            "termbase-parity",
+            "TBX 与渲染 MD parity（089 SEP-021）",
+            "sep check termbase-parity",
+        ),
+        (
+            "collision-parity",
+            "撞形留痕两源一致（P0-2；ADR-0144）",
+            "sep check collision-parity",
         ),
         (
             "citation-overlap",
@@ -124,7 +145,14 @@ pub fn gates() -> Vec<(&'static str, &'static str, &'static str)> {
             "零 Python 防复发（073-A3.8；ADR-0126）",
             "sep check python-zero",
         ),
+        (
+            "subagent-policy",
+            "子代理策略一致性与到期（ADR-0153）",
+            "sep check subagent-policy",
+        ),
         ("toc-titles", "目录标题与 P11 影子", "sep check toc-titles"),
+        ("xref", "多语种译本对照归档", "sep check xref"),
+        ("golden", "黄金回放（--all）", "sep check golden"),
     ]
 }
 
@@ -216,11 +244,50 @@ mod tests {
     #[test]
     fn jobs_match_gates_exactly() {
         // 073-A2.6 验收：`--all` 作业表与 `--list-gates` 键集合一致。
+        //
+        // 2026-12-30：删除「30 门方案」两处精确断言。门数随门禁增删而变
+        // （本轮新增 collision-parity 即 30→31），断言具体数字等于要求
+        // 「门禁集不得扩充」；要检的是两表**同集同序**，不是门数固定。
         let job_keys = sorted_keys(jobs().iter().map(|(name, _)| *name));
         let gate_keys = sorted_keys(gates().iter().map(|(key, _, _)| *key));
-        assert_eq!(job_keys.len(), 28, "28 门方案");
-        assert_eq!(gate_keys.len(), 28, "28 门方案");
-        assert_eq!(job_keys, gate_keys);
+        assert!(!job_keys.is_empty(), "作业表为空");
+        assert!(!gate_keys.is_empty(), "门禁表为空");
+        assert_eq!(job_keys, gate_keys, "作业表与门禁表键集不一致");
+        // 键非重复（同集同序前提下重复会被上面的等长比较放过，故单列一检）。
+        let unique: std::collections::BTreeSet<&&str> = job_keys.iter().collect();
+        assert_eq!(unique.len(), job_keys.len(), "作业表存在重复键");
+    }
+
+    #[test]
+    fn golden_gate_is_registered() {
+        // ADR-0135：黄金回放入门禁矩阵，本地 `--all` 与 CI 同源。
+        let env = list_gates();
+        let items = env.data["include"].as_array().expect("include 数组");
+        let gate = items.iter().find(|it| it["key"] == "golden").expect("含 golden 门");
+        assert_eq!(gate["name"], "黄金回放（--all）");
+        assert_eq!(gate["run"], "sep check golden");
+    }
+
+    #[test]
+    fn gate_run_arguments_match_job_parameters() {
+        // 089 SEP-009／SEP-039：敏感门的 CI 运行字符串必须与本地 jobs() 参数同口径。
+        let items = list_gates();
+        let items = items.data["include"].as_array().expect("include 数组");
+        let find = |key: &str| {
+            items
+                .iter()
+                .find(|it| it["key"] == key)
+                .unwrap_or_else(|| panic!("缺门 {key}"))
+        };
+        assert_eq!(find("term-concepts")["run"], "sep check term-concepts --strict");
+        assert_eq!(find("pairs")["run"], "sep check pairs --gate --all");
+        assert_eq!(find("term-anchor")["run"], "sep check term-anchor --threshold 2.0");
+        assert!(find("fidelity")["run"].as_str().unwrap_or("").ends_with("--gate"));
+        assert!(
+            items
+                .iter()
+                .all(|it| it["run"].as_str().unwrap_or("").starts_with("sep "))
+        );
     }
 
     #[test]

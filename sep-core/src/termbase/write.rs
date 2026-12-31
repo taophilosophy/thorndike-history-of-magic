@@ -3,8 +3,6 @@
 //! 写库流程：加载 → 变更 → `validate` → 重算计数 → 序列化 → 持锁原子写。
 //! `render`（TBX→MD）属 WP-03，本模块写后只自动跑 `check`。
 
-#![allow(clippy::result_large_err)]
-
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -14,6 +12,10 @@ use crate::{Diagnostic, EXIT_DATA_ERROR, EXIT_INPUT_MISSING, EXIT_OK, EXIT_VIOLA
 
 use super::tbx::{self, Kind, ParsedTbx, Record};
 
+#[allow(
+    clippy::result_large_err,
+    reason = "CLI 错误路径统一返回 Envelope（与顶层命令契约一致）；非热路径"
+)]
 fn resolve_kind(name: &str) -> Result<Kind, Envelope> {
     match name {
         "terms" => Ok(Kind::Terms),
@@ -32,6 +34,10 @@ fn file_of(root: &Path, kind: Kind) -> PathBuf {
     root.join("baseline/termbase").join(kind.file_name())
 }
 
+#[allow(
+    clippy::result_large_err,
+    reason = "CLI 错误路径统一返回 Envelope（与顶层命令契约一致）；非热路径"
+)]
 fn load(root: &Path, kind: Kind) -> Result<ParsedTbx, Envelope> {
     let path = file_of(root, kind);
     if !path.exists() && kind == Kind::Quotations {
@@ -53,67 +59,121 @@ fn load(root: &Path, kind: Kind) -> Result<ParsedTbx, Envelope> {
         );
     }
     tbx::parse(&path)
-        .map_err(|e| Envelope::new("termbase", EXIT_VIOLATION).with_errors(vec![Diagnostic::error("E_PARSE", e)]))
+        .map_err(|e| Envelope::new("termbase", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error("E_PARSE", e)]))
 }
 
-/// 单写者锁：`<file>.lock` 以 create_new 建立，写入唯一 token；退出时仅删除自己持有的锁。
+/// 单写者锁：使用标准库 `File::try_lock` 句柄锁（进程退出／崩溃由内核自动释放），
+/// 锁文件常驻不删，避免删除旧 inode 后新进程另建同名文件造成双持锁（089 C12）。
 struct Lock {
-    path: PathBuf,
-    token: String,
+    _file: fs::File,
 }
 
 impl Lock {
+    #[allow(
+        clippy::result_large_err,
+        reason = "CLI 错误路径统一返回 Envelope（与顶层命令契约一致）；非热路径"
+    )]
     fn acquire(root: &Path, kind: Kind) -> Result<Self, Envelope> {
         let path = file_of(root, kind).with_extension(format!("{}.lock", kind.file_name()));
-        match fs::OpenOptions::new().write(true).create_new(true).open(&path) {
-            Ok(mut f) => {
-                use std::io::Write;
-                let token = format!(
-                    "pid={}-{}",
-                    std::process::id(),
-                    std::time::SystemTime::now()
-                        .duration_since(std::time::UNIX_EPOCH)
-                        .map_or(0, |d| d.as_nanos())
+        if let Some(parent) = path.parent()
+            && let Err(e) = fs::create_dir_all(parent)
+        {
+            return Err(
+                Envelope::new("termbase", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
+                    "E_LOCK",
+                    format!("建锁目录失败 {}: {e}", parent.display()),
+                )]),
+            );
+        }
+        let file = match fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create(true)
+            .truncate(false)
+            .open(&path)
+        {
+            Ok(f) => f,
+            Err(e) => {
+                return Err(
+                    Envelope::new("termbase", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
+                        "E_LOCK",
+                        format!("打开锁文件失败 {}: {e}", path.display()),
+                    )]),
                 );
-                if let Err(err) = writeln!(f, "pid={}\ntoken={}", std::process::id(), token) {
-                    let _ = fs::remove_file(&path);
-                    return Err(
-                        Envelope::new("termbase", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
-                            "E_LOCK",
-                            format!("写锁失败 {}: {err}", path.display()),
-                        )]),
-                    );
-                }
-                Ok(Self { path, token })
             }
-            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {
+        };
+        match file.try_lock() {
+            Ok(()) => {
+                // 写入持有者信息仅供人工排查（锁语义由 OS 句柄保证）。
+                use std::io::{Seek, SeekFrom, Write};
+                if let Ok(mut f) = fs::OpenOptions::new().write(true).open(&path) {
+                    let _ = f.set_len(0);
+                    let _ = f.seek(SeekFrom::Start(0));
+                    let _ = writeln!(f, "pid={}\nstarted={}", std::process::id(), now_unix());
+                    let _ = f.sync_all();
+                }
+                Ok(Self { _file: file })
+            }
+            Err(fs::TryLockError::WouldBlock) => {
                 let holder = fs::read_to_string(&path).unwrap_or_default();
                 Err(
                     Envelope::new("termbase", EXIT_VIOLATION).with_errors(vec![Diagnostic::error(
                         "E_LOCKED",
-                        format!("写库锁已被占用（{}）：{}", holder.trim(), path.display()),
+                        format!(
+                            "写库锁已被占用（{}）：{}；进程退出后由操作系统自动释放",
+                            if holder.trim().is_empty() {
+                                "无持有者信息"
+                            } else {
+                                holder.trim()
+                            },
+                            path.display()
+                        ),
                     )]),
                 )
             }
-            Err(e) => Err(
-                Envelope::new("termbase", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
-                    "E_LOCK",
-                    format!("建锁失败 {}: {e}", path.display()),
+            Err(fs::TryLockError::Error(e)) => {
+                Err(
+                    Envelope::new("termbase", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
+                        "E_LOCK",
+                        format!("加锁失败 {}: {e}", path.display()),
+                    )]),
+                )
+            }
+        }
+    }
+}
+
+#[allow(
+    clippy::result_large_err,
+    reason = "CLI 错误路径统一返回 Envelope（与顶层命令契约一致）；非热路径"
+)]
+fn save(root: &Path, kind: Kind, records: &mut [Record], snapshot_raw: &str) -> Result<ParsedTbx, Envelope> {
+    let path = file_of(root, kind);
+    // 快照校验：持锁期间文件也不得与载入时不同（防旁路写／失效锁下的丢更新）。
+    match fs::read_to_string(&path) {
+        Ok(cur) if cur == snapshot_raw => {}
+        Ok(_) => {
+            return Err(
+                Envelope::new("termbase", EXIT_VIOLATION).with_errors(vec![Diagnostic::error(
+                    "E_STALE",
+                    format!("{} 在载入后被改动（文件快照不符），拒绝覆盖；请重试", path.display()),
                 )]),
-            ),
+            );
+        }
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound && snapshot_raw.is_empty() => {}
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+            return Err(
+                Envelope::new("termbase", EXIT_VIOLATION).with_errors(vec![Diagnostic::error(
+                    "E_STALE",
+                    format!("{} 在载入后被删除，拒绝写回", path.display()),
+                )]),
+            );
+        }
+        Err(e) => {
+            return Err(Envelope::new("termbase", EXIT_DATA_ERROR)
+                .with_errors(vec![Diagnostic::error("E_READ", format!("{}: {e}", path.display()))]));
         }
     }
-}
-
-impl Drop for Lock {
-    fn drop(&mut self) {
-        if fs::read_to_string(&self.path).is_ok_and(|text| text.contains(&self.token)) {
-            let _ = fs::remove_file(&self.path);
-        }
-    }
-}
-
-fn save(root: &Path, kind: Kind, records: &mut [Record], _lock: &Lock) -> Result<ParsedTbx, Envelope> {
     // 重算 order（缺省 0 时按现有次第补）与计数。
     records.sort_by(|a, b| {
         a.section
@@ -133,7 +193,15 @@ fn save(root: &Path, kind: Kind, records: &mut [Record], _lock: &Lock) -> Result
     }
     let counts = tbx::counts(records);
     let text = tbx::serialize(kind, records, &counts);
-    let path = file_of(root, kind);
+    // 写盘前先做 XML 良构预检：序列化结果不可解析时立即报错，事实源保持原样。
+    if let Err(e) = roxmltree::Document::parse(&text) {
+        return Err(
+            Envelope::new("termbase", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
+                "E_XML",
+                format!("序列化结果不是良构 XML，拒绝写入 {}：{e}", path.display()),
+            )]),
+        );
+    }
     tbx::write_atomic(&path, &text).map_err(|e| {
         Envelope::new("termbase", EXIT_DATA_ERROR)
             .with_errors(vec![Diagnostic::error("E_WRITE", format!("{}: {e}", path.display()))])
@@ -186,24 +254,29 @@ fn ok(name: &str, data: Value) -> Envelope {
     Envelope::new(name, EXIT_OK).with_data(data)
 }
 
+/// 写后校验复用独立 `termbase check`（extract::run_check）：五项计数摘要、
+/// kind/profileVersion 与字段校验同一实现，避免写后门与独立门判据漂移。
+#[allow(
+    clippy::result_large_err,
+    reason = "CLI 错误路径统一返回 Envelope（与顶层命令契约一致）；非热路径"
+)]
 fn check_after(root: &Path, kind: Kind) -> Result<Value, Envelope> {
-    let parsed = load(root, kind)?;
-    let mut errors = tbx::validate(&parsed.records, kind);
-    if parsed.version != kind.profile_version() {
-        errors.push(format!(
-            "profileVersion 声明 {} 与 profile 规则 {} 不符",
-            parsed.version,
-            kind.profile_version()
+    let kind_name = match kind {
+        Kind::Terms => "terms",
+        Kind::Persons => "persons",
+        Kind::Quotations => "quotations",
+    };
+    let env = super::extract::run_check(root, kind_name, false);
+    if env.exit_code != EXIT_OK {
+        let code = env.exit_code;
+        return Err(Envelope::new("termbase check", code).with_errors(
+            env.errors
+                .into_iter()
+                .map(|d| Diagnostic::error("E_CHECK", d.message))
+                .collect(),
         ));
     }
-    let recomputed = tbx::counts(&parsed.records);
-    let counts_match =
-        recomputed.entries == parsed.header.entries && recomputed.keys_unique == parsed.header.keys_unique;
-    if !errors.is_empty() || !counts_match {
-        return Err(Envelope::new("termbase check", EXIT_VIOLATION)
-            .with_errors(errors.iter().map(|e| Diagnostic::error("E_CHECK", e.clone())).collect()));
-    }
-    Ok(json!({"entries": parsed.records.len(), "counts_match": counts_match}))
+    Ok(json!({"entries": env.data["entries"].clone(), "counts_match": true}))
 }
 
 pub struct AddArgs<'a> {
@@ -263,7 +336,7 @@ pub fn add(root: &Path, a: &AddArgs<'_>) -> Envelope {
     if !errs.is_empty() {
         return reject("termbase add", errs);
     }
-    let lock = match Lock::acquire(root, kind) {
+    let _lock = match Lock::acquire(root, kind) {
         Ok(l) => l,
         Err(e) => return e,
     };
@@ -285,6 +358,9 @@ pub fn add(root: &Path, a: &AddArgs<'_>) -> Envelope {
     };
     rec.order = parsed.records.iter().map(|r| r.order).max().unwrap_or(0) + 1;
     rec.first = a.first.unwrap_or("").to_string();
+    // source_lang 依赖 first（japanese-aesthetics／kokugaku-school 汉字源判 ja），
+    // Record::base 用空 first 预置后须在 first 赋值后重算。
+    rec.source_lang = tbx::source_lang(&rec.source, &rec.first);
     rec.definition = a.definition.unwrap_or("").to_string();
     rec.field = a.field.unwrap_or("").to_string();
     rec.relation = a.relation.unwrap_or("").to_string();
@@ -299,7 +375,8 @@ pub fn add(root: &Path, a: &AddArgs<'_>) -> Envelope {
         rec.source_lang = lang.to_string();
     }
     parsed.records.push(rec);
-    match save(root, kind, &mut parsed.records, &lock) {
+    let snapshot = parsed.raw.clone();
+    match save(root, kind, &mut parsed.records, &snapshot) {
         Ok(_) => match check_after(root, kind) {
             Ok(chk) => ok(
                 "termbase add",
@@ -327,7 +404,7 @@ pub fn rewrite(root: &Path, kind_name: &str) -> Envelope {
         Ok(k) => k,
         Err(e) => return e,
     };
-    let lock = match Lock::acquire(root, kind) {
+    let _lock = match Lock::acquire(root, kind) {
         Ok(l) => l,
         Err(e) => return e,
     };
@@ -335,7 +412,8 @@ pub fn rewrite(root: &Path, kind_name: &str) -> Envelope {
         Ok(p) => p,
         Err(e) => return e,
     };
-    match save(root, kind, &mut parsed.records, &lock) {
+    let snapshot = parsed.raw.clone();
+    match save(root, kind, &mut parsed.records, &snapshot) {
         Ok(_) => match check_after(root, kind) {
             Ok(chk) => ok("termbase rewrite", json!({"kind": kind_name, "check": chk})),
             Err(e) => e,
@@ -355,6 +433,7 @@ pub struct SetArgs<'a> {
 
 const SETTABLE: &[&str] = &[
     "source",
+    "source_lang",
     "target",
     "source_ref",
     "date",
@@ -390,7 +469,7 @@ pub fn set(root: &Path, a: &SetArgs<'_>) -> Envelope {
     {
         return reject("termbase set", vec![format!("date 须 YYYY-MM-DD：{d}")]);
     }
-    let lock = match Lock::acquire(root, kind) {
+    let _lock = match Lock::acquire(root, kind) {
         Ok(l) => l,
         Err(e) => return e,
     };
@@ -408,12 +487,15 @@ pub fn set(root: &Path, a: &SetArgs<'_>) -> Envelope {
             rec.source = a.value.to_string();
             rec.source_lang = tbx::source_lang(&rec.source, &rec.first);
         }
+        "source_lang" => rec.source_lang = a.value.to_string(),
         "target" => rec.target = a.value.to_string(),
         "source_ref" => rec.source_ref = a.value.to_string(),
         "date" => rec.date = a.value.to_string(),
         "owner" => rec.owner = a.value.to_string(),
         "status" => {
-            if !matches!(a.value, "candidate" | "current" | "deprecated") {
+            // ADR-0144 决策 1：`isolate` 走本路径置位（不新增 `termbase isolate` 子命令），
+            // 已有 `--reason`／`--date` 硬校验即审计落点。
+            if !matches!(a.value, "candidate" | "current" | "isolate" | "deprecated") {
                 return reject("termbase set", vec![format!("status 非法：{}", a.value)]);
             }
             if a.reason.is_none_or(|r| r.trim().is_empty()) {
@@ -427,7 +509,10 @@ pub fn set(root: &Path, a: &SetArgs<'_>) -> Envelope {
             }
             rec.section = a.value.to_string();
         }
-        "first" => rec.first = a.value.to_string(),
+        "first" => {
+            rec.first = a.value.to_string();
+            rec.source_lang = tbx::source_lang(&rec.source, &rec.first);
+        }
         "definition" => rec.definition = a.value.to_string(),
         "field" => rec.field = a.value.to_string(),
         "relation" => rec.relation = a.value.to_string(),
@@ -442,14 +527,39 @@ pub fn set(root: &Path, a: &SetArgs<'_>) -> Envelope {
     if rec.status != was_status && a.date.is_some() {
         rec.date = a.date.unwrap_or(&rec.date).to_string();
     }
-    match save(root, kind, &mut parsed.records, &lock) {
-        Ok(_) => match check_after(root, kind) {
-            Ok(chk) => ok(
-                "termbase set",
-                json!({"kind": a.kind, "key": a.key, "field": a.field, "check": chk}),
-            ),
-            Err(e) => e,
-        },
+    let snapshot = parsed.raw.clone();
+    match save(root, kind, &mut parsed.records, &snapshot) {
+        Ok(_) => {
+            // 改 status 属裁定动作：写审计日志（与 withdraw／merge 同构），失败显式报 E_AUDIT。
+            if a.field == "status" {
+                let entry = json!({
+                    "at": now_unix(),
+                    "action": "set",
+                    "kind": a.kind,
+                    "key": a.key,
+                    "field": "status",
+                    "from": was_status,
+                    "status": a.value,
+                    "date": a.date,
+                    "reason": a.reason,
+                    "actor": actor(),
+                });
+                if let Err(e) = audit_append(root, &entry) {
+                    return audit_failure(
+                        "termbase set",
+                        &e,
+                        json!({"kind": a.kind, "key": a.key, "field": a.field, "tbx_written": true}),
+                    );
+                }
+            }
+            match check_after(root, kind) {
+                Ok(chk) => ok(
+                    "termbase set",
+                    json!({"kind": a.kind, "key": a.key, "field": a.field, "check": chk}),
+                ),
+                Err(e) => e,
+            }
+        }
         Err(e) => e,
     }
 }
@@ -463,7 +573,7 @@ pub fn deprecate(root: &Path, kind_name: &str, key: &str, date: &str) -> Envelop
     if !date_ok(date) {
         return reject("termbase deprecate", vec![format!("date 须 YYYY-MM-DD：{date}")]);
     }
-    let lock = match Lock::acquire(root, kind) {
+    let _lock = match Lock::acquire(root, kind) {
         Ok(l) => l,
         Err(e) => return e,
     };
@@ -476,14 +586,33 @@ pub fn deprecate(root: &Path, kind_name: &str, key: &str, date: &str) -> Envelop
     };
     parsed.records[idx].status = "deprecated".to_string();
     parsed.records[idx].date = date.to_string();
-    match save(root, kind, &mut parsed.records, &lock) {
-        Ok(_) => match check_after(root, kind) {
-            Ok(chk) => ok(
-                "termbase deprecate",
-                json!({"kind": kind_name, "key": key, "check": chk}),
-            ),
-            Err(e) => e,
-        },
+    let snapshot = parsed.raw.clone();
+    match save(root, kind, &mut parsed.records, &snapshot) {
+        Ok(_) => {
+            let entry = json!({
+                "at": now_unix(),
+                "action": "deprecate",
+                "kind": kind_name,
+                "key": key,
+                "status": "deprecated",
+                "date": date,
+                "actor": actor(),
+            });
+            if let Err(e) = audit_append(root, &entry) {
+                return audit_failure(
+                    "termbase deprecate",
+                    &e,
+                    json!({"kind": kind_name, "key": key, "tbx_written": true}),
+                );
+            }
+            match check_after(root, kind) {
+                Ok(chk) => ok(
+                    "termbase deprecate",
+                    json!({"kind": kind_name, "key": key, "check": chk}),
+                ),
+                Err(e) => e,
+            }
+        }
         Err(e) => e,
     }
 }
@@ -500,7 +629,7 @@ pub fn rename(root: &Path, kind_name: &str, old_key: &str, new_key: &str, date: 
     if !date_ok(date) {
         return reject("termbase rename", vec![format!("date 须 YYYY-MM-DD：{date}")]);
     }
-    let lock = match Lock::acquire(root, kind) {
+    let _lock = match Lock::acquire(root, kind) {
         Ok(l) => l,
         Err(e) => return e,
     };
@@ -526,14 +655,34 @@ pub fn rename(root: &Path, kind_name: &str, old_key: &str, new_key: &str, date: 
     parsed.records[idx].key = new_key.to_string();
     parsed.records[idx].id = tbx::id_for(kind, new_key);
     parsed.records[idx].date = date.to_string();
-    match save(root, kind, &mut parsed.records, &lock) {
-        Ok(_) => match check_after(root, kind) {
-            Ok(chk) => ok(
-                "termbase rename",
-                json!({"kind": kind_name, "old": old_key, "new": new_key, "old_id": old_id, "check": chk}),
-            ),
-            Err(e) => e,
-        },
+    let snapshot = parsed.raw.clone();
+    match save(root, kind, &mut parsed.records, &snapshot) {
+        Ok(_) => {
+            let entry = json!({
+                "at": now_unix(),
+                "action": "rename",
+                "kind": kind_name,
+                "old": old_key,
+                "new": new_key,
+                "old_id": old_id,
+                "date": date,
+                "actor": actor(),
+            });
+            if let Err(e) = audit_append(root, &entry) {
+                return audit_failure(
+                    "termbase rename",
+                    &e,
+                    json!({"kind": kind_name, "old": old_key, "new": new_key, "tbx_written": true}),
+                );
+            }
+            match check_after(root, kind) {
+                Ok(chk) => ok(
+                    "termbase rename",
+                    json!({"kind": kind_name, "old": old_key, "new": new_key, "old_id": old_id, "check": chk}),
+                ),
+                Err(e) => e,
+            }
+        }
         Err(e) => e,
     }
 }
@@ -579,6 +728,12 @@ fn audit_failure(command: &str, error: &str, data: Value) -> Envelope {
 }
 
 /// T018 `sep termbase withdraw`：未用撤回，置 deprecated 并保留原行；逐键写审计日志。
+///
+/// **适用边界（ADR-0145 决策 2）**：本命令只用于「旧译名弃用」。I 组 cap 溢出
+/// （每轮每件 registered 超 4 条）**不得**走此路径——超限者台账记 `deferred` 顺延
+/// 下一批，已误入库者按 ADR-0144 恢复为 `isolate`。`deprecated` 的语义是
+/// 「曾经使用、现已弃用」（`rules/03-terminology.md`），对从未进入译文的条目
+/// 使用本命令会造成不可追溯的语义错置。
 pub fn withdraw(root: &Path, kind_name: &str, keys: &[String], date: &str, reason: &str, dry_run: bool) -> Envelope {
     let kind = match resolve_kind(kind_name) {
         Ok(k) => k,
@@ -593,7 +748,7 @@ pub fn withdraw(root: &Path, kind_name: &str, keys: &[String], date: &str, reaso
     if reason.trim().is_empty() {
         return reject("termbase withdraw", vec!["撤回须 --reason".to_string()]);
     }
-    let lock = match Lock::acquire(root, kind) {
+    let _lock = match Lock::acquire(root, kind) {
         Ok(l) => l,
         Err(e) => return e,
     };
@@ -633,7 +788,8 @@ pub fn withdraw(root: &Path, kind_name: &str, keys: &[String], date: &str, reaso
             json!({"kind": kind_name, "dry_run": true, "changed": changed, "skipped": skipped, "message": "干跑，未写 TBX 与审计"}),
         );
     }
-    match save(root, kind, &mut parsed.records, &lock) {
+    let snapshot = parsed.raw.clone();
+    match save(root, kind, &mut parsed.records, &snapshot) {
         Ok(_) => match check_after(root, kind) {
             Ok(chk) => {
                 let mut audit_errors = Vec::new();
@@ -753,7 +909,7 @@ pub fn merge(root: &Path, kind_name: &str, from: &str, to: &str, date: &str, rea
     if reason.trim().is_empty() {
         return reject("termbase merge", vec!["并键须 --reason".to_string()]);
     }
-    let lock = match Lock::acquire(root, kind) {
+    let _lock = match Lock::acquire(root, kind) {
         Ok(l) => l,
         Err(e) => return e,
     };
@@ -795,7 +951,8 @@ pub fn merge(root: &Path, kind_name: &str, from: &str, to: &str, date: &str, rea
         let remove_idx = find_index(&parsed.records, from).expect("from 仍在");
         parsed.records.remove(remove_idx);
     }
-    match save(root, kind, &mut parsed.records, &lock) {
+    let snapshot = parsed.raw.clone();
+    match save(root, kind, &mut parsed.records, &snapshot) {
         Ok(_) => match check_after(root, kind) {
             Ok(chk) => {
                 let entry = json!({
@@ -872,6 +1029,9 @@ pub fn query(root: &Path, a: &QueryArgs<'_>) -> Envelope {
         Ok(k) => k,
         Err(e) => return e,
     };
+    if a.value.is_some() && a.field.is_none() {
+        return reject("termbase query", vec!["--value 须与 --field 同用".to_string()]);
+    }
     let parsed = match load(root, kind) {
         Ok(p) => p,
         Err(e) => return e,
@@ -1036,6 +1196,25 @@ mod tests {
         );
         assert_ne!(e.exit_code, EXIT_OK);
         assert!(failed(&e).contains("不可写字段"));
+    }
+
+    #[test]
+    fn set_source_lang_overrides_autodetect() {
+        let root = setup("set-lang");
+        let e = set(
+            &root,
+            &SetArgs {
+                kind: "terms",
+                key: "此在",
+                field: "source_lang",
+                value: "de",
+                date: None,
+                reason: None,
+            },
+        );
+        assert_eq!(e.exit_code, EXIT_OK, "{}", failed(&e));
+        let p = tbx::parse(&root.join("baseline/termbase/terms.tbx")).expect("parse");
+        assert_eq!(p.records[0].source_lang, "de");
     }
 
     #[test]
@@ -1295,11 +1474,218 @@ mod tests {
     }
 
     #[test]
+    fn query_rejects_value_without_field() {
+        let root = setup("query-value-no-field");
+        // 仅给 --value 无 --field：不得静默忽略 value 返回全量记录。
+        let e = query(
+            &root,
+            &QueryArgs {
+                kind: "terms",
+                key: None,
+                section: None,
+                status: None,
+                field: None,
+                value: Some("此在"),
+                exists: None,
+            },
+        );
+        assert_eq!(e.exit_code, EXIT_INPUT_MISSING, "{:?}", failed(&e));
+        assert!(failed(&e).contains("E_FIELD"), "{}", failed(&e));
+        assert!(failed(&e).contains("--field"), "{}", failed(&e));
+        assert!(e.data.is_null());
+        // --field 与 --value 同用仍按字段过滤。
+        let ok = query(
+            &root,
+            &QueryArgs {
+                kind: "terms",
+                key: None,
+                section: None,
+                status: None,
+                field: Some("key"),
+                value: Some("此在"),
+                exists: None,
+            },
+        );
+        assert_eq!(ok.exit_code, EXIT_OK, "{:?}", failed(&ok));
+        assert_eq!(ok.data["count"], 1);
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
     fn lock_blocks_second_writer() {
         let root = setup("lock");
-        fs::write(file_of(&root, Kind::Terms).with_extension("terms.tbx.lock"), "pid=1").expect("lock");
+        let lp = file_of(&root, Kind::Terms).with_extension("terms.tbx.lock");
+        let guard = fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create(true)
+            .truncate(true)
+            .open(&lp)
+            .expect("lock");
+        guard.try_lock().expect("持有 OS 文件锁");
         let e = add(&root, &base_args("terms", "存在"));
         assert_ne!(e.exit_code, EXIT_OK);
         assert!(failed(&e).contains("E_LOCKED"));
+    }
+
+    #[test]
+    fn add_acquires_lock_before_loading_input() {
+        let root = std::env::temp_dir().join(format!("sep-tb-w-{}-lock-before-load", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("baseline/termbase")).unwrap();
+        let lp = file_of(&root, Kind::Terms).with_extension("terms.tbx.lock");
+        let guard = fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create(true)
+            .truncate(true)
+            .open(&lp)
+            .unwrap();
+        guard.try_lock().unwrap();
+        // terms.tbx 缺失：旧实现先 load 报 E_INPUT_MISSING；新实现入口持锁先报 E_LOCKED。
+        let e = add(&root, &base_args("terms", "存在"));
+        assert_eq!(e.exit_code, EXIT_VIOLATION, "{}", failed(&e));
+        assert!(failed(&e).contains("E_LOCKED"), "{}", failed(&e));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn stale_lock_is_reclaimed() {
+        let root = setup("lock-stale");
+        let lp = file_of(&root, Kind::Terms).with_extension("terms.tbx.lock");
+        fs::write(&lp, "pid=999999\nstarted=0\n").unwrap();
+        let e = add(&root, &base_args("terms", "存在"));
+        assert_eq!(e.exit_code, EXIT_OK, "{}", failed(&e));
+        assert!(lp.exists(), "OS 句柄锁文件常驻，不删除旧 inode");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn dead_pid_lock_is_reclaimed_within_lease() {
+        let root = setup("lock-dead");
+        let lp = file_of(&root, Kind::Terms).with_extension("terms.tbx.lock");
+        fs::write(&lp, format!("pid=999999\nstarted={}\n", now_unix())).unwrap();
+        let e = add(&root, &base_args("terms", "存在"));
+        assert_eq!(e.exit_code, EXIT_OK, "{}", failed(&e));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn add_recomputes_source_lang_with_first() {
+        let root = setup("add-lang-first");
+        let mut a = base_args("terms", "和辻哲郎");
+        a.source = "和辻哲郎";
+        a.first = Some("japanese-aesthetics");
+        let e = add(&root, &a);
+        assert_eq!(e.exit_code, EXIT_OK, "{}", failed(&e));
+        let p = tbx::parse(&root.join("baseline/termbase/terms.tbx")).expect("parse");
+        let rec = p.records.iter().find(|r| r.key == "和辻哲郎").expect("added");
+        assert_eq!(rec.source_lang, "ja");
+        // 显式 --source-lang 仍覆盖自动判定。
+        let mut b = base_args("terms", "西田幾多郎");
+        b.source = "西田幾多郎";
+        b.first = Some("japanese-aesthetics");
+        b.source_lang = Some("zh-Hant");
+        let e = add(&root, &b);
+        assert_eq!(e.exit_code, EXIT_OK, "{}", failed(&e));
+        let p = tbx::parse(&root.join("baseline/termbase/terms.tbx")).expect("parse");
+        let rec = p.records.iter().find(|r| r.key == "西田幾多郎").expect("added2");
+        assert_eq!(rec.source_lang, "zh-Hant");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn set_first_recomputes_source_lang() {
+        let root = setup("set-first-lang");
+        let e = set(
+            &root,
+            &SetArgs {
+                kind: "terms",
+                key: "此在",
+                field: "source",
+                value: "此在",
+                date: None,
+                reason: None,
+            },
+        );
+        assert_eq!(e.exit_code, EXIT_OK, "{}", failed(&e));
+        let e = set(
+            &root,
+            &SetArgs {
+                kind: "terms",
+                key: "此在",
+                field: "first",
+                value: "kokugaku-school",
+                date: None,
+                reason: None,
+            },
+        );
+        assert_eq!(e.exit_code, EXIT_OK, "{}", failed(&e));
+        let p = tbx::parse(&root.join("baseline/termbase/terms.tbx")).expect("parse");
+        assert_eq!(p.records[0].source_lang, "ja");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn check_after_detects_tampered_header_counts_and_kind() {
+        let root = setup("check-counts");
+        let parsed = tbx::parse(&root.join("baseline/termbase/terms.tbx")).expect("parse");
+        let path = root.join("baseline/termbase/terms.tbx");
+        for tamper in ["owner_missing", "basis_missing", "und_lang"] {
+            let mut counts = tbx::counts(&parsed.records);
+            match tamper {
+                "owner_missing" => counts.owner_missing += 1,
+                "basis_missing" => counts.basis_missing += 1,
+                _ => counts.und_lang += 1,
+            }
+            fs::write(&path, tbx::serialize(Kind::Terms, &parsed.records, &counts)).unwrap();
+            let err = check_after(&root, Kind::Terms).expect_err(tamper);
+            assert!(failed(&err).contains("计数摘要"), "{}: {}", tamper, failed(&err));
+        }
+        // kind 与文件 profile 不符：旧 check_after 不比 parsed.kind。
+        let root2 = setup("check-kind");
+        let mut rec = Record::base(Kind::Persons, "B", "B", "乙");
+        rec.section = "B".to_string();
+        rec.order = 0;
+        rec.date = "2026-12-01".to_string();
+        rec.source_ref = "ADR".to_string();
+        let recs = vec![rec];
+        let counts = tbx::counts(&recs);
+        fs::write(
+            root2.join("baseline/termbase/persons.tbx"),
+            tbx::serialize(Kind::Terms, &recs, &counts),
+        )
+        .unwrap();
+        let err = check_after(&root2, Kind::Persons).expect_err("kind mismatch must fail");
+        assert!(failed(&err).contains("profile"), "{}", failed(&err));
+        let _ = fs::remove_dir_all(&root);
+        let _ = fs::remove_dir_all(&root2);
+    }
+
+    #[test]
+    fn save_rejects_stale_snapshot_instead_of_overwriting() {
+        let root = setup("save-stale");
+        let parsed = load(&root, Kind::Terms).expect("load");
+        let snapshot = parsed.raw.clone();
+        let mut records = parsed.records.clone();
+        let mut rec = Record::base(Kind::Terms, "存在", "Sein", "存在");
+        rec.section = "C".to_string();
+        rec.order = 1;
+        rec.date = "2026-12-02".to_string();
+        rec.source_ref = "ADR".to_string();
+        records.push(rec);
+        // 模拟另一写者在载入后落盘（旁路写／失效锁）。
+        let path = root.join("baseline/termbase/terms.tbx");
+        let mut other = tbx::parse(&path).expect("parse");
+        other.records[0].target = "在".to_string();
+        let counts = tbx::counts(&other.records);
+        fs::write(&path, tbx::serialize(Kind::Terms, &other.records, &counts)).unwrap();
+        let foreign = fs::read_to_string(&path).unwrap();
+        let _lock = Lock::acquire(&root, Kind::Terms).expect("lock");
+        let err = save(&root, Kind::Terms, &mut records, &snapshot).expect_err("stale snapshot must fail");
+        assert_eq!(err.exit_code, EXIT_VIOLATION);
+        assert!(failed(&err).contains("E_STALE"), "{}", failed(&err));
+        assert_eq!(fs::read_to_string(&path).unwrap(), foreign, "不得覆盖他人改动");
+        let _ = fs::remove_dir_all(&root);
     }
 }

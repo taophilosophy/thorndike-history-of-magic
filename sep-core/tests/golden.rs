@@ -2,6 +2,7 @@
 //!
 //! 全部子进程都经 `CARGO_BIN_EXE_sep` 走真实 CLI；回放全量 31 例由
 //! `sep golden --all` 在 T060 显式跑（依赖工作区状态，不宜进每次 cargo test）。
+#![forbid(unsafe_code)]
 
 use serde_json::Value;
 use std::fs;
@@ -28,7 +29,7 @@ fn envelope(output: &Output) -> Value {
 }
 
 #[test]
-#[ignore]
+#[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
 fn golden_cases_all_mapped() {
     let output = sep(&["golden", "--check-map", "--json"]);
     assert!(
@@ -40,12 +41,17 @@ fn golden_cases_all_mapped() {
     let data = &value["data"];
     let cases = data["cases"].as_u64().expect("cases 应为数字");
     assert!(cases >= 31, "案例数少于 31：{cases}");
+    // 退役案例仍占 `cases`（目录数量），但不进 `active`/`mapped`：
+    // 映射完备性的判据是「每个 active 案例都已映射」，不是 mapped == cases。
+    let active = data["active"].as_u64().expect("active 应为数字");
+    let retired = data["retired"].as_u64().expect("retired 应为数字");
+    assert_eq!(active + retired, cases, "active + retired 应等于 cases");
     assert_eq!(data["unmapped"].as_array().map(Vec::len), Some(0));
-    assert_eq!(data["mapped"].as_u64(), Some(cases));
+    assert_eq!(data["mapped"].as_u64(), Some(active));
 }
 
 #[test]
-#[ignore]
+#[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
 fn golden_metas_have_no_python_command() {
     let dir = repo_root().join("tools/golden/cases");
     let mut count = 0u64;
@@ -73,7 +79,7 @@ fn golden_metas_have_no_python_command() {
 }
 
 #[test]
-#[ignore]
+#[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
 fn golden_replays_frozen_entry_parse() {
     let output = sep(&["golden", "fetch_entry_parse", "--json"]);
     assert!(

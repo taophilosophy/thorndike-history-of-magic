@@ -1,4 +1,3 @@
-#![allow(clippy::collapsible_if, clippy::regex_creation_in_loops)]
 use crate::{Diagnostic, EXIT_OK, EXIT_VIOLATION, Envelope};
 use rayon::prelude::*;
 use regex::Regex;
@@ -124,14 +123,12 @@ fn rebuild(account: &Value, skel: &Value, resid: &Value) -> String {
     let events = events_from_account(account);
     let mut fixed: HashMap<i64, Vec<String>> = HashMap::new();
     for pair in arr(skel, "fixed_rows") {
-        if let Some(a) = pair.as_array() {
-            if a.len() == 2 {
-                if let Some(order) = a[0].as_i64() {
-                    if let Some(text) = a[1].as_str() {
-                        fixed.entry(order).or_default().push(text.to_string());
-                    }
-                }
-            }
+        if let Some(a) = pair.as_array()
+            && a.len() == 2
+            && let Some(order) = a[0].as_i64()
+            && let Some(text) = a[1].as_str()
+        {
+            fixed.entry(order).or_default().push(text.to_string());
         }
     }
     let mut pool: HashMap<i64, String> = HashMap::new();
@@ -271,10 +268,10 @@ fn summary_links(path: &Path) -> Result<HashMap<String, String>, String> {
                 p = format!("zh/{p}");
             }
             let title = c.get(2).unwrap().as_str().to_string();
-            if let Some(old) = out.get(&p) {
-                if old != &title {
-                    return Err(format!("SUMMARY path 重复且文字不一致: {p}"));
-                }
+            if let Some(old) = out.get(&p)
+                && old != &title
+            {
+                return Err(format!("SUMMARY path 重复且文字不一致: {p}"));
             }
             out.insert(p, title);
         }
@@ -294,12 +291,11 @@ fn g3(root: &Path) -> Value {
     let mut fixed: HashMap<i64, Vec<String>> = HashMap::new();
     if let Some(sk) = map.get("skeleton") {
         for pair in arr(sk, "fixed_rows") {
-            if let Some(a) = pair.as_array() {
-                if a.len() == 2 {
-                    if let (Some(o), Some(t)) = (a[0].as_i64(), a[1].as_str()) {
-                        fixed.entry(o).or_default().push(t.to_string());
-                    }
-                }
+            if let Some(a) = pair.as_array()
+                && a.len() == 2
+                && let (Some(o), Some(t)) = (a[0].as_i64(), a[1].as_str())
+            {
+                fixed.entry(o).or_default().push(t.to_string());
             }
         }
     }
@@ -361,19 +357,18 @@ fn g3(root: &Path) -> Value {
 
 pub(crate) fn zh_doc_from_lines(slug: &str, title_en: &str, lines: &[String]) -> Option<String> {
     let joined = lines.join("\n");
-    if let Ok(re) = Regex::new(&format!(r"\]\(([a-z0-9]/{}[.]md)\)", regex::escape(slug))) {
-        if let Some(c) = re.captures(&joined) {
-            if !c[1].to_lowercase().contains("-see-") {
-                return Some(c[1].to_string());
-            }
-        }
+    if let Ok(re) = Regex::new(&format!(r"\]\(([a-z0-9]/{}[.]md)\)", regex::escape(slug)))
+        && let Some(c) = re.captures(&joined)
+        && !c[1].to_lowercase().contains("-see-")
+    {
+        return Some(c[1].to_string());
     }
+    let Ok(link_re) = Regex::new(r"\]\(([^)]+)\)") else {
+        return None;
+    };
     let mut cands = Vec::new();
     for line in lines {
-        let Ok(re) = Regex::new(r"\]\(([^)]+)\)") else {
-            continue;
-        };
-        let Some(pm) = re.captures(line) else {
+        let Some(pm) = link_re.captures(line) else {
             continue;
         };
         let path = pm[1].to_string();
@@ -402,10 +397,7 @@ pub(crate) fn zh_doc_from_lines(slug: &str, title_en: &str, lines: &[String]) ->
             let re = Regex::new(&format!(r"\b{phrase}\b")).ok()?;
             let mut hits = HashSet::new();
             for line in lines {
-                let Ok(pre) = Regex::new(r"\]\(([^)]+)\)") else {
-                    continue;
-                };
-                let Some(pm) = pre.captures(line) else {
+                let Some(pm) = link_re.captures(line) else {
                     continue;
                 };
                 let path = pm[1].to_string();
@@ -486,6 +478,7 @@ fn parse_contents(raw: &[u8]) -> (HashMap<String, Value>, Vec<Value>, Vec<String
     let href_re = Regex::new(r#"href="entries/([^"/]+)/""#).unwrap();
     let strong_re = Regex::new(r"(?s)<strong>(.*?)</strong>").unwrap();
     let tag_re = Regex::new(r"<[^>]+>").unwrap();
+    let ws_re = Regex::new(r"\s+").unwrap();
     let mut main = HashMap::new();
     let mut alias = Vec::new();
     let mut dup = Vec::new();
@@ -501,23 +494,19 @@ fn parse_contents(raw: &[u8]) -> (HashMap<String, Value>, Vec<Value>, Vec<String
             .captures(line)
             .map(|c| c[1].to_string())
             .unwrap_or_else(|| line.to_string());
-        if let Some(a) = alias_re.captures(&inner) {
-            if !inner.contains("<strong>") {
-                let name = tag_re.replace_all(&a[1], "").trim().to_string();
-                alias.push(json!({"alias": name, "slug": slug}));
-                continue;
-            }
+        if let Some(a) = alias_re.captures(&inner)
+            && !inner.contains("<strong>")
+        {
+            let name = tag_re.replace_all(&a[1], "").trim().to_string();
+            alias.push(json!({"alias": name, "slug": slug}));
+            continue;
         }
         let Some(t) = strong_re.captures(&inner) else {
             continue;
         };
         let title = tag_re.replace_all(&t[1], "").trim().to_string();
         let mut authors = tag_re.replace_all(&inner[t.get(0).unwrap().end()..], "").to_string();
-        authors = Regex::new(r"\s+")
-            .unwrap()
-            .replace_all(&authors, " ")
-            .trim()
-            .to_string();
+        authors = ws_re.replace_all(&authors, " ").trim().to_string();
         authors = authors.trim_matches(|c| c == '(' || c == ')').trim().to_string();
         if main.contains_key(&slug) {
             dup.push(slug.clone());
@@ -718,11 +707,11 @@ fn build_en_summary(root: &Path) -> Result<String, String> {
         if let Some(c) = bare_re.captures(line) {
             let indent = c[1].to_string();
             let title = c[2].to_string();
-            if mark_re.is_match(&title) {
-                if let Some(en) = english_title(&title) {
-                    let label = mark_re.replace(&en, "").to_string();
-                    out.push(format!("{indent}* {label}"));
-                }
+            if mark_re.is_match(&title)
+                && let Some(en) = english_title(&title)
+            {
+                let label = mark_re.replace(&en, "").to_string();
+                out.push(format!("{indent}* {label}"));
             }
         }
     }
@@ -904,5 +893,215 @@ mod tests {
             ),
             Some("q/quiet-match.md".to_string())
         );
+    }
+
+    // ---- K2 覆盖率补测（2026-12-27）：G1–G5 合成夹具 + english_title/build_en_summary ----
+
+    #[test]
+    fn k2_parse_contents_and_unescape() {
+        let raw = "<ul>
+<li><a href=\"entries/abduction/\"><strong>Abduction</strong></a> (Douven)</li>
+<li><a href=\"entries/abelard/\">Abelard — see Peter Abelard</a></li>
+<li><a href=\"entries/x/\"><strong>X</strong></a> (A &amp; B)</li>
+<li><a href=\"entries/x/\"><strong>X</strong></a> (A &amp; B)</li>
+</ul>";
+        let (main, alias, dup) = parse_contents(raw.as_bytes());
+        assert_eq!(main.len(), 2);
+        assert_eq!(main["abduction"]["title"], "Abduction");
+        assert_eq!(main["abduction"]["authors"], "Douven");
+        assert_eq!(main["x"]["authors"], "A & B");
+        assert_eq!(alias.len(), 1);
+        assert_eq!(alias[0]["alias"], "Abelard");
+        assert_eq!(alias[0]["slug"], "abelard");
+        assert_eq!(dup, vec!["x".to_string()]);
+        assert_eq!(html_unescape("&amp; &#65; &#x42; &unknown;"), "& A B &unknown;");
+    }
+
+    #[test]
+    fn k2_english_title_forms() {
+        assert_eq!(
+            english_title("阿伯拉尔 Abelard (A. B)").as_deref(),
+            Some("Abelard (A. B)")
+        );
+        assert_eq!(english_title("Abduction 绑架").as_deref(), Some("Abduction"));
+        assert_eq!(english_title("纯中文"), None);
+        let star = english_title("*缩进 Abduction");
+        assert_eq!(star.as_deref(), Some("*Abduction"));
+    }
+
+    #[test]
+    fn k2_build_en_summary_and_g2() {
+        let root = unique("g2");
+        write(
+            &root,
+            "zh/SUMMARY.md",
+            "## A\n* [阿伯拉尔 Abelard (A. B)](a/abelard.md)\n* [纯中文](a/only-cn.md)\n",
+        );
+        write(&root, "en/a/abelard.md", "# Abelard\n");
+        let out = build_en_summary(&root).unwrap();
+        assert!(out.starts_with("# Table of contents\n"));
+        assert!(out.contains("## A"));
+        assert!(out.contains("* [Abelard (A. B)](a/abelard.md)"));
+        assert!(!out.contains("only-cn"));
+        write(&root, "en/SUMMARY-en.md", &out);
+        let v = g2(&root);
+        assert_eq!(v["ok"], json!(true), "{v}");
+        write(&root, "en/SUMMARY-en.md", "stale");
+        assert_eq!(g2(&root)["ok"], json!(false));
+        let empty = unique("g2-empty");
+        write(&empty, "zh/SUMMARY.md", "## A\n");
+        assert!(build_en_summary(&empty).is_err());
+        assert_eq!(g2(&empty)["ok"], json!(false));
+        let _ = fs::remove_dir_all(&root);
+        let _ = fs::remove_dir_all(&empty);
+    }
+
+    #[test]
+    fn k2_g4_mapping_and_extra() {
+        let root = unique("g4");
+        write(
+            &root,
+            "baseline/catalog.json",
+            &json!({"items": [{"slug": "abelard", "title": "Abelard"}]}).to_string(),
+        );
+        write(&root, "zh/SUMMARY.md", "* [阿伯拉尔 Abelard (A. B)](a/abelard.md)\n");
+        let v = g4(&root);
+        assert_eq!(v["ok"], json!(true), "{v}");
+        assert_eq!(v["unmapped_count"], json!(0));
+        write(
+            &root,
+            "zh/SUMMARY.md",
+            "* [阿伯拉尔 Abelard (A. B)](a/abelard.md)\n* [额外 Extra](x/extra.md)\n",
+        );
+        let v = g4(&root);
+        assert_eq!(v["ok"], json!(false));
+        assert_eq!(v["extra_count"], json!(1));
+        write(&root, "zh/SUMMARY.md", "* [无链接](a/other.md)\n");
+        let v = g4(&root);
+        assert_eq!(v["unmapped_count"], json!(1));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn k2_g3_rebuild_matches_and_diff() {
+        let root = unique("g3");
+        let map = json!({
+            "rows": [{"order": 1, "kind": "link", "path": "a/abelard.md", "text": "阿伯拉尔 Abelard (A. B)", "indent": 0}],
+            "skeleton": {"fixed_rows": [], "tail": []}
+        });
+        write(&root, "baseline/mulu-map.json", &map.to_string());
+        write(&root, "zh/SUMMARY.md", "* [阿伯拉尔 Abelard (A. B)](a/abelard.md)\n");
+        write(&root, "zh/mu-lu-s.md", "* [阿伯拉尔 Abelard (A. B)](a/abelard.md)");
+        let v = g3(&root);
+        assert_eq!(v["ok"], json!(true), "{v}");
+        write(&root, "zh/mu-lu-s.md", "* [错字](a/abelard.md)");
+        let v = g3(&root);
+        assert_eq!(v["ok"], json!(false));
+        assert!(v.get("first_diff_line").is_some());
+        let missing = unique("g3-missing");
+        assert_eq!(g3(&missing)["ok"], json!(false));
+        let _ = fs::remove_dir_all(&root);
+        let _ = fs::remove_dir_all(&missing);
+    }
+
+    #[test]
+    fn k2_g5_compares_baseline_and_account() {
+        let root = unique("g5");
+        write(
+            &root,
+            "html/_catalog/20261227T000000Z-contents.html",
+            "<ul>\n<li><a href=\"entries/abduction/\"><strong>Abduction</strong></a> (Douven)</li>\n</ul>",
+        );
+        write(
+            &root,
+            ".github/sep-baseline/official-snapshot.json",
+            &json!({"fetched_at": "2026-12-27", "main": {"abduction": {"title": "Abduction", "authors": "Douven"}}, "alias": []}).to_string(),
+        );
+        write(
+            &root,
+            "baseline/catalog.json",
+            &json!({"items": [{"slug": "abduction", "title": "Abduction", "authors": "Douven"}]}).to_string(),
+        );
+        let v = g5(&root);
+        assert_eq!(v["ok"], json!(true), "{v}");
+        write(
+            &root,
+            ".github/sep-baseline/official-snapshot.json",
+            &json!({"fetched_at": "2026-12-27", "main": {"abduction": {"title": "Other", "authors": "Douven"}}, "alias": []}).to_string(),
+        );
+        let v = g5(&root);
+        assert_eq!(v["ok"], json!(false));
+        assert_eq!(v["title_changed"], json!(["abduction"]));
+        let empty = unique("g5-empty");
+        write(&empty, "html/_catalog/keep.txt", "x");
+        assert_eq!(g5(&empty)["ok"], json!(false));
+        let _ = fs::remove_dir_all(&root);
+        let _ = fs::remove_dir_all(&empty);
+    }
+
+    #[test]
+    fn k2_g1_and_run_on_synthetic_root() {
+        let root = unique("g1");
+        // 旧快照链：OLD_SNAP + OLD_ACCOUNT/OLD_SKEL/OLD_RESID，rebuild=空串。
+        write(
+            &root,
+            "specs/054-catalog-network-replay/results/catalog-20261027.json",
+            "{\"items\": []}",
+        );
+        write(
+            &root,
+            "specs/054-catalog-network-replay/results/catalog-skeleton-20261027.json",
+            "{\"fixed_rows\": [], \"tail\": []}",
+        );
+        write(
+            &root,
+            "specs/054-catalog-network-replay/results/catalog-residual-20261027.json",
+            "{\"entries\": []}",
+        );
+        write(&root, "html/_catalog/20261027T171130Z-contents.html", "");
+        // 最新快照：account 一条 item，rebuild 出 render_event。
+        let account = json!({"items": [{"slug": "a", "title": "A", "authors": "X", "doc_order": 1}]});
+        write(&root, "baseline/catalog.json", &account.to_string());
+        write(
+            &root,
+            "baseline/catalog-skeleton.json",
+            "{\"fixed_rows\": [], \"tail\": []}",
+        );
+        write(&root, "baseline/catalog-residual.json", "{\"entries\": []}");
+        let rebuilt = rebuild(
+            &account,
+            &json!({"fixed_rows": [], "tail": []}),
+            &json!({"entries": []}),
+        );
+        write(&root, "html/_catalog/20261227T000000Z-contents.html", &rebuilt);
+        let v = g1(&root);
+        assert_eq!(v["ok"], json!(true), "{v}");
+        let env = run(&root);
+        assert_eq!(env.data["gates"].as_array().unwrap().len(), 5);
+        // 删除 latest → g1 应红
+        let _ = fs::remove_file(root.join("html/_catalog/20261227T000000Z-contents.html"));
+        let v = g1(&root);
+        assert_eq!(v["ok"], json!(false));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn k2_summary_links_and_events() {
+        let root = unique("sl");
+        write(&root, "zh/SUMMARY.md", "* [A](a/a.md)\n* [A](a/a.md)\n");
+        let m = summary_links(&root.join("zh/SUMMARY.md")).unwrap();
+        assert_eq!(m["zh/a/a.md"], "A");
+        write(&root, "zh/SUMMARY.md", "* [A](a/a.md)\n* [B](a/a.md)\n");
+        assert!(summary_links(&root.join("zh/SUMMARY.md")).is_err());
+        let evs = events_from_account(&json!({
+            "items": [{"slug": "a", "doc_order": 2}],
+            "alias_rows": [{"slug": "b", "doc_order": 1}],
+            "cluster_mothers": [{"slug": "c", "doc_order": 3}]
+        }));
+        assert_eq!(
+            evs.iter().map(|e| e["slug"].as_str().unwrap()).collect::<Vec<_>>(),
+            vec!["b", "a", "c"]
+        );
+        let _ = fs::remove_dir_all(&root);
     }
 }

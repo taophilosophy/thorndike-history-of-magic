@@ -512,7 +512,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
     fn real_repo_passes_with_expected_counts() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR"))
             .parent()

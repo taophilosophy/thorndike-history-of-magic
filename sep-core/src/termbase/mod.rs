@@ -20,6 +20,9 @@ mod repair;
 mod tbx_export;
 mod write;
 
+// 本书适配（ADR-0177）：`thorndike termbase sync` 复用本引擎的渲染函数（跨项目同步写盘后重渲染）。
+pub use render::{header_of, render_text};
+
 use std::path::Path;
 
 use clap::Subcommand;
@@ -27,7 +30,10 @@ use clap::Subcommand;
 use crate::Envelope;
 
 #[derive(Debug, Subcommand)]
-#[allow(clippy::large_enum_variant)]
+#[allow(
+    clippy::large_enum_variant,
+    reason = "clap derive 子命令枚举：变体大小由 CLI 参数面决定，无法安全 Box 化"
+)]
 pub enum TermbaseCommand {
     /// 一次性把两 MD 抽取为 TBX（跑完封存；日常编辑走 add/set/render）
     Extract {
@@ -409,6 +415,23 @@ pub fn local_parity(root: &Path) -> Envelope {
     }));
     if !errors.is_empty() {
         env = env.with_errors(errors);
+    }
+    env
+}
+
+/// 门禁严格版：TBX 未入库时不再 skipped 绿，直接数据错误（089 SEP-021）。
+pub fn local_parity_gate(root: &Path) -> Envelope {
+    let env = local_parity(root);
+    if env.data.get("status").and_then(|v| v.as_str()) == Some("skipped") {
+        return Envelope::new("check.termbase-parity", crate::EXIT_DATA_ERROR).with_errors(vec![
+            crate::Diagnostic::error(
+                "E_TERMBASE_MISSING",
+                env.data["reason"]
+                    .as_str()
+                    .unwrap_or("TBX 未入库；门禁不得 skip 绿")
+                    .to_string(),
+            ),
+        ]);
     }
     env
 }

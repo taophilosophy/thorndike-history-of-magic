@@ -6,7 +6,7 @@
 use crate::{Diagnostic, EXIT_OK, Envelope};
 use serde_json::json;
 use std::collections::HashMap;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 
 const EXIT_LOST: i32 = 2;
@@ -173,25 +173,15 @@ fn patch_ids(root: &Path, shas: &[String]) -> HashMap<String, String> {
 /// rebase 是否在进行中。`root.join(".git")` 对 linked worktree 不成立（`.git` 是文件），
 /// 故统一走 `git rev-parse --git-path rebase-merge|rebase-apply` 取真实路径。
 fn rebase_in_progress(root: &Path) -> bool {
-    for name in ["rebase-merge", "rebase-apply"] {
-        let Ok(out) = git(root, &["rev-parse", "--git-path", name]) else {
-            continue;
-        };
-        let rel = out.trim();
-        if rel.is_empty() {
-            continue;
-        }
-        let path = Path::new(rel);
-        let abs = if path.is_absolute() {
-            path.to_path_buf()
-        } else {
-            root.join(path)
-        };
-        if abs.exists() {
-            return true;
-        }
-    }
-    false
+    // git worktree 中 <root>/.git 是文件而非目录：以 rev-parse --git-dir 定位真实 git 目录。
+    let git_dir = git(root, &["rev-parse", "--git-dir"])
+        .ok()
+        .map(|s| {
+            let p = PathBuf::from(s.trim());
+            if p.is_absolute() { p } else { root.join(p) }
+        })
+        .unwrap_or_else(|| root.join(".git"));
+    git_dir.join("rebase-merge").is_dir() || git_dir.join("rebase-apply").is_dir()
 }
 
 fn envelope(code: i32, action: &str, message: String, data: serde_json::Value) -> Envelope {

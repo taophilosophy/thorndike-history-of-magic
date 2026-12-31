@@ -19,6 +19,8 @@ static ALSO_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"亦作[“"]"#)
 static KEY_SLASH_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\s*/\s*").unwrap());
 
 const CACHE: &str = "specs/008-terminology-campaign/results/harvest-cache";
+/// 非术语占位译法（不参与中文主形撞形统计）。
+const META_TRANS: &[&str] = &["保留原文", "拉丁原文保留", "保留英文", "保留梵文", "保留拉丁形"];
 
 struct TableEntry {
     table: &'static str,
@@ -41,13 +43,14 @@ fn main_forms(trans: &str) -> Vec<String> {
 fn parse_table(text: &str, label: &'static str) -> Vec<TableEntry> {
     let mut out = Vec::new();
     let mut in_fence = false;
+    let mut trans_col: Option<usize> = None;
     for (i, ln) in text.split('\n').enumerate() {
         let trimmed = ln.trim_start();
         if trimmed.starts_with("```") || trimmed.starts_with("~~~") {
             in_fence = !in_fence;
             continue;
         }
-        // 登记册末尾「登记格式说明」以代码围栏承载示例行；示例不是登记行。
+        // 登记册末尾“登记格式说明”以代码围栏承载示例行；示例不是登记行。
         if in_fence || !ln.starts_with("| ") || ln.contains("----") {
             continue;
         }
@@ -58,26 +61,33 @@ fn parse_table(text: &str, label: &'static str) -> Vec<TableEntry> {
             .map(|c| c.trim().to_string())
             .collect();
         let first = cells.first().cloned().unwrap_or_default();
+        let trans_header = ["译法", "译文", "translation"]
+            .iter()
+            .find_map(|w| cells.iter().position(|c| c.case_fold().eq(w.case_fold())));
         // 只过滤真表头：`键`（现行两表）或旧式 `原文/term/key + 译法` 组合。
         // 不得单凭首列等于 term/原文/key 过滤——`term`（词项）是合法登记键。
-        let legacy_header = ["原文", "term", "key"]
-            .iter()
-            .any(|w| w.case_fold().eq(first.case_fold()))
-            && cells.get(2).is_some_and(|c| {
-                ["译法", "译文", "translation"]
-                    .iter()
-                    .any(|w| w.case_fold().eq(c.case_fold()))
-            });
+        let header_first = first.case_fold().eq("键".case_fold())
+            || ["原文", "term", "key"]
+                .iter()
+                .any(|w| w.case_fold().eq(first.case_fold()));
+        let legacy_header = header_first && trans_header.is_some();
         if cells.len() < 2
             || first.is_empty()
             || first.case_fold().eq("键".case_fold())
             || legacy_header
             || first.chars().all(|c| ":-— ".contains(c))
         {
+            if header_first && let Some(idx) = trans_header {
+                trans_col = Some(idx);
+            }
             continue;
         }
-        // 与 Python 审计同口径：第二列（术语表为原文、人名表为别名）。
-        let trans = cells[1].clone();
+        let idx = trans_col.unwrap_or(2);
+        let trans = cells
+            .get(idx)
+            .cloned()
+            .or_else(|| cells.get(2).cloned())
+            .unwrap_or_default();
         out.push(TableEntry {
             table: label,
             line: i + 1,
@@ -195,6 +205,9 @@ pub fn run(root: &Path, docs: &[String], out: Option<&str>, all: bool, tsv: bool
     let mut zh_index: std::collections::BTreeMap<String, Vec<&TableEntry>> = std::collections::BTreeMap::new();
     for e in &tables {
         for f in &e.forms {
+            if META_TRANS.contains(&f.as_str()) {
+                continue;
+            }
             zh_index.entry(f.clone()).or_default().push(e);
         }
     }
@@ -207,7 +220,7 @@ pub fn run(root: &Path, docs: &[String], out: Option<&str>, all: bool, tsv: bool
             .map(|e| format!("{}[{} L{}]", e.term, e.table, e.line))
             .collect::<Vec<_>>()
             .join("；");
-        rep.push(format!("  「{f}」← {keys}"));
+        rep.push(format!("  “{f}”← {keys}"));
         push_tsv("collision", f, "", "", &es.len().to_string(), "", &keys);
     }
     // ② 别名
@@ -240,11 +253,45 @@ pub fn run(root: &Path, docs: &[String], out: Option<&str>, all: bool, tsv: bool
     for e in &ye_zuo {
         push_tsv("alias", &e.term, e.table, &e.line.to_string(), "", &e.trans, "亦作链");
     }
-    // ③ 一词多义
-    let poly: Vec<&TableEntry> = tables.iter().filter(|e| e.forms.len() >= 2).collect();
+    // ③ 一词多义（2026-12-31 判据修正，审计 C-2 复核）
+    //
+    // 判据（两轴，满足其一即计入，保留人审候选召回）：
+    //   ① 键名不含并列标记：`/`、`／`、`&`、`;`、`；`（排除 `active/passive` 式并列概念），
+    //      且同一条记录译法串拆出 ≥2 个译名（如 `Account = 解释；说明；原理`）；
+    //   ② 同一键在**同表**中有 ≥2 条记录且译法不全同（真「分行多义」，如 `true-poly`）。
+    //
+    // 与 2026-12-30 首版差异：首版只保留②，现行登记册几乎不存在同键多条（TBX 键唯一性由
+    // `termbase check` 硬校验），导致发现器在真实全库恒为 0、失去召回；现恢复①并保留②作兜底。
+    // 键名并列型（113/147）仍排除，避免把并列概念误报为多义。
+    let poly: Vec<&TableEntry> = {
+        // 键名并列标记（含括号并列；括号内 `/` 已被 `/` 命中，无需重复分支）
+        let key_parallel = |term: &str| {
+            let t = term.trim();
+            ["/", "／", "&", ";", "；"].iter().any(|m| t.contains(*m))
+        };
+        // 同键同表的分组（键归一）
+        let mut by_key: std::collections::BTreeMap<(String, &'static str), Vec<&TableEntry>> =
+            std::collections::BTreeMap::new();
+        for e in &tables {
+            by_key.entry((norm_key(&e.term), e.table)).or_default().push(e);
+        }
+        let mut out: Vec<&TableEntry> = Vec::new();
+        for e in &tables {
+            if key_parallel(&e.term) {
+                continue;
+            }
+            let group = by_key.get(&(norm_key(&e.term), e.table));
+            let multi_row = group.is_some_and(|v| v.len() >= 2 && v.iter().any(|o| o.trans.trim() != e.trans.trim()));
+            let multi_form = e.forms.len() >= 2;
+            if multi_row || multi_form {
+                out.push(e);
+            }
+        }
+        out
+    };
     rep.push(String::new());
     rep.push(format!(
-        "## ③ 一词多义（主形 ≥2 义，按语境分行使用）：{} 行",
+        "## ③ 一词多义（同键多译法或同键多行；键名并列型不计）：{} 行",
         poly.len()
     ));
     for e in poly.iter().take(25) {
@@ -353,9 +400,14 @@ pub fn run(root: &Path, docs: &[String], out: Option<&str>, all: bool, tsv: bool
         } else {
             format!("{report}\n")
         };
-        if std::fs::write(&path, body).is_ok() {
-            out_path = json!(p);
+        // 089 SEP-044：原子写（自动建父目录、同目录唯一临时名）；失败显式报 E_WRITE／exit 3，
+        // 不得静默返回成功让调用方误以为已产出 --out 文件。
+        if let Err(err) = crate::atomic_file::write_atomic_str(&path, &body) {
+            return Envelope::new("termbase.relations", crate::EXIT_DATA_ERROR).with_errors(vec![
+                crate::Diagnostic::error("E_WRITE", format!("写出 {} 失败：{err}", path.display())),
+            ]);
         }
+        out_path = json!(p);
     }
     Envelope::new("termbase.relations", EXIT_OK).with_data(json!({
         "docs": targets.len(),
@@ -399,6 +451,8 @@ mod tests {
         let rows = parse_table(text, "术语");
         assert_eq!(rows.len(), 1);
         assert_eq!(rows[0].term, "AI art");
+        assert_eq!(rows[0].trans, "AI 艺术");
+        assert_eq!(rows[0].forms, vec!["AI 艺术"]);
         assert_eq!(rows[0].line, 3);
     }
 
@@ -412,6 +466,7 @@ mod tests {
         let rows = parse_table(text, "术语");
         assert_eq!(rows.len(), 1, "合法键 term 不得被表头过滤误杀");
         assert_eq!(rows[0].term, "term");
+        assert_eq!(rows[0].trans, "词项");
     }
 
     #[test]
@@ -424,6 +479,7 @@ mod tests {
         let rows = parse_table(text, "人名");
         assert_eq!(rows.len(), 1);
         assert_eq!(rows[0].term, "Abelard, Peter");
+        assert_eq!(rows[0].trans, "阿伯拉尔");
     }
 
     #[test]
@@ -442,14 +498,39 @@ mod tests {
 
     #[test]
     fn alias_row_keeps_all_forms() {
+        // 主形取自“译法”列而非“别名”列；译法列并用 ／ 分隔时保留全部主形。
         let text = "\
 | 原文 | 别名 | 译法 | 籍属 | 生卒 | 首现（slug 或书目） | 依据 | 裁定日期 |
 | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
-| Abelard, Peter | 阿伯拉尔／彼得·阿伯拉尔 | 阿伯拉尔 | 法兰西 | 1079–1142 | abelard | 学界通行 | 2026-11-01 |
+| Abelard, Peter | 旧译名 | 阿伯拉尔／彼得·阿伯拉尔 | 法兰西 | 1079–1142 | abelard | 学界通行 | 2026-11-01 |
 ";
         let rows = parse_table(text, "人名");
         assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0].trans, "阿伯拉尔／彼得·阿伯拉尔");
         assert_eq!(rows[0].forms, vec!["阿伯拉尔", "彼得·阿伯拉尔"]);
+    }
+
+    #[test]
+    fn trans_column_comes_from_translation_header_not_original_or_alias() {
+        let terms = "\
+| 键 | 原文 | 译法 | 首现 | 依据 | 裁定日期 |
+| ---- | ---- | ---- | ---- | ---- | ---- |
+| Ajari | 阿闍梨 | 阿阇梨 | kokugaku-school | 学界通行 | 2026-11-28 |
+";
+        let trows = parse_table(terms, "术语");
+        assert_eq!(trows.len(), 1);
+        assert_eq!(trows[0].trans, "阿阇梨");
+        assert_eq!(trows[0].forms, vec!["阿阇梨"]);
+
+        let persons = "\
+| 原文 | 别名 | 译法 | 籍属 | 生卒 | 首现（slug 或书目） | 依据 | 裁定日期 |
+| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
+| Abe Masao | 阿部正夫 | 阿部正雄 | 日本 | 1915–2006 | 语料回收 | 学界通行 | 2026-11-24 |
+";
+        let prows = parse_table(persons, "人名");
+        assert_eq!(prows.len(), 1);
+        assert_eq!(prows[0].trans, "阿部正雄");
+        assert_eq!(prows[0].forms, vec!["阿部正雄"]);
     }
 
     #[test]
@@ -489,11 +570,13 @@ mod tests {
             "\
 | 键 | 原文 | 译法 | 首现 | 依据 | 裁定日期 |
 | ---- | ---- | ---- | ---- | ---- | ---- |
-| key-one | 同形 | 一 | a/alpha | ADR | 2026-12-01 |
-| key-two | 同形 | 二 | a/alpha | ADR | 2026-12-01 |
-| alias/row | 甲 | 别名行 | a/alpha | ADR | 2026-12-01 |
-| poly-row | 甲；乙 | 多义 | a/alpha | ADR | 2026-12-01 |
-| also-row | 丙（亦作“亦名”） | 亦作 | a/alpha | ADR | 2026-12-01 |
+| key-one | 一 | 同形 | a/alpha | ADR | 2026-12-01 |
+| key-two | 二 | 同形 | a/alpha | ADR | 2026-12-01 |
+| alias/row | 别名行 | 甲 | a/alpha | ADR | 2026-12-01 |
+| poly-row | 多义 | 甲；乙 | a/alpha | ADR | 2026-12-01 |
+| true-poly | 真多义 | 丁 | a/alpha | ADR | 2026-12-01 |
+| true-poly | 真多义 | 戊 | a/alpha | ADR | 2026-12-01 |
+| also-row | 亦作 | 丙（亦作“亦名”） | a/alpha | ADR | 2026-12-01 |
 ",
         )
         .unwrap();
@@ -528,12 +611,16 @@ mod tests {
         let env = run(&root, &docs, None, false, false);
         assert_eq!(env.exit_code, EXIT_OK, "{:?}", env.errors);
         assert_eq!(env.data["docs"], 1);
-        assert_eq!(env.data["rows"], 6);
-        // 同形两行 → 1 组重名；poly-row 的「甲；乙」与 alias/row 的「甲」再撞 1 组 → 2 组；
-        // 归并 1 行＋亦作 1 行 → 别名 2；多义 1 行
+        // 登记行数：术语表 6 行（key-one／key-two／alias/row／poly-row／also-row）
+        // ＋2026-12-30 为验证「同键多行」新增 true-poly 两行 = 8 行。
+        assert_eq!(env.data["rows"], 8);
+        // 同形两行 → 1 组重名；poly-row 的“甲；乙”与 alias/row 的“甲”再撞 1 组 → 2 组；
+        // 归并 1 行＋亦作 1 行 → 别名 2；
+        // 多义：2026-12-31 判据恢复①同键多译法（`poly-row` 的「甲；乙」）与②同键多行
+        // （`true-poly` 的丁／戊各一行）→ 3 行。
         assert_eq!(env.data["collisions"], 2);
         assert_eq!(env.data["aliases"], 2);
-        assert_eq!(env.data["polysemy"], 1);
+        assert_eq!(env.data["polysemy"], 3);
         // 匿名：quuxology 计入；single 频次<2、registered term 无登记但有空格键？登记键为别名甲 等
         // 注意登记键集合含 Person One 与别名甲／别名乙，不阻断 quuxology
         assert_eq!(env.data["cache_hits"], 1);
@@ -556,6 +643,8 @@ mod tests {
         );
         assert!(tsv.contains("collision\t同形\t\t\t2\t\t"), "{tsv}");
         assert!(tsv.contains("alias\talias/row\t术语\t"), "{tsv}");
+        // 2026-12-31 判据修正：同键多译法（poly-row）与同键多行（true-poly）均计入。
+        assert!(tsv.contains("polysemy\ttrue-poly\t术语\t"), "{tsv}");
         assert!(tsv.contains("polysemy\tpoly-row\t术语\t"), "{tsv}");
         assert!(
             tsv.contains("anonymous\tquuxology\t\t\tzh/a/alpha.md\t5\tphrase"),
@@ -570,6 +659,16 @@ mod tests {
         let env = run(&root, &docs, Some(&abs.to_string_lossy()), false, false);
         assert_eq!(env.data["out"], abs.to_string_lossy().to_string());
         assert!(abs.is_file());
+        // 089 SEP-044：父目录自动创建（原子写）且 --out 不可写时 exit 3／E_WRITE，不得假成功。
+        let env = run(&root, &docs, Some("deep/nested/relations.tsv"), false, true);
+        assert_eq!(env.exit_code, EXIT_OK, "{:?}", env.errors);
+        assert!(root.join("deep/nested/relations.tsv").is_file());
+        let blocked = root.join("blocked");
+        std::fs::create_dir_all(&blocked).unwrap();
+        let env = run(&root, &docs, Some("blocked"), false, true);
+        assert_eq!(env.exit_code, crate::EXIT_DATA_ERROR);
+        assert_eq!(env.errors[0].code, "E_WRITE");
+        assert!(env.data.is_null(), "写失败不得混入成功数据");
         std::fs::remove_dir_all(&root).ok();
     }
 
@@ -598,5 +697,17 @@ mod tests {
         assert!(t.ends_with("…(+10)"), "{}", &t[t.len() - 20..]);
         assert!(main_forms("甲（释义）；乙").len() == 1);
         assert!(main_forms("").is_empty());
+    }
+
+    #[test]
+    fn collision_report_uses_curly_quotes() {
+        let root = relations_root("quotes");
+        let docs = vec!["zh/a/alpha.md".to_string()];
+        let env = run(&root, &docs, None, false, false);
+        let report = env.data["report"].as_str().unwrap();
+        assert!(report.contains("  “同形”← "), "{report}");
+        // U+300C／U+300D 为直角引号，报告不得输出。
+        assert!(!report.contains('\u{300c}') && !report.contains('\u{300d}'), "{report}");
+        std::fs::remove_dir_all(&root).ok();
     }
 }

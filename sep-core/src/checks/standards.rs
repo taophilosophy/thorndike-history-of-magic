@@ -7,20 +7,43 @@ use crate::{EXIT_INPUT_MISSING, EXIT_OK, EXIT_VIOLATION, Envelope};
 use regex::Regex;
 use serde_json::{Value, json};
 use std::collections::BTreeSet;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
 
 static STD_RE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
-        r"(?:^|[^A-Za-z0-9])((?:GB/T|GB|CY/T|DA/T|ISO/IEC/IEEE|ISO/IEC|ISO|ASTM|SAE)\s*\d+(?:\.\d+)?(?:[.\-]\d+)?)",
+        r"(?:^|[^A-Za-z0-9])((?:(?:ASTM|SAE)\s*[A-Z]\s*\d+(?:\.\d+)?(?:[.\-]\d+)?(?:_\d+)?|(?:GB/T|GB|CY/T|DA/T|ISO/IEC/IEEE|ISO/IEC|ISO)\s*\d+(?:\.\d+)?(?:[.\-]\d+)?))",
     )
     .unwrap()
+});
+static STD_BASE_RE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(ISO/IEC/IEEE|ISO/IEC|ISO|GB/T|GB|CY/T|DA/T|ASTM|SAE)\s*([A-Z]?\s*[0-9]+(?:\.[0-9]+)?)").unwrap()
 });
 static YEAR_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^(.*?)[-:](\d{4})$").unwrap());
 static DOT_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^(.*?)\.\d+(-\d+)?$").unwrap());
 static DASH_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^(.*?)-\d+$").unwrap());
+static LOCAL_PATH_RE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?:^|[^A-Za-z0-9_./-])((?:rules|specs|sep-core|baseline|tools|state)/[A-Za-z0-9_./-]+)").unwrap()
+});
 
 const FLOW_STAGES: [&str; 5] = ["翻译质量", "校对", "参考文献", "工具链安全", "合规"];
+
+/// 规则正文标准号 token（V5 与 check stages ST13 共用同一解析）。
+pub(crate) fn std_tokens(text: &str) -> Vec<String> {
+    STD_RE
+        .captures_iter(text)
+        .filter_map(|c| c.get(1).map(|m| m.as_str().to_string()))
+        .collect()
+}
+
+/// 标准号规范化基：前缀＋编号（去年版／修订后缀）；V5 与 ST13 共用。
+pub(crate) fn std_base(s: &str) -> String {
+    if let Some(c) = STD_BASE_RE.captures(s) {
+        format!("{} {}", &c[1], c[2].replace(' ', ""))
+    } else {
+        s.trim().to_string()
+    }
+}
 
 fn variants(tok: &str) -> BTreeSet<String> {
     let mut t = tok.trim().to_string();
@@ -40,18 +63,27 @@ fn variants(tok: &str) -> BTreeSet<String> {
     out.into_iter().map(|x| x.replace(' ', "")).collect()
 }
 
-fn rules_texts(root: &Path) -> Vec<(String, String)> {
+fn rules_texts(root: &Path) -> Result<Vec<(String, String)>, String> {
     let base = root.join("rules");
+    if !base.is_dir() {
+        return Err(format!("规则目录缺失：{}", base.display()));
+    }
     let mut out = Vec::new();
-    walk(&base, &base, &mut out);
-    out
+    walk(&base, &base, &mut out)?;
+    if out.is_empty() {
+        return Err(format!("规则目录无 md 文件：{}", base.display()));
+    }
+    Ok(out)
 }
 
-fn walk(base: &Path, dir: &Path, out: &mut Vec<(String, String)>) {
-    let Ok(rd) = std::fs::read_dir(dir) else {
-        return;
-    };
-    let mut entries: Vec<_> = rd.filter_map(|e| e.ok()).map(|e| e.path()).collect();
+fn walk(base: &Path, dir: &Path, out: &mut Vec<(String, String)>) -> Result<(), String> {
+    let rd = std::fs::read_dir(dir).map_err(|e| format!("读规则目录 {} 失败：{e}", dir.display()))?;
+    let mut entries: Vec<_> = rd
+        .map(|e| {
+            e.map(|e| e.path())
+                .map_err(|err| format!("遍历规则目录 {} 失败：{err}", dir.display()))
+        })
+        .collect::<Result<Vec<_>, String>>()?;
     entries.sort();
     for p in entries {
         if p.is_dir() {
@@ -59,14 +91,14 @@ fn walk(base: &Path, dir: &Path, out: &mut Vec<(String, String)>) {
             if name == "adr" || name == "reference" {
                 continue;
             }
-            walk(base, &p, out);
-        } else if p.extension().is_some_and(|x| x == "md")
-            && let Ok(text) = std::fs::read_to_string(&p)
-        {
+            walk(base, &p, out)?;
+        } else if p.extension().is_some_and(|x| x == "md") {
+            let text = std::fs::read_to_string(&p).map_err(|e| format!("读规则文件 {} 失败：{e}", p.display()))?;
             let rel = p.strip_prefix(base).unwrap_or(&p).to_string_lossy().replace('\\', "/");
             out.push((rel, text));
         }
     }
+    Ok(())
 }
 
 fn citation_resolution(cited: &[Value], not_adopted: &[Value], texts: &[(String, String)]) -> Vec<String> {
@@ -85,15 +117,63 @@ fn citation_resolution(cited: &[Value], not_adopted: &[Value], texts: &[(String,
     }
     let mut unresolved: BTreeSet<String> = BTreeSet::new();
     for (name, text) in texts {
-        for c in STD_RE.captures_iter(text) {
-            let tok = c.get(1).map_or("", |x| x.as_str());
-            let vs = variants(tok);
+        for tok in std_tokens(text) {
+            let vs = variants(&tok);
             if vs.is_disjoint(&keys) {
                 unresolved.insert(format!("{name}:{tok}"));
             }
         }
     }
     unresolved.into_iter().collect()
+}
+
+/// 本地路径存在性：逐段精确匹配；缺失时允许同级唯一前缀匹配（`rules/04` → `rules/04-*.md`）。
+fn local_path_exists(root: &Path, token: &str) -> bool {
+    let mut cur = root.to_path_buf();
+    for seg in token.split('/') {
+        if seg.is_empty() {
+            return false;
+        }
+        let exact = cur.join(seg);
+        if exact.exists() {
+            cur = exact;
+            continue;
+        }
+        let Ok(rd) = std::fs::read_dir(&cur) else {
+            return false;
+        };
+        let prefix = format!("{seg}-");
+        let mut matches: Vec<PathBuf> = rd
+            .flatten()
+            .filter(|e| e.file_name().to_string_lossy().starts_with(&prefix))
+            .map(|e| e.path())
+            .collect();
+        matches.sort();
+        match matches.as_slice() {
+            [p] => cur = p.clone(),
+            _ => return false,
+        }
+    }
+    cur.exists()
+}
+
+/// adopted 条目 owner／tool 中的本地路径 token（089 SEP-059：adopted 引用的本地路径必须存在）。
+fn adopted_local_paths(adopted: &[Value]) -> Vec<String> {
+    let mut out = Vec::new();
+    for a in adopted {
+        for key in ["owner", "tool"] {
+            let text = a[key].as_str().unwrap_or("");
+            for c in LOCAL_PATH_RE.captures_iter(text) {
+                if let Some(m) = c.get(1) {
+                    let tok = m.as_str().trim_end_matches(['.', ';', ',', ':', ')', '）']).to_string();
+                    if !tok.is_empty() && !out.contains(&tok) {
+                        out.push(tok);
+                    }
+                }
+            }
+        }
+    }
+    out
 }
 
 pub fn run(root: &Path) -> Envelope {
@@ -144,12 +224,46 @@ pub fn run(root: &Path) -> Envelope {
         .filter(|k| !cats.contains_key(**k))
         .map(|k| k.to_string())
         .collect();
-    let texts = rules_texts(root);
+    let texts = match rules_texts(root) {
+        Ok(t) => t,
+        Err(err) => {
+            return Envelope::new("check.standards", EXIT_INPUT_MISSING)
+                .with_errors(vec![crate::Diagnostic::error("E_STANDARDS", err)]);
+        }
+    };
     let unresolved = citation_resolution(
         d["cited"].as_array().map(|x| x.as_slice()).unwrap_or(&[]),
         d["not_adopted"].as_array().map(|x| x.as_slice()).unwrap_or(&[]),
         &texts,
     );
+    // 089 SEP-059：cited 条目的 source／checked 必填（外部标准须可溯源＋有核验日期）。
+    let cited_list = d["cited"].as_array().cloned().unwrap_or_default();
+    let missing_prov: Vec<String> = cited_list
+        .iter()
+        .filter(|c| {
+            c["source"].as_str().map(|s| s.trim().is_empty()).unwrap_or(true)
+                || c["checked"].as_str().map(|s| s.trim().is_empty()).unwrap_or(true)
+        })
+        .map(|c| c["id"].as_str().unwrap_or("").to_string())
+        .collect();
+    // 089 SEP-059：status 不得同时写“待核”与“现行／废止”（不确定项入 note）。
+    let mut status_conflicts: Vec<String> = Vec::new();
+    for arr in ["adopted", "cited", "not_adopted"] {
+        for c in d[arr].as_array().into_iter().flatten() {
+            let status = c["status"].as_str().unwrap_or("");
+            if status.contains("待核") && (status.contains("现行") || status.contains("废止")) {
+                status_conflicts.push(format!("{}: {status}", c["id"].as_str().unwrap_or("?")));
+            }
+        }
+    }
+    // 089 SEP-059：adopted 引用的本地路径必须存在。
+    let mut adopted_paths = adopted_local_paths(&adopted);
+    adopted_paths.sort();
+    let missing_local_paths: Vec<String> = adopted_paths
+        .iter()
+        .filter(|t| !local_path_exists(root, t))
+        .cloned()
+        .collect();
 
     let mut rows = Vec::new();
     rows.push(json!({
@@ -174,6 +288,33 @@ pub fn run(root: &Path) -> Envelope {
             "未解析=无".to_string()
         } else {
             format!("未解析={:?}", unresolved.iter().take(8).collect::<Vec<_>>())
+        },
+    }));
+    rows.push(json!({
+        "prop": "V6", "name": "cited 条目 source／checked 必填",
+        "ok": missing_prov.is_empty(),
+        "detail": if missing_prov.is_empty() {
+            "缺溯源=无".to_string()
+        } else {
+            format!("缺溯源={missing_prov:?}")
+        },
+    }));
+    rows.push(json!({
+        "prop": "V7", "name": "status 不得同时含“待核”与“现行／废止”",
+        "ok": status_conflicts.is_empty(),
+        "detail": if status_conflicts.is_empty() {
+            "冲突=无".to_string()
+        } else {
+            format!("冲突={status_conflicts:?}")
+        },
+    }));
+    rows.push(json!({
+        "prop": "V8", "name": "adopted 引用的本地路径存在",
+        "ok": missing_local_paths.is_empty(),
+        "detail": if missing_local_paths.is_empty() {
+            format!("已核路径={}", adopted_paths.len())
+        } else {
+            format!("缺失={missing_local_paths:?}")
         },
     }));
     let failed = rows.iter().filter(|r| !r["ok"].as_bool().unwrap_or(false)).count();
@@ -248,6 +389,9 @@ mod tests {
         fs::create_dir_all(root.join("rules")).expect("rules dir");
         fs::write(root.join("rules/standards.json"), standards_json).expect("standards.json");
         fs::write(root.join("rules/example.md"), rules_md).expect("rules md");
+        // 夹具里的 adopted 路径 token（rules/04、rules/03）按前缀匹配需要对应文件存在。
+        fs::write(root.join("rules/04-fixture.md"), "# fixture\n").expect("rules/04 fixture");
+        fs::write(root.join("rules/03-fixture.md"), "# fixture\n").expect("rules/03 fixture");
         root
     }
 
@@ -264,7 +408,7 @@ mod tests {
                 "工具链安全": ["A2"],
                 "合规": ["A1"]
             },
-            "cited": [{"std_key": ["GB/T 15834-2011"]}],
+            "cited": [{"id": "K1", "std_key": ["GB/T 15834-2011"], "status": "现行", "source": "example", "checked": "2026-12-31"}],
             "not_adopted": [{"std": "ISO 860:2007"}]
         })
         .to_string()
@@ -276,7 +420,25 @@ mod tests {
         let env = run(&root);
         assert_eq!(env.exit_code, EXIT_OK, "{:?}", env.data);
         assert_eq!(env.data["failed"], 0);
-        assert_eq!(env.data["total"], 4);
+        assert_eq!(env.data["total"], 7);
+        fs::remove_dir_all(&root).expect("cleanup");
+    }
+
+    #[test]
+    fn run_flags_missing_provenance_status_conflict_and_missing_path() {
+        let mut v: Value = serde_json::from_str(&valid_json()).expect("json");
+        v["cited"][0]["source"] = json!("");
+        v["cited"][0]["status"] = json!("现行（复审结论待核）");
+        v["adopted"][0]["tool"] = json!("specs/999-missing/result.json");
+        let root = fixture("prov", &v.to_string(), "本规则引用 GB/T 15834-2011。\n");
+        let env = run(&root);
+        assert_eq!(env.exit_code, EXIT_VIOLATION);
+        assert_eq!(env.data["failed"], 3, "{:?}", env.data);
+        let rows = env.data["results"].as_array().expect("results");
+        for prop in ["V6", "V7", "V8"] {
+            let row = rows.iter().find(|r| r["prop"] == prop).expect(prop);
+            assert_eq!(row["ok"], false, "{prop}: {row}");
+        }
         fs::remove_dir_all(&root).expect("cleanup");
     }
 
@@ -312,6 +474,36 @@ mod tests {
         fs::write(root.join("rules/standards.json"), "not json").expect("bad json");
         let env2 = run(&root);
         assert_eq!(env2.exit_code, EXIT_INPUT_MISSING);
+        fs::remove_dir_all(&root).expect("cleanup");
+    }
+
+    #[test]
+    fn std_tokens_and_base_cover_da_t_astm_sae() {
+        let toks = std_tokens("DA/T 22-2015、ASTM F2575-25、SAE J2450_201608、GB/T 15834.1-2011");
+        assert!(toks.iter().any(|t| t == "DA/T 22-2015"), "{toks:?}");
+        assert!(toks.iter().any(|t| t == "ASTM F2575-25"), "{toks:?}");
+        assert!(toks.iter().any(|t| t == "SAE J2450_201608"), "{toks:?}");
+        assert_eq!(std_base("DA/T 22-2015"), "DA/T 22");
+        assert_eq!(std_base("ASTM F2575-25"), "ASTM F2575");
+        assert_eq!(std_base("SAE J2450_201608"), "SAE J2450");
+        assert_eq!(std_base("ISO/IEC/IEEE 12207:2026"), "ISO/IEC/IEEE 12207");
+        assert_eq!(std_base("GB/T 15834.1-2011"), "GB/T 15834.1");
+    }
+
+    #[test]
+    fn run_reports_rules_dir_without_markdown() {
+        let root = unique("no-md");
+        fs::create_dir_all(root.join("rules")).expect("rules dir");
+        fs::write(root.join("rules/standards.json"), valid_json()).expect("standards.json");
+        let env = run(&root);
+        assert_eq!(env.exit_code, EXIT_INPUT_MISSING, "{:?}", env.data);
+        let msg = env
+            .errors
+            .iter()
+            .map(|e| e.message.as_str())
+            .collect::<Vec<_>>()
+            .join("；");
+        assert!(msg.contains("无 md"), "{msg}");
         fs::remove_dir_all(&root).expect("cleanup");
     }
 }

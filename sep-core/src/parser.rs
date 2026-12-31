@@ -1,4 +1,3 @@
-#![allow(clippy::collapsible_if, clippy::too_many_arguments)]
 //! SEP HTML 结构解析（064 R5；`tools/parser.py` 移植）。
 //! 词条块解析（正文/版本元数据/图表/脚注/补充材料/图片）、archinfo、contents.html 目录。
 
@@ -29,7 +28,9 @@ static NOTE_REF_RE: LazyLock<Regex> =
 // `<a href="…html"` 两件都漏，A5.3 起按标签内任意位置匹配。
 static SUPP_HREF_RE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r#"(?i)<a\b[^>]*\bhref="([a-z0-9][a-z0-9._-]*\.html)(?:#[^"]*)?""#).unwrap());
-static ASSET_ATTR_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"(?i)(?:src|href)="([^"]+)""#).unwrap());
+static STYLE_BLOCK_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?is)<style\b[^>]*>(.*?)</style\s*>").unwrap());
+static CSS_URL_RE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r#"(?is)url\(\s*(?:"([^"]*)"|'([^']*)'|([^'")\s]+))\s*\)"#).unwrap());
 static HTML_PAGE_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)<h2|<html|<body|<!DOCTYPE").unwrap());
 static PACKAGE_FILENAME_RE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^[A-Za-z0-9][A-Za-z0-9._-]*\.[A-Za-z0-9._-]+$").unwrap());
@@ -108,31 +109,6 @@ fn parse_attrs(rest: &str) -> (Vec<(String, String)>, bool) {
         }
     }
     (attrs, self_closing)
-}
-
-fn find_ci_ascii(chars: &[char], start: usize, needle: &str) -> Option<usize> {
-    let bytes = needle.as_bytes();
-    if bytes.is_empty() {
-        return Some(start);
-    }
-    let first = bytes[0].to_ascii_lowercase() as char;
-    let mut idx = start;
-    while idx + bytes.len() <= chars.len() {
-        if chars[idx].to_ascii_lowercase() == first {
-            let mut matched = true;
-            for (k, &b) in bytes.iter().enumerate() {
-                if chars[idx + k].to_ascii_lowercase() != b.to_ascii_lowercase() as char {
-                    matched = false;
-                    break;
-                }
-            }
-            if matched {
-                return Some(idx);
-            }
-        }
-        idx += 1;
-    }
-    None
 }
 
 fn tokenize(html: &str) -> Vec<Token> {
@@ -214,7 +190,10 @@ fn tokenize(html: &str) -> Vec<Token> {
         i = (j + 1).min(n);
         if tag_l == "script" || tag_l == "style" {
             let needle = format!("</{tag_l}");
-            if let Some(end_start) = find_ci_ascii(&chars, i, &needle) {
+            // 逐字符 ASCII 小写以保持与原文 1:1 的字符数（`to_lowercase` 对个别字符会扩增）。
+            let lower: String = chars[i..].iter().map(|c| c.to_ascii_lowercase()).collect();
+            if let Some(pos) = lower.find(&needle) {
+                let end_start = (i + lower[..pos].chars().count()).min(n);
                 let text: String = chars[i..end_start].iter().collect();
                 out.push(Token {
                     tag: String::new(),
@@ -320,10 +299,10 @@ impl BlockParser {
             if tag == "div" {
                 cur.div_depth += 1;
             } else if tag == "a" {
-                if let Some(id) = attr("id") {
-                    if cur.anchor.is_none() {
-                        cur.anchor = Some(id);
-                    }
+                if let Some(id) = attr("id")
+                    && cur.anchor.is_none()
+                {
+                    cur.anchor = Some(id);
                 }
             } else if tag == "img" {
                 cur.parts.push(" ".to_string());
@@ -355,11 +334,9 @@ impl BlockParser {
             } else if cls.contains("figure") {
                 self.in_figure = true;
             }
-        } else if tag == "span" {
-            if attr("class").unwrap_or_default().contains("figlabel") {
-                self.in_figlabel = true;
-                self.figlabel_parts.clear();
-            }
+        } else if tag == "span" && attr("class").unwrap_or_default().contains("figlabel") {
+            self.in_figlabel = true;
+            self.figlabel_parts.clear();
         }
         if tag == "img" && self_closing && self.in_figure {
             self.blocks.push(json!({
@@ -402,40 +379,72 @@ pub fn looks_like_html_page(text: &str) -> bool {
 /// 词条包内的相对资产引用（`fetch_audit.referenced_assets` 的 Rust 版）。
 ///
 /// 浏览器语义：先剥 HTML 注释（注释掉的引用不构成抓取义务），再对属性值做实体
-/// 反解（SEP 混淆邮箱形如 `m&#97;ilto:…`）。只收目录内裸文件名；`../../` 等
+/// 反解（SEP 混淆邮箱形如 `m&#97;ilto:…`）。属性按词法器解析，单／双引号与无引号
+/// 皆可，并覆盖 `src`／`href`／`poster`／`data`／`background`、`srcset` 候选与
+/// `style`／`<style>` 中的 CSS `url()`。只收目录内裸文件名；`../../` 等
 /// 站点框架、外链、锚点残留一律排除；`index.html` 是包自身不入闭包。
 pub fn package_asset_refs(html_text: &str) -> Vec<String> {
     let visible = ANY_COMMENT_RE.replace_all(html_text, " ");
     let mut refs: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
-    for c in ASSET_ATTR_RE.captures_iter(&visible) {
-        let raw = unescape(&c[1]);
-        let src = raw
-            .split('#')
-            .next()
-            .unwrap_or("")
-            .split('?')
-            .next()
-            .unwrap_or("")
-            .to_string();
-        if src.is_empty() || src.contains('/') {
+    for tok in tokenize(&visible) {
+        if tok.end {
             continue;
         }
-        if src.starts_with("http")
-            || src.starts_with('.')
-            || src.starts_with("mailto:")
-            || src.starts_with("javascript:")
-        {
-            continue;
+        for (name, value) in &tok.attrs {
+            match name.as_str() {
+                "src" | "href" | "poster" | "data" | "background" => collect_asset_candidate(value, &mut refs),
+                "srcset" => {
+                    for part in value.split(',') {
+                        if let Some(url) = part.split_whitespace().next() {
+                            collect_asset_candidate(url, &mut refs);
+                        }
+                    }
+                }
+                "style" => collect_css_urls(value, &mut refs),
+                _ => {}
+            }
         }
-        if !PACKAGE_FILENAME_RE.is_match(&src) {
-            continue;
-        }
-        if src == "index.html" {
-            continue;
-        }
-        refs.insert(src);
+    }
+    for c in STYLE_BLOCK_RE.captures_iter(&visible) {
+        collect_css_urls(&c[1], &mut refs);
     }
     refs.into_iter().collect()
+}
+
+fn collect_asset_candidate(raw: &str, refs: &mut std::collections::BTreeSet<String>) {
+    let src = raw
+        .split('#')
+        .next()
+        .unwrap_or("")
+        .split('?')
+        .next()
+        .unwrap_or("")
+        .to_string();
+    if src.is_empty() || src.contains('/') {
+        return;
+    }
+    if src.starts_with("http") || src.starts_with('.') || src.starts_with("mailto:") || src.starts_with("javascript:") {
+        return;
+    }
+    if !PACKAGE_FILENAME_RE.is_match(&src) {
+        return;
+    }
+    if src == "index.html" {
+        return;
+    }
+    refs.insert(src);
+}
+
+fn collect_css_urls(css: &str, refs: &mut std::collections::BTreeSet<String>) {
+    for c in CSS_URL_RE.captures_iter(css) {
+        let raw = c
+            .get(1)
+            .or_else(|| c.get(2))
+            .or_else(|| c.get(3))
+            .map(|m| m.as_str())
+            .unwrap_or("");
+        collect_asset_candidate(&unescape(raw), refs);
+    }
 }
 
 pub fn parse_entry(html_text: &str) -> Value {
@@ -515,7 +524,6 @@ pub fn parse_entry(html_text: &str) -> Value {
     })
 }
 
-#[allow(dead_code)]
 pub fn parse_archinfo(html_text: &str) -> Value {
     let stripped = Regex::new(r"<[^>]+>").unwrap().replace_all(html_text, " ").to_string();
     let text = WS_RE.replace_all(&stripped, " ").to_string();
@@ -607,38 +615,40 @@ impl CatalogParser {
                 doc_order: self.doc_seq - 1,
             });
         } else if tag == "a" {
-            if let Some(fr) = self.stack.last_mut() {
-                if !fr.frozen {
-                    fr.saw_a = true;
-                    if fr.slug.is_none() {
-                        let href = attrs
-                            .iter()
-                            .find(|(k, _)| k == "href")
-                            .map(|(_, v)| v.clone())
-                            .unwrap_or_default();
-                        if let Some(c) = ENTRY_HREF_RE.captures(&href) {
-                            fr.slug = Some(c[1].to_string());
+            if let Some(fr) = self.stack.last_mut()
+                && !fr.frozen
+            {
+                fr.saw_a = true;
+                if fr.slug.is_none() {
+                    let href = attrs
+                        .iter()
+                        .find(|(k, _)| k == "href")
+                        .map(|(_, v)| v.clone())
+                        .unwrap_or_default();
+                    if let Some(c) = ENTRY_HREF_RE.captures(&href) {
+                        let slug = c[1].to_string();
+                        if crate::slug::is_valid(&slug) {
+                            fr.slug = Some(slug);
                             fr.in_a = true;
                         }
                     }
                 }
             }
-        } else if tag == "strong" {
-            if let Some(fr) = self.stack.last_mut() {
-                if fr.in_a {
-                    fr.in_strong = true;
-                }
-            }
+        } else if tag == "strong"
+            && let Some(fr) = self.stack.last_mut()
+            && fr.in_a
+        {
+            fr.in_strong = true;
         }
     }
 
     fn end(&mut self, tag: &str) {
         if tag == "a" {
-            if let Some(fr) = self.stack.last_mut() {
-                if fr.in_a {
-                    fr.in_a = false;
-                    fr.in_strong = false;
-                }
+            if let Some(fr) = self.stack.last_mut()
+                && fr.in_a
+            {
+                fr.in_a = false;
+                fr.in_strong = false;
             }
         } else if tag == "strong" {
             if let Some(fr) = self.stack.last_mut() {
@@ -646,10 +656,10 @@ impl CatalogParser {
             }
         } else if tag == "ul" {
             self.depth = self.depth.saturating_sub(1);
-        } else if tag == "li" {
-            if let Some(fr) = self.stack.pop() {
-                self.finish(fr);
-            }
+        } else if tag == "li"
+            && let Some(fr) = self.stack.pop()
+        {
+            self.finish(fr);
         }
     }
 
@@ -806,6 +816,27 @@ mod tests {
     use super::*;
 
     #[test]
+    fn script_and_style_end_tag_scan_keeps_original_offsets() {
+        for tag in ["script", "style"] {
+            let payload = "İ".repeat(10);
+            let html = format!("<{tag}>{payload}</{tag}><p>ok</p>");
+            let tokens = tokenize(&html);
+            assert!(
+                tokens.iter().any(|t| t.data.as_deref() == Some(payload.as_str())),
+                "{tag}: 文本块应原样保留: {tokens:?}"
+            );
+            assert!(
+                tokens.iter().any(|t| t.tag == tag && t.end),
+                "{tag}: 应产出结束标签: {tokens:?}"
+            );
+            assert!(
+                tokens.iter().any(|t| t.data.as_deref() == Some("ok")),
+                "{tag}: 结束标签后文本应继续解析: {tokens:?}"
+            );
+        }
+    }
+
+    #[test]
     fn parse_archinfo_pending_after_freeze() {
         // 冻结后修订：只说「is not yet archived」，无 archive edition 行。
         let html = r#"<p>The latest version of the entry "<i>Johann Georg Hamann</i>"
@@ -840,7 +871,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
     fn parse_entry_real_goldens_find_supplements() {
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .parent()
@@ -899,6 +930,38 @@ mod tests {
         assert!(package_asset_refs(html).is_empty(), "{:?}", package_asset_refs(html));
     }
 
+    #[test]
+    fn package_asset_refs_single_quotes_srcset_and_css_url() {
+        let html = r#"
+            <img src='single.png'>
+            <link rel="stylesheet" href='style.css'>
+            <img srcset='a.png 1x, b.png 2x'>
+            <div style="background: url('bg.png')"></div>
+            <style>.x { background-image: url(css.png); }</style>
+            <video poster='poster.jpg'></video>
+            <object data='movie.swf'></object>
+            <img src=plain.png>
+            <!-- <img src='ghost.png'> -->
+            <a href="../../site.html">framework</a>
+        "#;
+        let refs = package_asset_refs(html);
+        let want: Vec<String> = [
+            "a.png",
+            "b.png",
+            "bg.png",
+            "css.png",
+            "movie.swf",
+            "plain.png",
+            "poster.jpg",
+            "single.png",
+            "style.css",
+        ]
+        .into_iter()
+        .map(str::to_string)
+        .collect();
+        assert_eq!(refs, want);
+    }
+
     // 073-A3.1：对齐 `test_common.py` 的 TestParser／TestCatalog。
 
     fn repo_root() -> std::path::PathBuf {
@@ -930,7 +993,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
     fn parse_entry_fixtures_match_python_contract() {
         let e = parse_entry(&fixture("entry-set-theory.html"));
         assert_eq!(e["in_article_markers"], true);

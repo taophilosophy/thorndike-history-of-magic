@@ -151,9 +151,7 @@ pub(crate) fn latest_parsed(root: &Path) -> Result<ParsedCatalog, String> {
 }
 
 fn write_atomic(path: &Path, text: &str) -> Result<(), String> {
-    let tmp = path.with_extension("json.tmp");
-    fs::write(&tmp, text).map_err(|e| format!("写临时文件失败: {e}"))?;
-    fs::rename(&tmp, path).map_err(|e| format!("替换基线失败: {e}"))?;
+    crate::atomic_file::write_atomic_str(path, text).map_err(|e| format!("替换基线失败: {e}"))?;
     let readback = fs::read_to_string(path).map_err(|e| format!("读回基线失败: {e}"))?;
     if readback != text {
         return Err("写入后读回不一致".to_string());
@@ -161,10 +159,29 @@ fn write_atomic(path: &Path, text: &str) -> Result<(), String> {
     Ok(())
 }
 
+/// 解析 `--snap` 指定的快照：必须位于 `html/_catalog` 目录内（canonicalize 后比对）。
+fn confined_snapshot(catdir: &Path, name: &str) -> Result<PathBuf, String> {
+    let base_canon = catdir.canonicalize().map_err(|e| format!("目录快照目录不可用：{e}"))?;
+    let target = catdir.join(name);
+    let canon = target
+        .canonicalize()
+        .map_err(|e| format!("快照不存在：{name}（{e}）"))?;
+    if !canon.starts_with(&base_canon) {
+        return Err(format!("快照路径越界（须在 html/_catalog 内）：{name}"));
+    }
+    Ok(canon)
+}
+
 pub fn snapshot(root: &Path, snap_name: Option<&str>, write: bool) -> Envelope {
     let catdir = root.join("html/_catalog");
     let snap = match snap_name {
-        Some(name) => catdir.join(name),
+        Some(name) => match confined_snapshot(&catdir, name) {
+            Ok(p) => p,
+            Err(err) => {
+                return Envelope::new("catalog.snapshot", EXIT_DATA_ERROR)
+                    .with_errors(vec![Diagnostic::error("E_SNAPSHOT", err)]);
+            }
+        },
         None => match latest_snap(&catdir) {
             Ok(p) => p,
             Err(err) => {
@@ -469,6 +486,30 @@ mod tests {
         fs::remove_file(root.join(".github/sep-baseline/official-snapshot.json")).expect("rm");
         let env = snapshot(&root, None, false);
         assert_eq!(env.exit_code, EXIT_DATA_ERROR);
+        fs::remove_dir_all(&root).expect("cleanup");
+    }
+
+    #[test]
+    fn snapshot_rejects_path_outside_catalog() {
+        let root = unique("confine");
+        write(
+            &root,
+            "html/_catalog/20260202T000000Z-contents.html",
+            &big_snapshot(1800, 600),
+        );
+        write(&root, "html/outside.html", &big_snapshot(1800, 600));
+        let env = snapshot(&root, Some("../outside.html"), false);
+        assert_eq!(env.exit_code, EXIT_DATA_ERROR);
+        assert!(env.errors[0].message.contains("越界"), "{:?}", env.errors);
+        let abs = root.join("html/outside.html");
+        let env = snapshot(&root, Some(abs.to_str().expect("utf8")), false);
+        assert_eq!(env.exit_code, EXIT_DATA_ERROR);
+        assert!(env.errors[0].message.contains("越界"), "{:?}", env.errors);
+        // 前缀相同的兄弟目录同样拒绝（不得用字符串前缀绕过）
+        write(&root, "html/_catalog-evil/x-contents.html", &big_snapshot(1800, 600));
+        let env = snapshot(&root, Some("../_catalog-evil/x-contents.html"), false);
+        assert_eq!(env.exit_code, EXIT_DATA_ERROR);
+        assert!(env.errors[0].message.contains("越界"), "{:?}", env.errors);
         fs::remove_dir_all(&root).expect("cleanup");
     }
 }

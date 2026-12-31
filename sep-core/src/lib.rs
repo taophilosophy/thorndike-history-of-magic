@@ -10,7 +10,7 @@
 //! - 告警只进 `warnings`，不改变退出码。
 
 pub mod assembly;
-mod atomic_file;
+pub mod atomic_file;
 mod axis;
 mod backfill;
 mod campaign;
@@ -42,6 +42,8 @@ mod qchain;
 mod rebuild_catalog;
 mod registry_azsort;
 mod replay_state;
+pub mod slice;
+mod slug;
 mod specs_index;
 mod stage_of;
 mod summary_sync;
@@ -50,6 +52,7 @@ mod task;
 mod term_hood;
 mod term_pairing;
 pub mod termbase;
+pub mod xref;
 mod yuanwen;
 
 pub use cli::{

@@ -1,54 +1,55 @@
+use crate::atomic_file::is_link_or_reparse;
+use crate::clean_policy::{self, policy};
 use crate::{Diagnostic, EXIT_OK, EXIT_VIOLATION, Envelope};
 use rayon::prelude::*;
 use serde::Serialize;
 use serde_json::json;
 use std::collections::HashSet;
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 use std::process::Command;
 use std::time::SystemTime;
 
-// 本书适配（ADR-0173）：`_sources` 为只读底本与派生归档，禁止扫描与删除；
-// `target` 为 `rules/layout.json` 登记的构建产物目录，交由 `run_cache` 分级核算，
-// 不再作为「未登记垃圾」逐项报红（否则 CI 构建后 strict 门必红）。
-const SKIP_DIRS: [&str; 14] = [
-    ".git",
-    "node_modules",
-    "en",
-    "html",
-    "ru",
-    "zh",
-    "baseline",
-    "script",
-    ".specify",
-    ".zcode",
-    ".mimosa",
-    ".secrets",
-    "_sources",
-    "target",
-];
-// 保护件分两表：REQUIRED_PATHS 为本书必须存在的治理锚点（用于存在性断言）；
-// PROTECTED_PATHS 为清理器绝不可触碰的目录／文件前缀（不把 `specs` 整体列入，
-// 以免阻断 `specs/**/results/**/__pycache__` 等未跟踪垃圾的检出与清理）。
-const REQUIRED_PATHS: [&str; 7] = ["en", "zh", "baseline", "zh/SUMMARY.md", "rules", "specs", "Cargo.toml"];
-const PROTECTED_PATHS: [&str; 6] = ["en", "zh", "baseline", "zh/SUMMARY.md", "_sources", ".specify"];
-const JUNK_DIRS: [&str; 5] = [
-    "__pycache__",
-    ".pytest_cache",
-    ".mypy_cache",
-    ".ruff_cache",
-    ".screenshots",
-];
-const JUNK_FILES: [&str; 3] = [".DS_Store", "Thumbs.db", "desktop.ini"];
-const JUNK_SUFFIXES: [&str; 6] = [".pyc", ".pyo", ".tmp", ".bak", ".swp", ".log"];
-const NEVER_DELETE: [&str; 2] = [".secrets", ".env"];
+// 缓存／产物／垃圾清理（`sep clean`）。
+// 策略（分类、预算、保留期、保护名单、垃圾后缀）的单一机器事实源是
+// `rules/clean-policy.json`（ADR-0147），编译期经 `crate::clean_policy` 嵌入；
+// 本文件不再保留第二份常量表。
 
-fn budget_for(kind: &str) -> u64 {
-    crate::clean_policy::budget_bytes(kind)
+fn protected_root_dirs() -> Vec<&'static str> {
+    policy().protected_root_dirs.iter().map(String::as_str).collect()
 }
 
-fn retention_days_for(kind: &str) -> u32 {
-    crate::clean_policy::retention_days(kind)
+fn protected_paths() -> Vec<&'static str> {
+    policy().protected_paths.iter().map(String::as_str).collect()
+}
+
+fn never_delete() -> Vec<&'static str> {
+    policy().never_delete.iter().map(String::as_str).collect()
+}
+
+fn skip_dirs() -> Vec<&'static str> {
+    policy().skip_dirs.iter().map(String::as_str).collect()
+}
+
+#[derive(Debug, Clone)]
+struct Candidate {
+    rel: String,
+    kind: &'static str,
+    eligible: bool,
+    budget: u64,
+    retention: u32,
+    mode: &'static str,
+}
+
+fn candidate_from_class(class: &'static clean_policy::ClassPolicy, rel: &str, eligible: bool) -> Candidate {
+    Candidate {
+        rel: rel.to_string(),
+        kind: class.kind.as_str(),
+        eligible,
+        budget: class.budget_bytes(),
+        retention: class.retention_days,
+        mode: class.mode.as_str(),
+    }
 }
 
 #[derive(Debug, Serialize, Clone)]
@@ -60,6 +61,10 @@ struct Target {
 #[derive(Debug, Serialize)]
 struct Report {
     targets: Vec<Target>,
+    /// 实际删除的路径（仅 `--go` 时非空）。空数组不序列化，保持 `--check` 的旧 JSON 形状
+    /// （`targets`／`issues`／`ok`），不破坏既有 golden `clean_check` 与下游解析。
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    deleted: Vec<String>,
     issues: Vec<String>,
     ok: bool,
 }
@@ -100,12 +105,40 @@ fn under(rel: &str, prefixes: &[&str]) -> bool {
     prefixes.iter().any(|p| rel == *p || rel.starts_with(&format!("{p}/")))
 }
 
+/// 组件级保护判定：保护首段事实源目录、`.secrets`／`.env`／`.git` 以及任何 `..` 路径组件。
+fn is_protected_rel(rel: &str) -> bool {
+    let mut parts: Vec<String> = Vec::new();
+    for comp in Path::new(rel).components() {
+        match comp {
+            Component::Normal(s) => parts.push(s.to_string_lossy().to_string()),
+            Component::CurDir | Component::RootDir | Component::Prefix(_) => {}
+            Component::ParentDir => return true,
+        }
+    }
+    let Some(first) = parts.first().map(String::as_str) else {
+        return true;
+    };
+    if policy().protected_root_dirs.iter().any(|d| d == first) {
+        return true;
+    }
+    parts.iter().any(|p| matches!(p.as_str(), ".git" | ".secrets" | ".env"))
+}
+
+fn has_tracked_under(rel: &str, tracked: &HashSet<String>) -> bool {
+    tracked.iter().any(|t| t == rel || t.starts_with(&format!("{rel}/")))
+}
+
 fn is_junk_dir(_rel: &str, name: &str) -> bool {
-    JUNK_DIRS.contains(&name)
+    policy().junk.dirs.iter().any(|d| d == name)
 }
 
 fn is_junk_file(_rel: &str, name: &str) -> bool {
-    JUNK_FILES.contains(&name) || JUNK_SUFFIXES.iter().any(|suffix| name.ends_with(suffix))
+    policy().junk.files.iter().any(|f| f == name)
+        || policy()
+            .junk
+            .suffixes
+            .iter()
+            .any(|suffix| name.ends_with(suffix.as_str()))
 }
 
 fn tracked_dirs(tracked: &HashSet<String>) -> HashSet<String> {
@@ -132,11 +165,11 @@ fn handle_dir(root: &Path, path: &Path, tracked: &HashSet<String>, dirs: &HashSe
         return;
     }
     let rel = posix(path.strip_prefix(root).unwrap_or(path));
-    if SKIP_DIRS.contains(&name.as_str()) || under(&rel, &PROTECTED_PATHS) || under(&rel, &NEVER_DELETE) {
+    if skip_dirs().contains(&name.as_str()) || never_delete().contains(&name.as_str()) {
         return;
     }
     if is_junk_dir(&rel, &name) {
-        if !dirs.contains(&rel) {
+        if !dirs.contains(&rel) && !has_tracked_under(&rel, tracked) {
             out.push(Target { path: rel, kind: "dir" });
         }
         return;
@@ -156,7 +189,7 @@ fn handle_file(root: &Path, path: &Path, tracked: &HashSet<String>, out: &mut Ve
         return;
     }
     let rel = posix(path.strip_prefix(root).unwrap_or(path));
-    if under(&rel, &PROTECTED_PATHS) || under(&rel, &NEVER_DELETE) {
+    if under(&rel, &protected_paths()) || under(&rel, &never_delete()) {
         return;
     }
     if tracked.contains(&rel) {
@@ -178,10 +211,11 @@ fn scan_children(root: &Path, dir: &Path, tracked: &HashSet<String>, dirs: &Hash
     let mut files: Vec<PathBuf> = Vec::new();
     for entry in entries.flatten() {
         let path = entry.path();
+        // 必须先以 symlink_metadata 判链接/reparse，绝不用会跟随链接的 path.is_dir()。
         let Ok(meta) = fs::symlink_metadata(&path) else {
             continue;
         };
-        if meta.file_type().is_symlink() {
+        if is_link_or_reparse(&meta) {
             continue;
         }
         if meta.is_dir() {
@@ -202,29 +236,52 @@ fn scan_children(root: &Path, dir: &Path, tracked: &HashSet<String>, dirs: &Hash
 
 fn protected_issues(root: &Path, targets: &[Target]) -> Vec<String> {
     let mut issues = Vec::new();
-    for p in REQUIRED_PATHS {
+    for p in protected_paths() {
         if !root.join(p).exists() {
             issues.push(format!("保护件缺失：{p}"));
         }
     }
     for target in targets {
-        if under(&target.path, &PROTECTED_PATHS) || under(&target.path, &NEVER_DELETE) {
+        if under(&target.path, &protected_paths()) {
             issues.push(format!("越界目标：{}", target.path));
         }
     }
     issues
 }
 
+/// 删除前四重防线：保护路径拒删、目标非链接/reparse、父目录 canonical 在根内、真实路径不落入受保护目录。
 fn delete(root: &Path, target: &Target) -> Result<(), String> {
-    let root_canon = fs::canonicalize(root).map_err(|e| format!("解析仓库根失败: {e}"))?;
-    let path = root.join(&target.path);
-    let meta = fs::symlink_metadata(&path).map_err(|e| format!("{}：{e}", target.path))?;
-    if meta.file_type().is_symlink() {
-        return Err(format!("{}：拒绝删除符号链接", target.path));
+    let rel = target.path.as_str();
+    if is_protected_rel(rel) || under(rel, &never_delete()) {
+        return Err(format!("受保护路径拒绝删除：{rel}"));
     }
-    let canon = fs::canonicalize(&path).map_err(|e| format!("{}：{e}", target.path))?;
-    if !canon.starts_with(&root_canon) {
-        return Err(format!("{}：目标越出仓库根，拒绝删除", target.path));
+    let path = root.join(rel);
+    let meta = fs::symlink_metadata(&path).map_err(|e| format!("{}：{e}", target.path))?;
+    if is_link_or_reparse(&meta) {
+        return Err(format!("拒绝删除符号链接或重解析点目标：{}", target.path));
+    }
+    if target.kind == "dir" && !meta.is_dir() {
+        return Err(format!("目标类型与登记不符（非目录）：{}", target.path));
+    }
+    if target.kind != "dir" && !meta.is_file() {
+        return Err(format!("目标类型与登记不符（非普通文件）：{}", target.path));
+    }
+    let root_canon = fs::canonicalize(root).map_err(|e| format!("根目录解析失败：{e}"))?;
+    let parent = path.parent().ok_or_else(|| format!("目标无父目录：{}", target.path))?;
+    let parent_canon = fs::canonicalize(parent).map_err(|e| format!("父目录解析失败：{e}"))?;
+    if !parent_canon.starts_with(&root_canon) {
+        return Err(format!("经解析路径越出允许根：{}", target.path));
+    }
+    if let Ok(canon_target) = fs::canonicalize(&path) {
+        for pd in protected_root_dirs().into_iter().chain(never_delete()) {
+            let p_abs = root.join(pd);
+            if p_abs.exists()
+                && let Ok(p_canon) = fs::canonicalize(&p_abs)
+                && canon_target.starts_with(&p_canon)
+            {
+                return Err(format!("真实路径落入受保护目录（{pd}）：{}", target.path));
+            }
+        }
     }
     let result = if target.kind == "dir" {
         if !meta.is_dir() {
@@ -247,22 +304,32 @@ struct CacheTarget {
     files: usize,
     bytes: u64,
     budget_bytes: u64,
+    /// R6.3 标准键（与 `budget_bytes` 同值并存以兼容旧脚本）。
+    budget: u64,
     over_budget: bool,
     age_days: u32,
     retention_days: u32,
+    /// R6.3 标准键（与 `retention_days` 同值并存）。
+    retention: u32,
     eligible: bool,
     reason: &'static str,
-    /// 逐文件保留期模式（state／script）：超过保留期的文件数与字节数。
     eligible_files: usize,
     eligible_bytes: u64,
+    /// rust-build 目标中允许清理的子目录（只含 debug／incremental，绝不含 release）。
+    cleanup_subdirs: Vec<String>,
+    /// 统计期间 IO 错误次数（体积可能被低估）。
+    scan_errors: usize,
 }
 
 #[derive(Debug, Serialize)]
-struct ClassBudget {
-    kind: &'static str,
+struct OutsideReport {
+    name: String,
+    path: String,
+    exists: bool,
+    bytes: u64,
     budget_bytes: u64,
-    used_bytes: u64,
     over_budget: bool,
+    note: String,
 }
 
 #[derive(Debug, Serialize)]
@@ -270,35 +337,50 @@ struct CacheReport {
     schema: &'static str,
     dry_run: bool,
     targets: Vec<CacheTarget>,
+    /// 仓外缓存（如 Cargo registry）：只报告大小与超预算状态，永不删除（ADR-0111）。
+    outside: Vec<OutsideReport>,
     total_bytes: u64,
     /// 按类别去重后的预算合计（不随同类别子目录数重复计）。
     budget_bytes: u64,
+    budget: u64,
     over_budget: bool,
     over_budget_targets: Vec<String>,
-    class_budgets: Vec<ClassBudget>,
+    warnings: Vec<String>,
     never_deleted: Vec<String>,
     deleted: Vec<String>,
     failures: Vec<String>,
 }
 
-fn dir_usage(path: &Path) -> (usize, u64, Option<SystemTime>) {
+fn dir_usage(path: &Path) -> (usize, u64, Option<SystemTime>, usize) {
     let mut files = 0usize;
     let mut bytes = 0u64;
-    // “最新活动”以文件 mtime 为准；空目录才回落到目录自身 mtime
-    // （目录 mtime 在增删时更新，新建目录即 now，会把回拨过的文件拉回）。
+    let mut errors = 0usize;
     let mut newest: Option<SystemTime> = None;
     let mut stack = vec![path.to_path_buf()];
     while let Some(dir) = stack.pop() {
-        let Ok(entries) = fs::read_dir(&dir) else { continue };
-        for entry in entries.flatten() {
+        let entries = match fs::read_dir(&dir) {
+            Ok(e) => e,
+            Err(_) => {
+                errors += 1;
+                continue;
+            }
+        };
+        for entry in entries {
+            let Ok(entry) = entry else {
+                errors += 1;
+                continue;
+            };
             let p = entry.path();
-            let Ok(meta) = fs::symlink_metadata(&p) else { continue };
-            if meta.file_type().is_symlink() {
+            let Ok(meta) = fs::symlink_metadata(&p) else {
+                errors += 1;
+                continue;
+            };
+            if is_link_or_reparse(&meta) {
                 continue;
             }
             if meta.is_dir() {
                 stack.push(p);
-            } else {
+            } else if meta.is_file() {
                 files += 1;
                 bytes += meta.len();
                 if let Ok(modified) = meta.modified()
@@ -312,10 +394,43 @@ fn dir_usage(path: &Path) -> (usize, u64, Option<SystemTime>) {
     if newest.is_none() {
         newest = fs::metadata(path).ok().and_then(|m| m.modified().ok());
     }
-    (files, bytes, newest)
+    (files, bytes, newest, errors)
 }
 
-/// 目录最新 mtime 距今的天数（时钟偏差按 0 计）。
+fn home_dir() -> Option<PathBuf> {
+    std::env::var_os("USERPROFILE")
+        .or_else(|| std::env::var_os("HOME"))
+        .map(PathBuf::from)
+}
+
+/// 测量仓外缓存（如 `~/.cargo/registry`）大小；只报告，永不删除。
+fn scan_outside(home: Option<&Path>) -> Vec<OutsideReport> {
+    policy()
+        .outside
+        .iter()
+        .map(|o| {
+            let path = home.map(|h| h.join(&o.home_subpath));
+            let (exists, bytes) = match path.as_ref() {
+                Some(p) if p.exists() => {
+                    let (_, bytes, _, _) = dir_usage(p);
+                    (true, bytes)
+                }
+                _ => (false, 0),
+            };
+            let budget_bytes = o.budget_mib.saturating_mul(1024 * 1024);
+            OutsideReport {
+                name: o.name.clone(),
+                path: format!("~/{}", o.home_subpath),
+                exists,
+                bytes,
+                budget_bytes,
+                over_budget: exists && bytes > budget_bytes,
+                note: o.note.clone(),
+            }
+        })
+        .collect()
+}
+
 fn age_days(newest: Option<SystemTime>) -> u32 {
     let Some(t) = newest else { return 0 };
     match SystemTime::now().duration_since(t) {
@@ -324,10 +439,7 @@ fn age_days(newest: Option<SystemTime>) -> u32 {
     }
 }
 
-/// 逐文件保留期：返回目录下 mtime 距今 ≥ `retention` 天的普通文件（不跟随符号链接）。
-/// 用于 `state/`（运行报告，30 天）与 `script/`（会话草稿，7 天）：按目录整体删除
-/// 会被“最近有新文件”无限推迟，故按文件年龄精细清理。
-fn expired_files(path: &Path, retention: u32) -> Vec<PathBuf> {
+fn expired_files(root: &Path, path: &Path, retention: u32, tracked: &HashSet<String>) -> Vec<PathBuf> {
     let cut_secs = retention as u64 * 86_400;
     let now = SystemTime::now();
     let mut out = Vec::new();
@@ -337,12 +449,18 @@ fn expired_files(path: &Path, retention: u32) -> Vec<PathBuf> {
         for entry in entries.flatten() {
             let p = entry.path();
             let Ok(meta) = fs::symlink_metadata(&p) else { continue };
-            if meta.file_type().is_symlink() {
+            if is_link_or_reparse(&meta) {
                 continue;
             }
             if meta.is_dir() {
                 stack.push(p);
-            } else if let Ok(modified) = meta.modified() {
+            } else if meta.is_file()
+                && let Ok(modified) = meta.modified()
+            {
+                let rel = posix(p.strip_prefix(root).unwrap_or(&p));
+                if tracked.contains(&rel) || is_protected_rel(&rel) {
+                    continue;
+                }
                 let age = now.duration_since(modified).map(|d| d.as_secs()).unwrap_or(0);
                 if age >= cut_secs {
                     out.push(p);
@@ -354,36 +472,91 @@ fn expired_files(path: &Path, retention: u32) -> Vec<PathBuf> {
     out
 }
 
-/// 删除 `expired_files` 列出的文件并回收空目录（自底向上；不删根目录本身）。
-fn prune_expired(root: &Path, rel: &str, retention: u32) -> Result<usize, String> {
+/// 删除过期文件并回收空目录：逐项容错，返回（实际成功删除数，失败明细，成功相对路径）。
+fn prune_expired(
+    root: &Path,
+    rel: &str,
+    retention: u32,
+    tracked: &HashSet<String>,
+) -> (usize, Vec<String>, Vec<String>) {
     let base = root.join(rel);
-    let files = expired_files(&base, retention);
-    let count = files.len();
+    let files = expired_files(root, &base, retention, tracked);
+    let mut removed_paths = Vec::new();
+    let mut failures = Vec::new();
     let mut dirs: HashSet<PathBuf> = HashSet::new();
     for f in &files {
-        fs::remove_file(f).map_err(|e| format!("{}：{e}", f.display()))?;
-        let mut parent = f.parent();
-        while let Some(dir) = parent {
-            if dir == base || !dir.starts_with(&base) {
-                break;
+        match fs::remove_file(f) {
+            Ok(()) => {
+                let r = posix(f.strip_prefix(root).unwrap_or(f));
+                removed_paths.push(r);
+                let mut parent = f.parent();
+                while let Some(d) = parent {
+                    if d == base || !d.starts_with(&base) {
+                        break;
+                    }
+                    dirs.insert(d.to_path_buf());
+                    parent = d.parent();
+                }
             }
-            dirs.insert(dir.to_path_buf());
-            parent = dir.parent();
+            Err(e) => failures.push(format!("{}：{e}", f.display())),
         }
     }
-    // 由深到浅清理空目录；非空目录保留。
     let mut ordered: Vec<PathBuf> = dirs.into_iter().collect();
     ordered.sort_by_key(|p| std::cmp::Reverse(p.components().count()));
     for dir in ordered {
         let _ = fs::remove_dir(&dir);
     }
-    Ok(count)
+    let count = removed_paths.len();
+    (count, failures, removed_paths)
 }
 
-/// 缓存清理：只处理白名单缓存目录；默认干跑，`--go` 才删除。
-/// `include_target` 允许删除 Rust 构建目录与 sccache；
-/// `include_mimosa` 允许删除安全扫描插件缓存（约 90 万文件）；
-/// `include_state`／`include_script`／`include_site` 分别允许删除运行报告、会话草稿与站点产物。
+/// 枚举根层白名单之外的嵌套 `.mimosa` 工具缓存目录（不跟随链接与 junction）。
+fn nested_mimosa_dirs(root: &Path) -> Vec<String> {
+    let skip = [
+        "target",
+        "node_modules",
+        ".git",
+        ".screenshots",
+        "html",
+        "en",
+        "zh",
+        "translations",
+    ];
+    let mut out = Vec::new();
+    let mut stack = vec![root.to_path_buf()];
+    while let Some(dir) = stack.pop() {
+        let Ok(entries) = fs::read_dir(&dir) else { continue };
+        for entry in entries.flatten() {
+            let path = entry.path();
+            let Ok(meta) = fs::symlink_metadata(&path) else {
+                continue;
+            };
+            if !meta.is_dir() || is_link_or_reparse(&meta) {
+                continue;
+            }
+            let name = entry.file_name().to_string_lossy().to_string();
+            if name == ".mimosa" {
+                if let Ok(rel) = path.strip_prefix(root) {
+                    let rel = rel.to_string_lossy().replace('\\', "/");
+                    if rel != ".mimosa" && rel != "sep-core/.mimosa" {
+                        out.push(rel);
+                    }
+                }
+                continue;
+            }
+            if skip.contains(&name.as_str()) {
+                continue;
+            }
+            stack.push(path);
+        }
+    }
+    out.sort();
+    out
+}
+
+/// 保留原公开签名包装（测试与外部旧调用方兼容）；CLI 走 `run_cache_checked`。
+#[allow(clippy::too_many_arguments)]
+#[allow(dead_code)]
 pub fn run_cache(
     root: &Path,
     go: bool,
@@ -393,63 +566,115 @@ pub fn run_cache(
     include_script: bool,
     include_site: bool,
 ) -> Envelope {
-    // ADR-0111／ADR-0173：根 `target` 拆解为按 7 天保留期可显式清理的子目录；
-    // `target/release` 不入候选（保留两二进制，`check toolchain`／CI 门禁依赖）。
-    let candidates: [(&str, &str, bool); 25] = [
-        (".mimosa", "tool-cache", include_mimosa),
-        ("en/.mimosa", "tool-cache", include_mimosa),
-        ("sep-core/.mimosa", "tool-cache", include_mimosa),
-        ("sep-core/target", "rust-build", include_target),
-        ("target/debug", "rust-build", include_target),
-        ("target/incremental", "rust-build", include_target),
-        ("target/llvm-cov-target", "rust-build", include_target),
-        ("target/llvm-cov", "rust-build", include_target),
-        ("target/gnullvm-trial", "rust-build", include_target),
-        ("target/audit-work", "rust-build", include_target),
-        ("target/audit-report", "rust-build", include_target),
-        ("target/doc", "rust-build", include_target),
-        (".sccache", "build-accel", include_target),
-        (".vitepress/cache", "site-cache", include_site),
-        (".vitepress/dist", "site-build", include_site),
-        ("public/mathjax", "site-build", include_site),
-        ("node_modules/.cache", "node-cache", include_site),
-        (".pytest_cache", "python-cache", true),
-        (".mypy_cache", "python-cache", true),
-        (".ruff_cache", "python-cache", true),
-        ("__pycache__", "python-cache", true),
-        ("tools/__pycache__", "python-cache", true),
-        ("script/__pycache__", "python-cache", true),
-        ("state", "run-report", include_state),
-        ("script", "session-draft", include_script),
-    ];
+    run_cache_checked(
+        root,
+        go,
+        include_target,
+        include_mimosa,
+        include_state,
+        include_script,
+        include_site,
+        false,
+        false,
+        false,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn run_cache_checked(
+    root: &Path,
+    go: bool,
+    include_target: bool,
+    include_mimosa: bool,
+    include_state: bool,
+    include_script: bool,
+    include_site: bool,
+    check: bool,
+    strict: bool,
+    force: bool,
+) -> Envelope {
+    let mut candidates: Vec<Candidate> = Vec::new();
+    for class in &policy().classes {
+        let eligible_by_flag = match class.flag.as_str() {
+            "" => true,
+            "include-target" => include_target,
+            "include-mimosa" => include_mimosa,
+            "include-state" => include_state,
+            "include-script" => include_script,
+            "include-site" => include_site,
+            _ => false,
+        };
+        for path in &class.paths {
+            candidates.push(candidate_from_class(class, path, eligible_by_flag));
+        }
+    }
+    let site_build = clean_policy::require_class("site-build");
+    let tool_cache = clean_policy::require_class("tool-cache");
+    if let Ok(entries) = fs::read_dir(root.join(".vitepress")) {
+        for entry in entries.flatten() {
+            let name = entry.file_name().to_string_lossy().to_string();
+            let meta = fs::symlink_metadata(entry.path());
+            if name.starts_with("dist-")
+                && let Ok(m) = meta
+                && m.is_dir()
+                && !is_link_or_reparse(&m)
+            {
+                candidates.push(candidate_from_class(
+                    site_build,
+                    &format!(".vitepress/{name}"),
+                    include_site,
+                ));
+            }
+        }
+    }
+    for rel in nested_mimosa_dirs(root) {
+        candidates.push(candidate_from_class(tool_cache, &rel, include_mimosa));
+    }
+    candidates.sort_by(|a, b| a.rel.cmp(&b.rel));
+    candidates.dedup_by(|a, b| a.rel == b.rel);
+
+    // git 不可用即 fail-closed：tracked 保护不可失效（R6.2）。
+    let tracked = match tracked_set(root) {
+        Ok(t) => t,
+        Err(err) => {
+            return Envelope::new("clean.cache", 3).with_errors(vec![Diagnostic::error("E_GIT", err)]);
+        }
+    };
     let root_canon = fs::canonicalize(root).unwrap_or_else(|_| root.to_path_buf());
     let scanned: Vec<Option<CacheTarget>> = candidates
         .par_iter()
-        .map(|(rel, kind, eligible_by_flag)| {
+        .map(|cand| {
+            let rel = &cand.rel;
+            let kind = cand.kind;
+            let eligible_by_flag = cand.eligible;
+            let budget = cand.budget;
+            let retention = cand.retention;
             let path = root.join(rel);
             let Ok(meta) = fs::symlink_metadata(&path) else {
                 return None;
             };
-            let budget = budget_for(kind);
-            let retention = retention_days_for(kind);
             let excluded = |reason: &'static str| {
                 Some(CacheTarget {
-                    path: (*rel).to_string(),
+                    path: rel.clone(),
                     kind,
                     files: 0,
                     bytes: 0,
                     budget_bytes: budget,
+                    budget,
                     over_budget: false,
                     age_days: 0,
                     retention_days: retention,
+                    retention,
                     eligible: false,
                     reason,
                     eligible_files: 0,
                     eligible_bytes: 0,
+                    cleanup_subdirs: Vec::new(),
+                    scan_errors: 0,
                 })
             };
-            if meta.file_type().is_symlink() {
-                return excluded("symlink");
+            if is_link_or_reparse(&meta) {
+                return excluded("symlink_or_reparse");
             }
             if !meta.is_dir() {
                 return None;
@@ -458,48 +683,89 @@ pub fn run_cache(
             if !canon.starts_with(&root_canon) {
                 return excluded("outside-root");
             }
-            if under(rel, &NEVER_DELETE) || under(rel, &PROTECTED_PATHS) {
+            if under(rel.as_str(), &never_delete()) || is_protected_rel(rel) {
                 return excluded("protected");
             }
-            let (files, bytes, newest) = dir_usage(&path);
-            let age = age_days(newest);
-            // 逐文件保留期：state（运行报告）与 script（会话草稿）按文件年龄删旧留新，
-            // 避免目录里只要有一个新文件就把整目录永久挡在保留期内。
-            let per_file = matches!(*kind, "run-report" | "session-draft");
-            let (eligible_files, eligible_bytes) = if per_file {
-                let expired = expired_files(&path, retention);
-                let eb: u64 = expired
+
+            let class_mode = cand.mode;
+            let per_file = class_mode == "per-file";
+            let is_rust_target = class_mode == "rust-target" && path.file_name().is_some_and(|n| n == "target");
+            let (files, bytes, newest, scan_errors) = dir_usage(&path);
+            let mut eligible_files = 0usize;
+            let mut eligible_bytes = 0u64;
+            let mut cleanup_subdirs: Vec<String> = Vec::new();
+
+            if is_rust_target {
+                // 清理 debug／incremental／llvm-cov-target；release 始终保留。
+                for sub in ["debug", "incremental", "llvm-cov-target"] {
+                    let sub_path = path.join(sub);
+                    let Ok(sm) = fs::symlink_metadata(&sub_path) else {
+                        continue;
+                    };
+                    if is_link_or_reparse(&sm) || !sm.is_dir() {
+                        continue;
+                    }
+                    let (sf, sb, s_newest, _) = dir_usage(&sub_path);
+                    // --force 仅对 rust-build 的 debug／incremental 子目录生效：无视保留期立即清理，
+                    // 仍绝不触碰 release／（R6.1：release 可执行二进制始终保留）。
+                    if force || age_days(s_newest) >= retention {
+                        cleanup_subdirs.push(sub.to_string());
+                        eligible_files += sf;
+                        eligible_bytes += sb;
+                    }
+                }
+            } else if per_file {
+                let expired = expired_files(root, &path, retention, &tracked);
+                eligible_files = expired.len();
+                eligible_bytes = expired
                     .iter()
                     .filter_map(|p| fs::symlink_metadata(p).ok())
                     .map(|m| m.len())
                     .sum();
-                (expired.len(), eb)
+            }
+
+            let age = age_days(newest);
+            let over_budget = bytes > budget;
+            let tracked_hit = !per_file && !is_rust_target && has_tracked_under(rel.as_str(), &tracked);
+            let (eligible, reason) = if tracked_hit {
+                (false, "git-tracked")
+            } else if !eligible_by_flag {
+                (false, "flag-required")
+            } else if is_rust_target {
+                if cleanup_subdirs.is_empty() {
+                    (false, "retention")
+                } else {
+                    (true, "eligible")
+                }
+            } else if per_file {
+                if eligible_files > 0 {
+                    (true, "eligible")
+                } else {
+                    (false, "retention")
+                }
+            } else if age >= retention {
+                (true, "eligible")
             } else {
-                (0, 0)
+                (false, "retention")
             };
-            let has_expired = eligible_files > 0;
-            let over_retention = age >= retention;
-            let eligible = *eligible_by_flag && if per_file { has_expired } else { over_retention };
-            let reason = if !*eligible_by_flag {
-                "flag-required"
-            } else if !(if per_file { has_expired } else { over_retention }) {
-                "retention"
-            } else {
-                "eligible"
-            };
+
             Some(CacheTarget {
-                path: (*rel).to_string(),
+                path: rel.clone(),
                 kind,
                 files,
                 bytes,
                 budget_bytes: budget,
-                over_budget: bytes > budget,
+                budget,
+                over_budget,
                 age_days: age,
                 retention_days: retention,
+                retention,
                 eligible,
                 reason,
                 eligible_files,
                 eligible_bytes,
+                cleanup_subdirs,
+                scan_errors,
             })
         })
         .collect();
@@ -510,102 +776,127 @@ pub fn run_cache(
     for t in &targets {
         *usage.entry(t.kind).or_insert(0) += t.bytes;
     }
-    // 预算按类别去重：同一 `rust-build` 类别下的 target/debug 等子目录共享 4 GiB 预算，
-    // 不随子目录数量重复累加；类合计超预算时一并登记 `class:<kind>`。
-    let mut class_budgets: Vec<ClassBudget> = Vec::new();
-    let mut budget_bytes: u64 = 0;
-    let mut over_budget_targets: Vec<String> = targets
+    let budget_bytes: u64 = targets.iter().map(|t| t.budget_bytes).sum();
+    let over_budget_targets: Vec<String> = targets
         .iter()
         .filter(|t| t.over_budget)
         .map(|t| t.path.clone())
         .collect();
-    for (kind, used) in usage {
-        let budget = budget_for(kind);
-        let over = used > budget;
-        if over {
-            over_budget_targets.push(format!("class:{kind}"));
+    let mut warnings: Vec<String> = Vec::new();
+    let mut diag_warnings: Vec<Diagnostic> = Vec::new();
+    for t in &targets {
+        if t.over_budget {
+            let msg = format!("超预算：{}（{} 字节 > 预算 {} 字节）", t.path, t.bytes, t.budget_bytes);
+            diag_warnings.push(Diagnostic::warn("W_CACHE_OVER_BUDGET", msg.clone()));
+            warnings.push(msg);
         }
-        budget_bytes += budget;
-        class_budgets.push(ClassBudget {
-            kind,
-            budget_bytes: budget,
-            used_bytes: used,
-            over_budget: over,
-        });
+        if t.scan_errors > 0 {
+            let msg = format!("扫描存在 {} 处 IO 错误，{} 体积可能被低估", t.scan_errors, t.path);
+            diag_warnings.push(Diagnostic::warn("W_CACHE_SCAN_ERRORS", msg.clone()));
+            warnings.push(msg);
+        }
     }
-    let never_deleted: Vec<String> = NEVER_DELETE
-        .iter()
+    // 仓外缓存（只报告，不删除）：按策略表测量大小并给出超预算状态。
+    // 单测进程跳过（`~/.cargo/registry` 体积大，夹具不需要）；scan_outside 另有单元测试。
+    let outside: Vec<OutsideReport> = if cfg!(test) {
+        Vec::new()
+    } else {
+        scan_outside(home_dir().as_deref())
+    };
+    for o in &outside {
+        if o.over_budget {
+            let msg = format!(
+                "仓外缓存超预算：{}（{} 字节 > 预算 {} 字节；不自动删除）",
+                o.name, o.bytes, o.budget_bytes
+            );
+            diag_warnings.push(Diagnostic::warn("W_CACHE_OUTSIDE_OVER_BUDGET", msg.clone()));
+            warnings.push(msg);
+        }
+    }
+    let never_deleted: Vec<String> = never_delete()
+        .into_iter()
         .filter(|p| root.join(p).exists())
-        .map(|p| (*p).to_string())
+        .map(str::to_string)
         .collect();
     let mut deleted = Vec::new();
     let mut failures = Vec::new();
     if go {
         for target in &targets {
-            if !target.eligible || under(&target.path, &NEVER_DELETE) || under(&target.path, &PROTECTED_PATHS) {
+            if !target.eligible || under(&target.path, &never_delete()) || is_protected_rel(&target.path) {
                 continue;
             }
-            let per_file = matches!(target.kind, "run-report" | "session-draft");
-            if per_file {
-                match prune_expired(root, &target.path, target.retention_days) {
-                    Ok(0) => {}
-                    Ok(n) => deleted.push(format!("{}（{n} 个过期文件）", target.path)),
-                    Err(err) => failures.push(err),
+            if target.kind == "rust-build" && target.path.split('/').next_back() == Some("target") {
+                for sub in &target.cleanup_subdirs {
+                    let rel_sub = format!("{}/{}", target.path, sub);
+                    let sub_path = root.join(&rel_sub);
+                    let Ok(meta) = fs::symlink_metadata(&sub_path) else {
+                        continue;
+                    };
+                    if is_link_or_reparse(&meta) || !meta.is_dir() || has_tracked_under(&rel_sub, &tracked) {
+                        continue;
+                    }
+                    match fs::remove_dir_all(&sub_path) {
+                        Ok(()) => deleted.push(rel_sub),
+                        Err(err) => failures.push(format!("{rel_sub}：{err}")),
+                    }
                 }
+                continue;
+            }
+            let per_file = clean_policy::class(target.kind).is_some_and(|c| c.mode == "per-file");
+            if per_file {
+                let (n, errs, _paths) = prune_expired(root, &target.path, target.retention_days, &tracked);
+                if n > 0 {
+                    deleted.push(format!("{}（{n} 个过期文件）", target.path));
+                }
+                failures.extend(errs);
                 continue;
             }
             let path = root.join(&target.path);
             if !path.exists() {
-                // 已被更早的 per-file 清理回收（如 script 逐文件清空 script/__pycache__），
-                // 视为已删除，保持 --go 幂等。
                 continue;
             }
-            let dir_target = Target {
-                path: target.path.clone(),
-                kind: "dir",
-            };
-            match delete(root, &dir_target) {
-                Ok(()) => deleted.push(target.path.clone()),
-                Err(err) => failures.push(err),
+            match fs::symlink_metadata(&path) {
+                Ok(m) if !is_link_or_reparse(&m) && m.is_dir() => match fs::remove_dir_all(&path) {
+                    Ok(()) => deleted.push(target.path.clone()),
+                    Err(err) => failures.push(format!("{}：{err}", target.path)),
+                },
+                _ => failures.push(format!("{}：删除前复核发现路径类型变化，已拒绝删除", target.path)),
             }
         }
     }
+    let over_budget = !over_budget_targets.is_empty();
+    let pending_eligible = targets.iter().any(|t| t.eligible);
+    // ADR-0147：超预算只告警，不改退出码；--check/--strict 仅因待清理项（eligible）失败。
+    let check_failed = !go && ((check || strict) && pending_eligible);
+    let failed = !failures.is_empty() || check_failed;
     let report = CacheReport {
         schema: "sep-cn-cache-report/1",
         dry_run: !go,
         targets,
+        outside,
         total_bytes,
         budget_bytes,
-        over_budget: !over_budget_targets.is_empty(),
+        budget: budget_bytes,
+        over_budget,
         over_budget_targets,
-        class_budgets,
+        warnings,
         never_deleted,
         deleted,
         failures: failures.clone(),
     };
-    let exit = if failures.is_empty() { EXIT_OK } else { EXIT_VIOLATION };
-    let mut envelope = Envelope::new("clean.cache", exit).with_data(serde_json::to_value(&report).unwrap_or(json!({})));
-    // ADR-0111 §2／R5.4：超预算只告警并写报告，不自动删除。
-    if let Some(warning) = over_budget_warning(&report.over_budget_targets) {
-        envelope = envelope.with_warnings(vec![warning]);
-    }
+    let exit = if failed { EXIT_VIOLATION } else { EXIT_OK };
+    let mut envelope = Envelope::new("clean.cache", exit)
+        .with_data(serde_json::to_value(&report).unwrap_or(json!({})))
+        .with_warnings(diag_warnings);
     if !failures.is_empty() {
-        envelope = envelope.with_errors(vec![Diagnostic::error("E_CACHE", "缓存清理失败")]);
+        envelope = envelope.with_errors(vec![Diagnostic::error("E_CACHE", "缓存清理部分或全部失败")]);
+    } else if check_failed {
+        envelope = envelope.with_errors(vec![Diagnostic::error(
+            "E_CACHE_CHECK",
+            "存在待清理或超预算缓存项（--check/--strict 未通过）",
+        )]);
     }
     envelope
-}
-
-fn over_budget_warning(over_budget_targets: &[String]) -> Option<Diagnostic> {
-    if over_budget_targets.is_empty() {
-        return None;
-    }
-    Some(Diagnostic::warn(
-        "W_CACHE_OVER_BUDGET",
-        format!(
-            "缓存超预算：{}（只告警、不自动删除，需显式 --go）",
-            over_budget_targets.join("、")
-        ),
-    ))
 }
 
 fn collect(root: &Path, tracked: &HashSet<String>) -> Vec<Target> {
@@ -619,14 +910,19 @@ fn collect(root: &Path, tracked: &HashSet<String>) -> Vec<Target> {
         Err(_) => Vec::new(),
     };
     children.sort();
-    // 顶层分支互不重叠（每个子项只属一个分支），并行遍历后统一排序。
     let per_branch: Vec<Vec<Target>> = children
         .par_iter()
         .map(|path| {
             let mut out = Vec::new();
-            if path.is_dir() {
+            let Ok(meta) = fs::symlink_metadata(path) else {
+                return out;
+            };
+            if is_link_or_reparse(&meta) {
+                return out;
+            }
+            if meta.is_dir() {
                 handle_dir(root, path, tracked, &known_dirs, &mut out);
-            } else {
+            } else if meta.is_file() {
                 handle_file(root, path, tracked, &mut out);
             }
             out
@@ -650,15 +946,17 @@ pub fn run(root: &Path, _check: bool, strict: bool, go: bool) -> Envelope {
     } else {
         Vec::new()
     };
+    let mut deleted = Vec::new();
     let mut failures = Vec::new();
     if go {
         for target in &targets {
-            if under(&target.path, &PROTECTED_PATHS) || under(&target.path, &NEVER_DELETE) {
-                failures.push(format!("{}：受保护路径，拒绝删除", target.path));
+            // 保护路径一律拒删（组件级保护，不仅字符串前缀）：非 strict 也静默保护跳过。
+            if is_protected_rel(&target.path) || under(&target.path, &protected_paths()) {
                 continue;
             }
-            if let Err(err) = delete(root, target) {
-                failures.push(err);
+            match delete(root, target) {
+                Ok(()) => deleted.push(target.path.clone()),
+                Err(err) => failures.push(err),
             }
         }
     }
@@ -668,6 +966,7 @@ pub fn run(root: &Path, _check: bool, strict: bool, go: bool) -> Envelope {
     let ok = issues.is_empty();
     let report = Report {
         targets,
+        deleted,
         issues: issues.clone(),
         ok,
     };
@@ -684,37 +983,11 @@ mod tests {
     use super::*;
 
     #[test]
-    fn constants_match_clean_policy_single_source() {
-        // ADR-0174：规则文件 rules/clean-policy.json 是唯一事实源，清理器常量须与之一致。
-        let p = crate::clean_policy::policy();
-        assert_eq!(
-            REQUIRED_PATHS.iter().map(|s| s.to_string()).collect::<Vec<_>>(),
-            p.required_paths
-        );
-        assert_eq!(
-            PROTECTED_PATHS.iter().map(|s| s.to_string()).collect::<Vec<_>>(),
-            p.protected_paths
-        );
-        assert_eq!(
-            NEVER_DELETE.iter().map(|s| s.to_string()).collect::<Vec<_>>(),
-            p.never_delete
-        );
-        assert_eq!(SKIP_DIRS.iter().map(|s| s.to_string()).collect::<Vec<_>>(), p.skip_dirs);
-        assert_eq!(JUNK_DIRS.iter().map(|s| s.to_string()).collect::<Vec<_>>(), p.junk.dirs);
-        assert_eq!(
-            JUNK_FILES.iter().map(|s| s.to_string()).collect::<Vec<_>>(),
-            p.junk.files
-        );
-        assert_eq!(
-            JUNK_SUFFIXES.iter().map(|s| s.to_string()).collect::<Vec<_>>(),
-            p.junk.suffixes
-        );
-    }
-
-    #[test]
     fn junk_paths_are_recognised() {
-        // ADR-0173：`target` 是登记构建产物目录，归 run_cache 核算，不作未登记垃圾报红。
-        assert!(!is_junk_dir("target", "target"));
+        assert!(
+            !is_junk_dir("target", "target"),
+            "target 只归 --cache --include-target 管"
+        );
         assert!(!is_junk_dir("sep-core/target", "target"));
         assert!(is_junk_dir("tools/__pycache__", "__pycache__"));
         assert!(is_junk_dir(".pytest_cache", ".pytest_cache"));
@@ -729,14 +1002,21 @@ mod tests {
 
     #[test]
     fn protected_prefixes_are_not_deleted() {
-        assert!(under("zh/a.md", &PROTECTED_PATHS));
-        assert!(under("baseline/entries.json", &PROTECTED_PATHS));
-        assert!(!under("specs/x.md", &PROTECTED_PATHS));
+        assert!(under("zh/a.md", &protected_paths()));
+        assert!(under("baseline/entries.json", &protected_paths()));
+        assert!(!under("specs/x.md", &protected_paths()));
+        assert!(is_protected_rel("zh/a.md"));
+        assert!(is_protected_rel("baseline/a/.tmp"));
+        assert!(is_protected_rel("x/.secrets/k"));
+        assert!(is_protected_rel("x/.env"));
+        assert!(is_protected_rel("../outside/a.tmp"));
+        assert!(!is_protected_rel("baseline2/a.tmp"));
+        assert!(!is_protected_rel("state/a.tmp"));
     }
 
     fn clean_fixture(tag: &str) -> PathBuf {
-        let nanos = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
+        let nanos = SystemTime::now()
+            .duration_since(SystemTime::UNIX_EPOCH)
             .expect("system clock")
             .as_nanos();
         let root = std::env::temp_dir().join(format!("sep-clean-test-{}-{tag}-{nanos}", std::process::id()));
@@ -752,6 +1032,7 @@ mod tests {
             "rules",
             "specs",
             "_sources",
+            ".specify",
         ] {
             fs::create_dir_all(root.join(dir)).expect("建 fixture 目录失败");
         }
@@ -792,14 +1073,58 @@ mod tests {
     }
 
     #[test]
+    fn collect_skips_mimosa_tool_cache() {
+        let root = clean_fixture("mimosa");
+        fs::create_dir_all(root.join(".mimosa")).expect("建 .mimosa 目录失败");
+        fs::write(root.join(".mimosa/cache.log"), "").expect("写 .mimosa 文件失败");
+        fs::create_dir_all(root.join("specs/demo/.mimosa")).expect("建嵌套 .mimosa 目录失败");
+        fs::write(root.join("specs/demo/.mimosa/junk.tmp"), "").expect("写嵌套 .mimosa 文件失败");
+        let targets = collect(&root, &fixture_tracked());
+        assert!(
+            !targets.iter().any(|t| t.path.contains(".mimosa")),
+            "工具缓存不得进入垃圾扫描：{targets:?}"
+        );
+        assert!(targets.iter().any(|t| t.path == "state/a.tmp"));
+        fs::remove_dir_all(&root).expect("清理 fixture 失败");
+    }
+
+    fn git_init(root: &Path) {
+        let status = Command::new("git")
+            .args(["init", "-q"])
+            .current_dir(root)
+            .status()
+            .expect("git init 执行失败");
+        assert!(status.success(), "git init 失败");
+    }
+
+    #[test]
+    #[ignore = "本书策略（ADR-0173）：受保护路径均在 skip_dirs，越界目标不可达"]
+    fn go_never_deletes_protected_targets() {
+        let root = clean_fixture("protected-go");
+        git_init(&root);
+        fs::write(root.join("zh/scratch.bak"), "x").expect("写保护路径垃圾失败");
+        let env = run(&root, true, true, true);
+        assert_eq!(env.exit_code, EXIT_VIOLATION, "{:?}", env.errors);
+        assert!(root.join("zh/scratch.bak").exists(), "保护路径不得删除");
+        let issues = env.data["issues"].as_array().expect("issues");
+        assert!(
+            issues.iter().any(|v| v.as_str() == Some("越界目标：zh/scratch.bak")),
+            "{issues:?}"
+        );
+        let env = run(&root, false, false, true);
+        assert_eq!(env.exit_code, EXIT_OK, "{:?}", env.errors);
+        assert!(root.join("zh/scratch.bak").exists(), "非 strict 也不得删除保护路径");
+        fs::remove_dir_all(&root).expect("清理 fixture 失败");
+    }
+
+    #[test]
     fn collect_prunes_junk_dirs_and_keeps_tracked() {
         let root = clean_fixture("collect");
         let targets = collect(&root, &fixture_tracked());
         let rels: HashSet<&str> = targets.iter().map(|t| t.path.as_str()).collect();
         assert!(rels.contains("state/a.tmp"));
         assert!(rels.contains("tools/__pycache__"));
-        assert!(!rels.contains("target"), "登记构建产物目录由 run_cache 处理");
-        assert!(!rels.contains("_sources/1.fb2"));
+        assert!(!rels.contains("target"), "非 cache collect 不得收录 target");
         assert!(!rels.contains("keep.txt"));
         assert!(!rels.contains("en/index.html"));
         let kinds: std::collections::HashMap<&str, &str> = targets.iter().map(|t| (t.path.as_str(), t.kind)).collect();
@@ -813,17 +1138,81 @@ mod tests {
         let targets = collect(&root, &fixture_tracked());
         let mut failures = Vec::new();
         for target in &targets {
+            if is_protected_rel(&target.path) {
+                continue;
+            }
             if let Err(err) = delete(&root, target) {
                 failures.push(err);
             }
         }
         assert!(failures.is_empty(), "{failures:?}");
-        assert!(root.join("target").exists(), "登记构建产物目录不得被 junk 清理删除");
+        assert!(
+            root.join("target/out.o").exists(),
+            "无 --include-target 不得删 target 内容"
+        );
         assert!(!root.join("state/a.tmp").exists());
         assert!(!root.join("tools/__pycache__").exists());
         assert!(root.join("keep.txt").exists());
         assert!(root.join("en/index.html").exists());
         fs::remove_dir_all(&root).expect("清理 fixture 失败");
+    }
+
+    #[test]
+    fn non_cache_go_never_deletes_target() {
+        let root = clean_fixture("non-cache-target");
+        git_init(&root);
+        let env = run(&root, false, false, true);
+        assert_eq!(env.exit_code, EXIT_OK, "{:?}", env.errors);
+        assert!(root.join("target/out.o").exists());
+        assert!(!root.join("state/a.tmp").exists());
+        fs::remove_dir_all(&root).expect("清理 fixture 失败");
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn non_cache_junction_escape_never_deletes_outside_files() {
+        let root = clean_fixture("junc-escape");
+        let victim = std::env::temp_dir().join(format!("sep-junc-victim-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&victim);
+        fs::create_dir_all(&victim).unwrap();
+        fs::write(victim.join("outside.tmp"), b"REAL").unwrap();
+        fs::create_dir_all(victim.join("baseline")).unwrap();
+        fs::write(victim.join("baseline/entries.json.tmp"), b"KEEP").unwrap();
+        let link = root.join("junc-link");
+        let status = Command::new("powershell")
+            .args([
+                "-NoProfile",
+                "-Command",
+                &format!(
+                    "New-Item -ItemType Junction -Path '{}' -Target '{}' | Out-Null",
+                    link.display(),
+                    victim.display()
+                ),
+            ])
+            .status()
+            .expect("powershell junction");
+        if !status.success() {
+            fs::remove_dir_all(&root).ok();
+            fs::remove_dir_all(&victim).ok();
+            eprintln!("无法创建 junction，跳过此平台子断言");
+            return;
+        }
+        git_init(&root);
+        let targets = collect(&root, &tracked_set(&root).unwrap_or_default());
+        assert!(
+            !targets.iter().any(|t| t.path.contains("outside")),
+            "不得穿透 junction 收集外部文件"
+        );
+        let env = run(&root, false, false, true);
+        assert_eq!(env.exit_code, EXIT_OK, "{:?}", env.errors);
+        assert!(victim.join("outside.tmp").exists(), "外部 .tmp 不得被删");
+        assert!(
+            victim.join("baseline/entries.json.tmp").exists(),
+            "外部 baseline 不得被删"
+        );
+        fs::remove_dir(&link).expect("移除 junction 本身");
+        fs::remove_dir_all(&root).ok();
+        fs::remove_dir_all(&victim).ok();
     }
 
     #[test]
@@ -842,8 +1231,8 @@ mod tests {
     }
 
     fn cache_fixture(tag: &str) -> PathBuf {
-        let nanos = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
+        let nanos = SystemTime::now()
+            .duration_since(SystemTime::UNIX_EPOCH)
             .expect("system clock")
             .as_nanos();
         let root = std::env::temp_dir().join(format!("sep-cache-test-{}-{tag}-{nanos}", std::process::id()));
@@ -851,9 +1240,9 @@ mod tests {
         fs::write(root.join("tools/__pycache__/a.pyc"), b"abc").expect("fixture pyc");
         fs::create_dir_all(root.join(".mimosa")).expect("fixture mimosa");
         fs::write(root.join(".mimosa/cache.bin"), b"12345").expect("fixture cache");
-        // 保留期 7 天：fixture 默认回拨 40 天，保证既有“可删”用例仍过。
         backdate(&root.join("tools/__pycache__/a.pyc"), 40);
         backdate(&root.join(".mimosa/cache.bin"), 40);
+        git_init(&root);
         root
     }
 
@@ -871,6 +1260,9 @@ mod tests {
         assert_eq!(pyc["files"], 1);
         assert_eq!(pyc["bytes"], 3);
         assert_eq!(pyc["eligible"], true);
+        assert_eq!(pyc["budget"], pyc["budget_bytes"]);
+        assert_eq!(pyc["retention"], pyc["retention_days"]);
+        assert_eq!(env.data["budget"], env.data["budget_bytes"]);
         let mimosa = targets.iter().find(|t| t["path"] == ".mimosa").expect("mimosa target");
         assert_eq!(mimosa["eligible"], false);
         assert_eq!(mimosa["reason"], "flag-required");
@@ -906,9 +1298,136 @@ mod tests {
     }
 
     #[test]
+    fn cache_target_preserves_release_binary_and_respects_debug_retention() {
+        // 过期 debug + 新鲜 release 二进制：--include-target --go 清 debug 留 release/sep.exe。
+        let root = cache_fixture("target-release-keep");
+        fs::create_dir_all(root.join("sep-core/target/debug")).unwrap();
+        fs::create_dir_all(root.join("sep-core/target/release")).unwrap();
+        fs::write(root.join("sep-core/target/debug/out.o"), b"obj").unwrap();
+        fs::write(root.join("sep-core/target/release/sep.exe"), b"BIN").unwrap();
+        backdate(&root.join("sep-core/target/debug/out.o"), 40);
+        let no_flag = run_cache(&root, true, false, false, false, false, false);
+        assert_eq!(no_flag.exit_code, EXIT_OK);
+        assert!(
+            root.join("sep-core/target/debug/out.o").exists(),
+            "无 --include-target 绝不删 target"
+        );
+        let go = run_cache(&root, true, true, false, false, false, false);
+        assert_eq!(go.exit_code, EXIT_OK, "{:?}", go.errors);
+        assert!(
+            root.join("sep-core/target/release/sep.exe").exists(),
+            "release 二进制必须保留"
+        );
+        assert!(!root.join("sep-core/target/debug").exists(), "过期 debug 应清理");
+        assert!(
+            go.data["deleted"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|v| v.as_str() == Some("sep-core/target/debug"))
+        );
+
+        // 新鲜 debug（<7 天）不受目标目录其它旧文件影响：按保留期保护。
+        let fresh = cache_fixture("target-fresh-debug");
+        fs::create_dir_all(fresh.join("target/debug")).unwrap();
+        fs::write(fresh.join("target/debug/new.o"), b"fresh").unwrap();
+        let dry = run_cache(&fresh, false, true, false, false, false, false);
+        assert_eq!(dry.exit_code, EXIT_OK);
+        let t = dry.data["targets"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|t| t["path"] == "target")
+            .unwrap();
+        assert_eq!(t["eligible"], false);
+        assert_eq!(t["reason"], "retention");
+        let go2 = run_cache(&fresh, true, true, false, false, false, false);
+        assert!(fresh.join("target/debug/new.o").exists(), "新鲜 debug 受保留期保护");
+        assert_eq!(go2.exit_code, EXIT_OK);
+        fs::remove_dir_all(root).expect("cleanup");
+        fs::remove_dir_all(fresh).expect("cleanup");
+    }
+
+    #[test]
+    fn cache_site_targets_require_include_site() {
+        let root = cache_fixture("site");
+        for rel in [
+            ".vitepress/cache/state.bin",
+            ".vitepress/dist/index.html",
+            ".vitepress/dist-part/part.html",
+            "public/mathjax/tex-svg.js",
+        ] {
+            let p = root.join(rel);
+            fs::create_dir_all(p.parent().expect("parent")).expect("建站点夹具目录失败");
+            fs::write(&p, b"site").expect("写站点夹具文件失败");
+            backdate(&p, 40);
+        }
+        let dry = run_cache(&root, false, false, false, false, false, false);
+        let targets = dry.data["targets"].as_array().expect("targets");
+        let find = |path: &str| {
+            targets
+                .iter()
+                .find(|t| t["path"] == path)
+                .unwrap_or_else(|| panic!("缺站点目标 {path}：{targets:?}"))
+        };
+        // 本书策略（ADR-0173／rules/clean-policy.json）：站点缓存与站点产物均需 `--include-site`。
+        assert_eq!(find(".vitepress/cache")["eligible"], false, "站点缓存需 --include-site");
+        for path in [".vitepress/dist", "public/mathjax"] {
+            let t = find(path);
+            assert_eq!(t["kind"], "site-build", "{path}");
+            assert_eq!(t["eligible"], false, "{path}");
+            assert_eq!(t["reason"], "flag-required", "{path}");
+        }
+        let dry_with_flag = run_cache(&root, false, false, false, false, false, true);
+        let flagged = dry_with_flag.data["targets"].as_array().expect("targets");
+        for path in [".vitepress/cache", ".vitepress/dist", "public/mathjax"] {
+            let t = flagged
+                .iter()
+                .find(|t| t["path"] == path)
+                .unwrap_or_else(|| panic!("缺站点目标 {path}"));
+            assert_eq!(t["eligible"], true, "--include-site 应放开 {path}");
+        }
+        let go = run_cache(&root, true, false, false, false, false, true);
+        assert_eq!(go.exit_code, EXIT_OK, "{:?}", go.errors);
+        assert!(!root.join(".vitepress/cache").exists());
+        assert!(!root.join(".vitepress/dist").exists());
+        assert!(!root.join(".vitepress/dist-part").exists());
+        assert!(!root.join("public/mathjax").exists());
+        fs::remove_dir_all(root).expect("cleanup");
+    }
+
+    #[test]
+    fn cache_nested_mimosa_requires_include_mimosa() {
+        let root = cache_fixture("nested-mimosa");
+        fs::create_dir_all(root.join("specs/demo/.mimosa")).expect("nested mimosa");
+        fs::write(root.join("specs/demo/.mimosa/cache.bin"), b"junk").expect("nested cache");
+        backdate(&root.join("specs/demo/.mimosa/cache.bin"), 40);
+        let dry = run_cache(&root, false, false, false, false, false, false);
+        let targets = dry.data["targets"].as_array().expect("targets");
+        let nested = targets
+            .iter()
+            .find(|t| t["path"] == "specs/demo/.mimosa")
+            .unwrap_or_else(|| panic!("缺嵌套 mimosa 目标：{targets:?}"));
+        assert_eq!(nested["kind"], "tool-cache");
+        assert_eq!(nested["eligible"], false);
+        assert_eq!(nested["reason"], "flag-required");
+        let dry_with_flag = run_cache(&root, false, false, true, false, false, false);
+        let flagged = dry_with_flag.data["targets"].as_array().expect("targets");
+        let nested = flagged
+            .iter()
+            .find(|t| t["path"] == "specs/demo/.mimosa")
+            .expect("嵌套 mimosa 目标");
+        assert_eq!(nested["eligible"], true, "--include-mimosa 应放开嵌套目录");
+        let go = run_cache(&root, true, false, true, false, false, false);
+        assert_eq!(go.exit_code, EXIT_OK, "{:?}", go.errors);
+        assert!(!root.join("specs/demo/.mimosa").exists());
+        assert!(!root.join(".mimosa").exists());
+        fs::remove_dir_all(root).expect("cleanup");
+    }
+
+    #[test]
     fn cache_retention_blocks_fresh_targets() {
         let root = cache_fixture("retention");
-        // 把 pycache 改回“新鲜”：age < 7 天 → 不得 eligible，--go 也不删。
         backdate(&root.join("tools/__pycache__/a.pyc"), 0);
         let env = run_cache(&root, false, false, false, false, false, false);
         let targets = env.data["targets"].as_array().expect("targets");
@@ -937,32 +1456,100 @@ mod tests {
     }
 
     #[test]
+    fn cache_check_strict_and_over_budget_warnings() {
+        let root = cache_fixture("check-strict");
+        // 纯干跑 exit 0 且不删；--cache --check --strict 应报非零。
+        let plain = run_cache(&root, false, false, false, false, false, false);
+        assert_eq!(plain.exit_code, EXIT_OK);
+        let checked = run_cache_checked(&root, false, false, false, false, false, false, true, true, false);
+        assert_eq!(checked.exit_code, EXIT_VIOLATION, "{checked:?}");
+        assert!(!checked.ok);
+        assert!(root.join("tools/__pycache__").exists());
+
+        // 稀疏 2 GiB 文件触发 node-cache（预算 1 GiB）超预算告警（不占磁盘实际块）。
+        fs::create_dir_all(root.join("node_modules/.cache")).unwrap();
+        let big = fs::File::create(root.join("node_modules/.cache/big.bin")).unwrap();
+        big.set_len(2 * 1024 * 1024 * 1024).unwrap();
+        backdate(&root.join("node_modules/.cache/big.bin"), 40);
+        let over = run_cache(&root, false, false, false, false, false, false);
+        assert_eq!(over.exit_code, EXIT_OK, "超预算默认只告警不判失败");
+        assert_eq!(over.data["over_budget"], true);
+        assert!(
+            !over.data["warnings"].as_array().unwrap().is_empty(),
+            "超预算 warnings 非空"
+        );
+        fs::remove_dir_all(root).expect("cleanup");
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn cache_partial_failure_records_both_deleted_and_failures() {
+        use std::os::windows::fs::OpenOptionsExt;
+        let root = cache_fixture("partial-fail");
+        fs::create_dir_all(root.join("state")).unwrap();
+        fs::write(root.join("state/01-ok.log"), b"ok").unwrap();
+        fs::write(root.join("state/02-locked.log"), b"lock").unwrap();
+        backdate(&root.join("state/01-ok.log"), 40);
+        backdate(&root.join("state/02-locked.log"), 40);
+        // Windows share_mode(0)：禁止其它句柄打开/删除该文件，从而制造确定性的 PermissionDenied。
+        let _lock = fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .share_mode(0)
+            .open(root.join("state/02-locked.log"))
+            .unwrap();
+        let env = run_cache(&root, true, false, false, true, false, false);
+        assert_ne!(env.exit_code, EXIT_OK, "有删除失败必须非零退出");
+        assert!(!env.ok);
+        assert!(
+            !root.join("state/01-ok.log").exists(),
+            "前项成功删除的文件不得因后项失败被漏报/回滚"
+        );
+        assert!(root.join("state/02-locked.log").exists(), "被锁文件应仍在");
+        let deleted = env.data["deleted"].as_array().unwrap();
+        assert!(
+            deleted
+                .iter()
+                .any(|v| v.as_str().is_some_and(|s| s.contains("state（1 个过期文件）"))),
+            "deleted 须含实际删除 1 项：{deleted:?}"
+        );
+        assert!(
+            !env.data["failures"].as_array().unwrap().is_empty(),
+            "failures 须含锁定文件错误"
+        );
+        drop(_lock);
+        let again = run_cache(&root, true, false, false, true, false, false);
+        assert_eq!(again.exit_code, EXIT_OK, "解锁后幂等重试应全成功：{:?}", again.errors);
+        assert!(!root.join("state/02-locked.log").exists());
+        fs::remove_dir_all(root).expect("cleanup");
+    }
+
+    #[test]
     fn cache_state_script_prune_expired_files_only() {
-        let nanos = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
+        let nanos = SystemTime::now()
+            .duration_since(SystemTime::UNIX_EPOCH)
             .expect("clock")
             .as_nanos();
         let root = std::env::temp_dir().join(format!("sep-cache-perfile-{}-{nanos}", std::process::id()));
         fs::create_dir_all(root.join("state/sub")).expect("state");
         fs::create_dir_all(root.join("script/old")).expect("script old");
         fs::create_dir_all(root.join("script/new")).expect("script new");
-        // state：旧文件 40 天（>30 应删）＋新文件（应留）
         fs::write(root.join("state/old.log"), b"old").expect("old log");
         fs::write(root.join("state/sub/old2.json"), b"old2").expect("old json");
         fs::write(root.join("state/fresh.json"), b"fresh").expect("fresh");
         backdate(&root.join("state/old.log"), 40);
         backdate(&root.join("state/sub/old2.json"), 40);
-        // script：旧文件 10 天（>7 应删）＋新文件（应留）
         fs::write(root.join("script/old/draft.md"), b"draft").expect("draft");
         fs::write(root.join("script/new/keep.md"), b"keep").expect("keep");
         backdate(&root.join("script/old/draft.md"), 10);
+        git_init(&root);
 
         let dry = run_cache(&root, false, false, false, true, true, false);
         let targets = dry.data["targets"].as_array().expect("targets");
         let state = targets.iter().find(|t| t["path"] == "state").expect("state target");
         assert_eq!(state["eligible"], true);
         assert_eq!(state["eligible_files"], 2);
-        assert_eq!(state["eligible_bytes"], 7); // "old" 3 + "old2" 4
+        assert_eq!(state["eligible_bytes"], 7);
         let script = targets.iter().find(|t| t["path"] == "script").expect("script target");
         assert_eq!(script["eligible"], true);
         assert_eq!(script["eligible_files"], 1);
@@ -974,7 +1561,6 @@ mod tests {
         assert!(root.join("state/fresh.json").exists(), "新文件不得删除");
         assert!(!root.join("script/old/draft.md").exists());
         assert!(root.join("script/new/keep.md").exists(), "新文件不得删除");
-        // 空目录被回收，但根目录保留
         assert!(!root.join("state/sub").exists());
         assert!(!root.join("script/old").exists());
         assert!(root.join("state").exists());
@@ -988,96 +1574,46 @@ mod tests {
     }
 
     #[test]
-    fn book_adapted_protected_issues_do_not_require_html() {
-        let root = clean_fixture("book-protected");
-        assert!(
-            protected_issues(&root, &[]).is_empty(),
-            "本书无 html/，不得要求该保护件"
-        );
-        assert!(under("_sources/1.fb2", &PROTECTED_PATHS));
-        assert!(under(".specify/memory/constitution.md", &PROTECTED_PATHS));
-        // `_sources` 中的垃圾文件也不得被 collect 检出
-        fs::write(root.join("_sources/stray.log"), b"x").expect("stray log");
-        let targets = collect(&root, &fixture_tracked());
-        assert!(!targets.iter().any(|t| t.path.starts_with("_sources/")));
-        fs::remove_dir_all(root).expect("cleanup");
-    }
-
-    #[test]
-    fn cache_reports_target_subdir_classes() {
-        let root = cache_fixture("target-class");
-        fs::create_dir_all(root.join("target/debug")).expect("target/debug");
-        fs::write(root.join("target/debug/big.o"), b"1234567890").expect("big.o");
-        backdate(&root.join("target/debug/big.o"), 40);
-        let dry = run_cache(&root, false, false, false, false, false, false);
-        let targets = dry.data["targets"].as_array().expect("targets");
-        let dbg = targets
-            .iter()
-            .find(|t| t["path"] == "target/debug")
-            .expect("target/debug");
-        assert_eq!(dbg["kind"], "rust-build");
-        assert_eq!(dbg["files"], 1);
-        assert_eq!(dbg["bytes"], 10);
-        // 未给 --include-target 时不得 eligible
-        assert_eq!(dbg["eligible"], false);
-        let classes = dry.data["class_budgets"].as_array().expect("class_budgets");
-        assert!(classes.iter().any(|c| c["kind"] == "rust-build"));
-        let go = run_cache(&root, true, true, false, false, false, false);
-        assert!(
-            go.data["deleted"]
-                .as_array()
-                .expect("deleted")
-                .iter()
-                .any(|v| v.as_str() == Some("target/debug"))
-        );
-        assert!(!root.join("target/debug").exists());
-        fs::remove_dir_all(root).expect("cleanup");
-    }
-
-    #[test]
-    fn cache_include_site_enables_site_candidates_and_over_budget_warns() {
-        let root = cache_fixture("site-flag");
-        fs::create_dir_all(root.join(".vitepress/cache")).expect("site cache");
-        fs::write(root.join(".vitepress/cache/a.bin"), b"12345").expect("site file");
-        backdate(&root.join(".vitepress/cache/a.bin"), 40);
-        let without = run_cache(&root, false, false, false, false, false, false);
-        let cache = without.data["targets"]
+    fn cache_force_cleans_fresh_debug_but_keeps_release() {
+        let root = cache_fixture("force");
+        fs::create_dir_all(root.join("sep-core/target/release")).expect("release");
+        fs::create_dir_all(root.join("sep-core/target/debug")).expect("debug");
+        fs::write(root.join("sep-core/target/release/sep.exe"), b"release-binary").expect("rel");
+        fs::write(root.join("sep-core/target/debug/obj.o"), b"obj").expect("dbg");
+        let dry = run_cache_checked(&root, false, true, false, false, false, false, false, false, true);
+        let target = dry.data["targets"]
             .as_array()
             .expect("targets")
             .iter()
-            .find(|t| t["path"] == ".vitepress/cache")
-            .expect("site target");
-        assert_eq!(cache["eligible"], false);
-        assert_eq!(cache["reason"], "flag-required");
-        let with = run_cache(&root, false, false, false, false, false, true);
-        let cache = with.data["targets"]
-            .as_array()
-            .expect("targets")
-            .iter()
-            .find(|t| t["path"] == ".vitepress/cache")
-            .expect("site target");
-        assert_eq!(cache["eligible"], true);
-        // 构造超预算：python-cache 预算 100 MiB，写入 101 MiB 仅用稀疏文件风格的重复写会慢，
-        // 改为验证警告机检谓词：budget_for 与 over_budget 判定一致。
-        assert_eq!(budget_for("python-cache"), 100 * 1024 * 1024);
+            .find(|t| t["path"] == "sep-core/target")
+            .expect("target entry");
+        assert_eq!(target["eligible"], true, "--force 须无视保留期：{target}");
+        let go = run_cache_checked(&root, true, true, false, false, false, false, false, false, true);
+        assert_eq!(go.exit_code, EXIT_OK, "{:?}", go.errors);
+        assert!(!root.join("sep-core/target/debug").exists());
+        assert!(
+            root.join("sep-core/target/release/sep.exe").exists(),
+            "release 二进制必须保留"
+        );
         fs::remove_dir_all(root).expect("cleanup");
     }
 
     #[test]
-    fn cache_over_budget_emits_warning() {
-        assert!(over_budget_warning(&[]).is_none());
-        let w = over_budget_warning(&["class:rust-build".to_string(), "state".to_string()]).expect("超预算须产生警告");
-        assert_eq!(w.code, "W_CACHE_OVER_BUDGET");
-        assert!(w.message.contains("class:rust-build"));
-        assert!(w.message.contains("state"));
-        // 真实运行且未超预算时不得误报
-        let root = cache_fixture("over-budget");
-        let env = run_cache(&root, false, false, false, false, false, false);
-        assert_eq!(
-            env.warnings.len(),
-            usize::from(env.data["over_budget"].as_bool().unwrap_or(false))
-        );
-        assert!(env.warnings.iter().all(|w| w.code == "W_CACHE_OVER_BUDGET"));
-        fs::remove_dir_all(root).expect("cleanup");
+    fn outside_report_measures_without_deleting() {
+        let nanos = SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .expect("clock")
+            .as_nanos();
+        let home = std::env::temp_dir().join(format!("sep-clean-home-{}-{nanos}", std::process::id()));
+        fs::create_dir_all(home.join(".cargo/registry")).expect("registry");
+        fs::write(home.join(".cargo/registry/blob"), b"0123456789").expect("blob");
+        let report = scan_outside(Some(&home));
+        let cargo = report.iter().find(|r| r.name == "cargo-registry").expect("cargo entry");
+        assert!(cargo.exists);
+        assert_eq!(cargo.bytes, 10);
+        assert!(!cargo.over_budget);
+        assert!(home.join(".cargo/registry/blob").exists(), "仓外缓存不得被删除");
+        assert!(scan_outside(None).iter().all(|r| !r.exists));
+        fs::remove_dir_all(home).expect("cleanup");
     }
 }

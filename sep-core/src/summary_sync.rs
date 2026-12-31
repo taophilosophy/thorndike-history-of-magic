@@ -15,51 +15,75 @@ static SLUG_PATH_RE: LazyLock<Regex> =
 static TITLE_WORD_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[A-Za-z]+").unwrap());
 static NON_ALNUM_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[^a-z0-9]+").unwrap());
 static LINK_TEXT_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[([^\]]+)\]").unwrap());
+static MULU_ROW_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^(\s*)\*\s\[(.+)\]\(([^)]+)\)\s*$").unwrap());
+static MULU_GROUP_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^(\s*)\*\s\\\\\*(.+)$").unwrap());
 
 fn slug_file(slug: &str) -> String {
     SLUG_SAFE_RE.replace_all(slug, "_").to_string()
 }
 
-fn slug_initial(slug: &str) -> String {
-    slug.chars().next().map(|c| c.to_string()).unwrap_or_default()
+fn fail(command: &str, code: i32, msg: impl Into<String>) -> crate::Envelope {
+    crate::Envelope::new(command, code).with_errors(vec![crate::Diagnostic::error("E_SUMMARY", msg)])
 }
 
-fn is_word_boundary_char(c: char) -> bool {
-    c.is_alphanumeric() || c == '_' || c == '-'
-}
-
-fn replace_bounded_slug(text: &str, needle: &str, replacement: &str) -> String {
-    if needle.is_empty() {
-        return text.to_string();
+/// 校验 CLI 传入的 slug 白名单并返回首字符（避免按字节切片 panic）。
+fn check_slug(slug: &str, what: &str) -> Result<char, String> {
+    if !crate::slug::is_valid(slug) {
+        return Err(format!("{what} 非法：{slug:?}（须非空且仅含 ASCII 字母数字、-、_）"));
     }
-    let mut out = String::with_capacity(text.len());
-    let mut last = 0usize;
-    let mut start = 0usize;
-    while let Some(rel) = text[start..].find(needle) {
-        let idx = start + rel;
-        let end = idx + needle.len();
-        let prev_ok = text[..idx]
-            .chars()
-            .next_back()
-            .is_none_or(|c| !is_word_boundary_char(c));
-        let next_ok = text[end..].chars().next().is_none_or(|c| !is_word_boundary_char(c));
-        if prev_ok && next_ok {
-            out.push_str(&text[last..idx]);
-            out.push_str(replacement);
-            last = end;
+    slug.chars().next().ok_or_else(|| format!("{what} 为空"))
+}
+
+/// SUMMARY 中抽取出的 zh 路径必须落在 `zh/<字母>/<文件>.md`，禁止 `..`／绝对路径。
+fn validate_zh_rel(zh: &str) -> Result<(), String> {
+    if !SLUG_PATH_RE.is_match(zh) {
+        return Err(format!("SUMMARY 中的 zh 路径非法：{zh:?}（须为 <字母>/<文件名>.md）"));
+    }
+    Ok(())
+}
+
+/// 校验 zh 相对路径，并在文件存在时 canonicalize 复核落点仍在 `zh/` 内。
+fn guarded_zh_path(root: &Path, zh: &str) -> Result<std::path::PathBuf, String> {
+    validate_zh_rel(zh)?;
+    let zh_dir = root.join("zh");
+    let full = zh_dir.join(zh);
+    if full.exists() {
+        let base = std::fs::canonicalize(&zh_dir).map_err(|e| format!("zh/ 不可读：{e}"))?;
+        let target = std::fs::canonicalize(&full).map_err(|e| format!("{} 不可读：{e}", full.display()))?;
+        if !target.starts_with(&base) {
+            return Err(format!("zh 路径越界：{zh}"));
         }
-        start = end;
     }
-    out.push_str(&text[last..]);
-    out
+    Ok(full)
 }
 
-fn summary_lines(root: &Path) -> Vec<String> {
-    std::fs::read_to_string(root.join("zh").join("SUMMARY.md"))
-        .unwrap_or_default()
-        .lines()
-        .map(|s| s.to_string())
-        .collect()
+/// 统一委托 `sep_core::atomic_file`（唯一临时名＋sync_all＋拒绝链接目标＋rename），
+/// 落盘后再读回复核，保持旧调用方的写后自检语义。
+fn write_atomic(path: &Path, text: &str) -> Result<(), String> {
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent).map_err(|e| format!("建 {} 失败: {e}", parent.display()))?;
+    }
+    crate::atomic_file::write_atomic_str(path, text).map_err(|e| format!("写 {} 失败: {e}", path.display()))?;
+    let landed = std::fs::read_to_string(path).map_err(|e| format!("读回 {} 失败: {e}", path.display()))?;
+    if landed != text {
+        return Err(format!("写后复核不一致：{}", path.display()));
+    }
+    Ok(())
+}
+
+fn summary_lines(root: &Path) -> Result<Vec<String>, String> {
+    let path = root.join("zh").join("SUMMARY.md");
+    let text = std::fs::read_to_string(&path).map_err(|e| format!("读 {} 失败：{e}", path.display()))?;
+    Ok(text.lines().map(|s| s.to_string()).collect())
+}
+
+/// 读 SUMMARY 并拒绝空文件（避免基于空目录写入覆盖原目录）。
+fn load_summary_lines(root: &Path) -> Result<Vec<String>, (i32, String)> {
+    let lines = summary_lines(root).map_err(|err| (crate::EXIT_INPUT_MISSING, err))?;
+    if lines.iter().all(|l| l.trim().is_empty()) {
+        return Err((crate::EXIT_DATA_ERROR, "zh/SUMMARY.md 为空，拒绝写入".to_string()));
+    }
+    Ok(lines)
 }
 
 /// 三级匹配 `find_zh_doc`。
@@ -159,11 +183,14 @@ pub(crate) fn utcnow_iso() -> String {
 }
 
 fn write_json_verified(path: &Path, value: &Value) -> Result<(), String> {
-    if let Some(parent) = path.parent() {
-        std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
-    }
     let data = serde_json::to_string_pretty(value).map_err(|e| e.to_string())?;
-    std::fs::write(path, data.as_bytes()).map_err(|e| e.to_string())
+    write_atomic(path, &data)?;
+    let back = std::fs::read_to_string(path).map_err(|e| format!("读回 {} 失败: {e}", path.display()))?;
+    let parsed: Value = serde_json::from_str(&back).map_err(|e| format!("JSON 读回解析失败：{e}"))?;
+    if parsed != *value {
+        return Err(format!("JSON 读回不一致：{}", path.display()));
+    }
+    Ok(())
 }
 
 /// `summary_sync report`：全量对比 → `catalog-verdict.json`。
@@ -184,7 +211,10 @@ pub fn report(root: &Path) -> crate::Envelope {
         .and_then(|x| x.as_array())
         .cloned()
         .unwrap_or_default();
-    let lines = summary_lines(root);
+    let lines = match load_summary_lines(root) {
+        Ok(l) => l,
+        Err((code, err)) => return fail("catalog.summary-report", code, err),
+    };
     let mut mapped: HashMap<String, String> = HashMap::new();
     let mut add: Vec<Value> = Vec::new();
     for it in &items {
@@ -257,12 +287,13 @@ pub fn report(root: &Path) -> crate::Envelope {
                 "path": path,
                 "disposition": "REMOVE/RENAME 候选（上游同题歧义，标题反查无法定案，需逐行人工裁定）",
             }));
+        } else {
+            remove.push(json!({
+                "line": idx + 1,
+                "path": path,
+                "disposition": "REMOVE/RENAME 候选（上游无对应；若字母目录中有同义 ADD 则为改名对）",
+            }));
         }
-        remove.push(json!({
-            "line": idx + 1,
-            "path": path,
-            "disposition": "REMOVE/RENAME 候选（上游无对应；若字母目录中有同义 ADD 则为改名对）",
-        }));
     }
     let verdict_path = root
         .join("specs")
@@ -386,8 +417,7 @@ fn summary_slug_lines(lines: &[String]) -> HashMap<String, (usize, String)> {
 }
 
 fn write_summary_lines(root: &Path, lines: &[String]) -> Result<(), String> {
-    let data = lines.join("\n");
-    crate::atomic_file::write_atomic(&root.join("zh").join("SUMMARY.md"), data.as_bytes()).map_err(|e| e.to_string())
+    write_atomic(&root.join("zh").join("SUMMARY.md"), &lines.join("\n"))
 }
 
 fn walk_md(root: &Path, out: &mut Vec<std::path::PathBuf>) {
@@ -412,6 +442,13 @@ fn walk_md(root: &Path, out: &mut Vec<std::path::PathBuf>) {
                 continue;
             }
             let name = e.file_name().to_string_lossy().to_string();
+            // 不复用会跟随链接的 p.is_dir()：symlink／reparse 一律跳过（089 SEP-001 同类防线）。
+            let Ok(meta) = std::fs::symlink_metadata(&p) else {
+                continue;
+            };
+            if crate::atomic_file::is_link_or_reparse(&meta) {
+                continue;
+            }
             if meta.is_dir() {
                 if !skip.contains(&name.as_str()) {
                     stack.push(p);
@@ -427,7 +464,10 @@ fn walk_md(root: &Path, out: &mut Vec<std::path::PathBuf>) {
 /// `migrate-plan`：存量文件名 → slug 计划（dry-run JSON）。
 pub fn migrate_plan(root: &Path) -> crate::Envelope {
     let upstream = upstream_items(root);
-    let lines = summary_lines(root);
+    let lines = match load_summary_lines(root) {
+        Ok(l) => l,
+        Err((code, err)) => return fail("catalog.migrate-plan", code, err),
+    };
     let mut plan: Vec<Value> = Vec::new();
     let mut phase2 = 0usize;
     for it in &upstream {
@@ -441,20 +481,24 @@ pub fn migrate_plan(root: &Path) -> crate::Envelope {
         let Some(zh) = find_zh_doc(&lines, slug, it.get("title").and_then(|x| x.as_str())) else {
             continue;
         };
+        let letter = match check_slug(slug, "slug") {
+            Ok(c) => c,
+            Err(err) => return fail("catalog.migrate-plan", crate::EXIT_DATA_ERROR, err),
+        };
+        let letter_s = letter.to_string();
         let parts: Vec<&str> = zh.rsplitn(2, '/').collect();
         let (dir, file) = if parts.len() == 2 {
             (parts[1], parts[0])
         } else {
             ("", zh.as_str())
         };
-        let initial = slug_initial(slug);
         let new = if file == "README.md" {
-            format!("{}/README.md", slug_file(slug))
-        } else if !dir.is_empty() && *dir != initial {
+            format!("{letter_s}/README.md")
+        } else if !dir.is_empty() && dir != letter_s.as_str() {
             phase2 += 1;
             continue;
         } else {
-            format!("{}/{}.md", initial, slug_file(slug))
+            format!("{letter_s}/{}.md", slug_file(slug))
         };
         if new != zh {
             plan.push(json!({"old": zh, "new": new, "slug": slug}));
@@ -504,11 +548,14 @@ pub fn mu_lu_s_dedupe(root: &Path) -> crate::Envelope {
         }
         out.push(ln.to_string());
     }
-    if !removed.is_empty()
-        && let Err(err) = std::fs::write(&path, out.join("\n"))
-    {
-        return crate::Envelope::new("catalog.mu-lu-s-dedupe", crate::EXIT_DATA_ERROR)
-            .with_errors(vec![crate::Diagnostic::error("E_SUMMARY", err.to_string())]);
+    // 089 SEP-042：原子写并保留原尾随换行（旧实现 fs::write 直写且丢尾换行）。
+    if !removed.is_empty() {
+        let trailing = if text.ends_with('\n') { "\n" } else { "" };
+        let body = format!("{}{trailing}", out.join("\n"));
+        if let Err(err) = crate::atomic_file::write_atomic_str(&path, &body) {
+            return crate::Envelope::new("catalog.mu-lu-s-dedupe", crate::EXIT_DATA_ERROR)
+                .with_errors(vec![crate::Diagnostic::error("E_WRITE", err.to_string())]);
+        }
     }
     crate::Envelope::new("catalog.mu-lu-s-dedupe", crate::EXIT_OK).with_data(json!({
         "duplicates_removed": removed.len(),
@@ -516,13 +563,103 @@ pub fn mu_lu_s_dedupe(root: &Path) -> crate::Envelope {
     }))
 }
 
+/// `build-mulu`：从 `zh/mu-lu-s.md` 现状抽归类账＋骨架写 `baseline/mulu-map.json`
+/// （建账动作，非判定；原 Python `check_catalog_network.py --build-mulu` 承接，specs/054 A6）。
+///
+/// 数据行＝链接行／组行，`order` 按出现序从 0 递增；其余行进 `skeleton.fixed_rows`
+/// （`[锚, 文本]`，锚＝下一条数据行的 `order`；锚 ≥ 数据行数入 `tail`）；锚 0 的骨架行
+/// 另冗余入 `head`（重放只走 `fixed_rows`，避免双插）。
+pub fn build_mulu(root: &Path) -> crate::Envelope {
+    let path = root.join("zh").join("mu-lu-s.md");
+    let text = match std::fs::read_to_string(&path) {
+        Ok(t) => t,
+        Err(err) => {
+            return crate::Envelope::new("catalog.build-mulu", crate::EXIT_INPUT_MISSING)
+                .with_errors(vec![crate::Diagnostic::error("E_SUMMARY", err.to_string())]);
+        }
+    };
+    let mut rows: Vec<Value> = Vec::new();
+    let mut skeleton: Vec<(i64, String)> = Vec::new();
+    let mut order: i64 = 0;
+    let mut links = 0usize;
+    let mut groups = 0usize;
+    for ln in text.split('\n') {
+        if let Some(c) = MULU_ROW_RE.captures(ln) {
+            let indent = c.get(1).map_or(0, |m| m.as_str().chars().count());
+            rows.push(json!({
+                "kind": "link",
+                "path": c.get(3).map_or("", |m| m.as_str()),
+                "text": c.get(2).map_or("", |m| m.as_str()),
+                "indent": indent,
+                "order": order,
+            }));
+            links += 1;
+            order += 1;
+        } else if let Some(c) = MULU_GROUP_RE.captures(ln) {
+            let indent = c.get(1).map_or(0, |m| m.as_str().chars().count());
+            rows.push(json!({
+                "kind": "group",
+                "text": c.get(2).map_or("", |m| m.as_str()),
+                "indent": indent,
+                "order": order,
+            }));
+            groups += 1;
+            order += 1;
+        } else {
+            skeleton.push((order, ln.to_string()));
+        }
+    }
+    let mut fixed: Vec<Value> = Vec::new();
+    let mut tail: Vec<Value> = Vec::new();
+    let mut head: Vec<Value> = Vec::new();
+    for (anchor, line) in skeleton {
+        if anchor >= order {
+            tail.push(json!(line));
+        } else {
+            if anchor == 0 {
+                head.push(json!(line));
+            }
+            fixed.push(json!([anchor, line]));
+        }
+    }
+    let data = json!({
+        "rows": rows.len(),
+        "links": links,
+        "groups": groups,
+        "fixed": fixed.len(),
+        "head": head.len(),
+        "tail": tail.len(),
+        "map": "baseline/mulu-map.json",
+    });
+    let doc = json!({
+        "source": "zh/mu-lu-s.md",
+        "rows": rows,
+        "skeleton": {"fixed_rows": fixed, "head": head, "tail": tail},
+    });
+    if let Err(err) = write_json_verified(&root.join("baseline").join("mulu-map.json"), &doc) {
+        return crate::Envelope::new("catalog.build-mulu", crate::EXIT_DATA_ERROR)
+            .with_errors(vec![crate::Diagnostic::error("E_SUMMARY", err)]);
+    }
+    crate::Envelope::new("catalog.build-mulu", crate::EXIT_OK).with_data(data)
+}
+
 /// `apply-remove`：SUMMARY 行 + stub + baseline 清理（默认 dry-run）。
 pub fn apply_remove(root: &Path, slug: &str, yes: bool) -> crate::Envelope {
-    let lines = summary_lines(root);
+    if let Err(err) = check_slug(slug, "slug") {
+        return fail("catalog.summary-remove", crate::EXIT_DATA_ERROR, err);
+    }
+    let lines = match load_summary_lines(root) {
+        Ok(l) => l,
+        Err((code, err)) => return fail("catalog.summary-remove", code, err),
+    };
     let Some(zh) = find_zh_doc(&lines, slug, None) else {
         return crate::Envelope::new("catalog.summary-remove", crate::EXIT_DATA_ERROR).with_errors(vec![
             crate::Diagnostic::error("E_SUMMARY", format!("SUMMARY 中找不到 {slug} 的条目")),
         ]);
+    };
+    let full = match guarded_zh_path(root, &zh) {
+        Ok(p) => p,
+        Err(err) => return fail("catalog.summary-remove", crate::EXIT_DATA_ERROR, err),
     };
     let mut refs: Vec<String> = Vec::new();
     let mut files = Vec::new();
@@ -549,15 +686,29 @@ pub fn apply_remove(root: &Path, slug: &str, yes: bool) -> crate::Envelope {
         .into_iter()
         .filter(|ln| !(ln.contains(&zh) && ln.contains(&format!("]({zh})"))))
         .collect();
-    if let Err(err) = write_summary_lines(root, &kept) {
-        return crate::Envelope::new("catalog.summary-remove", crate::EXIT_DATA_ERROR)
-            .with_errors(vec![crate::Diagnostic::error("E_SUMMARY", err)]);
-    }
-    let full = root.join("zh").join(&zh);
+    let mut errors: Vec<String> = Vec::new();
     if full.exists() {
-        let _ = std::fs::remove_file(&full);
+        match std::fs::metadata(&full) {
+            Ok(m) if m.is_file() => {
+                if let Err(e) = std::fs::remove_file(&full) {
+                    errors.push(format!("删除 {} 失败：{e}", full.display()));
+                }
+            }
+            Ok(_) => errors.push(format!("{} 不是普通文件，拒绝删除", full.display())),
+            Err(e) => errors.push(format!("读取 {} 元数据失败：{e}", full.display())),
+        }
+        if errors.is_empty() && full.exists() {
+            errors.push(format!("删除后复核仍存在：{}", full.display()));
+        }
     }
-    if let Some(mut base) = baseline(root) {
+    if errors.is_empty()
+        && let Err(err) = write_summary_lines(root, &kept)
+    {
+        errors.push(format!("写 zh/SUMMARY.md 失败：{err}"));
+    }
+    if errors.is_empty()
+        && let Some(mut base) = baseline(root)
+    {
         let entries: Vec<Value> = base["entries"]
             .as_array()
             .map(|a| {
@@ -570,9 +721,11 @@ pub fn apply_remove(root: &Path, slug: &str, yes: bool) -> crate::Envelope {
         base["entries"] = Value::Array(entries);
         base["updated_at"] = json!(utcnow_iso());
         if let Err(err) = save_baseline(root, &base) {
-            return crate::Envelope::new("catalog.summary-remove", crate::EXIT_DATA_ERROR)
-                .with_errors(vec![crate::Diagnostic::error("E_SUMMARY", err)]);
+            errors.push(format!("写 baseline/entries.json 失败：{err}"));
         }
+    }
+    if !errors.is_empty() {
+        return fail("catalog.summary-remove", crate::EXIT_DATA_ERROR, errors.join("；"));
     }
     plan["executed"] = json!(true);
     crate::Envelope::new("catalog.summary-remove", crate::EXIT_OK).with_data(plan)
@@ -586,6 +739,10 @@ pub fn apply_add(
     file_name: Option<&str>,
     en_lint_gate: bool,
 ) -> crate::Envelope {
+    let letter = match check_slug(slug, "slug") {
+        Ok(c) => c,
+        Err(err) => return fail("catalog.summary-add", crate::EXIT_DATA_ERROR, err),
+    };
     let Some(rec) = entry_from_baseline(root, slug) else {
         return crate::Envelope::new("catalog.summary-add", crate::EXIT_DATA_ERROR).with_errors(vec![
             crate::Diagnostic::error("E_SUMMARY", format!("词条 {slug} 不在基线，先 fetch_entry")),
@@ -597,7 +754,7 @@ pub fn apply_add(
             .with_errors(vec![crate::Diagnostic::error("E_SUMMARY", "基线记录缺 title")]);
     }
     let fname = slug_file(file_name.unwrap_or(slug));
-    let rel = format!("{}/{}.md", slug_initial(slug), fname);
+    let rel = format!("{letter}/{fname}.md");
     if root.join("zh").join(&rel).exists() {
         return crate::Envelope::new("catalog.summary-add", crate::EXIT_DATA_ERROR).with_errors(vec![
             crate::Diagnostic::error("E_SUMMARY", format!("目标文件已存在: {rel}")),
@@ -609,7 +766,10 @@ pub fn apply_add(
     } else {
         format!("{title_zh} {title_en} ({authors})")
     };
-    let mut lines = summary_lines(root);
+    let mut lines = match load_summary_lines(root) {
+        Ok(l) => l,
+        Err((code, err)) => return fail("catalog.summary-add", code, err),
+    };
     let new_line = format!("* [{link_text}]({rel})");
     let mut ins: Option<usize> = None;
     let mut where_ = "append（上游顺序无锚点，回退尾部）".to_string();
@@ -653,15 +813,28 @@ pub fn apply_add(
         lines.push(new_line);
     }
     let inserted_at = ins.unwrap_or(lines.len());
-    if let Err(err) = write_summary_lines(root, &lines) {
-        return crate::Envelope::new("catalog.summary-add", crate::EXIT_DATA_ERROR)
-            .with_errors(vec![crate::Diagnostic::error("E_SUMMARY", err)]);
-    }
     let full = root.join("zh").join(&rel);
-    if let Err(err) = crate::atomic_file::write_atomic(&full, format!("# {link_text}\n").as_bytes()) {
-        return crate::Envelope::new("catalog.summary-add", crate::EXIT_DATA_ERROR).with_errors(vec![
-            crate::Diagnostic::error("E_WRITE", format!("写 {} 失败: {err}", full.display())),
-        ]);
+    if let Err(err) = write_atomic(&full, &format!("# {link_text}\n")) {
+        return fail(
+            "catalog.summary-add",
+            crate::EXIT_DATA_ERROR,
+            format!("写桩文件失败：{err}"),
+        );
+    }
+    if !full.is_file() {
+        return fail(
+            "catalog.summary-add",
+            crate::EXIT_DATA_ERROR,
+            format!("桩文件写后缺失：{}", full.display()),
+        );
+    }
+    if let Err(err) = write_summary_lines(root, &lines) {
+        let _ = std::fs::remove_file(&full);
+        return fail(
+            "catalog.summary-add",
+            crate::EXIT_DATA_ERROR,
+            format!("写 zh/SUMMARY.md 失败：{err}"),
+        );
     }
     if let Some(mut base) = baseline(root) {
         if let Some(entries) = base.get_mut("entries").and_then(|x| x.as_array_mut()) {
@@ -674,8 +847,11 @@ pub fn apply_add(
         }
         base["updated_at"] = json!(utcnow_iso());
         if let Err(err) = save_baseline(root, &base) {
-            return crate::Envelope::new("catalog.summary-add", crate::EXIT_DATA_ERROR)
-                .with_errors(vec![crate::Diagnostic::error("E_SUMMARY", err)]);
+            return fail(
+                "catalog.summary-add",
+                crate::EXIT_DATA_ERROR,
+                format!("写 baseline/entries.json 失败：{err}"),
+            );
         }
     }
     let conv = crate::yuanwen::entry_slug(root, slug, true, true);
@@ -701,17 +877,26 @@ pub fn apply_add(
 
 /// `apply-rename`：git mv + 全库链接改写 + baseline 更新（默认 dry-run）。
 pub fn apply_rename(root: &Path, slug: &str, new_slug: &str, yes: bool) -> crate::Envelope {
-    let lines = summary_lines(root);
+    if let Err(err) = check_slug(slug, "slug") {
+        return fail("catalog.summary-rename", crate::EXIT_DATA_ERROR, err);
+    }
+    let new_letter = match check_slug(new_slug, "new_slug") {
+        Ok(c) => c,
+        Err(err) => return fail("catalog.summary-rename", crate::EXIT_DATA_ERROR, err),
+    };
+    let lines = match load_summary_lines(root) {
+        Ok(l) => l,
+        Err((code, err)) => return fail("catalog.summary-rename", code, err),
+    };
     let Some(old_zh) = find_zh_doc(&lines, slug, None) else {
         return crate::Envelope::new("catalog.summary-rename", crate::EXIT_DATA_ERROR).with_errors(vec![
             crate::Diagnostic::error("E_SUMMARY", format!("SUMMARY 中找不到 {slug} 的条目")),
         ]);
     };
-    if slug.is_empty() || new_slug.is_empty() {
-        return crate::Envelope::new("catalog.summary-rename", crate::EXIT_INPUT_MISSING)
-            .with_errors(vec![crate::Diagnostic::error("E_SUMMARY", "slug 与 new_slug 不得为空")]);
+    if let Err(err) = guarded_zh_path(root, &old_zh) {
+        return fail("catalog.summary-rename", crate::EXIT_DATA_ERROR, err);
     }
-    let new_zh = format!("{}/{}.md", slug_initial(new_slug), slug_file(new_slug));
+    let new_zh = format!("{new_letter}/{}.md", slug_file(new_slug));
     let mut refs = Vec::new();
     let mut files = Vec::new();
     walk_md(root, &mut files);
@@ -743,21 +928,42 @@ pub fn apply_rename(root: &Path, slug: &str, new_slug: &str, yes: bool) -> crate
             crate::Diagnostic::error("E_SUMMARY", format!("git mv 失败：{old_zh} → {new_zh}")),
         ]);
     }
+    let moved_rel = format!("zh/{old_zh}");
+    let new_rel = format!("zh/{new_zh}");
+    let mut errors: Vec<String> = Vec::new();
     for rel in &refs {
-        let p = root.join(rel);
-        if let Ok(t) = std::fs::read_to_string(&p) {
-            let mut nt = t.replace(&old_zh, &new_zh);
-            if rel == "zh/SUMMARY.md" {
-                nt = replace_bounded_slug(&nt, slug, new_slug);
+        // 被移动文件自身若含旧链接，改写目标落在新路径。
+        let (label, p) = if rel == &moved_rel {
+            (new_rel.clone(), root.join(&new_rel))
+        } else {
+            (rel.clone(), root.join(rel))
+        };
+        let t = match std::fs::read_to_string(&p) {
+            Ok(t) => t,
+            Err(e) => {
+                errors.push(format!("读 {label} 失败：{e}"));
+                continue;
             }
-            if let Err(err) = crate::atomic_file::write_atomic(&p, nt.as_bytes()) {
-                return crate::Envelope::new("catalog.summary-rename", crate::EXIT_DATA_ERROR).with_errors(vec![
-                    crate::Diagnostic::error("E_WRITE", format!("写 {} 失败: {err}", p.display())),
-                ]);
+        };
+        let mut nt = t.replace(&old_zh, &new_zh);
+        if rel == "zh/SUMMARY.md" {
+            match Regex::new(&format!(r"(?<![\w-]){}(?![\w-])", regex::escape(slug))) {
+                Ok(re) => nt = re.replace_all(&nt, new_slug).to_string(),
+                Err(e) => {
+                    errors.push(format!("构造 slug 正则失败（{slug}）：{e}"));
+                    continue;
+                }
             }
         }
+        if let Err(e) = write_atomic(&p, &nt) {
+            errors.push(format!("改写 {label} 失败：{e}"));
+        } else if !p.is_file() {
+            errors.push(format!("改写后复核缺失：{label}"));
+        }
     }
-    if let Some(mut base) = baseline(root) {
+    if errors.is_empty()
+        && let Some(mut base) = baseline(root)
+    {
         if let Some(entries) = base.get_mut("entries").and_then(|x| x.as_array_mut()) {
             for r in entries {
                 if r.get("slug").and_then(|x| x.as_str()) == Some(slug) {
@@ -768,9 +974,11 @@ pub fn apply_rename(root: &Path, slug: &str, new_slug: &str, yes: bool) -> crate
         }
         base["updated_at"] = json!(utcnow_iso());
         if let Err(err) = save_baseline(root, &base) {
-            return crate::Envelope::new("catalog.summary-rename", crate::EXIT_DATA_ERROR)
-                .with_errors(vec![crate::Diagnostic::error("E_SUMMARY", err)]);
+            errors.push(format!("写 baseline/entries.json 失败：{err}"));
         }
+    }
+    if !errors.is_empty() {
+        return fail("catalog.summary-rename", crate::EXIT_DATA_ERROR, errors.join("；"));
     }
     plan["executed"] = json!(true);
     crate::Envelope::new("catalog.summary-rename", crate::EXIT_OK).with_data(plan)
@@ -946,6 +1154,42 @@ mod tests {
     }
 
     #[test]
+    fn build_mulu_extracts_rows_skeleton_and_tail() {
+        let root = unique("mulubuild");
+        let text = "---\noutline: [1, 6]\n---\n# H\n\n* [Alpha](a/alpha.md)\n\n## S\n\n  * [Beta](b/beta.md)\ntail\n";
+        write(&root, "zh/mu-lu-s.md", text);
+        let env = build_mulu(&root);
+        assert_eq!(env.exit_code, crate::EXIT_OK, "{:?}", env.errors);
+        assert_eq!(env.data["rows"], 2);
+        assert_eq!(env.data["links"], 2);
+        assert_eq!(env.data["head"], 5);
+        assert_eq!(env.data["tail"], 2);
+        let doc: Value =
+            serde_json::from_str(&fs::read_to_string(root.join("baseline/mulu-map.json")).unwrap()).unwrap();
+        assert_eq!(doc["source"], "zh/mu-lu-s.md");
+        let rows = doc["rows"].as_array().unwrap();
+        assert_eq!(rows[0]["kind"], "link");
+        assert_eq!(rows[0]["path"], "a/alpha.md");
+        assert_eq!(rows[0]["text"], "Alpha");
+        assert_eq!(rows[0]["indent"], 0);
+        assert_eq!(rows[0]["order"], 0);
+        assert_eq!(rows[1]["indent"], 2);
+        assert_eq!(rows[1]["order"], 1);
+        let fixed = doc["skeleton"]["fixed_rows"].as_array().unwrap();
+        assert_eq!(fixed.len(), 8);
+        assert_eq!(fixed[0], json!([0, "---"]));
+        assert_eq!(fixed[5], json!([1, ""]));
+        assert_eq!(fixed[6], json!([1, "## S"]));
+        assert_eq!(doc["skeleton"]["head"].as_array().unwrap().len(), 5);
+        assert_eq!(doc["skeleton"]["tail"], json!(["tail", ""]));
+        // 缺文件 → EXIT_INPUT_MISSING
+        let empty = unique("mulubuild-none");
+        assert_eq!(build_mulu(&empty).exit_code, crate::EXIT_INPUT_MISSING);
+        fs::remove_dir_all(&root).ok();
+        fs::remove_dir_all(&empty).ok();
+    }
+
+    #[test]
     fn migrate_plan_reports_renames_and_cluster_children() {
         let root = unique("migrate");
         write(
@@ -1094,6 +1338,211 @@ mod tests {
             env.errors.iter().any(|e| e.message.contains("目标文件已存在")),
             "{:?}",
             env.errors
+        );
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn apply_rename_and_add_reject_invalid_slugs_before_slicing() {
+        let root = ss_fixture("badslug");
+        for bad in ["", "é", "中文", "a/b"] {
+            let env = apply_rename(&root, "alpha", bad, false);
+            assert_eq!(env.exit_code, crate::EXIT_DATA_ERROR, "bad={bad:?}");
+            assert!(
+                env.errors
+                    .iter()
+                    .any(|e| e.message.contains("new_slug") || e.message.contains("非法")),
+                "bad={bad:?}: {:?}",
+                env.errors
+            );
+        }
+        let root2 = unique("badslug-add");
+        fs::create_dir_all(root2.join("zh")).expect("zh dir");
+        write(&root2, "zh/SUMMARY.md", "* [Beta](b/beta.md)\n");
+        write(
+            &root2,
+            "baseline/entries.json",
+            &json!({"entries": [{"slug": "é", "title": "Accent"}]}).to_string(),
+        );
+        let env = apply_add(&root2, "é", "重音", None, false);
+        assert_eq!(env.exit_code, crate::EXIT_DATA_ERROR, "{:?}", env.errors);
+        assert!(
+            env.errors.iter().any(|e| e.message.contains("slug")),
+            "{:?}",
+            env.errors
+        );
+        fs::remove_dir_all(&root).ok();
+        fs::remove_dir_all(&root2).ok();
+    }
+
+    #[test]
+    fn apply_add_missing_or_empty_summary_refuses_write() {
+        let root = unique("add-nosummary");
+        fs::create_dir_all(root.join("zh")).expect("zh dir");
+        write(
+            &root,
+            "baseline/entries.json",
+            &json!({"entries": [{"slug": "alpha", "title": "Alpha Entry"}]}).to_string(),
+        );
+        let env = apply_add(&root, "alpha", "阿尔法", None, false);
+        assert_eq!(env.exit_code, crate::EXIT_INPUT_MISSING, "{:?}", env.errors);
+        assert!(
+            !root.join("zh/SUMMARY.md").exists(),
+            "缺 SUMMARY 时不得创建只含新行的文件"
+        );
+        assert!(!root.join("zh/a/alpha.md").exists());
+        write(&root, "zh/SUMMARY.md", "\n\n");
+        let env = apply_add(&root, "alpha", "阿尔法", None, false);
+        assert_eq!(env.exit_code, crate::EXIT_DATA_ERROR, "{:?}", env.errors);
+        assert_eq!(fs::read_to_string(root.join("zh/SUMMARY.md")).unwrap(), "\n\n");
+        assert!(!root.join("zh/a/alpha.md").exists());
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn apply_add_stub_write_failure_leaves_summary_and_baseline_untouched() {
+        let root = unique("add-stubfail");
+        write(&root, "zh/SUMMARY.md", "* [Beta](b/beta.md)\n");
+        fs::write(root.join("zh/a"), "阻塞目录").expect("blocker");
+        write(
+            &root,
+            "baseline/entries.json",
+            &json!({"entries": [{"slug": "alpha", "title": "Alpha Entry"}]}).to_string(),
+        );
+        let env = apply_add(&root, "alpha", "阿尔法", None, false);
+        assert_eq!(env.exit_code, crate::EXIT_DATA_ERROR, "{:?}", env.errors);
+        assert!(
+            env.errors.iter().any(|e| e.message.contains("写桩文件失败")),
+            "{:?}",
+            env.errors
+        );
+        assert_eq!(
+            fs::read_to_string(root.join("zh/SUMMARY.md")).unwrap(),
+            "* [Beta](b/beta.md)\n",
+            "写桩失败不得改写 SUMMARY"
+        );
+        let base: Value =
+            serde_json::from_str(&fs::read_to_string(root.join("baseline/entries.json")).unwrap()).unwrap();
+        assert!(base["entries"][0].get("zh_doc").is_none(), "{base}");
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn apply_remove_delete_failure_is_reported_not_executed() {
+        let root = ss_fixture("remove-fail");
+        fs::remove_file(root.join("zh/a/alpha.md")).unwrap();
+        fs::create_dir_all(root.join("zh/a/alpha.md")).unwrap();
+        let env = apply_remove(&root, "alpha", true);
+        assert_eq!(env.exit_code, crate::EXIT_DATA_ERROR, "{:?}", env.errors);
+        assert!(env.data.get("executed").is_none(), "{:?}", env.data);
+        assert!(
+            fs::read_to_string(root.join("zh/SUMMARY.md"))
+                .unwrap()
+                .contains("a/alpha.md")
+        );
+        let base: Value =
+            serde_json::from_str(&fs::read_to_string(root.join("baseline/entries.json")).unwrap()).unwrap();
+        assert!(base["entries"].as_array().unwrap().iter().any(|e| e["slug"] == "alpha"));
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn apply_remove_and_rename_reject_zh_path_outside_zh() {
+        let root = unique("traversal");
+        write(&root, "zh/SUMMARY.md", "* [Alpha](../alpha.md)\n");
+        write(&root, "alpha.md", "# 外部文件\n");
+        write(
+            &root,
+            "baseline/entries.json",
+            &json!({"entries": [{"slug": "alpha", "title": "Alpha"}]}).to_string(),
+        );
+        let env = apply_remove(&root, "alpha", true);
+        assert_eq!(env.exit_code, crate::EXIT_DATA_ERROR, "{:?}", env.errors);
+        assert!(root.join("alpha.md").is_file(), "不得删除 zh/ 外文件");
+        assert_eq!(
+            fs::read_to_string(root.join("zh/SUMMARY.md")).unwrap(),
+            "* [Alpha](../alpha.md)\n"
+        );
+        let env = apply_remove(&root, "alpha", false);
+        assert_eq!(env.exit_code, crate::EXIT_DATA_ERROR);
+        let env = apply_rename(&root, "alpha", "alpha-new", false);
+        assert_eq!(env.exit_code, crate::EXIT_DATA_ERROR);
+        assert!(root.join("alpha.md").is_file());
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn write_atomic_replaces_file_and_cleans_temp_on_failure() {
+        let root = unique("atomic");
+        let p = root.join("zh/SUMMARY.md");
+        write_atomic(&p, "第一版\n").expect("write");
+        assert_eq!(fs::read_to_string(&p).unwrap(), "第一版\n");
+        write_atomic(&p, "第二版\n").expect("rewrite");
+        assert_eq!(fs::read_to_string(&p).unwrap(), "第二版\n");
+        let dir = root.join("as-dir");
+        fs::create_dir_all(&dir).unwrap();
+        assert!(write_atomic(&dir, "x").is_err());
+        let leftovers: Vec<String> = fs::read_dir(&root)
+            .unwrap()
+            .filter_map(|e| e.ok())
+            .map(|e| e.file_name().to_string_lossy().to_string())
+            .filter(|n| n.contains(".tmp"))
+            .collect();
+        assert!(leftovers.is_empty(), "{leftovers:?}");
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn write_json_verified_roundtrips_and_leaves_no_tmp() {
+        let root = unique("json-roundtrip");
+        let p = root.join("baseline/entries.json");
+        let v = json!({"schema": "sep-cn-baseline/1", "entries": [{"slug": "a", "title": "甲"}]});
+        write_json_verified(&p, &v).expect("write");
+        let back: Value = serde_json::from_str(&fs::read_to_string(&p).unwrap()).unwrap();
+        assert_eq!(back, v);
+        let leftovers: Vec<String> = fs::read_dir(root.join("baseline"))
+            .unwrap()
+            .filter_map(|e| e.ok())
+            .map(|e| e.file_name().to_string_lossy().to_string())
+            .filter(|n| n.contains(".tmp"))
+            .collect();
+        assert!(leftovers.is_empty(), "{leftovers:?}");
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn report_registers_ambiguous_remove_candidate_once_per_line() {
+        let root = unique("report-ambig");
+        write(
+            &root,
+            "baseline/catalog.json",
+            &json!({"items": [
+                {"slug": "foo-a", "title": "Foo"},
+                {"slug": "foo-b", "title": "Foo"}
+            ]})
+            .to_string(),
+        );
+        write(&root, "zh/SUMMARY.md", "* [Foo](c/shared.md)\n* [Bar](c/bar.md)\n");
+        let env = report(&root);
+        assert_eq!(env.exit_code, crate::EXIT_OK, "{:?}", env.errors);
+        let doc: Value = serde_json::from_str(
+            &fs::read_to_string(root.join("specs/001-sep-sync-pipeline/catalog-verdict.json")).unwrap(),
+        )
+        .unwrap();
+        let remove = doc["remove"].as_array().expect("remove");
+        let line1: Vec<&Value> = remove.iter().filter(|r| r["line"] == 1).collect();
+        assert_eq!(line1.len(), 1, "歧义行每行只登记一条判定：{line1:?}");
+        assert!(
+            line1[0]["disposition"].as_str().unwrap_or("").contains("歧义"),
+            "{:?}",
+            line1[0]
+        );
+        let line2: Vec<&Value> = remove.iter().filter(|r| r["line"] == 2).collect();
+        assert_eq!(line2.len(), 1, "非歧义行仍登记通用候选：{line2:?}");
+        assert!(
+            line2[0]["disposition"].as_str().unwrap_or("").contains("上游无对应"),
+            "{:?}",
+            line2[0]
         );
         fs::remove_dir_all(&root).ok();
     }

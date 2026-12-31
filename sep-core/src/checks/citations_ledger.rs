@@ -359,7 +359,12 @@ fn source_files(root: &Path) -> Vec<SourceFile> {
         let Some(dname) = dir.file_name().and_then(|n| n.to_str()) else {
             continue;
         };
-        if dname.chars().count() != 1 || !dname.chars().next().is_some_and(|c| c.is_alphabetic()) {
+        if dname.chars().count() != 1
+            || !dname
+                .chars()
+                .next()
+                .is_some_and(|c| c.is_ascii_lowercase() || c.is_ascii_digit())
+        {
             continue;
         }
         let Ok(files) = fs::read_dir(&dir) else {
@@ -1362,6 +1367,19 @@ mod tests {
     }
 
     #[test]
+    fn source_files_includes_digit_letter_dirs() {
+        let root = tmp("digit-dir");
+        write(&root, "en/1/18thGerman-preKant.md", "# X\n");
+        write(&root, "en/a/alpha.md", "# A\n");
+        write(&root, "en/ab/skip.md", "# Skip\n");
+        write(&root, "en/\u{e9}/accent.md", "# Accent\n");
+        let files = source_files(&root);
+        let rels: Vec<&str> = files.iter().map(|f| f.rel.as_str()).collect();
+        assert_eq!(rels, vec!["en/1/18thGerman-preKant.md", "en/a/alpha.md"]);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
     fn build_preserves_manual_fields_and_is_idempotent() {
         let root = tmp("build");
         write(
@@ -1841,7 +1859,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
     fn ledger_dump_matches_python_indent_one_format() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().expect("repo root");
         let path = root.join(LEDGER_REL);

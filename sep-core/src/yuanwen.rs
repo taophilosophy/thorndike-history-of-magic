@@ -9,6 +9,7 @@ use regex::Regex;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::collections::{HashMap, HashSet};
+use std::path::PathBuf;
 use std::sync::LazyLock;
 
 pub mod citations;
@@ -84,7 +85,6 @@ impl RawBlock {
 }
 
 /// 裸排显示环境包 `$$`（ADR-0049 决策 6）：只包数学之外的裸环境。
-#[allow(dead_code)]
 pub fn wrap_naked_envs(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     let mut display = false;
@@ -162,7 +162,6 @@ pub fn protect_cross_block_math(region: &str) -> (String, Vec<(String, String)>)
     (out, stash)
 }
 
-#[allow(dead_code)]
 pub fn restore_cross_block_math(text: &str, stash: &[(String, String)]) -> String {
     let mut out = text.to_string();
     for (key, inner) in stash {
@@ -171,7 +170,8 @@ pub fn restore_cross_block_math(text: &str, stash: &[(String, String)]) -> Strin
             .trim()
             .to_string();
         if v.starts_with("\\(") && v.ends_with("\\)") {
-            v = format!("${}$", macros::expand_active(&v[2..v.len() - 2]));
+            let expanded = macros::expand_active(&v[2..v.len() - 2]);
+            v = format!("${}$", inline::trim_math_boundary_ws(&expanded));
         } else if v.starts_with("\\[") && v.ends_with("\\]") {
             v = format!("$${}$$", macros::expand_active(&v[2..v.len() - 2]));
         }
@@ -308,22 +308,27 @@ fn patched_index(root: &std::path::Path, slug: &str) -> Result<String, String> {
     patches::apply(&patches, slug, html, "index.html")
 }
 
-fn article_from_html(html: &str) -> (String, Vec<(String, String)>) {
+fn article_from_html(html: &str) -> Result<(String, Vec<(String, String)>), String> {
     let head = Regex::new(r"(?i)<!--\s*BEGIN ARTICLE HTML\s*-->").unwrap();
     let tail = Regex::new(r"(?i)<!--\s*END ARTICLE HTML\s*-->").unwrap();
-    let article = match (head.find(html), tail.find(html)) {
-        (Some(m), Some(e)) if m.end() <= e.start() => html[m.end()..e.start()].to_string(),
-        _ => html.to_string(),
-    };
-    let article = strip_closed_comments(&article);
-    protect_cross_block_math(&article)
+    let m = head
+        .find(html)
+        .ok_or_else(|| "HTML 缺 <!-- BEGIN ARTICLE HTML --> 标记".to_string())?;
+    let e = tail
+        .find(html)
+        .ok_or_else(|| "HTML 缺 <!-- END ARTICLE HTML --> 标记".to_string())?;
+    if m.end() > e.start() {
+        return Err("HTML 的 BEGIN/END ARTICLE HTML 标记顺序逆序".to_string());
+    }
+    let article = strip_closed_comments(&html[m.end()..e.start()]);
+    Ok(protect_cross_block_math(&article))
 }
 
 fn article_and_stash(root: &std::path::Path, slug: &str) -> Result<(String, Vec<(String, String)>), String> {
     // 上游 local.js 宏表按词条生效（生产入口与调试入口共用；补充材料沿用主 slug）。
     macros::set_active(macros::load(root, slug));
     let html = patched_index(root, slug)?;
-    Ok(article_from_html(&html))
+    article_from_html(&html)
 }
 
 fn article_of(root: &std::path::Path, slug: &str) -> Result<String, String> {
@@ -331,7 +336,17 @@ fn article_of(root: &std::path::Path, slug: &str) -> Result<String, String> {
 }
 
 /// 调试／对照入口：输出某词条的原始块序列（不写盘）。
+fn invalid_slug_envelope(command: &str, slug: &str) -> crate::Envelope {
+    crate::Envelope::new(command, crate::EXIT_INPUT_MISSING).with_errors(vec![crate::Diagnostic::error(
+        "E_SLUG",
+        format!("非法 slug: {slug:?}（仅 ASCII 字母数字、-、_，非空且不以 - 开头）"),
+    )])
+}
+
 pub fn blocks(root: &std::path::Path, slug: &str) -> crate::Envelope {
+    if !crate::slug::is_valid(slug) {
+        return invalid_slug_envelope("convert.blocks", slug);
+    }
     let article = match article_of(root, slug) {
         Ok(a) => a,
         Err(err) => {
@@ -345,6 +360,9 @@ pub fn blocks(root: &std::path::Path, slug: &str) -> crate::Envelope {
 
 /// 调试／对照入口：对某词条第 N 块执行行内转换。
 pub fn inline_block(root: &std::path::Path, slug: &str, index: usize) -> crate::Envelope {
+    if !crate::slug::is_valid(slug) {
+        return invalid_slug_envelope("convert.inline", slug);
+    }
     let article = match article_of(root, slug) {
         Ok(a) => a,
         Err(err) => {
@@ -369,6 +387,9 @@ pub fn inline_block(root: &std::path::Path, slug: &str, index: usize) -> crate::
 
 /// 调试／对照入口：对全部块执行行内转换。
 pub fn inline_all(root: &std::path::Path, slug: &str) -> crate::Envelope {
+    if !crate::slug::is_valid(slug) {
+        return invalid_slug_envelope("convert.inline-all", slug);
+    }
     let article = match article_of(root, slug) {
         Ok(a) => a,
         Err(err) => {
@@ -393,6 +414,9 @@ pub fn inline_all(root: &std::path::Path, slug: &str) -> crate::Envelope {
 
 /// 调试／对照入口：块渲染为 Markdown（不写盘）。
 pub fn render_slug(root: &std::path::Path, slug: &str) -> crate::Envelope {
+    if !crate::slug::is_valid(slug) {
+        return invalid_slug_envelope("convert.render", slug);
+    }
     let article = match article_of(root, slug) {
         Ok(a) => a,
         Err(err) => {
@@ -409,6 +433,9 @@ pub fn render_slug(root: &std::path::Path, slug: &str) -> crate::Envelope {
 
 /// 调试／对照入口：notes.html → 脚注定义列表（不写盘）。
 pub fn notes_slug(root: &std::path::Path, slug: &str) -> crate::Envelope {
+    if !crate::slug::is_valid(slug) {
+        return invalid_slug_envelope("convert.notes", slug);
+    }
     let path = root.join("html").join(slug).join("notes.html");
     let html = match std::fs::read_to_string(&path) {
         Ok(h) => h,
@@ -438,6 +465,9 @@ pub fn notes_slug(root: &std::path::Path, slug: &str) -> crate::Envelope {
 
 /// 调试／对照入口：正文引用建键与链接（不写盘）。
 pub fn citations_slug(root: &std::path::Path, slug: &str) -> crate::Envelope {
+    if !crate::slug::is_valid(slug) {
+        return invalid_slug_envelope("convert.citations", slug);
+    }
     let article = match article_of(root, slug) {
         Ok(a) => a,
         Err(err) => {
@@ -462,22 +492,39 @@ pub fn citations_slug(root: &std::path::Path, slug: &str) -> crate::Envelope {
 }
 
 /// 补充材料 HTML → Markdown（`convert_supplement`）。
-pub fn convert_supplement(html: &str, slug: &str, base: &str) -> String {
-    let (article, stash) = article_from_html(html);
+pub fn convert_supplement(html: &str, slug: &str, base: &str) -> Result<String, String> {
+    // 补充件容差（2026-12-31）：部分上游补充材料（vita.html 等）整页无 ARTICLE 标记，
+    // 整页即正文（与 fidelity 的 `supplement_html_text` 同口径：缺标记时取全文）。
+    // 只有两标记全无才走容差；有 BEGIN 缺 END、逆序等坏标记仍按标记非法硬错。
+    let (article, stash) = match article_from_html(html) {
+        Ok(x) => x,
+        Err(err) => {
+            let head = Regex::new(r"(?i)<!--\s*BEGIN ARTICLE HTML\s*-->").unwrap();
+            let tail = Regex::new(r"(?i)<!--\s*END ARTICLE HTML\s*-->").unwrap();
+            if head.is_match(html) || tail.is_match(html) {
+                return Err(err);
+            }
+            if html.trim().is_empty() {
+                return Err("补充件为空且缺 <!-- BEGIN ARTICLE HTML --> 标记".to_string());
+            }
+            protect_cross_block_math(&strip_closed_comments(html))
+        }
+    };
     let mut ctx = render::Ctx::new(slug);
     render::render_blocks(&extract_blocks_raw(&article), &mut ctx, false);
     let text = restore_cross_block_math(&format!("{}\n", ctx.out.join("\n").trim()), &stash);
-    format!(
+    Ok(format!(
         "# {slug} — {base}（supplement）\n\n> （《{slug}》词条补充材料，源：plato.stanford.edu/entries/{slug}/{base}.html）\n\n{text}"
-    )
+    ))
 }
 
 fn sha256_hex(bytes: &[u8]) -> String {
     Sha256::digest(bytes).iter().map(|b| format!("{b:02x}")).collect()
 }
 
-/// `update_baseline`：嵌套记录免抖动（仅 `converted_at` 变化视为未变）。
-fn update_baseline(root: &std::path::Path, slug: &str, patch: &Value) -> Result<(), String> {
+/// `prepare_baseline_update`：嵌套记录免抖动（仅 `converted_at` 变化视为未变），
+/// 返回需原子替换的新文本；不改盘。
+fn prepare_baseline_update(root: &std::path::Path, slug: &str, patch: &Value) -> Result<Option<String>, String> {
     let path = root.join("baseline").join("entries.json");
     let text = std::fs::read_to_string(&path).map_err(|e| e.to_string())?;
     let mut base: Value = serde_json::from_str(&text).map_err(|e| e.to_string())?;
@@ -511,7 +558,101 @@ fn update_baseline(root: &std::path::Path, slug: &str, patch: &Value) -> Result<
     if changed {
         base["updated_at"] = json!(crate::summary_sync::utcnow_iso());
         let data = serde_json::to_string_pretty(&base).map_err(|e| e.to_string())?;
-        std::fs::write(&path, data).map_err(|e| e.to_string())?;
+        return Ok(Some(data));
+    }
+    Ok(None)
+}
+
+enum NewContent {
+    Bytes(Vec<u8>),
+    CopyFrom(PathBuf),
+}
+
+struct FilePlan {
+    target: PathBuf,
+    content: NewContent,
+}
+
+fn tmp_sibling(path: &std::path::Path, suffix: &str, seq: u64) -> PathBuf {
+    let name = path.file_name().and_then(|x| x.to_str()).unwrap_or("file");
+    let dir = path.parent().unwrap_or_else(|| std::path::Path::new("."));
+    dir.join(format!(".{name}.{}.{seq}.{suffix}", std::process::id()))
+}
+
+/// 事务式落盘：先写全部临时文件，再备份既有目标，最后统一 rename 提交；
+/// 任一步失败回滚到调用前状态并清理临时文件。删件以“先备份、成功后弃备份”实现。
+fn commit_files(plans: &[FilePlan], removals: &[PathBuf]) -> Result<(), String> {
+    static SEQ: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    let next = || SEQ.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let mut staged: Vec<(PathBuf, PathBuf)> = Vec::new();
+    let cleanup_staged = |staged: &[(PathBuf, PathBuf)]| {
+        for (tmp, _) in staged {
+            let _ = std::fs::remove_file(tmp);
+        }
+    };
+    let restore_backups = |backups: &[(PathBuf, PathBuf)]| {
+        for (orig, bak) in backups.iter().rev() {
+            let _ = std::fs::rename(bak, orig);
+        }
+    };
+
+    for plan in plans {
+        if let Some(parent) = plan.target.parent()
+            && let Err(e) = std::fs::create_dir_all(parent)
+        {
+            cleanup_staged(&staged);
+            return Err(format!("建 {} 失败：{e}", parent.display()));
+        }
+        let tmp = tmp_sibling(&plan.target, "tmp", next());
+        let res = match &plan.content {
+            NewContent::Bytes(bytes) => std::fs::write(&tmp, bytes),
+            NewContent::CopyFrom(src) => std::fs::copy(src, &tmp).map(|_| ()),
+        };
+        if let Err(e) = res {
+            let _ = std::fs::remove_file(&tmp);
+            cleanup_staged(&staged);
+            return Err(format!("写临时文件 {} 失败：{e}", tmp.display()));
+        }
+        staged.push((tmp, plan.target.clone()));
+    }
+
+    let mut targets: Vec<PathBuf> = plans.iter().map(|p| p.target.clone()).collect();
+    targets.extend(removals.iter().cloned());
+    targets.sort();
+    targets.dedup();
+    for target in &targets {
+        if target.exists() && !target.is_file() {
+            cleanup_staged(&staged);
+            return Err(format!("目标不是普通文件，拒绝替换：{}", target.display()));
+        }
+    }
+    let mut backups: Vec<(PathBuf, PathBuf)> = Vec::new();
+    for target in &targets {
+        if target.exists() {
+            let bak = tmp_sibling(target, "bak", next());
+            if let Err(e) = std::fs::rename(target, &bak) {
+                restore_backups(&backups);
+                cleanup_staged(&staged);
+                return Err(format!("备份 {} 失败：{e}", target.display()));
+            }
+            backups.push((target.clone(), bak));
+        }
+    }
+
+    let mut placed: Vec<PathBuf> = Vec::new();
+    for (tmp, target) in &staged {
+        if let Err(e) = std::fs::rename(tmp, target) {
+            for p in &placed {
+                let _ = std::fs::remove_file(p);
+            }
+            restore_backups(&backups);
+            cleanup_staged(&staged);
+            return Err(format!("替换 {} 失败：{e}", target.display()));
+        }
+        placed.push(target.clone());
+    }
+    for (_, bak) in &backups {
+        let _ = std::fs::remove_file(bak);
     }
     Ok(())
 }
@@ -553,6 +694,9 @@ pub(crate) fn drop_duplicate_h1(md: &str) -> String {
 
 /// 完整词条转换（dry-run 默认；`write=true` 写 `en/<letter>/<slug>.md`）。
 pub fn entry_slug(root: &std::path::Path, slug: &str, write: bool, normalize_md: bool) -> crate::Envelope {
+    if !crate::slug::is_valid(slug) {
+        return invalid_slug_envelope("convert.entry", slug);
+    }
     let _local_scope = inline::enter_local_entries(root);
     let (article, stash) = match article_and_stash(root, slug) {
         Ok(v) => v,
@@ -649,6 +793,7 @@ pub fn entry_slug(root: &std::path::Path, slug: &str, write: bool, normalize_md:
     });
     let mut supplements: Vec<Value> = Vec::new();
     let mut supp_files: Vec<String> = Vec::new();
+    let mut supp_writes: Vec<(String, String)> = Vec::new();
     let mut missing_links: Vec<String> = Vec::new();
     let src_dir = root.join("html").join(slug);
     if let Ok(rd) = std::fs::read_dir(&src_dir) {
@@ -678,7 +823,7 @@ pub fn entry_slug(root: &std::path::Path, slug: &str, write: bool, normalize_md:
                         .with_errors(vec![crate::Diagnostic::error("E_ENTRY", err)]);
                 }
             };
-            let mut sp = if normalize_md {
+            let supp_res = if normalize_md {
                 // 补充分节同样保留特殊表格 HTML / sub-sup HTML；此处只影响本次调用线程。
                 table::set_special_tables_html(true);
                 inline::set_supsub_html(true);
@@ -689,6 +834,14 @@ pub fn entry_slug(root: &std::path::Path, slug: &str, write: bool, normalize_md:
             } else {
                 convert_supplement(&shtml, slug, base)
             };
+            let mut sp = match supp_res {
+                Ok(v) => v,
+                Err(err) => {
+                    return crate::Envelope::new("convert.entry", crate::EXIT_INPUT_MISSING).with_errors(vec![
+                        crate::Diagnostic::error("E_ENTRY", format!("补充件 {fname} 标记非法：{err}")),
+                    ]);
+                }
+            };
             // 补充件本无主件脚注定义：notes 链接按跨页指向主件锚点
             // （`../<letter>/<slug>.md#note-N`；本件自带定义时仍转同页脚注引用）
             sp = inline::fix_crossrefs_with_anchors(&sp, Some(slug), &note_anchor_map);
@@ -697,7 +850,12 @@ pub fn entry_slug(root: &std::path::Path, slug: &str, write: bool, normalize_md:
                 let mut seen: HashSet<String> = HashSet::new();
                 for c in SUPP_REF_RE.captures_iter(&sp) {
                     let m = c.get(0).unwrap();
-                    if sp[m.end()..].starts_with(':') {
+                    // 只跳过行首的定义 `[^key]:`；正文里的 `[^key]:`（冒号紧跟引用）
+                    // 不是定义，否则会漏掉该引用对应的主文脚注定义（heidegger 判例）。
+                    let line_start = sp[..m.start()]
+                        .rfind('\n')
+                        .is_none_or(|p| sp[p + 1..m.start()].trim().is_empty());
+                    if line_start && sp[m.end()..].starts_with(':') {
                         continue;
                     }
                     let key = c.get(1).map_or("", |x| x.as_str()).to_string();
@@ -724,20 +882,7 @@ pub fn entry_slug(root: &std::path::Path, slug: &str, write: bool, normalize_md:
                 sp.push('\n');
             }
             missing_links.extend(missing_entry_links(&sp, root));
-            if write {
-                let dir = root.join("en").join(&letter);
-                if let Err(err) = std::fs::create_dir_all(&dir) {
-                    return crate::Envelope::new("convert.entry", crate::EXIT_DATA_ERROR).with_errors(vec![
-                        crate::Diagnostic::error("E_ENTRY", format!("建 {} 失败: {err}", dir.display())),
-                    ]);
-                }
-                let path = dir.join(format!("{slug}.{base}.md"));
-                if let Err(err) = std::fs::write(&path, &sp) {
-                    return crate::Envelope::new("convert.entry", crate::EXIT_DATA_ERROR).with_errors(vec![
-                        crate::Diagnostic::error("E_ENTRY", format!("写 {} 失败: {err}", path.display())),
-                    ]);
-                }
-            }
+            supp_writes.push((format!("{slug}.{base}.md"), sp.clone()));
             let supp_lint = crate::checks::en_lint::lint_md(&sp, &format!("en/{letter}/{slug}.{base}.md"), root, false);
             supplements.push(json!({"base": base, "markdown": sp, "en_lint": supp_lint}));
             supp_files.push(format!("{slug}.{base}.md"));
@@ -768,63 +913,70 @@ pub fn entry_slug(root: &std::path::Path, slug: &str, write: bool, normalize_md:
     missing_links.extend(missing_entry_links(&md, root));
     missing_links.sort();
     missing_links.dedup();
-    let leak: Vec<char> = ['\x00', '\x07', '\x14', '\x15', '\x16', '\x17', '\x18', '\x19', '\x1b']
-        .into_iter()
-        .filter(|c| md.contains(*c))
-        .collect();
+    let leak_chars = ['\x00', '\x07', '\x14', '\x15', '\x16', '\x17', '\x18', '\x19', '\x1b'];
+    let find_leak = |text: &str| -> Vec<char> { leak_chars.iter().copied().filter(|c| text.contains(*c)).collect() };
+    let leak = find_leak(&md);
     if !leak.is_empty() {
         return crate::Envelope::new("convert.entry", crate::EXIT_DATA_ERROR).with_errors(vec![
             crate::Diagnostic::error("E_ENTRY", format!("md 哨兵泄漏 {leak:?}（内部占位未还原，禁写盘）")),
         ]);
     }
+    for (fname, text) in &supp_writes {
+        let leak = find_leak(text);
+        if !leak.is_empty() {
+            return crate::Envelope::new("convert.entry", crate::EXIT_DATA_ERROR).with_errors(vec![
+                crate::Diagnostic::error(
+                    "E_ENTRY",
+                    format!("{fname} md 哨兵泄漏 {leak:?}（内部占位未还原，禁写盘）"),
+                ),
+            ]);
+        }
+    }
     let mut written = false;
     let mut images: Vec<String> = Vec::new();
     if write {
         let dir = root.join("en").join(&letter);
-        if let Err(err) = std::fs::create_dir_all(&dir) {
-            return crate::Envelope::new("convert.entry", crate::EXIT_DATA_ERROR).with_errors(vec![
-                crate::Diagnostic::error("E_ENTRY", format!("建 {} 失败: {err}", dir.display())),
-            ]);
-        }
-        let path = dir.join(format!("{slug}.md"));
         let body = format!("{md}\n");
-        if let Err(err) = std::fs::write(&path, &body) {
-            return crate::Envelope::new("convert.entry", crate::EXIT_DATA_ERROR).with_errors(vec![
-                crate::Diagnostic::error("E_ENTRY", format!("写 {} 失败: {err}", path.display())),
-            ]);
+        let mut plans: Vec<FilePlan> = Vec::new();
+        plans.push(FilePlan {
+            target: dir.join(format!("{slug}.md")),
+            content: NewContent::Bytes(body.as_bytes().to_vec()),
+        });
+        for (fname, text) in &supp_writes {
+            plans.push(FilePlan {
+                target: dir.join(fname),
+                content: NewContent::Bytes(text.as_bytes().to_vec()),
+            });
         }
         // 图片资产复制到 en/assets/<slug>/；非图片旧残留清除。
         let assets_dir = root.join("en").join("assets").join(slug);
-        if let Ok(rd) = std::fs::read_dir(&src_dir) {
-            for f in rd.filter_map(|e| e.ok()) {
-                let fname = f.file_name().to_string_lossy().to_string();
-                let fpath = f.path();
-                if fname.ends_with(".html") || fpath.is_dir() {
-                    continue;
-                }
-                let ext = fpath
-                    .extension()
-                    .map_or(String::new(), |x| x.to_string_lossy().to_lowercase());
-                let dst = assets_dir.join(&fname);
-                if matches!(ext.as_str(), "png" | "jpg" | "jpeg" | "gif" | "svg" | "webp" | "pdf") {
-                    if let Err(err) = std::fs::create_dir_all(&assets_dir) {
-                        return crate::Envelope::new("convert.entry", crate::EXIT_DATA_ERROR).with_errors(vec![
-                            crate::Diagnostic::error("E_ENTRY", format!("建 {} 失败: {err}", assets_dir.display())),
-                        ]);
-                    }
-                    if let Err(err) = std::fs::copy(&fpath, &dst) {
-                        return crate::Envelope::new("convert.entry", crate::EXIT_DATA_ERROR).with_errors(vec![
-                            crate::Diagnostic::error("E_ENTRY", format!("复制 {} 失败: {err}", fpath.display())),
-                        ]);
-                    }
-                    images.push(format!("en/assets/{slug}/{fname}"));
-                } else if dst.exists()
-                    && let Err(err) = std::fs::remove_file(&dst)
-                {
-                    return crate::Envelope::new("convert.entry", crate::EXIT_DATA_ERROR).with_errors(vec![
-                        crate::Diagnostic::error("E_ENTRY", format!("删 {} 失败: {err}", dst.display())),
-                    ]);
-                }
+        let mut asset_removals: Vec<PathBuf> = Vec::new();
+        let rd = match std::fs::read_dir(&src_dir) {
+            Ok(v) => v,
+            Err(err) => {
+                return crate::Envelope::new("convert.entry", crate::EXIT_DATA_ERROR).with_errors(vec![
+                    crate::Diagnostic::error("E_ENTRY", format!("读 {} 失败: {err}", src_dir.display())),
+                ]);
+            }
+        };
+        for f in rd.filter_map(|e| e.ok()) {
+            let fname = f.file_name().to_string_lossy().to_string();
+            let fpath = f.path();
+            if fname.ends_with(".html") || fpath.is_dir() {
+                continue;
+            }
+            let ext = fpath
+                .extension()
+                .map_or(String::new(), |x| x.to_string_lossy().to_lowercase());
+            let dst = assets_dir.join(&fname);
+            if matches!(ext.as_str(), "png" | "jpg" | "jpeg" | "gif" | "svg" | "webp" | "pdf") {
+                plans.push(FilePlan {
+                    target: dst,
+                    content: NewContent::CopyFrom(fpath),
+                });
+                images.push(format!("en/assets/{slug}/{fname}"));
+            } else if dst.exists() {
+                asset_removals.push(dst);
             }
         }
         let source_path = src_dir.join("index.html");
@@ -847,9 +999,24 @@ pub fn entry_slug(root: &std::path::Path, slug: &str, write: bool, normalize_md:
             "images": images,
             "notes": note_defs.len(),
         }});
-        if let Err(err) = update_baseline(root, slug, &patch) {
+        let baseline_text = match prepare_baseline_update(root, slug, &patch) {
+            Ok(v) => v,
+            Err(err) => {
+                return crate::Envelope::new("convert.entry", crate::EXIT_DATA_ERROR).with_errors(vec![
+                    crate::Diagnostic::error("E_ENTRY", format!("baseline 更新失败: {err}")),
+                ]);
+            }
+        };
+        // baseline 放在全部内容件之后提交（事务内统一 rename，失败回滚）。
+        if let Some(text) = baseline_text {
+            plans.push(FilePlan {
+                target: root.join("baseline").join("entries.json"),
+                content: NewContent::Bytes(text.into_bytes()),
+            });
+        }
+        if let Err(err) = commit_files(&plans, &asset_removals) {
             return crate::Envelope::new("convert.entry", crate::EXIT_DATA_ERROR).with_errors(vec![
-                crate::Diagnostic::error("E_ENTRY", format!("baseline 更新失败: {err}")),
+                crate::Diagnostic::error("E_ENTRY", format!("写入失败（未提交或已回滚）: {err}")),
             ]);
         }
         written = true;
@@ -947,27 +1114,95 @@ pub fn convert_all(root: &std::path::Path, write: bool, normalize: bool, from: O
 }
 
 /// 全库重放：逐件转换并与 `en/` 现有镜像比对（主 md＋补充材料）。
+#[cfg(test)]
 pub fn check_all(root: &std::path::Path, normalize_md: bool) -> crate::Envelope {
+    check_all_with(root, normalize_md, false)
+}
+
+/// 全库重放（可显式允许 tasks/ 无任务；CLI `--allow-empty` 用）。
+pub fn check_all_with(root: &std::path::Path, normalize_md: bool, allow_empty: bool) -> crate::Envelope {
     let tasks = root.join("tasks");
+    let rel_str =
+        |p: &std::path::Path| -> String { p.strip_prefix(root).unwrap_or(p).to_string_lossy().replace('\\', "/") };
+    let read_dir_sorted = |dir: &std::path::Path| -> Result<Vec<std::fs::DirEntry>, String> {
+        let mut entries = Vec::new();
+        for entry in std::fs::read_dir(dir).map_err(|e| format!("读目录 {} 失败：{e}", dir.display()))? {
+            entries.push(entry.map_err(|e| format!("读目录 {} 失败：{e}", dir.display()))?);
+        }
+        entries.sort_by_key(|e| e.file_name());
+        Ok(entries)
+    };
     let mut slugs: Vec<String> = Vec::new();
-    if let Ok(dirs) = std::fs::read_dir(&tasks) {
-        for d in dirs.filter_map(|e| e.ok()) {
-            let name = d.file_name().to_string_lossy().to_string();
-            if name == "manifests" || !d.path().is_dir() {
-                continue;
+    let mut skipped: Vec<Value> = Vec::new();
+    let task_entries = match read_dir_sorted(&tasks) {
+        Ok(v) => v,
+        Err(err) => {
+            return crate::Envelope::new("convert.check-all", crate::EXIT_INPUT_MISSING)
+                .with_errors(vec![crate::Diagnostic::error("E_TASKS", err)]);
+        }
+    };
+    for d in task_entries {
+        let name = d.file_name().to_string_lossy().to_string();
+        let path = d.path();
+        if name == "manifests" {
+            skipped.push(json!({
+                "path": rel_str(&path),
+                "reason": "manifests 为批次清单，非词条目录",
+            }));
+            continue;
+        }
+        if !path.is_dir() {
+            skipped.push(json!({"path": rel_str(&path), "reason": "非目录任务条目"}));
+            continue;
+        }
+        let files = match read_dir_sorted(&path) {
+            Ok(v) => v,
+            Err(err) => {
+                return crate::Envelope::new("convert.check-all", crate::EXIT_DATA_ERROR)
+                    .with_errors(vec![crate::Diagnostic::error("E_TASKS", err)]);
             }
-            if let Ok(files) = std::fs::read_dir(d.path()) {
-                for f in files.filter_map(|e| e.ok()) {
-                    if let Some(n) = f.file_name().to_str()
-                        && n.ends_with(".json")
-                    {
-                        slugs.push(n[..n.len() - 5].to_string());
-                    }
-                }
+        };
+        let mut found = 0usize;
+        for f in files {
+            if let Some(n) = f.file_name().to_str()
+                && n.ends_with(".json")
+            {
+                slugs.push(n[..n.len() - 5].to_string());
+                found += 1;
             }
+        }
+        if found == 0 {
+            skipped.push(json!({
+                "path": rel_str(&path),
+                "reason": "目录内无 *.json 任务文件",
+            }));
         }
     }
     slugs.sort();
+    if slugs.is_empty() {
+        let data = json!({
+            "entries": 0,
+            "md_ok": 0,
+            "md_diff": 0,
+            "md_missing": 0,
+            "supp_ok": 0,
+            "supp_diff": 0,
+            "supp_missing": 0,
+            "supp_extra": 0,
+            "errors": 0,
+            "issues": [],
+            "skipped": skipped,
+        });
+        if allow_empty {
+            return crate::Envelope::new("convert.check-all", crate::EXIT_OK).with_data(data);
+        }
+        return crate::Envelope::new("convert.check-all", crate::EXIT_VIOLATION)
+            .with_errors(vec![crate::Diagnostic::error(
+                "E_TASKS",
+                format!("{} 下无任务，拒绝零检查通过", tasks.display()),
+            )])
+            .with_data(data);
+    }
     let (mut md_ok, mut md_diff, mut md_missing) = (0usize, 0usize, 0usize);
     let (mut supp_ok, mut supp_diff, mut supp_missing, mut supp_extra) = (0usize, 0usize, 0usize, 0usize);
     let mut errors = 0usize;
@@ -1064,18 +1299,45 @@ pub fn check_all(root: &std::path::Path, normalize_md: bool) -> crate::Envelope 
                     }
                 }
             }
-            if let Ok(files) = std::fs::read_dir(&en_dir) {
-                for f in files.filter_map(|e| e.ok()) {
-                    let n = f.file_name().to_string_lossy().to_string();
-                    let prefix = format!("{slug}.");
-                    if n.starts_with(&prefix) && n.ends_with(".md") && n != format!("{slug}.md") {
-                        let base = &n[prefix.len()..n.len() - 3];
-                        if !expected_bases.contains(base) {
-                            supp_extra += 1;
-                            if issues.len() < 500 {
-                                issues.push(json!({"slug": slug, "kind": "supp_extra", "base": base}));
+            match std::fs::read_dir(&en_dir) {
+                Ok(files) => {
+                    for f in files {
+                        let f = match f {
+                            Ok(f) => f,
+                            Err(e) => {
+                                errors += 1;
+                                if issues.len() < 500 {
+                                    issues.push(json!({
+                                        "slug": slug,
+                                        "kind": "en_dir_read_error",
+                                        "error": e.to_string(),
+                                    }));
+                                }
+                                continue;
+                            }
+                        };
+                        let n = f.file_name().to_string_lossy().to_string();
+                        let prefix = format!("{slug}.");
+                        if n.starts_with(&prefix) && n.ends_with(".md") && n != format!("{slug}.md") {
+                            let base = &n[prefix.len()..n.len() - 3];
+                            if !expected_bases.contains(base) {
+                                supp_extra += 1;
+                                if issues.len() < 500 {
+                                    issues.push(json!({"slug": slug, "kind": "supp_extra", "base": base}));
+                                }
                             }
                         }
+                    }
+                }
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+                Err(e) => {
+                    errors += 1;
+                    if issues.len() < 500 {
+                        issues.push(json!({
+                            "slug": slug,
+                            "kind": "en_dir_read_error",
+                            "error": format!("读 {} 失败：{e}", en_dir.display()),
+                        }));
                     }
                 }
             }
@@ -1100,6 +1362,7 @@ pub fn check_all(root: &std::path::Path, normalize_md: bool) -> crate::Envelope 
         "supp_extra": supp_extra,
         "errors": errors,
         "issues": issues,
+        "skipped": skipped,
     }))
 }
 
@@ -1501,6 +1764,164 @@ mod tests {
         let env = write_summary(&root, true);
         assert_eq!(env.data["matches"], true);
         assert_eq!(env.data["written"], false);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn invalid_slug_rejected_before_path_use() {
+        for bad in ["../x", "a/b", "-lead", "", "a.b"] {
+            for env in [
+                entry_slug(std::path::Path::new("."), bad, true, false),
+                blocks(std::path::Path::new("."), bad),
+                inline_block(std::path::Path::new("."), bad, 0),
+                render_slug(std::path::Path::new("."), bad),
+                notes_slug(std::path::Path::new("."), bad),
+                citations_slug(std::path::Path::new("."), bad),
+            ] {
+                assert_eq!(env.exit_code, crate::EXIT_INPUT_MISSING, "slug {bad:?}");
+                assert_eq!(env.errors[0].code, "E_SLUG", "slug {bad:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn article_markers_must_exist_and_be_ordered() {
+        let good = "<!-- BEGIN ARTICLE HTML --><p>x</p><!-- END ARTICLE HTML -->";
+        assert!(article_from_html(good).is_ok());
+        for bad in [
+            "<p>x</p>",
+            "<!-- BEGIN ARTICLE HTML --><p>x</p>",
+            "<p>x</p><!-- END ARTICLE HTML -->",
+            "<!-- END ARTICLE HTML --><p>x</p><!-- BEGIN ARTICLE HTML -->",
+        ] {
+            assert!(article_from_html(bad).is_err(), "坏标记应报错：{bad}");
+        }
+        // 2026-12-31：补充件两标记全无时整页即正文（vita.html 判例）；有 BEGIN 缺 END 仍硬错
+        let ok = convert_supplement("<p>no markers</p>", "alpha", "extra").expect("无标记补充件走容差");
+        assert!(ok.contains("no markers"), "{ok}");
+        assert!(convert_supplement("<!-- BEGIN ARTICLE HTML --><p>x</p>", "alpha", "extra").is_err());
+    }
+
+    #[test]
+    fn malformed_supplement_markers_abort_before_any_write() {
+        let root = yuanwen_root("bad-supp");
+        std::fs::write(
+            root.join("baseline/entries.json"),
+            json!({"entries": [{"slug": "alpha"}]}).to_string(),
+        )
+        .unwrap();
+        std::fs::write(
+            root.join("html/alpha/extra.html"),
+            "<!-- BEGIN ARTICLE HTML --><p>x</p>",
+        )
+        .unwrap();
+        let env = entry_slug(&root, "alpha", true, false);
+        assert_eq!(env.exit_code, crate::EXIT_INPUT_MISSING, "{:?}", env.errors);
+        assert!(
+            env.errors.iter().any(|e| e.message.contains("标记")),
+            "{:?}",
+            env.errors
+        );
+        assert!(!root.join("en/a/alpha.md").exists(), "失败不得落主件");
+        assert!(!root.join("en/a/alpha.extra.md").exists(), "失败不得落补充件");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn entry_slug_baseline_failure_leaves_no_en_files() {
+        let root = yuanwen_root("txn-baseline");
+        std::fs::write(
+            root.join("baseline/entries.json"),
+            json!({"entries": [{"slug": "other"}]}).to_string(),
+        )
+        .unwrap();
+        std::fs::write(
+            root.join("html/alpha/extra.html"),
+            "<!-- BEGIN ARTICLE HTML --><p>Extra text.</p><!-- END ARTICLE HTML -->",
+        )
+        .unwrap();
+        let before = std::fs::read_to_string(root.join("baseline/entries.json")).unwrap();
+        let env = entry_slug(&root, "alpha", true, false);
+        assert_eq!(env.exit_code, crate::EXIT_DATA_ERROR, "{:?}", env.errors);
+        assert!(
+            env.errors.iter().any(|e| e.message.contains("baseline")),
+            "{:?}",
+            env.errors
+        );
+        assert!(!root.join("en/a/alpha.md").exists(), "baseline 失败不得留下主件");
+        assert!(
+            !root.join("en/a/alpha.extra.md").exists(),
+            "baseline 失败不得留下补充件"
+        );
+        assert_eq!(
+            std::fs::read_to_string(root.join("baseline/entries.json")).unwrap(),
+            before
+        );
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn commit_files_rolls_back_on_replace_failure() {
+        let root = yuanwen_root("commit-rollback");
+        let ok = root.join("en/a/ok.md");
+        let blocker = root.join("blocker");
+        std::fs::create_dir_all(&blocker).unwrap();
+        std::fs::write(blocker.join("keep.txt"), "keep").unwrap();
+        let plans = vec![
+            FilePlan {
+                target: ok.clone(),
+                content: NewContent::Bytes(b"new".to_vec()),
+            },
+            FilePlan {
+                target: blocker.clone(),
+                content: NewContent::Bytes(b"bad".to_vec()),
+            },
+        ];
+        let err = commit_files(&plans, &[]).expect_err("目录目标必须拒绝");
+        assert!(err.contains("不是普通文件"), "{err}");
+        assert!(!ok.exists(), "失败不得留下已放置文件");
+        assert!(blocker.join("keep.txt").is_file(), "既有目录须保持完好");
+        for dir in [root.clone(), root.join("en/a")] {
+            let leftovers: Vec<_> = std::fs::read_dir(&dir)
+                .unwrap()
+                .filter_map(|e| e.ok())
+                .filter(|e| {
+                    let n = e.file_name().to_string_lossy().to_string();
+                    n.ends_with(".tmp") || n.ends_with(".bak")
+                })
+                .collect();
+            assert!(leftovers.is_empty(), "不得残留临时文件：{leftovers:?}");
+        }
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn check_all_requires_tasks_dir_and_nonempty() {
+        let root = yuanwen_root("checkall-missing");
+        let env = check_all(&root, false);
+        assert_eq!(env.exit_code, crate::EXIT_INPUT_MISSING, "{:?}", env.errors);
+        assert!(env.errors.iter().any(|e| e.code == "E_TASKS"), "{:?}", env.errors);
+
+        std::fs::create_dir_all(root.join("tasks/manifests")).unwrap();
+        std::fs::write(root.join("tasks/manifests/batch.json"), "{}").unwrap();
+        std::fs::write(root.join("tasks/notes.json"), "{}").unwrap();
+        let env = check_all(&root, false);
+        assert_eq!(env.exit_code, crate::EXIT_VIOLATION, "零任务不得空集假绿");
+        assert!(env.errors.iter().any(|e| e.code == "E_TASKS"), "{:?}", env.errors);
+        let skipped = env.data["skipped"].as_array().expect("skipped");
+        assert!(skipped.iter().any(|s| s["path"] == "tasks/manifests"), "{skipped:?}");
+        assert!(skipped.iter().any(|s| s["path"] == "tasks/notes.json"), "{skipped:?}");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn check_all_with_explicit_allow_empty_returns_ok() {
+        let root = yuanwen_root("checkall-allow-empty");
+        std::fs::create_dir_all(root.join("tasks/manifests")).unwrap();
+        let env = check_all_with(&root, false, true);
+        assert_eq!(env.exit_code, crate::EXIT_OK, "{:?}", env.errors);
+        assert_eq!(env.data["entries"], 0);
+        assert!(env.data["skipped"].as_array().is_some());
         std::fs::remove_dir_all(&root).ok();
     }
 }

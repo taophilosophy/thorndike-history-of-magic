@@ -1,10 +1,9 @@
-#![allow(clippy::collapsible_if, clippy::too_many_arguments)]
 //! `sep check academic`：学术规范门禁（064 T083；specs/003、rules/07）。
 //!
 //! 逐项移植 `tools/check_academic.py`：文档级（pubinfo／参考文献节／脚注配对／译注／
 //! 学术工具）与任务级（version_pin／done 步证据／语体留痕）。逐文档并行，按收集序输出。
 
-use crate::{Diagnostic, EXIT_OK, EXIT_VIOLATION, Envelope};
+use crate::{Diagnostic, EXIT_DATA_ERROR, EXIT_OK, EXIT_VIOLATION, Envelope};
 use rayon::prelude::*;
 use regex::Regex;
 use serde::Serialize;
@@ -53,7 +52,7 @@ static YEAR_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\b\d{4}[a-z]?\b"
 static ND_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"-nd(-\d+)?$").unwrap());
 static OLD_YEAR_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"1[0-9]\d\?").unwrap());
 
-const EXCLUDE_DIRS: [&str; 19] = [
+const EXCLUDE_DIRS: [&str; 22] = [
     ".git",
     ".github",
     ".specify",
@@ -73,6 +72,11 @@ const EXCLUDE_DIRS: [&str; 19] = [
     "assets",
     "qian-yan",
     "fang-fa-lun",
+    // 外部参考译文（ADR-0133 §2.3c）：原在 `baseline/xref/texts/` 下即被排除，迁到根级后沿用。
+    "translations",
+    // 非词条容器：Rust 工程与日志目录的说明文档不属词条，不得计入 entry 或触发词条级告警。
+    "sep-core",
+    "journal",
 ];
 const EXCLUDE_DIRS_EXTRA: [&str; 1] = ["guan-yu"];
 const EXCLUDE_FILES: [&str; 13] = [
@@ -171,17 +175,22 @@ fn splitlines(text: &str) -> Vec<&str> {
 }
 
 fn norm_rel(path: &Path, root: &Path) -> String {
-    let abs = if path.is_absolute() {
-        path.to_path_buf()
-    } else {
-        root.join(path)
-    };
-    let abs = fs::canonicalize(&abs).unwrap_or(abs);
     let base = fs::canonicalize(root).unwrap_or_else(|_| {
         std::env::current_dir()
             .unwrap_or_else(|_| PathBuf::from("."))
             .join(root)
     });
+    // WalkDir 以**相对 root** 遍历时返回的 path 已经相对当前目录且带 root 前缀
+    // （如 cwd=sep-core、root=.. → `../sep-core/X.md`）；只有绝对路径或该相对
+    // 路径不存在时才按 `root.join` 解析。旧实现无条件 join 会重复拼 root 得到
+    // `../../sep-core/X.md`，canonicalize 失败后告警路径与 golden 录制不一致
+    // （CI 在 sep-core 下以 `--root ..` 跑 `golden --all` 时 check_academic 两例红）。
+    let candidate = if path.is_absolute() || path.exists() {
+        path.to_path_buf()
+    } else {
+        root.join(path)
+    };
+    let abs = fs::canonicalize(&candidate).unwrap_or(candidate);
     let rel = abs.strip_prefix(&base).map(|p| p.to_path_buf()).unwrap_or(abs);
     rel.to_string_lossy().replace('\\', "/")
 }
@@ -199,19 +208,16 @@ fn fmt_zh(d: (i32, u32, i32)) -> String {
     format!("{} 年 {} 月 {} 日", d.0, d.1, d.2)
 }
 
-fn load_baseline(root: &Path) -> (HashMap<String, serde_json::Value>, Vec<serde_json::Value>) {
+fn load_baseline(root: &Path) -> Result<(HashMap<String, serde_json::Value>, Vec<serde_json::Value>), String> {
     let path = root.join("baseline").join("entries.json");
-    let Some(text) = read_text(&path) else {
-        return (HashMap::new(), Vec::new());
-    };
-    let Ok(data) = serde_json::from_str::<serde_json::Value>(&text) else {
-        return (HashMap::new(), Vec::new());
-    };
-    let records: Vec<serde_json::Value> = data
+    let text = read_text(&path).ok_or_else(|| format!("读 {} 失败（基线台账缺失或不可读）", path.display()))?;
+    let data: serde_json::Value =
+        serde_json::from_str(&text).map_err(|e| format!("{} 非法 JSON: {e}", path.display()))?;
+    let entries = data
         .get("entries")
         .and_then(|v| v.as_array())
-        .map(|a| a.iter().filter(|r| r.is_object()).cloned().collect())
-        .unwrap_or_default();
+        .ok_or_else(|| format!("{} 缺 entries 数组", path.display()))?;
+    let records: Vec<serde_json::Value> = entries.iter().filter(|r| r.is_object()).cloned().collect();
     let mut by_zh = HashMap::new();
     for rec in &records {
         let zh = rec
@@ -225,7 +231,7 @@ fn load_baseline(root: &Path) -> (HashMap<String, serde_json::Value>, Vec<serde_
             by_zh.entry(zh).or_insert_with(|| rec.clone());
         }
     }
-    (by_zh, records)
+    Ok((by_zh, records))
 }
 
 fn resolve_record<'a>(
@@ -391,12 +397,12 @@ fn check_doc(
                 .collect();
             if note_lines.is_empty() {
                 warns.push(format!("[biblio-note-missing] {rel}:{start} “参考文献”节缺“照录”说明"));
-            } else if !note_lines.iter().any(|line| line.contains("中国文献")) {
-                if !note_lines.iter().any(|line| line.contains("已转为脚注引用")) {
-                    warns.push(format!(
-                        "[biblio-note-outdated] {rel}:{start} 节首说明为 ADR-0011 前旧措辞，应含“中国文献译为中文”"
-                    ));
-                }
+            } else if !note_lines.iter().any(|line| line.contains("中国文献"))
+                && !note_lines.iter().any(|line| line.contains("已转为脚注引用"))
+            {
+                warns.push(format!(
+                    "[biblio-note-outdated] {rel}:{start} 节首说明为 ADR-0011 前旧措辞，应含“中国文献译为中文”"
+                ));
             }
             let mut zh_rows = 0usize;
             for line in &in_sec {
@@ -575,10 +581,11 @@ fn check_footnotes(
             ));
             continue;
         }
-        if let Some((b0, b1)) = biblio_span {
-            if *lineno >= b0 && b1.is_none_or(|s| *lineno < s) {
-                continue;
-            }
+        if let Some((b0, b1)) = biblio_span
+            && *lineno >= b0
+            && b1.is_none_or(|s| *lineno < s)
+        {
+            continue;
         }
         if YEAR_RE.is_match(dline) || ND_RE.is_match(key) || OLD_YEAR_RE.is_match(dline) {
             continue;
@@ -749,7 +756,7 @@ fn check_tasks(
                         continue;
                     }
                     hard.push(format!(
-                        "[task-style-attest] {rel} 步骤 {step} 缺结构化语体核验结论（evidence 须含“语体：”＋不少于 10 字结论，rules/02／承 SEP-CN ADR-0139）"
+                        "[task-style-attest] {rel} 步骤 {step} 缺结构化语体核验结论（evidence 须含“语体：”＋不少于 10 字结论，rules/02／ADR-0139）"
                     ));
                 }
             }
@@ -925,7 +932,13 @@ fn check_one_doc(
 }
 
 pub fn run(root: &Path, docs: Option<&[String]>, strict: bool) -> Envelope {
-    let (by_zh, records) = load_baseline(root);
+    let (by_zh, records) = match load_baseline(root) {
+        Ok(v) => v,
+        Err(err) => {
+            return Envelope::new("check.academic", EXIT_DATA_ERROR)
+                .with_errors(vec![Diagnostic::error("E_DATA", err)]);
+        }
+    };
     let task_states = load_task_states(root);
     let mut stats = Stats::default();
     let mut hard = Vec::new();
@@ -1052,7 +1065,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
     fn fixture_hard_errors_match_python() {
         let root = fixture("hard");
         let env = run(&root, None, false);
@@ -1076,7 +1089,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
     fn structural_warnings_not_hard() {
         let root = fixture("warn");
         let env = run(&root, None, false);
@@ -1090,7 +1103,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
     fn strict_promotes_warnings() {
         let root = fixture("strict");
         let env = run(&root, None, true);
@@ -1100,7 +1113,61 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
+    fn translations_dir_stays_outside_walk_scope() {
+        // 2026-12-26 `translations/` 迁移后回归：外译本原在 `baseline/xref/texts/` 下不可见，
+        // 迁到根级后被遍历，257 件计入 nonentry，黄金 check_academic 红。
+        let root = fixture("translations");
+        let docs_before = collect_docs(&root);
+        let nonentry_before = run(&root, None, false).data["stats"]["nonentry"].clone();
+        let ext = root.join("translations/pt");
+        fs::create_dir_all(&ext).unwrap();
+        fs::write(ext.join("x--1.md"), "外部参考译文\n").unwrap();
+        assert_eq!(collect_docs(&root), docs_before, "translations/ 不得进入遍历面");
+        assert_eq!(run(&root, None, false).data["stats"]["nonentry"], nonentry_before);
+        // 对照：未登记的根级目录仍被遍历，排除表不是无差别放宽。
+        let other = root.join("unregistered-dir");
+        fs::create_dir_all(&other).unwrap();
+        fs::write(other.join("y.md"), "# 标题\n\n正文\n").unwrap();
+        assert_eq!(collect_docs(&root).len(), docs_before.len() + 1);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    #[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
+    fn sep_core_and_journal_containers_stay_outside_walk_scope() {
+        // A-15 回归：`sep-core/SUPPLY-CHAIN.md`、`journal/README.md` 等非词条容器文档
+        // 曾进入遍历面，被当 entry 统计并产词条级告警，`--strict` 因此变红。
+        let root = fixture("containers");
+        let docs_before = collect_docs(&root);
+        let stats_before = run(&root, None, false).data["stats"].clone();
+        let body = "# 非词条说明\n\n".to_string() + &"正文行。\n".repeat(12);
+        for (dir, name) in [
+            ("sep-core", "SUPPLY-CHAIN.md"),
+            ("journal", "README.md"),
+            (".workbuddy/memory", "MEMORY.md"),
+        ] {
+            let d = root.join(dir);
+            fs::create_dir_all(&d).unwrap();
+            fs::write(d.join(name), &body).unwrap();
+        }
+        assert_eq!(collect_docs(&root), docs_before, "非词条容器不得进入遍历面");
+        assert_eq!(run(&root, None, false).data["stats"], stats_before);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn norm_rel_handles_relative_root_walk_paths() {
+        // cargo test 的 cwd 是 sep-core，等价于 CI 的 `working-directory: sep-core`
+        // + `--root ..`：WalkDir 返回 `../sep-core/<file>`，不得再拼一次 `..`。
+        let got = norm_rel(Path::new("../sep-core/SUPPLY-CHAIN.md"), Path::new(".."));
+        assert_eq!(got, "sep-core/SUPPLY-CHAIN.md");
+        // 绝对 root 与 `.` 的常规形态保持原行为。
+        assert_eq!(norm_rel(Path::new("src/lib.rs"), Path::new(".")), "src/lib.rs");
+    }
+
+    #[test]
+    #[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
     fn pubinfo_entries_and_dates() {
         let root = fixture("pubinfo");
         let env = run(&root, None, false);
@@ -1118,7 +1185,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
     fn footnote_orphans_and_unverified_note_defs() {
         let root = fixture("footnote");
         let env = run(&root, None, false);
@@ -1138,7 +1205,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
     fn task_pin_and_evidence_reported() {
         let root = fixture("task");
         let env = run(&root, None, false);
@@ -1151,7 +1218,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
     fn stub_inflight_and_scaffold_skips() {
         let root = fixture("stats");
         let env = run(&root, None, false);
@@ -1176,7 +1243,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
     fn done_entry_tail_still_enforced() {
         let root = fixture("done");
         let env = run(&root, None, false);
@@ -1191,7 +1258,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
     fn docs_mode_clean_and_missing_file() {
         let root = fixture("docs");
         let clean = root.join("argument/alpha-zhang-san.md");
@@ -1204,7 +1271,31 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
+    fn missing_or_corrupt_baseline_is_data_error_even_non_strict() {
+        let root = fixture("baseline-missing");
+        fs::remove_file(root.join("baseline/entries.json")).unwrap();
+        let env = run(&root, None, false);
+        assert_eq!(env.exit_code, crate::EXIT_DATA_ERROR, "{:?}", env.errors);
+        assert!(env.errors.iter().any(|e| e.code == "E_DATA"), "{:?}", env.errors);
+        let _ = fs::remove_dir_all(&root);
+
+        let root = fixture("baseline-corrupt");
+        fs::write(root.join("baseline/entries.json"), "{not json").unwrap();
+        let env = run(&root, None, false);
+        assert_eq!(env.exit_code, crate::EXIT_DATA_ERROR, "{:?}", env.errors);
+        assert!(env.errors.iter().any(|e| e.code == "E_DATA"), "{:?}", env.errors);
+        let _ = fs::remove_dir_all(&root);
+
+        let root = fixture("baseline-no-entries");
+        fs::write(root.join("baseline/entries.json"), "{\"items\":[]}").unwrap();
+        let env = run(&root, Some(&["argument/alpha-zhang-san.md".into()]), false);
+        assert_eq!(env.exit_code, crate::EXIT_DATA_ERROR, "{:?}", env.errors);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    #[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
     fn style_attest_cutoff_and_exemptions() {
         let root = fixture("attest");
         let env = run(&root, None, false);

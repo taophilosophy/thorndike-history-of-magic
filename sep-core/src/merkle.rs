@@ -248,6 +248,14 @@ pub fn build(root: &Path, dirs: &[String], form: &str, out: Option<&str>) -> Env
     env
 }
 
+fn is_safe_manifest_path(p: &str) -> bool {
+    if p.is_empty() || p.contains('\\') {
+        return false;
+    }
+    let path = Path::new(p);
+    !path.is_absolute() && path.components().all(|c| matches!(c, std::path::Component::Normal(_)))
+}
+
 pub fn verify(root: &Path, manifest_path: &str) -> Envelope {
     if let Err(err) = validate_rel(manifest_path) {
         return Envelope::new("merkle verify", EXIT_INPUT_MISSING)
@@ -270,38 +278,36 @@ pub fn verify(root: &Path, manifest_path: &str) -> Envelope {
                 .with_errors(vec![Diagnostic::error("E_MANIFEST", format!("manifest 解析失败：{e}"))]);
         }
     };
-    let form = v["form"].as_str().unwrap_or("");
-    if !matches!(form, "tree" | "flat" | "set") {
-        return Envelope::new("merkle verify", EXIT_DATA_ERROR)
-            .with_errors(vec![Diagnostic::error("E_MANIFEST", format!("未知 form: {form:?}"))]);
-    }
-    if v["schema"].as_str() != Some(SCHEMA) {
-        return Envelope::new("merkle verify", EXIT_DATA_ERROR)
-            .with_errors(vec![Diagnostic::error("E_MANIFEST", "manifest schema 不符")]);
-    }
-    let Some(files) = v["files"].as_array() else {
-        return Envelope::new("merkle verify", EXIT_DATA_ERROR)
-            .with_errors(vec![Diagnostic::error("E_MANIFEST", "manifest 缺少 files 数组")]);
+    let form = match v["form"].as_str() {
+        Some(f) if matches!(f, "tree" | "flat" | "set") => f,
+        Some(f) => {
+            return Envelope::new("merkle verify", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
+                "E_FORM",
+                format!("manifest form 只接受 tree／flat／set，收到 {f}"),
+            )]);
+        }
+        None => {
+            return Envelope::new("merkle verify", EXIT_DATA_ERROR)
+                .with_errors(vec![Diagnostic::error("E_FORM", "manifest 缺少 form 字段")]);
+        }
     };
-    if v["count"].as_u64() != Some(files.len() as u64) {
-        return Envelope::new("merkle verify", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
-            "E_MANIFEST",
-            "manifest count 与 files 数量不符",
-        )]);
-    }
+    let mut files = v["files"].as_array().cloned().unwrap_or_default();
+    // 与 build 同口径：按路径字节序排序后再算根，乱序 manifest 不得误报或漏报。
+    files.sort_by_key(|f| f["path"].as_str().unwrap_or("").to_string());
+    let count_ok = v["count"].as_u64().is_none_or(|c| c == files.len() as u64);
     let mut rows: Vec<(String, String, u64)> = Vec::new();
     let mut first_diff: Option<String> = None;
     let mut invalid_manifest: Option<String> = None;
-    let mut seen_paths = std::collections::HashSet::new();
-    for f in files {
-        let p = f["path"].as_str().unwrap_or("");
-        if let Err(err) = validate_rel(p) {
-            invalid_manifest = Some(format!("manifest 文件路径非法: {err}"));
-            break;
-        }
-        if !seen_paths.insert(p.to_string()) {
-            invalid_manifest = Some(format!("manifest 文件路径重复: {p}"));
-            break;
+    for f in &files {
+        let Some(p) = f["path"].as_str() else {
+            return Envelope::new("merkle verify", EXIT_DATA_ERROR)
+                .with_errors(vec![Diagnostic::error("E_MANIFEST", "manifest files[] 条目缺少 path")]);
+        };
+        if !is_safe_manifest_path(p) {
+            return Envelope::new("merkle verify", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
+                "E_PATH",
+                format!("manifest 路径不得为绝对或含 ..：{p}"),
+            )]);
         }
         let want = f["sha256"].as_str().unwrap_or("");
         if !is_sha256_hex(want) {
@@ -335,7 +341,7 @@ pub fn verify(root: &Path, manifest_path: &str) -> Envelope {
         _ => (set_root(&rows), Vec::new()),
     };
     let root_ok = v["root"].as_str() == Some(root_hash.as_str());
-    let ok = root_ok && first_diff.is_none();
+    let ok = root_ok && count_ok && first_diff.is_none();
     let exit = if ok { EXIT_OK } else { EXIT_VIOLATION };
     let mut env = Envelope::new("merkle verify", exit).with_data(json!({
         "root_ok": root_ok,
@@ -469,5 +475,86 @@ mod tests {
         let env = verify(&root, "bad.json");
         assert_eq!(env.exit_code, EXIT_DATA_ERROR);
         fs::remove_dir_all(&root).expect("cleanup");
+    }
+
+    #[test]
+    fn verify_rejects_unknown_form_with_e_form() {
+        let root = unique("bad-form");
+        write(&root, "d/x", "1");
+        let built = build(&root, &["d".to_string()], "set", Some("m.json"));
+        assert_eq!(built.exit_code, EXIT_OK, "{:?}", built.errors);
+        let mp = root.join("m.json");
+        let mut v: serde_json::Value =
+            serde_json::from_str(&fs::read_to_string(&mp).expect("read manifest")).expect("json");
+        v["form"] = json!("bogus");
+        fs::write(&mp, serde_json::to_string(&v).expect("serialize")).expect("write manifest");
+        let env = verify(&root, "m.json");
+        assert_eq!(env.exit_code, EXIT_DATA_ERROR, "{:?}", env.data);
+        assert_eq!(
+            env.errors.first().map(|e| e.code.as_str()),
+            Some("E_FORM"),
+            "{:?}",
+            env.errors
+        );
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn verify_rejects_escaping_paths() {
+        let root = unique("escape");
+        write(&root, "d/x", "1");
+        let outside_name = format!("{}-outside.txt", root.file_name().expect("name").to_string_lossy());
+        let outside = root.parent().expect("parent").join(&outside_name);
+        fs::write(&outside, "secret").expect("write outside");
+        let (sha, bytes) = sha256_file(&outside).expect("sha");
+        let rel = format!("../{outside_name}");
+        let rows = vec![(rel.clone(), sha.clone(), bytes)];
+        let manifest = json!({
+            "schema": SCHEMA,
+            "form": "flat",
+            "root": flat_root(&rows),
+            "count": 1,
+            "promoted": [],
+            "files": [{"path": rel, "sha256": sha.clone(), "bytes": bytes}],
+        });
+        fs::write(
+            root.join("m.json"),
+            serde_json::to_string(&manifest).expect("serialize"),
+        )
+        .expect("write");
+        let env = verify(&root, "m.json");
+        assert_eq!(env.exit_code, EXIT_DATA_ERROR, "{:?}", env.data);
+        assert_eq!(
+            env.errors.first().map(|e| e.code.as_str()),
+            Some("E_PATH"),
+            "{:?}",
+            env.errors
+        );
+        // 绝对路径同样拒绝
+        let abs = outside.to_string_lossy().to_string();
+        let rows = vec![(abs.clone(), sha.clone(), bytes)];
+        let manifest = json!({
+            "schema": SCHEMA,
+            "form": "flat",
+            "root": flat_root(&rows),
+            "count": 1,
+            "promoted": [],
+            "files": [{"path": abs, "sha256": sha, "bytes": bytes}],
+        });
+        fs::write(
+            root.join("m.json"),
+            serde_json::to_string(&manifest).expect("serialize"),
+        )
+        .expect("write");
+        let env = verify(&root, "m.json");
+        assert_eq!(env.exit_code, EXIT_DATA_ERROR, "{:?}", env.data);
+        assert_eq!(
+            env.errors.first().map(|e| e.code.as_str()),
+            Some("E_PATH"),
+            "{:?}",
+            env.errors
+        );
+        let _ = fs::remove_file(&outside);
+        fs::remove_dir_all(&root).ok();
     }
 }

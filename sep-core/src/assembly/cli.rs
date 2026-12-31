@@ -284,6 +284,10 @@ pub fn roundtrip(root: &Path, slugs: &[String], all: bool, selftest_flag: bool, 
     } else {
         slugs.to_vec()
     };
+    if let Some(bad) = list.iter().find(|s| !crate::slug::is_valid(s)) {
+        return Envelope::new("assemble.roundtrip", EXIT_DATA_ERROR)
+            .with_errors(vec![Diagnostic::error("E_ASSEMBLE", format!("非法 slug: {bad:?}"))]);
+    }
     let done = AtomicUsize::new(0);
     let total = list.len();
     let entries: Vec<Value> = list
@@ -338,6 +342,43 @@ pub fn roundtrip(root: &Path, slugs: &[String], all: bool, selftest_flag: bool, 
     }))
 }
 
+/// B3.2 版式账／结构账抽取（`page_layout.py`／`article_ledger.py` 生产面迁 Rust）。
+pub fn ledger_build(
+    root: &Path,
+    slugs: &[String],
+    drop_slugs: &[String],
+    layout_only: bool,
+    article_only: bool,
+) -> Envelope {
+    let mut data = Map::new();
+    if !article_only {
+        match crate::assembly::layout_extract::build(root) {
+            Ok((n, skel, head_a)) => {
+                data.insert(
+                    "layout".into(),
+                    json!({"entries": n, "skeleton": skel, "head_a": head_a}),
+                );
+            }
+            Err(e) => {
+                return Envelope::new("assemble.ledger", EXIT_DATA_ERROR)
+                    .with_errors(vec![Diagnostic::error("E_LAYOUT", e)]);
+            }
+        }
+    }
+    if !layout_only {
+        match crate::assembly::article_ledger_extract::build(root, slugs, drop_slugs) {
+            Ok((processed, total)) => {
+                data.insert("article".into(), json!({"processed": processed, "entries": total}));
+            }
+            Err(e) => {
+                return Envelope::new("assemble.ledger", EXIT_DATA_ERROR)
+                    .with_errors(vec![Diagnostic::error("E_LEDGER", e)]);
+            }
+        }
+    }
+    Envelope::new("assemble.ledger", EXIT_OK).with_data(Value::Object(data))
+}
+
 /// B3.2 页面级判定（`page_assemble.py` 主程序同式）。
 pub fn page(root: &Path, slugs: &[String], all: bool, build: bool, dry: bool, out: Option<&Path>) -> Envelope {
     let lib = match Library::new(root) {
@@ -354,6 +395,10 @@ pub fn page(root: &Path, slugs: &[String], all: bool, build: bool, dry: bool, ou
     } else {
         slugs.to_vec()
     };
+    if let Some(bad) = list.iter().find(|s| !crate::slug::is_valid(s)) {
+        return Envelope::new("assemble.page", EXIT_DATA_ERROR)
+            .with_errors(vec![Diagnostic::error("E_ASSEMBLE", format!("非法 slug: {bad:?}"))]);
+    }
     let entries: Vec<Value> = list
         .par_iter()
         .map(|slug| {
@@ -367,6 +412,13 @@ pub fn page(root: &Path, slugs: &[String], all: bool, build: bool, dry: bool, ou
             }
         })
         .collect();
+    if build
+        && !dry
+        && let Err(e) = crate::assembly::codec::repack_pools(root)
+    {
+        return Envelope::new("assemble.page", EXIT_DATA_ERROR)
+            .with_errors(vec![Diagnostic::error("E_ASSEMBLE", format!("池重打包失败：{e}"))]);
+    }
     let mut counts: HashMap<String, usize> = HashMap::new();
     let (mut tot_page, mut tot_pool) = (0usize, 0usize);
     for r in &entries {
@@ -517,7 +569,7 @@ mod tests {
     /// 真实件往返：ADR-0122 后等值判据只看链接文字。两件样本分别覆盖
     /// 无笔记（Related Entries 本地链接）与有笔记（html/<slug>/notes.html）两条路径。
     #[test]
-    #[ignore]
+    #[ignore = "依赖 SEP-CN 语料（本书未携入，BOOK-ADAPTATION §2）"]
     fn judge_slug_real_entries_match_with_link_text_scope() {
         let repo = repo_root();
         let baseline = load_baseline(&repo).expect("baseline");

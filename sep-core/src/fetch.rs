@@ -1,4 +1,3 @@
-#![allow(clippy::collapsible_if, clippy::too_many_arguments)]
 //! 抓取栈（064 R5）。离线解析（T072 黄金面）、dry-run 计数（T070）、
 //! 词条包抓取与台账（fetch/entry）、目录快照与漂移、全量并发驱动（fetch/all）。
 
@@ -6,19 +5,15 @@ pub mod all;
 pub mod entry;
 
 use crate::parser;
-use crate::{Diagnostic, EXIT_OK, Envelope};
+use crate::{Diagnostic, EXIT_DATA_ERROR, EXIT_INPUT_MISSING, EXIT_OK, Envelope};
 use regex::Regex;
 use serde_json::{Value, json};
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashSet};
 use std::fs;
 use std::path::Path;
 use std::sync::LazyLock;
 
-static ASSET_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"(?:src|href)="([^"]+)""#).unwrap());
 static HTML_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)<h2|<html|<body|<!DOCTYPE").unwrap());
-static COMMENT_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?s)<!--.*?-->").unwrap());
-static FILENAME_RE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?s)^[A-Za-z0-9][A-Za-z0-9._-]*\.[A-Za-z0-9._-]+$").unwrap());
 
 /// slug 白名单：ASCII 字母数字、`-`、`_`，非空且不以 `-` 开头（防路径穿越）。
 pub(super) fn validate_slug(slug: &str) -> Result<(), String> {
@@ -278,12 +273,12 @@ fn render_drift_md(rep: &Value) -> String {
         ));
         l.push(String::new());
     }
-    if let Some(susp) = rep.get("suspended").and_then(|v| v.as_array()) {
-        if !susp.is_empty() {
-            let names: Vec<&str> = susp.iter().filter_map(|v| v.as_str()).collect();
-            l.push(format!("（已挂起不计：{}）", names.join("、")));
-            l.push(String::new());
-        }
+    if let Some(susp) = rep.get("suspended").and_then(|v| v.as_array())
+        && !susp.is_empty()
+    {
+        let names: Vec<&str> = susp.iter().filter_map(|v| v.as_str()).collect();
+        l.push(format!("（已挂起不计：{}）", names.join("、")));
+        l.push(String::new());
     }
     if let Some(a) = rep.get("assembly").and_then(|v| v.as_object()) {
         l.push("### 装配核验（B3.2）".to_string());
@@ -313,6 +308,11 @@ fn render_drift_md(rep: &Value) -> String {
     l.join("\n")
 }
 
+/// 写报告文件：先建父目录，同目录临时文件＋重命名；失败显式返回（D-20）。
+fn write_report_file(path: &str, text: &str) -> Result<(), String> {
+    crate::atomic_file::write_atomic_str(Path::new(path), text).map_err(|e| format!("写报告 {path} 失败：{e}"))
+}
+
 pub fn catalog_drift(
     root: &Path,
     latest: bool,
@@ -324,17 +324,15 @@ pub fn catalog_drift(
     let mut targets: Vec<String> = Vec::new();
     if let Some(f) = fetched {
         targets.push(f.to_string());
-    } else if latest {
-        if let Ok(entries) = fs::read_dir(root.join("html").join("_catalog")) {
-            let mut snaps: Vec<String> = entries
-                .flatten()
-                .map(|e| e.file_name().to_string_lossy().to_string())
-                .filter(|n| n.ends_with("-contents.html"))
-                .collect();
-            snaps.sort();
-            if let Some(last) = snaps.last() {
-                targets.push(format!("html/_catalog/{last}"));
-            }
+    } else if latest && let Ok(entries) = fs::read_dir(root.join("html").join("_catalog")) {
+        let mut snaps: Vec<String> = entries
+            .flatten()
+            .map(|e| e.file_name().to_string_lossy().to_string())
+            .filter(|n| n.ends_with("-contents.html"))
+            .collect();
+        snaps.sort();
+        if let Some(last) = snaps.last() {
+            targets.push(format!("html/_catalog/{last}"));
         }
     }
     if targets.is_empty() {
@@ -392,12 +390,21 @@ pub fn catalog_drift(
         }
     }
     if let Some(path) = json_out {
-        if let Ok(text) = serde_json::to_string_pretty(&rep) {
-            let _ = fs::write(path, format!("{text}\n"));
+        let text = match serde_json::to_string_pretty(&rep) {
+            Ok(t) => t,
+            Err(e) => {
+                return Envelope::new("fetch.drift", EXIT_DATA_ERROR)
+                    .with_errors(vec![Diagnostic::error("E_WRITE", format!("序列化漂移报告失败：{e}"))]);
+            }
+        };
+        if let Err(e) = write_report_file(path, &format!("{text}\n")) {
+            return Envelope::new("fetch.drift", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error("E_WRITE", e)]);
         }
     }
-    if let Some(path) = md {
-        let _ = fs::write(path, format!("{}\n", render_drift_md(&rep)));
+    if let Some(path) = md
+        && let Err(e) = write_report_file(path, &format!("{}\n", render_drift_md(&rep)))
+    {
+        return Envelope::new("fetch.drift", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error("E_WRITE", e)]);
     }
     let changed = rep.get("changed").and_then(|x| x.as_bool()).unwrap_or(false);
     Envelope::new("fetch.drift", if changed { 1 } else { 0 }).with_data(rep)
@@ -449,6 +456,67 @@ fn assembly_check(root: &Path, snap_name: &str) -> Value {
     }
     let _ = fs::remove_dir(&dir);
     result
+}
+
+/// 上游目录解析规模护栏（D-02）：空壳页／改版页解析结果不得覆盖单源基线。
+/// 当前基线 items=1877、alias_rows=653，阈值留出宽余量。
+const MIN_CATALOG_ITEMS: usize = 1500;
+const MIN_CATALOG_ALIASES: usize = 500;
+
+fn catalog_parse_guard(items: usize, alias_rows: usize) -> Result<(), String> {
+    if items < MIN_CATALOG_ITEMS {
+        return Err(format!(
+            "上游目录解析结果异常：items {items} 低于护栏 {MIN_CATALOG_ITEMS}，拒绝覆盖 baseline/catalog.json"
+        ));
+    }
+    if alias_rows < MIN_CATALOG_ALIASES {
+        return Err(format!(
+            "上游目录解析结果异常：alias_rows {alias_rows} 低于护栏 {MIN_CATALOG_ALIASES}，拒绝覆盖 baseline/catalog.json"
+        ));
+    }
+    Ok(())
+}
+
+/// 旧基线必须可读、可解析且含 `items` 数组；缺失／损坏一律拒绝写回，
+/// 避免静默丢失 `items[].bundle`（D-02）。返回解析值与原文供备份。
+fn load_catalog_baseline(path: &Path) -> Result<(Value, String), String> {
+    let text = fs::read_to_string(path).map_err(|e| format!("baseline/catalog.json 不可读，拒绝写回：{e}"))?;
+    let value: Value =
+        serde_json::from_str(&text).map_err(|e| format!("baseline/catalog.json 不可解析，拒绝写回：{e}"))?;
+    if value.get("items").and_then(|x| x.as_array()).is_none() {
+        return Err("baseline/catalog.json 缺少 items 数组，拒绝写回".to_string());
+    }
+    Ok((value, text))
+}
+
+/// 先备份上一版（`catalog.json.bak`，git 忽略），再临时文件＋原子替换＋读回校验；
+/// 任何一步失败都返回 Err，由调用方显式报告失败（D-02）。
+fn write_catalog_baseline(path: &Path, old_text: &str, catalog: &Value) -> Result<(), String> {
+    let text = serde_json::to_string_pretty(catalog).map_err(|e| format!("序列化 catalog 失败：{e}"))?;
+    let backup = path.with_extension("json.bak");
+    let backup_tmp = path.with_extension("json.bak.tmp");
+    if let Err(e) = fs::write(&backup_tmp, old_text) {
+        let _ = fs::remove_file(&backup_tmp);
+        return Err(format!("写旧基线备份临时文件失败：{e}"));
+    }
+    if let Err(e) = fs::rename(&backup_tmp, &backup) {
+        let _ = fs::remove_file(&backup_tmp);
+        return Err(format!("写旧基线备份失败：{e}"));
+    }
+    let tmp = path.with_extension("json.tmp");
+    if let Err(e) = fs::write(&tmp, &text) {
+        let _ = fs::remove_file(&tmp);
+        return Err(format!("写临时文件失败：{e}"));
+    }
+    if let Err(e) = fs::rename(&tmp, path) {
+        let _ = fs::remove_file(&tmp);
+        return Err(format!("替换 baseline/catalog.json 失败：{e}"));
+    }
+    let readback = fs::read_to_string(path).map_err(|e| format!("读回 baseline/catalog.json 失败：{e}"))?;
+    if readback != text {
+        return Err("baseline/catalog.json 写入后读回不一致".to_string());
+    }
+    Ok(())
 }
 
 /// 目录重抓时保留上一版 `items[].bundle`：`parse_catalog_full` 只解析官方目录，
@@ -534,11 +602,6 @@ pub fn fetch_catalog_live(root: &Path, snapshot_only: bool) -> Envelope {
         }
     }
     items.sort_by_key(|it| it.get("slug").and_then(|s| s.as_str()).unwrap_or("").to_string());
-    let bpath = root.join("baseline").join("catalog.json");
-    if !snapshot_only {
-        let old = read_file(&bpath).and_then(|t| serde_json::from_str::<Value>(&t).ok());
-        preserve_bundles(old.as_ref(), &mut items);
-    }
     let mut alias_rows: Vec<Value> = full
         .get("alias_rows")
         .and_then(|x| x.as_array())
@@ -561,6 +624,20 @@ pub fn fetch_catalog_live(root: &Path, snapshot_only: bool) -> Envelope {
             "snapshot_only": true,
         }));
     }
+    if let Err(e) = catalog_parse_guard(items.len(), alias_rows.len()) {
+        return Envelope::new("fetch.catalog", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error("E_CATALOG", e)]);
+    }
+    let bpath = root.join("baseline").join("catalog.json");
+    let old_text = match load_catalog_baseline(&bpath) {
+        Ok((old, old_text)) => {
+            preserve_bundles(Some(&old), &mut items);
+            old_text
+        }
+        Err(e) => {
+            return Envelope::new("fetch.catalog", EXIT_INPUT_MISSING)
+                .with_errors(vec![Diagnostic::error("E_CATALOG", e)]);
+        }
+    };
     let catalog = json!({
         "fetched_at": fetched_at,
         "source": format!("html/_catalog/{}", raw_path.file_name().map(|x| x.to_string_lossy().to_string()).unwrap_or_default()),
@@ -568,19 +645,8 @@ pub fn fetch_catalog_live(root: &Path, snapshot_only: bool) -> Envelope {
         "alias_rows": alias_rows,
         "cluster_mothers": mothers,
     });
-    match serde_json::to_string_pretty(&catalog) {
-        Ok(t) => {
-            if let Err(err) = crate::atomic_file::write_atomic(&bpath, t.as_bytes()) {
-                return Envelope::new("fetch.catalog", 3).with_errors(vec![Diagnostic::error(
-                    "E_WRITE",
-                    format!("写入 baseline/catalog.json 失败: {err}"),
-                )]);
-            }
-        }
-        Err(err) => {
-            return Envelope::new("fetch.catalog", 3)
-                .with_errors(vec![Diagnostic::error("E_JSON", format!("序列化目录失败: {err}"))]);
-        }
+    if let Err(e) = write_catalog_baseline(&bpath, &old_text, &catalog) {
+        return Envelope::new("fetch.catalog", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error("E_WRITE", e)]);
     }
     // 与上一份快照 diff
     let mut diff = json!({"added": [], "removed": [], "renamed": [], "alias_changed": []});
@@ -595,49 +661,49 @@ pub fn fetch_catalog_live(root: &Path, snapshot_only: bool) -> Envelope {
             .filter(|n| n.ends_with("-contents.html") && *n != cur_name)
             .collect();
         snaps.sort();
-        if let Some(prev_name) = snaps.last() {
-            if let Some(prev_text) = read_file(&root.join("html").join("_catalog").join(prev_name)) {
-                let prev = parser::parse_catalog(&prev_text);
-                let prev_map: std::collections::BTreeMap<String, Value> = prev
-                    .iter()
-                    .filter_map(|i| {
-                        i.get("slug")
-                            .and_then(|s| s.as_str())
-                            .map(|s| (s.to_string(), i.clone()))
-                    })
-                    .collect();
-                let cur_items = catalog
-                    .get("items")
-                    .and_then(|x| x.as_array())
-                    .cloned()
-                    .unwrap_or_default();
-                let cur_map: std::collections::BTreeMap<String, Value> = cur_items
-                    .iter()
-                    .filter_map(|i| {
-                        i.get("slug")
-                            .and_then(|s| s.as_str())
-                            .map(|s| (s.to_string(), i.clone()))
-                    })
-                    .collect();
-                let added: Vec<String> = cur_map.keys().filter(|k| !prev_map.contains_key(*k)).cloned().collect();
-                let removed: Vec<String> = prev_map.keys().filter(|k| !cur_map.contains_key(*k)).cloned().collect();
-                let mut renamed = Vec::new();
-                let mut alias_changed = Vec::new();
-                for slug in cur_map.keys() {
-                    if let Some(p) = prev_map.get(slug) {
-                        let c = &cur_map[slug];
-                        if p.get("title") != c.get("title") {
-                            renamed.push(json!({"slug": slug, "old": p.get("title"), "new": c.get("title")}));
-                        }
-                        let pa = p.get("alias_of").is_some_and(|x| !x.is_null());
-                        let ca = c.get("alias_of").is_some_and(|x| !x.is_null());
-                        if pa != ca {
-                            alias_changed.push(slug);
-                        }
+        if let Some(prev_name) = snaps.last()
+            && let Some(prev_text) = read_file(&root.join("html").join("_catalog").join(prev_name))
+        {
+            let prev = parser::parse_catalog(&prev_text);
+            let prev_map: std::collections::BTreeMap<String, Value> = prev
+                .iter()
+                .filter_map(|i| {
+                    i.get("slug")
+                        .and_then(|s| s.as_str())
+                        .map(|s| (s.to_string(), i.clone()))
+                })
+                .collect();
+            let cur_items = catalog
+                .get("items")
+                .and_then(|x| x.as_array())
+                .cloned()
+                .unwrap_or_default();
+            let cur_map: std::collections::BTreeMap<String, Value> = cur_items
+                .iter()
+                .filter_map(|i| {
+                    i.get("slug")
+                        .and_then(|s| s.as_str())
+                        .map(|s| (s.to_string(), i.clone()))
+                })
+                .collect();
+            let added: Vec<String> = cur_map.keys().filter(|k| !prev_map.contains_key(*k)).cloned().collect();
+            let removed: Vec<String> = prev_map.keys().filter(|k| !cur_map.contains_key(*k)).cloned().collect();
+            let mut renamed = Vec::new();
+            let mut alias_changed = Vec::new();
+            for slug in cur_map.keys() {
+                if let Some(p) = prev_map.get(slug) {
+                    let c = &cur_map[slug];
+                    if p.get("title") != c.get("title") {
+                        renamed.push(json!({"slug": slug, "old": p.get("title"), "new": c.get("title")}));
+                    }
+                    let pa = p.get("alias_of").is_some_and(|x| !x.is_null());
+                    let ca = c.get("alias_of").is_some_and(|x| !x.is_null());
+                    if pa != ca {
+                        alias_changed.push(slug);
                     }
                 }
-                diff = json!({"added": added, "removed": removed, "renamed": renamed, "alias_changed": alias_changed});
             }
+            diff = json!({"added": added, "removed": removed, "renamed": renamed, "alias_changed": alias_changed});
         }
     }
     Envelope::new("fetch.catalog", EXIT_OK).with_data(json!({
@@ -669,46 +735,119 @@ fn referenced_assets(root: &Path, slug: &str) -> BTreeSet<String> {
         if !HTML_RE.is_match(&txt) {
             continue;
         }
-        let body = COMMENT_RE.replace_all(&txt, "").to_string();
-        for c in ASSET_RE.captures_iter(&body) {
-            let raw = crate::html_entities::unescape(c.get(1).map(|m| m.as_str()).unwrap_or(""));
-            let src = raw
-                .split('#')
-                .next()
-                .unwrap_or("")
-                .split('?')
-                .next()
-                .unwrap_or("")
-                .to_string();
-            if src.is_empty() || src.contains('/') {
-                continue;
-            }
-            if src.starts_with("http")
-                || src.starts_with('.')
-                || src.starts_with("mailto:")
-                || src.starts_with("javascript:")
-            {
-                continue;
-            }
-            if !FILENAME_RE.is_match(&src) {
-                continue;
-            }
-            if src == "index.html" {
-                continue;
-            }
+        for src in parser::package_asset_refs(&txt) {
             refs.insert(src);
         }
     }
     refs
 }
 
-pub fn fetch_audit(root: &Path, slugs: &[String], all: bool, no_fix: bool) -> Envelope {
-    if !no_fix {
-        return Envelope::new("fetch.audit", 3).with_errors(vec![Diagnostic::error(
-            "E_NOT_MIGRATED",
-            "联网补抓尚未迁移；先支持 --no-fix（离线缺件清单）",
-        )]);
+const MAX_AUDIT_ROUNDS: usize = 64;
+
+fn audit_slug<F>(root: &Path, slug: &str, d: &Path, no_fix: bool, fetch: &F) -> (Value, i32)
+where
+    F: Fn(&str) -> Result<(u16, Vec<u8>), String>,
+{
+    let refs = referenced_assets(root, slug);
+    let initial_missing: Vec<String> = refs.iter().filter(|r| !d.join(r.as_str()).is_file()).cloned().collect();
+    if no_fix {
+        let fetchable: Vec<Value> = initial_missing
+            .iter()
+            .map(|r| json!({"asset": r, "http": Value::Null}))
+            .collect();
+        let rc = if fetchable.is_empty() { 0 } else { 1 };
+        return (
+            json!({
+                "slug": slug,
+                "assets": refs.len(),
+                "fixed": [],
+                "missing_default": [],
+                "missing_fetchable": fetchable,
+            }),
+            rc,
+        );
     }
+    let base = crate::fetch::entry::entry_base(slug, None);
+    let mut fixed: Vec<String> = Vec::new();
+    let mut missing_default: Vec<String> = Vec::new();
+    let mut missing_fetchable: Vec<Value> = Vec::new();
+    let mut attempted: HashSet<String> = HashSet::new();
+    let mut converged = false;
+    for _ in 0..MAX_AUDIT_ROUNDS {
+        let pending: Vec<String> = referenced_assets(root, slug)
+            .into_iter()
+            .filter(|r| !d.join(r.as_str()).is_file())
+            .filter(|r| attempted.insert(r.clone()))
+            .collect();
+        if pending.is_empty() {
+            converged = true;
+            break;
+        }
+        for asset in pending {
+            let Some(path) = crate::fetch::entry::safe_join(d, &asset) else {
+                missing_fetchable.push(json!({"asset": asset, "http": Value::Null, "error": "非法资产名"}));
+                continue;
+            };
+            match fetch(&format!("{base}{asset}")) {
+                Ok((200, body)) => match crate::fetch::entry::write_atomic_bytes(&path, &body) {
+                    Ok(()) => fixed.push(asset),
+                    Err(e) => {
+                        let result = json!({
+                            "slug": slug,
+                            "assets": referenced_assets(root, slug).len(),
+                            "fixed": fixed,
+                            "missing_default": missing_default,
+                            "missing_fetchable": missing_fetchable,
+                            "error": format!("写 {asset} 失败：{e}"),
+                        });
+                        return (result, 2);
+                    }
+                },
+                Ok((404, _)) => missing_default.push(asset),
+                Ok((status, _)) => missing_fetchable.push(json!({"asset": asset, "http": status})),
+                Err(e) => missing_fetchable.push(json!({"asset": asset, "http": Value::Null, "error": e})),
+            }
+        }
+    }
+    let leftover: Vec<String> = if converged {
+        Vec::new()
+    } else {
+        referenced_assets(root, slug)
+            .into_iter()
+            .filter(|r| !d.join(r.as_str()).is_file() && !attempted.contains(r))
+            .collect()
+    };
+    let mut result = json!({
+        "slug": slug,
+        "assets": referenced_assets(root, slug).len(),
+        "fixed": fixed,
+        "missing_default": missing_default,
+        "missing_fetchable": missing_fetchable,
+    });
+    let mut rc = if result["missing_fetchable"].as_array().is_some_and(|a| !a.is_empty()) {
+        1
+    } else {
+        0
+    };
+    if !leftover.is_empty() {
+        result["error"] = json!(format!(
+            "闭包补抓超过迭代上限 {MAX_AUDIT_ROUNDS} 轮，仍有缺件：{}",
+            leftover.join(", ")
+        ));
+        rc = 2;
+    }
+    (result, rc)
+}
+
+pub fn fetch_audit(root: &Path, slugs: &[String], all: bool, no_fix: bool) -> Envelope {
+    let fetch = |url: &str| crate::http::get(root, url, None, 3).map_err(|e| e.to_string());
+    fetch_audit_with(root, slugs, all, no_fix, &fetch)
+}
+
+fn fetch_audit_with<F>(root: &Path, slugs: &[String], all: bool, no_fix: bool, fetch: &F) -> Envelope
+where
+    F: Fn(&str) -> Result<(u16, Vec<u8>), String>,
+{
     let mut targets: Vec<String> = if !slugs.is_empty() {
         slugs.to_vec()
     } else if all {
@@ -732,27 +871,20 @@ pub fn fetch_audit(root: &Path, slugs: &[String], all: bool, no_fix: bool) -> En
     let mut results: Vec<Value> = Vec::new();
     let mut code = 0;
     for slug in targets.drain(..) {
+        if !crate::slug::is_valid(&slug) {
+            results.push(json!({"slug": slug, "error": format!("非法 slug: {slug:?}")}));
+            code = code.max(2);
+            continue;
+        }
         let d = root.join("html").join(&slug);
         if !d.is_dir() {
             results.push(json!({"slug": slug, "error": format!("html/{slug} 不存在")}));
             code = code.max(2);
             continue;
         }
-        let refs = referenced_assets(root, &slug);
-        let missing: Vec<String> = refs.iter().filter(|r| !d.join(r.as_str()).is_file()).cloned().collect();
-        let fetchable: Vec<Value> = missing
-            .iter()
-            .map(|r| json!({"asset": r, "http": Value::Null}))
-            .collect();
-        let rc = if fetchable.is_empty() { 0 } else { 1 };
+        let (result, rc) = audit_slug(root, &slug, &d, no_fix, fetch);
         code = code.max(rc);
-        results.push(json!({
-            "slug": slug,
-            "assets": refs.len(),
-            "fixed": [],
-            "missing_default": [],
-            "missing_fetchable": fetchable,
-        }));
+        results.push(result);
     }
     let complete = results
         .iter()
@@ -764,24 +896,20 @@ pub fn fetch_audit(root: &Path, slugs: &[String], all: bool, no_fix: bool) -> En
                     .is_some_and(|a| a.is_empty())
         })
         .count();
-    let missing_fetchable_total: usize = results
-        .iter()
-        .map(|r| {
-            r.get("missing_fetchable")
-                .and_then(|x| x.as_array())
-                .map(|a| a.len())
-                .unwrap_or(0)
-        })
-        .sum();
-    let errors: Vec<Value> = results.iter().filter(|r| r.get("error").is_some()).cloned().collect();
+    let count_total = |key: &str| -> usize {
+        results
+            .iter()
+            .map(|r| r.get(key).and_then(|x| x.as_array()).map(|a| a.len()).unwrap_or(0))
+            .sum()
+    };
     let summary = json!({
         "audited": results.len(),
         "ran_at": crate::checks::en_source::utc_now_iso(),
         "complete": complete,
-        "missing_default_total": 0,
-        "missing_fetchable_total": missing_fetchable_total,
-        "fixed_total": 0,
-        "errors": errors,
+        "missing_default_total": count_total("missing_default"),
+        "missing_fetchable_total": count_total("missing_fetchable"),
+        "fixed_total": count_total("fixed"),
+        "errors": results.iter().filter(|r| r.get("error").is_some()).cloned().collect::<Vec<_>>(),
         "results": results,
     });
     Envelope::new("fetch.audit", code).with_data(summary)
@@ -825,7 +953,9 @@ pub(super) fn select_slugs(
 ) -> Result<(Vec<String>, usize), String> {
     let mut slugs: Vec<String> = match only {
         Some(slug) => {
-            validate_slug(slug).map_err(|e| format!("非法 slug: {e}"))?;
+            if !crate::slug::is_valid(slug) {
+                return Err(format!("非法 slug: {slug:?}"));
+            }
             vec![slug.to_string()]
         }
         None => {
@@ -840,8 +970,8 @@ pub(super) fn select_slugs(
                 .filter(|it| it.get("alias_of").is_none_or(|a| a.is_null()))
                 .filter_map(|it| it.get("slug").and_then(|s| s.as_str()).map(|s| s.to_string()))
                 .collect();
-            for slug in &v {
-                validate_slug(slug).map_err(|e| format!("catalog 含非法 slug: {e}"))?;
+            if let Some(bad) = v.iter().find(|s| !crate::slug::is_valid(s)) {
+                return Err(format!("baseline/catalog.json 含非法 slug: {bad:?}"));
             }
             v.sort();
             v
@@ -1021,5 +1151,283 @@ mod tests {
             rep["catalog"]["renamed"],
             json!([{"slug": "alpha", "old": "alpha", "new": "alpha renamed"}])
         );
+    }
+
+    fn tmp_dir(tag: &str) -> std::path::PathBuf {
+        let nanos = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos())
+            .unwrap_or(0);
+        let dir = std::env::temp_dir().join(format!("sep-fetch-{tag}-{}-{nanos}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).expect("建临时目录");
+        dir
+    }
+
+    /// D-02：上游 200 空壳／改版页解析结果低于护栏必须拒绝写回。
+    #[test]
+    fn catalog_parse_guard_rejects_empty_and_shrunken_results() {
+        let err = catalog_parse_guard(0, 0).unwrap_err();
+        assert!(err.contains("items 0"), "{err}");
+        assert!(catalog_parse_guard(MIN_CATALOG_ITEMS - 1, MIN_CATALOG_ALIASES).is_err());
+        assert!(catalog_parse_guard(MIN_CATALOG_ITEMS, MIN_CATALOG_ALIASES - 1).is_err());
+        assert!(catalog_parse_guard(MIN_CATALOG_ITEMS, MIN_CATALOG_ALIASES).is_ok());
+        assert!(catalog_parse_guard(1877, 653).is_ok());
+    }
+
+    /// D-02：旧基线缺失／损坏／缺 items 一律拒绝写回，不得静默丢 bundle。
+    #[test]
+    fn load_catalog_baseline_rejects_missing_corrupt_and_itemless() {
+        let dir = tmp_dir("old-baseline");
+        let path = dir.join("catalog.json");
+        let missing = load_catalog_baseline(&path).unwrap_err();
+        assert!(missing.contains("不可读"), "{missing}");
+        fs::write(&path, "{ not json").unwrap();
+        let corrupt = load_catalog_baseline(&path).unwrap_err();
+        assert!(corrupt.contains("不可解析"), "{corrupt}");
+        fs::write(&path, r#"{"fetched_at":"x"}"#).unwrap();
+        let itemless = load_catalog_baseline(&path).unwrap_err();
+        assert!(itemless.contains("items"), "{itemless}");
+        fs::write(&path, r#"{"items":[]}"#).unwrap();
+        let (v, raw) = load_catalog_baseline(&path).unwrap();
+        assert_eq!(v["items"], json!([]));
+        assert_eq!(raw, r#"{"items":[]}"#);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// D-02：旧基线备份保留、临时件校验后原子替换。
+    #[test]
+    fn write_catalog_baseline_backs_up_old_and_replaces_atomically() {
+        let dir = tmp_dir("write-baseline");
+        let path = dir.join("catalog.json");
+        let old_text = r#"{"items":[{"slug":"old","bundle":["a.html"]}]}"#;
+        fs::write(&path, old_text).unwrap();
+        let new = json!({"items": [{"slug": "new", "bundle": ["b.html"]}]});
+        write_catalog_baseline(&path, old_text, &new).unwrap();
+        let saved: Value = serde_json::from_str(&fs::read_to_string(&path).unwrap()).unwrap();
+        assert_eq!(saved, new);
+        assert_eq!(
+            fs::read_to_string(path.with_extension("json.bak")).unwrap(),
+            old_text,
+            "上一版基线须落备份"
+        );
+        assert!(!path.with_extension("json.tmp").exists(), "成功后不得留临时件");
+        assert!(!path.with_extension("json.bak.tmp").exists(), "备份临时件须清理");
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// D-02：写盘失败必须显式返回 Err（旧实现 if let Ok + let _ 静默成功）。
+    #[test]
+    fn write_catalog_baseline_propagates_replace_failure_and_cleans_tmp() {
+        let dir = tmp_dir("write-fail");
+        let path = dir.join("catalog.json");
+        // 目标路径被目录占据，rename 必败（跨平台模拟只读／占用写失败）。
+        fs::create_dir_all(&path).unwrap();
+        let err = write_catalog_baseline(&path, r#"{"items":[]}"#, &json!({"items": [{"slug": "new"}]})).unwrap_err();
+        assert!(err.contains("替换"), "{err}");
+        assert!(!path.with_extension("json.tmp").exists(), "失败须清理临时文件");
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// D-20：最小漂移夹具（空快照 vs 空基线，changed=false）。
+    fn drift_root(tag: &str) -> std::path::PathBuf {
+        let dir = tmp_dir(tag);
+        fs::create_dir_all(dir.join("html/_catalog")).unwrap();
+        fs::write(dir.join("html/_catalog/2026-01-01-contents.html"), "").unwrap();
+        fs::create_dir_all(dir.join("baseline")).unwrap();
+        fs::write(
+            dir.join("baseline/catalog.json"),
+            r#"{"items":[],"alias_rows":[],"cluster_mothers":[]}"#,
+        )
+        .unwrap();
+        fs::create_dir_all(dir.join("zh")).unwrap();
+        fs::write(dir.join("zh/SUMMARY.md"), "").unwrap();
+        fs::write(dir.join("zh/mu-lu-s.md"), "").unwrap();
+        dir
+    }
+
+    /// D-20：--json-out／--md 自动建父目录并原子落盘；失败时返回显式 E_WRITE。
+    #[test]
+    fn catalog_drift_creates_report_parents_and_writes_files() {
+        let root = drift_root("drift-out");
+        let out_json = root.join("reports/nested/drift.json");
+        let out_md = root.join("reports/nested/drift.md");
+        let json_s = out_json.to_string_lossy().to_string();
+        let md_s = out_md.to_string_lossy().to_string();
+        let env = catalog_drift(
+            &root,
+            false,
+            Some("html/_catalog/2026-01-01-contents.html"),
+            false,
+            Some(json_s.as_str()),
+            Some(md_s.as_str()),
+        );
+        assert_eq!(env.exit_code, 0, "{:?}", env.errors);
+        let saved: Value = serde_json::from_str(&fs::read_to_string(&out_json).expect("读 json 报告")).expect("解析");
+        assert!(saved.get("catalog").is_some(), "{saved}");
+        let md = fs::read_to_string(&out_md).expect("读 md 报告");
+        assert!(md.contains("上游目录漂移巡检"), "{md}");
+        let leftover: Vec<String> = fs::read_dir(root.join("reports/nested"))
+            .expect("read dir")
+            .filter_map(|e| e.ok())
+            .map(|e| e.file_name().to_string_lossy().to_string())
+            .filter(|n| n.contains(".tmp"))
+            .collect();
+        assert!(leftover.is_empty(), "不得残留临时件：{leftover:?}");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    /// D-20：报告目标不可写（被目录占据）必须显式失败，不得静默返回 changed 退出码。
+    #[test]
+    fn catalog_drift_reports_write_failure_with_e_write() {
+        let root = drift_root("drift-fail");
+        let blocked = root.join("blocked");
+        fs::create_dir_all(&blocked).unwrap();
+        let blocked_s = blocked.to_string_lossy().to_string();
+        let env = catalog_drift(
+            &root,
+            false,
+            Some("html/_catalog/2026-01-01-contents.html"),
+            false,
+            Some(blocked_s.as_str()),
+            None,
+        );
+        assert_eq!(env.exit_code, EXIT_DATA_ERROR, "{:?}", env.errors);
+        assert!(env.errors.iter().any(|e| e.code == "E_WRITE"), "{:?}", env.errors);
+        // md 路径失败同样显式报错（json 已成功写入后仍需中止返回错误）
+        let out_json = root.join("r.json");
+        let json_s = out_json.to_string_lossy().to_string();
+        let env2 = catalog_drift(
+            &root,
+            false,
+            Some("html/_catalog/2026-01-01-contents.html"),
+            false,
+            Some(json_s.as_str()),
+            Some(blocked_s.as_str()),
+        );
+        assert_eq!(env2.exit_code, EXIT_DATA_ERROR, "{:?}", env2.errors);
+        assert!(env2.errors.iter().any(|e| e.code == "E_WRITE"), "{:?}", env2.errors);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    /// D-16：联网补抓闭包抓回全部缺件（含次级页新引用与 404 缺省件），迭代至不动点。
+    #[test]
+    fn fetch_audit_fix_closure_reaches_fixed_point() {
+        let dir = tmp_dir("audit-fix");
+        let pkg = dir.join("html/pkg");
+        fs::create_dir_all(&pkg).unwrap();
+        fs::write(
+            pkg.join("index.html"),
+            r#"<html><body><a href="a.html">a</a><img src="pic.png"><img src="gone.png"></body></html>"#,
+        )
+        .unwrap();
+        let serve = |url: &str| -> Result<(u16, Vec<u8>), String> {
+            let tail = url.rsplit('/').next().unwrap_or("");
+            match tail {
+                "a.html" => Ok((
+                    200,
+                    br#"<html><body><a href="b.html">b</a><img src="deep.png"></body></html>"#.to_vec(),
+                )),
+                "b.html" => Ok((200, br#"<html><body><img src="last.png"></body></html>"#.to_vec())),
+                "pic.png" => Ok((200, b"PIC".to_vec())),
+                "deep.png" => Ok((200, b"DEEP".to_vec())),
+                "last.png" => Ok((200, b"LAST".to_vec())),
+                "gone.png" => Ok((404, Vec::new())),
+                _ => Ok((404, Vec::new())),
+            }
+        };
+        let env = fetch_audit_with(&dir, &["pkg".to_string()], false, false, &serve);
+        assert_eq!(env.exit_code, 0, "{env:?}");
+        let r = &env.data["results"][0];
+        let fixed: Vec<&str> = r["fixed"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(Value::as_str)
+            .collect();
+        for asset in ["a.html", "b.html", "pic.png", "deep.png", "last.png"] {
+            assert!(fixed.contains(&asset), "fixed 缺 {asset}: {fixed:?}");
+            assert!(pkg.join(asset).is_file(), "应落盘 {asset}");
+        }
+        assert_eq!(r["missing_default"], json!(["gone.png"]));
+        assert!(r["missing_fetchable"].as_array().unwrap().is_empty());
+        assert!(r.get("error").is_none());
+        assert_eq!(env.data["fixed_total"], 5);
+        assert_eq!(env.data["missing_default_total"], 1);
+        assert_eq!(env.data["missing_fetchable_total"], 0);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// D-16：--no-fix 保持离线只读，不发起任何补抓请求。
+    #[test]
+    fn fetch_audit_no_fix_is_offline() {
+        let dir = tmp_dir("audit-no-fix");
+        let pkg = dir.join("html/pkg");
+        fs::create_dir_all(&pkg).unwrap();
+        fs::write(pkg.join("index.html"), r#"<html><body><img src="x.png"></body></html>"#).unwrap();
+        let calls = std::cell::Cell::new(0usize);
+        let serve = |_url: &str| -> Result<(u16, Vec<u8>), String> {
+            calls.set(calls.get() + 1);
+            Ok((200, Vec::new()))
+        };
+        let env = fetch_audit_with(&dir, &["pkg".to_string()], false, true, &serve);
+        assert_eq!(calls.get(), 0, "--no-fix 不得联网");
+        assert_eq!(env.exit_code, 1);
+        assert_eq!(
+            env.data["results"][0]["missing_fetchable"],
+            json!([{"asset": "x.png", "http": null}])
+        );
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// D-16：闭包深度超限必须显式报错，不得静默停止。
+    #[test]
+    fn fetch_audit_fix_closure_cap_is_error() {
+        let dir = tmp_dir("audit-cap");
+        let pkg = dir.join("html/chain");
+        fs::create_dir_all(&pkg).unwrap();
+        fs::write(
+            pkg.join("index.html"),
+            r#"<html><body><a href="a0.html">a</a></body></html>"#,
+        )
+        .unwrap();
+        let serve = |url: &str| -> Result<(u16, Vec<u8>), String> {
+            let tail = url.rsplit('/').next().unwrap_or("");
+            if let Some(n) = tail
+                .strip_prefix('a')
+                .and_then(|s| s.strip_suffix(".html"))
+                .and_then(|s| s.parse::<usize>().ok())
+                && n < 70
+            {
+                return Ok((
+                    200,
+                    format!(r#"<html><body><a href="a{}.html">a</a></body></html>"#, n + 1).into_bytes(),
+                ));
+            }
+            Ok((404, Vec::new()))
+        };
+        let env = fetch_audit_with(&dir, &["chain".to_string()], false, false, &serve);
+        assert_eq!(env.exit_code, 2, "{env:?}");
+        let err = env.data["results"][0]["error"].as_str().unwrap_or("");
+        assert!(err.contains("迭代上限"), "{env:?}");
+        assert!(!env.data["errors"].as_array().unwrap().is_empty());
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn referenced_assets_uses_parser_for_single_quotes_srcset_and_css() {
+        let dir = tmp_dir("refs-parser");
+        let pkg = dir.join("html/demo");
+        fs::create_dir_all(&pkg).unwrap();
+        fs::write(
+            pkg.join("index.html"),
+            r#"<!DOCTYPE html><html><body><img src='a.png'><img srcset="b.png 1x"><div style="background:url('c.png')"></div><a href='notes.html'>n</a></body></html>"#,
+        )
+        .unwrap();
+        let refs = referenced_assets(&dir, "demo");
+        for want in ["a.png", "b.png", "c.png", "notes.html"] {
+            assert!(refs.contains(want), "缺少 {want}：{refs:?}");
+        }
+        let _ = fs::remove_dir_all(&dir);
     }
 }

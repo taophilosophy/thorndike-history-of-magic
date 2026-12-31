@@ -42,8 +42,16 @@ pub fn run(root: &Path, pool: Option<&str>, manifest: Option<&str>) -> Envelope 
         )]);
     }
     let manifest_path = match manifest {
-        Some(p) => Some(root.join(p)),
-        None => latest_manifest(root),
+        Some(p) => root.join(p),
+        None => match latest_manifest(root) {
+            Some(p) => p,
+            None => {
+                return Envelope::new("check.term-pool", EXIT_INPUT_MISSING).with_errors(vec![Diagnostic::error(
+                    "E_INPUT_MISSING",
+                    format!("未找到 prescreen manifest（{RESULTS}/prescreen-*.json）；用 --manifest 指定"),
+                )]);
+            }
+        },
     };
     let Ok(text) = std::fs::read_to_string(&pool_path) else {
         return Envelope::new("check.term-pool", EXIT_INPUT_MISSING).with_errors(vec![Diagnostic::error(
@@ -53,20 +61,22 @@ pub fn run(root: &Path, pool: Option<&str>, manifest: Option<&str>) -> Envelope 
     };
     let pool_json: Value = match serde_json::from_str(&text) {
         Ok(v) => v,
-        Err(err) => {
+        Err(e) => {
             return Envelope::new("check.term-pool", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
-                "E_DATA_ERROR",
-                format!("候选池不是有效 JSON: {}: {err}", pool_path.display()),
+                "E_PARSE",
+                format!("候选池不可解析: {} ({e})", pool_path.display()),
             )]);
         }
     };
-    let Some(cands) = pool_json.get("candidates").and_then(Value::as_array) else {
-        return Envelope::new("check.term-pool", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
-            "E_DATA_ERROR",
-            format!("候选池缺少 candidates 数组: {}", pool_path.display()),
-        )]);
+    let cands = match pool_json.get("candidates").and_then(Value::as_array) {
+        Some(arr) => arr.clone(),
+        None => {
+            return Envelope::new("check.term-pool", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
+                "E_DATA_ERROR",
+                format!("候选池缺少 candidates 数组: {}", pool_path.display()),
+            )]);
+        }
     };
-    let cands = cands.clone();
 
     let mut regress: Vec<(String, String)> = Vec::new();
     for c in &cands {
@@ -84,65 +94,43 @@ pub fn run(root: &Path, pool: Option<&str>, manifest: Option<&str>) -> Envelope 
         }
     }
 
-    let needs_manifest = cands.iter().any(|c| {
-        c.get("status")
-            .and_then(Value::as_str)
-            .is_some_and(|s| s.starts_with("rejected:自动预筛"))
-    });
-    let manifest_keys: Option<HashSet<String>> = match manifest_path.as_ref() {
-        Some(p) => {
-            let text = match std::fs::read_to_string(p) {
-                Ok(t) => t,
-                Err(err) => {
-                    return Envelope::new("check.term-pool", EXIT_INPUT_MISSING).with_errors(vec![Diagnostic::error(
-                        "E_INPUT_MISSING",
-                        format!("读 manifest 失败 {}: {err}", p.display()),
-                    )]);
-                }
-            };
-            let m: Value = match serde_json::from_str(&text) {
-                Ok(v) => v,
-                Err(err) => {
-                    return Envelope::new("check.term-pool", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
-                        "E_DATA_ERROR",
-                        format!("manifest 非法 JSON {}: {err}", p.display()),
-                    )]);
-                }
-            };
-            let mut keys = HashSet::new();
-            if let Some(rej) = m.get("rejected").and_then(Value::as_object) {
-                for list in rej.values() {
-                    if let Some(arr) = list.as_array() {
-                        for k in arr {
-                            if let Some(s) = k.as_str() {
-                                keys.insert(norm_key(s));
-                            }
-                        }
+    let Ok(manifest_text) = std::fs::read_to_string(&manifest_path) else {
+        return Envelope::new("check.term-pool", EXIT_INPUT_MISSING).with_errors(vec![Diagnostic::error(
+            "E_INPUT_MISSING",
+            format!("读 manifest 失败: {}", manifest_path.display()),
+        )]);
+    };
+    let manifest_json: Value = match serde_json::from_str(&manifest_text) {
+        Ok(v) => v,
+        Err(e) => {
+            return Envelope::new("check.term-pool", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
+                "E_PARSE",
+                format!("manifest 不可解析: {} ({e})", manifest_path.display()),
+            )]);
+        }
+    };
+    let mut manifest_keys: HashSet<String> = HashSet::new();
+    if let Some(rej) = manifest_json.get("rejected").and_then(Value::as_object) {
+        for list in rej.values() {
+            if let Some(arr) = list.as_array() {
+                for k in arr {
+                    if let Some(s) = k.as_str() {
+                        manifest_keys.insert(norm_key(s));
                     }
                 }
             }
-            Some(keys)
         }
-        None if needs_manifest => {
-            return Envelope::new("check.term-pool", EXIT_INPUT_MISSING).with_errors(vec![Diagnostic::error(
-                "E_INPUT_MISSING",
-                "存在自动预筛拒绝条目但缺少 prescreen manifest",
-            )]);
-        }
-        None => None,
-    };
+    }
 
     let mut orphan: Vec<String> = Vec::new();
-    if let Some(keys) = &manifest_keys {
-        for c in &cands {
-            let status = c.get("status").and_then(Value::as_str).unwrap_or("");
-            if !status.starts_with("rejected:自动预筛") {
-                continue;
-            }
-            let en = c.get("en").and_then(Value::as_str).unwrap_or("");
-            if !keys.contains(&norm_key(en)) {
-                orphan.push(en.to_string());
-            }
+    for c in &cands {
+        let status = c.get("status").and_then(Value::as_str).unwrap_or("");
+        if !status.starts_with("rejected:自动预筛") {
+            continue;
+        }
+        let en = c.get("en").and_then(Value::as_str).unwrap_or("");
+        if !manifest_keys.contains(&norm_key(en)) {
+            orphan.push(en.to_string());
         }
     }
     let i1_count = regress.len();
@@ -152,8 +140,8 @@ pub fn run(root: &Path, pool: Option<&str>, manifest: Option<&str>) -> Envelope 
     let mut env = Envelope::new("check.term-pool", code).with_data(json!({
         "pool": pool_path.strip_prefix(root).unwrap_or(&pool_path).to_string_lossy().replace('\\', "/"),
         "candidates": cands.len(),
-        "manifest": manifest_path.as_ref().map(|p| p.strip_prefix(root).unwrap_or(p).to_string_lossy().replace('\\', "/")),
-        "manifest_keys": manifest_keys.as_ref().map(HashSet::len),
+        "manifest": manifest_path.strip_prefix(root).unwrap_or(&manifest_path).to_string_lossy().replace('\\', "/"),
+        "manifest_keys": manifest_keys.len(),
         "i1_ok": i1_count == 0,
         "i1_count": i1_count,
         "i1": regress.iter().map(|(t, e)| json!({"type": t, "en": e})).collect::<Vec<_>>(),
@@ -282,5 +270,58 @@ mod tests {
                 .ends_with("prescreen-2026-12-01.json")
         );
         fs::remove_dir_all(&root).expect("cleanup");
+    }
+
+    #[test]
+    fn invalid_pool_json_reports_data_error() {
+        let root = unique("badpool");
+        write(&root, "tasks/term-pool.json", "{not json");
+        write(
+            &root,
+            "specs/008-terminology-campaign/results/prescreen-2026-12-01.json",
+            &json!({"rejected": {}}).to_string(),
+        );
+        let env = run(&root, None, None);
+        assert_eq!(env.exit_code, EXIT_DATA_ERROR);
+        assert!(!env.errors.is_empty());
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn pool_missing_candidates_array_reports_data_error() {
+        let root = unique("nocands");
+        write(&root, "tasks/term-pool.json", "{}");
+        write(
+            &root,
+            "specs/008-terminology-campaign/results/prescreen-2026-12-01.json",
+            &json!({"rejected": {}}).to_string(),
+        );
+        let env = run(&root, None, None);
+        assert_eq!(env.exit_code, EXIT_DATA_ERROR);
+        assert!(!env.errors.is_empty());
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn missing_manifest_reports_input_missing() {
+        let root = unique("nomanifest");
+        write(&root, "tasks/term-pool.json", &json!({"candidates": []}).to_string());
+        let env = run(&root, None, None);
+        assert_eq!(env.exit_code, EXIT_INPUT_MISSING);
+        assert!(!env.errors.is_empty());
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn unreadable_or_invalid_manifest_is_reported() {
+        let root = unique("badmanifest");
+        write(&root, "tasks/term-pool.json", &json!({"candidates": []}).to_string());
+        let rel = "specs/008-terminology-campaign/results/prescreen-2026-12-01.json";
+        let missing = run(&root, None, Some(rel));
+        assert_eq!(missing.exit_code, EXIT_INPUT_MISSING, "{:?}", missing.errors);
+        write(&root, rel, "{bad json");
+        let invalid = run(&root, None, None);
+        assert_eq!(invalid.exit_code, EXIT_DATA_ERROR, "{:?}", invalid.errors);
+        fs::remove_dir_all(&root).ok();
     }
 }

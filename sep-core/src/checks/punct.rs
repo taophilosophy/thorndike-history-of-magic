@@ -1,9 +1,8 @@
-#![allow(clippy::collapsible_if)]
 //! q6 标点扫描器（064 T090；`tools/punct_audit.py` 移植）。
 //! 形态可机判，语义类只出告警；`--init` 写 `state/axis/<slug>.punct.json`。
 
 use crate::axis;
-use crate::{Diagnostic, EXIT_OK, EXIT_VIOLATION, Envelope};
+use crate::{Diagnostic, EXIT_DATA_ERROR, EXIT_INPUT_MISSING, EXIT_OK, EXIT_VIOLATION, Envelope};
 use regex::Regex;
 use serde::Serialize;
 use serde_json::{Value, json};
@@ -78,29 +77,32 @@ fn default_hard() -> HashSet<String> {
         .collect()
 }
 
-fn load_rules(root: &Path) -> Rules {
+fn load_rules(root: &Path) -> Result<Rules, String> {
     let mut clauses = HashMap::new();
     let mut hard = default_hard();
     let path = root.join("tools").join("data").join("punct-rules.json");
-    if let Some(text) = axis::read_doc(&path) {
-        if let Ok(v) = serde_json::from_str::<Value>(&text) {
-            if let Some(m) = v.get("clauses").and_then(|x| x.as_object()) {
-                for (k, val) in m {
-                    if let Some(s) = val.as_str() {
-                        clauses.insert(k.clone(), s.to_string());
-                    }
-                }
-            }
-            if let Some(a) = v.get("hard").and_then(|x| x.as_array()) {
-                for x in a {
-                    if let Some(s) = x.as_str() {
-                        hard.insert(s.to_string());
-                    }
-                }
+    let bytes = fs::read(&path).map_err(|e| format!("读规则文件失败 {}：{e}", path.display()))?;
+    let bytes = bytes.strip_prefix(&[0xef, 0xbb, 0xbf]).unwrap_or(&bytes);
+    let text = String::from_utf8_lossy(bytes);
+    let v: Value = serde_json::from_str(&text).map_err(|e| format!("解析规则文件失败 {}：{e}", path.display()))?;
+    if !v.is_object() {
+        return Err(format!("解析规则文件失败 {}：顶层须为对象", path.display()));
+    }
+    if let Some(m) = v.get("clauses").and_then(|x| x.as_object()) {
+        for (k, val) in m {
+            if let Some(s) = val.as_str() {
+                clauses.insert(k.clone(), s.to_string());
             }
         }
     }
-    Rules { clauses, hard }
+    if let Some(a) = v.get("hard").and_then(|x| x.as_array()) {
+        for x in a {
+            if let Some(s) = x.as_str() {
+                hard.insert(s.to_string());
+            }
+        }
+    }
+    Ok(Rules { clauses, hard })
 }
 
 fn line_of_chars(masked: &[char], pos: usize) -> usize {
@@ -372,6 +374,28 @@ fn report_path(root: &Path, slug: &str) -> PathBuf {
     root.join("state").join("axis").join(format!("{slug}.punct.json"))
 }
 
+fn write_atomic(path: &Path, text: &str) -> Result<(), String> {
+    let dir = path.parent().ok_or_else(|| format!("无父目录：{}", path.display()))?;
+    fs::create_dir_all(dir).map_err(|e| format!("建目录失败 {}：{e}", dir.display()))?;
+    let name = path.file_name().and_then(|x| x.to_str()).unwrap_or("punct");
+    let tmp = dir.join(format!(".{name}.{}.tmp", std::process::id()));
+    if let Err(e) = fs::write(&tmp, text) {
+        let _ = fs::remove_file(&tmp);
+        return Err(format!("写临时文件失败 {}：{e}", tmp.display()));
+    }
+    let res = match fs::rename(&tmp, path) {
+        Ok(()) => Ok(()),
+        Err(_) if path.exists() => fs::remove_file(path)
+            .map_err(|e| format!("替换前删除旧文件失败 {}：{e}", path.display()))
+            .and_then(|()| fs::rename(&tmp, path).map_err(|e| format!("替换失败 {}：{e}", path.display()))),
+        Err(e) => Err(format!("替换失败 {}：{e}", path.display())),
+    };
+    if res.is_err() {
+        let _ = fs::remove_file(&tmp);
+    }
+    res
+}
+
 fn merge(root: &Path, fresh: &mut Manifest) {
     let Some(text) = axis::read_doc(&report_path(root, &fresh.slug)) else {
         return;
@@ -390,10 +414,11 @@ fn merge(root: &Path, fresh: &mut Manifest) {
     }
     for it in &mut fresh.issues {
         let k = (it.rule.to_string(), it.line as u64, it.detail.clone());
-        if let Some(v) = old.get(&k) {
-            if !v.is_empty() && v != "pending" {
-                it.verdict = v.clone();
-            }
+        if let Some(v) = old.get(&k)
+            && !v.is_empty()
+            && v != "pending"
+        {
+            it.verdict = v.clone();
         }
     }
 }
@@ -427,17 +452,37 @@ pub fn run(root: &Path, paths: Option<&[String]>, init: bool, gate_flag: bool, o
     if targets.is_empty() && paths.is_some() {
         return Envelope::new("audit.punct", 2).with_errors(vec![Diagnostic::error("E_INPUT", "需要路径或 --all")]);
     }
-    let rules = load_rules(root);
+    let rules = match load_rules(root) {
+        Ok(r) => r,
+        Err(err) => {
+            return Envelope::new("audit.punct", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error("E_RULES", err)]);
+        }
+    };
     let fp_list = super::false_positives::List::load(root);
     let mut fp_suppressed = 0usize;
     let mut files = Vec::new();
     let mut problems = Vec::new();
+    let mut docs: Vec<(PathBuf, String, String)> = Vec::with_capacity(targets.len());
+    let mut read_errors = Vec::new();
     for p in targets {
         let rel = p
             .strip_prefix(root)
             .map(|x| x.to_string_lossy().replace('\\', "/"))
             .unwrap_or_else(|_| p.to_string_lossy().replace('\\', "/"));
-        let text = axis::read_doc(&p).unwrap_or_default();
+        match axis::read_doc(&p) {
+            Some(text) => docs.push((p, rel, text)),
+            None => read_errors.push(format!("读取失败：{rel}")),
+        }
+    }
+    if !read_errors.is_empty() {
+        return Envelope::new("audit.punct", EXIT_INPUT_MISSING).with_errors(
+            read_errors
+                .into_iter()
+                .map(|e| Diagnostic::error("E_READ", e))
+                .collect(),
+        );
+    }
+    for (p, rel, text) in docs {
         let slug = axis::slug_of(&p);
         let mut data = scan_text(&text, &slug, &rules);
         let lines: Vec<&str> = text.lines().collect();
@@ -450,12 +495,22 @@ pub fn run(root: &Path, paths: Option<&[String]>, init: bool, gate_flag: bool, o
         fp_suppressed += suppressed_here;
         if init {
             merge(root, &mut data);
-            let dir = root.join("state").join("axis");
-            let _ = fs::create_dir_all(&dir);
             let mut payload = serde_json::to_value(&data).unwrap_or(json!({}));
             payload["false_positive_list"] = fp_list.summary(suppressed_here);
-            if let Ok(text) = serde_json::to_string_pretty(&payload) {
-                let _ = fs::write(report_path(root, &slug), text + "\n");
+            let text = match serde_json::to_string_pretty(&payload) {
+                Ok(t) => format!("{t}\n"),
+                Err(err) => {
+                    return Envelope::new("audit.punct", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
+                        "E_WRITE",
+                        format!("{slug}: 报告序列化失败：{err}"),
+                    )]);
+                }
+            };
+            if let Err(err) = write_atomic(&report_path(root, &slug), &text) {
+                return Envelope::new("audit.punct", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
+                    "E_WRITE",
+                    format!("{slug}: 报告写入失败：{err}"),
+                )]);
             }
         }
         if gate_flag {
@@ -480,22 +535,34 @@ pub fn run(root: &Path, paths: Option<&[String]>, init: bool, gate_flag: bool, o
         files,
         problems: problems.clone(),
     };
+    let mut out_error: Option<String> = None;
+    if let Some(out) = out {
+        let path = root.join(out);
+        match serde_json::to_string_pretty(&report) {
+            Ok(text) => {
+                if let Err(err) = write_atomic(&path, &(text + "\n")) {
+                    out_error = Some(format!("--out 写入失败：{err}"));
+                }
+            }
+            Err(err) => out_error = Some(format!("--out 序列化失败：{err}")),
+        }
+    }
     let fp_errors = fp_list.error_diagnostics();
     let gate_failed = gate_flag && !problems.is_empty();
-    let exit = if !fp_errors.is_empty() || gate_failed {
+    let exit = if out_error.is_some() {
+        EXIT_DATA_ERROR
+    } else if !fp_errors.is_empty() || gate_failed {
         EXIT_VIOLATION
     } else {
         EXIT_OK
     };
-    if let Some(out) = out {
-        if let Ok(text) = serde_json::to_string_pretty(&report) {
-            let _ = fs::write(root.join(out), text + "\n");
-        }
-    }
     let mut payload = serde_json::to_value(&report).unwrap_or(json!({}));
     payload["false_positive_list"] = fp_list.summary(fp_suppressed);
     let mut envelope = Envelope::new("audit.punct", exit).with_data(payload);
     let mut diagnostics = fp_errors;
+    if let Some(err) = out_error {
+        diagnostics.push(Diagnostic::error("E_WRITE", err));
+    }
     if gate_failed {
         diagnostics.push(Diagnostic::error("E_PUNCT", format!("{} 项未处置", problems.len())));
     }
@@ -581,6 +648,11 @@ mod tests {
         .expect("write list");
     }
 
+    fn write_rules(root: &Path, body: &str) {
+        fs::create_dir_all(root.join("tools/data")).expect("data dir");
+        fs::write(root.join("tools/data/punct-rules.json"), body).expect("write rules");
+    }
+
     #[test]
     fn false_positive_list_suppresses_page_and_isbn_ranges() {
         let root = temp_root("fp");
@@ -595,6 +667,7 @@ mod tests {
             r#"{"detector":"punct","rule":"P-13","scope":"line","pattern":"(pp?\\.|页)[^。；]{0,12}[0-9]+[[:space:]]*[–—-][[:space:]]*[0-9]+","reason":"fixture","date":"2026-12-05"},
                {"detector":"punct","rule":"P-13","scope":"line","pattern":"(ISBN|书号)[^。；]{0,50}","reason":"fixture","date":"2026-12-17"}"#,
         );
+        write_rules(&root, "{}");
         let paths = ["zh/p/test.md".to_string()];
         let env = run(&root, Some(&paths[..]), false, false, None);
         assert_eq!(env.exit_code, EXIT_OK, "{:?}", env.errors);
@@ -619,6 +692,7 @@ mod tests {
         let root = temp_root("fp-missing");
         fs::create_dir_all(root.join("zh/p")).expect("zh dir");
         fs::write(root.join("zh/p/test.md"), "## 1. 节\n\n见 12-34。\n").expect("write zh");
+        write_rules(&root, "{}");
         let paths = ["zh/p/test.md".to_string()];
         let env = run(&root, Some(&paths[..]), false, false, None);
         assert_eq!(env.exit_code, EXIT_VIOLATION, "缺词表应判红");
@@ -633,6 +707,164 @@ mod tests {
             env.data["false_positive_list"]["errors"]
                 .as_array()
                 .is_some_and(|a| a.iter().any(|x| x.as_str().is_some_and(|s| s.contains("词表缺失"))))
+        );
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    fn punct_fixture(tag: &str) -> (PathBuf, String) {
+        let root = temp_root(tag);
+        fs::create_dir_all(root.join("zh/p")).expect("zh dir");
+        fs::write(root.join("zh/p/test.md"), "## 1. 节\n\n见 12-34。\n").expect("write zh");
+        write_list(&root, "");
+        write_rules(&root, "{}");
+        (root, "zh/p/test.md".to_string())
+    }
+
+    #[cfg(windows)]
+    struct PunctFileLock {
+        _file: fs::File,
+    }
+
+    #[cfg(windows)]
+    fn lock_read_denied_p(path: &Path) -> PunctFileLock {
+        use std::os::windows::fs::OpenOptionsExt;
+        let file = fs::OpenOptions::new()
+            .read(true)
+            .share_mode(0)
+            .open(path)
+            .expect("锁定文件失败");
+        PunctFileLock { _file: file }
+    }
+
+    #[cfg(unix)]
+    struct PunctFileLock {
+        path: PathBuf,
+    }
+
+    #[cfg(unix)]
+    fn lock_read_denied_p(path: &Path) -> PunctFileLock {
+        use std::os::unix::fs::PermissionsExt;
+        fs::set_permissions(path, fs::Permissions::from_mode(0o000)).expect("修改权限失败");
+        PunctFileLock {
+            path: path.to_path_buf(),
+        }
+    }
+
+    #[cfg(unix)]
+    impl Drop for PunctFileLock {
+        fn drop(&mut self) {
+            use std::os::unix::fs::PermissionsExt;
+            let _ = fs::set_permissions(&self.path, fs::Permissions::from_mode(0o644));
+        }
+    }
+
+    #[cfg(any(windows, unix))]
+    #[test]
+    fn read_failure_is_explicit_and_preserves_report() {
+        let (root, rel) = punct_fixture("unreadable");
+        let mp = root.join("state/axis/test.punct.json");
+        fs::create_dir_all(mp.parent().unwrap()).unwrap();
+        let old = "{\"schema\":\"punct-report/v1\",\"slug\":\"test\",\"issues\":[{\"rule\":\"P-13\",\"line\":1,\"detail\":\"旧\",\"verdict\":\"waived\"}]}";
+        fs::write(&mp, old).unwrap();
+        let lock = lock_read_denied_p(&root.join(&rel));
+        let paths = [rel];
+        let env = run(&root, Some(&paths[..]), true, false, None);
+        drop(lock);
+        assert_eq!(env.exit_code, EXIT_INPUT_MISSING, "{:?}", env.errors);
+        assert!(
+            env.errors
+                .iter()
+                .any(|e| e.code == "E_READ" && e.message.contains("读取失败")),
+            "{:?}",
+            env.errors
+        );
+        assert_eq!(fs::read_to_string(&mp).unwrap(), old, "读失败不得清空既有报告");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn init_write_failure_is_reported_and_leaves_no_tmp() {
+        let (root, rel) = punct_fixture("write-fail");
+        let mp = root.join("state/axis/test.punct.json");
+        fs::create_dir_all(&mp).unwrap();
+        let paths = [rel];
+        let env = run(&root, Some(&paths[..]), true, false, None);
+        assert_eq!(env.exit_code, EXIT_DATA_ERROR, "{:?}", env.errors);
+        assert!(env.errors.iter().any(|e| e.code == "E_WRITE"), "{:?}", env.errors);
+        assert!(
+            fs::read_dir(root.join("state/axis"))
+                .unwrap()
+                .filter_map(Result::ok)
+                .all(|e| !e.file_name().to_string_lossy().contains(".tmp")),
+            "残留临时文件"
+        );
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn missing_punct_rules_is_error_not_default_fallback() {
+        let root = temp_root("rules-missing");
+        fs::create_dir_all(root.join("zh/p")).expect("zh dir");
+        fs::write(root.join("zh/p/test.md"), "## 1. 节\n\n普通正文。\n").expect("write zh");
+        write_list(&root, "");
+        let paths = ["zh/p/test.md".to_string()];
+        let env = run(&root, Some(&paths[..]), false, false, None);
+        assert_eq!(env.exit_code, EXIT_DATA_ERROR, "{:?}", env.errors);
+        assert!(
+            env.errors
+                .iter()
+                .any(|e| e.code == "E_RULES" && e.message.contains("读规则文件失败")),
+            "{:?}",
+            env.errors
+        );
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn invalid_punct_rules_is_error_not_default_fallback() {
+        let root = temp_root("rules-invalid");
+        fs::create_dir_all(root.join("zh/p")).expect("zh dir");
+        fs::write(root.join("zh/p/test.md"), "## 1. 节\n\n普通正文。\n").expect("write zh");
+        write_list(&root, "");
+        write_rules(&root, "{broken");
+        let paths = ["zh/p/test.md".to_string()];
+        let env = run(&root, Some(&paths[..]), false, false, None);
+        assert_eq!(env.exit_code, EXIT_DATA_ERROR, "{:?}", env.errors);
+        assert!(
+            env.errors
+                .iter()
+                .any(|e| e.code == "E_RULES" && e.message.contains("解析规则文件失败")),
+            "{:?}",
+            env.errors
+        );
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn punct_out_write_is_atomic_and_reports_failure() {
+        let (root, rel) = punct_fixture("out");
+        let paths = [rel];
+        fs::write(root.join("blocked"), "file blocks dir").expect("blocker");
+        let env = run(&root, Some(&paths[..]), false, false, Some("blocked/report.json"));
+        assert_eq!(env.exit_code, EXIT_DATA_ERROR, "{:?}", env.errors);
+        assert!(
+            env.errors
+                .iter()
+                .any(|e| e.code == "E_WRITE" && e.message.contains("--out")),
+            "{:?}",
+            env.errors
+        );
+        fs::remove_file(root.join("blocked")).unwrap();
+        let env = run(&root, Some(&paths[..]), false, false, Some("blocked/report.json"));
+        assert_eq!(env.exit_code, EXIT_OK, "{:?}", env.errors);
+        let text = fs::read_to_string(root.join("blocked/report.json")).expect("out report");
+        assert!(text.contains("\"schema\": \"punct-audit/v1\""), "{text}");
+        assert!(
+            fs::read_dir(root.join("blocked"))
+                .expect("list out")
+                .filter_map(Result::ok)
+                .all(|e| !e.file_name().to_string_lossy().contains(".tmp")),
+            "残留临时文件"
         );
         let _ = fs::remove_dir_all(&root);
     }

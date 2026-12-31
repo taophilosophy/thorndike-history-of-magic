@@ -114,6 +114,10 @@ pub enum CheckCommand {
         #[arg(long)]
         threshold: Option<f64>,
     },
+    /// 撞形留痕两套事实源一致性（P0-2；ADR-0144 决策 2）
+    CollisionParity,
+    /// 快速真库测试三支（P2-1；闭 ADR-0135 未竟的「本地 --all 与 CI 同源」）
+    RustLive,
     /// 反欧化语言质量预检（告警级；`--strict` 升硬；T068 自 check_prose.py 迁移）
     Prose {
         #[arg(num_args = 1..)]
@@ -142,7 +146,7 @@ pub enum CheckCommand {
     Mulu,
     /// 渲染残留物扫描（裸 `**`／`[^`／`](`／`@@M`）
     RenderArtifacts {
-        /// dist 目录（默认 .vitepress/dist）
+        /// 产物目录（必填；如壳仓 public）
         #[arg(long)]
         dir: Option<String>,
         /// 排除的相对子目录（可重复；如 --exclude en --exclude zh）
@@ -209,6 +213,8 @@ pub enum CheckCommand {
         #[arg(long)]
         quiet: bool,
     },
+    /// 多语种译本对照归档校验（083；ADR-0132）
+    Xref,
     TermConcepts {
         #[arg(long)]
         registry: Option<String>,
@@ -239,9 +245,9 @@ pub enum CheckCommand {
         /// 台账闭合校验（D 类／三出口／证据／凭证／复核人）
         #[arg(long = "check-ledger")]
         check_ledger: Option<String>,
-        /// 显式允许更新入库报告（默认只读；仅用于基线刷新，需单独提交）
-        #[arg(long)]
-        write: bool,
+        /// 显式重写 8 个入库术语报告（默认只读；门禁与 --all 永不带此旗标）
+        #[arg(long = "write-reports")]
+        write_reports: bool,
     },
     /// 流程 v2 校验；`--score findings.json` 按 ISO 5060 评分卡计分
     V2 {
@@ -270,8 +276,12 @@ pub enum CheckCommand {
     },
     /// 零 Python 防复发门（073-A3.8；ADR-0126）
     PythonZero,
+    /// 子代理策略一致性与到期门禁（ADR-0153）
+    SubagentPolicy,
     /// 目录标题层独立复算（073-A3.6：P1–P8／P11／P13／P14）
     TocTitles,
+    /// 黄金回放门禁（等价 `sep golden --all`；ADR-0135）
+    Golden,
     /// 本地可选 TBX parity（073-B3 T048；不在 --list-gates／CI 矩阵）
     TermbaseParity,
 }
@@ -442,7 +452,7 @@ pub(super) fn dispatch(command: Command, root: &Path) -> Envelope {
                 (false, None) => Envelope::new("check", EXIT_INPUT_MISSING)
                     .with_errors(vec![Diagnostic::error("E_NO_COMMAND", "缺少子命令；全量用 --all")]),
                 (false, Some(command)) => match command {
-                    CheckCommand::DocSize { .. } => crate::checks::doc_size::run(root),
+                    CheckCommand::DocSize { paths } => crate::checks::doc_size::run_with_paths(root, &paths),
                     CheckCommand::DocShape => crate::checks::doc_shape::run(root),
                     CheckCommand::Images { gate, out } => crate::checks::images::run(root, gate, out.as_deref()),
                     CheckCommand::Junk => crate::checks::junk::run(root),
@@ -451,8 +461,13 @@ pub(super) fn dispatch(command: Command, root: &Path) -> Envelope {
                     CheckCommand::Stages => crate::checks::stages::run(root),
                     CheckCommand::Standards => crate::checks::standards::run(root),
                     CheckCommand::StandardsTable { check, write } => {
-                        let _ = check;
-                        crate::checks::standards_table::run(root, write)
+                        // `--check` 即默认只比对不写；与 `--write` 同时给出是用法冲突（089 SEP-039）。
+                        if check && write {
+                            Envelope::new("check.standards-table", EXIT_INPUT_MISSING)
+                                .with_errors(vec![Diagnostic::error("E_CONFLICT", "--check 与 --write 不可同时使用")])
+                        } else {
+                            crate::checks::standards_table::run(root, write)
+                        }
                     }
                     CheckCommand::StandardMonitor => crate::checks::standard_monitor::run(root),
                     CheckCommand::FormatClosure { paths } => crate::checks::format_closure::run(root, &paths),
@@ -488,6 +503,8 @@ pub(super) fn dispatch(command: Command, root: &Path) -> Envelope {
                     CheckCommand::TermAnchor { threshold } => {
                         crate::checks::term_anchor::run(root, threshold.unwrap_or(2.0))
                     }
+                    CheckCommand::CollisionParity => crate::checks::collision_parity::run(root),
+                    CheckCommand::RustLive => crate::checks::rust_live::run(root),
                     CheckCommand::Prose { paths, strict } => crate::checks::prose::run(root, &paths, strict),
                     CheckCommand::TablesImages { yuanwen, corpus, gate } => {
                         crate::checks::tables_images::run(root, yuanwen, corpus.as_deref(), gate)
@@ -495,10 +512,7 @@ pub(super) fn dispatch(command: Command, root: &Path) -> Envelope {
                     CheckCommand::NetGuard { urls, fetch } => crate::checks::net_guard::run(root, &urls, fetch),
                     CheckCommand::Mulu => crate::checks::mulu::run(root),
                     CheckCommand::RenderArtifacts { dir, exclude } => {
-                        let (data, has) =
-                            crate::checks::render_artifacts::scan_with_excludes(root, dir.as_deref(), &exclude);
-                        let code = if has { EXIT_VIOLATION } else { EXIT_OK };
-                        Envelope::new("check.render-artifacts", code).with_data(data)
+                        crate::checks::render_artifacts::run(root, dir.as_deref(), &exclude)
                     }
                     CheckCommand::GenEnSummary {
                         check,
@@ -567,12 +581,12 @@ pub(super) fn dispatch(command: Command, root: &Path) -> Envelope {
                         pair_index,
                         std_index,
                         check_ledger,
-                        write,
+                        write_reports,
                     } => {
                         if let Some(path) = check_ledger {
                             crate::checks::terms::check_ledger(root, &path)
                         } else {
-                            crate::checks::terms::run_opts(
+                            crate::checks::terms::run_opts_with_write(
                                 root,
                                 &crate::checks::terms::Options {
                                     registry: registry.as_deref(),
@@ -581,8 +595,8 @@ pub(super) fn dispatch(command: Command, root: &Path) -> Envelope {
                                     ledger: ledger.as_deref(),
                                     pair_index: pair_index.as_deref(),
                                     std_index: std_index.as_deref(),
-                                    write_reports: write,
                                 },
+                                write_reports,
                             )
                         }
                     }
@@ -624,7 +638,10 @@ pub(super) fn dispatch(command: Command, root: &Path) -> Envelope {
                     },
                     CheckCommand::CatalogNetwork { gate } => crate::checks::catalog_network::run(root, gate),
                     CheckCommand::PythonZero => crate::checks::python_zero::run(root),
+                    CheckCommand::SubagentPolicy => crate::checks::subagent_policy::run(root),
                     CheckCommand::TocTitles => crate::checks::toc_titles::run(root),
+                    CheckCommand::Golden => crate::golden::gate(root),
+                    CheckCommand::Xref => crate::xref::run(root),
                     CheckCommand::TermbaseParity => crate::termbase::local_parity(root),
                 },
             }

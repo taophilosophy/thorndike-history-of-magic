@@ -1,10 +1,9 @@
-#![allow(clippy::collapsible_if, clippy::too_many_arguments)]
 //! html 源文档本体审计（064 T092；`tools/en_source_audit.py` 移植）。
 //! 页面真实性／typo 候选／死链与锚点／图片／公式／表格／结构；`--net` 活体检查
 //! 走 `net_guard::fetch_public`（逐跳公网护栏），缓存 `state/link_cache.json`。
 
 use crate::html_entities::unescape;
-use crate::{Diagnostic, EXIT_OK, EXIT_VIOLATION, Envelope};
+use crate::{Diagnostic, EXIT_DATA_ERROR, EXIT_OK, EXIT_VIOLATION, Envelope};
 use regex::Regex;
 use serde::Serialize;
 use serde_json::{Value, json};
@@ -362,10 +361,10 @@ fn check_links(
         }
         let (scope, target, frag) = classify(&href, slug);
         if scope == "fragment" {
-            if let Some(f) = frag {
-                if !ids.contains(&f) {
-                    hard.push(json!({"class": "anchor_missing", "msg": "页内锚点无目标", "href": href}));
-                }
+            if let Some(f) = frag
+                && !ids.contains(&f)
+            {
+                hard.push(json!({"class": "anchor_missing", "msg": "页内锚点无目标", "href": href}));
             }
             continue;
         }
@@ -377,16 +376,14 @@ fn check_links(
                 }
                 continue;
             }
-            if catalog.is_some() {
-                if slug2 != slug && !lower.contains(&slug2.to_lowercase()) {
-                    hard.push(json!({"class": "entry_link_bad", "msg": format!("站内词条链接不在目录: {href}（catalog 可能过期，先 fetch_catalog）")}));
-                }
+            if catalog.is_some() && slug2 != slug && !lower.contains(&slug2.to_lowercase()) {
+                hard.push(json!({"class": "entry_link_bad", "msg": format!("站内词条链接不在目录: {href}（catalog 可能过期，先 fetch_catalog）")}));
             }
             *entry_counts.entry(slug2).or_insert(0) += 1;
-        } else if scope == "external" {
-            if let Some(t) = target {
-                external.push(t);
-            }
+        } else if scope == "external"
+            && let Some(t) = target
+        {
+            external.push(t);
         }
     }
     counts.insert("entry_links".to_string(), entry_counts.values().sum());
@@ -403,14 +400,12 @@ fn check_images(root: &Path, raw: &str, slug: &str, hard: &mut Vec<Value>, warn:
         };
         let src = c.get(1).map(|x| x.as_str()).unwrap_or("");
         let (scope, target, _frag) = classify(src, slug);
-        if scope == "entry" {
-            if let Some(t) = target {
-                if !t.trim_end_matches('/').contains('/') {
-                    if !root.join("html").join(slug).join(&t).exists() {
-                        hard.push(json!({"class": "asset_missing", "msg": format!("图片不在包内: {src}")}));
-                    }
-                }
-            }
+        if scope == "entry"
+            && let Some(t) = target
+            && !t.trim_end_matches('/').contains('/')
+            && !root.join("html").join(slug).join(&t).exists()
+        {
+            hard.push(json!({"class": "asset_missing", "msg": format!("图片不在包内: {src}")}));
         }
         if !tag_s.contains("alt=") {
             warn.push(json!({"cls": "img_no_alt", "msg": "img 缺 alt", "src": src}));
@@ -534,6 +529,9 @@ fn check_structure(raw: &str, ids: &HashSet<String>, warn: &mut Vec<Value>, coun
     }
 }
 
+/// 外链状态缓存 TTL（天）：过期条目重新探测（ADR-0111 失效条件；089 SEP-008）。
+const LINK_CACHE_TTL_DAYS: i64 = 7;
+
 fn load_link_cache(path: &Path) -> serde_json::Map<String, Value> {
     fs::read_to_string(path)
         .ok()
@@ -542,13 +540,49 @@ fn load_link_cache(path: &Path) -> serde_json::Map<String, Value> {
         .unwrap_or_default()
 }
 
-fn save_link_cache(path: &Path, cache: &serde_json::Map<String, Value>) -> std::io::Result<()> {
+fn save_link_cache(path: &Path, cache: &serde_json::Map<String, Value>) -> Result<(), String> {
     if let Some(dir) = path.parent() {
-        fs::create_dir_all(dir)?;
+        fs::create_dir_all(dir).map_err(|e| format!("建缓存目录失败：{e}"))?;
     }
-    let text = serde_json::to_string_pretty(&Value::Object(cache.clone()))
-        .map_err(|e| std::io::Error::other(format!("缓存序列化失败: {e}")))?;
-    fs::write(path, format!("{text}\n"))
+    let text = serde_json::to_string_pretty(&Value::Object(cache.clone())).map_err(|e| e.to_string())?;
+    crate::atomic_file::write_atomic_str(path, &format!("{text}\n")).map_err(|e| e.to_string())
+}
+
+fn days_from_civil(y: i64, m: u32, d: u32) -> i64 {
+    let y = if m <= 2 { y - 1 } else { y };
+    let era = if y >= 0 { y } else { y - 399 } / 400;
+    let yoe = y - era * 400;
+    let mp = (i64::from(m) + 9) % 12;
+    let doy = (153 * mp + 2) / 5 + i64::from(d) - 1;
+    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    era * 146_097 + doe - 719_468
+}
+
+fn parse_iso_secs(s: &str) -> Option<i64> {
+    let b = s.as_bytes();
+    if b.len() < 20 || b[4] != b'-' || b[7] != b'-' || b[10] != b'T' || b[13] != b':' || b[16] != b':' || b[19] != b'Z'
+    {
+        return None;
+    }
+    let num = |a: usize, z: usize| s.get(a..z)?.parse::<i64>().ok();
+    let (y, m, d) = (num(0, 4)?, num(5, 7)? as u32, num(8, 10)? as u32);
+    if !(1..=12).contains(&m) || !(1..=31).contains(&d) {
+        return None;
+    }
+    let (hh, mm, ss) = (num(11, 13)?, num(14, 16)?, num(17, 19)?);
+    Some(days_from_civil(y, m, d) * 86_400 + hh * 3600 + mm * 60 + ss)
+}
+
+fn cache_entry_fresh(entry: &Value, now_secs: i64) -> bool {
+    // net_error 不入缓存（临时断网不得永久冒充死链）；其余按 checked_at 判 TTL。
+    if entry.get("status").and_then(Value::as_str) == Some("net_error") {
+        return false;
+    }
+    let Some(checked) = entry.get("checked_at").and_then(Value::as_str).and_then(parse_iso_secs) else {
+        return false;
+    };
+    let age = now_secs.saturating_sub(checked);
+    (0..=LINK_CACHE_TTL_DAYS * 86_400).contains(&age)
 }
 
 enum LinkProbe {
@@ -589,6 +623,11 @@ fn net_check(
 ) {
     let cache_path = root.join("state").join("link_cache.json");
     let mut cache = load_link_cache(&cache_path);
+    let now_secs = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs() as i64)
+        .unwrap_or(0);
+    let mut dirty = false;
     let mut urls: Vec<&str> = external.iter().map(|s| s.as_str()).collect();
     urls.sort_unstable();
     urls.dedup();
@@ -607,7 +646,10 @@ fn net_check(
         let cached = if refresh {
             None
         } else {
-            cache.get(url).map(|r| r.get("status").cloned().unwrap_or(Value::Null))
+            cache
+                .get(url)
+                .filter(|r| cache_entry_fresh(r, now_secs))
+                .map(|r| r.get("status").cloned().unwrap_or(Value::Null))
         };
         let status = match cached {
             Some(s) => s,
@@ -615,9 +657,7 @@ fn net_check(
                 LinkProbe::Status(code) => {
                     let v = json!(code);
                     cache.insert(url.to_string(), json!({"status": v, "checked_at": utc_now_iso()}));
-                    if let Err(e) = save_link_cache(&cache_path, &cache) {
-                        eprintln!("warn[W_LINK_CACHE]: 链接缓存写入失败 {e}");
-                    }
+                    dirty = true;
                     checked += 1;
                     v
                 }
@@ -626,19 +666,18 @@ fn net_check(
                     continue;
                 }
                 LinkProbe::Dead => {
-                    let v = json!("net_error");
-                    cache.insert(url.to_string(), json!({"status": v, "checked_at": utc_now_iso()}));
-                    if let Err(e) = save_link_cache(&cache_path, &cache) {
-                        eprintln!("warn[W_LINK_CACHE]: 链接缓存写入失败 {e}");
-                    }
+                    // 三次退避仍网络失败：不计入永久缓存（下次照常重试），只记本次告警。
                     checked += 1;
-                    v
+                    json!("net_error")
                 }
             },
         };
         if !status_alive(&status) {
             dead.push(json!({"url": url, "status": status}));
         }
+    }
+    if dirty && let Err(err) = save_link_cache(&cache_path, &cache) {
+        warn.push(json!({"cls": "link_cache_write_failed", "msg": "外链缓存写入失败", "error": err}));
     }
     counts.insert("net_checked".to_string(), checked);
     for d in dead {
@@ -660,7 +699,14 @@ fn net_check(
     }
 }
 
-fn audit_slug(root: &Path, slug: &str, net: bool, net_refresh: bool) -> Option<Report> {
+fn audit_slug(
+    root: &Path,
+    slug: &str,
+    catalog: &HashSet<String>,
+    lower: &HashSet<String>,
+    net: bool,
+    net_refresh: bool,
+) -> Option<Report> {
     let path = root.join("html").join(slug).join("index.html");
     let Ok(raw) = fs::read_to_string(&path) else {
         return None;
@@ -672,16 +718,11 @@ fn audit_slug(root: &Path, slug: &str, net: bool, net_refresh: bool) -> Option<R
     let mut info = Vec::new();
     let mut counts = BTreeMap::new();
     check_page(&raw, &mut hard);
-    let catalog = load_catalog(root);
-    let lower: HashSet<String> = catalog
-        .as_ref()
-        .map(|c| c.iter().map(|s| s.to_lowercase()).collect())
-        .unwrap_or_default();
     let ids: HashSet<String> = ID_RE
         .captures_iter(&raw)
         .filter_map(|c| c.get(1).map(|m| unescape(m.as_str())))
         .collect();
-    let external = check_links(root, &raw, slug, &ids, catalog.as_ref(), &lower, &mut hard, &mut counts);
+    let external = check_links(root, &raw, slug, &ids, Some(catalog), lower, &mut hard, &mut counts);
     check_images(root, &raw, slug, &mut hard, &mut warn);
     check_math(&raw, &mut hard, &mut warn, &mut counts);
     check_tables(&raw, &mut hard, &mut info, &mut counts);
@@ -700,16 +741,20 @@ fn audit_slug(root: &Path, slug: &str, net: bool, net_refresh: bool) -> Option<R
     })
 }
 
-fn load_catalog(root: &Path) -> Option<HashSet<String>> {
-    let text = fs::read_to_string(root.join("baseline").join("entries.json")).ok()?;
-    let v: Value = serde_json::from_str(&text).ok()?;
-    Some(
-        v.get("entries")?
-            .as_array()?
-            .iter()
-            .filter_map(|e| e.get("slug").and_then(|s| s.as_str()).map(|s| s.to_string()))
-            .collect(),
-    )
+fn load_catalog(root: &Path) -> Result<HashSet<String>, String> {
+    let path = root.join("baseline").join("entries.json");
+    let bytes = fs::read(&path).map_err(|e| format!("读 {} 失败：{e}", path.display()))?;
+    let bytes = bytes.strip_prefix(&[0xef, 0xbb, 0xbf]).unwrap_or(&bytes);
+    let text = String::from_utf8_lossy(bytes);
+    let v: Value = serde_json::from_str(&text).map_err(|e| format!("解析 {} 失败：{e}", path.display()))?;
+    let entries = v
+        .get("entries")
+        .and_then(|x| x.as_array())
+        .ok_or_else(|| format!("{} 缺 entries 数组", path.display()))?;
+    Ok(entries
+        .iter()
+        .filter_map(|e| e.get("slug").and_then(|s| s.as_str()).map(|s| s.to_string()))
+        .collect())
 }
 
 pub fn run(root: &Path, all: bool, net: bool, net_refresh: bool, slugs: &[String]) -> Envelope {
@@ -732,11 +777,19 @@ pub fn run(root: &Path, all: bool, net: bool, net_refresh: bool, slugs: &[String
         return Envelope::new("check.en-source", 2)
             .with_errors(vec![Diagnostic::error("E_INPUT", "给 <slug> 或 --all")]);
     }
+    let catalog = match load_catalog(root) {
+        Ok(c) => c,
+        Err(err) => {
+            return Envelope::new("check.en-source", EXIT_DATA_ERROR)
+                .with_errors(vec![Diagnostic::error("E_CATALOG", err)]);
+        }
+    };
+    let lower: HashSet<String> = catalog.iter().map(|s| s.to_lowercase()).collect();
     let mut reports = Vec::new();
     let mut errors = 0usize;
     let mut hard_total = 0usize;
     for slug in targets.drain(..) {
-        match audit_slug(root, &slug, net, net_refresh) {
+        match audit_slug(root, &slug, &catalog, &lower, net, net_refresh) {
             Some(rep) => {
                 hard_total += rep.hard.len();
                 reports.push(rep);
@@ -821,6 +874,265 @@ mod tests {
         );
         assert_eq!(warn[0]["cls"], "blocked_url", "{warn:?}");
         assert_eq!(counts.get("net_checked").copied().unwrap_or(0), 0);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    // ---- K2 覆盖率补测（2026-12-27） ----
+
+    #[test]
+    fn k2_time_and_text_helpers() {
+        assert_eq!(civil_from_days(0), (1970, 1, 1));
+        let now = utc_now_iso();
+        assert!(now.len() == 20 && now.ends_with('Z'), "{now}");
+        assert_eq!(char_window("abcdef", 2, 4, 1), "bcde");
+        let stripped = strip_math_delims(r"a \(x\) b \[y\] c");
+        assert!(!stripped.contains("\\(") && !stripped.contains("\\["));
+        assert_eq!(strip_math_delims(r"a \(x b"), r"a \(x b");
+        let t = text_nodes("<script>js</script><style>css</style><!--c--><p>Hello &amp; world</p>");
+        assert!(t.contains("Hello & world"), "{t}");
+        assert!(!t.contains("js") && !t.contains("css"));
+        assert_eq!(normalize_path("/a/b/../c/"), "/a/c/");
+        assert_eq!(normalize_path("a/./b"), "/a/b");
+    }
+
+    #[test]
+    fn k2_classify_and_targets() {
+        assert_eq!(
+            classify("https://example.org/x", "demo"),
+            ("external", Some("https://example.org/x".to_string()), None)
+        );
+        assert_eq!(
+            classify("https://plato.stanford.edu/entries/demo/#s1", "demo"),
+            ("entry", Some("demo/".to_string()), Some("s1".to_string()))
+        );
+        assert_eq!(classify("#frag", "demo"), ("fragment", None, Some("frag".to_string())));
+        let (sc, tgt, frag) = classify("notes.html#note-1", "demo");
+        assert_eq!(sc, "entry");
+        assert_eq!(tgt.as_deref(), Some("demo/notes.html"));
+        assert_eq!(frag.as_deref(), Some("note-1"));
+        assert_eq!(classify("mailto:a@b.c", "demo").0, "site");
+        assert_eq!(classify("javascript:void(0)", "demo").0, "site");
+        assert_eq!(classify("ftp://x/y", "demo").0, "site");
+        let cat: HashSet<String> = ["other".to_string()].into_iter().collect();
+        assert_eq!(entry_target("demo", "other/frag/", Some(&cat)).0, "other");
+        assert_eq!(
+            entry_target("demo", "demo/sub.html", Some(&cat)),
+            ("demo".to_string(), Some("sub.html".to_string()))
+        );
+        assert_eq!(
+            entry_target("demo", "zzz", Some(&cat)),
+            ("demo".to_string(), Some("zzz".to_string()))
+        );
+        assert_eq!(entry_target("demo", "", None), ("demo".to_string(), None));
+    }
+
+    #[test]
+    fn k2_check_page_typo_math_tables_structure() {
+        let mut hard = Vec::new();
+        check_page("<html><body>x", &mut hard);
+        assert_eq!(hard[0]["class"], "truncation");
+        let mut hard = Vec::new();
+        check_page("<html>Just a moment</body></html>", &mut hard);
+        assert!(hard.iter().any(|h| h["class"] == "error_page"));
+        let mut hard = Vec::new();
+        check_page("<html><body><p>ok</p></body></html>", &mut hard);
+        assert!(hard.is_empty());
+
+        let mut warn = Vec::new();
+        check_typo("word 1s pp.12 x,y foo,, and the the end", &mut warn);
+        let kinds: HashSet<String> = warn
+            .iter()
+            .filter_map(|w| w.get("kind").and_then(|k| k.as_str()).map(str::to_string))
+            .collect();
+        assert!(kinds.contains("pp_no_space"), "{warn:?}");
+        assert!(kinds.contains("comma_no_space"), "{warn:?}");
+        assert!(kinds.contains("punct_run"), "{warn:?}");
+        assert!(kinds.contains("doubled_word"), "{warn:?}");
+        assert!(kinds.contains("digit_for_letter"), "{warn:?}");
+
+        let mut hard = Vec::new();
+        let mut warn = Vec::new();
+        let mut counts = BTreeMap::new();
+        check_math(r"\(a {b\) \unicode \]", &mut hard, &mut warn, &mut counts);
+        let cls: HashSet<String> = hard
+            .iter()
+            .filter_map(|h| h.get("class").and_then(|c| c.as_str()).map(str::to_string))
+            .collect();
+        assert!(cls.contains("math_brace"), "{hard:?}");
+        assert!(cls.contains("math_delim"), "{hard:?}");
+        assert!(warn.iter().any(|w| w["cls"] == "math_unicode"));
+
+        let mut hard = Vec::new();
+        let mut info = Vec::new();
+        let mut counts = BTreeMap::new();
+        check_tables("<table><tr><td>x</td></tr></table>", &mut hard, &mut info, &mut counts);
+        assert_eq!(counts.get("tables"), Some(&1));
+        assert!(hard.is_empty());
+        check_tables("<table></table>", &mut hard, &mut info, &mut counts);
+        assert!(hard.iter().any(|h| h["class"] == "table_no_row"));
+        check_tables(
+            "<table><tr><td><table><tr><td>y</td></tr></table></td></tr></table>",
+            &mut hard,
+            &mut info,
+            &mut counts,
+        );
+        assert!(info.iter().any(|i| i["cls"] == "nested_table"));
+
+        let mut warn = Vec::new();
+        let mut counts = BTreeMap::new();
+        let ids: HashSet<String> = ["note-1".to_string()].into_iter().collect();
+        check_structure("<h2>A</h2><h4>B</h4><p></p><p>x</p>", &ids, &mut warn, &mut counts);
+        let wcls: HashSet<String> = warn
+            .iter()
+            .filter_map(|w| w.get("cls").and_then(|c| c.as_str()).map(str::to_string))
+            .collect();
+        assert!(wcls.contains("heading_skip"), "{warn:?}");
+        assert!(wcls.contains("empty_paragraph"), "{warn:?}");
+        assert!(wcls.contains("orphan_note"), "{warn:?}");
+        let mut warn = Vec::new();
+        check_structure(
+            "<h2>A</h2><p><a href=\"#note-1\">n</a></p>",
+            &ids,
+            &mut warn,
+            &mut counts,
+        );
+        assert!(!warn.iter().any(|w| w["cls"] == "orphan_note"));
+    }
+
+    #[test]
+    fn k2_links_images_and_cache() {
+        let root = std::env::temp_dir().join(format!("sep-en-source-{}-k2", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("html/demo")).unwrap();
+        fs::write(root.join("html/demo/sub.html"), "x").unwrap();
+        fs::write(root.join("html/demo/pic.png"), "x").unwrap();
+        let raw = r##"<a href="#nope">x</a><a href="sub.html">s</a><a href="missing.html">m</a><a href="/entries/other/">o</a><a href="https://example.org/page">e</a>"##;
+        let ids: HashSet<String> = HashSet::new();
+        let catalog: HashSet<String> = ["other", "demo"].iter().map(|s| s.to_string()).collect();
+        let lower: HashSet<String> = catalog.iter().map(|s| s.to_lowercase()).collect();
+        let mut hard = Vec::new();
+        let mut counts = BTreeMap::new();
+        let ext = check_links(&root, raw, "demo", &ids, Some(&catalog), &lower, &mut hard, &mut counts);
+        assert_eq!(ext.len(), 1);
+        assert_eq!(counts.get("external_links"), Some(&1));
+        assert_eq!(counts.get("entry_links"), Some(&1));
+        let cls: Vec<&str> = hard
+            .iter()
+            .filter_map(|h| h.get("class").and_then(|c| c.as_str()))
+            .collect();
+        assert!(cls.contains(&"anchor_missing"), "{hard:?}");
+        assert!(cls.contains(&"asset_missing"), "{hard:?}");
+        let mut hard = Vec::new();
+        let mut warn = Vec::new();
+        check_images(
+            &root,
+            "<img src=\"pic.png\" alt=\"x\"><img src=\"/entries/nope.png\" alt=\"y\"><img>",
+            "demo",
+            &mut hard,
+            &mut warn,
+        );
+        assert!(hard.iter().any(|h| h["class"] == "asset_missing"));
+        assert!(hard.iter().any(|h| h["class"] == "img_no_src"));
+        let cache_path = root.join("state/link_cache.json");
+        let mut cache = serde_json::Map::new();
+        let now = utc_now_iso();
+        cache.insert(
+            "https://example.org/dead".into(),
+            json!({"status": 404, "checked_at": now}),
+        );
+        cache.insert(
+            "https://example.org/alive".into(),
+            json!({"status": 200, "checked_at": now}),
+        );
+        save_link_cache(&cache_path, &cache).expect("save cache");
+        let loaded = load_link_cache(&cache_path);
+        assert_eq!(loaded.len(), 2);
+        let mut warn = Vec::new();
+        let mut counts = BTreeMap::new();
+        net_check(
+            &root,
+            &[
+                "https://example.org/dead".to_string(),
+                "https://example.org/alive".to_string(),
+            ],
+            &mut warn,
+            &mut counts,
+            false,
+        );
+        assert!(warn.iter().any(|w| w["cls"] == "dead_link"));
+        assert!(status_alive(&json!(200)));
+        assert!(!status_alive(&json!(404)));
+        assert!(!status_alive(&json!("net_error")));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn k2_audit_slug_and_run() {
+        let root = std::env::temp_dir().join(format!("sep-en-source-{}-run", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("html/demo")).unwrap();
+        fs::create_dir_all(root.join("baseline")).unwrap();
+        fs::write(
+            root.join("html/demo/index.html"),
+            "<html><body><h2 id=\"s1\">T</h2><p>Hello</p></body></html>",
+        )
+        .unwrap();
+        fs::write(
+            root.join("baseline/entries.json"),
+            "{\"entries\":[{\"slug\":\"demo\"}]}",
+        )
+        .unwrap();
+        let env = run(&root, false, false, false, &["demo".to_string()]);
+        assert_eq!(env.exit_code, EXIT_OK, "{env:?}");
+        assert_eq!(env.data["slugs"], 1);
+        let env = run(&root, true, false, false, &[]);
+        assert_eq!(env.exit_code, EXIT_OK);
+        let env = run(&root, false, false, false, &[]);
+        assert_eq!(env.exit_code, 2);
+        let env = run(&root, false, false, false, &["no-such-slug".to_string()]);
+        assert_eq!(env.exit_code, 2);
+        assert_eq!(env.data["errors"], 1);
+        let cat = load_catalog(&root).unwrap();
+        assert!(cat.contains("demo"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn k3_missing_or_invalid_catalog_is_data_error() {
+        let root = std::env::temp_dir().join(format!("sep-en-source-{}-catalog", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("html/demo")).unwrap();
+        fs::write(root.join("html/demo/index.html"), "<html><body><p>ok</p></body></html>").unwrap();
+        let env = run(&root, false, false, false, &["demo".to_string()]);
+        assert_eq!(env.exit_code, crate::EXIT_DATA_ERROR, "{env:?}");
+        assert!(
+            env.errors
+                .iter()
+                .any(|e| e.code == "E_CATALOG" && e.message.contains("entries.json")),
+            "{:?}",
+            env.errors
+        );
+        fs::create_dir_all(root.join("baseline")).unwrap();
+        fs::write(root.join("baseline/entries.json"), "{broken").unwrap();
+        let env = run(&root, false, false, false, &["demo".to_string()]);
+        assert_eq!(env.exit_code, crate::EXIT_DATA_ERROR);
+        assert!(
+            env.errors
+                .iter()
+                .any(|e| e.code == "E_CATALOG" && e.message.contains("解析")),
+            "{:?}",
+            env.errors
+        );
+        fs::write(root.join("baseline/entries.json"), "{\"entries\": {}}").unwrap();
+        let env = run(&root, false, false, false, &["demo".to_string()]);
+        assert_eq!(env.exit_code, crate::EXIT_DATA_ERROR);
+        assert!(
+            env.errors
+                .iter()
+                .any(|e| e.code == "E_CATALOG" && e.message.contains("entries")),
+            "{:?}",
+            env.errors
+        );
         let _ = fs::remove_dir_all(&root);
     }
 }

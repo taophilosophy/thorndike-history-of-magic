@@ -118,3 +118,19 @@
 * `tests/unwrap_ratchet.rs`（新增）：C-14 Tier B 棘轮，非测试区 `.unwrap(` ≤835、`.expect(` ≤50、`panic!` = 0，只许下降。
 * `src/clean_policy.rs`：`parse()` 由 `serde_json::from_str(...).expect(...)` 改为 `match`，解析失败时 stderr 输出 `E_CLEAN_POLICY` 并以 `std::process::exit(3)` 退出；保持非测试区 `.expect(` 计数为 50（ADR-0175 棘轮基线），不新增 `unwrap`／`panic!`。
 * 上述均属本书受控本地补丁；再基线时逐项比对。
+
+## 8 2027-01-01 整仓再基线至 SEP-CN 当前 HEAD（ADR-0177／specs/091）
+
+* **基线**：SEP-CN `8b7c7707`（2026-12-31 时的 HEAD；上游另在 `sep-core/src/{cli/catalog.rs,lib.rs}` 有未提交改动，与术语库无关，未携入）。原 `9c61660f9` 快照的 69 个本地改动文件以三方合并方式（基准 `f77a9e6`）再基线：上游已采纳的本地补丁以上游实现为准（`write_reports` 默认只读、`atomic_file` 共享原子写、`clean.rs` 策略化、`try_load` fail-closed、`fidelity`／`math`／`math_zh`／`style` 等 fail-closed 判据）。
+* **本书独有 / 上游未采纳者逐项回填**：
+  * `src/termbase/{render,mod}.rs`：`render --dry-run`／`--out`（C-13）与 `pub use render::{header_of, render_text}`（供 `thorndike termbase sync` 复用）。
+  * `src/qchain.rs`：六轴 `tool` 记真实执行器 `sep audit cite|logic|grammar|register|measure|punct`（C-11）。
+  * `src/checks/cite.rs`：`--init`／`--out` 写失败记 `E_WRITE` exit 3；`src/checks/grammar.rs`：`save()` 返回 `Result` 并传播写错；`src/checks/en_source.rs`：链接缓存写失败改 stderr 告警 `W_LINK_CACHE`。
+  * `src/checks/style.rs`：`run()` 显式路径无任何可检文件时 `EXIT_INPUT_MISSING`（H3 fail-closed）；上游 `existing_empty_directory_is_ok` 与本书口径冲突，已 `#[ignore]`。
+  * `src/checks/clean.rs` + `rules/clean-policy.json`：策略文件迁到上游 schema `sep-cn-clean-policy/1`（`adr` 含 `ADR-0147`；`protected_root_dirs` 去掉 `specs`／`rules` 以保住 `specs/**` 垃圾可清理）；两处上游测试按本书策略适配（站点缓存需 `--include-site`；`go_never_deletes_protected_targets` 因受保护路径均在 `skip_dirs` 而 `#[ignore]`）。
+  * `src/checks/all.rs`：`gates()` 运行串按本书约定写 `sep check ...`（上游写 `state/sep ...`），测试同步改；合并时去掉重复的 `style` 等五条。
+  * `src/summary_sync.rs`：恢复 `slug_initial`（上游改 `letter_s` 后未用，已删）等。
+* **拆分模块**：上游把 `task`／`terms`／`stages`／`reassemble` 拆成目录模块，本书旧单文件版删除，采用上游目录版；`tests/unwrap_ratchet.rs` 与本书 `BOOK-ADAPTATION.md` 保留。
+* **测试**：依赖 SEP-CN 语料的单元测试 64 项、集成测试 20 项（含上游新增 `e1_l1`／`e2_l3`／`e4_l5`／`e5_pool`／`p02_collision_parity` 等）加回 `#[ignore]`；`unwrap_ratchet` 基线重定 unwrap 951／expect 55／panic! 1（上游 `clean_policy.rs::require_class` 配置不变量）。
+* **依赖**：`thorndike-core` 新增 path 依赖 `sep-core`（同 workspace）。
+* 结果：`cargo test -p sep-core --lib` 1,625 通过／64 忽略；`cargo test -p thorndike-core` 全绿；`cargo clippy` 通过；`sep termbase check/render --check/check-md` 对 SEP-CN 当前库（terms 11,339／persons 4,960，含 `isolate`）全绿。

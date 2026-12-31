@@ -1,4 +1,3 @@
-#![allow(clippy::collapsible_if, clippy::too_many_arguments)]
 //! html/ 镜像逐词条完整性深度复核（064 T092；`tools/en_integrity.py` 移植）。
 //! 页面真实性、引用闭包（含跨词条入站）、补丁命中、目录结构一致性、游离件。
 
@@ -174,10 +173,11 @@ fn inbound_map(root: &Path, slugs: &[String]) -> HashMap<String, HashSet<String>
             let body = COMMENT_RE.replace_all(&text, "").to_string();
             for c in REF_RE.captures_iter(&body) {
                 let src = c.get(1).map(|x| x.as_str()).unwrap_or("");
-                if let Some(("entry", slug2, fname)) = resolve_ref(src, slug) {
-                    if slug2 != *slug && !fname.is_empty() {
-                        m.entry(slug2).or_default().insert(fname);
-                    }
+                if let Some(("entry", slug2, fname)) = resolve_ref(src, slug)
+                    && slug2 != *slug
+                    && !fname.is_empty()
+                {
+                    m.entry(slug2).or_default().insert(fname);
                 }
             }
         }
@@ -588,8 +588,12 @@ pub fn run(root: &Path, all: bool, slugs: &[String]) -> Envelope {
     let default_absent = load_default_absent(root);
     let pool = patch_pool::load(root);
     let mut problems: Vec<Value> = Vec::new();
-    let mut errors: Vec<Value> = Vec::new();
-    let mut hard_total = 0usize;
+    let mut errors: Vec<Value> = pool
+        .errors
+        .iter()
+        .map(|e| json!({"error": format!("E_PATCH: {e}")}))
+        .collect();
+    let mut hard_total = pool.errors.len();
     let mut mathjax_n = 0usize;
     let mut math_inline_n = 0usize;
     let mut math_assets_n = 0usize;
@@ -1011,5 +1015,20 @@ mod tests {
         );
         assert!(res.get("missing_assets").is_none());
         assert_eq!(res["default_absent"], json!(["fig1.png"]));
+    }
+
+    #[test]
+    fn corrupt_patch_pool_is_hard_error() {
+        let t = base_fixture("patch-pool-corrupt");
+        w(&t.0, "baseline/en-patches/bad.patch", "not a patch");
+        let env = run(&t.0, false, &["alpha".to_string()]);
+        assert_eq!(env.exit_code, EXIT_VIOLATION, "{:?}", env.errors);
+        assert!(
+            env.data["errors"].as_array().is_some_and(|a| a
+                .iter()
+                .any(|e| e["error"].as_str().unwrap_or("").contains("解析补丁失败"))),
+            "{}",
+            env.data
+        );
     }
 }

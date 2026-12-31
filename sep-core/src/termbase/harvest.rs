@@ -4,7 +4,6 @@
 //! 非拉丁文字／罗马化外语重分类。`termhood_ok` 守卫沿用 `crate::term_hood`。
 //! 输入为 `en/` 全量（含点号次级页）；缓存按 `<letter>.<slug>[.<base>].json` 落盘。
 //! 默认只读（不写候选池）；`--write` 才写回。
-#![allow(clippy::collapsible_if)]
 
 use crate::term_hood::{NONASCII_LATIN_RE, WORD_RE, termhood_ok};
 use crate::termbase::fold::{norm_key, norm_key_quote};
@@ -288,10 +287,18 @@ pub fn run(root: &Path, args: &HarvestArgs) -> Envelope {
 
     let registered = load_registered_keys(root);
     let mut pool = if pool_path.exists() {
-        std::fs::read_to_string(&pool_path)
-            .ok()
-            .and_then(|t| serde_json::from_str::<Value>(&t).ok())
-            .unwrap_or_else(|| json!({"meta": {}, "candidates": []}))
+        let text = match std::fs::read_to_string(&pool_path) {
+            Ok(t) => t,
+            Err(e) => return fail(format!("读取候选池 {} 失败: {e}", pool_path.display())),
+        };
+        let v: Value = match serde_json::from_str(&text) {
+            Ok(v) => v,
+            Err(e) => return fail(format!("解析候选池 {} 失败: {e}", pool_path.display())),
+        };
+        if v.get("candidates").and_then(Value::as_array).is_none() {
+            return fail(format!("候选池 {} 缺 candidates 数组", pool_path.display()));
+        }
+        v
     } else {
         json!({"meta": {}, "candidates": []})
     };
@@ -315,12 +322,35 @@ pub fn run(root: &Path, args: &HarvestArgs) -> Envelope {
     let mut run_sources: BTreeMap<String, Vec<String>> = BTreeMap::new();
     let mut supplement_files = 0usize;
     let mut written_cache = 0usize;
+    let mut repaired_cache = 0usize;
 
     for (rel, path) in &docs {
         let cache_name = format!("{}.json", rel.trim_end_matches(".md").replace('/', "."));
         let cache_path = cache_dir.join(&cache_name);
         let extraction = if !args.refresh && cache_path.exists() {
-            load_cache(&cache_path)
+            match load_cache(&cache_path) {
+                Ok(ex) => ex,
+                Err(cache_err) => {
+                    let ex = match extract_slug(path) {
+                        Ok(v) => v,
+                        Err(e) => {
+                            return fail(format!(
+                                "缓存不可用（{cache_err}），重抽取 {} 失败: {e}",
+                                path.display()
+                            ));
+                        }
+                    };
+                    if let Err(e) = write_cache(&cache_path, &ex) {
+                        return fail(format!(
+                            "缓存不可用（{cache_err}），重写 {} 失败: {e}",
+                            cache_path.display()
+                        ));
+                    }
+                    written_cache += 1;
+                    repaired_cache += 1;
+                    ex
+                }
+            }
         } else {
             let ex = match extract_slug(path) {
                 Ok(v) => v,
@@ -357,10 +387,10 @@ pub fn run(root: &Path, args: &HarvestArgs) -> Envelope {
     // 候选池更新（语义同 Python：旧池是裁定账本，未被本轮触达的条目保留）。
     let mut known: HashMap<String, usize> = HashMap::new();
     for (i, c) in old_candidates.iter().enumerate() {
-        if let Some(en) = c.get("en").and_then(Value::as_str) {
-            if !en.contains('/') {
-                known.insert(norm_key(en), i);
-            }
+        if let Some(en) = c.get("en").and_then(Value::as_str)
+            && !en.contains('/')
+        {
+            known.insert(norm_key(en), i);
         }
     }
     let mut updated = old_candidates.clone();
@@ -467,6 +497,7 @@ pub fn run(root: &Path, args: &HarvestArgs) -> Envelope {
         "files_processed": docs.len(),
         "supplement_files": supplement_files,
         "cache_written": written_cache,
+        "cache_repaired": repaired_cache,
         "new_this_run": new_hits,
         "candidates": updated.len(),
         "touched_keys": touched.len(),
@@ -522,22 +553,21 @@ fn walk(root: &Path, dir: &Path, letter: Option<&str>, out: &mut Vec<(String, Pa
         if top == "assets" || top == "ASSETS" || rel == "SUMMARY.md" {
             continue;
         }
-        if let Some(l) = letter {
-            if !top.eq_ignore_ascii_case(l) {
-                continue;
-            }
+        if let Some(l) = letter
+            && !top.eq_ignore_ascii_case(l)
+        {
+            continue;
         }
         out.push((rel, p));
     }
 }
 
-fn load_cache(path: &Path) -> Extraction {
-    let Ok(text) = std::fs::read_to_string(path) else {
-        return Extraction::default();
-    };
-    let Ok(v) = serde_json::from_str::<Value>(&text) else {
-        return Extraction::default();
-    };
+fn load_cache(path: &Path) -> Result<Extraction, String> {
+    let text = std::fs::read_to_string(path).map_err(|e| format!("读取缓存 {} 失败: {e}", path.display()))?;
+    let v: Value = serde_json::from_str(&text).map_err(|e| format!("解析缓存 {} 失败: {e}", path.display()))?;
+    if !v.is_object() {
+        return Err(format!("解析缓存 {} 失败: 顶层须为 JSON 对象", path.display()));
+    }
     let mut ex = Extraction::default();
     if let Some(m) = v.get("counts").and_then(Value::as_object) {
         for (k, n) in m {
@@ -560,7 +590,7 @@ fn load_cache(path: &Path) -> Extraction {
             }
         }
     }
-    ex
+    Ok(ex)
 }
 
 fn write_cache(path: &Path, ex: &Extraction) -> std::io::Result<()> {
@@ -573,17 +603,12 @@ fn write_cache(path: &Path, ex: &Extraction) -> std::io::Result<()> {
     if let Some(parent) = path.parent() {
         std::fs::create_dir_all(parent)?;
     }
-    std::fs::write(path, format!("{text}\n"))
+    crate::atomic_file::write_atomic_str(path, &format!("{text}\n"))
 }
 
 fn write_json_atomic(path: &Path, v: &Value) -> std::io::Result<()> {
     let text = serde_json::to_string_pretty(v).map_err(std::io::Error::other)?;
-    let tmp = path.with_extension("tmp");
-    if let Some(parent) = path.parent() {
-        std::fs::create_dir_all(parent)?;
-    }
-    std::fs::write(&tmp, format!("{text}\n"))?;
-    std::fs::rename(tmp, path)
+    crate::atomic_file::write_atomic_str(path, &format!("{text}\n"))
 }
 
 fn load_registered_keys(root: &Path) -> HashSet<String> {
@@ -600,16 +625,15 @@ fn load_registered_keys(root: &Path) -> HashSet<String> {
         }
     }
     let pool_path = root.join(POOL_REL);
-    if let Ok(text) = std::fs::read_to_string(pool_path) {
-        if let Ok(v) = serde_json::from_str::<Value>(&text) {
-            if let Some(cands) = v.get("candidates").and_then(Value::as_array) {
-                for c in cands {
-                    if let Some(en) = c.get("en").and_then(Value::as_str) {
-                        for part in SLASH_RE.split(en) {
-                            if !part.trim().is_empty() {
-                                keys.insert(norm_key_quote(part));
-                            }
-                        }
+    if let Ok(text) = std::fs::read_to_string(pool_path)
+        && let Ok(v) = serde_json::from_str::<Value>(&text)
+        && let Some(cands) = v.get("candidates").and_then(Value::as_array)
+    {
+        for c in cands {
+            if let Some(en) = c.get("en").and_then(Value::as_str) {
+                for part in SLASH_RE.split(en) {
+                    if !part.trim().is_empty() {
+                        keys.insert(norm_key_quote(part));
                     }
                 }
             }
@@ -1061,22 +1085,52 @@ and Zorpia Theoretica revised it twice over.
         ex.types.insert("natural kind".to_string(), "phrase".to_string());
         let path = tmp.join("cache/a.json");
         write_cache(&path, &ex).expect("write cache");
-        let loaded = load_cache(&path);
+        let loaded = load_cache(&path).expect("有效缓存");
         assert_eq!(loaded.counts.get("natural kind"), Some(&4));
         assert_eq!(
             loaded.forms.get("natural kind").map(String::as_str),
             Some("natural kinds")
         );
         assert_eq!(loaded.types.get("natural kind").map(String::as_str), Some("phrase"));
-        // 缺失或非法缓存：返回空提取，不报错（下次全量重算）。
-        assert!(load_cache(&tmp.join("none.json")).counts.is_empty());
+        // 缺失或非法缓存：显式报错（run 侧重抽取并刷新缓存）。
+        assert!(load_cache(&tmp.join("none.json")).is_err());
         std::fs::write(tmp.join("bad.json"), "not json").unwrap();
-        assert!(load_cache(&tmp.join("bad.json")).counts.is_empty());
+        assert!(load_cache(&tmp.join("bad.json")).is_err());
         // 只有部分字段的缓存：缺的字段为空。
         std::fs::write(tmp.join("partial.json"), r#"{"counts":{"x":2}}"#).unwrap();
-        let partial = load_cache(&tmp.join("partial.json"));
+        let partial = load_cache(&tmp.join("partial.json")).expect("部分字段缓存仍可读");
         assert_eq!(partial.counts.get("x"), Some(&2));
         assert!(partial.forms.is_empty() && partial.types.is_empty());
+        std::fs::remove_dir_all(&tmp).ok();
+    }
+
+    /// C-14：缓存损坏必须显式重抽取并刷新缓存，不得静默按零候选放行。
+    #[test]
+    fn corrupt_cache_is_repaired_by_reextraction() {
+        let tmp = harvest_tmp("repair-cache");
+        let repo = harvest_repo();
+        let mut args = harvest_args(&tmp, Some("a"));
+        args.docs = vec!["a/doc-one.md".to_string()];
+        let env = run(&repo, &args);
+        assert_eq!(env.exit_code, EXIT_OK, "{:?}", env.errors);
+        assert_eq!(env.data["cache_written"], 1);
+        let cache = tmp.join("cache/a.doc-one.json");
+        std::fs::write(&cache, "not json").unwrap();
+        let env2 = run(&repo, &args);
+        assert_eq!(env2.exit_code, EXIT_OK, "{:?}", env2.errors);
+        assert_eq!(env2.data["cache_written"], 1, "{:?}", env2.data);
+        assert_eq!(env2.data["cache_repaired"], 1, "{:?}", env2.data);
+        let repaired: Value = serde_json::from_str(&std::fs::read_to_string(&cache).unwrap()).unwrap();
+        assert!(repaired.get("counts").is_some(), "{repaired}");
+        let pool = read_pool(&tmp);
+        assert!(
+            pool["candidates"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|c| c["en"] == "quuxological realism"),
+            "{pool}"
+        );
         std::fs::remove_dir_all(&tmp).ok();
     }
 
@@ -1208,6 +1262,27 @@ and Zorpia Theoretica revised it twice over.
         assert_eq!(env.exit_code, EXIT_OK, "{:?}", env.errors);
         assert_eq!(env.data["meta"]["scope"].as_str(), Some("all"));
         assert_eq!(env.data["files_processed"], 3);
+        std::fs::remove_dir_all(&tmp).ok();
+    }
+
+    #[test]
+    fn invalid_or_candidate_missing_pool_errors_without_overwrite() {
+        let tmp = harvest_tmp("bad-pool");
+        let pool = tmp.join("tasks/term-pool.json");
+        std::fs::create_dir_all(pool.parent().unwrap()).unwrap();
+        let mut args = harvest_args(&tmp, Some("a"));
+        args.pool = Some(pool.to_string_lossy().into_owned());
+        for raw in ["{\"candidates\": [", "{\"meta\": {}}"] {
+            std::fs::write(&pool, raw).unwrap();
+            let env = run(&tmp, &args);
+            assert_eq!(env.exit_code, EXIT_DATA_ERROR, "{raw}: {:?}", env.errors);
+            assert!(
+                env.errors.iter().any(|e| e.message.contains("候选池")),
+                "{:?}",
+                env.errors
+            );
+            assert_eq!(std::fs::read_to_string(&pool).unwrap(), raw);
+        }
         std::fs::remove_dir_all(&tmp).ok();
     }
 }

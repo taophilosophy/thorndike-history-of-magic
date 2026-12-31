@@ -30,11 +30,24 @@ fn rows(path: &Path) -> Result<Vec<BTreeMap<String, String>>, String> {
             .map(|c| c.trim().to_string())
             .collect();
         let Some(h) = header.as_ref() else {
+            if cells.len() < 2 || cells.iter().any(|c| c.trim().is_empty()) {
+                return Err(format!("{}：表头为空或列数不足（拒绝畸形表头假绿）", path.display()));
+            }
+            let mut uniq = BTreeSet::new();
+            for c in &cells {
+                if !uniq.insert(c.clone()) {
+                    return Err(format!("{}：表头列名重复：{c}", path.display()));
+                }
+            }
             header = Some(cells);
             continue;
         };
         let joined: String = cells.concat();
         if joined.chars().all(|c| matches!(c, '-' | ':' | ' ')) {
+            continue;
+        }
+        // 跳过重复表头（登记册内示例表或分节重抄表头），不得当作数据行。
+        if cells.len() == h.len() && cells.iter().zip(h.iter()).all(|(a, b)| a == b) {
             continue;
         }
         let mut row = BTreeMap::new();
@@ -60,10 +73,18 @@ fn check(
         .filter_map(|r| r.get("键").map(|x| x.trim().to_string()))
         .collect();
     let mut missing = Vec::new();
-    for r in reg_rows {
+    for (idx, r) in reg_rows.iter().enumerate() {
         let key = r.get("键").map(|x| x.trim()).unwrap_or("");
         let date = r.get("裁定日期").map(|x| x.trim()).unwrap_or("");
-        if key.is_empty() || !DATE_RE.is_match(date) || date < since {
+        if key.is_empty() {
+            missing.push((format!("<第 {} 行>", idx + 1), "缺键列".to_string()));
+            continue;
+        }
+        if !DATE_RE.is_match(date) {
+            missing.push((key.to_string(), format!("裁定日期非法：{date:?}")));
+            continue;
+        }
+        if date < since {
             continue;
         }
         if !con.contains(key) {
@@ -95,6 +116,9 @@ pub fn run(root: &Path, registry: Option<&str>, concepts: Option<&str>, since: &
         Ok(v) => v,
         Err(err) => return err_env(err),
     };
+    if reg_rows.is_empty() {
+        return err_env(format!("{}：无有效登记行（拒绝空集假绿）", reg.display()));
+    }
     let con_rows = match rows(&con) {
         Ok(v) => v,
         Err(err) => return err_env(err),
@@ -105,12 +129,23 @@ pub fn run(root: &Path, registry: Option<&str>, concepts: Option<&str>, since: &
     } else {
         EXIT_OK
     };
-    Envelope::new("check.term-concepts", code).with_data(json!({
+    let env = Envelope::new("check.term-concepts", code).with_data(json!({
         "since": since,
         "strict": strict,
         "missing": missing.iter().take(20).map(|(k, d)| json!([k, d])).collect::<Vec<_>>(),
         "missing_count": missing.len(),
-    }))
+    }));
+    if !strict && !missing.is_empty() {
+        env.with_warnings(vec![crate::Diagnostic::warn(
+            "W_TERM_CONCEPTS",
+            format!(
+                "{} 个新登记键缺概念定义或学科域（非 strict 仅告警；门禁须以 --strict 运行）",
+                missing.len()
+            ),
+        )])
+    } else {
+        env
+    }
 }
 
 fn err_env(msg: String) -> Envelope {
@@ -184,10 +219,16 @@ mod tests {
             ]),
         ];
         let missing = check(&reg_rows, &con_rows, "2026-06-01");
-        assert_eq!(missing, vec![("此在".to_string(), "2026-12-01".to_string())]);
-        // since 提前到更早：旧词已有概念行，仍只缺此在
+        assert_eq!(
+            missing,
+            vec![
+                ("此在".to_string(), "2026-12-01".to_string()),
+                ("无日".to_string(), "裁定日期非法：\"bad\"".to_string()),
+            ]
+        );
+        // since 提前到更早：旧词已有概念行，仍缺此在（及非法日期行）
         let missing2 = check(&reg_rows, &con_rows, "2025-01-01");
-        assert_eq!(missing2.len(), 1);
+        assert_eq!(missing2.len(), 2);
     }
 
     #[test]
@@ -210,6 +251,33 @@ mod tests {
         assert_eq!(strict.exit_code, EXIT_VIOLATION);
         let missing = run(&root, Some("no/such.md"), None, "2026-06-01", true);
         assert_eq!(missing.exit_code, EXIT_INPUT_MISSING);
+        fs::remove_dir_all(&root).expect("cleanup");
+    }
+
+    #[test]
+    fn non_strict_reports_missing_as_explicit_warning() {
+        let root = unique("warn");
+        write(
+            &root,
+            "zh/shu-yu-biao.md",
+            "| 键 | 裁定日期 |\n| --- | --- |\n| 此在 | 2026-12-01 |\n",
+        );
+        write(
+            &root,
+            "baseline/term-concepts.md",
+            "| 键 | 定义 | 学科域 |\n| --- | --- | --- |\n",
+        );
+        let loose = run(&root, None, None, "2026-06-01", false);
+        assert_eq!(loose.exit_code, EXIT_OK);
+        assert_eq!(loose.data["missing_count"], 1);
+        assert!(
+            loose.warnings.iter().any(|w| w.code == "W_TERM_CONCEPTS"),
+            "非 strict 不得静默放过缺失项：{:?}",
+            loose.warnings
+        );
+        let strict = run(&root, None, None, "2026-06-01", true);
+        assert_eq!(strict.exit_code, EXIT_VIOLATION);
+        assert!(strict.warnings.is_empty(), "{:?}", strict.warnings);
         fs::remove_dir_all(&root).expect("cleanup");
     }
 }
