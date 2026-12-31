@@ -75,6 +75,7 @@ fn temp_root(tag: &str) -> PathBuf {
             {"path":"zh","tracked":true},
             {"path":"en","tracked":true},
             {"path":"baseline","tracked":true},
+            {"path":"specs","tracked":true},
             {"path":"rules","tracked":true},
             {"path":"_sources","tracked":false},
             {"path":".cargo","tracked":true},
@@ -126,6 +127,25 @@ CMAKE_GENERATOR = "Ninja"
     fs::write(
         dir.join("baseline/toc.json"),
         "{\"structure\":{\"paths_count\":0,\"section_files_count\":0},\"volumes\":[]}",
+    )
+    .unwrap();
+    // ADR-0176：`check all` 含 `subagent-policy`，需并行期状态源；夹具无 lane 日志。
+    fs::create_dir_all(dir.join("specs/001-critical-en-base-text/results")).unwrap();
+    fs::write(
+        dir.join("specs/001-critical-en-base-text/results/lane-phase.json"),
+        json!({
+            "schema": "thorndike-lane-phase/v1",
+            "phase": "active",
+            "declared_at": "2026-12-31T00:00:00+08:00",
+            "declared_by": "fixture",
+            "approval": "fixture",
+            "expires_at": "2027-03-31T23:59:59+08:00",
+            "lanes": ["V1.1", "V1.2", "V2.1", "V2.2", "V3+4", "V5+8", "V6", "V7"],
+            "history": [
+                {"phase": "active", "declared_at": "2026-12-31T00:00:00+08:00", "approval": "fixture"}
+            ]
+        })
+        .to_string(),
     )
     .unwrap();
     populate_sources(&dir);

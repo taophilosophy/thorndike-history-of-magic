@@ -29,6 +29,8 @@ pub struct Cli {
 }
 
 /// 顶层子命令。
+// `Lane` 含 `EventArgs` 的多个可选参数（ADR-0176）；CLI 枚举只解析一次，不该为尺寸做无谓装箱。
+#[allow(clippy::large_enum_variant)]
 #[derive(Debug, Subcommand)]
 pub enum Command {
     /// 判据检查
@@ -131,6 +133,8 @@ pub enum CheckWhat {
     SummaryBuild,
     /// 核对俄语 FB2 生成物与渲染结果一致（`fb2 render --check`，ADR-0170）
     Fb2,
+    /// 校验子代理期间性授权与台账（`lane-phase.json`、`batch-log.jsonl`／`.md`，ADR-0176）
+    SubagentPolicy,
     /// 运行全部检查（含底本 PDF 哈希，本地/打包环境用）
     All,
     /// 运行不含底本 PDF 哈希的全部仓库检查（CI 用）
@@ -148,7 +152,7 @@ pub struct CliOutput {
     pub stderr: String,
 }
 
-/// 按检查项分派；`All` 聚合八项检查。
+/// 按检查项分派；`All` 聚合全部检查。
 pub fn run(what: CheckWhat, root: &Path) -> Result<Outcome, AppError> {
     match what {
         CheckWhat::Sources => checks::sources::check(root),
@@ -159,6 +163,7 @@ pub fn run(what: CheckWhat, root: &Path) -> Result<Outcome, AppError> {
         CheckWhat::Pages => checks::pages::check(root),
         CheckWhat::Transcription => checks::transcription::check(root),
         CheckWhat::Toolchain => checks::toolchain::check(root),
+        CheckWhat::SubagentPolicy => checks::subagent_policy::check(root),
         CheckWhat::SummaryBuild => crate::summary::run(
             &crate::summary::SummaryWhat::Build {
                 check: true,
@@ -186,6 +191,7 @@ pub fn run(what: CheckWhat, root: &Path) -> Result<Outcome, AppError> {
                 ("summary-build", CheckWhat::SummaryBuild),
                 ("fb2", CheckWhat::Fb2),
                 ("toolchain", CheckWhat::Toolchain),
+                ("subagent-policy", CheckWhat::SubagentPolicy),
             ],
         ),
         CheckWhat::Repo => aggregate(
@@ -200,6 +206,7 @@ pub fn run(what: CheckWhat, root: &Path) -> Result<Outcome, AppError> {
                 ("summary-build", CheckWhat::SummaryBuild),
                 ("fb2", CheckWhat::Fb2),
                 ("toolchain", CheckWhat::Toolchain),
+                ("subagent-policy", CheckWhat::SubagentPolicy),
             ],
         ),
     }
@@ -352,6 +359,7 @@ mod tests {
             ("pages", CheckWhat::Pages),
             ("transcription", CheckWhat::Transcription),
             ("toolchain", CheckWhat::Toolchain),
+            ("subagent-policy", CheckWhat::SubagentPolicy),
             ("all", CheckWhat::All),
             ("repo", CheckWhat::Repo),
         ] {

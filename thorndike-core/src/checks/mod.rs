@@ -5,6 +5,7 @@ pub mod junk;
 pub mod pages;
 pub mod quotes;
 pub mod sources;
+pub mod subagent_policy;
 pub mod summary;
 pub mod toolchain;
 pub mod transcription;
