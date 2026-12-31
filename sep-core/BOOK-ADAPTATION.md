@@ -110,3 +110,10 @@
 * `src/cli/mod.rs`：`--include-target` 帮助文案同步为“保留 target/release 两二进制”。
 * `src/checks/all.rs`：注释去掉已不适用本书的 `tools/check_all.py` 引用。
 * 该行为属本书相对上游 SEP-CN 的受控本地补丁，再基线时须逐项比对；不得把上游 `html/` 目录假设重新引入本书。
+
+## 7 2026-12-31 第二轮深审、C-13 与 C-14 分区治理（ADR-0175／specs/090）
+
+* `src/termbase/{render,mod,repair}.rs`：`sep termbase render` 增 `--dry-run`（只报告 `target`／`bytes`／`entries`）与 `--out <path>`（另存且不动默认登记册）；`--check`＋`--out` → `E_TB_ARGS` exit 3；新增 `run_opts`（`run` 保留为默认写盘入口），默认行为不变。
+* `src/checks/cite.rs`：`--init` manifest 写盘与 `--out` 写盘失败不再 `let _ =` 吞掉，记入 `problems` 并以 `E_WRITE` exit 3；`src/checks/grammar.rs`：`save()` 返回 `Result`，`--init`／`--out` 写失败传播；`src/checks/en_source.rs`：链接缓存写失败改 stderr 告警 `W_LINK_CACHE`（旁证不阻断）。
+* `tests/unwrap_ratchet.rs`（新增）：C-14 Tier B 棘轮，非测试区 `.unwrap(` ≤835、`.expect(` ≤50、`panic!` = 0，只许下降。
+* 上述均属本书受控本地补丁；再基线时逐项比对。

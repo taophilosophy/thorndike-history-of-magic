@@ -16,6 +16,7 @@
 * **087** — [087-book-llm-prompt-ledger](087-book-llm-prompt-ledger/spec.md)：书籍版 LLM 初译提示词与 JSONL 分治账本（承 SEP-CN ADR-0139／0140，本书 ADR-0157）。状态：规范与模板就位（`fan-yi-mu-ban.md` v1.0，ST1／ST2／ST3＋D-1…D-16＋页锚 `[^pgN]`／脚注 `[^fnN]`／圈号守恒）；`sep-core` 已移植账本与门禁强校验（T-4 done，`0bf23bb`），只读账本预演通过（T-5 done，2026-12-28，`results/2026-12-28-ledger-preflight.md`）；收口 T-6 完成（2026-12-28，`3e613ad`／`81c7d71`，CI 52288164015 全绿）；中译暂停期不启用六轴硬门，试金石待中译恢复后另批。
 * **088** — [088-rounds-write-and-ledger-rustify](088-rounds-write-and-ledger-rustify/spec.md)：轮次写入与台账修复 Rust 化（`rounds write` lane-scope＋R-17 元数据＋原子写、`rounds check` 三谓词、`rounds alto --validate` 内置 ALTO 4.4 XSD 派生校验、`lane log --append/--check` 哈希链）。状态：**实施中（2026-12-31）**：T-1／T-2／T-3／T-5 已落地并实测（真实 V1.2 重做批 21/21 绿、ALTO `xsd_valid=true`）；T-4 四个具名脚本已删除，其余 lane 本地草稿脚本待各 lane 归档。
 * **089** — [089-cache-build-cleanup-optimization](089-cache-build-cleanup-optimization/spec.md)：全仓逐项审计、缓存／构建／垃圾清理治理优化与既往重审（ADR-0173；用户 2026-12-31 逐项裁定 Q1–Q8）。状态：实施中；逐项台账 `results/2026-12-31-audit-ledger.md`、既往重审 `results/2026-12-31-prior-audit-rereview.md`。
+* **090** — [090-second-round-deep-audit](090-second-round-deep-audit/spec.md)：第二轮逐模块深审、C-13 `termbase render --dry-run/--out` 与 C-14 unwrap 分区治理（ADR-0175；用户 2026-12-31 全选工作线）。状态：实施中；台账 `results/2026-12-31-second-audit-ledger.md`。
 
 ## SEP-CN 流程规格复刻（参照文本；ADR-0136）
 

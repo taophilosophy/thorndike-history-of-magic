@@ -210,12 +210,18 @@ pub enum TermbaseCommand {
         #[arg(long)]
         exists: Option<String>,
     },
-    /// 由 TBX 渲染两 MD（模板＋数据行注入；--check 只比对不写）
+    /// 由 TBX 渲染两 MD（模板＋数据行注入；--check 只比对不写；--dry-run 只报告；--out 另存）
     Render {
         #[arg(long, default_value = "terms")]
         kind: String,
         #[arg(long)]
         check: bool,
+        /// 只渲染并报告目标与字节数，不写盘（C-13）
+        #[arg(long)]
+        dry_run: bool,
+        /// 渲染到指定路径而非默认登记册（拒绝与 --check 同用；C-13）
+        #[arg(long)]
+        out: Option<String>,
     },
     /// 检查 MD 生成头与渲染一致性
     CheckMd {
@@ -381,7 +387,7 @@ pub fn local_parity(root: &Path) -> Envelope {
     for kind in ["terms", "persons"] {
         let results = [
             ("check-idempotent", extract::run_check(root, kind, true)),
-            ("render-check", render::run(root, kind, true)),
+            ("render-check", render::run_opts(root, kind, true, false, None)),
             ("check-md", render::check_md(root, kind)),
         ];
         for (name, env) in results {
@@ -542,7 +548,12 @@ pub fn run(root: &Path, command: TermbaseCommand) -> Envelope {
                 exists: exists.as_deref(),
             },
         ),
-        TermbaseCommand::Render { kind, check } => render::run(root, &kind, check),
+        TermbaseCommand::Render {
+            kind,
+            check,
+            dry_run,
+            out,
+        } => render::run_opts(root, &kind, check, dry_run, out.as_deref()),
         TermbaseCommand::CheckMd { kind } => render::check_md(root, &kind),
         TermbaseCommand::Coverage { docs } => coverage::run(root, &docs),
         TermbaseCommand::Relations { docs, out, all, tsv } => relations::run(root, &docs, out.as_deref(), all, tsv),

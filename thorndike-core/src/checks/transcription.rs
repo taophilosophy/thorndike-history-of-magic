@@ -642,7 +642,7 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
             } else {
                 raw.to_string()
             };
-            labels.push((cap.get(0).unwrap().start(), label));
+            labels.push((cap.get(0).expect("RE 捕获组 0").start(), label));
         }
         let mut seen_labels = BTreeSet::new();
         let mut prev_kind: Option<bool> = None;

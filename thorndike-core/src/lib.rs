@@ -17,6 +17,8 @@
 
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
+// C-14 分区治理 Tier A（ADR-0175）：非测试代码禁止 `.unwrap()`，新代码改用 `expect` 或显式错误。
+#![cfg_attr(not(test), deny(clippy::unwrap_used))]
 
 pub mod checks;
 pub mod cli;

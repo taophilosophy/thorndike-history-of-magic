@@ -188,7 +188,13 @@ fn safe_slice(s: &str, start: usize, end: usize) -> &str {
     &s[a..b]
 }
 
-fn render_or_check(root: &Path, kind_name: &str, check: bool) -> Envelope {
+fn render_or_check(root: &Path, kind_name: &str, check: bool, dry_run: bool, out: Option<&str>) -> Envelope {
+    if check && out.is_some() {
+        return Envelope::new("termbase render", EXIT_DATA_ERROR).with_errors(vec![Diagnostic::error(
+            "E_TB_ARGS",
+            "--check 与 --out 不可同用（--check 只比对默认登记册）",
+        )]);
+    }
     let (kind, parsed) = match load(root, kind_name) {
         Ok(v) => v,
         Err(e) => return e,
@@ -204,13 +210,20 @@ fn render_or_check(root: &Path, kind_name: &str, check: bool) -> Envelope {
         }
     };
     let text = render_text(kind, &parsed.records, &template);
-    let target = md_path(root, kind);
-    let current = fs::read_to_string(&target).unwrap_or_default();
+    let default_target = md_path(root, kind);
+    let target = match out {
+        Some(p) => {
+            let path = PathBuf::from(p);
+            if path.is_absolute() { path } else { root.join(path) }
+        }
+        None => default_target.clone(),
+    };
     if check {
+        let current = fs::read_to_string(&default_target).unwrap_or_default();
         if text == current {
             return Envelope::new("termbase render", EXIT_OK).with_data(json!({
                 "kind": kind_name,
-                "target": target.display().to_string(),
+                "target": default_target.display().to_string(),
                 "up_to_date": true,
                 "entries": parsed.records.len(),
             }));
@@ -222,8 +235,18 @@ fn render_or_check(root: &Path, kind_name: &str, check: bool) -> Envelope {
         let b = safe_slice(&current, start, end);
         return Envelope::new("termbase render", EXIT_VIOLATION).with_errors(vec![Diagnostic::error(
             "E_NOT_UP_TO_DATE",
-            format!("渲染结果与 {target:?} 不一致 @{pos} render={a:?} current={b:?}"),
+            format!("渲染结果与 {default_target:?} 不一致 @{pos} render={a:?} current={b:?}"),
         )]);
+    }
+    if dry_run {
+        return Envelope::new("termbase render", EXIT_OK).with_data(json!({
+            "kind": kind_name,
+            "target": target.display().to_string(),
+            "written": false,
+            "dry_run": true,
+            "bytes": text.len(),
+            "entries": parsed.records.len(),
+        }));
     }
     if let Err(e) = tbx::write_atomic(&target, &text) {
         return Envelope::new("termbase render", EXIT_DATA_ERROR)
@@ -233,13 +256,20 @@ fn render_or_check(root: &Path, kind_name: &str, check: bool) -> Envelope {
         "kind": kind_name,
         "target": target.display().to_string(),
         "written": true,
+        "dry_run": false,
+        "bytes": text.len(),
         "entries": parsed.records.len(),
     }))
 }
 
 /// T023 `sep termbase render`：只读 TBX → 两 MD；`--check` 只比对不写。
 pub fn run(root: &Path, kind_name: &str, check: bool) -> Envelope {
-    render_or_check(root, kind_name, check)
+    render_or_check(root, kind_name, check, false, None)
+}
+
+/// C-13：`--dry-run`／`--out` 显式控制写盘（ADR-0174）。
+pub fn run_opts(root: &Path, kind_name: &str, check: bool, dry_run: bool, out: Option<&str>) -> Envelope {
+    render_or_check(root, kind_name, check, dry_run, out)
 }
 
 /// T026 `sep termbase check-md`：缺头检测＋渲染是否与现文件一致。
@@ -327,5 +357,36 @@ mod tests {
         let tpl = format!("@@ROW:{}@@\n", r.id);
         let out = render_text(Kind::Terms, &[r], &tpl);
         assert_eq!(out, "| k | — | 译 | — | ADR | 2026-12-01 |\n");
+    }
+
+    #[test]
+    fn check_and_out_are_mutually_exclusive() {
+        let root = std::env::temp_dir();
+        let env = run_opts(&root, "terms", true, false, Some("x.md"));
+        assert_eq!(env.exit_code, EXIT_DATA_ERROR);
+        assert!(env.errors.iter().any(|e| e.code == "E_TB_ARGS"), "{:?}", env.errors);
+    }
+
+    #[test]
+    fn dry_run_and_out_do_not_touch_default_register() {
+        let repo = Path::new(env!("CARGO_MANIFEST_DIR")).parent().expect("repo root");
+        let default_path = repo.join("zh/shu-yu-biao.md");
+        let before = fs::read(&default_path).expect("default register exists");
+        let dry = run_opts(repo, "terms", false, true, None);
+        assert_eq!(dry.exit_code, EXIT_OK, "{:?}", dry.errors);
+        assert_eq!(dry.data["written"], false);
+        assert_eq!(dry.data["dry_run"], true);
+        assert!(dry.data["bytes"].as_u64().unwrap_or(0) > 0);
+        assert_eq!(fs::read(&default_path).expect("default register"), before);
+
+        let tmp = std::env::temp_dir().join(format!("sep-render-out-{}.md", std::process::id()));
+        let out = tmp.to_str().expect("utf8 tmp path");
+        let written = run_opts(repo, "terms", false, false, Some(out));
+        assert_eq!(written.exit_code, EXIT_OK, "{:?}", written.errors);
+        assert_eq!(written.data["written"], true);
+        let out_bytes = fs::read(&tmp).expect("out exists");
+        assert_eq!(fs::read(&default_path).expect("default untouched"), before);
+        assert_eq!(out_bytes, before, "out 内容应与默认登记册渲染一致");
+        let _ = fs::remove_file(&tmp);
     }
 }

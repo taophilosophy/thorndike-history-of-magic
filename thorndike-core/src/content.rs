@@ -90,15 +90,18 @@ const RIGHTS: &[&str] = &["pd-cn", "withheld", "other"];
 const ASSET_STATUSES: &[&str] = &["ok", "withheld", "missing"];
 
 static CONTENT_ID_RE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^v[1-8]-(p[a-z0-9]+|s[0-9]+)-c[0-9]{2,3}$").unwrap());
-static REGION_ID_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^c[0-9]+-[0-9]{2,3}$").unwrap());
-static CHAR_ID_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^v[1-8]-u[0-9A-F]{4,6}(-v[0-9]{2})?$").unwrap());
-static CODEPOINT_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^U\+[0-9A-F]{4,6}$").unwrap());
-static ASSET_ID_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^v[1-8]-p[a-z0-9]+-f[0-9]{2}[ab]?$").unwrap());
-static SHA256_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[0-9a-f]{64}$").unwrap());
-static SCRIPT_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[A-Z][a-z]{3}$").unwrap());
-static HTML_TAG_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"</?[A-Za-z][^>]*>").unwrap());
-static TEX_CMD_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\\(frac|begin|end|sqrt|sum|int)|\\[()]").unwrap());
+    LazyLock::new(|| Regex::new(r"^v[1-8]-(p[a-z0-9]+|s[0-9]+)-c[0-9]{2,3}$").expect("静态正则合法"));
+static REGION_ID_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^c[0-9]+-[0-9]{2,3}$").expect("静态正则合法"));
+static CHAR_ID_RE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^v[1-8]-u[0-9A-F]{4,6}(-v[0-9]{2})?$").expect("静态正则合法"));
+static CODEPOINT_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^U\+[0-9A-F]{4,6}$").expect("静态正则合法"));
+static ASSET_ID_RE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^v[1-8]-p[a-z0-9]+-f[0-9]{2}[ab]?$").expect("静态正则合法"));
+static SHA256_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[0-9a-f]{64}$").expect("静态正则合法"));
+static SCRIPT_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[A-Z][a-z]{3}$").expect("静态正则合法"));
+static HTML_TAG_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"</?[A-Za-z][^>]*>").expect("静态正则合法"));
+static TEX_CMD_RE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\\(frac|begin|end|sqrt|sum|int)|\\[()]").expect("静态正则合法"));
 
 /// `thorndike content` 子命令。
 #[derive(Debug, Clone, PartialEq, Eq, Subcommand)]

@@ -4,7 +4,7 @@
 
 use crate::axis;
 use crate::checks::prose;
-use crate::{Diagnostic, EXIT_OK, EXIT_VIOLATION, Envelope};
+use crate::{Diagnostic, EXIT_DATA_ERROR, EXIT_OK, EXIT_VIOLATION, Envelope};
 use rayon::prelude::*;
 use regex::Regex;
 use serde::Serialize;
@@ -182,9 +182,9 @@ fn scan(root: &Path, path: &Path, rel: &str) -> (String, Vec<Issue>) {
     (slug, issues)
 }
 
-fn save(root: &Path, slug: &str, issues: &[Value], text_sha256: &str) {
+fn save(root: &Path, slug: &str, issues: &[Value], text_sha256: &str) -> Result<(), String> {
     let dir = root.join("state").join("axis");
-    let _ = fs::create_dir_all(&dir);
+    fs::create_dir_all(&dir).map_err(|e| format!("创建 state/axis 失败: {e}"))?;
     let data = json!({
         "schema": "grammar-report/v2",
         "slug": slug,
@@ -192,9 +192,8 @@ fn save(root: &Path, slug: &str, issues: &[Value], text_sha256: &str) {
         "issues": issues
     });
     let path = state_path(root, slug);
-    if let Ok(text) = serde_json::to_string_pretty(&data) {
-        let _ = fs::write(path, text + "\n");
-    }
+    let text = serde_json::to_string_pretty(&data).map_err(|e| format!("报告序列化失败: {e}"))?;
+    fs::write(&path, text + "\n").map_err(|e| format!("写 {} 失败: {e}", path.display()))
 }
 
 fn sha256_hex(bytes: &[u8]) -> String {
@@ -328,7 +327,9 @@ pub fn run(root: &Path, paths: Option<&[String]>, init: bool, gate_flag: bool, o
                     }
                 }
             }
-            save(root, &slug, &vals, &text_sha256);
+            if let Err(e) = save(root, &slug, &vals, &text_sha256) {
+                problems.push(format!("{slug}: {e}"));
+            }
         }
         let probs = if gate_flag {
             gate(root, &slug, &issues, &text_sha256)
@@ -355,19 +356,38 @@ pub fn run(root: &Path, paths: Option<&[String]>, init: bool, gate_flag: bool, o
         files,
         problems: problems.clone(),
     };
-    let exit = if gate_flag && !problems.is_empty() {
+    let mut exit = if gate_flag && !problems.is_empty() {
         EXIT_VIOLATION
     } else {
         EXIT_OK
     };
+    if let Some(out) = out {
+        match serde_json::to_string_pretty(&report) {
+            Ok(text) => {
+                if let Err(e) = fs::write(root.join(out), text + "\n") {
+                    problems.push(format!("写 --out {out} 失败: {e}"));
+                    exit = EXIT_DATA_ERROR;
+                }
+            }
+            Err(e) => {
+                problems.push(format!("--out 报告序列化失败: {e}"));
+                exit = EXIT_DATA_ERROR;
+            }
+        }
+    }
+    let report = Report {
+        schema: "grammar-audit/v1",
+        files: report.files,
+        problems: problems.clone(),
+    };
     let mut envelope =
         Envelope::new("audit.grammar", exit).with_data(serde_json::to_value(&report).unwrap_or(json!({})));
-    if let Some(out) = out
-        && let Ok(text) = serde_json::to_string_pretty(&report)
-    {
-        let _ = fs::write(root.join(out), text + "\n");
-    }
-    if exit != EXIT_OK {
+    if exit == EXIT_DATA_ERROR {
+        envelope = envelope.with_errors(vec![Diagnostic::error(
+            "E_WRITE",
+            "写盘失败（详见 problems）".to_string(),
+        )]);
+    } else if exit != EXIT_OK {
         envelope = envelope.with_errors(vec![Diagnostic::error(
             "E_GRAMMAR",
             format!("{} 项未处置", problems.len()),
@@ -439,7 +459,7 @@ mod tests {
         let (root, p) = gate_root("valid");
         let (slug, issues) = scan(&root, &p, "sample.md");
         let hash = sha256_hex(&fs::read(&p).unwrap());
-        save(&root, &slug, &pass_values(&issues), &hash);
+        let _ = save(&root, &slug, &pass_values(&issues), &hash);
         assert!(gate(&root, &slug, &issues, &hash).is_empty());
     }
 
@@ -452,7 +472,7 @@ mod tests {
         if let Some(v) = vals.first_mut() {
             v["verdict"] = json!("ok");
         }
-        save(&root, &slug, &vals, &hash);
+        let _ = save(&root, &slug, &vals, &hash);
         let probs = gate(&root, &slug, &issues, &hash);
         assert!(probs.iter().any(|p| p.contains("verdict 非法")), "{probs:?}");
     }
@@ -466,7 +486,7 @@ mod tests {
         if let Some(v) = vals.first_mut() {
             v["verdict"] = json!("fixed");
         }
-        save(&root, &slug, &vals, &hash);
+        let _ = save(&root, &slug, &vals, &hash);
         let probs = gate(&root, &slug, &issues, &hash);
         assert!(probs.iter().any(|p| p.contains("缺 reviewer")), "{probs:?}");
     }
@@ -476,10 +496,10 @@ mod tests {
         let (root, p) = gate_root("stale");
         let (slug, issues) = scan(&root, &p, "sample.md");
         let hash = sha256_hex(&fs::read(&p).unwrap());
-        save(&root, &slug, &pass_values(&issues), "deadbeef");
+        let _ = save(&root, &slug, &pass_values(&issues), "deadbeef");
         let probs = gate(&root, &slug, &issues, &hash);
         assert!(probs.iter().any(|p| p.contains("text_sha256")), "{probs:?}");
-        save(&root, &slug, &[], &hash);
+        let _ = save(&root, &slug, &[], &hash);
         let probs = gate(&root, &slug, &issues, &hash);
         assert!(probs.iter().any(|p| p.contains("issue 集合")), "{probs:?}");
     }

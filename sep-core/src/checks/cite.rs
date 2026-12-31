@@ -3,7 +3,7 @@
 //! 机检为筛、人审为判；`--init` 写 `state/axis/<slug>.cite.json`。
 
 use crate::axis;
-use crate::{Diagnostic, EXIT_OK, EXIT_VIOLATION, Envelope};
+use crate::{Diagnostic, EXIT_DATA_ERROR, EXIT_OK, EXIT_VIOLATION, Envelope};
 use regex::Regex;
 use serde::Serialize;
 use serde_json::{Value, json};
@@ -519,9 +519,17 @@ pub fn run(
             let (data, n) = merge_manifest(root, &slug, items.clone());
             added = n;
             let dir = root.join("state").join("axis");
-            let _ = fs::create_dir_all(&dir);
-            if let Ok(text) = serde_json::to_string_pretty(&data) {
-                let _ = fs::write(manifest_path(root, &slug), text + "\n");
+            if let Err(e) = fs::create_dir_all(&dir) {
+                problems.push(format!("{slug}: 创建 state/axis 失败: {e}"));
+            } else {
+                match serde_json::to_string_pretty(&data) {
+                    Ok(text) => {
+                        if let Err(e) = fs::write(manifest_path(root, &slug), text + "\n") {
+                            problems.push(format!("{slug}: 写 manifest 失败: {e}"));
+                        }
+                    }
+                    Err(e) => problems.push(format!("{slug}: manifest 序列化失败: {e}")),
+                }
             }
         }
         if gate_flag || check_hash_flag {
@@ -543,18 +551,34 @@ pub fn run(
         });
     }
     report.problems = problems.clone();
-    let exit = if gate_flag && !problems.is_empty() {
+    let mut exit = if gate_flag && !problems.is_empty() {
         EXIT_VIOLATION
     } else {
         EXIT_OK
     };
     if let Some(out) = out {
-        if let Ok(text) = serde_json::to_string_pretty(&report) {
-            let _ = fs::write(root.join(out), text + "\n");
+        match serde_json::to_string_pretty(&report) {
+            Ok(text) => {
+                if let Err(e) = fs::write(root.join(out), text + "\n") {
+                    problems.push(format!("写 --out {out} 失败: {e}"));
+                    report.problems = problems.clone();
+                    exit = EXIT_DATA_ERROR;
+                }
+            }
+            Err(e) => {
+                problems.push(format!("--out 报告序列化失败: {e}"));
+                report.problems = problems.clone();
+                exit = EXIT_DATA_ERROR;
+            }
         }
     }
     let mut envelope = Envelope::new("audit.cite", exit).with_data(serde_json::to_value(&report).unwrap_or(json!({})));
-    if exit != EXIT_OK {
+    if exit == EXIT_DATA_ERROR {
+        envelope = envelope.with_errors(vec![Diagnostic::error(
+            "E_WRITE",
+            "写盘失败（详见 problems）".to_string(),
+        )]);
+    } else if exit != EXIT_OK {
         envelope = envelope.with_errors(vec![Diagnostic::error("E_CITE", format!("{} 项问题", problems.len()))]);
     }
     envelope

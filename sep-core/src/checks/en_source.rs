@@ -542,13 +542,13 @@ fn load_link_cache(path: &Path) -> serde_json::Map<String, Value> {
         .unwrap_or_default()
 }
 
-fn save_link_cache(path: &Path, cache: &serde_json::Map<String, Value>) {
+fn save_link_cache(path: &Path, cache: &serde_json::Map<String, Value>) -> std::io::Result<()> {
     if let Some(dir) = path.parent() {
-        let _ = fs::create_dir_all(dir);
+        fs::create_dir_all(dir)?;
     }
-    if let Ok(text) = serde_json::to_string_pretty(&Value::Object(cache.clone())) {
-        let _ = fs::write(path, format!("{text}\n"));
-    }
+    let text = serde_json::to_string_pretty(&Value::Object(cache.clone()))
+        .map_err(|e| std::io::Error::other(format!("缓存序列化失败: {e}")))?;
+    fs::write(path, format!("{text}\n"))
 }
 
 enum LinkProbe {
@@ -615,7 +615,9 @@ fn net_check(
                 LinkProbe::Status(code) => {
                     let v = json!(code);
                     cache.insert(url.to_string(), json!({"status": v, "checked_at": utc_now_iso()}));
-                    save_link_cache(&cache_path, &cache);
+                    if let Err(e) = save_link_cache(&cache_path, &cache) {
+                        eprintln!("warn[W_LINK_CACHE]: 链接缓存写入失败 {e}");
+                    }
                     checked += 1;
                     v
                 }
@@ -626,7 +628,9 @@ fn net_check(
                 LinkProbe::Dead => {
                     let v = json!("net_error");
                     cache.insert(url.to_string(), json!({"status": v, "checked_at": utc_now_iso()}));
-                    save_link_cache(&cache_path, &cache);
+                    if let Err(e) = save_link_cache(&cache_path, &cache) {
+                        eprintln!("warn[W_LINK_CACHE]: 链接缓存写入失败 {e}");
+                    }
                     checked += 1;
                     v
                 }

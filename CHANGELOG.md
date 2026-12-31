@@ -10,6 +10,7 @@
 
 ### Fixed
 
+* 第二轮深审与 C-13／C-14 收口（2026-12-31，ADR-0175／`specs/090`）：`sep termbase render` 增 `--dry-run`／`--out`（与 `--check` 互斥 `E_TB_ARGS`）；`thorndike-core` 非测试区 `deny(clippy::unwrap_used)` 且 10 处 `.unwrap()` 清零；`sep-core/tests/unwrap_ratchet.rs` 棘轮（非测试区 unwrap ≤835／expect ≤50／panic = 0）；`sep-core/src/checks/{cite,grammar,en_source}.rs` 写盘失败不再静默（`E_WRITE` exit 3／`W_LINK_CACHE` stderr 告警）；逐项台账入库。
 * C-10／D-06 落地（2026-12-31）：卷四 p.261 整页 90° 旋转排表 `TABULA DE PROPORTIONE ORDINIS UNIVERSORUM` 经 220 dpi 旋转目视复核，建 `baseline/transcription/vol4/{pages,layout,content,characters}.jsonl`（5 行×6 列 30 格、`status=pending` 待 lane 渲染补 `render_locator`）；`check transcription` 增预转写卷识别（`W_TR_LEDGER_PRE_EN`，不再误报 `E_LAYOUT_NO_PAGE`／`E_TR_LEDGER_MARKER`）；001 四件套同步 D-24／D-21／D-23／ADR-0159 取代注与 L1／L2–L4 状态，修 H3–H5 证据路径与 I2 勘误计数。
 
 * 088 五门 Rust 化（2026-12-31）：`thorndike rounds write`（lane-scope 白名单＋R-17 五字段强制＋PNG 实测 `image_sha256`＋规范化 `output_sha256`＋原子写）、`rounds check` 增 R-17／跨页续注 `E_ROUNDS_CONTINUATION`／脚注切分 `E_ROUNDS_FN_SPLIT` 三谓词、`rounds alto --validate` 以内置官方 ALTO 4.4 XSD 派生校验（`thorndike-core/data/alto-4-4.xsd`，失败 `E_ROUNDS_ALTO_INVALID`）、`thorndike lane log --append/--check` 哈希链批次日志；删除 `state/001-lane-V1.2/` 四个已迁移 Python 脚本；新增 9 项单测，真实 V1.2 重做批 21/21 通过。
