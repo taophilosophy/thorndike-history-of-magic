@@ -1,4 +1,4 @@
-# 001 任务勾选摘要（`tasks.md`，rev 14，含 2027-01-01 执行补遗）
+# 001 任务勾选摘要（`tasks.md`，rev 15，含 2027-01-02 执行补遗）
 
 * 正本：`ren-wu-shu-001.md`；验收：`spec.md` §0.5；顺序：`plan.md`；记录：`execution-log.md`
 * 状态词见任务书 §0.1。**A1–A6 已完成（A1 随 rev 2／3／5／6／7／8／9 更新；A4 不重做、不覆盖）；A5 三页试金石完成；B0、C0 完成；H1–H6 全部完成（2026-12-22／12-23）；I1 完成、J1–J3 完成（2026-12-22 初成、2026-12-30 改判部分完成、2027-01-01 按 ADR-0170 复绿回填完成）；G1、G3 完成、G2 部分完成；B6 卷 VI 首批 12 页为单轮旧流程，rev 5 合规为零、待重做；B1–B8 转平衡八路 lane（V2.1／V2.2、V1.1／V1.2、V3+4、V5+8、V6、V7）执行；A7、C1–C8、D1–D10、E0／E1–E9、F1–F5 已批准待执行；K1 已完成（2026-12-23）；K2 已完成（2026-12-28）；K3 已完成（2026-12-28）；I2、J4 待执行；L1 由 **D-24 重开**（2026-12-30，D-20 撤销：卷四 p.261 实证整页旋转排表）；L2–L4 恢复随 B／E／F 执行（尚未完成）。** 现行定义共 **72** 节点（原 68＋L1–L4），已完成 **23**（2027-01-01 口径：原 20 项＋J1–J3 三项复绿回填；L1 仍为“重开”未收口，L2–L4 随 B／E／F 执行未完成）；历史 15／17／18／19／20／24 为中间口径，以本条为准。历史 50 节点计数（8/50）见 `results/2026-12-19-progress-and-structure-check.txt`。
@@ -102,7 +102,7 @@
 
 | 任务 | 状态 | 范围／验收要点 | 证据 |
 | ---- | ---- | -------------- | ---- |
-| L1 契约、Schema、工具与试金石 | **重开（2026-12-30，D-24）**：契约／Schema／工具／夹具已就位（24 项单测）；D-20 的 `not_applicable` 被卷四 p.261 证伪，真实页试金石随 lane 首遇内容形态页补做；卷四 p.261 表台账已建（`baseline/transcription/vol4/`） | `contracts/content-forms.md`＋三份 JSON Schema 2020-12＋Rust `content check`；≥4 页试金石覆盖实际存在的类别（表格／图像／公式／特殊字符；每页 ≥3 轮；不存在类别记 `not_applicable`）；未过 L1 不得开 lane | 契约、Schema、`results/l1-trial/`、`results/2026-12-24-l1-tooling.md`、`results/2026-12-24-l1-page-survey.md` |
+| L1 契约、Schema、工具与试金石 | **重开（2026-12-30，D-24）**：契约／Schema／工具／夹具已就位（24 项单测）；D-20 的 `not_applicable` 被卷四 p.261 证伪，真实页试金石随 lane 首遇内容形态页补做；卷四 p.261 表台账已建（`baseline/transcription/vol4/`） | `contracts/content-forms.md`＋三份 JSON Schema 2020-12＋Rust `content check`；≥4 页试金石覆盖实际存在的类别（表格／图像／公式／特殊字符；每页 ≥3 轮；不存在类别记 `not_applicable`）；**L1 契约／Schema／工具为 lane 前置（已就位）；真实页试金石随 lane 首遇内容形态页补做，补做前内容形态页 `content_status` 不得标 `ok`、不得入 E（ADR-0187）** | 契约、Schema、`results/l1-trial/`、`results/2026-12-24-l1-tooling.md`、`results/2026-12-24-l1-page-survey.md` |
 | L2 随 B lane 登记与转写 | 待执行（D-24 恢复，随 B lane） | 每页 `content_types`／`content_regions`／`content_status` 与 `content.jsonl`／`characters.jsonl`；未解释符号 0；C 前完成 | `baseline/transcription/<vol>/{content,characters}.jsonl`、`results/l2-vol<N>.json` |
 | L3 随 E 装配与资产入库 | 待执行（D-24 恢复，随 E） | Markdown 表、只裁原图、`en/assets/<volume>/manifest.json`、公式定宽块；资产哈希 0 差；表格单元格守恒；E9 前完成 | `en/assets/<volume>/manifest.json`、`results/e*-content.txt` |
 | L4 随 F 独立复算 | 待执行（D-24 恢复，随 F） | 内容页覆盖率 100%、表格单元格守恒、未解释符号 0、资产哈希 0 差；F5 前完成 | `results/l4-content-recount.json`、F 报告 |
@@ -113,4 +113,4 @@
 * 排除：ABBYY 5 个、calibre 电子书、`witnesses/` 文本与 OCR。
 * 轮次：A1–A6 已完成（A4 为 2026-12-18 补遗，不覆盖）；A5/B0 试金石已完成；B 组进行中；A7、C、D、E 各卷各批；F／G 收口批；H1（2026-12-23）、H2（2026-12-22）、H3（2026-12-23）、H4–H6（2026-12-23）完成；I1 完成（2026-12-22）、J1–J3 完成（2027-01-01 回填），I2、J4 待执行；K1 完成（2026-12-23），K2／K3 完成（2026-12-28）。
 * 节点计数：原 50 节点（A1–A7、B1–B8、C1–C8、D1–D10、E1–E9、F1–F5、G1–G3）；rev 3 补遗新增 **C0、E0**；rev 5 新增 **B0**；rev 6 新增 **H1–H6**；rev 7 新增 **I1–I2、J1–J4**；rev 8 新增 **K1–K3**；rev 9 新增 **L1–L4**；现行 **72** 节点；已完成 **23**（原 8 项＋C0＋B0＋H1–H6＋I1＋K1＋K2＋K3＋J1–J3＝23；L1 于 2026-12-30 因 D-24 撤销 D-20 由“完成”退回“重开”，仍待真实页试金石收口；J1–J3 曾于 2026-12-30 因 `fb2 render --check` 红门由“完成”改判“部分完成”，其后由 ADR-0170 修正前言路径并入 `check all`／`repo`（2026-12-31 ADR-0173 补齐缺源跳过），2027-01-01 按 ADR-0170 回填报批条件复绿并随本批提交回填“完成”）；I2、J4 待执行；L1 重开、L2–L4 待执行（随 B／E／F）；历史进度 `results/2026-12-19-progress-and-structure-check.txt` 的 8/50 为历史口径，不改写。
-* B 组执行主体：rev 8 起改由平衡八路 lane（`V2.1`／`V2.2`、`V1.1`／`V1.2`、`V3+4`、`V5+8`、`V6`、`V7`）承接；lane 不改节点定义，卷内 C／D／E 责任唯一落该 lane；**双前置门**：该卷 K2 全绿（ADR-0150）且 L1 通过（D-19），方可开该卷 lane。（**2027-01-01 注**：此“K2＋L1 双门”与 `plan.md` §1 表 1.9 行／§2 第 7 条／§9 第 3 条的“K2 全绿方放行 lane、L1 门随 lane／L2–L4 执行”表述不一致，已登记于 `results/2027-01-01-backfill-and-hyphen-closure.md` 提请用户裁定统一；裁定前不改动 R-26 门槛条文，本 lane 已开的批按 D-24 逐页建内容形态台账。）
+* B 组执行主体：rev 8 起改由平衡八路 lane（`V2.1`／`V2.2`、`V1.1`／`V1.2`、`V3+4`、`V5+8`、`V6`、`V7`）承接；lane 不改节点定义，卷内 C／D／E 责任唯一落该 lane；**放行门（D-25／ADR-0187，2027-01-02 裁定 A）**：该卷 **K2 全绿**（ADR-0150）方可开该卷 lane；L1 契约／Schema／工具为 lane 前置（已就位），L1 真实页试金石随 lane 首遇内容形态页补做，补做前内容形态页 `content_status` 不得标 `ok`、不得入 E（原 2027-01-01 注所记“K2＋L1 双门”冲突已由 ADR-0187 统一，不再作为第二道卷级门）。
