@@ -218,6 +218,7 @@
 | [0182](0182-clean严格门禁不再要求_sources存在.md) | `sep clean --check --strict` 干净检出修复：`_sources` 属本地忽略目录，移出 `protected_paths`（保留 `protected_root_dirs`／`skip_dirs` 防删与跳过），消除 CI `E_CLEAN` 保护件缺失；补单测 | accepted（2027-01-01） |
 | [0183](0183-rust-cache移除不受支持的restore-keys输入.md) | `ci.yml` 两处 `Swatinem/rust-cache` 移除不受支持的 `restore-keys` 输入（v2.9.3 文档与源码无此输入），消除运行告警；同 `rustc -V` 前缀恢复由 action 内建 `restoreKey` 自动提供，缓存键与 R5.2 语义不变 | accepted（2027-01-01） |
 | [0184](0184-方法论v3.3.0参考副本同步.md) | 方法论 v3.3.0 参考副本同步（承 SEP-CN ADR-0159：`punct.dash.density`／`style.yige` 独立硬门 6.0/千 N 单位、`min_units=500`、`E_DASH_DENSITY`／`E_YIGE_DENSITY`；AI 味检测解耦；证据登记册 §8 记四份去 AI 味开源技能调研；references／assets 与源仓逐字节一致；本书规则门禁不改） | accepted（2027-01-01） |
+| [0185](0185-方法论v3.4.0参考副本同步.md) | 方法论 v3.4.0 参考副本同步（承 SEP-CN ADR-0161：登记册补 `lang.plural-men`／`lang.existential-sentence`／`lang.successfully-adverb` 三条 warn 规则至 78 条；`AI-033`～`AI-038` 高基线连接词移出词表并转背景说明；新增独立 AI 味检测规格章；references／assets 与源仓逐字节一致；本书规则门禁不改） | accepted（2027-01-01） |
 
 ## 编号分界与上游 ADR 处置（ADR-0131，2026-12-19）
 
