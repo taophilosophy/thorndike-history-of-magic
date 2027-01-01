@@ -291,7 +291,8 @@
           },
           "ruling": "29-51",
           "evidence": "state/001-lane-V1.1/crops/p0053_ppnum_zoom.png",
-          "note": "third-read correction; all three rounds misread"
+          "note": "third-read correction; all three rounds misread; 2027-01-01 原生像素复核确认两印均作 pp. 29-51.（位于扫描页 53＝p.7 左栏 Groff 条目，非 p.10）",
+          "correction_2027_01_01_evidence": "state/audit-2027-01-01-rulings/canonical/03_R07_1891_2951_1923.png"
         },
         {
           "locus": "Catho-/liques hyphenation",
@@ -310,8 +311,14 @@
             "r5": "separate fn7-2",
             "r6": "separate fn7-2"
           },
-          "ruling": "2 footnotes (fn7-1, fn7-2)",
-          "evidence": "state/001-lane-V1.1/crops/p0053_70_100.png"
+          "ruling": "1 footnote (fn7-1, two paragraphs across left and right columns; second paragraph The following later… is unnumbered)",
+          "original_ruling": "2 footnotes (fn7-1, fn7-2)",
+          "evidence": "state/audit-2027-01-01-rulings/canonical/01_R01_p53_right_1923.png",
+          "correction_2027_01_01": {
+            "at": "2027-01-01",
+            "reason": "共同误读更正（ADR-0149 条 6.1；勘误清单 R-01）：印本页底仅单一上标 ¹，The following later… 为缩进第二段，段前无 ²；r04 未拆正确，r05/r06 幻觉出 ² 误导第三读。en/ 与 baseline/transcription/vol1/ 原已单脚注，_sources/ocr/vol1_1923_umich/layout.jsonl 已删 fn7-2；r05/r06 原始轮次 JSON 不改写。",
+            "approved_ruling_errata_ref": "results/2026-12-30-approved-rulings-errata-list.md R-01"
+          }
         },
         {
           "locus": "Magie und Zauberei",
@@ -412,8 +419,13 @@
             "r5": "Aeltägyp-",
             "r6": "Altägypti-"
           },
-          "ruling": "Altaegypti- / schen",
-          "evidence": "state/001-lane-V1.1/crops/p0055_70_86.png"
+          "ruling": "Altægypti- / schen",
+          "original_ruling": "Altaegypti- / schen",
+          "evidence": "state/audit-2027-01-01-rulings/canonical/09_R04_AltAE_1923.png",
+          "correction_2027_01_01": {
+            "at": "2027-01-01",
+            "reason": "印本为小写合字 æ（Altægyptischen，U+00E6），1923 与 1929 二印同读；原裁误作分写 ae，en/ 原误作 ä，已分别改正并登记 E-1005。"
+          }
         },
         {
           "locus": "pp. 249-50",
@@ -489,8 +501,13 @@
             "r5": "Holmes",
             "r6": "Holmes"
           },
-          "ruling": "Holmès",
-          "evidence": "state/001-lane-V1.1/crops/p0056_72_90.png"
+          "ruling": "Holmes",
+          "original_ruling": "Holmès",
+          "evidence": "state/audit-2027-01-01-rulings/canonical/19_R02_fn6_right_1923.png",
+          "correction_2027_01_01": {
+            "at": "2027-01-01",
+            "reason": "印本 e 上无重音符，作 Holmes（1923 与 1929 二印同读）；原裁 Holmès 有误，r5／r6 本读对。en/ 原已作 Holmes 无需改。"
+          }
         },
         {
           "locus": "Egypt; the Hieratic Material.",
@@ -519,8 +536,13 @@
             "r5": "Aegyptier",
             "r6": "Aegypter"
           },
-          "ruling": "Aegypter",
-          "evidence": "state/001-lane-V1.1/crops/p0056_86_100.png"
+          "ruling": "Ægypter",
+          "original_ruling": "Aegypter",
+          "evidence": "state/audit-2027-01-01-rulings/canonical/11_R04_fn10_7_1923.png",
+          "correction_2027_01_01": {
+            "at": "2027-01-01",
+            "reason": "印本为大写合字 Ægypter（U+00C6），1923 与 1929 二印同读；原裁把 Æ 展开为 Ae。en/ 已由 Aegypter 改为 Ægypter（E-1004）。"
+          }
         },
         {
           "locus": "Material. / 1914.",
@@ -529,8 +551,13 @@
             "r5": "Material, / 1914,",
             "r6": "Material / 1914,"
           },
-          "ruling": "Material. / 1914.",
-          "evidence": "state/001-lane-V1.1/crops/p0056_72_90.png"
+          "ruling": "Material, / 1914.（1923 初印）",
+          "original_ruling": "Material. / 1914.",
+          "evidence": "state/audit-2027-01-01-rulings/canonical/20_R02_1914_1923.png",
+          "correction_2027_01_01": {
+            "at": "2027-01-01",
+            "reason": "印本 Material 后两印均为逗号 Material,（与下行 Cincinnati, 同形），原裁句点有误；1914 后 1923 初印作句点 1914.，1929 二印改作逗号 1914,（E-1008，en/ 按 D-16 取重印 1914,）。"
+          }
         },
         {
           "locus": "footnotes 1-7",
@@ -539,9 +566,10 @@
             "r5": "6 blocks, missing ²; numbering ¹ ² ³ ⁴ ⁵ ⁶",
             "r6": "6 blocks, missing ²; numbering ¹ ² ³ ⁴ ⁵ ⁷"
           },
-          "ruling": "7 blocks fn10-1..fn10-7: ¹Breasted (1912), pp. 290-1. / ²Budge, pp. xi, 170-1. / ³Budge, p. 4. / ⁴Budge, pp. 67-70, 73, 77. / ⁵Budge, pp. 27-28, 41, 60. / ⁶From the abstract … The Lancet-Clinic. / ⁷See H. L. Lüring …",
-          "evidence": "state/001-lane-V1.1/crops/p0056_72_90.png",
-          "note": "third-read correction: all three rounds omitted footnote ²"
+          "ruling": "7 blocks fn10-1..fn10-7（原书自带编号 ¹–⁷）: ¹ Breasted (1912), pp. 290-1. / ² Budge, pp. xi, 170-1. / ³ Budge, p. 4. / ⁴ Budge, pp. 67-70, 73, 77. / ⁵ Budge, pp. 27-28, 41, 60. / ⁶ From the abstract … The Lancet-Clinic. / ⁷ See H. L. Lüring …",
+          "original_ruling": "7 blocks fn10-1..fn10-7: ¹Breasted (1912), pp. 290-1. / ²Budge, pp. xi, 170-1. / ³Budge, p. 4. / ⁴Budge, pp. 67-70, 73, 77. / ⁵Budge, pp. 27-28, 41, 60. / ⁶From the abstract … The Lancet-Clinic. / ⁷See H. L. Lüring …",
+          "evidence": "state/audit-2027-01-01-rulings/canonical/18_R02_fn_left_1923.png",
+          "note": "2027-01-01 核准补充（R-02）：脚注 ² 读法 170-1 短横 - 正确；原书编号本为 ¹–⁷ 非人为顺延；漏 ² 仅指 r04–r06 轮次记录，en/ 原稿本有 fn10-2: Budge, pp. xi, 170-1. 不缺注。"
         },
         {
           "locus": "double spaces",
@@ -640,5 +668,14 @@
     "at": "2026-12-29",
     "by": "user",
     "scope": "全部批准 B0 第三读裁定"
+  },
+  "post_ratification_corrections": {
+    "at": "2027-01-01",
+    "authorization": "用户 2026-12-30 Q3 选项 B 的轻量版（已批裁定勘误清单机制）与本轮“复核后执行全部建议”",
+    "records": [
+      "specs/001-critical-en-base-text/results/2026-12-30-approved-rulings-errata-list.md",
+      "specs/001-critical-en-base-text/results/2027-01-01-approved-rulings-verification.md"
+    ],
+    "note": "依 ADR-0149 条 6.1 记录共同误读更正；readings 与各轮原始记录不改写，被更正的原裁定保存在各 item 的 original_ruling。"
   }
 }

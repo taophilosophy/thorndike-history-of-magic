@@ -7,7 +7,7 @@
 ## 1 试金石选件与页图
 
 | 序 | 卷 | 副本（copy_id） | 扫描页 | 印刷页 | 页图与分辨率 | 选件理由 |
-| -- | -- | -------------- | -----: | -----: | ----------- | -------- |
+| -- | -- | --------------- | ------ | ------ | ------------ | -------- |
 | 1 | I | `vol1_1929_dli` | 58 | 12 | `state/trial/vol1_scan_0058.png`，220 dpi，1210×1743 | 含左边注两条与左右双栏脚注 1–6，验证边注锚点、脚注分栏与句中页界 |
 | 2 | III | `vol3_ignca_38120` | 34 | 5 | `state/trial/vol3_scan34.png`，320 dpi，1571×2584（源约 100–150 dpi） | 低清卷、双段式页眉、连续编号脚注（原书第 7 条），验证低清可读性与编号映射 |
 | 3 | VIII | `vol8_ignca_38125` | 16 | 5 | `state/trial/vol8_scan16.png`，320 dpi，1538×2575（源约 100 dpi） | 低清卷、双段式页眉、连续编号脚注（原书第 3–6 条），验证低清脚注分栏 |
@@ -57,3 +57,12 @@ bun run "$HOME/.bun/install/global/node_modules/markdownlint-cli2/markdownlint-c
 
 * **A5（阶段 1 三页试金石）卷 I p.12 脚注 5 专名错误**：印本为 `E. B. Havell, A Handbook of Indian Art, 1920, p. 11`（`vol1_1929_dli` scan 58；1200 dpi 全高裁片 `target/audit-work/visual-crops/scan58_initial_real.png` 目视＋ `vol1_1923_bwb-c0abp560`／`princeton`／`umich` 三份独立 ABBYY 文本层均读 `E. B. Havell`；书目事实唯一）。旧预览 `state/trial/preview_v1.md` 作 `F. B. Jevons`，属以参数记忆替代视觉证据；该文件（state/ 本地层）已改正，本报告结论同步改判。
 * **改判**：A5 由“三页试金石通过”改判为 **“方法流程通过、专名回源错误（已记）”**；后续 B 组每页须把专名／书名／页码逐字回源列为必检项，不得以模型记忆补全。
+
+## 2027-01-01 核准补记（R-06 及 A5 连字符复核）
+
+* **授权与方式**：承接 2026-12-30 已批裁定勘误清单 R-06 与用户 2027-01-01“复核后执行全部建议”，主会话对 `_sources/clean/vol1_1929_dli.pdf` 扫描页 58（印刷 p.12）做原生 600 dpi 裁片直读（PyMuPDF `get_pixmap` 纯渲染，不读文本层、不跑 OCR；ViewImage 目视），并对卷八 `state/trial/vol8_scan16.png`（卷八 p.5）原图复核页码连字符。
+* **R-06 核准结论**：印本确作 `E. B. Havell`（`E.` 与 `B.` 后各有空格，书名为斜体 `A Handbook of In-dian Art` 跨行断词拼合为 `Indian Art`），非 `F. B. Jevons`；2026-12-30 对 `state/trial/preview_v1.md` 与 C-15 的改判**成立**。原印页码范围号用短横 `-` 而非 en dash `–`：本页 `232-3.`（fn 2）、`vi-vii.`（fn 6）均核为 `-`。`en/` 不含 p.12 试点正文，故 `en/` 无需因 R-06 改动。
+* **连字符修正（本地预览，均不入 Git，改后 SHA-256 与裁片登记于 `results/2027-01-01-approved-rulings-verification.md`）**：
+  * `state/trial/preview_v1.md`：`pp. 232–3.`→`pp. 232-3.`、`pp. vi–vii.`→`pp. vi-vii.`（改后 sha256 `6549c42d8a2fcbf6fc8e4ccf95da3cc8b0b060d657731cb7e9d98e1e7bafcee5`）。
+  * `state/trial/preview_v8.md`（卷八 p.5 原图核 `25-27`、`363-68` 同为短横 `-`）：`25–27.`→`25-27.`、`363–68.`→`363-68.`（改后 sha256 `2063fa16d12730498afbaa4341ec96c763fa8d2757bce44253543b09c64255e3`）。
+* **表述澄清（对应全量审计 §4.6-2 第 ④ 项）**：试金石预览按 Markdown 段落惯例将页内行末断词（如印本 `em-piricism` 的 `em-`＋次行 `piricism`）拼合为单词 `empiricism`，跨页断词（如卷三 `hu-`）才保留连字符；旧报告笼统写“按原样保留行末连字符”措辞不准，应表述为“跨页断词保留连字符、页内行末断词按段落拼合，均不把印本短横 `-` 改作 en dash `–`”。A5 三页试金石仍为**历史试金石**（001 任务书 B6／A5 节点状态与旧单轮局限按 `spec.md`／`tasks.md` 既定口径，不因本补记改变节点计数）。

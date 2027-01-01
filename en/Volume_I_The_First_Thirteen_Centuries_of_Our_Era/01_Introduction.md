@@ -68,7 +68,7 @@ Aim of this book—Period covered—How to study the history of thought—Defini
 
 [^fn7-1]: E. A. Wallis Budge, *Egyptian Magic*, 1899, p. vii. Some other works on magic in Egypt are: Groff, *Études sur la sorcellerie*, *mémoires présentés à l’institut égyptien*, Cairo, 1897; G. Busson, *Extrait d’un mémoire sur l’origine égyptienne de la Kabbale*, in *Compte Rendu du Congrès Scientifique International des Catholiques, Sciences Religieuses*, Paris, 1891, pp. 29-51. Adolf Erman, *Life in Ancient Egypt*, English translation, 1894, “describes vividly the magical conceptions and practices.” F. L. Griffith, *Stories of the High Priests of Memphis*, Oxford, 1900, contains some amusing demotic tales of magicians. Erman, *Zaubersprüche für Mutter und Kind*, 1901. F. L. Griffith and H. Thompson, *The Demotic Magical Papyrus of London and Leiden*, 1904. See also J. H. Breasted, *Development of Religion and Thought in Ancient Egypt*, New York, 1912.
 
-    The following later but briefer treatments add little to Budge: Alfred Wiedemann, *Magie und Zauberei im Alten Ägypten*, Leipzig, 1905, and *Die Amulette der alten Ägypter*, Leipzig, 1910, both in *Der Alte Orient*; Alexandre Moret, *La magie dans l’Égypte ancienne*, Paris, 1906, in *Musée Guimet, Annales, Bibliothèque de vulgarisation*, XX, 241-81.
+    The following later but briefer treatments add little to Budge: Alfred Wiedemann, *Magie und Zauberei im Alten Ægypten*, Leipzig, 1905, and *Die Amulette der alten Ægypter*, Leipzig, 1910, both in *Der Alte Orient*; Alexandre Moret, *La magie dans l’Égypte ancienne*, Paris, 1906, in *Musée Guimet, Annales, Bibliothèque de vulgarisation*, XX, 241-81.
 
 [^fn8-1]: Budge (1899), p. 19. At pp. 7-10 Budge dates the Westcar Papyrus about 1550 B. C. and Cheops, of whom the tale is told, in 3800 B. C. It is now customary to date the Fourth Dynasty, to which Cheops belonged, about 2900-2750 B. C. Breasted, *History of Egypt*, pp. 122-3, speaks of a folk tale preserved in the papyrus Westcar some nine (?) centuries after the fall of the Fourth Dynasty.
 
@@ -84,7 +84,7 @@ Aim of this book—Period covered—How to study the history of thought—Defini
 
 [^fn8-7]: Budge, p. 185.
 
-[^fn9-1]: Breasted (1912), pp. 84-5, 93-5. “Systematic study” of the Pyramid Texts has been possible “only since the appearance of Sethe’s great edition.”—*Die Altägyptischen Pyramidentexte*, Leipzig, 1908-1910, 2 vols.
+[^fn9-1]: Breasted (1912), pp. 84-5, 93-5. “Systematic study” of the Pyramid Texts has been possible “only since the appearance of Sethe’s great edition.”—*Die Altægyptischen Pyramidentexte*, Leipzig, 1908-1910, 2 vols.
 
 [^fn9-2]: Budge, pp. 104-7.
 
@@ -104,9 +104,9 @@ Aim of this book—Period covered—How to study the history of thought—Defini
 
 [^fn10-5]: Budge, pp. 27-28, 41, 60.
 
-[^fn10-6]: From the abstract of a paper on *The History of Egyptian Medicine*, read by T. Wingate Todd at the annual meeting of the American Historical Association, 1919. See also B. Holmes and P. G. Kitterman, *Medicine in Ancient Egypt; the Hieratic Material*, Cincinnati, 1914. 34 pp., reprinted from *The Lancet-Clinic*.
+[^fn10-6]: From the abstract of a paper on *The History of Egyptian Medicine*, read by T. Wingate Todd at the annual meeting of the American Historical Association, 1919. See also B. Holmes and P. G. Kitterman, *Medicine in Ancient Egypt; the Hieratic Material*, Cincinnati, 1914, 34 pp., reprinted from *The Lancet-Clinic*.
 
-[^fn10-7]: See H. L. Lüring, *Die über die medicinischen Kenntnisse der alten Aegypter berichtenden Papyri vergleichen mit den medic. Schriften griech. u. römischer Autoren*, Leipzig, 1888. Also Joret, I (1897) 310-11, and the article there cited by G. Ebers, Ein Kyphirecept aus dem Papyrus Ebers, in *Zeitschrift f. aegypt. Sprache*, XII (1874), p. 106. M. A. Ruffer, *Palaeopathology of Egypt*, 1921.
+[^fn10-7]: See H. L. Lüring, *Die über die medicinischen Kenntnisse der alten Ægypter berichtenden Papyri vergleichen mit den medic. Schriften griech. u. römischer Autoren*, Leipzig, 1888. Also Joret, I (1897) 310-11, and the article there cited by G. Ebers, Ein Kyphirecept aus dem Papyrus Ebers, in *Zeitschrift f. ægypt. Sprache*, XII (1874), p. 106. M. A. Ruffer, *Palæopathology of Egypt*, 1921.
 
 [^fn11-1]: *History of Egypt*, p. 101.
 

@@ -1,0 +1,684 @@
+{
+  "schema": "thorndike-rulings-verification-crops/v1",
+  "date": "2027-01-01",
+  "method": "PyMuPDF get_pixmap render only (no text layer extraction, no OCR); inspected directly by main-session model via ViewImage",
+  "count": 25,
+  "crops": [
+    {
+      "item": "R-01",
+      "name": "01_R01_p53_right_1923",
+      "path": "state/audit-2027-01-01-rulings/canonical/01_R01_p53_right_1923.png",
+      "pdf_path": "_sources/clean/vol1_1923_umich.pdf",
+      "copy_id": "vol1_1923_umich",
+      "pdf_sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+      "pdf_page_1based": 53,
+      "clip_rect_page_units": [
+        1240,
+        3230,
+        2740,
+        4560
+      ],
+      "matrix_scale": 1,
+      "pixel_width": 1500,
+      "pixel_height": 1330,
+      "png_sha256": "5c5bf75175794bd4f5102fdb866c64f4b2ed6e1b8110230765ace5b46b5050ec",
+      "label": "1923 p.7(scan53) right fn col: single 1, unnumbered para 2",
+      "original_registered_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477",
+      "clean_manifest_entry": {
+        "sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+        "kind": "wmfree",
+        "original_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-01",
+      "name": "02_R01_p53_right_1929",
+      "path": "state/audit-2027-01-01-rulings/canonical/02_R01_p53_right_1929.png",
+      "pdf_path": "_sources/clean/vol1_1929_dli.pdf",
+      "copy_id": "vol1_1929_dli",
+      "pdf_sha256": "856f8a4fe5b5c876efb2c023ca4f09b986e70c9c57a8dc9c8577bd43e26c84b5",
+      "pdf_page_1based": 53,
+      "clip_rect_page_units": [
+        164.2902,
+        393.3828,
+        344.4156,
+        496.0044
+      ],
+      "matrix_scale": 8.333333,
+      "pixel_width": 1502,
+      "pixel_height": 856,
+      "png_sha256": "1add2db779612ca0c6bd7e9685257af7315b7f8600d153f026d69ab9d45be84b",
+      "label": "1929 p.7(scan53) right fn: The following para has no 2",
+      "original_registered_sha256": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2",
+      "clean_manifest_entry": {
+        "sha256": "856f8a4fe5b5c876efb2c023ca4f09b986e70c9c57a8dc9c8577bd43e26c84b5",
+        "kind": "textfree",
+        "original_sha256": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-07",
+      "name": "03_R07_1891_2951_1923",
+      "path": "state/audit-2027-01-01-rulings/canonical/03_R07_1891_2951_1923.png",
+      "pdf_path": "_sources/clean/vol1_1923_umich.pdf",
+      "copy_id": "vol1_1923_umich",
+      "pdf_sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+      "pdf_page_1based": 53,
+      "clip_rect_page_units": [
+        275,
+        4000,
+        745,
+        4080
+      ],
+      "matrix_scale": 3,
+      "pixel_width": 1410,
+      "pixel_height": 240,
+      "png_sha256": "cfdb6ad71ef3f9d2422cac1ab0025593178ef2aec6116384bc17429f5cb655cf",
+      "label": "1923 p.7 left: 1891, pp. 29-51.",
+      "original_registered_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477",
+      "clean_manifest_entry": {
+        "sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+        "kind": "wmfree",
+        "original_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-07",
+      "name": "04_R07_1891_2951_1929",
+      "path": "state/audit-2027-01-01-rulings/canonical/04_R07_1891_2951_1929.png",
+      "pdf_path": "_sources/clean/vol1_1929_dli.pdf",
+      "copy_id": "vol1_1929_dli",
+      "pdf_sha256": "856f8a4fe5b5c876efb2c023ca4f09b986e70c9c57a8dc9c8577bd43e26c84b5",
+      "pdf_page_1based": 53,
+      "clip_rect_page_units": [
+        7.9176,
+        416.1876,
+        178.146,
+        484.602
+      ],
+      "matrix_scale": 8.333333,
+      "pixel_width": 1420,
+      "pixel_height": 571,
+      "png_sha256": "d81af35082e138872b285adb6802a910bf0b7b4f38240d0b1d1149b3b13c3d2f",
+      "label": "1929 p.7 left: 1891, pp. 29-51.",
+      "original_registered_sha256": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2",
+      "clean_manifest_entry": {
+        "sha256": "856f8a4fe5b5c876efb2c023ca4f09b986e70c9c57a8dc9c8577bd43e26c84b5",
+        "kind": "textfree",
+        "original_sha256": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-03",
+      "name": "05_R03_Chaldean_1923",
+      "path": "state/audit-2027-01-01-rulings/canonical/05_R03_Chaldean_1923.png",
+      "pdf_path": "_sources/clean/vol1_1923_umich.pdf",
+      "copy_id": "vol1_1923_umich",
+      "pdf_sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+      "pdf_page_1based": 54,
+      "clip_rect_page_units": [
+        1758,
+        4172,
+        2056,
+        4240
+      ],
+      "matrix_scale": 4,
+      "pixel_width": 1192,
+      "pixel_height": 272,
+      "png_sha256": "2a531bc54f6901499b13aa788bba7f5b9f66fe8a27dda38d2d763b748dbd17e1",
+      "label": "1923 p.8 fn5: Chaldean (separate e,a)",
+      "original_registered_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477",
+      "clean_manifest_entry": {
+        "sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+        "kind": "wmfree",
+        "original_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-04",
+      "name": "06_R04_Zauberei_1923",
+      "path": "state/audit-2027-01-01-rulings/canonical/06_R04_Zauberei_1923.png",
+      "pdf_path": "_sources/clean/vol1_1923_umich.pdf",
+      "copy_id": "vol1_1923_umich",
+      "pdf_sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+      "pdf_page_1based": 53,
+      "clip_rect_page_units": [
+        1458,
+        4002,
+        2565,
+        4074
+      ],
+      "matrix_scale": 1,
+      "pixel_width": 1107,
+      "pixel_height": 72,
+      "png_sha256": "f8acdaba7cf8887aa56f0f4b14c125bc4d2a09be736a67362e927562fa9d57e2",
+      "label": "1923 p.7: Zauberei im Alten AEgypten (AE ligature)",
+      "original_registered_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477",
+      "clean_manifest_entry": {
+        "sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+        "kind": "wmfree",
+        "original_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-04",
+      "name": "07_R04_alten_1923",
+      "path": "state/audit-2027-01-01-rulings/canonical/07_R04_alten_1923.png",
+      "pdf_path": "_sources/clean/vol1_1923_umich.pdf",
+      "copy_id": "vol1_1923_umich",
+      "pdf_sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+      "pdf_page_1based": 53,
+      "clip_rect_page_units": [
+        1458,
+        4140,
+        2565,
+        4212
+      ],
+      "matrix_scale": 1,
+      "pixel_width": 1107,
+      "pixel_height": 72,
+      "png_sha256": "3c42b6b197fa487f99d76a288707889226e19eaafe0d650857fa77b7861b7bf3",
+      "label": "1923 p.7: alten AEgypter (AE ligature)",
+      "original_registered_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477",
+      "clean_manifest_entry": {
+        "sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+        "kind": "wmfree",
+        "original_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-04",
+      "name": "08_R04_AE_p53_1929",
+      "path": "state/audit-2027-01-01-rulings/canonical/08_R04_AE_p53_1929.png",
+      "pdf_path": "_sources/clean/vol1_1929_dli.pdf",
+      "copy_id": "vol1_1929_dli",
+      "pdf_sha256": "856f8a4fe5b5c876efb2c023ca4f09b986e70c9c57a8dc9c8577bd43e26c84b5",
+      "pdf_page_1based": 53,
+      "clip_rect_page_units": [
+        164.2902,
+        416.1876,
+        344.4156,
+        496.0044
+      ],
+      "matrix_scale": 8.333333,
+      "pixel_width": 1502,
+      "pixel_height": 666,
+      "png_sha256": "ddb6da9a8f606a0661794b43ffd1f208c53ad13b7c66a06c43f8cd5b0e59bc74",
+      "label": "1929 p.7: AEgypten and AEgypter",
+      "original_registered_sha256": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2",
+      "clean_manifest_entry": {
+        "sha256": "856f8a4fe5b5c876efb2c023ca4f09b986e70c9c57a8dc9c8577bd43e26c84b5",
+        "kind": "textfree",
+        "original_sha256": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-04",
+      "name": "09_R04_AltAE_1923",
+      "path": "state/audit-2027-01-01-rulings/canonical/09_R04_AltAE_1923.png",
+      "pdf_path": "_sources/clean/vol1_1923_umich.pdf",
+      "copy_id": "vol1_1923_umich",
+      "pdf_sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+      "pdf_page_1based": 55,
+      "clip_rect_page_units": [
+        1070,
+        4075,
+        1430,
+        4170
+      ],
+      "matrix_scale": 3,
+      "pixel_width": 1080,
+      "pixel_height": 285,
+      "png_sha256": "2be22c82d452083d032d8bb565ec3721e336e0181b3a360a049e9a0b35a5d30d",
+      "label": "1923 p.9 fn1: Alt-ae-gypti- (lowercase ae ligature)",
+      "original_registered_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477",
+      "clean_manifest_entry": {
+        "sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+        "kind": "wmfree",
+        "original_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-04",
+      "name": "10_R04_AltAE_1929",
+      "path": "state/audit-2027-01-01-rulings/canonical/10_R04_AltAE_1929.png",
+      "pdf_path": "_sources/clean/vol1_1929_dli.pdf",
+      "copy_id": "vol1_1929_dli",
+      "pdf_sha256": "856f8a4fe5b5c876efb2c023ca4f09b986e70c9c57a8dc9c8577bd43e26c84b5",
+      "pdf_page_1based": 55,
+      "clip_rect_page_units": [
+        19.794,
+        433.2912,
+        197.94,
+        530.2116
+      ],
+      "matrix_scale": 8.333333,
+      "pixel_width": 1486,
+      "pixel_height": 809,
+      "png_sha256": "366e59ea206b4887fcca13dc7e4252d393796cefa1e614355cf158e979a8f3a8",
+      "label": "1929 p.9 fn1: Alt-ae-gypti- / schen",
+      "original_registered_sha256": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2",
+      "clean_manifest_entry": {
+        "sha256": "856f8a4fe5b5c876efb2c023ca4f09b986e70c9c57a8dc9c8577bd43e26c84b5",
+        "kind": "textfree",
+        "original_sha256": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-04",
+      "name": "11_R04_fn10_7_1923",
+      "path": "state/audit-2027-01-01-rulings/canonical/11_R04_fn10_7_1923.png",
+      "pdf_path": "_sources/clean/vol1_1923_umich.pdf",
+      "copy_id": "vol1_1923_umich",
+      "pdf_sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+      "pdf_page_1based": 56,
+      "clip_rect_page_units": [
+        1500,
+        4500,
+        2860,
+        4740
+      ],
+      "matrix_scale": 1,
+      "pixel_width": 1360,
+      "pixel_height": 240,
+      "png_sha256": "cc6ea5614956da3860f69189969410f16ef8fbf46e7e03145cec35d9db6185e1",
+      "label": "1923 p.10 right bottom: ten AEgypter berichtenden Papyri",
+      "original_registered_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477",
+      "clean_manifest_entry": {
+        "sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+        "kind": "wmfree",
+        "original_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-04",
+      "name": "12_R04_fn10_7_1929",
+      "path": "state/audit-2027-01-01-rulings/canonical/12_R04_fn10_7_1929.png",
+      "pdf_path": "_sources/clean/vol1_1929_dli.pdf",
+      "copy_id": "vol1_1929_dli",
+      "pdf_sha256": "856f8a4fe5b5c876efb2c023ca4f09b986e70c9c57a8dc9c8577bd43e26c84b5",
+      "pdf_page_1based": 56,
+      "clip_rect_page_units": [
+        186.0636,
+        478.9008,
+        364.2096,
+        547.3152
+      ],
+      "matrix_scale": 8.333333,
+      "pixel_width": 1486,
+      "pixel_height": 571,
+      "png_sha256": "91c82c49d0c1bb67ea046a454da46d2ca0b4fbe3552e17d5b2c9870ea680b83a",
+      "label": "1929 p.10 right bottom: ten AEgypter",
+      "original_registered_sha256": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2",
+      "clean_manifest_entry": {
+        "sha256": "856f8a4fe5b5c876efb2c023ca4f09b986e70c9c57a8dc9c8577bd43e26c84b5",
+        "kind": "textfree",
+        "original_sha256": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-04",
+      "name": "13_R04_p57_1923",
+      "path": "state/audit-2027-01-01-rulings/canonical/13_R04_p57_1923.png",
+      "pdf_path": "_sources/clean/vol1_1923_umich.pdf",
+      "copy_id": "vol1_1923_umich",
+      "pdf_sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+      "pdf_page_1based": 57,
+      "clip_rect_page_units": [
+        1480,
+        4050,
+        2800,
+        4700
+      ],
+      "matrix_scale": 1,
+      "pixel_width": 1320,
+      "pixel_height": 650,
+      "png_sha256": "7d4a39b19da0e96d2f3fd2a46641bdc02b73a3c74f8ed80d1b753e633a698798",
+      "label": "1923 p.11 fn cont: ae-gypt. and Pal-ae-opathology",
+      "original_registered_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477",
+      "clean_manifest_entry": {
+        "sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+        "kind": "wmfree",
+        "original_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-04",
+      "name": "14_R04_p57_1929",
+      "path": "state/audit-2027-01-01-rulings/canonical/14_R04_p57_1929.png",
+      "pdf_path": "_sources/clean/vol1_1929_dli.pdf",
+      "copy_id": "vol1_1929_dli",
+      "pdf_sha256": "856f8a4fe5b5c876efb2c023ca4f09b986e70c9c57a8dc9c8577bd43e26c84b5",
+      "pdf_page_1based": 57,
+      "clip_rect_page_units": [
+        183.1608,
+        439.6669,
+        366.3216,
+        523.148
+      ],
+      "matrix_scale": 8.333333,
+      "pixel_width": 1527,
+      "pixel_height": 697,
+      "png_sha256": "8816df209f62b01b5e5a64ae3706addd2c81235e582af1c262ef02d538f269c1",
+      "label": "1929 p.11 fn cont: ae-gypt. and Palaeo",
+      "original_registered_sha256": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2",
+      "clean_manifest_entry": {
+        "sha256": "856f8a4fe5b5c876efb2c023ca4f09b986e70c9c57a8dc9c8577bd43e26c84b5",
+        "kind": "textfree",
+        "original_sha256": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-04",
+      "name": "15_R04_formulae_1923",
+      "path": "state/audit-2027-01-01-rulings/canonical/15_R04_formulae_1923.png",
+      "pdf_path": "_sources/clean/vol1_1923_umich.pdf",
+      "copy_id": "vol1_1923_umich",
+      "pdf_sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+      "pdf_page_1based": 54,
+      "clip_rect_page_units": [
+        280,
+        2145,
+        2100,
+        2240
+      ],
+      "matrix_scale": 1,
+      "pixel_width": 1820,
+      "pixel_height": 95,
+      "png_sha256": "019649db2e3c074eb232ab4120ab4723676dbf7287c823e15a3260dceca4147f",
+      "label": "1923 p.8 body: with magical formulae (separate a,e control)",
+      "original_registered_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477",
+      "clean_manifest_entry": {
+        "sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+        "kind": "wmfree",
+        "original_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-04",
+      "name": "16_R04_p71_check",
+      "path": "state/audit-2027-01-01-rulings/canonical/16_R04_p71_check.png",
+      "pdf_path": "_sources/clean/vol1_1923_umich.pdf",
+      "copy_id": "vol1_1923_umich",
+      "pdf_sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+      "pdf_page_1based": 117,
+      "clip_rect_page_units": [
+        0,
+        0,
+        3134,
+        5122
+      ],
+      "matrix_scale": 0.45,
+      "pixel_width": 1401,
+      "pixel_height": 2304,
+      "png_sha256": "56cfe90b388b78f6175d5a8de751400f725cbd98fe20b321fc8731b36e2df065",
+      "label": "1923 scan117=printed p.71: Pliny page, no AEgypten",
+      "original_registered_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477",
+      "clean_manifest_entry": {
+        "sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+        "kind": "wmfree",
+        "original_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-02",
+      "name": "17_R02_sup_markers",
+      "path": "state/audit-2027-01-01-rulings/canonical/17_R02_sup_markers.png",
+      "pdf_path": "_sources/clean/vol1_1923_umich.pdf",
+      "copy_id": "vol1_1923_umich",
+      "pdf_sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+      "pdf_page_1based": 56,
+      "clip_rect_page_units": [
+        560,
+        3980,
+        660,
+        4340
+      ],
+      "matrix_scale": 4,
+      "pixel_width": 400,
+      "pixel_height": 1440,
+      "png_sha256": "cb60b942cfa346ed13d57af2215603e9953c07af4246e796628b5cd893a35c63",
+      "label": "1923 p.10 footnote superscripts 1 2 3 4 5",
+      "original_registered_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477",
+      "clean_manifest_entry": {
+        "sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+        "kind": "wmfree",
+        "original_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-02",
+      "name": "18_R02_fn_left",
+      "path": "state/audit-2027-01-01-rulings/canonical/18_R02_fn_left.png",
+      "pdf_path": "_sources/clean/vol1_1923_umich.pdf",
+      "copy_id": "vol1_1923_umich",
+      "pdf_sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+      "pdf_page_1based": 56,
+      "clip_rect_page_units": [
+        240,
+        3930,
+        1580,
+        4730
+      ],
+      "matrix_scale": 1,
+      "pixel_width": 1340,
+      "pixel_height": 800,
+      "png_sha256": "209de56e6b236a4be3d12c0c7a1fb0affccdabbd8e377eb2f3674297d70d2853",
+      "label": "1923 p.10 left footnotes 1-5: 2 Budge, pp. xi, 170-1.",
+      "original_registered_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477",
+      "clean_manifest_entry": {
+        "sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+        "kind": "wmfree",
+        "original_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-02",
+      "name": "19_R02_fn6_right_1923",
+      "path": "state/audit-2027-01-01-rulings/canonical/19_R02_fn6_right_1923.png",
+      "pdf_path": "_sources/clean/vol1_1923_umich.pdf",
+      "copy_id": "vol1_1923_umich",
+      "pdf_sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+      "pdf_page_1based": 56,
+      "clip_rect_page_units": [
+        1500,
+        3980,
+        2860,
+        4350
+      ],
+      "matrix_scale": 1,
+      "pixel_width": 1360,
+      "pixel_height": 370,
+      "png_sha256": "a642969727e8242802469a4b8385b074203c60d834171bc3d2829f5a614877f8",
+      "label": "1923 p.10 right: Holmes (no accent), Material, comma",
+      "original_registered_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477",
+      "clean_manifest_entry": {
+        "sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+        "kind": "wmfree",
+        "original_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-02",
+      "name": "20_R02_1914_1923",
+      "path": "state/audit-2027-01-01-rulings/canonical/20_R02_1914_1923.png",
+      "pdf_path": "_sources/clean/vol1_1923_umich.pdf",
+      "copy_id": "vol1_1923_umich",
+      "pdf_sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+      "pdf_page_1based": 56,
+      "clip_rect_page_units": [
+        1650,
+        4290,
+        2850,
+        4348
+      ],
+      "matrix_scale": 2,
+      "pixel_width": 2400,
+      "pixel_height": 116,
+      "png_sha256": "faaa26c187b6f6fe75143d3dd1ccb9da88293fb3b7cbac08f705f41ad9fa115a",
+      "label": "1923: Cincinnati, 1914. 34 pp. (period)",
+      "original_registered_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477",
+      "clean_manifest_entry": {
+        "sha256": "55031683b9606cba1c1315f6a5efd140aa4e8d5a672380c51a2309011182a6d3",
+        "kind": "wmfree",
+        "original_sha256": "c67286b436819f67e34c08a7ce55ae80a4e649f080e61f1da07126a53169d477"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-02",
+      "name": "21_R02_1914_1929",
+      "path": "state/audit-2027-01-01-rulings/canonical/21_R02_1914_1929.png",
+      "pdf_path": "_sources/clean/vol1_1929_dli.pdf",
+      "copy_id": "vol1_1929_dli",
+      "pdf_sha256": "856f8a4fe5b5c876efb2c023ca4f09b986e70c9c57a8dc9c8577bd43e26c84b5",
+      "pdf_page_1based": 56,
+      "clip_rect_page_units": [
+        190,
+        484,
+        362,
+        500
+      ],
+      "matrix_scale": 8.333333,
+      "pixel_width": 1434,
+      "pixel_height": 134,
+      "png_sha256": "5b50365b38f99b036ce69269a7ffcfa2844ec665a7d3f4d70b1afabb67324074",
+      "label": "1929: Cincinnati, 1914, 34 pp. (comma)",
+      "original_registered_sha256": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2",
+      "clean_manifest_entry": {
+        "sha256": "856f8a4fe5b5c876efb2c023ca4f09b986e70c9c57a8dc9c8577bd43e26c84b5",
+        "kind": "textfree",
+        "original_sha256": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-06",
+      "name": "22_R06_Havell_1929",
+      "path": "state/audit-2027-01-01-rulings/canonical/22_R06_Havell_1929.png",
+      "pdf_path": "_sources/clean/vol1_1929_dli.pdf",
+      "copy_id": "vol1_1929_dli",
+      "pdf_sha256": "856f8a4fe5b5c876efb2c023ca4f09b986e70c9c57a8dc9c8577bd43e26c84b5",
+      "pdf_page_1based": 58,
+      "clip_rect_page_units": [
+        195,
+        450,
+        370,
+        535
+      ],
+      "matrix_scale": 8.333333,
+      "pixel_width": 1459,
+      "pixel_height": 709,
+      "png_sha256": "351cfa717c276526e646f131456b38f28f2efb4404580c2a925cf0f2d550c344",
+      "label": "1929 p.12 fn5: E. B. Havell; fn6 vi-vii hyphen",
+      "original_registered_sha256": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2",
+      "clean_manifest_entry": {
+        "sha256": "856f8a4fe5b5c876efb2c023ca4f09b986e70c9c57a8dc9c8577bd43e26c84b5",
+        "kind": "textfree",
+        "original_sha256": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-06",
+      "name": "23_R06_232_1929",
+      "path": "state/audit-2027-01-01-rulings/canonical/23_R06_232_1929.png",
+      "pdf_path": "_sources/clean/vol1_1929_dli.pdf",
+      "copy_id": "vol1_1929_dli",
+      "pdf_sha256": "856f8a4fe5b5c876efb2c023ca4f09b986e70c9c57a8dc9c8577bd43e26c84b5",
+      "pdf_page_1based": 58,
+      "clip_rect_page_units": [
+        65,
+        450,
+        215,
+        495
+      ],
+      "matrix_scale": 8.333333,
+      "pixel_width": 1251,
+      "pixel_height": 375,
+      "png_sha256": "dee5c1956b8df6b60a53aea6dc2c7a522fa6515380f0ace6c443b26ee2d5cd28",
+      "label": "1929 p.12 fn2: 232-3 hyphen",
+      "original_registered_sha256": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2",
+      "clean_manifest_entry": {
+        "sha256": "856f8a4fe5b5c876efb2c023ca4f09b986e70c9c57a8dc9c8577bd43e26c84b5",
+        "kind": "textfree",
+        "original_sha256": "8f53272dbf4f2124f979826bcd69b81002c88e72a4dc1150ae6d0f076ae52ff2"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-05",
+      "name": "24_R05_arlima_Aristotelians",
+      "path": "state/audit-2027-01-01-rulings/canonical/24_R05_arlima_Aristotelians.png",
+      "pdf_path": "_sources/clean/vol6_arlima.pdf",
+      "copy_id": "vol6_arlima",
+      "pdf_sha256": "973272ef2e8e19e5116c1d6b3e0915fb3fa38c30dedf0c293bad95dedb5abeaa",
+      "pdf_page_1based": 11,
+      "clip_rect_page_units": [
+        580,
+        2420,
+        2820,
+        2545
+      ],
+      "matrix_scale": 1,
+      "pixel_width": 2240,
+      "pixel_height": 125,
+      "png_sha256": "5d1c6adad15e7c7ac907985c623e98d393e971525beb35fe3c16746135e54e7f",
+      "label": "vol6_arlima PDF11: The Aristotelians: Pendasio",
+      "original_registered_sha256": "eee87ee90fb0479c0c04ba7996ea710886aeceea9185322c022a90f29e0b3e2e",
+      "clean_manifest_entry": {
+        "sha256": "973272ef2e8e19e5116c1d6b3e0915fb3fa38c30dedf0c293bad95dedb5abeaa",
+        "kind": "wmfree",
+        "original_sha256": "eee87ee90fb0479c0c04ba7996ea710886aeceea9185322c022a90f29e0b3e2e"
+      },
+      "clean_manifest_sha256_match": true
+    },
+    {
+      "item": "R-05",
+      "name": "25_R05_osu_Aristotelians",
+      "path": "state/audit-2027-01-01-rulings/canonical/25_R05_osu_Aristotelians.png",
+      "pdf_path": "_sources/clean/vol6_1941_osu-32435027039791.pdf",
+      "copy_id": "vol6_1941_osu-32435027039791",
+      "pdf_sha256": "3082607c67870810f0a788e309ba7eec8b7a96355d7e527dae34c5b91030f136",
+      "pdf_page_1based": 11,
+      "clip_rect_page_units": [
+        620,
+        2440,
+        2800,
+        2570
+      ],
+      "matrix_scale": 1,
+      "pixel_width": 2180,
+      "pixel_height": 130,
+      "png_sha256": "54d00e99aa4b17e5b8c0310b64d9b7f7434275aab461bddb7da527a46b5969a3",
+      "label": "vol6 OSU PDF11: The Aristotelians: Pendasio",
+      "original_registered_sha256": "961a14ed4d00208283b98ee0b498e4f1f2bc868fbb0b57dc5ae50b02734d02a2",
+      "clean_manifest_entry": {
+        "sha256": "3082607c67870810f0a788e309ba7eec8b7a96355d7e527dae34c5b91030f136",
+        "kind": "wmfree",
+        "original_sha256": "961a14ed4d00208283b98ee0b498e4f1f2bc868fbb0b57dc5ae50b02734d02a2"
+      },
+      "clean_manifest_sha256_match": true
+    }
+  ],
+  "hash_notes": "pdf_sha256 is the sha256 of the actual rendered file at pdf_path (_sources/clean/<copy_id>.pdf, the ADR-0158 active rendering master). original_registered_sha256 is the sha256 of the original PDF registered in baseline/sources.json or baseline/alt-sources.json (verified by thorndike check sources against _sources/archive/originals.tar). clean_manifest_entry records the clean-master manifest metadata for the copy."
+}
