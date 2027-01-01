@@ -1,0 +1,168 @@
+{
+  "schema": "thorndike-v12-batch-a-user-adjudication/1",
+  "decision_date": "2027-01-02",
+  "decision_by": "user",
+  "authority": "用户 2027-01-02 “批准所有建议”（ADR-0188；D-25；选项 A）",
+  "adr": "rules/adr/0188-V1.2批A七页按R-17用户裁定批准.md",
+  "copy_id": "vol1_1929_dli",
+  "volume": 1,
+  "scope": {
+    "scan_pages": [60, 61, 62, 63, 64, 65, 66],
+    "printed_pages": ["14", "15", "16", "17", "18", "19", "20"],
+    "rounds": [1, 2, 3],
+    "record_count": 21,
+    "record_paths": {
+      "root": "_sources/ocr/vol1_1929_dli/rounds/",
+      "naming": "r{01,02,03}_scan_{0060..0066}.json",
+      "sha256_freeze": "specs/088-rounds-write-and-ledger-rustify/results/2027-01-01-v12-raw-and-rounds-sha256.json"
+    }
+  },
+  "status_transition": {
+    "before": "待用户按 R-17 裁定（not ok）",
+    "after": "用户按 R-17 裁定批准为归一后工作底本（adjudicated working text；非独立盲读三轮天然一致）"
+  },
+  "basis": {
+    "raw_blind_witness": {
+      "path_in_state": "state/001-lane-V1.2/redo-2026-12-30/raw/",
+      "path_preserved": "_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/",
+      "files": 21,
+      "note": "子代理独立盲读原始输出；21/21 无 R-17 五字段；逐字节保全副本与源及冻结清单哈希一致"
+    },
+    "normalized_rounds": {
+      "files": 21,
+      "note": "现行落盘记录：由 raw 经 7 项裁定、上标空格归一与 4 处清单外补改后写盘；本轮批准后保持冻结不改"
+    },
+    "line_diff": "specs/088-rounds-write-and-ledger-rustify/results/2027-01-01-v12-redo-raw-vs-final-diff.json",
+    "line_diff_summary": {
+      "total_changed_lines": 158,
+      "superscript_space_only": 146,
+      "declared_ruling_only": 7,
+      "ruling_plus_superscript_space": 1,
+      "extra_followup_changes": 4,
+      "structure_changed": false
+    },
+    "compare": {
+      "raw_native_consensus_pages": 0,
+      "raw_native_statuses": "7/7 needs_extra_round",
+      "normalized_consensus_pages": 7,
+      "normalized_diff_counts_empty": true
+    },
+    "r17_metadata_anomaly": {
+      "raw_with_all_5_fields": 0,
+      "distinct_session_id_count": 1,
+      "distinct_model_count": 1,
+      "distinct_created_at_count": 1,
+      "session_id": "sess-9d3ec9a2-v12-redo-20261230",
+      "model": "new-provider-27/deepseek-v4.1-flash-eco",
+      "created_at": "2026-12-30T02:14:14Z",
+      "note": "统一盖写非真实逐轮会话与产出时刻；如实留档，本批不得当作独立盲读天然共识样本"
+    },
+    "crops_and_reports": [
+      "specs/001-critical-en-base-text/results/2026-12-30-v12-batch-a-void-and-redo.md",
+      "specs/088-rounds-write-and-ledger-rustify/results/2027-01-01-t4-tail-and-raw-audit.md",
+      "state/audit-2027-01-01-rulings/v12_p60_fn_right.png",
+      "state/audit-2027-01-01-rulings/v12_p66_Assyr_seam2.png"
+    ]
+  },
+  "rulings": [
+    {
+      "id": "R-1",
+      "locus": "p.16 脚注³ 期刊名",
+      "ruling": "Mitteil.",
+      "rounds_raw_reads": {"r01": "Mittheil.", "r02": "Mitteil.", "r03": "Mittell."},
+      "evidence": "state/001-lane-V1.2/redo-2026-12-30/crops/p16_fn3b.png (800 dpi)"
+    },
+    {
+      "id": "R-2",
+      "locus": "p.16 脚注³ 人名",
+      "ruling": "Ilehn",
+      "rounds_raw_reads": {"r01": "Hehn", "r02": "Hehn", "r03": "Ilehn"},
+      "evidence": "state/001-lane-V1.2/redo-2026-12-30/crops/p16_hehn_final.png (1000 dpi)",
+      "overturns_prior": "r01/r02 按常识改作 Hehn 属违照录原则；印本作 Ilehn（大写 I + lehn）"
+    },
+    {
+      "id": "R-3",
+      "locus": "p.18 脚注⁴ 页码",
+      "ruling": "p. 296",
+      "rounds_raw_reads": {"r01": "296", "r02": "206", "r03": "206"},
+      "evidence": "state/001-lane-V1.2/redo-2026-12-30/crops/p18_fn46b.png (800 dpi)"
+    },
+    {
+      "id": "R-4",
+      "locus": "p.18 脚注⁶ 标点",
+      "ruling": "Ibid, p. 158.",
+      "rounds_raw_reads": {"r01": "无句点", "r02": "无句点", "r03": "有句点"},
+      "evidence": "state/001-lane-V1.2/redo-2026-12-30/crops/p18_fn46b.png (800 dpi)"
+    },
+    {
+      "id": "R-5",
+      "locus": "p.20 脚注² 书名缩写",
+      "ruling": "Assyr.-Babyl.",
+      "rounds_raw_reads": {"r01": "Assyr.-", "r02": "Assyri-", "r03": "Assyr.-"},
+      "evidence": "state/001-lane-V1.2/redo-2026-12-30/crops/p20_fn2b.png (800 dpi)；补核 state/audit-2027-01-01-rulings/v12_p66_Assyr_seam2.png (600 dpi)"
+    },
+    {
+      "id": "R-6",
+      "locus": "p.19 咒文",
+      "ruling": "kamkal",
+      "rounds_raw_reads": {"r01": "kamkal", "r02": "kamkal", "r03": "kamkal"},
+      "evidence": "state/001-lane-V1.2/redo-2026-12-30/crops/p19_kankal3.png (1600 dpi)",
+      "overturns_prior": "推翻 ADR-0169 旧裁 kankal（整页目视误判；印本斜体第三字为双拱 m）"
+    },
+    {
+      "id": "R-7",
+      "locus": "p.15 正文",
+      "ruling": "what is Semitic.（无逗号）",
+      "rounds_raw_reads": {"r01": ",Semitic", "r02": ",Semitic", "r03": "无逗号"},
+      "evidence": "state/001-lane-V1.2/redo-2026-12-30/crops/p15_semitic.png (800 dpi)",
+      "overturns_prior": "推翻 ADR-0169 旧裁 ,Semitic（把印本墨点误当逗号）"
+    }
+  ],
+  "out_of_list_fixes": [
+    {
+      "file": "r01_scan_0060.json",
+      "locus": "footnote `de l’Égypte, I (1900), 79-90`",
+      "raw": "79-90",
+      "final": "79-90.",
+      "print_check": "600 dpi 裁片 state/audit-2027-01-01-rulings/v12_p60_fn_right.png 句末有句点",
+      "direction": "consistent_with_print"
+    },
+    {
+      "file": "r01_scan_0065.json",
+      "locus": "quote `kankal herb`",
+      "raw": "kankal",
+      "final": "kamkal",
+      "print_check": "1600 dpi 裁片 p19_kankal3.png 印本作 kamkal",
+      "direction": "consistent_with_print"
+    },
+    {
+      "file": "r02_scan_0066.json",
+      "locus": "footnote `Beiträge zur Kenntnis der Assyri-`",
+      "raw": "Assyri-",
+      "final": "Assyr.-",
+      "print_check": "600 dpi 接缝裁片 state/audit-2027-01-01-rulings/v12_p66_Assyr_seam2.png 印本作 Assyr.-（缩写点＋连字符后换行 Babyl.）",
+      "direction": "consistent_with_print"
+    },
+    {
+      "file": "r03_scan_0064.json",
+      "locus": "footnote `⁶Ibid., p. 158.`",
+      "raw": "⁶Ibid.,",
+      "final": "⁶Ibid,",
+      "print_check": "800 dpi 裁片 p18_fn46b.png 与裁定 R-4 一致",
+      "direction": "consistent_with_print"
+    }
+  ],
+  "approval_scope_and_conditions": [
+    "本批准仅及 `vol1_1929_dli` scan 60–66（印刷 p.14–20）这 7 页的归一后工作读数；`rounds/` 21 份保持冻结不改。",
+    "明确承认其 compare 7/7 一致性来自裁定与空格归一后写盘，非独立盲读三轮天然一致；本批不得作为 R-17 原生共识样本引用。",
+    "`raw/` 21 份盲读原件保留为未改见证（`_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/`）；如日后有异议，以 raw/、本清单与 600–1600 dpi 页图复核。",
+    "R-17 元数据统一盖写缺陷（统一 session_id／created_at）如实留档；不得再对本批回写轮次 JSON，任何再读须经 rounds write 写入新 round 槽位。",
+    "本批页进入 `baseline/transcription/` 台账与 E 组装配仍须按 lane 正常验收另步执行（本裁定不替代）。",
+    "七项裁定与 4 处清单外补改说明见本清单 rulings／out_of_list_fixes；逐行差异全表见 basis.line_diff。"
+  ],
+  "user_ratification": {
+    "at": "2027-01-02",
+    "by": "user",
+    "scope": "批准全部建议（本项采纳选项 A：批准归一后工作底本，保留 raw/ 见证，另建本独立裁定清单）"
+  }
+}
