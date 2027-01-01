@@ -211,6 +211,8 @@
 | [0176](0176-子代理授权总则与去上限化.md) | 子代理授权总则与去上限化：OCR 实例数／并发数／波次数不设上限（OCR1–OCR10 为角色标签、类型以宿主为准）；保留独立性下限（R-17 ≥3 轮、三读一读二读两个不同子代理、F1 ≥2）；`lane-phase.json` 为并行期唯一状态源；派发协议与 15 分钟停滞止损入规；`batch-log.jsonl` 为单一机器事实源、`batch-log.md` 由 `lane log render` 生成；新增 `check subagent-policy` 并入 repo／all；回填 V1.1／V1.2 台账；`standards.json` 登记 OWASP AISVS 偏离 V07 | accepted（2026-12-31） |
 | [0177](0177-术语人名跨项目双向同步与sep-core整仓再基线.md) | 术语人名跨项目双向同步与 `sep-core` 整仓再基线：`sep-core` 再基线至 SEP-CN 当前 HEAD（本地未采纳补丁逐项回填）；首次按键三路合并后术语 11,339／人名 4,960 且与上游逐字节一致；新增 `thorndike termbase sync`（pull／push／status）与清单 `baseline/termbase/sync.json`；门禁 `check termbase-sync` 并入 repo／all；`push --apply` 为 SEP-CN 只读唯一例外 | accepted（2026-12-31） |
 | [0174](0174-方法论v3对齐与工程治理修订.md) | 方法论 v3.0.0 对齐、翻译流程收口与工程治理修订：参考副本同源升级；`rules/04` 增开工询问／证据四件套／采纳裁剪登记与本书适配注；`rules/09` 增 P0–P10 映射；CI 周净构补 deny/doc/coverage、缓存键补 profile/target、install-action 钉版；清理策略单源 `clean-policy.json`＋`clean_policy.rs`；DEPENDENCIES 补 ALTO XSD | accepted（2026-12-31） |
+| [0178](0178-方法论v3.1.0参考副本同步.md) | 方法论 v3.1.0 参考副本同步（承 SEP-CN ADR-0154；参考副本升至 v3.1.0；不含 scripts／tests，文档 Python 调用改为指向源仓） | accepted（2027-01-01） |
+| [0179](0179-方法论v3.2.0规则登记册与密度阈值归一.md) | 方法论 v3.2.0 规则登记册与密度阈值归一（承 SEP-CN ADR-0155；破折号族归一；6/千字默认 info 级复核线；新增 M-42；宿主规则与门禁不改，Q6 待另批） | accepted（2027-01-01） |
 
 ## 编号分界与上游 ADR 处置（ADR-0131，2026-12-19）
 
