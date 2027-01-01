@@ -153,3 +153,16 @@ $m = Get-Content specs/088-rounds-write-and-ledger-rustify/results/2027-01-01-t4
 
 * 说明：沙箱记录由真 21 份之一改造卷号与页码而来，仅用于验证写入链路分支，不构成任何真实卷 VI 转写；沙箱目录在 `state/`（不入库），保留至 30 天期满随清理消失。
 * 文档 lint 说明：本批改动文件 0.25.0 定点 lint 中，本报告与 ADR-0186 均为 0 issue；`AGENTS.md`（第 42 行既有 `pull|push|status` 表格）与 `results/2026-12-30-v12-batch-a-void-and-redo.md`（既有表格分隔行）的 MD056／MD060 为 **12-30 前存量**、不在本批改动行，按 2026-12-30“不做全仓格式归一”裁定未动；本批新增的两张表（`specs/088/spec.md` §1 与 `2027-01-01-backfill-and-hyphen-closure.md` §5）已按 `max(2, 显示宽度)` 对齐修至 0 issue。
+
+## 5 用户 2027-01-02 裁定与后续落地（D-25，ADR-0188／ADR-0189）
+
+用户“批准所有建议”对本文与 ADR-0186 所挂两项待裁定逐一裁定如下：
+
+1. **V1.2 scan 60–66 七页**：采纳选项 A——按 R-17 批准归一后工作读数为已裁定工作底本；独立裁定清单 `specs/001-critical-en-base-text/results/001-lane-V1.2/2027-01-02-batch-a-user-adjudication.{json,md}`；见 ADR-0188。`rounds/` 21 份与 `raw/` 21 份（含 `_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/`）保持冻结，复核 42/42 哈希与 `2027-01-01-v12-raw-and-rounds-sha256.json` 全等。
+2. **T-4 保留期**：**不豁免**。16 个隔离脚本继续以 `.py.quarantined` 留于 `state/_quarantine/088-t4-2027-01-01/`，不即时物理删除；隔离清单 `2027-01-01-t4-quarantine-manifest.json` 保持原样。
+3. **逐轮 Markdown 导出**：立项并落地 `thorndike rounds markdown`（ADR-0189）：`--out` 落点 `<out>/<copy_id>/r<RR>/<scan:%04d>.md`、`--batch` 标签、`--check` 只读比对（缺失或漂移 `E_ROUNDS_MD_DRIFT`，exit 1）；同字节幂等不重写。
+   * V1.1 兼容性实测：`rounds markdown _sources/ocr/vol1_1923_umich/rounds --out baseline/transcription/vol1/md-draft/en/_rounds --check` → `files: 33, unchanged: 33, drift: []`（**33/33 与既有 `md_rounds.py` 产物逐字节一致**）。
+   * V1.2 生成实测：`rounds markdown _sources/ocr/vol1_1929_dli/rounds --out baseline/transcription/vol1/md-draft/en/_rounds --batch V1.2-A` → `files: 21, written: 21`；落盘 `md-draft/en/_rounds/vol1_1929_dli/r01–r03/0060–0066.md` 共 21 份；复跑 `--check` → `unchanged: 21, drift: []`；复跑写模式 → `written: 0`。
+   * en 剖面 markdownlint（`en/.markdownlint-cli2.jsonc`）对 `baseline/transcription/vol1/md-draft/en/**/*.md`：**54 文件 0 issue**。
+   * `rounds` 单测 29 → **31**（新增 `markdown_projects_all_block_kinds_and_is_idempotent`、`markdown_uses_record_batch_and_check_detects_drift`）。
+   * 残留：`rounds markdown --check` 尚未接入 `check all`／CI；`build_ledger.py`、`crop.py`、`render_pilot.py` 的职能缺口仍在隔离台账（不混称已迁移）。

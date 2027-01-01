@@ -1,6 +1,6 @@
 # 088 轮次写入与台账修复 Rust 化（无 Python、无 `state/` 证据黑洞）
 
-状态：实施中（T-1／T-2／T-3／T-5 已落地；2027-01-01 增 T-1 写一次保护 ADR-0186；T-4 已删原 4 具名脚本并将 lane 尾项 16 脚本可逆隔离出 lane 目录，物理删除待职能收口与保留期届满）| 立项：2026-12-30
+状态：实施中（T-1／T-2／T-3／T-5 已落地；2027-01-01 增 T-1 写一次保护 ADR-0186；T-4 已删原 4 具名脚本并将 lane 尾项 16 脚本可逆隔离出 lane 目录，物理删除待职能收口与保留期届满；2027-01-02 增 `rounds markdown` 补齐逐轮 Markdown 职能（ADR-0189），V1.2 21 份草稿已入 `md-draft`，保留期不豁免（D-25））| 立项：2026-12-30
 关系：新增；落实 `rules/08-intent-first.md` §12（同类发案二次即升防线）；修订 ADR-0159-3（批次日志）与 ADR-0147（lane 写域）的执行手段；与 ADR-0170（fb2 门禁并入）／ADR-0171（errata 契约同源）并列
 
 ## 1 问题（实证）
@@ -84,7 +84,7 @@ V1.2 批 A 已按 `spec.md` §7-4 作废重做（2026-12-30，`results/2026-12-3
 * **尾项 16 个脚本已移出活 lane 目录（可逆隔离，非硬删）**：`state/001-lane-V1.1/` 10 个、`state/001-lane-V1.2/`（含 `redo-2026-12-30/` 4 个）6 个 `.py` 全部以同卷原子移动迁入 `state/_quarantine/088-t4-2027-01-01/<原相对路径>.py.quarantined`，16/16 移动前后 SHA-256 逐件一致、字节数与 mtime 保留，lane 目录 `.py` 计数为 **0**；两 lane `results/` 目录对 `python|.py` 检索亦为 **0** 命中。选择可逆隔离而非立即硬删的理由：① ADR-0173 决策 6 的 `state/` 30 天保留期（这些文件仅 2–3 天）且 `lane-phase.json` 仍为 `phase=active`（V1.1／V1.2 未归档）；② `md_rounds.py`（逐轮 Markdown 投影）与 `build_ledger.py`（台账生成）等职能尚未 Rust 化；③ 用户要求“执行全部建议”消除 T-4 尾项，可逆隔离同时达成“lane 目录零 `.py`、排除地雷误跑”与“证据零丢失可回溯”。
 * **两颗地雷脚本解除**：`apply_explicit_fixes.py` 硬编码已被 1600 dpi 证伪的 `(65, "kamkal", "kankal")`（会把正确的 `kamkal` 改回错字）；`build_ledger.py` 硬编码刚由 R-01 证伪的 `fn7-2`。隔离后路径不再是 `.py`，杜绝误执行。
 * **T-4 原验收句范围校正**：§3 表原写“`state/` 无 Python 脚本”系泛指笔误——`state/` 根下另有 29 个 2026-12-16～12-24 的非 lane 早期草稿 `.py`（如 `l1-survey.py`、`rev5_spec.py`），从未属于 088 的四个具名脚本或 lane 迁移范围（§7 实际执行的也只是 V1.2 四个具名脚本）。本批将 T-4 验收谓词明确收敛至两个目标 lane 目录 `state/001-lane-V1.1/` 与 `state/001-lane-V1.2/`，消除规格内部“表称全 `state/`、正文只改 lane”的自相矛盾；根 `state/` 旧脚本不在本次 lane 尾项内（若后续要清理，须按 `sep clean`／ADR-0173 30 天保留期规则另批）。
-* **职能缺口如实保留（不混称已完成）**：`md_rounds.py`（ADR-0153 逐轮 Markdown 投影）无对应 `thorndike rounds` 子命令——因此 **V1.2 重做 21 份的逐轮 Markdown 草稿尚未生成入 `md-draft`**，需后续 Rust 导出子命令补齐；`build_ledger.py` 的台账生成与 `render_pilot.py`／`crop.py` 的机械页图渲染／裁切也尚无专用 Rust 子命令。详见隔离清单 `results/2027-01-01-t4-quarantine-manifest.json` 的逐件 `rust_coverage_status` 字段与恢复 PowerShell 命令。
+* **职能缺口（2027-01-02 部分收口）**：`md_rounds.py`（ADR-0153 逐轮 Markdown 投影）原无对应 `thorndike rounds` 子命令，V1.2 重做 21 份逐轮 Markdown 草稿当时未入 `md-draft`；**2027-01-02 用户批准立项并由 ADR-0189 落地 `thorndike rounds markdown`**（V1.1 33 份逐字节一致、V1.2 21 份已生成入 `md-draft`），该缺口关闭；`build_ledger.py` 的台账生成与 `render_pilot.py`／`crop.py` 的机械页图渲染／裁切仍无专用 Rust 子命令。详见隔离清单 `results/2027-01-01-t4-quarantine-manifest.json` 的逐件 `rust_coverage_status` 字段与恢复 PowerShell 命令。
 * **重大原始性发现（只读复算 `raw/` vs `rounds/`，未改任何原件）**：
   1. `state/001-lane-V1.2/redo-2026-12-30/raw/` 的 21 份子代理盲读原始输出**全部不含** R-17 五字段；现行 `_sources/ocr/vol1_1929_dli/rounds/` 21 份的 `session_id`、`model`、`created_at` 全由脚本 `apply_v12_rulings.py` 用单一硬编码值统一盖写（21 份 `session_id` 取值集合大小＝**1**：`sess-9d3ec9a2-v12-redo-20261230`；`created_at` 全为 `2026-12-30T02:14:14Z`），无法区分三轮独立会话、不反映各轮真实完成时间。
   2. `raw/` → 现行 `rounds/` 共有 **158 行文字差异**（块结构、`lines` 行数未变）：显式裁定替换 7 行＋裁定叠加空格 1 行＋纯上标空格归一 146 行＋脚本清单外 4 处改字（`79-90`→`79-90.`、`kankal`→`kamkal`、`Assyri-`→`Assyr.-`、`⁶Ibid.,`→`⁶Ibid,`）。经主会话 600 dpi 原生裁片复核，`79-90.`（p.14）与 `Assyr.-`（p.20）均与印本相符（四处额外改字内容方向均对）；但与重做报告 §4 所称判据层归一“**不改原始记录**”不符——147 行空格变化被直接写进了轮次文件。
@@ -92,3 +92,9 @@ V1.2 批 A 已按 `spec.md` §7-4 作废重做（2026-12-30，`results/2026-12-3
   4. **原始证据保全**：21 份 `raw/` 原件在 `state/` 原处未动，另逐字节复制保全至 `_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/`（防 `state/` 30 天保留期到期后被清理而丢失唯一未改盲读证据）；`raw/` 与 `rounds/` 全部 42 份当前 SHA-256 已冻结登记于 `results/2027-01-01-v12-raw-and-rounds-sha256.json`；逐行差异全表在 `results/2027-01-01-v12-redo-raw-vs-final-diff.json`。
 * **T-1 正门漏洞修补（Rust）**：原 `write_cmd` 直接 `write_atomic` 覆写同名槽位并重算 `output_sha256`，使 T-1 自身也允许原地改写轮次。现加**写一次保护**（ADR-0186）：目标文件已存在时，内容逐字节相同则幂等返回 `written:false, unchanged:true` 不写盘；不同则返回 `ok:false` 与 `E_ROUNDS_OVERWRITE`、`written:false` 且原文件字节不动（重读须递增 `round` 号写新槽位）。单测 `write_gate_refuses_overwrite_and_keeps_idempotent_replay` 覆盖同字节幂等、改文字拒绝、改 `session_id` 拒绝、新 `round` 放行四分支。工具自洽哈希仍不能识别外部脚本绕过 `rounds write` 后重算哈希——故治理铁律重申：子代理原始输出只准经 `rounds write` 写一次入 `rounds/`，**裁定文字一律写入独立裁定文件／TEI `<app>` 层，严禁回写轮次 JSON**。
 * **详证与清单**：`results/2027-01-01-t4-tail-and-raw-audit.md`、`results/2027-01-01-v12-redo-raw-vs-final-diff.json`、`results/2027-01-01-v12-raw-and-rounds-sha256.json`、`results/2027-01-01-t4-quarantine-manifest.json`；决策见 ADR-0186。
+
+## 9 2027-01-02 用户裁定落实（ADR-0188／ADR-0189，D-25）
+
+* **T-4 保留期不豁免**：16 个隔离脚本继续留于 `state/_quarantine/088-t4-2027-01-01/`（`.py.quarantined`），不即时物理删除；`md_rounds.py` 职能缺口由 `rounds markdown` 关闭。
+* **新增 `thorndike rounds markdown`**（ADR-0189）：`--out` 落点 `<out>/<copy_id>/r<RR>/<scan:%04d>.md`、`--batch` 标签、`--check` 只读比对；同字节幂等不重写，缺失或漂移报 `E_ROUNDS_MD_DRIFT`；新增 2 项单测（`rounds` 单测 29→31）。实测：V1.1 33 份 `--check` 33/33 一致；V1.2 21 份生成入 `baseline/transcription/vol1/md-draft/en/_rounds/vol1_1929_dli/r01–r03/`，`--check` 21/21 一致、复跑 `written:0`；en 剖面 markdownlint 54 文件 0 issue；`rounds/` 与 `raw/` 42 件哈希未变。
+* **V1.2 七页裁定批准**：用户按 R-17 批准选项 A，见 ADR-0188 与独立裁定清单 `results/001-lane-V1.2/2027-01-02-batch-a-user-adjudication.{json,md}`；`rounds/` 冻结不改。

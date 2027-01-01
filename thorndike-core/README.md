@@ -16,7 +16,7 @@ thorndike-core/
   src/errata.rs        全局勘误表校验与人读册渲染（001-I1，D-16／ADR-0145）
   src/content.rs       内容形态台账与 en/ 禁止形态校验（001-L1，D-19）
   src/fb2.rs           俄语 FB2 → GitBook Markdown 转换与 1:1 段落清单（001-J1，D-17／ADR-0146）
-  src/rounds.rs        多轮独立直读记录校验、比较与 ALTO 4.4 导出（001-B0，D-14／ADR-0143）
+  src/rounds.rs        多轮独立直读记录校验、比较、Markdown 草稿导出与 ALTO 4.4 导出（001-B0，D-14／ADR-0143／ADR-0189）
   src/util.rs          文件遍历、SHA-256、罗马数字、引号与 JSON 辅助
   src/checks/          九项只读检查器
     sources.rs         底本与对校（alt）PDF SHA-256 / 字节数 / 登记完整性
@@ -81,6 +81,7 @@ thorndike [--json] [--root <DIR>] fb2 render [--check]
 thorndike [--json] [--root <DIR>] rounds check [--require-r17] <PATHS>...
 thorndike [--json] [--root <DIR>] rounds write --lane <LANE> --copy <COPY_ID> --in-file <JSON> --image <PNG> --session-id <ID> --model <MODEL> --created-at <ISO8601>
 thorndike [--json] [--root <DIR>] rounds compare --out <JSONL> <PATHS>...
+thorndike [--json] [--root <DIR>] rounds markdown --out <DIR> [--batch <LABEL>] [--check] <PATHS>...
 thorndike [--json] [--root <DIR>] rounds alto --out <XML> [--validate] [--xsd <XSD>] <FILE>
 thorndike [--json] [--root <DIR>] lane log append --lane <LANE> --copy <COPY_ID> --message <TEXT> --session-id <ID> --model <MODEL> --created-at <ISO8601>
 thorndike [--json] [--root <DIR>] lane log check --lane <LANE>
@@ -96,6 +97,7 @@ thorndike [--json] [--root <DIR>] content check [--volume <1-8>]
 | `rounds check` | 校验多轮直读记录字段、状态、BCP 47 标签与 `block`／`text` 一致性（001-B0）；088 增 R-17 元数据（`--require-r17` 强制缺项报 `E_ROUNDS_META`）、跨页续注 `E_ROUNDS_CONTINUATION` 与脚注切分 `E_ROUNDS_FN_SPLIT` |
 | `rounds write` | 088 门 1／2：lane-scope 白名单＋R-17 五字段强制＋PNG 实测 `image_sha256`＋规范化 `output_sha256`＋原子写；落点 `_sources/ocr/<copy>/rounds/r<RR>_scan_<NNNN>.json`，不接受 `--out`；ADR-0186 写一次保护：同字节重放幂等不写（`written:false, unchanged:true`），异字节拒绝覆盖（`E_ROUNDS_OVERWRITE`，须递增 `round` 号） |
 | `rounds compare` | 按页比较各轮并输出确定性 `rounds-compare.jsonl`（差异分类、共识、`needs_extra_round`） |
+| `rounds markdown` | ADR-0153／ADR-0189：由逐轮记录机械投影 Markdown 草稿至 `<out>/<copy_id>/r<RR>/<scan:%04d>.md`（同字节不重写、幂等）；`--batch` 写注释标签（缺省取记录 `batch`）；`--check` 只读比对，缺失或漂移报 `E_ROUNDS_MD_DRIFT` |
 | `rounds alto` | 由单轮记录导出 ALTO XML 4.4（`PHYSICAL_IMG_NR`／`PRINTED_IMG_NR`／`LANG`／`BASEDIRECTION`）；`--validate` 用内置官方 ALTO 4.4 XSD（`data/alto-4-4.xsd`）派生校验，失败 `E_ROUNDS_ALTO_INVALID` |
 | `lane log append/check` | 088 T-5：lane 批次日志哈希链（`prev_sha256` → `entry_sha256`）追加与复算；落点由 lane 推导，违例 `E_LANE_LOG` |
 | `content check` | 校验 `baseline/transcription/vol<N>/{layout,content,characters}.jsonl` 与 `en/assets/<卷>/manifest.json`：内容形态覆盖、类型模型、表格与 Markdown 守恒、码位合法性、资产哈希／裁切框、`en/` 禁止 HTML／TeX／PUA；契约见 `specs/001-critical-en-base-text/contracts/content-forms.md`，夹具根 `--root specs/001-critical-en-base-text/results/l1-trial/fixture-root` |

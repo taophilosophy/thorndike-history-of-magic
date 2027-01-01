@@ -66,7 +66,7 @@
    * `thorndike rounds compare _sources/ocr/vol1_1929_dli/rounds`：7 页全部 **`consensus: true`、`status: "consensus"`、`diff_counts: {}`**（0 wording／0 punctuation／0 margin／0 footnote 差异）。
 4. **比较器边界不动**：`normalize_compare` 继续只归并“连字符＋空白”的跨行断词，**不**合并无空白连字符（保护 `Tigris-Euphrates` 等真复合词，ADR-0169 方案 B 字串归并不安全的结论仍然成立且无需推翻——因为行结构在转写契约层解决）。ADR-0169 未决节末尾已追加“2027-01-01 收口补记（销案）”。
 5. **入库派生产物同步**：原 git 跟踪的 `baseline/transcription/vol1/md-draft/en/_rounds/vol1_1929_dli/rounds-compare.jsonl` 仍是旧批 `consensus=false` 输出（审计 C-2 第 4 条点名问题，`v12-batch-a-void-and-redo.md` §6 也列为待重生成）。本次用官方 Rust 命令 `thorndike rounds compare` 重生成（7 行，`consensus_pages=7`，7,780 B，与临时输出逐字节相同），未手改。旧批第三读稿 `results/001-lane-V1.2/2026-12-29-batch-a-third-read.md` 文首已加醒目**作废横幅**（指明其中 `,Semitic` 等已推翻，严禁引用），原历史正文保留。
-6. **仍属其他任务的残留（如实保留、不混称完成）**：重做 21 份的逐轮 Markdown 草稿（ADR-0153）尚未生成入 `md-draft`——`thorndike rounds` 子命令现仅有 `check`／`write`／`compare`／`alto`，无 Markdown 导出器；该职能仍在 `state/001-lane-V1.1/md_rounds.py` 本地脚本中，已列入 `specs/088` T-4 职能迁移台账（见第 3 批报告）。V1.1 33 份旧轮次与 T-2 元数据判据衔接问题已登记于 `results/2027-01-01-approved-rulings-verification.md` §3.2。
+6. **仍属其他任务的残留（如实保留、不混称完成）**：重做 21 份的逐轮 Markdown 草稿（ADR-0153）尚未生成入 `md-draft`——`thorndike rounds` 子命令现仅有 `check`／`write`／`compare`／`alto`，无 Markdown 导出器；该职能仍在 `state/001-lane-V1.1/md_rounds.py` 本地脚本中，已列入 `specs/088` T-4 职能迁移台账（见第 3 批报告）。V1.1 33 份旧轮次与 T-2 元数据判据衔接问题已登记于 `results/2027-01-01-approved-rulings-verification.md` §3.2。**2027-01-02 追记**：`thorndike rounds markdown` 已落地（ADR-0189），V1.2 21 份逐轮草稿已生成入 `md-draft`（V1.1 33 份 `--check` 逐字节一致），该残留已关闭。
 
 ## 5 本批验收结果
 

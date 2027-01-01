@@ -144,6 +144,7 @@
 4. **派生产物同步**：原 git 跟踪的 `baseline/transcription/vol1/md-draft/en/_rounds/vol1_1929_dli/rounds-compare.jsonl` 仍为作废前旧输出（`consensus=false`、引用旧路径），已于 2027-01-01 用 `thorndike rounds compare _sources/ocr/vol1_1929_dli/rounds` 重新生成（确定性输出，`consensus_pages=7`），消除“入库旧稿与现行批次矛盾”。`results/001-lane-V1.2/2026-12-29-batch-a-third-read.md` 为已作废旧批的第三读稿，保留历史原貌并在文首加作废横幅（见同日执行补遗提交）。
 5. **残留说明（非本断词项）**：重做 21 份的逐轮 Markdown 草稿（ADR-0153）尚未并入 `md-draft`——当前 `thorndike rounds` 无 Markdown 导出子命令，职能脚本 `md_rounds.py` 已于 2027-01-01 可逆隔离保存（见 ADR-0186 与隔离清单），需由后续 Rust 导出子命令承担；V1.1 旧批的 R-17 元数据衔接问题见 `results/2027-01-01-approved-rulings-verification.md` §3.2。
 6. **2027-01-01 二次核查更正（防误读第 2 点）**：第 2 点所述 `compare` 7/7 经随后只读比对 `raw/`（未改子代理盲读原件）证实，是**对 `raw/` 改写 158 行文字、并以同一硬编码 `session_id`／`created_at` 盖写全部 21 份后的归一后一致**；未改 `raw/` 的原生 `rounds compare` 为 **0/7 共识**（7 页全 `needs_extra_round`）。因此：① 第 2 点“行结构三轮一致”（`body` `lines` 行数未变）结论**仍然成立**，合并行断词 40 对的行结构问题确已解决；② 但“7/7 共识”**不得解释为独立盲读自然达成**，依既有 R-17 这 7 页须恢复为“待用户按 R-17 裁定”，详见 **ADR-0186**。
+7. **2027-01-02 追记（D-25）**：用户按 R-17 批准选项 A（ADR-0188），这 7 页归一后工作读数成为已裁定工作底本（仍非独立盲读天然一致）；`md_rounds.py` 职能由 **ADR-0189** 的 `thorndike rounds markdown` 承接，V1.2 21 份逐轮 Markdown 草稿已生成入 `md-draft`。
 
 ## 落点
 

@@ -1,11 +1,12 @@
-//! `rounds`：逐页多轮独立直读记录的校验、比较与 ALTO 4.4 结构导出（001-B0）。
+//! `rounds`：逐页多轮独立直读记录的校验、比较、Markdown 草稿导出与 ALTO 4.4 结构导出（001-B0）。
 //!
 //! 约定见 `specs/001-critical-en-base-text/contracts/rounds-jsonl.md` 与任务书 R-16–R-19：
 //! * 每轮一个 JSON（UTF-8），字段含卷次、副本、扫描页、印刷页、轮次、状态、语言／文字标签、
 //!   版式结构、blocks 与整页文本；
 //! * 每页至少 3 个独立 `ok` 轮次；任两轮差异、`[unclear]`／`[?]`、结构不一致、语言／文字歧义时
 //!   须追加轮次；`rounds compare` 生成确定性 `rounds-compare.jsonl`；
-//! * `rounds alto` 由单轮结构记录生成 ALTO XML 4.4（`ns-v4`）。
+//! * `rounds alto` 由单轮结构记录生成 ALTO XML 4.4（`ns-v4`）；`rounds markdown` 由单轮记录
+//!   机械投影 Md 草稿（ADR-0153／ADR-0189，替代已隔离的 `md_rounds.py`）。
 //!
 //! 工具只读记录、只做机械校验、比较与格式导出，不承担辨字（001 R-02／R-03）。
 
@@ -92,6 +93,21 @@ pub enum RoundsWhat {
         #[arg(long)]
         out: PathBuf,
     },
+    /// 由逐轮记录导出 Markdown 草稿（ADR-0153／ADR-0189）
+    Markdown {
+        /// 轮次 JSON 文件或目录（目录递归收集 `*.json`）
+        #[arg(required = true)]
+        paths: Vec<PathBuf>,
+        /// 输出根目录（相对 `--root` 或绝对路径）；落点 `<out>/<copy_id>/r<RR>/<scan:%04d>.md`
+        #[arg(long)]
+        out: PathBuf,
+        /// 批次标签（写入 HTML 注释）；缺省取记录 `batch` 字段，均无则省略该段
+        #[arg(long)]
+        batch: Option<String>,
+        /// 只读核对：不写盘，逐文件比对已有草稿，漂移报 `E_ROUNDS_MD_DRIFT`
+        #[arg(long)]
+        check: bool,
+    },
     /// 由单轮记录导出 ALTO XML 4.4
     Alto {
         /// 轮次 JSON 文件
@@ -156,6 +172,12 @@ pub fn run(what: &RoundsWhat, root: &Path) -> Result<Outcome, AppError> {
             root,
         ),
         RoundsWhat::Compare { paths, out } => compare_cmd(paths, &resolve(root, out), root),
+        RoundsWhat::Markdown {
+            paths,
+            out,
+            batch,
+            check,
+        } => markdown_cmd(paths, &resolve(root, out), batch.as_deref(), *check, root),
         RoundsWhat::Alto {
             file,
             out,
@@ -700,6 +722,195 @@ fn write_cmd(
     }));
     result.merge(outcome);
     Ok(result)
+}
+
+/// 读取字符串字段（缺失或非字符串按空串）。
+fn md_str<'a>(value: &'a Value, key: &str) -> &'a str {
+    value.get(key).and_then(Value::as_str).unwrap_or("")
+}
+
+/// 读取块的行数组（非字符串元素忽略）。
+fn md_lines(block: &Value) -> Vec<String> {
+    block
+        .get("lines")
+        .and_then(Value::as_array)
+        .map(|arr| arr.iter().filter_map(|v| v.as_str().map(str::to_string)).collect())
+        .unwrap_or_default()
+}
+
+/// 读取块的整段文本（缺 `text` 时回退 `lines` 拼接）。
+fn md_text(block: &Value) -> String {
+    match block.get("text").and_then(Value::as_str) {
+        Some(s) => s.to_string(),
+        None => md_lines(block).join("\n"),
+    }
+}
+
+/// 单轮记录渲染为 Markdown（ADR-0153 投影；与 V1.1 既有 33 份 `md-draft` 同格式）。
+///
+/// 仅机械投影：`heading`→`## `、`body`→原文、`quote`→`> `、`margin`→`**…**`、`list`→`* `、
+/// `footnote`→`[^key]: `（`key` 取 `layout.footnotes[i].key`，耗尽时回退 `fn<printed>-x<n>`），
+/// 其余 kind（`table`／`caption` 等）按块 `text` 兜底；块间空行、文末单换行。
+fn render_round_markdown(rec: &Value, batch_override: Option<&str>, src: &str) -> Result<String, AppError> {
+    let scan_page = rec
+        .get("scan_page")
+        .and_then(Value::as_u64)
+        .ok_or_else(|| AppError::Data(format!("E_ROUNDS_MD_FIELD: {src} 缺 scan_page")))?;
+    let round = rec
+        .get("round")
+        .and_then(Value::as_u64)
+        .ok_or_else(|| AppError::Data(format!("E_ROUNDS_MD_FIELD: {src} 缺 round")))?;
+    let printed = match rec.get("printed_page") {
+        Some(Value::String(s)) => s.clone(),
+        Some(Value::Number(n)) => n.to_string(),
+        _ => String::new(),
+    };
+    let copy = md_str(rec, "copy_id");
+    let status = md_str(rec, "status");
+    let model = md_str(rec, "model");
+    let batch = batch_override
+        .filter(|b| !b.is_empty())
+        .or_else(|| rec.get("batch").and_then(Value::as_str).filter(|b| !b.is_empty()));
+    let mut out: Vec<String> = Vec::new();
+    out.push(format!("# Scan {scan_page} · printed {printed} · round {round:02}"));
+    out.push(String::new());
+    let mut meta = format!("copy {copy}");
+    if let Some(b) = batch {
+        meta.push_str(&format!(" | batch {b}"));
+    }
+    meta.push_str(&format!(" | status {status} | model {model}"));
+    out.push(format!("<!-- {meta} -->"));
+    out.push(String::new());
+    let blocks = rec
+        .get("blocks")
+        .and_then(Value::as_array)
+        .ok_or_else(|| AppError::Data(format!("E_ROUNDS_MD_FIELD: {src} 缺 blocks 数组")))?;
+    let fn_keys: Vec<String> = rec
+        .get("layout")
+        .and_then(|l| l.get("footnotes"))
+        .and_then(Value::as_array)
+        .map(|arr| {
+            arr.iter()
+                .filter_map(|f| f.get("key").and_then(Value::as_str).map(str::to_string))
+                .collect()
+        })
+        .unwrap_or_default();
+    let mut fn_idx = 0usize;
+    for block in blocks {
+        match block.get("kind").and_then(Value::as_str).unwrap_or("") {
+            "heading" => {
+                out.push(format!("## {}", md_lines(block).join(" ").trim()));
+                out.push(String::new());
+            }
+            "quote" => {
+                for ln in md_lines(block) {
+                    out.push(format!("> {ln}"));
+                }
+                out.push(String::new());
+            }
+            "margin" => {
+                out.push(format!("**{}**", md_lines(block).join(" ").trim()));
+                out.push(String::new());
+            }
+            "list" => {
+                for ln in md_lines(block) {
+                    out.push(format!("* {}", ln.trim()));
+                }
+                out.push(String::new());
+            }
+            "footnote" => {
+                let key = fn_keys
+                    .get(fn_idx)
+                    .cloned()
+                    .unwrap_or_else(|| format!("fn{printed}-x{}", fn_idx + 1));
+                fn_idx += 1;
+                out.push(format!("[^{key}]: {}", md_lines(block).join(" ").trim()));
+                out.push(String::new());
+            }
+            _ => {
+                out.push(md_text(block));
+                out.push(String::new());
+            }
+        }
+    }
+    while out.last().is_some_and(|s| s.is_empty()) {
+        out.pop();
+    }
+    Ok(format!("{}\n", out.join("\n")))
+}
+
+/// `rounds markdown`：逐轮记录导出 Markdown 草稿（ADR-0153／ADR-0189）。
+///
+/// 落点 `<out>/<copy_id>/r<RR>/<scan:%04d>.md`；同内容不重写（幂等）；`--check` 只读比对，
+/// 缺失或内容不同报 `E_ROUNDS_MD_DRIFT` 且不写盘。工具只做机械投影、不改记录、不辨字。
+fn markdown_cmd(
+    paths: &[PathBuf],
+    out_dir: &Path,
+    batch: Option<&str>,
+    check: bool,
+    root: &Path,
+) -> Result<Outcome, AppError> {
+    let files = collect_json(paths, root)?;
+    if files.is_empty() {
+        return Err(AppError::Missing("rounds markdown: 未找到轮次 JSON".to_string()));
+    }
+    let mut written = 0usize;
+    let mut unchanged = 0usize;
+    let mut drift: Vec<String> = Vec::new();
+    let mut outputs: Vec<String> = Vec::new();
+    for path in &files {
+        let src = rel(root, path);
+        let text = read_text(path, &src)?;
+        let value: Value = serde_json::from_str(&text).map_err(|e| AppError::Data(format!("{src} 非法 JSON: {e}")))?;
+        let rendered = render_round_markdown(&value, batch, &src)?;
+        let copy = md_str(&value, "copy_id");
+        let scan = value.get("scan_page").and_then(Value::as_u64).unwrap_or(0);
+        let round = value.get("round").and_then(Value::as_u64).unwrap_or(0);
+        if copy.is_empty() || scan == 0 || round == 0 {
+            return Err(AppError::Data(format!(
+                "E_ROUNDS_MD_FIELD: {src} 缺 copy_id／scan_page／round"
+            )));
+        }
+        let dest = out_dir
+            .join(copy)
+            .join(format!("r{round:02}"))
+            .join(format!("{scan:04}.md"));
+        let dest_rel = rel(root, &dest);
+        let same = fs::read(&dest).map(|b| b == rendered.as_bytes()).unwrap_or(false);
+        if check {
+            if same {
+                unchanged += 1;
+            } else {
+                drift.push(dest_rel.clone());
+            }
+        } else if same {
+            unchanged += 1;
+        } else {
+            if let Some(parent) = dest.parent() {
+                fs::create_dir_all(parent)
+                    .map_err(|e| AppError::Data(format!("创建 {} 失败: {e}", rel(root, parent))))?;
+            }
+            crate::util::write_atomic(&dest, rendered.as_bytes())
+                .map_err(|e| AppError::Data(format!("写 {dest_rel} 失败: {e}")))?;
+            written += 1;
+        }
+        outputs.push(dest_rel);
+    }
+    let mut outcome = Outcome::new(json!({
+        "files": files.len(),
+        "written": written,
+        "unchanged": unchanged,
+        "check": check,
+        "drift": drift.clone(),
+        "outputs": outputs,
+    }));
+    for d in &drift {
+        outcome.err(
+            "E_ROUNDS_MD_DRIFT",
+            format!("{d}: 现有 Markdown 草稿缺失或与逐轮记录投影不一致"),
+        );
+    }
+    Ok(outcome)
 }
 
 /// 分隔符级差异（字素与空白不敏感以外的原始字符比较）。
@@ -2222,6 +2433,121 @@ mod tests {
         .unwrap();
         assert!(alto.is_ok(), "{:?}", alto.errors);
         assert_eq!(alto.data["xsd_valid"], true);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    fn md_test_root(tag: &str) -> PathBuf {
+        let root = std::env::temp_dir().join(format!("thorndike-rounds-md-{tag}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(&root).unwrap();
+        root
+    }
+
+    #[test]
+    fn markdown_projects_all_block_kinds_and_is_idempotent() {
+        let root = md_test_root("render");
+        let record = json!({
+            "volume": 1,
+            "copy_id": "vol1_1929_dli",
+            "scan_page": 60,
+            "printed_page": "14",
+            "round": 1,
+            "status": "ok",
+            "model": "m1",
+            "layout": {"footnotes": [{"key": "fn14-1"}, {"key": "fn14-2"}]},
+            "blocks": [
+                {"kind": "heading", "lines": ["CHAPTER I"], "text": "CHAPTER I"},
+                {"kind": "body", "lines": ["line one", "line two"], "text": "line one\nline two"},
+                {"kind": "quote", "lines": ["quoted", "lines"], "text": "quoted\nlines"},
+                {"kind": "margin", "lines": ["side", "note"], "text": "side\nnote"},
+                {"kind": "list", "lines": ["  first", "second  "], "text": "first\nsecond"},
+                {"kind": "footnote", "lines": ["¹first note"], "text": "¹first note"},
+                {"kind": "footnote", "lines": ["²second", "note"], "text": "²second\nnote"},
+                {"kind": "table", "lines": ["x"], "text": "| a | b |"}
+            ],
+            "text": ""
+        });
+        fs::write(root.join("r1.json"), record.to_string()).unwrap();
+
+        let out = run(
+            &RoundsWhat::Markdown {
+                paths: vec![PathBuf::from("r1.json")],
+                out: PathBuf::from("md"),
+                batch: Some("V1.2-A".to_string()),
+                check: false,
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(out.is_ok(), "{:?}", out.errors);
+        assert_eq!(out.data["written"], 1);
+        let dest = root.join("md/vol1_1929_dli/r01/0060.md");
+        let expected = "# Scan 60 · printed 14 · round 01\n\n<!-- copy vol1_1929_dli | batch V1.2-A | status ok | model m1 -->\n\n## CHAPTER I\n\nline one\nline two\n\n> quoted\n> lines\n\n**side note**\n\n* first\n* second\n\n[^fn14-1]: ¹first note\n\n[^fn14-2]: ²second note\n\n| a | b |\n";
+        assert_eq!(fs::read_to_string(&dest).unwrap(), expected);
+
+        // 同内容重放：不重写（幂等），报 unchanged
+        let again = run(
+            &RoundsWhat::Markdown {
+                paths: vec![PathBuf::from("r1.json")],
+                out: PathBuf::from("md"),
+                batch: Some("V1.2-A".to_string()),
+                check: false,
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(again.is_ok(), "{:?}", again.errors);
+        assert_eq!(again.data["written"], 0);
+        assert_eq!(again.data["unchanged"], 1);
+        assert_eq!(fs::read_to_string(&dest).unwrap(), expected);
+
+        let checked = run(
+            &RoundsWhat::Markdown {
+                paths: vec![PathBuf::from("r1.json")],
+                out: PathBuf::from("md"),
+                batch: Some("V1.2-A".to_string()),
+                check: true,
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(checked.is_ok(), "{:?}", checked.errors);
+        assert_eq!(checked.data["drift"].as_array().map(|a| a.len()), Some(0));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn markdown_uses_record_batch_and_check_detects_drift() {
+        let root = md_test_root("drift");
+        let mut value: Value = serde_json::from_str(SAMPLE).unwrap();
+        value["batch"] = json!("V6-B1");
+        value["model"] = json!("m1");
+        fs::write(root.join("r1.json"), value.to_string()).unwrap();
+        let args = |check: bool| RoundsWhat::Markdown {
+            paths: vec![PathBuf::from("r1.json")],
+            out: PathBuf::from("md"),
+            batch: None,
+            check,
+        };
+        let first = run(&args(false), &root).unwrap();
+        assert!(first.is_ok(), "{:?}", first.errors);
+        let dest = root.join("md/vol6_arlima/r01/0027.md");
+        let text = fs::read_to_string(&dest).unwrap();
+        assert!(
+            text.contains("<!-- copy vol6_arlima | batch V6-B1 | status ok | model m1 -->"),
+            "{text}"
+        );
+
+        // 篡改草稿 → --check 报漂移且不写盘
+        fs::write(&dest, "tampered\n").unwrap();
+        let drift = run(&args(true), &root).unwrap();
+        assert!(!drift.is_ok());
+        assert!(
+            drift.errors.iter().any(|e| e.code == "E_ROUNDS_MD_DRIFT"),
+            "{:?}",
+            drift.errors
+        );
+        assert_eq!(fs::read_to_string(&dest).unwrap(), "tampered\n");
         let _ = fs::remove_dir_all(&root);
     }
 }
