@@ -6,6 +6,7 @@
 
 ### Changed
 
+* 2027-01-01 方法论 v3.2.1 参考副本补遗同步（ADR-0180；承 SEP-CN ADR-0157）：参考副本升至 v3.2.1（scripts 引用改纯文本后 references／assets 与源仓逐字节一致；密度基线、脚本 README 补代码）；本书规则、提示词与门禁不改。
 * 2027-01-01 方法论 v3.2.0 参考副本同步（ADR-0179；承 SEP-CN ADR-0155）：新增规则登记册 `assets/rules/rule-registry.json` 与派生 `references/09-appendix/07-rule-registry.md`；破折号族归一为 `punct.dash.form`／`function`／`density`／`repair`，6/千字为 `punct.dash.density` 的默认 info 级复核线（不判错）；新增 M-42 量词“一个”密度与 `yige_per_1000` 指标；不含 `scripts/`／`tests/`，文档指向源仓。
 * 2027-01-01 方法论 v3.1.0 参考副本同步（ADR-0178；承 SEP-CN ADR-0154）：`rules/reference/translation-methodology/` 升级为 v3.1.0（检查器扩展与退出码／JSON 对齐、账本 v3、LLM 评判与 QE 规范、证据登记册、标准条款照录、提示词与词表；移除 AI 披露与登记条款）；不含 `scripts/`／`tests/`，文档 Python 调用改为指向源仓。
 * 2026-12-31 方法论 v3.0.0 对齐与工程治理修订（ADR-0174）：参考副本升级为同源 Agent Skill 布局；`rules/04` 增本书适配注、开工询问、证据四件套、采纳与裁剪登记；`rules/09` 增 P0–P10 映射；`ci.yml` 周净构补 deny／doc／覆盖率、缓存键补 profile／target、`cargo-deny`／`cargo-llvm-cov` 改用钉版 `taiki-e/install-action`；新增 `rules/clean-policy.json` 与 `sep-core/src/clean_policy.rs`（清理策略单源，`clean.rs` 预算／保留期与常量由策略驱动并加一致性单测）；`DEPENDENCIES.md` 登记 ALTO XSD；`rules/05` 与 `rules/README` 同步。

@@ -213,6 +213,7 @@
 | [0174](0174-方法论v3对齐与工程治理修订.md) | 方法论 v3.0.0 对齐、翻译流程收口与工程治理修订：参考副本同源升级；`rules/04` 增开工询问／证据四件套／采纳裁剪登记与本书适配注；`rules/09` 增 P0–P10 映射；CI 周净构补 deny/doc/coverage、缓存键补 profile/target、install-action 钉版；清理策略单源 `clean-policy.json`＋`clean_policy.rs`；DEPENDENCIES 补 ALTO XSD | accepted（2026-12-31） |
 | [0178](0178-方法论v3.1.0参考副本同步.md) | 方法论 v3.1.0 参考副本同步（承 SEP-CN ADR-0154；参考副本升至 v3.1.0；不含 scripts／tests，文档 Python 调用改为指向源仓） | accepted（2027-01-01） |
 | [0179](0179-方法论v3.2.0规则登记册与密度阈值归一.md) | 方法论 v3.2.0 规则登记册与密度阈值归一（承 SEP-CN ADR-0155；破折号族归一；6/千字默认 info 级复核线；新增 M-42；宿主规则与门禁不改，Q6 待另批） | accepted（2027-01-01） |
+| [0180](0180-方法论v3.2.1参考副本补遗同步.md) | 方法论 v3.2.1 参考副本补遗同步（承 SEP-CN ADR-0157；references／assets 与源仓逐字节一致；不含 scripts／tests，文档 Python 调用指向源仓） | accepted（2027-01-01） |
 
 ## 编号分界与上游 ADR 处置（ADR-0131，2026-12-19）
 
