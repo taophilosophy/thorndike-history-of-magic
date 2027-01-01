@@ -51,8 +51,6 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3 (peeled commit)
         with:
           key: ${{ runner.os }}-${{ env.RUSTC_KEY }}-linux-release-test-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-${{ env.RUSTC_KEY }}-linux-release-test-
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Expose toolchain llvm-tools on PATH (llvm-ar; ADR-0156)
         run: |
@@ -212,8 +210,6 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3 (peeled commit)
         with:
           key: ${{ runner.os }}-gnullvm-${{ env.RUSTC_KEY }}-release-test-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-gnullvm-${{ env.RUSTC_KEY }}-release-test-
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Toolchain attestation (LLVM-native; ADR-0156)
         run: |

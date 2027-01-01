@@ -13,6 +13,7 @@
 
 ### Fixed
 
+* 2027-01-01 `rust-cache` 配置清理（ADR-0183）：`ci.yml` 两处 `Swatinem/rust-cache` 移除不受支持的 `restore-keys` 输入，消除 GitHub 运行告警；同 `rustc -V` 恢复前缀由 action 内建 `restoreKey` 提供，缓存键与 R5.2 语义不变。
 * 2027-01-01 `sep clean --check --strict` 干净检出修复（ADR-0182）：`_sources` 为本地忽略目录，从 `rules/clean-policy.json` 的 `protected_paths` 移出（保留于 `protected_root_dirs`／`skip_dirs` 防删与跳过），修复 CI 新暴露的 `E_CLEAN`“保护件缺失：_sources”红灯；补单测覆盖 `_sources` 缺失时保护件检查仍通过。
 * 2027-01-01 覆盖率门禁修复（ADR-0181；承 ADR-0177／specs/091）：`ci.yml` 两处 thorndike-core 覆盖率命令增 `--ignore-filename-regex 'sep-core'`，排除 path 依赖 `sep-core` 在 thorndike-core 覆盖率运行中未跑测试所致 0% 误计（总行覆盖曾降至 14.01%）；`termbase_sync.rs` 补 10 项单元测试（覆盖 pull／push／status／check／merge 分支与清单边界），thorndike-core 行覆盖 89.75% → 91.09%（`termbase_sync.rs` 51.80% → 96.16%）；同步 `rules/05/ci-workflows.md`、`thorndike-core/README.md`、`CONTRIBUTING.md`；阈值与 sep-core 口径不变。
 * 第二轮深审与 C-13／C-14 收口（2026-12-31，ADR-0175／`specs/090`）：`sep termbase render` 增 `--dry-run`／`--out`（与 `--check` 互斥 `E_TB_ARGS`）；`thorndike-core` 非测试区 `deny(clippy::unwrap_used)` 且 10 处 `.unwrap()` 清零；`sep-core/tests/unwrap_ratchet.rs` 棘轮（非测试区 unwrap ≤835／expect ≤50／panic = 0）；`sep-core/src/checks/{cite,grammar,en_source}.rs` 写盘失败不再静默（`E_WRITE` exit 3／`W_LINK_CACHE` stderr 告警）；逐项台账入库。
