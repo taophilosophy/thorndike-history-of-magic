@@ -28,7 +28,7 @@ cargo clippy --all-targets --locked -- -D warnings -D unsafe_code
 cargo test --locked
 cargo doc --no-deps --locked
 cargo deny check
-cargo llvm-cov --locked --workspace --summary-only
+cargo llvm-cov --locked --workspace --exclude sep-core --ignore-filename-regex 'sep-core' --summary-only
 ./target/release/thorndike --json check toolchain
 # 仓库门禁（CI 同口径，不含底本 PDF 哈希）
 cargo run --locked --release -- check repo

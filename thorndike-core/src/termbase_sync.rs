@@ -752,6 +752,7 @@ pub fn check(root: &Path) -> Result<Outcome, AppError> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::sync::atomic::{AtomicUsize, Ordering};
 
     fn rec(key: &str, target: &str, section: &str, order: usize) -> Record {
         let mut r = Record::base(Kind::Terms, key, "", target);
@@ -889,5 +890,458 @@ mod tests {
         fs::write(dir.join(MANIFEST_PATH), "{\"schema\":\"other\"}").unwrap();
         assert!(load_manifest(&dir).is_err());
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    // ---- 覆盖率补测（2027-01-01）：pull／push／status／check 与清单边界 ----
+
+    fn prec(key: &str, source: &str, target: &str, section: &str, order: usize) -> Record {
+        let mut r = Record::base(Kind::Persons, key, source, target);
+        r.section = section.to_string();
+        r.order = order;
+        r.date = "2026-12-31".to_string();
+        r.source_ref = "ADR".to_string();
+        r.field = "人名".to_string();
+        r.definition = "人名条目".to_string();
+        r
+    }
+
+    struct SyncFixture {
+        base: PathBuf,
+        root: PathBuf,
+        upstream: PathBuf,
+    }
+
+    impl SyncFixture {
+        fn new(tag: &str) -> Self {
+            static SEQ: AtomicUsize = AtomicUsize::new(0);
+            let seq = SEQ.fetch_add(1, Ordering::Relaxed);
+            let base = std::env::temp_dir().join(format!("thorndike-tb-sync-{tag}-{}-{seq}", std::process::id()));
+            let _ = fs::remove_dir_all(&base);
+            let root = base.join("root");
+            let upstream = base.join("upstream");
+            for side in [&root, &upstream] {
+                fs::create_dir_all(side.join("baseline/termbase")).unwrap();
+                fs::create_dir_all(side.join("zh")).unwrap();
+                let tpl = "## A\n\n## B\n\n## G\n\n## I\n";
+                fs::write(side.join("baseline/termbase/terms.tpl.md"), tpl).unwrap();
+                fs::write(side.join("baseline/termbase/persons.tpl.md"), tpl).unwrap();
+            }
+            let f = Self { base, root, upstream };
+            f.write_side(&f.root, Kind::Terms, &[]);
+            f.write_side(&f.root, Kind::Persons, &[]);
+            f.write_side(&f.upstream, Kind::Terms, &[]);
+            f.write_side(&f.upstream, Kind::Persons, &[]);
+            f
+        }
+
+        fn write_side(&self, side: &Path, kind: Kind, records: &[Record]) {
+            let rel = match kind {
+                Kind::Terms => "baseline/termbase/terms.tbx",
+                Kind::Persons => "baseline/termbase/persons.tbx",
+                Kind::Quotations => unreachable!(),
+            };
+            let text = tbx::serialize(kind, records, &tbx::counts(records));
+            fs::write(side.join(rel), text).unwrap();
+        }
+
+        fn write_local(&self, kind: Kind, records: &[Record]) {
+            self.write_side(&self.root, kind, records);
+        }
+
+        fn write_upstream(&self, kind: Kind, records: &[Record]) {
+            self.write_side(&self.upstream, kind, records);
+        }
+
+        fn upstream_str(&self) -> String {
+            self.upstream.display().to_string()
+        }
+    }
+
+    impl Drop for SyncFixture {
+        fn drop(&mut self) {
+            let _ = fs::remove_dir_all(&self.base);
+        }
+    }
+
+    #[test]
+    fn merge_covers_remaining_branches() {
+        let base = rec("alpha", "旧", "A", 0);
+        let base_map: BTreeMap<String, String> = [("alpha".to_string(), entry_hash(&base))].into_iter().collect();
+
+        // 两侧相同 → 原样保留
+        let plan = merge_plan(
+            Kind::Terms,
+            std::slice::from_ref(&base),
+            std::slice::from_ref(&base),
+            &base_map,
+        );
+        assert_eq!(plan.merged.len(), 1);
+        assert!(
+            plan.added.is_empty() && plan.updated.is_empty() && plan.removed.is_empty() && plan.conflicts.is_empty()
+        );
+
+        // 本地删、上游未动 → 保留上游并告警冲突
+        let plan = merge_plan(Kind::Terms, &[], std::slice::from_ref(&base), &base_map);
+        assert_eq!(plan.conflicts, vec!["alpha".to_string()]);
+        assert_eq!(plan.merged[0].target, "旧");
+
+        // 上游删、本地改过 → 保留本地并分配尾序
+        let mut ours = base.clone();
+        ours.target = "本地改".to_string();
+        let plan = merge_plan(Kind::Terms, &[ours], &[], &base_map);
+        assert!(plan.removed.is_empty());
+        assert_eq!(plan.merged.len(), 1);
+        assert_eq!(plan.merged[0].order, 1);
+        assert_eq!(plan.merged[0].target, "本地改");
+
+        // 仅上游新增（无基准）→ added
+        let fresh = rec("fresh", "新", "F", 2);
+        let plan = merge_plan(Kind::Terms, &[], std::slice::from_ref(&fresh), &BTreeMap::new());
+        assert_eq!(plan.added, vec!["fresh".to_string()]);
+
+        // 两侧都改且无基准 → 上游为准并记 updated
+        let mut t = base.clone();
+        t.target = "上游新".to_string();
+        let mut o = base.clone();
+        o.target = "本地新".to_string();
+        let plan = merge_plan(Kind::Terms, &[o], &[t], &BTreeMap::new());
+        assert_eq!(plan.updated, vec!["alpha".to_string()]);
+        assert_eq!(plan.merged[0].target, "上游新");
+
+        // 本地独有新增（无基准）→ 保留并接在最大 order 之后
+        let extra = rec("extra", "额外", "A", 0);
+        let plan = merge_plan(
+            Kind::Terms,
+            &[base.clone(), extra],
+            std::slice::from_ref(&base),
+            &BTreeMap::new(),
+        );
+        assert!(plan.merged.iter().any(|r| r.key == "extra" && r.order == 1));
+    }
+
+    #[test]
+    fn pull_dry_run_then_apply_seeds_base_and_renders() {
+        let f = SyncFixture::new("pull");
+        let alpha = rec("alpha", "旧", "A", 0);
+        let local_p = prec("Aristotle", "Aristotle", "亚里士多德", "A", 0);
+        f.write_local(Kind::Terms, std::slice::from_ref(&alpha));
+        f.write_local(Kind::Persons, std::slice::from_ref(&local_p));
+        let mut alpha_new = alpha.clone();
+        alpha_new.target = "新".to_string();
+        let beta = rec("beta", "贝塔", "B", 1);
+        f.write_upstream(Kind::Terms, &[alpha_new.clone(), beta.clone()]);
+        f.write_upstream(Kind::Persons, std::slice::from_ref(&local_p));
+        fs::write(f.upstream.join("baseline/termbase/audit.jsonl"), "{\"ok\":true}\n").unwrap();
+
+        let out = pull(&f.root, Some(&f.upstream_str()), true).unwrap();
+        assert_eq!(out.data["dry_run"], json!(true));
+        assert_eq!(out.data["seeded_base"], json!(true));
+        assert_eq!(out.data["terms"]["added"], json!(1));
+        assert_eq!(out.data["terms"]["updated"], json!(1));
+        assert_eq!(out.data["terms"]["removed"], json!(0));
+        assert_eq!(out.data["terms"]["conflicts"], json!(0));
+        assert_eq!(out.data["persons"]["entries"], json!(1));
+        assert!(load_manifest(&f.root).unwrap().is_none());
+        let local_after = parse_tbx(&f.root.join("baseline/termbase/terms.tbx")).unwrap();
+        assert_eq!(local_after.records.len(), 1);
+        assert_eq!(local_after.records[0].target, "旧");
+
+        let out = pull(&f.root, Some(&f.upstream_str()), false).unwrap();
+        assert_eq!(out.data["dry_run"], json!(false));
+        assert_eq!(out.data["seeded_base"], json!(true));
+        assert!(out.warnings.iter().any(|w| w.code == "W_TB_SYNC_ARTIFACT_MISSING"));
+        let merged = parse_tbx(&f.root.join("baseline/termbase/terms.tbx")).unwrap();
+        let keys: Vec<&str> = merged.records.iter().map(|r| r.key.as_str()).collect();
+        assert_eq!(keys, vec!["alpha", "beta"]);
+        assert_eq!(merged.records[0].target, "新");
+        let md = fs::read_to_string(f.root.join("zh/shu-yu-biao.md")).unwrap();
+        assert!(md.contains("| alpha |") && md.contains("| beta |"), "{md}");
+        assert!(f.root.join("baseline/termbase/audit.jsonl").is_file());
+        let m = load_manifest(&f.root).unwrap().unwrap();
+        assert_eq!(m.upstream_repo, f.upstream_str());
+        assert_eq!(m.entries["terms"].len(), 2);
+        assert!(m.files.contains_key("baseline/termbase/terms.tbx"));
+        assert!(m.files.contains_key("zh/shu-yu-biao.md"));
+        assert!(m.files.contains_key("baseline/termbase/audit.jsonl"));
+        let checked = check(&f.root).unwrap();
+        assert_eq!(checked.exit_code(), 0);
+        assert_eq!(checked.data["files_total"], json!(m.files.len()));
+    }
+
+    #[test]
+    fn pull_reports_conflict_with_manifest_base() {
+        let f = SyncFixture::new("conflict");
+        let base = rec("alpha", "旧", "A", 0);
+        let mut ours = base.clone();
+        ours.target = "本地".to_string();
+        let mut theirs = base.clone();
+        theirs.target = "上游".to_string();
+        let p = prec("Aristotle", "Aristotle", "亚里士多德", "A", 0);
+        f.write_local(Kind::Terms, &[ours]);
+        f.write_local(Kind::Persons, std::slice::from_ref(&p));
+        f.write_upstream(Kind::Terms, &[theirs]);
+        f.write_upstream(Kind::Persons, std::slice::from_ref(&p));
+        let m = Manifest {
+            upstream_repo: f.upstream_str(),
+            upstream_commit: String::new(),
+            synced_at: "2026-12-31T00:00:00Z".to_string(),
+            files: BTreeMap::new(),
+            entries: [(
+                "terms".to_string(),
+                [("alpha".to_string(), entry_hash(&base))].into_iter().collect(),
+            )]
+            .into_iter()
+            .collect(),
+        };
+        save_manifest(&f.root, &m).unwrap();
+        let out = pull(&f.root, None, true).unwrap();
+        assert_eq!(out.data["terms"]["conflicts"], json!(1));
+        assert_eq!(out.data["terms"]["conflict_keys"], json!(["alpha"]));
+        assert_eq!(out.data["seeded_base"], json!(false));
+        assert!(out.warnings.iter().any(|w| w.code == "W_TB_SYNC_CONFLICT"));
+    }
+
+    #[test]
+    fn pull_rejects_invalid_merge_and_missing_upstream() {
+        let f = SyncFixture::new("pull-err");
+        let mut bad = rec("alpha", "坏", "A", 0);
+        bad.date = "not-a-date".to_string();
+        f.write_local(Kind::Terms, &[bad.clone()]);
+        f.write_upstream(Kind::Terms, &[bad]);
+        let err = pull(&f.root, Some(&f.upstream_str()), true).unwrap_err();
+        assert!(
+            matches!(err, AppError::Data(ref msg) if msg.contains("合并结果校验失败")),
+            "{err:?}"
+        );
+
+        let err = pull(&f.root, Some("definitely-not-there"), false).unwrap_err();
+        assert!(
+            matches!(err, AppError::Missing(ref msg) if msg.contains("上游 SEP-CN 仓库不存在")),
+            "{err:?}"
+        );
+
+        fs::write(f.root.join("baseline/termbase/terms.tbx"), "not xml").unwrap();
+        let err = pull(&f.root, Some(&f.upstream_str()), true).unwrap_err();
+        assert!(
+            matches!(err, AppError::Data(ref msg) if msg.contains("解析 TBX 失败")),
+            "{err:?}"
+        );
+    }
+
+    #[test]
+    fn push_dry_run_then_apply_and_manifest_refresh() {
+        let f = SyncFixture::new("push");
+        let mut local_alpha = rec("alpha", "本地新", "A", 0);
+        local_alpha.source = "alpha".to_string();
+        let beta = rec("beta", "贝塔", "B", 1);
+        let p = prec("Aristotle", "Aristotle", "亚里士多德", "A", 0);
+        f.write_local(Kind::Terms, &[local_alpha.clone(), beta.clone()]);
+        f.write_local(Kind::Persons, std::slice::from_ref(&p));
+        let mut upstream_alpha = rec("alpha", "旧", "A", 3);
+        upstream_alpha.source = "alpha".to_string();
+        let incoming = rec("incoming", "上游有", "I", 4);
+        f.write_upstream(Kind::Terms, &[upstream_alpha.clone(), incoming.clone()]);
+        let incoming_p = prec("plato", "Plato", "柏拉图", "A", 1);
+        f.write_upstream(Kind::Persons, &[p.clone(), incoming_p]);
+
+        let out = push(&f.root, Some(&f.upstream_str()), false).unwrap();
+        assert_eq!(out.data["apply"], json!(false));
+        assert_eq!(out.data["terms"]["add"], json!(["beta"]));
+        assert_eq!(out.data["terms"]["update"], json!(["alpha"]));
+        assert_eq!(out.data["terms"]["upstream_only"], json!(["incoming"]));
+        assert_eq!(out.data["persons"]["upstream_only"], json!(["plato"]));
+        assert!(out.warnings.iter().any(|w| w.code == "W_TB_SYNC_LOCAL_ABSENT"));
+        let before = parse_tbx(&f.upstream.join("baseline/termbase/terms.tbx")).unwrap();
+        assert_eq!(before.records.len(), 2);
+        assert!(load_manifest(&f.root).unwrap().is_none());
+
+        let out = push(&f.root, Some(&f.upstream_str()), true).unwrap();
+        assert_eq!(out.data["apply"], json!(true));
+        let after = parse_tbx(&f.upstream.join("baseline/termbase/terms.tbx")).unwrap();
+        let alpha = after.records.iter().find(|r| r.key == "alpha").unwrap();
+        assert_eq!(alpha.target, "本地新");
+        assert_eq!(alpha.order, 3);
+        let beta_out = after.records.iter().find(|r| r.key == "beta").unwrap();
+        assert_eq!(beta_out.target, "贝塔");
+        assert_eq!(beta_out.order, 5);
+        assert!(after.records.iter().any(|r| r.key == "incoming"));
+        let md = fs::read_to_string(f.upstream.join("zh/shu-yu-biao.md")).unwrap();
+        assert!(md.contains("本地新") && md.contains("贝塔"), "{md}");
+        let m = load_manifest(&f.root).unwrap().unwrap();
+        assert_eq!(m.upstream_repo, f.upstream_str());
+        assert_eq!(m.entries["terms"].len(), 2);
+        assert!(m.files.contains_key("baseline/termbase/terms.tbx"));
+
+        // 第二次 apply（无增改）：刷新清单且不重复写上游 TBX／MD
+        let upstream_tbx_before = fs::read(f.upstream.join("baseline/termbase/terms.tbx")).unwrap();
+        let again = push(&f.root, Some(&f.upstream_str()), true).unwrap();
+        assert_eq!(again.data["terms"]["add"], json!([]));
+        assert_eq!(again.data["terms"]["update"], json!([]));
+        let upstream_tbx_after = fs::read(f.upstream.join("baseline/termbase/terms.tbx")).unwrap();
+        assert_eq!(upstream_tbx_before, upstream_tbx_after);
+    }
+
+    #[test]
+    fn push_rejects_invalid_payload_and_missing_upstream() {
+        let f = SyncFixture::new("push-err");
+        let mut bad = rec("beta", "坏", "B", 0);
+        bad.date = "not-a-date".to_string();
+        f.write_local(Kind::Terms, &[bad]);
+        f.write_upstream(Kind::Terms, &[]);
+        let err = push(&f.root, Some(&f.upstream_str()), true).unwrap_err();
+        assert!(
+            matches!(err, AppError::Data(ref msg) if msg.contains("推送结果校验失败")),
+            "{err:?}"
+        );
+        let err = push(&f.root, Some("definitely-not-there"), false).unwrap_err();
+        assert!(matches!(err, AppError::Missing(_)), "{err:?}");
+    }
+
+    #[test]
+    fn status_reports_no_manifest_drift_and_counts() {
+        let f = SyncFixture::new("status");
+        let alpha = rec("alpha", "甲", "A", 0);
+        let beta = rec("beta", "乙", "B", 1);
+        let p = prec("Aristotle", "Aristotle", "亚里士多德", "A", 0);
+        f.write_local(Kind::Terms, &[alpha.clone(), beta]);
+        f.write_local(Kind::Persons, std::slice::from_ref(&p));
+        let mut t_alpha = alpha.clone();
+        t_alpha.target = "甲旧".to_string();
+        let gamma = rec("gamma", "伽马", "G", 2);
+        f.write_upstream(Kind::Terms, &[t_alpha, gamma]);
+        f.write_upstream(Kind::Persons, std::slice::from_ref(&p));
+
+        let out = status(&f.root, None).unwrap();
+        assert_eq!(out.data["manifest"], json!(false));
+        assert!(out.warnings.iter().any(|w| w.code == "W_TB_SYNC_NO_MANIFEST"));
+        assert!(out.warnings.iter().any(|w| w.code == "W_TB_SYNC_UPSTREAM_MISSING"));
+
+        let terms_sha = sha256_file(&f.root.join("baseline/termbase/terms.tbx")).unwrap().0;
+        let m = Manifest {
+            upstream_repo: f.upstream_str(),
+            upstream_commit: "abc".to_string(),
+            synced_at: "2026-12-31T00:00:00Z".to_string(),
+            files: [
+                ("baseline/termbase/terms.tbx".to_string(), json!({"sha256": terms_sha})),
+                ("missing.txt".to_string(), json!({"sha256": "00"})),
+                ("zh/shu-yu-biao.md".to_string(), json!({"sha256": "00"})),
+            ]
+            .into_iter()
+            .collect(),
+            entries: BTreeMap::new(),
+        };
+        save_manifest(&f.root, &m).unwrap();
+        let out = status(&f.root, None).unwrap();
+        assert_eq!(out.data["manifest"], json!(true));
+        assert_eq!(out.data["upstream_repo"], json!(f.upstream_str()));
+        assert_eq!(out.data["upstream_head"], json!(""));
+        assert_eq!(out.data["local_drift"].as_array().unwrap().len(), 2);
+        assert_eq!(out.data["terms"]["local"], json!(2));
+        assert_eq!(out.data["terms"]["upstream"], json!(2));
+        assert!(out.data["terms"]["pull"].is_object());
+        assert!(out.data["terms"]["push"].is_object());
+        assert_eq!(out.data["persons"]["local"], json!(1));
+        assert_eq!(
+            status(&f.root, Some(&f.upstream_str())).unwrap().data["terms"]["upstream"],
+            json!(2)
+        );
+
+        fs::remove_dir_all(&f.upstream).unwrap();
+        let out = status(&f.root, None).unwrap();
+        assert!(out.warnings.iter().any(|w| w.code == "W_TB_SYNC_UPSTREAM_MISSING"));
+    }
+
+    #[test]
+    fn check_reports_missing_manifest_drift_and_missing_upstream() {
+        let f = SyncFixture::new("check");
+        let out = check(&f.root).unwrap();
+        assert_eq!(out.exit_code(), 1);
+        assert_eq!(out.errors[0].code, "E_TB_SYNC_MANIFEST");
+
+        let terms_sha = sha256_file(&f.root.join("baseline/termbase/terms.tbx")).unwrap().0;
+        let m = Manifest {
+            upstream_repo: f.upstream_str(),
+            upstream_commit: "abc".to_string(),
+            synced_at: "2026-12-31T00:00:00Z".to_string(),
+            files: [
+                ("baseline/termbase/terms.tbx".to_string(), json!({"sha256": terms_sha})),
+                ("missing.txt".to_string(), json!({"sha256": "00"})),
+                ("zh/shu-yu-biao.md".to_string(), json!({"sha256": "00"})),
+            ]
+            .into_iter()
+            .collect(),
+            entries: BTreeMap::new(),
+        };
+        save_manifest(&f.root, &m).unwrap();
+        let out = check(&f.root).unwrap();
+        assert_eq!(out.exit_code(), 1);
+        assert_eq!(out.errors.len(), 2);
+        assert!(out.errors.iter().all(|e| e.code == "E_TB_SYNC_DRIFT"));
+        assert_eq!(out.data["files_checked"], json!(1));
+        assert_eq!(out.data["files_total"], json!(3));
+
+        let m = Manifest {
+            upstream_repo: f.upstream_str(),
+            upstream_commit: String::new(),
+            synced_at: "2026-12-31T00:00:00Z".to_string(),
+            files: [("baseline/termbase/terms.tbx".to_string(), json!({"sha256": terms_sha}))]
+                .into_iter()
+                .collect(),
+            entries: BTreeMap::new(),
+        };
+        save_manifest(&f.root, &m).unwrap();
+        let out = check(&f.root).unwrap();
+        assert_eq!(out.exit_code(), 0);
+        assert_eq!(out.data["files_checked"], json!(1));
+
+        fs::remove_dir_all(&f.upstream).unwrap();
+        let out = check(&f.root).unwrap();
+        assert_eq!(out.exit_code(), 0);
+        assert!(out.warnings.iter().any(|w| w.code == "W_TB_SYNC_UPSTREAM_MISSING"));
+    }
+
+    #[test]
+    fn manifest_loader_handles_malformed_and_sparse_json() {
+        let f = SyncFixture::new("manifest");
+        let path = f.root.join(MANIFEST_PATH);
+        fs::write(&path, "{not json").unwrap();
+        let err = load_manifest(&f.root).unwrap_err();
+        assert!(
+            matches!(err, AppError::Data(ref msg) if msg.contains("不是合法 JSON")),
+            "{err:?}"
+        );
+
+        fs::write(
+            &path,
+            r#"{"schema":"thorndike-termbase-sync/1","files":[],"entries":{"terms":[],"persons":{"k":1,"ok":"h"}}}"#,
+        )
+        .unwrap();
+        let m = load_manifest(&f.root).unwrap().unwrap();
+        assert!(m.files.is_empty());
+        assert_eq!(m.entries["persons"]["ok"], "h");
+        assert_eq!(m.entries["persons"].len(), 1);
+        assert_eq!(m.entries["terms"].len(), 0);
+
+        fs::write(&path, [0xffu8, 0xfe]).unwrap();
+        assert!(matches!(load_manifest(&f.root), Err(AppError::Data(_))));
+
+        let m = Manifest {
+            upstream_repo: f.upstream_str(),
+            ..Manifest::default()
+        };
+        let resolved = resolve_upstream(&f.root, None, Some(&m)).unwrap();
+        assert_eq!(resolved, f.upstream);
+        let err = resolve_upstream(&f.root, None, None).unwrap_err();
+        assert!(matches!(err, AppError::Missing(_)));
+        let err = resolve_upstream(&f.root, None, Some(&Manifest::default())).unwrap_err();
+        assert!(matches!(err, AppError::Missing(_)));
+
+        let _ = f;
+    }
+
+    #[test]
+    fn civil_from_days_negative_date() {
+        assert_eq!(civil_from_days(-1), (1969, 12, 31));
+        assert_eq!(civil_from_days(0), (1970, 1, 1));
     }
 }

@@ -103,7 +103,7 @@ jobs:
       - name: Coverage thorndike-core (lines >= 90%)
         run: |
           New-Item -ItemType Directory -Force target/llvm-cov | Out-Null
-          cargo llvm-cov --locked --workspace --exclude sep-core --lcov --output-path target/llvm-cov/thorndike.info --fail-under-lines 90
+          cargo llvm-cov --locked --workspace --exclude sep-core --ignore-filename-regex 'sep-core' --lcov --output-path target/llvm-cov/thorndike.info --fail-under-lines 90
       - name: Coverage sep-core (lines >= 60%, upstream baseline)
         run: cargo llvm-cov --locked -p sep-core --lcov --output-path target/llvm-cov/sep.info --fail-under-lines 60
       - name: Termbase machine registers & rendered artifacts (terms)
@@ -166,7 +166,7 @@ jobs:
           cargo doc --no-deps --locked
           cargo deny --locked check
           New-Item -ItemType Directory -Force target/llvm-cov | Out-Null
-          cargo llvm-cov --locked --workspace --exclude sep-core --lcov --output-path target/llvm-cov/thorndike.info --fail-under-lines 90
+          cargo llvm-cov --locked --workspace --exclude sep-core --ignore-filename-regex 'sep-core' --lcov --output-path target/llvm-cov/thorndike.info --fail-under-lines 90
           cargo llvm-cov --locked -p sep-core --lcov --output-path target/llvm-cov/sep.info --fail-under-lines 60
           ./target/release/thorndike --json check toolchain
           ./target/release/sep --json clean --check --strict

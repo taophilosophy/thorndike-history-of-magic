@@ -155,7 +155,7 @@ cargo clippy --all-targets --locked -- -D warnings -D unsafe_code
 cargo test --locked
 RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --locked
 cargo deny check
-cargo llvm-cov --locked --workspace --exclude sep-core --lcov --output-path target/llvm-cov/thorndike.info --fail-under-lines 90
+cargo llvm-cov --locked --workspace --exclude sep-core --ignore-filename-regex 'sep-core' --lcov --output-path target/llvm-cov/thorndike.info --fail-under-lines 90
 cargo llvm-cov --locked -p sep-core --lcov --output-path target/llvm-cov/sep.info --fail-under-lines 60
 ./target/release/sep --json termbase check --kind terms --idempotent
 ./target/release/sep --json termbase check --kind persons --idempotent

@@ -214,6 +214,7 @@
 | [0178](0178-方法论v3.1.0参考副本同步.md) | 方法论 v3.1.0 参考副本同步（承 SEP-CN ADR-0154；参考副本升至 v3.1.0；不含 scripts／tests，文档 Python 调用改为指向源仓） | accepted（2027-01-01） |
 | [0179](0179-方法论v3.2.0规则登记册与密度阈值归一.md) | 方法论 v3.2.0 规则登记册与密度阈值归一（承 SEP-CN ADR-0155；破折号族归一；6/千字默认 info 级复核线；新增 M-42；宿主规则与门禁不改，Q6 待另批） | accepted（2027-01-01） |
 | [0180](0180-方法论v3.2.1参考副本补遗同步.md) | 方法论 v3.2.1 参考副本补遗同步（承 SEP-CN ADR-0157；references／assets 与源仓逐字节一致；不含 scripts／tests，文档 Python 调用指向源仓） | accepted（2027-01-01） |
+| [0181](0181-覆盖率门禁排除sep-core路径依赖并补测termbase-sync.md) | `thorndike-core` 覆盖率门禁排除 `sep-core` path 依赖（`--ignore-filename-regex 'sep-core'`，两处 CI 命令同步），补齐 `termbase_sync.rs` 单元测试；行覆盖 89.75% → 91.09%（`termbase_sync.rs` 96.16%），阈值不变 | accepted（2027-01-01） |
 
 ## 编号分界与上游 ADR 处置（ADR-0131，2026-12-19）
 
