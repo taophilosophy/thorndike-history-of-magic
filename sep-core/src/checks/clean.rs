@@ -1219,6 +1219,9 @@ mod tests {
     fn protected_issues_detect_missing_summary() {
         let root = clean_fixture("protected");
         assert!(protected_issues(&root, &[]).is_empty());
+        // `_sources` 是本地忽略目录（CI 与干净检出不存在），只作防删根，不得判为保护件缺失。
+        fs::remove_dir_all(root.join("_sources")).expect("删 _sources 失败");
+        assert!(protected_issues(&root, &[]).is_empty());
         fs::remove_file(root.join("zh/SUMMARY.md")).expect("删 SUMMARY 失败");
         assert_eq!(protected_issues(&root, &[]), vec!["保护件缺失：zh/SUMMARY.md"]);
         fs::remove_dir_all(&root).expect("清理 fixture 失败");

@@ -1,11 +1,11 @@
 {
   "schema": "sep-cn-clean-policy/1",
-  "adr": "ADR-0147（承 SEP-CN）；本书 ADR-0174",
-  "updated": "2026-12-31",
+  "adr": "ADR-0147（承 SEP-CN）；本书 ADR-0174／0182",
+  "updated": "2027-01-01",
   "units": "budget_mib 以 MiB 计，bytes = budget_mib * 1048576；retention_days 以天计",
   "required_paths": ["en", "zh", "baseline", "zh/SUMMARY.md", "rules", "specs", "Cargo.toml"],
   "protected_root_dirs": ["en", "zh", "baseline", "_sources", ".specify"],
-  "protected_paths": ["en", "zh", "baseline", "zh/SUMMARY.md", "_sources", ".specify"],
+  "protected_paths": ["en", "zh", "baseline", "zh/SUMMARY.md", ".specify"],
   "never_delete": [".secrets", ".env"],
   "skip_dirs": [".git", "node_modules", "en", "html", "ru", "zh", "baseline", "script", ".specify", ".zcode", ".mimosa", ".secrets", "_sources", "target"],
   "junk": {
