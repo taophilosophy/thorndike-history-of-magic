@@ -6,6 +6,7 @@
 
 ### Changed
 
+* 2027-01-01 方法论 v3.3.0 参考副本同步（ADR-0184；承 SEP-CN ADR-0159）：参考副本升至 v3.3.0（破折号与量词“一个”各 6.0/千 N 单位独立硬门、`E_DASH_DENSITY`／`E_YIGE_DENSITY`、`min_units=500`；AI 味检测解耦；证据登记册 §8 记四份去 AI 味开源技能调研）；本书规则、提示词与门禁不改。
 * 2027-01-01 方法论 v3.2.1 参考副本补遗同步（ADR-0180；承 SEP-CN ADR-0157）：参考副本升至 v3.2.1（scripts 引用改纯文本后 references／assets 与源仓逐字节一致；密度基线、脚本 README 补代码）；本书规则、提示词与门禁不改。
 * 2027-01-01 方法论 v3.2.0 参考副本同步（ADR-0179；承 SEP-CN ADR-0155）：新增规则登记册 `assets/rules/rule-registry.json` 与派生 `references/09-appendix/07-rule-registry.md`；破折号族归一为 `punct.dash.form`／`function`／`density`／`repair`，6/千字为 `punct.dash.density` 的默认 info 级复核线（不判错）；新增 M-42 量词“一个”密度与 `yige_per_1000` 指标；不含 `scripts/`／`tests/`，文档指向源仓。
 * 2027-01-01 方法论 v3.1.0 参考副本同步（ADR-0178；承 SEP-CN ADR-0154）：`rules/reference/translation-methodology/` 升级为 v3.1.0（检查器扩展与退出码／JSON 对齐、账本 v3、LLM 评判与 QE 规范、证据登记册、标准条款照录、提示词与词表；移除 AI 披露与登记条款）；不含 `scripts/`／`tests/`，文档 Python 调用改为指向源仓。
