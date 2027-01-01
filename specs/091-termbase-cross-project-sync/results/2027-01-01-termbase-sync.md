@@ -46,3 +46,20 @@
 * 集成测试：全部通过（`a_group_evidence`／`d7_closure`／`e1_l1`／`e2_l3`／`e3_l4`／`e4_l5`／`e5_pool`／`golden`／`i31_alias`／`i33_l2`／`p02_collision_parity`／`term_collision_notes` 中依赖语料的用例已 `#[ignore]`）
 * `cargo test -p thorndike-core`：全绿（lib 383 通过、1 忽略；集成 9＋1＋2＋3 通过）
 * `cargo clippy --locked -p sep-core --all-targets -- -D warnings -D unsafe_code`：通过
+
+## 5 增量 pull（2027-01-01，上游 eecd634f → 0b7fa4c3 → 89b515be）
+
+* 上游 SEP-CN 在会话期间前移：`eecd634f` → `0b7fa4c3` → `89b515be`（后者术语库内容与 `0b7fa4c3` 一致）。
+* `pull --dry-run`：terms 更新 1（`continental philosophy`）、新增 0／删除 0／冲突 0；persons 更新 20、新增 0／删除 0／冲突 0。
+* 回移上游 `8226fdae`（SEP-028）的 `Kind::source_desc` 文案并同步 `tbx-profile.md`，使本地重序列化两 TBX 的 `sourceDesc` 与上游一致（`sep-core/BOOK-ADAPTATION.md` §9）。
+* 逐字节一致（sha256，本地 = SEP-CN）：
+
+| 文件 | sha256 |
+| --- | --- |
+| `baseline/termbase/terms.tbx` | `6fe863db463a275f1c2405180bb23ebdeb1cc7238538e8a4545d27054a5bfb31` |
+| `baseline/termbase/persons.tbx` | `98dbcfdc32a17b8b4f971877470f7b3f187fedf7f355984e29657cc9b1371efd` |
+| `zh/shu-yu-biao.md` | `756abd1b30f316c46b40dacb8160be9d0aea0a24d8b83a379f26561a18dc6887` |
+| `zh/ren-ming-biao.md` | `f9bc036d7d851a27a6dea5f377945df222d07e84da620723c268753d26218527` |
+
+* 清单 `baseline/termbase/sync.json`：757,082 字节，`upstream_commit = 89b515be68931dc51fbd8e85f93a1b00ccd1ef81`，`synced_at = 2027-01-01T07:31:07Z`。
+* 门禁：`sep termbase check --kind terms|persons --idempotent`（11,339／4,960）、`render --check` 两 kind、`thorndike check termbase-sync`（12/12）、`thorndike check repo`（0 error，仅 `W_TR_LEDGER_PRE_EN`）全部通过。

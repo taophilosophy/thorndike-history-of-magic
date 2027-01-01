@@ -1,14 +1,14 @@
 {
   "schema": "thorndike-termbase-sync/1",
   "upstream_repo": "C:/Users/ykla/Documents/SEP-CN",
-  "upstream_commit": "eecd634f60a031785a746364d48c1968cc08be99",
-  "synced_at": "2026-12-31T21:43:37Z",
+  "upstream_commit": "89b515be68931dc51fbd8e85f93a1b00ccd1ef81",
+  "synced_at": "2027-01-01T07:31:07Z",
   "files": {
     "baseline/termbase/audit.jsonl": {
       "sha256": "61d90f3b35cdadea866d8dda010c4f7614227060d1c5b51366568dadb95967a0"
     },
     "baseline/termbase/persons.tbx": {
-      "sha256": "e3876f54744e7329c85b606fdbfb2cf1e01973d81691a162e710570b00f86ce5",
+      "sha256": "98dbcfdc32a17b8b4f971877470f7b3f187fedf7f355984e29657cc9b1371efd",
       "entries": 4960
     },
     "baseline/termbase/persons.tpl.md": {
@@ -27,20 +27,20 @@
       "sha256": "0fe24485c22f95964e65883fec8ca6006e1a5f071589641ac9593347cb54a6eb"
     },
     "baseline/termbase/tbx-profile.md": {
-      "sha256": "e2093a2280aeb9f187660a48b10c5916f0ea16461ce3e55fab7bae8d061f912d"
+      "sha256": "efc871f2e6bc6036221351300ecb993b6611c0300b80dba1f6084112e42fed79"
     },
     "baseline/termbase/terms.tbx": {
-      "sha256": "4dbf5c4bb94e412067bef94b19c871518e907213dc026ec678f8d6981400f41b",
+      "sha256": "6fe863db463a275f1c2405180bb23ebdeb1cc7238538e8a4545d27054a5bfb31",
       "entries": 11339
     },
     "baseline/termbase/terms.tpl.md": {
       "sha256": "b2dca81a80411bd44149f2bdf98bfda798f828623450f515ea3ef8d97f51eb01"
     },
     "zh/ren-ming-biao.md": {
-      "sha256": "8ca37baa51466fa2aa0ce0dabe1f45f4687d6e7ded31acafc338db5f5a62f9f6"
+      "sha256": "f9bc036d7d851a27a6dea5f377945df222d07e84da620723c268753d26218527"
     },
     "zh/shu-yu-biao.md": {
-      "sha256": "292adda49620068650d53bb335d78855dd3244e518afa2f7d0fed16b727c5029"
+      "sha256": "756abd1b30f316c46b40dacb8160be9d0aea0a24d8b83a379f26561a18dc6887"
     }
   },
   "entries": {
@@ -179,7 +179,7 @@
       "Alyngton, Robert / Robert Alyngton": "7e31789f03e6a2c2",
       "Ambrose": "c92d10f23201b179",
       "Ames, Roger T.": "b143191f8d0b0e7e",
-      "Amie Thomasson": "ab9f85f1001ff21f",
+      "Amie Thomasson": "ab7714ac2cd0589d",
       "Ammonio, Andrea": "8d2dd4ac932c0561",
       "Ammonius Hermeiou": "d2afc69bcef66c4e",
       "Ammonius Saccas": "e178030a0454ad12",
@@ -1097,7 +1097,7 @@
       "David Ray Griffin": "8b7841d538085805",
       "David Schmidtz": "5775bc07640575ea",
       "David Thomas": "49ea76be7460a146",
-      "David Vander Laan": "ccc244222f1363d6",
+      "David Vander Laan": "d410e482b6056e24",
       "David Velleman": "15b38ece2ba99668",
       "Davidowicz, Klaus S.": "5c8cd98d522472f4",
       "Davidson, Donald": "29a0cadc21277315",
@@ -1136,7 +1136,7 @@
       "Den Uyl, Douglas / Douglas Den Uyl": "f9a3e1747d780aa8",
       "Dennett, Daniel": "73e3ede2804a5393",
       "Depew, David": "b18d6cb8eaa9f23c",
-      "Derk Pereboom": "6326dbd3824deba1",
+      "Derk Pereboom": "79690e9ea0895ad8",
       "Derrida, Jacques": "f4e1d7cd2aaad254",
       "Des Bosses": "567bc21efb54814f",
       "Desargues, Gérard": "6926bc93c2ff5e96",
@@ -1245,7 +1245,7 @@
       "Dussel, Enrique": "709350d6c1f0d6dd",
       "Dutilh Novaes, Catarina / Catarina Dutilh Novaes": "44426d75ebb07b2b",
       "Dutton, Denis": "111a4cebf987bb67",
-      "Dworkin, Gerald": "91447e555f732c28",
+      "Dworkin, Gerald": "db362a12dda8ee6a",
       "Dworkin, Ronald / Ronald Dworkin": "f9b7c3b7fe5d967a",
       "Dühring, Eugen": "f6148b63a7eaa51b",
       "Dārimī, ʿUthmān ibn Saʿīd al-": "dc4e32710b610743",
@@ -2138,7 +2138,7 @@
       "Im Yunjidang": "03c0bc1de7adb1bb",
       "Immanuel Niethammer": "65e5c91d4f95e4fd",
       "Immel, Oliver": "daaa0880615758bf",
-      "Imre Lakatos": "f4925ea0e20920e9",
+      "Imre Lakatos": "22efa5511866ee9c",
       "Indrabhūti Gautama / Gautama (Indrabhūti)": "6d90c676706f16c7",
       "Ingelo, Nathaniel": "8fd17b8d531d6e56",
       "Inglehart, Ronald": "9724eca236097fd9",
@@ -2229,7 +2229,7 @@
       "Jenkins": "3f3c282d06b54c48",
       "Jennie Simpson": "e443a90451d93f97",
       "Jennifer Saul": "ec2485254cfa53c1",
-      "Jennifer Tsien": "8031416beea2259d",
+      "Jennifer Tsien": "10ee16cb83bcc592",
       "Jensen, Ronald": "93f1973e8c5a51a2",
       "Jerome (St.)": "838dfaa8e8510d86",
       "Jessica Benjamin": "470030c47362479e",
@@ -2766,7 +2766,7 @@
       "Ludlow, Peter": "ad8d5325e6210a1c",
       "Ludwig Klages": "7cfe56a2e4858613",
       "Ludwig of Bavaria / Ludwig the Bavarian": "4f0dd73789159831",
-      "Ludwik Fleck": "9366282c8639f51b",
+      "Ludwik Fleck": "1783ed2084d83ed7",
       "Lugones, María / María Lugones": "0303976ba3e26898",
       "Luhmann, Niklas": "2724eab92e1b73a2",
       "Luise Adelgunde Viktorie Gottsched (née Kulmus)": "e5411a48609ca142",
@@ -2848,7 +2848,7 @@
       "Makkhali Gośāla": "6cceaef61037d2f2",
       "Maksimova, Larisa": "72170d7eb227a3e0",
       "Maland, David": "a10b9dd885efcb7d",
-      "Malebranche, Nicolas / Nicolas Malebranche": "5c267c763d878232",
+      "Malebranche, Nicolas / Nicolas Malebranche": "7f2e9916cff24222",
       "Malgieri, Maria Evelina": "766c91b7db1dc2b5",
       "Malik-shāh, Jalāl al-Dīn": "93e688848e7d0a02",
       "Malliṣeṇa": "5f4f2981b4aafe0a",
@@ -3208,7 +3208,7 @@
       "Nagel, Thomas": "74f74b3fedae40d4",
       "Nahmanides": "9bfc282c7593d347",
       "Namdev": "7564b29938683451",
-      "Nanay, Bence": "caeff98b4cb72b02",
+      "Nanay, Bence": "dd4aaaeac2e762e1",
       "Nanyue Huairang": "f1c17a2beb017d48",
       "Naomi Zack": "2564763b39168114",
       "Nardin, Terry": "e2b3399536dbd4bb",
@@ -3316,7 +3316,7 @@
       "Ockham, William of / William of Ockham": "178d2bbfdb73ea5d",
       "Octavia": "abed0420825bfa3f",
       "Odo, Gerald of": "6c67575f09df3a9b",
-      "Ofra Magidor": "7a06773f75a712a4",
+      "Ofra Magidor": "cd5aac988304b1f5",
       "Ogden, C.K.": "e385f8abf2d76525",
       "Ogilby, John": "0080ec4f648d68ed",
       "Ogyū Sorai": "fefd952fbb34da01",
@@ -3483,7 +3483,7 @@
       "Peter Szondi": "b868d2f161414a3a",
       "Peter Thomae": "3ab1afaeef9cfdd5",
       "Peter Vallentyne": "72df8abf9823a99d",
-      "Peter Vanderschraaf": "7168115adf5cd0b6",
+      "Peter Vanderschraaf": "0d2ff4ef7fd94218",
       "Peter de Rivo": "a4781a3564b424dd",
       "Peter of Abano": "dc08f8d09a5c6f86",
       "Peter of Auvergne": "b9d380d1dba92b35",
@@ -3699,7 +3699,7 @@
       "Ramsay, Michael": "fa18855f6570bdad",
       "Ramsey, Frank": "ba7e3b61eef37d18",
       "Ramsey, Grant": "5f7ca1a9d798dfd6",
-      "Ramus, Petrus (La Ramée, Pierre de)": "ce9fc6b2071c4890",
+      "Ramus, Petrus (La Ramée, Pierre de)": "00111b82a3a9e794",
       "Ramírez, Mario Teodoro": "d1310819a2f34f42",
       "Randall, John Herman": "bfe4f6630c3bec43",
       "Randell, Brian": "c5a4348b04462811",
@@ -3708,7 +3708,7 @@
       "Raphals, Lisa": "4ff45d6bd0bbe5ec",
       "Rashdall, Hastings": "f56abd0b601690a1",
       "Rashīd al-Dīn Hamadānī": "b18c6d2b2afd5611",
-      "Ratnakīrti": "5a3236956eeea6a1",
+      "Ratnakīrti": "e27156b2c8b499f1",
       "Ratnākaraśānti": "64804598d18fd389",
       "Ratzinger, Joseph": "3206e218178dd849",
       "Ravaisson, Félix": "5056cad0825e29c8",
@@ -3778,7 +3778,7 @@
       "Richards, I.A.": "29c100ce0d6cac63",
       "Richelieu, Cardinal": "67987778043fba59",
       "Richmond, Marsha": "0b5df176e8b2d21a",
-      "Rickert, Heinrich / Heinrich Rickert": "be8991d46eeb5e43",
+      "Rickert, Heinrich / Heinrich Rickert": "89cf63caca0ab795",
       "Ricoeur, Paul": "0b3f54265b67bcaa",
       "Rieger, Ladislav": "3108b31d19bdf0af",
       "Riehl, Wilhelm": "106893d6715a7bbf",
@@ -4185,7 +4185,7 @@
       "Spero, Nancy": "1311be0164b49003",
       "Speusippus": "2b56fb1f66505f4c",
       "Spiegelberg, Herbert": "86a69a0e495f62db",
-      "Spiekermann, Kai": "ac9bc9633d727392",
+      "Spiekermann, Kai": "73aabc4db6755aa5",
       "Spigelius, Adrianus": "7cd6a37b777d930b",
       "Spina, Bartolomeo": "6296b2962c8c927e",
       "Spittler, Ludwig Timotheus": "e3f113c143665d20",
@@ -4393,7 +4393,7 @@
       "Thoday, J. M.": "c46d2f18c8f3a1be",
       "Thomas Buckingham": "7a7ab36cee9befd7",
       "Thomas Gresham": "1e12d0f99229cc5d",
-      "Thomas Hurka": "0eb6f5fca8eb2e11",
+      "Thomas Hurka": "2888a2738f6e1d35",
       "Thomas Jefferson": "06bb5203263fd389",
       "Thomas Luckmann": "09dde4484e29c408",
       "Thomas Paine": "daa046823115dbc5",
@@ -4405,7 +4405,7 @@
       "Thomas of York": "6d9eb736b6136fa1",
       "Thomas, Elizabeth": "850057f97532285b",
       "Thomas, Keith": "69d2f848bb8aa6c7",
-      "Thompson, Michael": "afa0bdb24fb1bbf1",
+      "Thompson, Michael": "a96bde52057b030b",
       "Thompson, Paul": "059d39e98641b166",
       "Thomsen Thörnqvist, Christina": "144cf52d5956310c",
       "Thomson, Judith Jarvis": "5d5cdab93195b543",
@@ -4486,7 +4486,7 @@
       "Twardowski, Kazimierz": "fb52485d3961430b",
       "Tycho Brahe": "e5b7d4d084c213fe",
       "Tychonoff, Andrey": "14eb88b99a9dea9b",
-      "Tye, Michael / Michael Tye": "96126d865a90098c",
+      "Tye, Michael / Michael Tye": "6abad4ffc75c52c5",
       "Tännsjö, Torbjörn": "c7611a9acca7428a",
       "Tāranātha": "6bdc5e08a0a4671e",
       "Ubaldo": "7b7ccca9a1decd07",
@@ -4712,7 +4712,7 @@
       "Wieland, Christoph Martin": "6eb47188c9d0c1ce",
       "Wielockx, Robert": "9d4538b87f591156",
       "Wiener, Norbert": "cb26f23c1abd5a7b",
-      "Wierenga, Edward": "4e38c9476413f5df",
+      "Wierenga, Edward": "dc9790cf5de1e0e2",
       "Wieser, Friedrich von": "29d288a13f161782",
       "Wiggins, David / David Wiggins": "34362f0e46fa44dc",
       "Wikler, Daniel": "41a69f8e896a4c61",
@@ -4885,7 +4885,7 @@
       "Zeisold, Johannes": "90a5000b45e30b04",
       "Zeller, Eduard": "4adb0823f1c180d4",
       "Zeno (of Citium)": "df70eacd55760a07",
-      "Zeno of Elea": "adada32cc749d412",
+      "Zeno of Elea": "42b42ed4f01af985",
       "Zerahia Halevi Saladin": "057abc3363e1bd8f",
       "Zettler, Ingo": "3e2a0f7baf3d10ab",
       "Zeus": "72b86450997ee7a5",
@@ -8626,7 +8626,7 @@
       "contextual validity": "8cab493f811972d9",
       "contextual values": "51e19bdde6f85bed",
       "contextualism": "edb89954267562d5",
-      "continental philosophy": "d96a554787c92ebf",
+      "continental philosophy": "bc68a022c95b808d",
       "contingency": "a4d2a6065e2b1ee8",
       "contingent being": "7b3779144f4fbe23",
       "contingent facts": "47b1a536379dc294",

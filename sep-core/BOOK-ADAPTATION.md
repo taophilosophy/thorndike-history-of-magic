@@ -134,3 +134,8 @@
 * **测试**：依赖 SEP-CN 语料的单元测试 64 项、集成测试 20 项（含上游新增 `e1_l1`／`e2_l3`／`e4_l5`／`e5_pool`／`p02_collision_parity` 等）加回 `#[ignore]`；`unwrap_ratchet` 基线重定 unwrap 951／expect 55／panic! 1（上游 `clean_policy.rs::require_class` 配置不变量）。
 * **依赖**：`thorndike-core` 新增 path 依赖 `sep-core`（同 workspace）。
 * 结果：`cargo test -p sep-core --lib` 1,625 通过／64 忽略；`cargo test -p thorndike-core` 全绿；`cargo clippy` 通过；`sep termbase check/render --check/check-md` 对 SEP-CN 当前库（terms 11,339／persons 4,960，含 `isolate`）全绿。
+
+## 9 2027-01-01 上游增量追补（SEP-CN 0b7fa4c3 术语库同步）
+
+* 回移上游 `8226fdae`（SEP-028）的 `Kind::source_desc` 文案：术语／人名 TBX 的 `sourceDesc` 统一指向 TBX 本体（`baseline/termbase/terms.tbx`／`persons.tbx`），与随同步更新的 `baseline/termbase/tbx-profile.md` 一致，使 `thorndike termbase sync pull` 重序列化后的两 TBX 与上游逐字节一致。
+* 上游同期 `tbx.rs` 的多源语言重复检测与全字段 XML 校验未回移，留待下次整仓再基线逐项比对（不改变当前数据校验结果）。
