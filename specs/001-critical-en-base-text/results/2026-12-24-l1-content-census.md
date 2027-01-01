@@ -1,5 +1,7 @@
 # 001-L1 内容形态普查报告（八卷，2026-12-24）
 
+> **撤销横幅（2026-12-30 D-24，补标于 2027-01-01）**：本报告据以提出“六类 `not_applicable`”的 D-20 已于 **2026-12-30 被用户裁定 D-24 撤销**（卷四 1934 初印对开扫描 p.261 实证整页 90° 旋转排表 `TABULA DE PROPORTIONE ORDINIS UNIVERSORUM`，`not_applicable` 事实前提被证伪）。L1 现为**重开**、L2–L4 恢复随 B／E／F 执行；本报告仅作历史调查留痕，**不得再作为 lane 或任一页豁免内容形态登记／预填 `not_applicable` 的依据**。取代记录：`results/2026-12-30-d20-supersede-l1-reopen.md`。
+
 * 性质：L1 真实页试金石的前置普查；只做定位与结构统计，不做转写、不改 `en/`／`zh/`／`baseline/transcription/`。
 * 结论（先行）：在八卷 6,271 个扫描页中，**未发现**可归入 `table`／`figure`／`formula`／`chemical`／`symbol_run`／`music` 的印刷内容；所见非文字内容均为封面、藏书票、馆藏章与扫描水印，属 `non_original`／`decoration`，按契约不入 `content_types`。
 * 证据强度：结构性扫描为全量；目视复核为定向抽样（清单见 §4），**不是** 6,271 页逐页目视。故本报告支持“未发现”，不等同于数学意义上的“不存在证明”。据此把六类记为 `not_applicable` 属治理判断，需用户确认（见 §6）。

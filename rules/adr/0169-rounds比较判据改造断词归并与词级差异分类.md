@@ -136,6 +136,14 @@
 
 **结论**：合并行断词的本质是「某一轮违反了逐印刷行的转写规范」，属**转写质量问题**，须在写回或重做环节解决，不是比较器能安全承担的。本批 40 对断词保留为待决项，用户裁定后再处置。
 
+**2027-01-01 收口补记（用户裁定已执行，本未决项销案）**：
+
+1. **用户裁定与批次作废**：用户已于 **2026-12-30** 裁定合并行断词采**方案 A（重做行结构）**（见 `specs/001-critical-en-base-text/execution-log.md` 2026-12-30「V1.2 批A 方案 A 执行」条）；同日又因 30 份 staging 缺 R-17 元数据、跨页续注被拆及比较器假共识触发 `spec.md` §7-4，用户裁定 **Q2-A 整批作废重做**（`results/2026-12-30-v12-batch-a-void-and-redo.md`）。上述“40 对”断词全部产生于**已作废的旧批**，随批次作废不再构成任何待处置对象；它不是一项新的、尚待用户决定的方案选择题。
+2. **现行重做批复算（2027-01-01）**：`_sources/ocr/vol1_1929_dli/rounds/` 21 份重做记录（scan 60–66 × r01–r03）按契约 `lines` 逐印刷行；实测各页三轮 `body` 块的 `lines` 行数逐一相等（如 scan 60 三轮均为 33 行、scan 61 为 23／10 行两块等，最小块行数 2、最大 33 均为短段／引文块）；`rounds check --require-r17` **21/21 ok**（exit 0）；`rounds compare` **7/7 页 `consensus=true`、`status=consensus`、`diff_counts` 全 `{}`**。现行批中已不存在“某轮压成段落一行、某轮保留折行”导致的断词分歧。
+3. **比较器口径保持不变**：`normalize_compare` **不**吞掉无空白连字符（`astro-logical` 与 `astro-logical` 保持原样，不猜合词），继续保护 `Tigris-Euphrates` 等真连字符专名，仅在书写／转写层由 `transcription-plan.md` §3.2-3（`lines` 逐条对应原书印刷行）保证行结构，由多轮比较＋页图裁定闭合。
+4. **派生产物同步**：原 git 跟踪的 `baseline/transcription/vol1/md-draft/en/_rounds/vol1_1929_dli/rounds-compare.jsonl` 仍为作废前旧输出（`consensus=false`、引用旧路径），已于 2027-01-01 用 `thorndike rounds compare _sources/ocr/vol1_1929_dli/rounds` 重新生成（确定性输出，`consensus_pages=7`），消除“入库旧稿与现行批次矛盾”。`results/001-lane-V1.2/2026-12-29-batch-a-third-read.md` 为已作废旧批的第三读稿，保留历史原貌并在文首加作废横幅（见同日执行补遗提交）。
+5. **残留说明（非本断词项）**：重做 21 份的逐轮 Markdown 草稿（ADR-0153）尚未并入 `md-draft`——当前 `thorndike rounds` 无 Markdown 导出子命令，职能仍在 `state/` 本地草稿脚本中，已列入 `specs/088` T-4 尾项职能迁移台账；V1.1 旧批的 R-17 元数据衔接问题见 `results/2027-01-01-approved-rulings-verification.md` §3.2。
+
 ## 落点
 
 * `thorndike-core/src/rounds.rs`（`normalize_compare` 增跨行断词归并；`text_diff` 改词级 LCS；新增 `similar_ops`／`classify_segment`／`punct_only_change`／`OpKind`／`bucket_text`／`Buckets`；`layout_signature` 精简；`whitespace` 不产生 `differences`；`rounds` 单测 11 → 14）

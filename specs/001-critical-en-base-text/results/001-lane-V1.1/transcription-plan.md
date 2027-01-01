@@ -1,7 +1,7 @@
 # 001 lane V1.1 转录执行口径：范围、分工、产出与边界
 
 * 日期：2026-12-29；适用：001 B 组 lane `V1.1`（卷 I 前 5 本，主责 lane）
-* 依据：`spec.md` §1.4、§2、§3；`plan.md` §9；ADR-0147（写域）、ADR-0150（渲染源）、ADR-0153（OCR 必产 Markdown）、ADR-0158（`_sources/clean/` 唯一活动渲染正本）、ADR-0159（OCR 子代理口径与配额）、ADR-0160（目录结构）；D-20（L1 收口）、D-22（页边段落小标题）；`results/001-lane-V1.1/kickoff.md`
+* 依据：`spec.md` §1.4、§2、§3；`plan.md` §9；ADR-0147（写域）、ADR-0150（渲染源）、ADR-0153（OCR 必产 Markdown）、ADR-0158（`_sources/clean/` 唯一活动渲染正本）、ADR-0159（OCR 子代理口径与配额）、ADR-0160（目录结构）；D-24（2026-12-30 撤销 D-20：L1 重开、L2–L4 恢复随 B／E／F；原 D-20“L1 收口”已失效）、D-22（页边段落小标题）；`results/001-lane-V1.1/kickoff.md`
 * 路径校正：kickoff 卡所记 `_sources/critical/ocr/<copy_id>/` 随 ADR-0158 已不存；本卡按现行规则统一读作渲染源 `_sources/clean/<copy_id>.pdf`、转写落点 `_sources/ocr/<copy_id>/`
 
 ## 0 方向声明（`rules/08-intent-first.md` §1）
@@ -68,7 +68,7 @@
 * `layout`：`running_head{left,center,right}`、`page_number`、`page_number_position`、`columns`(1–2)、`margin_headings[]`（`side`／`text`／`printed_lines`／`paragraph_anchor`）、`footnote_columns`(0–2)、`footnotes[]`（`key`＝`fn<印刷页>-<原书序号>`、`columns`）、`notes`（中文版式与扫描说明）、`content_types`／`content_status`／`content_regions`。
 * `blocks[]`：`order` 从 1 严格递增；`kind` ∈ heading／body／quote／list／footnote／margin／table／caption；`lang` 合法 BCP 47；`lines` 非空字符串数组；`text`＝`lines` 以 `\n` 拼接。
 * `text`＝各 block `text` 以空行（`\n\n`）拼接。
-* 内容形态：卷 I 六类普查无实例，正常页 `content_types=[]`、`content_status="not_applicable"`、`content_regions=[]`；如遇表格／图版／公式／化学式／符号串／乐谱，不自行特殊处理，记码并置 `pending`，由主会话另案处置。
+* 内容形态（2027-01-01 按 D-24 修订，废止原“普查无实例预填”口径）：每页必须经逐页结构分析判定 `content_types`／`content_regions`；仅当本页确经逐页核认无六类对象时，方记 `content_types=[]`、`content_status="not_applicable"`、`content_regions=[]`；凡疑遇或未能确认的表格／图版／公式／化学式／符号串／乐谱／旋转页，一律置 `content_status="pending"` 并记候选区域，按 `content-forms.md` §1–§9 建 `content.jsonl`／`characters.jsonl` 台账并上报主会话，不得以“卷 I 普查无实例”为由静默按普通正文带过。注：L1 放行门在任务书 R-26（“未过 L1 不得开 lane”）与 `plan.md` §2.7（“K2 全绿即开该卷 lane”）间表述不一，已上报待用户裁定统一；裁定前上述逐页判定与建账义务不豁免。
 
 ### 3.2 统一转录口径（第 4 轮起固定，后续批次沿用）
 

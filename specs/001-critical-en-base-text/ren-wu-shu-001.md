@@ -1,7 +1,7 @@
-# 001 任务书：多版本直读转写、逐段校勘与 `en/` 学术底本建立（rev 14）
+# 001 任务书：多版本直读转写、逐段校勘与 `en/` 学术底本建立（rev 14，含 2027-01-01 执行补遗）
 
 * 出单：2026-12-16（用户指令）；**rev 2 重写：2026-12-18**（适配 ADR-0127–0130 与规则再基线）；2026-12-19 文本同步（ADR-0131／0132，不执行任务）；**rev 3 全量复核补遗修订：2026-12-20（不执行任务）**；**rev 4 底本升级：2026-12-21（D-13／ADR-0138／0140）**；**rev 5 多轮独立直读与多语种结构存储修订：2026-12-21（D-14；同步 D-13 的 57 本口径）**；**rev 6 审计整改剩余任务编入：2026-12-21（D-15；新增 H 组 H1–H6，不执行新任务）**；**rev 7 全局勘误表、默认正确文本原则与俄语译本对照：2026-12-22（D-16／D-17／D-18；新增 I、J 组；修订 R-07／R-08；卷 IV 收口 8＋50＝58）**；**rev 8 八路并行与文本层见证：2026-12-23（ADR-0147～0150；平衡八路 lane；新增 K 组 K1–K3；节点 65→68；卷 IV 改印页当量）**；**rev 9 内容形态适配：2026-12-23（D-19；新增 R-20–R-26、§1.1（细则全文 `content-forms.md`）与 L 组 L1–L4；节点 68→72；不执行任务）**；**rev 10 L1 收口：2026-12-24（D-20；八卷普查六类 `not_applicable`；节点 72、已完成 21；不执行新任务）**；**rev 11 页边段落小标题重分类与字段迁移：2026-12-26（D-22；页边短文字不是注释；`layout.jsonl` `margin_notes`→`margin_headings`，`en/` 保持段首加粗 run-in；不执行新任务）**；**rev 12 撤销 D-20 与 L1 重开：2026-12-30（D-24；V1.2 批 A 作废重做；节点 72、已完成 20）**；**rev 13 D-06 文档同步：2026-12-31（补登 D-21／D-23；ADR-0159 取代 OCR 成对条款；L1 重开与 L2–L4 恢复状态；卷四 p.261 表台账落地）**；**rev 14 子代理去上限化口径同步：2026-12-31（ADR-0176；实例数／并发数／波次数不设上限；`lane-phase.json` 状态源；`batch-log.jsonl` 单一事实源；不改任务节点）**；编号：`specs/001-critical-en-base-text`
-* **状态**：A1–A6 已完成（A1 随 rev 2、rev 3、rev 5、rev 6、rev 7、rev 8、rev 9 更新）；A5 试金石已完成；B6 卷 VI 首批（扫描页 1–12）已完成（单轮直读；rev 5 起须按新流程补足结构＋≥3 轮独立直读）；B 组其余批次进行中／已批准（待执行）；A7、C1–C8、D1–D10、E0／E1–E9、F1–F5 于 2026-12-20 经用户全部批准（D-12），转**已批准（待执行）**；**C0 已于 2026-12-21 完成**；**B0 多轮工具链随 rev 5 执行（2026-12-21，试金石完成，证据补齐 2026-12-22）**；G1 已随 000 复核完成，G2 部分完成、G3 完成；**H 组：H1（2026-12-23）、H2（2026-12-22）、H3（2026-12-23）、H4–H6（2026-12-23）完成**；**rev 7 新增 I 组（全局勘误表）与 J 组（俄语译本对照）：I1 完成（2026-12-22），J1–J3 部分完成（2026-12-30 改判），I2、J4 待执行**；**rev 9 新增 L 组（内容形态适配）：L1 由 D-24 重开（D-20 撤销，卷四 p.261 实证整页旋转排表；契约／Schema／工具／夹具已就位，卷四 p.261 表台账已建），L2–L4 恢复随 B／E／F 执行**；节点 **72**、已完成 **20**（2026-12-30 口径，以 `spec.md` 状态行为准）；B1–B8 改由平衡八路 lane（V1.1／V1.2、V2.1／V2.2、V3+4、V5+8、V6、V7）承接（rev 8）；K1 已完成（2026-12-23）；K2／K3 已完成（2026-12-28）
+* **状态**：A1–A6 已完成（A1 随 rev 2、rev 3、rev 5、rev 6、rev 7、rev 8、rev 9 更新）；A5 试金石已完成；B6 卷 VI 首批（扫描页 1–12）已完成（单轮直读；rev 5 起须按新流程补足结构＋≥3 轮独立直读）；B 组其余批次进行中／已批准（待执行）；A7、C1–C8、D1–D10、E0／E1–E9、F1–F5 于 2026-12-20 经用户全部批准（D-12），转**已批准（待执行）**；**C0 已于 2026-12-21 完成**；**B0 多轮工具链随 rev 5 执行（2026-12-21，试金石完成，证据补齐 2026-12-22）**；G1 已随 000 复核完成，G2 部分完成、G3 完成；**H 组：H1（2026-12-23）、H2（2026-12-22）、H3（2026-12-23）、H4–H6（2026-12-23）完成**；**rev 7 新增 I 组（全局勘误表）与 J 组（俄语译本对照）：I1 完成（2026-12-22），J1–J3 完成（2026-12-22 初成、2026-12-30 改判部分完成、2027-01-01 按 ADR-0170 回填完成），I2、J4 待执行**；**rev 9 新增 L 组（内容形态适配）：L1 由 D-24 重开（D-20 撤销，卷四 p.261 实证整页旋转排表；契约／Schema／工具／夹具已就位，卷四 p.261 表台账已建），L2–L4 恢复随 B／E／F 执行**；节点 **72**、已完成 **23**（2027-01-01 J1–J3 回填口径，以 `spec.md` 状态行为准）；B1–B8 改由平衡八路 lane（V1.1／V1.2、V2.1／V2.2、V3+4、V5+8、V6、V7）承接（rev 8）；K1 已完成（2026-12-23）；K2／K3 已完成（2026-12-28）
 * 正本关系：本文件是任务正文与操作规则；`spec.md` 管方向、需求、标准基线与验收定义；`plan.md` 管阶段顺序与回退；`tasks.md` 是任务勾选摘要；`execution-log.md` 记执行证据（只追加）。冲突时以本文件任务定义与 `rules/00-book-project.md` 为准
 * 上位与依据：宪法（v1.3.0）、`rules/00-book-project.md`、`rules/01`、`02`、`04`、`05/rust-engineering.md`、`06`、`07`、`08`、`09`、`10`、`11`；`baseline/sources.json`、`baseline/alt-sources.json`、`baseline/toc.json`；`_sources/audit/baseline_verification-2026-12-16.md`；ADR-0127、0128、0129、**ADR-0130**、ADR-0131、ADR-0132、ADR-0134、ADR-0135、ADR-0136、ADR-0137、ADR-0138、ADR-0139、ADR-0140、ADR-0141、ADR-0142、ADR-0143、**ADR-0144、ADR-0145、ADR-0146**、ADR-0147、ADR-0148、ADR-0150、ADR-0153、ADR-0157、ADR-0158、ADR-0159、ADR-0160、ADR-0161、ADR-0162、ADR-0163、ADR-0164、ADR-0165、ADR-0166、ADR-0167、ADR-0168；`baseline/errata/errata.jsonl`、`baseline/ru-sources.json`、`baseline/ru-paragraphs.jsonl`；`specs/081-sep-cn-full-reuse-and-flow-rehearsal/`、`specs/082-quality-debt-remediation/`；2026-12-16、2026-12-18、2026-12-19、2026-12-20、2026-12-21、2026-12-22、2026-12-23、2026-12-25 与 2026-12-29–2026-12-30 用户裁定（`spec.md` §0.2，D-14–D-24）
 * 承办：主会话（`rules/06-governance.md` ADR-0034 主代理单干；子代理期间性授权见 ADR-0176 与 `specs/001-critical-en-base-text/results/lane-phase.json`，子代理只做单轮独立直读、不裁定、不写库；旧 OCR 成对调用条款已由 ADR-0159 取代（2026-12-29），其数字上限与类型限定由 ADR-0176 取代（2026-12-31））
@@ -369,21 +369,21 @@
 
 #### 001-J1 俄语 FB2 契约与 Rust 工具（2026-12-22）
 
-* **状态**：**完成（2026-12-22）**。
+* **状态**：**完成（2026-12-22 初成；2026-12-30 因 `fb2 render --check` 红门按 ADR-0170 改判部分完成；2027-01-01 按 ADR-0170 复绿后下一次提交回填完成）**。
 * **任务**：登记 `baseline/ru-sources.json`（`thorndike-ru-sources/v1`；两本 FB2 的 SHA-256、字节数、书目、译者、出版者、ISBN、章文件映射）；契约 `contracts/ru-fb2.md`；在 `thorndike-core/src/fb2.rs` 实现 `thorndike fb2 check <file>` 与 `thorndike fb2 render [--check]`（确定性、禁 `unsafe`、不新增 Python）；转换规则：标题 `#`／`##`、`<subtitle>` 并入正文首 `**边注**`、题词／诗歌引用块、`<emphasis>` 斜体、注释 `[^id]` 及文末定义、源 Markdown 特殊字符转义、`myheader`／`myfooter`／`empty-line`／`image` 不入正文；生成 `baseline/ru-paragraphs.jsonl` 1:1 段落清单；建立可扩展对齐账 `baseline/ru-en-alignment.schema.json` 与空骨架 `baseline/ru-en-alignment.jsonl`；`ru/README.md`、`ru/.gitbook.yaml`、`RIGHTS.md` 权利说明、`rules/layout.json` 与 `rules/01` 条目。
 * **验收**：两本 FB2 单文件 `fb2 check` 通过；`fb2 render --check` 一致；每章源内容 `<p>` 数与渲染段数守恒（含脚注段数守恒）；`cargo test --locked` 中 fb2 单测通过；`ru/**/*.md` 只读 lint 0 issue；`thorndike check junk` 通过；`RIGHTS.md` 已声明俄译本权利。
 * **证据**：`thorndike-core/src/fb2.rs`、`baseline/ru-sources.json`、`baseline/ru-paragraphs.jsonl`、`baseline/ru-en-alignment.schema.json`、`contracts/ru-fb2.md`、`results/2026-12-22-ru-fb2-conversion.md`、`execution-log.md` 2026-12-22 条。
 
 #### 001-J2 卷 I 第 1–12 章转换与段落守恒（Книга I）
 
-* **状态**：**完成（2026-12-22）**。
+* **状态**：**完成（2026-12-22 初成；2026-12-30 因 `fb2 render --check` 红门按 ADR-0170 改判部分完成；2027-01-01 按 ADR-0170 复绿后回填完成）**。
 * **任务**：由 `thorndike fb2 render` 生成 `ru/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/` 下前言 `Book_I_Foreword.md` 与第 1–12 章文件（01–12）、卷前置页 `00_Front_Matter.md`；输出 `ru/SUMMARY.md` 对应条目；生成段落清单（书 1：865 块＝正文 786／题词 6／诗歌 1／脚注 72；边注 431）；核对 `fb2 render --check` 与章节号。
 * **验收**：12 章＋前言＋前置页齐备；源 `<p>` 与渲染段 1:1 守恒；`baseline/ru-paragraphs.jsonl` 记录与文件哈希一致；lint 0 issue。
 * **证据**：`ru/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/`、`ru/SUMMARY.md`、`baseline/ru-paragraphs.jsonl`、`results/2026-12-22-ru-fb2-conversion.md`。
 
 #### 001-J3 卷 II 第 13–23 章转换与段落守恒（Книга II）
 
-* **状态**：**完成（2026-12-22）**。
+* **状态**：**完成（2026-12-22 初成；2026-12-30 因 `fb2 render --check` 红门按 ADR-0170 改判部分完成；2027-01-01 按 ADR-0170 复绿后回填完成）**。
 * **任务**：由 `thorndike fb2 render` 生成 `ru/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/` 下前言 `Book_II_Foreword.md` 与第 13–23 章文件（13–23）；输出 `ru/SUMMARY.md` 对应条目；段落清单（书 2：507 块＝正文 449／题词 2／诗歌 1／脚注 55；边注 264）；核对 `fb2 render --check`。
 * **验收**：11 章＋前言齐备；源 `<p>` 与渲染段 1:1 守恒；清单哈希一致；lint 0 issue。
 * **证据**：`ru/Volume_I_The_First_Thirteen_Centuries_of_Our_Era/`、`ru/SUMMARY.md`、`baseline/ru-paragraphs.jsonl`、`results/2026-12-22-ru-fb2-conversion.md`。
