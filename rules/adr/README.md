@@ -223,6 +223,7 @@
 | [0187](0187-L1内容形态门随lane首遇补做与R-26放行门口径统一.md) | L1 内容形态门随 lane 首遇补做与 R-26 放行门口径统一（D-25，用户 2027-01-02 批准建议 A）：卷级 lane 放行唯以 K2 全绿为门；L1 契约／Schema／工具为 lane 前置（已就位）；真实页试金石随 lane 首遇内容形态页补做，未补做前内容形态页 `content_status` 不得标 `ok`、不得入 E；同步修订任务书 R-26、§4 第 3 条、B 组依赖行、`tasks.md`、`plan.md`、`spec.md` 六处冲突表述 | accepted（2027-01-02） |
 | [0188](0188-V1.2批A七页按R-17用户裁定批准.md) | V1.2 批 A 七页按 R-17 用户裁定批准（D-25 选项 A）：`vol1_1929_dli` scan 60–66 归一后工作读数经用户按 R-17 裁定批准为已裁定工作底本；建独立裁定清单（7 项裁定、4 处清单外补改、158 行差异、元数据缺陷与边界条件）；`rounds/` 与 `raw/` 冻结不改，明示非独立盲读天然一致、不得作原生共识样本 | accepted（2027-01-02） |
 | [0189](0189-rounds-markdown逐轮导出与md-draft落地.md) | `rounds markdown` 逐轮 Markdown 导出与 V1.2 21 份草稿落地（D-25）：新增 `thorndike rounds markdown`（`--out`／`--batch`／`--check`，落点 `<out>/<copy>/r<RR>/<scan>.md`，幂等、漂移 `E_ROUNDS_MD_DRIFT`）；V1.1 既有 33 份逐字节一致（`--check` 33/33）、生成 V1.2 21 份入 `md-draft` 且 en 剖面 lint 54 文件 0 issue；关闭 088 T-4 `md_rounds.py` 职能缺口；T-4 保留期不豁免 | accepted（2027-01-02） |
+| [0190](0190-执行日志按年无损分卷以守doc-size门禁.md) | 执行日志按年无损分卷以守 `doc-size` 门禁：`execution-log.md` 追加 D-25 条后 104,483 B 超 100 KB 上限；按首个 2027 节标题切分，2026 条目（前 90,012 B 去 1 字节分隔空行＝90,011 B）移入 `execution-log-2026.md`（SHA-256 在案），当前卷新头记前后哈希＋2027 余部 14,471 B；不放宽门禁豁免、不改历史条目；`check repo`／`check all` 复绿 | accepted（2027-01-02） |
 
 ## 编号分界与上游 ADR 处置（ADR-0131，2026-12-19）
 
