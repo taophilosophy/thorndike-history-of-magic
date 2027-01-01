@@ -1,0 +1,305 @@
+{
+  "schema": "thorndike-v12-raw-and-rounds-sha256/v1",
+  "date": "2027-01-01",
+  "note": "raw_hashes 为 2026-12-30 子代理盲读原始输出（state/.../raw/ 原处保留未动，并逐字节复制保全至 _sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/ 防 state 30 天保留期过期）；raw 21/21 不含任何 R-17 元数据。rounds_hashes 为现行 _sources/ocr/vol1_1929_dli/rounds/ 21 份记录（经脚本与后续裁定归一写盘后的状态），本次只登记冻结哈希，未改写其中任何一字节。",
+  "raw_count": 21,
+  "rounds_count": 21,
+  "raw_hashes": [
+    {
+      "file": "r01_scan_0060.json",
+      "state_raw_path": "state/001-lane-V1.2/redo-2026-12-30/raw/r01_scan_0060.json",
+      "preserved_sources_path": "_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/r01_scan_0060.json",
+      "sha256": "466bacc9f13140191bc8d83cff52995275dea4257339bed2ab5dcedb93065ee7",
+      "bytes": 9377
+    },
+    {
+      "file": "r01_scan_0061.json",
+      "state_raw_path": "state/001-lane-V1.2/redo-2026-12-30/raw/r01_scan_0061.json",
+      "preserved_sources_path": "_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/r01_scan_0061.json",
+      "sha256": "0975d99fe4f222d8c142b8380bf5f2e89bc82afa7badad3ced7854fd87bc2a85",
+      "bytes": 9707
+    },
+    {
+      "file": "r01_scan_0062.json",
+      "state_raw_path": "state/001-lane-V1.2/redo-2026-12-30/raw/r01_scan_0062.json",
+      "preserved_sources_path": "_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/r01_scan_0062.json",
+      "sha256": "c00bbec26502f07c1a452ebf7c03d4eed54b07c800f5bec1b1e53b588cfe404d",
+      "bytes": 10388
+    },
+    {
+      "file": "r01_scan_0063.json",
+      "state_raw_path": "state/001-lane-V1.2/redo-2026-12-30/raw/r01_scan_0063.json",
+      "preserved_sources_path": "_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/r01_scan_0063.json",
+      "sha256": "0bda7ee398841ca04ccf79e78ca1beeb80b061d950317ae50f52309bdee05a49",
+      "bytes": 10522
+    },
+    {
+      "file": "r01_scan_0064.json",
+      "state_raw_path": "state/001-lane-V1.2/redo-2026-12-30/raw/r01_scan_0064.json",
+      "preserved_sources_path": "_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/r01_scan_0064.json",
+      "sha256": "4a23c45ae5b4e38111343f50b37fb254b158281dc6d9865f01dae30224cb3676",
+      "bytes": 9607
+    },
+    {
+      "file": "r01_scan_0065.json",
+      "state_raw_path": "state/001-lane-V1.2/redo-2026-12-30/raw/r01_scan_0065.json",
+      "preserved_sources_path": "_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/r01_scan_0065.json",
+      "sha256": "8b24616f8abfcd1a2ce24a9ea92e96f868500a487c55314e2edcedcbb820e0c4",
+      "bytes": 7960
+    },
+    {
+      "file": "r01_scan_0066.json",
+      "state_raw_path": "state/001-lane-V1.2/redo-2026-12-30/raw/r01_scan_0066.json",
+      "preserved_sources_path": "_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/r01_scan_0066.json",
+      "sha256": "2556a494293d58235147445569647aec9400fadf40640b9e5c7fdc2ae7d48b40",
+      "bytes": 9511
+    },
+    {
+      "file": "r02_scan_0060.json",
+      "state_raw_path": "state/001-lane-V1.2/redo-2026-12-30/raw/r02_scan_0060.json",
+      "preserved_sources_path": "_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/r02_scan_0060.json",
+      "sha256": "3da53404f93af2825ea32ce4551ec17cf86ca09de4b276c1b058d9a64ef3a975",
+      "bytes": 9373
+    },
+    {
+      "file": "r02_scan_0061.json",
+      "state_raw_path": "state/001-lane-V1.2/redo-2026-12-30/raw/r02_scan_0061.json",
+      "preserved_sources_path": "_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/r02_scan_0061.json",
+      "sha256": "a2ef43c1471a7a0a4b748bc82693d272752947f82e7beb659500244d0ee8e7f8",
+      "bytes": 9774
+    },
+    {
+      "file": "r02_scan_0062.json",
+      "state_raw_path": "state/001-lane-V1.2/redo-2026-12-30/raw/r02_scan_0062.json",
+      "preserved_sources_path": "_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/r02_scan_0062.json",
+      "sha256": "1de0836690db78361e721f5314dca74f341ac49e89a5d0ccde4f7551bfcce0eb",
+      "bytes": 10345
+    },
+    {
+      "file": "r02_scan_0063.json",
+      "state_raw_path": "state/001-lane-V1.2/redo-2026-12-30/raw/r02_scan_0063.json",
+      "preserved_sources_path": "_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/r02_scan_0063.json",
+      "sha256": "3679875a319cf118a7665f61ef438e7b5a2a8f76c5a687db37e03825291689e0",
+      "bytes": 10525
+    },
+    {
+      "file": "r02_scan_0064.json",
+      "state_raw_path": "state/001-lane-V1.2/redo-2026-12-30/raw/r02_scan_0064.json",
+      "preserved_sources_path": "_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/r02_scan_0064.json",
+      "sha256": "8d5dfc71f5a9355979252ecce39ccbb2c38e72907631f2a3fdefef14d1552f8a",
+      "bytes": 9655
+    },
+    {
+      "file": "r02_scan_0065.json",
+      "state_raw_path": "state/001-lane-V1.2/redo-2026-12-30/raw/r02_scan_0065.json",
+      "preserved_sources_path": "_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/r02_scan_0065.json",
+      "sha256": "f2f318549d7f6da403b35d39de8f477e513da8dd36c4fe17e661682567dd9ffe",
+      "bytes": 7967
+    },
+    {
+      "file": "r02_scan_0066.json",
+      "state_raw_path": "state/001-lane-V1.2/redo-2026-12-30/raw/r02_scan_0066.json",
+      "preserved_sources_path": "_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/r02_scan_0066.json",
+      "sha256": "66a0c6d1367af6b6a3ef19b1f75341d2d2a2318e96edf11af36c1ad6b5be3853",
+      "bytes": 9417
+    },
+    {
+      "file": "r03_scan_0060.json",
+      "state_raw_path": "state/001-lane-V1.2/redo-2026-12-30/raw/r03_scan_0060.json",
+      "preserved_sources_path": "_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/r03_scan_0060.json",
+      "sha256": "3912f17c626822f235812075ceb420500bf141f1864379d91e855acd1ccc11c9",
+      "bytes": 9362
+    },
+    {
+      "file": "r03_scan_0061.json",
+      "state_raw_path": "state/001-lane-V1.2/redo-2026-12-30/raw/r03_scan_0061.json",
+      "preserved_sources_path": "_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/r03_scan_0061.json",
+      "sha256": "1d6375f04f03328eda79b7b931a0a7a40fe492efbc9ebcafea75f84f22bbb6fb",
+      "bytes": 9651
+    },
+    {
+      "file": "r03_scan_0062.json",
+      "state_raw_path": "state/001-lane-V1.2/redo-2026-12-30/raw/r03_scan_0062.json",
+      "preserved_sources_path": "_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/r03_scan_0062.json",
+      "sha256": "6854ab68acd98e21b0dd76568687eb7fdf60b27d0e193ccc6571dbb31ce17df3",
+      "bytes": 10411
+    },
+    {
+      "file": "r03_scan_0063.json",
+      "state_raw_path": "state/001-lane-V1.2/redo-2026-12-30/raw/r03_scan_0063.json",
+      "preserved_sources_path": "_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/r03_scan_0063.json",
+      "sha256": "1856ecb0084eb0a0aa9525f0d40aa917149033b02aea05386164db1425e38dfa",
+      "bytes": 10468
+    },
+    {
+      "file": "r03_scan_0064.json",
+      "state_raw_path": "state/001-lane-V1.2/redo-2026-12-30/raw/r03_scan_0064.json",
+      "preserved_sources_path": "_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/r03_scan_0064.json",
+      "sha256": "4d4b9340403a31bf02f5b4223a55b845e9f38b291b7bb539b9aa432207cc6eef",
+      "bytes": 9812
+    },
+    {
+      "file": "r03_scan_0065.json",
+      "state_raw_path": "state/001-lane-V1.2/redo-2026-12-30/raw/r03_scan_0065.json",
+      "preserved_sources_path": "_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/r03_scan_0065.json",
+      "sha256": "0067729770de275bf754018e4a2cbf75995f12ce5e395c1a0554bf22814fe621",
+      "bytes": 7901
+    },
+    {
+      "file": "r03_scan_0066.json",
+      "state_raw_path": "state/001-lane-V1.2/redo-2026-12-30/raw/r03_scan_0066.json",
+      "preserved_sources_path": "_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/r03_scan_0066.json",
+      "sha256": "5eee1ff30f202e89c200b712f38ee4b03cd308b218b18b3a4a2012ec5770123c",
+      "bytes": 9460
+    }
+  ],
+  "rounds_hashes": [
+    {
+      "file": "r01_scan_0060.json",
+      "path": "_sources/ocr/vol1_1929_dli/rounds/r01_scan_0060.json",
+      "sha256": "82f3284e05bf97eb1acc56aa99d848baa7eb543026d3396af6c52bd271f382b2",
+      "bytes": 9718,
+      "mtime_local": "2026-12-30T10:51:55.067265"
+    },
+    {
+      "file": "r01_scan_0061.json",
+      "path": "_sources/ocr/vol1_1929_dli/rounds/r01_scan_0061.json",
+      "sha256": "7cb23bcc5d43ceb9e6419d00e46002947b61f9bbab3fa6da28dd63e3c3933ece",
+      "bytes": 10079,
+      "mtime_local": "2026-12-30T10:28:42.116840"
+    },
+    {
+      "file": "r01_scan_0062.json",
+      "path": "_sources/ocr/vol1_1929_dli/rounds/r01_scan_0062.json",
+      "sha256": "7a607ef5c197942b3cf68cb5811d03404eeb7a200aad63a0bd514f3e85d42d38",
+      "bytes": 10791,
+      "mtime_local": "2026-12-30T10:28:42.118847"
+    },
+    {
+      "file": "r01_scan_0063.json",
+      "path": "_sources/ocr/vol1_1929_dli/rounds/r01_scan_0063.json",
+      "sha256": "bcb55e254f3a1642ab88d0a88defa72255a2139a1851af294c8859a8b1e07487",
+      "bytes": 10842,
+      "mtime_local": "2026-12-30T10:28:42.120854"
+    },
+    {
+      "file": "r01_scan_0064.json",
+      "path": "_sources/ocr/vol1_1929_dli/rounds/r01_scan_0064.json",
+      "sha256": "100977871c8306b4bc9dbc571ad8fa36fba2630e476eeceb6fc299da545a6d0d",
+      "bytes": 10005,
+      "mtime_local": "2026-12-30T10:28:42.124615"
+    },
+    {
+      "file": "r01_scan_0065.json",
+      "path": "_sources/ocr/vol1_1929_dli/rounds/r01_scan_0065.json",
+      "sha256": "dea48c3e8b11db34f9ab0314fed9cabef6ec005ad46b25703a9e9298d71b47cf",
+      "bytes": 8335,
+      "mtime_local": "2026-12-30T10:29:24.140774"
+    },
+    {
+      "file": "r01_scan_0066.json",
+      "path": "_sources/ocr/vol1_1929_dli/rounds/r01_scan_0066.json",
+      "sha256": "abe12f663bd36fc5d410b712379900ef9d9f16deb58699535df97311479f6d5a",
+      "bytes": 9831,
+      "mtime_local": "2026-12-30T10:28:42.128627"
+    },
+    {
+      "file": "r02_scan_0060.json",
+      "path": "_sources/ocr/vol1_1929_dli/rounds/r02_scan_0060.json",
+      "sha256": "8de147f9bf54131b3b51f192d9eb9c9d1824fd9e53d3d136f2169103356b4d97",
+      "bytes": 9705,
+      "mtime_local": "2026-12-30T10:28:42.128627"
+    },
+    {
+      "file": "r02_scan_0061.json",
+      "path": "_sources/ocr/vol1_1929_dli/rounds/r02_scan_0061.json",
+      "sha256": "85ed6bfcf271081231b05ba342aadbf196698c019a12047e14e11bc0b0df0d90",
+      "bytes": 10137,
+      "mtime_local": "2026-12-30T10:28:42.130631"
+    },
+    {
+      "file": "r02_scan_0062.json",
+      "path": "_sources/ocr/vol1_1929_dli/rounds/r02_scan_0062.json",
+      "sha256": "e11a4201410dd1f9be1a5536be05f68e094975e4cdafa40f22be9e5789842445",
+      "bytes": 10757,
+      "mtime_local": "2026-12-30T10:28:42.132640"
+    },
+    {
+      "file": "r02_scan_0063.json",
+      "path": "_sources/ocr/vol1_1929_dli/rounds/r02_scan_0063.json",
+      "sha256": "a740614d9d8bdf19fbf800ee900f9c16a65143eb2ac1beee4565b95c91444bba",
+      "bytes": 10842,
+      "mtime_local": "2026-12-30T10:28:42.134650"
+    },
+    {
+      "file": "r02_scan_0064.json",
+      "path": "_sources/ocr/vol1_1929_dli/rounds/r02_scan_0064.json",
+      "sha256": "337426c469d3b372614a2e387bad7c0a22f8a4701a2e2a8200d5ffef952a24d9",
+      "bytes": 10047,
+      "mtime_local": "2026-12-30T10:28:42.136658"
+    },
+    {
+      "file": "r02_scan_0065.json",
+      "path": "_sources/ocr/vol1_1929_dli/rounds/r02_scan_0065.json",
+      "sha256": "725484d8a4ad7d1cd5a2b96eee26412fbfb9818a6c505d694080decf57923fa6",
+      "bytes": 8348,
+      "mtime_local": "2026-12-30T10:28:42.136658"
+    },
+    {
+      "file": "r02_scan_0066.json",
+      "path": "_sources/ocr/vol1_1929_dli/rounds/r02_scan_0066.json",
+      "sha256": "6c8a847e81189e26c0813d212741818657ef11f3925c8d4b603f52d715de6cc6",
+      "bytes": 9746,
+      "mtime_local": "2026-12-30T10:54:40.542802"
+    },
+    {
+      "file": "r03_scan_0060.json",
+      "path": "_sources/ocr/vol1_1929_dli/rounds/r03_scan_0060.json",
+      "sha256": "77d1f52e258c91545f8283e71eb3828f6b64acec584645bd93e051040522286e",
+      "bytes": 9718,
+      "mtime_local": "2026-12-30T10:28:42.166279"
+    },
+    {
+      "file": "r03_scan_0061.json",
+      "path": "_sources/ocr/vol1_1929_dli/rounds/r03_scan_0061.json",
+      "sha256": "6e292e9bf004a713810b3afcdc4b7d60a5ac26e1051df673dab530995841cdb0",
+      "bytes": 10035,
+      "mtime_local": "2026-12-30T10:28:42.168289"
+    },
+    {
+      "file": "r03_scan_0062.json",
+      "path": "_sources/ocr/vol1_1929_dli/rounds/r03_scan_0062.json",
+      "sha256": "987c128787f9f1db2088657eacb32799f64824566a9152e5f07720e082e245c5",
+      "bytes": 10832,
+      "mtime_local": "2026-12-30T10:28:42.170043"
+    },
+    {
+      "file": "r03_scan_0063.json",
+      "path": "_sources/ocr/vol1_1929_dli/rounds/r03_scan_0063.json",
+      "sha256": "7d8ab56645938d52694e51d41d91d02949e6dfa278e1f8ff2f287b8e74cb7597",
+      "bytes": 10800,
+      "mtime_local": "2026-12-30T10:28:42.174067"
+    },
+    {
+      "file": "r03_scan_0064.json",
+      "path": "_sources/ocr/vol1_1929_dli/rounds/r03_scan_0064.json",
+      "sha256": "c815655437303631655d22d0bea480a26e93cde8881df1943a2f52bad3b8a4ed",
+      "bytes": 10225,
+      "mtime_local": "2026-12-30T10:51:55.081098"
+    },
+    {
+      "file": "r03_scan_0065.json",
+      "path": "_sources/ocr/vol1_1929_dli/rounds/r03_scan_0065.json",
+      "sha256": "7450d36fb35729d4a48dd5b42024432603cf1df9c30458ff88b56559d82bf29a",
+      "bytes": 8297,
+      "mtime_local": "2026-12-30T10:28:42.178096"
+    },
+    {
+      "file": "r03_scan_0066.json",
+      "path": "_sources/ocr/vol1_1929_dli/rounds/r03_scan_0066.json",
+      "sha256": "9fe72b063658b0bc14e00f4caf884068148f82091e3659babdaf374163cfb8bc",
+      "bytes": 9804,
+      "mtime_local": "2026-12-30T10:28:42.178096"
+    }
+  ]
+}

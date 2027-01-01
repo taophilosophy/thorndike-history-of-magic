@@ -1,0 +1,1726 @@
+{
+  "summary": {
+    "schema": "thorndike-v12-redo-raw-vs-final/v1",
+    "date": "2027-01-01",
+    "method": "Read-only diff between state/001-lane-V1.2/redo-2026-12-30/raw/*.json and _sources/ocr/vol1_1929_dli/rounds/*.json (no source files modified)",
+    "files_compared": 21,
+    "raw_with_all_5_r17_fields": 0,
+    "raw_output_sha256_matches_own_content_count": 0,
+    "files_with_structure_change": 0,
+    "total_changed_lines": 158,
+    "line_change_categories": {
+      "superscript_space_only": 146,
+      "extra_followup_79_90_period": 1,
+      "declared_ruling_only": 7,
+      "extra_followup_kamkal_m": 1,
+      "ruling_plus_superscript_space": 1,
+      "extra_followup_assyr_abbrev": 1,
+      "extra_followup_ibid_comma": 1
+    },
+    "extra_followup_changes_total": 4,
+    "extra_followup_all_verified_consistent_with_print": true,
+    "final_rounds_distinct_session_id_count": 1,
+    "final_rounds_distinct_session_ids": [
+      "sess-9d3ec9a2-v12-redo-20261230"
+    ],
+    "final_rounds_distinct_model_count": 1,
+    "final_rounds_distinct_created_at_count": 1,
+    "final_rounds_distinct_created_ats": [
+      "2026-12-30T02:14:14Z"
+    ],
+    "raw_native_compare_consensus_pages": 0,
+    "raw_native_compare_statuses": "7/7 needs_extra_round",
+    "post_processed_rounds_compare_consensus_pages": 7,
+    "conclusion": "现行 7/7 共识系对 raw 改写 158 行文字并统一盖写同一 session_id/created_at 后的归一后一致；raw 未改盲读原件原生 compare 为 0/7 共识（7 页 needs_extra_round）。依 R-17 与审计 M-6-3，V1.2 这 7 页在获用户逐页裁定批准前不得标 ok。"
+  },
+  "files": [
+    {
+      "file": "r01_scan_0060.json",
+      "raw_meta_present": {},
+      "r17_missing_in_raw": [
+        "session_id",
+        "model",
+        "created_at",
+        "image_sha256",
+        "output_sha256"
+      ],
+      "meta_values_differing": [],
+      "raw_output_sha256_present": false,
+      "raw_output_sha256_matches_raw_content": null,
+      "structure_changed": false,
+      "raw_block_count": 7,
+      "final_block_count": 7,
+      "changed_line_count": 7,
+      "line_changes": [
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 1,
+          "category": "superscript_space_only",
+          "raw": "attest the close connection of divination and magic.¹ Belief",
+          "final": "attest the close connection of divination and magic. ¹ Belief"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 3,
+          "category": "superscript_space_only",
+          "raw": "about 1300 B.C.,² and we shall see later that “Egyptian",
+          "final": "about 1300 B.C., ² and we shall see later that “Egyptian"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 8,
+          "category": "superscript_space_only",
+          "raw": "hour of the day.³ Such numbers as seven and twelve are fre-",
+          "final": "hour of the day. ³ Such numbers as seven and twelve are fre-"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 14,
+          "category": "superscript_space_only",
+          "raw": "to the sky,⁴ no fitter place than Egypt could be found for",
+          "final": "to the sky, ⁴ no fitter place than Egypt could be found for"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 22,
+          "category": "superscript_space_only",
+          "raw": "fore he was born, and that he had no power to alter it.”⁵",
+          "final": "fore he was born, and that he had no power to alter it.” ⁵"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 24,
+          "category": "superscript_space_only",
+          "raw": "the birthplace of the horoscope to Egypt,”⁶ since the evidence",
+          "final": "the birthplace of the horoscope to Egypt,” ⁶ since the evidence"
+        },
+        {
+          "block_idx": 3,
+          "kind": "footnote",
+          "line_idx": 4,
+          "category": "extra_followup_79_90_period",
+          "raw": "de l’Égypte, I (1900), 79-90",
+          "final": "de l’Égypte, I (1900), 79-90.",
+          "page_image_verification_note": "600dpi 核 1929 p.14 印本作 79-90.（有句点），补句号方向对"
+        }
+      ]
+    },
+    {
+      "file": "r01_scan_0061.json",
+      "raw_meta_present": {},
+      "r17_missing_in_raw": [
+        "session_id",
+        "model",
+        "created_at",
+        "image_sha256",
+        "output_sha256"
+      ],
+      "meta_values_differing": [],
+      "raw_output_sha256_present": false,
+      "raw_output_sha256_matches_raw_content": null,
+      "structure_changed": false,
+      "raw_block_count": 8,
+      "final_block_count": 8,
+      "changed_line_count": 9,
+      "line_changes": [
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 1,
+          "category": "superscript_space_only",
+          "raw": "civilization¹ the magic cuneiform tablets play a large part",
+          "final": "civilization ¹ the magic cuneiform tablets play a large part"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 10,
+          "category": "superscript_space_only",
+          "raw": "employed.² Eridu, one of the main centers of early Su-",
+          "final": "employed. ² Eridu, one of the main centers of early Su-"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 12,
+          "category": "superscript_space_only",
+          "raw": "dom, that is to say, magic.”³ It is, however, difficult in",
+          "final": "dom, that is to say, magic.” ³ It is, however, difficult in"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 15,
+          "category": "declared_ruling_only",
+          "raw": "what is ,Semitic. Thus we are told that “with the exception",
+          "final": "what is Semitic. Thus we are told that “with the exception"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 22,
+          "category": "superscript_space_only",
+          "raw": "guage.”⁴",
+          "final": "guage.” ⁴"
+        },
+        {
+          "block_idx": 4,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "¹ Some works on the subject of",
+          "final": "¹Some works on the subject of"
+        },
+        {
+          "block_idx": 5,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "² Thompson, Semitic Magic, pp.",
+          "final": "²Thompson, Semitic Magic, pp."
+        },
+        {
+          "block_idx": 6,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "³ Farnell, Greece and Babylon,",
+          "final": "³Farnell, Greece and Babylon,"
+        },
+        {
+          "block_idx": 7,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "⁴ Prince, “Sumer and Sumeri-",
+          "final": "⁴Prince, “Sumer and Sumeri-"
+        }
+      ]
+    },
+    {
+      "file": "r01_scan_0062.json",
+      "raw_meta_present": {},
+      "r17_missing_in_raw": [
+        "session_id",
+        "model",
+        "created_at",
+        "image_sha256",
+        "output_sha256"
+      ],
+      "meta_values_differing": [],
+      "raw_output_sha256_present": false,
+      "raw_output_sha256_matches_raw_content": null,
+      "structure_changed": false,
+      "raw_block_count": 7,
+      "final_block_count": 7,
+      "changed_line_count": 10,
+      "line_changes": [
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 7,
+          "category": "superscript_space_only",
+          "raw": "zodiac or the planetary week,¹ which last, together with any",
+          "final": "zodiac or the planetary week, ¹ which last, together with any"
+        },
+        {
+          "block_idx": 2,
+          "kind": "body",
+          "line_idx": 9,
+          "category": "superscript_space_only",
+          "raw": "stages.² But the number seven was undoubtedly of frequent",
+          "final": "stages. ² But the number seven was undoubtedly of frequent"
+        },
+        {
+          "block_idx": 2,
+          "kind": "body",
+          "line_idx": 15,
+          "category": "superscript_space_only",
+          "raw": "ment³ and the emphasis upon it in Hesiod, the Odyssey,",
+          "final": "ment ³ and the emphasis upon it in Hesiod, the Odyssey,"
+        },
+        {
+          "block_idx": 2,
+          "kind": "body",
+          "line_idx": 16,
+          "category": "superscript_space_only",
+          "raw": "and other early Greek sources.⁴",
+          "final": "and other early Greek sources. ⁴"
+        },
+        {
+          "block_idx": 3,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "¹ Webster, Rest Days, pp. 215-22,",
+          "final": "¹Webster, Rest Days, pp. 215-22,"
+        },
+        {
+          "block_idx": 4,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "² Lippmann (1919), pp. 168-9.",
+          "final": "²Lippmann (1919), pp. 168-9."
+        },
+        {
+          "block_idx": 5,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "³ Although Schiaparelli, Astron-",
+          "final": "³Although Schiaparelli, Astron-"
+        },
+        {
+          "block_idx": 5,
+          "kind": "footnote",
+          "line_idx": 8,
+          "category": "declared_ruling_only",
+          "raw": "tesleben der Völker, in Mittheil. d.",
+          "final": "tesleben der Völker, in Mitteil. d."
+        },
+        {
+          "block_idx": 5,
+          "kind": "footnote",
+          "line_idx": 10,
+          "category": "declared_ruling_only",
+          "raw": "(1901), 225-74; see also Hehn,",
+          "final": "(1901), 225-74; see also Ilehn,"
+        },
+        {
+          "block_idx": 6,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "⁴ Webster, Rest Days, pp. 211-2.",
+          "final": "⁴Webster, Rest Days, pp. 211-2."
+        }
+      ]
+    },
+    {
+      "file": "r01_scan_0063.json",
+      "raw_meta_present": {},
+      "r17_missing_in_raw": [
+        "session_id",
+        "model",
+        "created_at",
+        "image_sha256",
+        "output_sha256"
+      ],
+      "meta_values_differing": [],
+      "raw_output_sha256_present": false,
+      "raw_output_sha256_matches_raw_content": null,
+      "structure_changed": false,
+      "raw_block_count": 10,
+      "final_block_count": 10,
+      "changed_line_count": 8,
+      "line_changes": [
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 12,
+          "category": "superscript_space_only",
+          "raw": "ing to suggest an underlying astrological element.”¹",
+          "final": "ing to suggest an underlying astrological element.” ¹"
+        },
+        {
+          "block_idx": 3,
+          "kind": "body",
+          "line_idx": 3,
+          "category": "superscript_space_only",
+          "raw": "dictions are made especially for the king.² Then there are",
+          "final": "dictions are made especially for the king. ² Then there are"
+        },
+        {
+          "block_idx": 3,
+          "kind": "body",
+          "line_idx": 7,
+          "category": "superscript_space_only",
+          "raw": "were also practiced.³ Fossey has further noted the close",
+          "final": "were also practiced. ³ Fossey has further noted the close"
+        },
+        {
+          "block_idx": 3,
+          "kind": "body",
+          "line_idx": 13,
+          "category": "superscript_space_only",
+          "raw": "rite.⁴",
+          "final": "rite. ⁴"
+        },
+        {
+          "block_idx": 6,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "¹ L. W. King, History of Baby-",
+          "final": "¹L. W. King, History of Baby-"
+        },
+        {
+          "block_idx": 7,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "² Fossey (1902), pp. 2-3.",
+          "final": "²Fossey (1902), pp. 2-3."
+        },
+        {
+          "block_idx": 8,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "³ Farnell, Greece and Babylon,",
+          "final": "³Farnell, Greece and Babylon,"
+        },
+        {
+          "block_idx": 9,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "⁴ Fossey, p. 66.",
+          "final": "⁴Fossey, p. 66."
+        }
+      ]
+    },
+    {
+      "file": "r01_scan_0064.json",
+      "raw_meta_present": {},
+      "r17_missing_in_raw": [
+        "session_id",
+        "model",
+        "created_at",
+        "image_sha256",
+        "output_sha256"
+      ],
+      "meta_values_differing": [],
+      "raw_output_sha256_present": false,
+      "raw_output_sha256_matches_raw_content": null,
+      "structure_changed": false,
+      "raw_block_count": 11,
+      "final_block_count": 11,
+      "changed_line_count": 12,
+      "line_changes": [
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 3,
+          "category": "superscript_space_only",
+          "raw": "sive measures against them and exorcisms of evil demons.¹",
+          "final": "sive measures against them and exorcisms of evil demons. ¹"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 10,
+          "category": "superscript_space_only",
+          "raw": "to keep them from upsetting the natural order entirely.²",
+          "final": "to keep them from upsetting the natural order entirely. ²"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 15,
+          "category": "superscript_space_only",
+          "raw": "and medical texts which contain magical practice.³ Also",
+          "final": "and medical texts which contain magical practice. ³ Also"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 20,
+          "category": "superscript_space_only",
+          "raw": "traced.”⁴ Good spirits are represented as employing magic",
+          "final": "traced.” ⁴ Good spirits are represented as employing magic"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 21,
+          "category": "superscript_space_only",
+          "raw": "and exorcisms against the demons.⁵ As a last resort when",
+          "final": "and exorcisms against the demons. ⁵ As a last resort when"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 26,
+          "category": "superscript_space_only",
+          "raw": "be conquered and repulsed.”⁶",
+          "final": "be conquered and repulsed.” ⁶"
+        },
+        {
+          "block_idx": 5,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "¹ Fossey, p. 16.",
+          "final": "¹Fossey, p. 16."
+        },
+        {
+          "block_idx": 6,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "² Lenormant, pp. 35, 147, 158.",
+          "final": "²Lenormant, pp. 35, 147, 158."
+        },
+        {
+          "block_idx": 7,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "³ Thompson, Semitic Magic, pp.",
+          "final": "³Thompson, Semitic Magic, pp."
+        },
+        {
+          "block_idx": 8,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "⁴ Greece and Babylon, p. 296.",
+          "final": "⁴Greece and Babylon, p. 296."
+        },
+        {
+          "block_idx": 9,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "⁵ Lenormant, pp. 146-7.",
+          "final": "⁵Lenormant, pp. 146-7."
+        },
+        {
+          "block_idx": 10,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "⁶ Ibid, p. 158.",
+          "final": "⁶Ibid, p. 158."
+        }
+      ]
+    },
+    {
+      "file": "r01_scan_0065.json",
+      "raw_meta_present": {},
+      "r17_missing_in_raw": [
+        "session_id",
+        "model",
+        "created_at",
+        "image_sha256",
+        "output_sha256"
+      ],
+      "meta_values_differing": [],
+      "raw_output_sha256_present": false,
+      "raw_output_sha256_matches_raw_content": null,
+      "structure_changed": false,
+      "raw_block_count": 7,
+      "final_block_count": 7,
+      "changed_line_count": 9,
+      "line_changes": [
+        {
+          "block_idx": 0,
+          "kind": "quote",
+          "line_idx": 10,
+          "category": "extra_followup_kamkal_m",
+          "raw": "Before you let me shine like the kankal herb,",
+          "final": "Before you let me shine like the kamkal herb,",
+          "page_image_verification_note": "1600dpi 既有裁定印本作 kamkal，kankal→kamkal 方向对"
+        },
+        {
+          "block_idx": 0,
+          "kind": "quote",
+          "line_idx": 21,
+          "category": "superscript_space_only",
+          "raw": "stroyed.”¹",
+          "final": "stroyed.” ¹"
+        },
+        {
+          "block_idx": 2,
+          "kind": "body",
+          "line_idx": 7,
+          "category": "superscript_space_only",
+          "raw": "power.² Images were also constructed in order that disease",
+          "final": "power. ² Images were also constructed in order that disease"
+        },
+        {
+          "block_idx": 2,
+          "kind": "body",
+          "line_idx": 8,
+          "category": "superscript_space_only",
+          "raw": "demons might be magically transferred into them,³ and",
+          "final": "demons might be magically transferred into them, ³ and"
+        },
+        {
+          "block_idx": 2,
+          "kind": "body",
+          "line_idx": 9,
+          "category": "superscript_space_only",
+          "raw": "sometimes the images are slain and buried.⁴ In the above",
+          "final": "sometimes the images are slain and buried. ⁴ In the above"
+        },
+        {
+          "block_idx": 3,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "¹ Jastrow, Religion of Babylon",
+          "final": "¹Jastrow, Religion of Babylon"
+        },
+        {
+          "block_idx": 4,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "² Zimmern, Beiträge, p. 173.",
+          "final": "²Zimmern, Beiträge, p. 173."
+        },
+        {
+          "block_idx": 5,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "³ Ibid., p. 161.",
+          "final": "³Ibid., p. 161."
+        },
+        {
+          "block_idx": 6,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "⁴ Fossey, p. 399.",
+          "final": "⁴Fossey, p. 399."
+        }
+      ]
+    },
+    {
+      "file": "r01_scan_0066.json",
+      "raw_meta_present": {},
+      "r17_missing_in_raw": [
+        "session_id",
+        "model",
+        "created_at",
+        "image_sha256",
+        "output_sha256"
+      ],
+      "meta_values_differing": [],
+      "raw_output_sha256_present": false,
+      "raw_output_sha256_matches_raw_content": null,
+      "structure_changed": false,
+      "raw_block_count": 8,
+      "final_block_count": 8,
+      "changed_line_count": 10,
+      "line_changes": [
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "counter-charms against the demons.¹ In the above incan-",
+          "final": "counter-charms against the demons. ¹ In the above incan-"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 4,
+          "category": "superscript_space_only",
+          "raw": "for their botanical and mineralogical terminology.² How-",
+          "final": "for their botanical and mineralogical terminology. ² How-"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 9,
+          "category": "superscript_space_only",
+          "raw": "There is also evidence of the employment of a magic wand.³",
+          "final": "There is also evidence of the employment of a magic wand. ³"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 16,
+          "category": "superscript_space_only",
+          "raw": "counteracts sorceries.⁴",
+          "final": "counteracts sorceries. ⁴"
+        },
+        {
+          "block_idx": 2,
+          "kind": "body",
+          "line_idx": 11,
+          "category": "superscript_space_only",
+          "raw": "a more enlightened stage,⁵ only to relapse again into magic",
+          "final": "a more enlightened stage, ⁵ only to relapse again into magic"
+        },
+        {
+          "block_idx": 3,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "¹ Fossey, p. 83.",
+          "final": "¹Fossey, p. 83."
+        },
+        {
+          "block_idx": 4,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "² Ibid., pp. 89-91. F. Küchler,",
+          "final": "²Ibid., pp. 89-91. F. Küchler,"
+        },
+        {
+          "block_idx": 5,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "³ Lenormant, p. 190.",
+          "final": "³Lenormant, p. 190."
+        },
+        {
+          "block_idx": 6,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "⁴ Ibid., p. 159.",
+          "final": "⁴Ibid., p. 159."
+        },
+        {
+          "block_idx": 7,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "⁵ So enlightened in fact that they",
+          "final": "⁵So enlightened in fact that they"
+        }
+      ]
+    },
+    {
+      "file": "r02_scan_0060.json",
+      "raw_meta_present": {},
+      "r17_missing_in_raw": [
+        "session_id",
+        "model",
+        "created_at",
+        "image_sha256",
+        "output_sha256"
+      ],
+      "meta_values_differing": [],
+      "raw_output_sha256_present": false,
+      "raw_output_sha256_matches_raw_content": null,
+      "structure_changed": false,
+      "raw_block_count": 7,
+      "final_block_count": 7,
+      "changed_line_count": 10,
+      "line_changes": [
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 1,
+          "category": "superscript_space_only",
+          "raw": "attest the close connection of divination and magic.¹ Belief",
+          "final": "attest the close connection of divination and magic. ¹ Belief"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 3,
+          "category": "superscript_space_only",
+          "raw": "about 1300 B.C.,² and we shall see later that “Egyptian",
+          "final": "about 1300 B.C., ² and we shall see later that “Egyptian"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 8,
+          "category": "superscript_space_only",
+          "raw": "hour of the day.³ Such numbers as seven and twelve are fre-",
+          "final": "hour of the day. ³ Such numbers as seven and twelve are fre-"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 14,
+          "category": "superscript_space_only",
+          "raw": "to the sky,⁴ no fitter place than Egypt could be found for",
+          "final": "to the sky, ⁴ no fitter place than Egypt could be found for"
+        },
+        {
+          "block_idx": 1,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "¹ Budge, pp. 214-5.",
+          "final": "¹Budge, pp. 214-5."
+        },
+        {
+          "block_idx": 2,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "² Budge, pp. 225-8; Wiedemann",
+          "final": "²Budge, pp. 225-8; Wiedemann"
+        },
+        {
+          "block_idx": 3,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "³ Wiedemann (1905), pp. 7, 8, 11.",
+          "final": "³Wiedemann (1905), pp. 7, 8, 11."
+        },
+        {
+          "block_idx": 4,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "⁴ F. Boll in Neue Jahrb. (1908),",
+          "final": "⁴F. Boll in Neue Jahrb. (1908),"
+        },
+        {
+          "block_idx": 5,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "⁵ Budge, pp. 222-3.",
+          "final": "⁵Budge, pp. 222-3."
+        },
+        {
+          "block_idx": 6,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "⁶ Budge, p. 229.",
+          "final": "⁶Budge, p. 229."
+        }
+      ]
+    },
+    {
+      "file": "r02_scan_0061.json",
+      "raw_meta_present": {},
+      "r17_missing_in_raw": [
+        "session_id",
+        "model",
+        "created_at",
+        "image_sha256",
+        "output_sha256"
+      ],
+      "meta_values_differing": [],
+      "raw_output_sha256_present": false,
+      "raw_output_sha256_matches_raw_content": null,
+      "structure_changed": false,
+      "raw_block_count": 8,
+      "final_block_count": 8,
+      "changed_line_count": 6,
+      "line_changes": [
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 10,
+          "category": "superscript_space_only",
+          "raw": "employed.² Eridu, one of the main centers of early Su-",
+          "final": "employed. ² Eridu, one of the main centers of early Su-"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 15,
+          "category": "declared_ruling_only",
+          "raw": "what is ,Semitic. Thus we are told that “with the exception",
+          "final": "what is Semitic. Thus we are told that “with the exception"
+        },
+        {
+          "block_idx": 4,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "¹ Some works on the subject of",
+          "final": "¹Some works on the subject of"
+        },
+        {
+          "block_idx": 5,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "² Thompson, Semitic Magic, pp.",
+          "final": "²Thompson, Semitic Magic, pp."
+        },
+        {
+          "block_idx": 6,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "³ Farnell, Greece and Babylon,",
+          "final": "³Farnell, Greece and Babylon,"
+        },
+        {
+          "block_idx": 7,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "⁴ Prince, “Sumer and Sumeri-",
+          "final": "⁴Prince, “Sumer and Sumeri-"
+        }
+      ]
+    },
+    {
+      "file": "r02_scan_0062.json",
+      "raw_meta_present": {},
+      "r17_missing_in_raw": [
+        "session_id",
+        "model",
+        "created_at",
+        "image_sha256",
+        "output_sha256"
+      ],
+      "meta_values_differing": [],
+      "raw_output_sha256_present": false,
+      "raw_output_sha256_matches_raw_content": null,
+      "structure_changed": false,
+      "raw_block_count": 7,
+      "final_block_count": 7,
+      "changed_line_count": 8,
+      "line_changes": [
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 7,
+          "category": "superscript_space_only",
+          "raw": "zodiac or the planetary week,¹ which last, together with any",
+          "final": "zodiac or the planetary week, ¹ which last, together with any"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 9,
+          "category": "superscript_space_only",
+          "raw": "stages.² But the number seven was undoubtedly of frequent",
+          "final": "stages. ² But the number seven was undoubtedly of frequent"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 16,
+          "category": "superscript_space_only",
+          "raw": "and other early Greek sources.⁴",
+          "final": "and other early Greek sources. ⁴"
+        },
+        {
+          "block_idx": 3,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "¹ Webster, Rest Days, pp. 215-22,",
+          "final": "¹Webster, Rest Days, pp. 215-22,"
+        },
+        {
+          "block_idx": 4,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "² Lippmann (1919), pp. 168-9.",
+          "final": "²Lippmann (1919), pp. 168-9."
+        },
+        {
+          "block_idx": 5,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "³ Although Schiaparelli, Astron-",
+          "final": "³Although Schiaparelli, Astron-"
+        },
+        {
+          "block_idx": 5,
+          "kind": "footnote",
+          "line_idx": 10,
+          "category": "declared_ruling_only",
+          "raw": "(1901), 225-74; see also Hehn,",
+          "final": "(1901), 225-74; see also Ilehn,"
+        },
+        {
+          "block_idx": 6,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "⁴ Webster, Rest Days, pp. 211-2.",
+          "final": "⁴Webster, Rest Days, pp. 211-2."
+        }
+      ]
+    },
+    {
+      "file": "r02_scan_0063.json",
+      "raw_meta_present": {},
+      "r17_missing_in_raw": [
+        "session_id",
+        "model",
+        "created_at",
+        "image_sha256",
+        "output_sha256"
+      ],
+      "meta_values_differing": [],
+      "raw_output_sha256_present": false,
+      "raw_output_sha256_matches_raw_content": null,
+      "structure_changed": false,
+      "raw_block_count": 10,
+      "final_block_count": 10,
+      "changed_line_count": 7,
+      "line_changes": [
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 3,
+          "category": "superscript_space_only",
+          "raw": "dictions are made especially for the king.² Then there are",
+          "final": "dictions are made especially for the king. ² Then there are"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 7,
+          "category": "superscript_space_only",
+          "raw": "were also practiced.³ Fossey has further noted the close",
+          "final": "were also practiced. ³ Fossey has further noted the close"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 13,
+          "category": "superscript_space_only",
+          "raw": "rite.⁴",
+          "final": "rite. ⁴"
+        },
+        {
+          "block_idx": 6,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "¹ L. W. King, History of Baby-",
+          "final": "¹L. W. King, History of Baby-"
+        },
+        {
+          "block_idx": 7,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "² Fossey (1902), pp. 2-3.",
+          "final": "²Fossey (1902), pp. 2-3."
+        },
+        {
+          "block_idx": 8,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "³ Farnell, Greece and Babylon,",
+          "final": "³Farnell, Greece and Babylon,"
+        },
+        {
+          "block_idx": 9,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "⁴ Fossey, p. 66.",
+          "final": "⁴Fossey, p. 66."
+        }
+      ]
+    },
+    {
+      "file": "r02_scan_0064.json",
+      "raw_meta_present": {},
+      "r17_missing_in_raw": [
+        "session_id",
+        "model",
+        "created_at",
+        "image_sha256",
+        "output_sha256"
+      ],
+      "meta_values_differing": [],
+      "raw_output_sha256_present": false,
+      "raw_output_sha256_matches_raw_content": null,
+      "structure_changed": false,
+      "raw_block_count": 11,
+      "final_block_count": 11,
+      "changed_line_count": 10,
+      "line_changes": [
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 3,
+          "category": "superscript_space_only",
+          "raw": "sive measures against them and exorcisms of evil demons.¹",
+          "final": "sive measures against them and exorcisms of evil demons. ¹"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 10,
+          "category": "superscript_space_only",
+          "raw": "to keep them from upsetting the natural order entirely.²",
+          "final": "to keep them from upsetting the natural order entirely. ²"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 15,
+          "category": "superscript_space_only",
+          "raw": "and medical texts which contain magical practice.³ Also",
+          "final": "and medical texts which contain magical practice. ³ Also"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 21,
+          "category": "superscript_space_only",
+          "raw": "and exorcisms against the demons.⁵ As a last resort when",
+          "final": "and exorcisms against the demons. ⁵ As a last resort when"
+        },
+        {
+          "block_idx": 5,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "¹ Fossey, p. 16.",
+          "final": "¹Fossey, p. 16."
+        },
+        {
+          "block_idx": 6,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "² Lenormant, pp. 35, 147, 158.",
+          "final": "²Lenormant, pp. 35, 147, 158."
+        },
+        {
+          "block_idx": 7,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "³ Thompson, Semitic Magic, pp.",
+          "final": "³Thompson, Semitic Magic, pp."
+        },
+        {
+          "block_idx": 8,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "ruling_plus_superscript_space",
+          "raw": "⁴ Greece and Babylon, p. 206.",
+          "final": "⁴Greece and Babylon, p. 296."
+        },
+        {
+          "block_idx": 9,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "⁵ Lenormant, pp. 146-7.",
+          "final": "⁵Lenormant, pp. 146-7."
+        },
+        {
+          "block_idx": 10,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "⁶ Ibid, p. 158.",
+          "final": "⁶Ibid, p. 158."
+        }
+      ]
+    },
+    {
+      "file": "r02_scan_0065.json",
+      "raw_meta_present": {},
+      "r17_missing_in_raw": [
+        "session_id",
+        "model",
+        "created_at",
+        "image_sha256",
+        "output_sha256"
+      ],
+      "meta_values_differing": [],
+      "raw_output_sha256_present": false,
+      "raw_output_sha256_matches_raw_content": null,
+      "structure_changed": false,
+      "raw_block_count": 7,
+      "final_block_count": 7,
+      "changed_line_count": 7,
+      "line_changes": [
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 7,
+          "category": "superscript_space_only",
+          "raw": "power.² Images were also constructed in order that disease",
+          "final": "power. ² Images were also constructed in order that disease"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 8,
+          "category": "superscript_space_only",
+          "raw": "demons might be magically transferred into them,³ and",
+          "final": "demons might be magically transferred into them, ³ and"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 9,
+          "category": "superscript_space_only",
+          "raw": "sometimes the images are slain and buried.⁴ In the above",
+          "final": "sometimes the images are slain and buried. ⁴ In the above"
+        },
+        {
+          "block_idx": 3,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "¹ Jastrow, Religion of Babylon",
+          "final": "¹Jastrow, Religion of Babylon"
+        },
+        {
+          "block_idx": 4,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "² Zimmern, Beiträge, p. 173.",
+          "final": "²Zimmern, Beiträge, p. 173."
+        },
+        {
+          "block_idx": 5,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "³ Ibid., p. 161.",
+          "final": "³Ibid., p. 161."
+        },
+        {
+          "block_idx": 6,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "⁴ Fossey, p. 399.",
+          "final": "⁴Fossey, p. 399."
+        }
+      ]
+    },
+    {
+      "file": "r02_scan_0066.json",
+      "raw_meta_present": {},
+      "r17_missing_in_raw": [
+        "session_id",
+        "model",
+        "created_at",
+        "image_sha256",
+        "output_sha256"
+      ],
+      "meta_values_differing": [],
+      "raw_output_sha256_present": false,
+      "raw_output_sha256_matches_raw_content": null,
+      "structure_changed": false,
+      "raw_block_count": 8,
+      "final_block_count": 8,
+      "changed_line_count": 11,
+      "line_changes": [
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "counter-charms against the demons.¹ In the above incan-",
+          "final": "counter-charms against the demons. ¹ In the above incan-"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 4,
+          "category": "superscript_space_only",
+          "raw": "for their botanical and mineralogical terminology.² How-",
+          "final": "for their botanical and mineralogical terminology. ² How-"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 9,
+          "category": "superscript_space_only",
+          "raw": "There is also evidence of the employment of a magic wand.³",
+          "final": "There is also evidence of the employment of a magic wand. ³"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 16,
+          "category": "superscript_space_only",
+          "raw": "counteracts sorceries.⁴",
+          "final": "counteracts sorceries. ⁴"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 11,
+          "category": "superscript_space_only",
+          "raw": "a more enlightened stage,⁵ only to relapse again into magic",
+          "final": "a more enlightened stage, ⁵ only to relapse again into magic"
+        },
+        {
+          "block_idx": 3,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "¹ Fossey, p. 83.",
+          "final": "¹Fossey, p. 83."
+        },
+        {
+          "block_idx": 4,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "² Ibid., pp. 89-91. F. Küchler,",
+          "final": "²Ibid., pp. 89-91. F. Küchler,"
+        },
+        {
+          "block_idx": 4,
+          "kind": "footnote",
+          "line_idx": 1,
+          "category": "extra_followup_assyr_abbrev",
+          "raw": "Beiträge zur Kenntnis der Assyri-",
+          "final": "Beiträge zur Kenntnis der Assyr.-",
+          "page_image_verification_note": "600dpi 接缝核印本行末作 Assyr.-（缩写点＋连字符），改 Assyr.- 方向对"
+        },
+        {
+          "block_idx": 5,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "³ Lenormant, p. 190.",
+          "final": "³Lenormant, p. 190."
+        },
+        {
+          "block_idx": 6,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "⁴ Ibid., p. 159.",
+          "final": "⁴Ibid., p. 159."
+        },
+        {
+          "block_idx": 7,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "⁵ So enlightened in fact that they",
+          "final": "⁵So enlightened in fact that they"
+        }
+      ]
+    },
+    {
+      "file": "r03_scan_0060.json",
+      "raw_meta_present": {},
+      "r17_missing_in_raw": [
+        "session_id",
+        "model",
+        "created_at",
+        "image_sha256",
+        "output_sha256"
+      ],
+      "meta_values_differing": [],
+      "raw_output_sha256_present": false,
+      "raw_output_sha256_matches_raw_content": null,
+      "structure_changed": false,
+      "raw_block_count": 7,
+      "final_block_count": 7,
+      "changed_line_count": 6,
+      "line_changes": [
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 1,
+          "category": "superscript_space_only",
+          "raw": "attest the close connection of divination and magic.¹ Belief",
+          "final": "attest the close connection of divination and magic. ¹ Belief"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 3,
+          "category": "superscript_space_only",
+          "raw": "about 1300 B.C.,² and we shall see later that “Egyptian",
+          "final": "about 1300 B.C., ² and we shall see later that “Egyptian"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 8,
+          "category": "superscript_space_only",
+          "raw": "hour of the day.³ Such numbers as seven and twelve are fre-",
+          "final": "hour of the day. ³ Such numbers as seven and twelve are fre-"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 14,
+          "category": "superscript_space_only",
+          "raw": "to the sky,⁴ no fitter place than Egypt could be found for",
+          "final": "to the sky, ⁴ no fitter place than Egypt could be found for"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 22,
+          "category": "superscript_space_only",
+          "raw": "fore he was born, and that he had no power to alter it.”⁵",
+          "final": "fore he was born, and that he had no power to alter it.” ⁵"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 24,
+          "category": "superscript_space_only",
+          "raw": "the birthplace of the horoscope to Egypt,”⁶ since the evidence",
+          "final": "the birthplace of the horoscope to Egypt,” ⁶ since the evidence"
+        }
+      ]
+    },
+    {
+      "file": "r03_scan_0061.json",
+      "raw_meta_present": {},
+      "r17_missing_in_raw": [
+        "session_id",
+        "model",
+        "created_at",
+        "image_sha256",
+        "output_sha256"
+      ],
+      "meta_values_differing": [],
+      "raw_output_sha256_present": false,
+      "raw_output_sha256_matches_raw_content": null,
+      "structure_changed": false,
+      "raw_block_count": 8,
+      "final_block_count": 8,
+      "changed_line_count": 3,
+      "line_changes": [
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 10,
+          "category": "superscript_space_only",
+          "raw": "employed.² Eridu, one of the main centers of early Su-",
+          "final": "employed. ² Eridu, one of the main centers of early Su-"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 12,
+          "category": "superscript_space_only",
+          "raw": "dom, that is to say, magic.”³ It is, however, difficult in",
+          "final": "dom, that is to say, magic.” ³ It is, however, difficult in"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 22,
+          "category": "superscript_space_only",
+          "raw": "guage.”⁴",
+          "final": "guage.” ⁴"
+        }
+      ]
+    },
+    {
+      "file": "r03_scan_0062.json",
+      "raw_meta_present": {},
+      "r17_missing_in_raw": [
+        "session_id",
+        "model",
+        "created_at",
+        "image_sha256",
+        "output_sha256"
+      ],
+      "meta_values_differing": [],
+      "raw_output_sha256_present": false,
+      "raw_output_sha256_matches_raw_content": null,
+      "structure_changed": false,
+      "raw_block_count": 7,
+      "final_block_count": 7,
+      "changed_line_count": 4,
+      "line_changes": [
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 7,
+          "category": "superscript_space_only",
+          "raw": "zodiac or the planetary week,¹ which last, together with any",
+          "final": "zodiac or the planetary week, ¹ which last, together with any"
+        },
+        {
+          "block_idx": 2,
+          "kind": "body",
+          "line_idx": 9,
+          "category": "superscript_space_only",
+          "raw": "stages.² But the number seven was undoubtedly of frequent",
+          "final": "stages. ² But the number seven was undoubtedly of frequent"
+        },
+        {
+          "block_idx": 2,
+          "kind": "body",
+          "line_idx": 16,
+          "category": "superscript_space_only",
+          "raw": "and other early Greek sources.⁴",
+          "final": "and other early Greek sources. ⁴"
+        },
+        {
+          "block_idx": 5,
+          "kind": "footnote",
+          "line_idx": 8,
+          "category": "declared_ruling_only",
+          "raw": "tesleben der Völker, in Mittell. d.",
+          "final": "tesleben der Völker, in Mitteil. d."
+        }
+      ]
+    },
+    {
+      "file": "r03_scan_0063.json",
+      "raw_meta_present": {},
+      "r17_missing_in_raw": [
+        "session_id",
+        "model",
+        "created_at",
+        "image_sha256",
+        "output_sha256"
+      ],
+      "meta_values_differing": [],
+      "raw_output_sha256_present": false,
+      "raw_output_sha256_matches_raw_content": null,
+      "structure_changed": false,
+      "raw_block_count": 10,
+      "final_block_count": 10,
+      "changed_line_count": 4,
+      "line_changes": [
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 12,
+          "category": "superscript_space_only",
+          "raw": "ing to suggest an underlying astrological element.”¹",
+          "final": "ing to suggest an underlying astrological element.” ¹"
+        },
+        {
+          "block_idx": 3,
+          "kind": "body",
+          "line_idx": 3,
+          "category": "superscript_space_only",
+          "raw": "dictions are made especially for the king.² Then there are",
+          "final": "dictions are made especially for the king. ² Then there are"
+        },
+        {
+          "block_idx": 3,
+          "kind": "body",
+          "line_idx": 7,
+          "category": "superscript_space_only",
+          "raw": "were also practiced.³ Fossey has further noted the close",
+          "final": "were also practiced. ³ Fossey has further noted the close"
+        },
+        {
+          "block_idx": 3,
+          "kind": "body",
+          "line_idx": 13,
+          "category": "superscript_space_only",
+          "raw": "rite.⁴",
+          "final": "rite. ⁴"
+        }
+      ]
+    },
+    {
+      "file": "r03_scan_0064.json",
+      "raw_meta_present": {},
+      "r17_missing_in_raw": [
+        "session_id",
+        "model",
+        "created_at",
+        "image_sha256",
+        "output_sha256"
+      ],
+      "meta_values_differing": [],
+      "raw_output_sha256_present": false,
+      "raw_output_sha256_matches_raw_content": null,
+      "structure_changed": false,
+      "raw_block_count": 11,
+      "final_block_count": 11,
+      "changed_line_count": 8,
+      "line_changes": [
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 3,
+          "category": "superscript_space_only",
+          "raw": "sive measures against them and exorcisms of evil demons.¹",
+          "final": "sive measures against them and exorcisms of evil demons. ¹"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 10,
+          "category": "superscript_space_only",
+          "raw": "to keep them from upsetting the natural order entirely.²",
+          "final": "to keep them from upsetting the natural order entirely. ²"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 15,
+          "category": "superscript_space_only",
+          "raw": "and medical texts which contain magical practice.³ Also",
+          "final": "and medical texts which contain magical practice. ³ Also"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 20,
+          "category": "superscript_space_only",
+          "raw": "traced.”⁴ Good spirits are represented as employing magic",
+          "final": "traced.” ⁴ Good spirits are represented as employing magic"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 21,
+          "category": "superscript_space_only",
+          "raw": "and exorcisms against the demons.⁵ As a last resort when",
+          "final": "and exorcisms against the demons. ⁵ As a last resort when"
+        },
+        {
+          "block_idx": 1,
+          "kind": "body",
+          "line_idx": 26,
+          "category": "superscript_space_only",
+          "raw": "be conquered and repulsed.”⁶",
+          "final": "be conquered and repulsed.” ⁶"
+        },
+        {
+          "block_idx": 8,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "declared_ruling_only",
+          "raw": "⁴Greece and Babylon, p. 206.",
+          "final": "⁴Greece and Babylon, p. 296."
+        },
+        {
+          "block_idx": 10,
+          "kind": "footnote",
+          "line_idx": 0,
+          "category": "extra_followup_ibid_comma",
+          "raw": "⁶Ibid., p. 158.",
+          "final": "⁶Ibid, p. 158.",
+          "page_image_verification_note": "既有 800dpi 裁定 Ibid, p. 158.（去多余句点），方向对"
+        }
+      ]
+    },
+    {
+      "file": "r03_scan_0065.json",
+      "raw_meta_present": {},
+      "r17_missing_in_raw": [
+        "session_id",
+        "model",
+        "created_at",
+        "image_sha256",
+        "output_sha256"
+      ],
+      "meta_values_differing": [],
+      "raw_output_sha256_present": false,
+      "raw_output_sha256_matches_raw_content": null,
+      "structure_changed": false,
+      "raw_block_count": 7,
+      "final_block_count": 7,
+      "changed_line_count": 4,
+      "line_changes": [
+        {
+          "block_idx": 0,
+          "kind": "quote",
+          "line_idx": 21,
+          "category": "superscript_space_only",
+          "raw": "stroyed.”¹",
+          "final": "stroyed.” ¹"
+        },
+        {
+          "block_idx": 2,
+          "kind": "body",
+          "line_idx": 7,
+          "category": "superscript_space_only",
+          "raw": "power.² Images were also constructed in order that disease",
+          "final": "power. ² Images were also constructed in order that disease"
+        },
+        {
+          "block_idx": 2,
+          "kind": "body",
+          "line_idx": 8,
+          "category": "superscript_space_only",
+          "raw": "demons might be magically transferred into them,³ and",
+          "final": "demons might be magically transferred into them, ³ and"
+        },
+        {
+          "block_idx": 2,
+          "kind": "body",
+          "line_idx": 9,
+          "category": "superscript_space_only",
+          "raw": "sometimes the images are slain and buried.⁴ In the above",
+          "final": "sometimes the images are slain and buried. ⁴ In the above"
+        }
+      ]
+    },
+    {
+      "file": "r03_scan_0066.json",
+      "raw_meta_present": {},
+      "r17_missing_in_raw": [
+        "session_id",
+        "model",
+        "created_at",
+        "image_sha256",
+        "output_sha256"
+      ],
+      "meta_values_differing": [],
+      "raw_output_sha256_present": false,
+      "raw_output_sha256_matches_raw_content": null,
+      "structure_changed": false,
+      "raw_block_count": 8,
+      "final_block_count": 8,
+      "changed_line_count": 5,
+      "line_changes": [
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 0,
+          "category": "superscript_space_only",
+          "raw": "counter-charms against the demons.¹ In the above incan-",
+          "final": "counter-charms against the demons. ¹ In the above incan-"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 4,
+          "category": "superscript_space_only",
+          "raw": "for their botanical and mineralogical terminology.² How-",
+          "final": "for their botanical and mineralogical terminology. ² How-"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 9,
+          "category": "superscript_space_only",
+          "raw": "There is also evidence of the employment of a magic wand.³",
+          "final": "There is also evidence of the employment of a magic wand. ³"
+        },
+        {
+          "block_idx": 0,
+          "kind": "body",
+          "line_idx": 16,
+          "category": "superscript_space_only",
+          "raw": "counteracts sorceries.⁴",
+          "final": "counteracts sorceries. ⁴"
+        },
+        {
+          "block_idx": 2,
+          "kind": "body",
+          "line_idx": 11,
+          "category": "superscript_space_only",
+          "raw": "a more enlightened stage,⁵ only to relapse again into magic",
+          "final": "a more enlightened stage, ⁵ only to relapse again into magic"
+        }
+      ]
+    }
+  ]
+}

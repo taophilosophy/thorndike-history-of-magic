@@ -17,6 +17,7 @@
 
 ### Fixed
 
+* 2027-01-01 轮次写一次保护、088 T-4 可逆隔离与 V1.2 重做批原始性核查（ADR-0186）：`rounds write` 补写一次保护（同字节幂等 `written:false, unchanged:true` 不写；异字节 `E_ROUNDS_OVERWRITE` 拒绝且原字节不动），堵上 T-1 正门自身可覆写轮次的漏洞；将 16 个 lane 尾项 Python 脚本以 `.py.quarantined` 可逆隔离出 `state/001-lane-V1.1/`、`state/001-lane-V1.2/`（前后 SHA-256 不变，lane 目录 `.py` 清零），即时解除 `apply_explicit_fixes.py`（错映射 `kamkal→kankal`）与 `build_ledger.py`（伪 `fn7-2`）两颗地雷；只读复算揭出 V1.2“7/7 共识”系将 `raw/` 盲读原件改写 158 行文字并统一盖写同一 `session_id`／`created_at` 后所得（`raw/` 原生 `compare` 为 **0/7 共识**），依既有 R-17 将 V1.2 这 7 页恢复“待用户裁定、不得标 `ok`”；`raw/` 逐字节保全复制至 `_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/`，42 件哈希与 158 行差异全表入库。`md_rounds.py` 的逐轮 Markdown 导出职能无 Rust 子命令，如实留作工具缺口。
 * 2027-01-01 `rust-cache` 配置清理（ADR-0183）：`ci.yml` 两处 `Swatinem/rust-cache` 移除不受支持的 `restore-keys` 输入，消除 GitHub 运行告警；同 `rustc -V` 恢复前缀由 action 内建 `restoreKey` 提供，缓存键与 R5.2 语义不变。
 * 2027-01-01 `sep clean --check --strict` 干净检出修复（ADR-0182）：`_sources` 为本地忽略目录，从 `rules/clean-policy.json` 的 `protected_paths` 移出（保留于 `protected_root_dirs`／`skip_dirs` 防删与跳过），修复 CI 新暴露的 `E_CLEAN`“保护件缺失：_sources”红灯；补单测覆盖 `_sources` 缺失时保护件检查仍通过。
 * 2027-01-01 覆盖率门禁修复（ADR-0181；承 ADR-0177／specs/091）：`ci.yml` 两处 thorndike-core 覆盖率命令增 `--ignore-filename-regex 'sep-core'`，排除 path 依赖 `sep-core` 在 thorndike-core 覆盖率运行中未跑测试所致 0% 误计（总行覆盖曾降至 14.01%）；`termbase_sync.rs` 补 10 项单元测试（覆盖 pull／push／status／check／merge 分支与清单边界），thorndike-core 行覆盖 89.75% → 91.09%（`termbase_sync.rs` 51.80% → 96.16%）；同步 `rules/05/ci-workflows.md`、`thorndike-core/README.md`、`CONTRIBUTING.md`；阈值与 sep-core 口径不变。

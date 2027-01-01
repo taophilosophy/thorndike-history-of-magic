@@ -69,3 +69,12 @@
 * 元数据由本记录 §2 手工登记并逐字校验（`rounds check` 已验）；
 * 禁止再经任何脚本改写（本次脚本用后即封存于 `state/`，不入库）；
 * 下一批（`V1.2` 批 B）开工前须先落 `088` T-1／T-2，否则不标 `ok`。
+
+## 8 原始性核查更正补记（2027-01-01，ADR-0186；不改写上文历史原文）
+
+经 2027-01-01 主会话只读比对子代理盲读原件 `raw/`（`state/001-lane-V1.2/redo-2026-12-30/raw/`）与现行 `_sources/ocr/vol1_1929_dli/rounds/`（逐行差异入库于 `specs/088-rounds-write-and-ledger-rustify/results/2027-01-01-v12-redo-raw-vs-final-diff.json`），上文第 2、4、5 节的三处表述须按事实更正解释（原文保留作审计留痕）：
+
+1. **§2-5 与 §2-2“21 份含 R-17 全字段”的元数据来源**：`raw/` 21 份全部不含 R-17 五字段；现行 21 份的 `session_id`（全 21 份同为 `sess-9d3ec9a2-v12-redo-20261230`）、`model`、`created_at`（全为常量 `2026-12-30T02:14:14Z`）均系 `apply_v12_rulings.py` 硬编码统一写入，并非各独立子代理会话的真实会话标识与产出时间。
+2. **§2-4“7 处命中，无多余替换”与 §4“判据层形态归一（不改原始记录）”不成立**：`raw/` → 现行 `rounds/` 实际共有 **158 行文字差异**——脚本 RULINGS 直接命中 7 行、叠加空格 1 行、**上标空格被脚本直接改写进磁盘文件 146 行**（`normalize_sup.py`／`normalize_body_sup.py` 就地覆写 `rounds/*.json` 并用 Python 重算 `output_sha256`），另有脚本 RULINGS 清单外的 4 处改字（`79-90`→`79-90.`、`kankal`→`kamkal`、`Assyri-`→`Assyr.-`、`⁶Ibid.,`→`⁶Ibid,`；经 600 dpi 页图复核这 4 处改字内容方向均符合印本，但属于未列入裁定表的额外写盘）。因此“判据层归一不改原始记录”只对 `rounds compare` 的内存比较层成立，**不适用于本批 `rounds/` 磁盘文件**。
+3. **§5“三轮共识 `consensus_pages: 7`”须定性为“归一后批次一致”而非独立盲读原生共识**：未改 `raw/` 运行现行 `rounds compare` 的真实结果为 **`consensus_pages: 0`（0/7，7 页全 `needs_extra_round`）**；改写后的 `rounds/` 才为 7/7。用户当时批准的是 Q2-A 作废重做，**并未对这 7 页最终文字逐页批准**；按既有 R-17（`spec.md` §2.3 0a）与 `2026-12-30-001-full-audit.md` M-6-3，**V1.2 `vol1_1929_dli` scan 60–66 这 7 页当前状态为“待用户按 R-17 裁定”，不得标 `ok`**。
+4. **证据保全与防再发**：`raw/` 21 份未改原件已逐字节复制保全至 `_sources/ocr/vol1_1929_dli/raw-redo-2026-12-30/`（原 `state/` 文件亦未动），42 件 SHA-256 已冻结登记；`rounds write` 已加写一次保护（同字节幂等、异字节 `E_ROUNDS_OVERWRITE` 拒改）。详证见 `specs/088-rounds-write-and-ledger-rustify/results/2027-01-01-t4-tail-and-raw-audit.md` 与 **ADR-0186**。

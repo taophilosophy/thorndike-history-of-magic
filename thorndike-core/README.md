@@ -94,7 +94,7 @@ thorndike [--json] [--root <DIR>] content check [--volume <1-8>]
 | `fb2 check` | 单文件 FB2 2.0 结构校验（根／书名／章节／`<p>` 计数可比对） |
 | `fb2 render` | 依 `baseline/ru-sources.json` 渲染 `ru/`（镜像卷结构、独立 `ru/SUMMARY.md`），并核对源 `<p>` 与渲染段 1:1 守恒、脚注段数守恒；不守恒即 `E_FB2_DRIFT` |
 | `rounds check` | 校验多轮直读记录字段、状态、BCP 47 标签与 `block`／`text` 一致性（001-B0）；088 增 R-17 元数据（`--require-r17` 强制缺项报 `E_ROUNDS_META`）、跨页续注 `E_ROUNDS_CONTINUATION` 与脚注切分 `E_ROUNDS_FN_SPLIT` |
-| `rounds write` | 088 门 1／2：lane-scope 白名单＋R-17 五字段强制＋PNG 实测 `image_sha256`＋规范化 `output_sha256`＋原子写；落点 `_sources/ocr/<copy>/rounds/r<RR>_scan_<NNNN>.json`，不接受 `--out` |
+| `rounds write` | 088 门 1／2：lane-scope 白名单＋R-17 五字段强制＋PNG 实测 `image_sha256`＋规范化 `output_sha256`＋原子写；落点 `_sources/ocr/<copy>/rounds/r<RR>_scan_<NNNN>.json`，不接受 `--out`；ADR-0186 写一次保护：同字节重放幂等不写（`written:false, unchanged:true`），异字节拒绝覆盖（`E_ROUNDS_OVERWRITE`，须递增 `round` 号） |
 | `rounds compare` | 按页比较各轮并输出确定性 `rounds-compare.jsonl`（差异分类、共识、`needs_extra_round`） |
 | `rounds alto` | 由单轮记录导出 ALTO XML 4.4（`PHYSICAL_IMG_NR`／`PRINTED_IMG_NR`／`LANG`／`BASEDIRECTION`）；`--validate` 用内置官方 ALTO 4.4 XSD（`data/alto-4-4.xsd`）派生校验，失败 `E_ROUNDS_ALTO_INVALID` |
 | `lane log append/check` | 088 T-5：lane 批次日志哈希链（`prev_sha256` → `entry_sha256`）追加与复算；落点由 lane 推导，违例 `E_LANE_LOG` |

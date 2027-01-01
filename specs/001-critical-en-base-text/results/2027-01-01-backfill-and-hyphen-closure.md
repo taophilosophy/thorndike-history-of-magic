@@ -69,7 +69,7 @@
 ## 5 本批验收结果
 
 | 检查命令 | 实测结果 |
-| ---- | ---- |
+| -------- | -------- |
 | `thorndike --json fb2 render --check` | exit 0，`ok: true`、`matches: true`、`files: 26`、`paragraphs: 1372`、0 error／0 warning |
 | `thorndike rounds check _sources/ocr/vol1_1929_dli/rounds --require-r17` | **exit 0**，21/21 通过（R-17 五字段齐全、哈希自洽） |
 | `thorndike rounds compare _sources/ocr/vol1_1929_dli/rounds --out baseline/transcription/vol1/md-draft/en/_rounds/vol1_1929_dli/rounds-compare.jsonl` | exit 0，`pages: 7`、`consensus_pages: 7`、`bytes: 7780`（确定性 Rust 输出） |
@@ -78,3 +78,11 @@
 | `sep --json check layout`（CI layout 门） | **exit 0**，`L1`–`L4` 违例均为 0 |
 | `markdownlint-cli2@0.25.0` 定点只读新报告 `results/2027-01-01-backfill-and-hyphen-closure.md` | **exit 0，`Summary: 0 issues`**（本批其余被改的 `spec.md`／`tasks.md`／`AGENTS.md` 等既有表在根面有历史告警债务，根面本身在 CI 为 `continue-on-error: true` 告警级，按不批量格式归一裁定不重排；`en/` 硬门未新增改动） |
 | `git diff -- zh/` | 为空（中文冻结未触碰） |
+
+## 6 更正补记（2027-01-01 晚：V1.2 “7/7 共识”定性的重要修正）
+
+* 本报告 §4 第 3 点原先据现行 `rounds/` 的 `compare` 7/7 结果表述了重做批共识达成。提交 `6175261` 后，主会话继续执行 T-4 尾项审计，只读比对了子代理盲读原件 `state/001-lane-V1.2/redo-2026-12-30/raw/` 与现行 `_sources/ocr/vol1_1929_dli/rounds/`，发现：
+  * `raw/` 21 份**全部无 R-17 字段**，现行 `rounds/` 的 `session_id`／`created_at` 全由脚本统一盖写为同一个值（去重计数均为 **1**）；
+  * `raw/` → 现行 `rounds/` 共改写 **158 行文字**（其中 147 行系把上标空格归一直接写进磁盘文件，与重做报告 §4“不改原始记录”不符；另有 4 处清单外改字经 600 dpi 复核方向符合印本）；
+  * 未改 `raw/` 的原生 `thorndike rounds compare` 为 **0/7 共识（7 页全 `needs_extra_round`）**；改写后的 `rounds/` 才是 7/7。
+* **按既有规则更正结论**：合并行断词 40 对的**行结构层面**问题确已随重做消除（各块行数未变、三轮 `lines` 行数一致，40 对属已作废旧批的销案仍成立）；但 V1.2 这 7 页的文字一致性来自**裁定归一写回轮次**，不能当作 R-17“≥3 轮独立盲读一致”自动放行，且用户未逐页批准——故这 7 页恢复为**“待用户按 R-17 裁定”，不得标 `ok`**。本报告原 §4 第 3 点的 `compare` 数字作为“归一后落盘记录的比较结果”保留原值不改写，仅其含义以上述更正为准。完整证据与处置见 **ADR-0186** 及 `specs/088-rounds-write-and-ledger-rustify/results/2027-01-01-t4-tail-and-raw-audit.md`。

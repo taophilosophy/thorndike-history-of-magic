@@ -598,6 +598,7 @@ fn check_cmd(paths: &[PathBuf], require_r17: bool, root: &Path) -> Result<Outcom
 
 /// 088 门 1／2：`rounds write` 落点由 lane＋copy 登记推导，不接受任意 `--out`；
 /// 强制 R-17 五字段并由 PNG 实测与规范化哈希自算 image_sha256／output_sha256。
+/// ADR-0186：轮次槽位写一次——同字节重放幂等返回 `unchanged: true` 不重写；异字节拒绝覆盖（`E_ROUNDS_OVERWRITE`）。
 #[allow(clippy::too_many_arguments)]
 fn write_cmd(
     lane: &str,
@@ -659,6 +660,33 @@ fn write_cmd(
     let out = dir.join(&filename);
     let canon = crate::lane_guard::canonical_json(&record);
     let rendered = format!("{canon}\n");
+    // ADR-0186：轮次槽位写一次。同字节重放幂等不写；不同内容拒绝覆盖并重算哈希。
+    if out.exists() {
+        let existing =
+            fs::read(&out).map_err(|e| AppError::Data(format!("读取已存在轮次 {} 失败: {e}", rel(root, &out))))?;
+        if existing == rendered.as_bytes() {
+            let mut unchanged = Outcome::new(json!({
+                "lane": lane,
+                "copy": copy,
+                "path": rel(root, &out),
+                "image_sha256": image_sha256,
+                "output_sha256": record["output_sha256"],
+                "written": false,
+                "unchanged": true,
+            }));
+            unchanged.merge(outcome);
+            return Ok(unchanged);
+        }
+        outcome.err(
+            "E_ROUNDS_OVERWRITE",
+            format!(
+                "{}: 轮次槽位已存在且内容不同，拒绝覆盖（须递增 round 号另写；原始轮次不可变）",
+                rel(root, &out)
+            ),
+        );
+        insert_data(&mut outcome, "written", json!(false));
+        return Ok(outcome);
+    }
     fs::create_dir_all(&dir).map_err(|e| AppError::Data(format!("创建 lane 目录失败: {e}")))?;
     crate::util::write_atomic(&out, rendered.as_bytes())
         .map_err(|e| AppError::Data(format!("写 {} 失败: {e}", rel(root, &out))))?;
@@ -1987,7 +2015,11 @@ mod tests {
     }
 
     fn write_gate_root() -> PathBuf {
-        let root = std::env::temp_dir().join(format!("thorndike-rounds-write-{}", std::process::id()));
+        write_gate_root_tagged("gate")
+    }
+
+    fn write_gate_root_tagged(tag: &str) -> PathBuf {
+        let root = std::env::temp_dir().join(format!("thorndike-rounds-write-{tag}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&root);
         fs::create_dir_all(root.join("baseline")).unwrap();
         fs::create_dir_all(root.join("_sources/ocr/vol6_arlima")).unwrap();
@@ -2081,6 +2113,70 @@ mod tests {
             &root,
         );
         assert!(bad_png.is_err());
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn write_gate_refuses_overwrite_and_keeps_idempotent_replay() {
+        let root = write_gate_root_tagged("once");
+        let write_in = |in_name: &str, session: &str| {
+            run(
+                &RoundsWhat::Write {
+                    lane: "V6".into(),
+                    copy: "vol6_arlima".into(),
+                    in_file: PathBuf::from(in_name),
+                    image: PathBuf::from("page.png"),
+                    session_id: session.into(),
+                    model: "m1".into(),
+                    created_at: "2026-12-31T04:00:00Z".into(),
+                },
+                &root,
+            )
+            .unwrap()
+        };
+
+        // 首次写入成功
+        let first = write_in("in.json", "s1");
+        assert!(first.is_ok(), "{:?}", first.errors);
+        assert_eq!(first.data["written"], true);
+        let written_path = root.join("_sources/ocr/vol6_arlima/rounds/r01_scan_0027.json");
+        let bytes1 = fs::read(&written_path).unwrap();
+
+        // 同字节重放：幂等不写，unchanged=true
+        let replay = write_in("in.json", "s1");
+        assert!(replay.is_ok(), "{:?}", replay.errors);
+        assert_eq!(replay.data["written"], false);
+        assert_eq!(replay.data["unchanged"], true);
+        assert_eq!(fs::read(&written_path).unwrap(), bytes1);
+
+        // 异字节（同槽位但文字被改）→ E_ROUNDS_OVERWRITE，原文件字节不变
+        let mut altered: Value = serde_json::from_str(SAMPLE).unwrap();
+        altered["layout"]["notes"] = Value::String("post-hoc rewrite attempt".to_string());
+        fs::write(root.join("in_altered.json"), altered.to_string()).unwrap();
+        let refused = write_in("in_altered.json", "s1");
+        assert!(!refused.is_ok(), "{:?}", refused.errors);
+        assert_eq!(refused.data["written"], false);
+        assert!(
+            refused.errors.iter().any(|e| e.code == "E_ROUNDS_OVERWRITE"),
+            "{:?}",
+            refused.errors
+        );
+        assert_eq!(fs::read(&written_path).unwrap(), bytes1);
+
+        // 仅改 session_id（内容未改但元数据不同）同样拒绝覆盖
+        let session_change = write_in("in.json", "s2-other");
+        assert!(!session_change.is_ok());
+        assert!(session_change.errors.iter().any(|e| e.code == "E_ROUNDS_OVERWRITE"));
+        assert_eq!(fs::read(&written_path).unwrap(), bytes1);
+
+        // 递增 round 号写新槽位仍正常放行
+        let mut r2: Value = serde_json::from_str(SAMPLE).unwrap();
+        r2["round"] = json!(2);
+        fs::write(root.join("in_r2.json"), r2.to_string()).unwrap();
+        let second_round = write_in("in_r2.json", "s2-other");
+        assert!(second_round.is_ok(), "{:?}", second_round.errors);
+        assert!(root.join("_sources/ocr/vol6_arlima/rounds/r02_scan_0027.json").exists());
+
         let _ = fs::remove_dir_all(&root);
     }
 
