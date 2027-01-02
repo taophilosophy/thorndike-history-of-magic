@@ -30,7 +30,7 @@
     * [Ancient Applied Science and Magic: Vitruvius, Hero, and the Greek Alchemists 182](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/05_Ancient_Applied_Science_and_Magic.md)
     * [Plutarch's Essays 200](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/06_Plutarchs_Essays.md)
     * [Apuleius of Madaura 221](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/07_Apuleius_of_Madaura.md)
-    * [Philostratus's Life of Apollonius of Tyana 242](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/08_Philostratus_Life_of_Apollonius_of_Tyana.md)
+    * [Philostratus's Life of Appollonius of Tyana 242](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/08_Philostratus_Life_of_Apollonius_of_Tyana.md)
     * [Literary and Philosophical Attacks upon Superstition: Cicero, Favorinus, Sextus Empiricus, Lucian 268](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/09_Attacks_upon_Superstition.md)
     * [Spurious Mystic Writings of Hermes, Orpheus, and Zoroaster 287](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/10_Spurious_Mystic_Writings.md)
     * [Neo-Platonism and Its Relations to Astrology and Theurgy 298](Volume_I_The_First_Thirteen_Centuries_of_Our_Era/Book_I_The_Roman_Empire/11_Neo_Platonism.md)

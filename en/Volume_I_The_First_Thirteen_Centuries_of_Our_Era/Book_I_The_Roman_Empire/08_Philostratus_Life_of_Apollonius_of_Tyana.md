@@ -1,1 +1,1 @@
-# Philostratus's Life of Apollonius of Tyana
+# Philostratus's Life of Appollonius of Tyana
