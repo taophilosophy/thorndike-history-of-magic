@@ -59,6 +59,9 @@ pub enum RoundsWhat {
         /// 强制每份记录具备完整 R-17 元数据（088 门 2；缺省对含部分元数据的批次强校验）
         #[arg(long)]
         require_r17: bool,
+        /// 历史批次验收记录（ADR-0192）：仅将清单内文件、按 SHA-256 绑定、逐码降级为告警
+        #[arg(long)]
+        acceptance: Option<PathBuf>,
     },
     /// 经 lane-scope 与 R-17 元数据强制写入一轮记录（088 门 1／2）
     Write {
@@ -152,7 +155,16 @@ impl Round {
 /// 按子命令分派。
 pub fn run(what: &RoundsWhat, root: &Path) -> Result<Outcome, AppError> {
     match what {
-        RoundsWhat::Check { paths, require_r17 } => check_cmd(paths, *require_r17, root),
+        RoundsWhat::Check {
+            paths,
+            require_r17,
+            acceptance,
+        } => check_cmd(
+            paths,
+            *require_r17,
+            acceptance.as_deref().map(|p| resolve(root, p)),
+            root,
+        ),
         RoundsWhat::Write {
             lane,
             copy,
@@ -564,7 +576,12 @@ pub fn is_script_code(code: &str) -> bool {
     bytes.len() == 4 && bytes[0].is_ascii_uppercase() && bytes[1..].iter().all(u8::is_ascii_lowercase)
 }
 
-fn check_cmd(paths: &[PathBuf], require_r17: bool, root: &Path) -> Result<Outcome, AppError> {
+fn check_cmd(
+    paths: &[PathBuf],
+    require_r17: bool,
+    acceptance: Option<PathBuf>,
+    root: &Path,
+) -> Result<Outcome, AppError> {
     let files = collect_json(paths, root)?;
     if files.is_empty() {
         return Err(AppError::Missing("未找到轮次 JSON 文件".to_string()));
@@ -609,13 +626,139 @@ fn check_cmd(paths: &[PathBuf], require_r17: bool, root: &Path) -> Result<Outcom
     // 088 附加谓词：跨页续注一致性与脚注切分口径。
     crate::lane_guard::validate_continuation(&raw_records, &mut outcome);
     crate::lane_guard::validate_footnote_split(&raw_records, &mut outcome);
+    // ADR-0192：历史批次验收记录（显式、按文件 SHA-256 与错误码绑定；默认不启用）。
+    let mut acceptance_info = Value::Null;
+    if let Some(path) = &acceptance {
+        let record = load_acceptance(path, root)?;
+        let downgraded = apply_acceptance(&mut outcome, &record, root)?;
+        acceptance_info = json!({
+            "path": record.path,
+            "files": record.files.len(),
+            "downgraded": downgraded,
+        });
+    }
     outcome.data = json!({
         "files": files.len(),
         "valid": rounds.len(),
         "statuses": statuses,
         "require_r17": require_r17,
+        "acceptance": acceptance_info,
     });
     Ok(outcome)
+}
+
+/// 验收记录可降级的错误码（ADR-0192；其余码不得借验收放行）。
+const ACCEPTABLE_CODES: &[&str] = &["E_ROUNDS_META", "E_ROUNDS_FN_SPLIT", "E_ROUNDS_CONTINUATION"];
+
+struct AcceptedFile {
+    sha256: String,
+    findings: BTreeMap<String, String>,
+}
+
+struct Acceptance {
+    path: String,
+    files: BTreeMap<String, AcceptedFile>,
+}
+
+/// 读取历史批次验收 JSON（schema、路径、SHA-256 与错误码白名单均严格校验）。
+fn load_acceptance(path: &Path, root: &Path) -> Result<Acceptance, AppError> {
+    let relpath = rel(root, path);
+    let text = read_text(path, &relpath)?;
+    let value: Value = serde_json::from_str(&text).map_err(|e| AppError::Data(format!("{relpath} 非法 JSON: {e}")))?;
+    if value.get("schema").and_then(Value::as_str) != Some("thorndike-rounds-acceptance/v1") {
+        return Err(AppError::Data(format!(
+            "E_ROUNDS_ACCEPTANCE: {relpath} schema 须为 thorndike-rounds-acceptance/v1"
+        )));
+    }
+    let items = value
+        .get("files")
+        .and_then(Value::as_array)
+        .ok_or_else(|| AppError::Data(format!("E_ROUNDS_ACCEPTANCE: {relpath} 缺 files 数组")))?;
+    let mut files = BTreeMap::new();
+    for item in items {
+        let p = item.get("path").and_then(Value::as_str).unwrap_or("");
+        let sha = item.get("sha256").and_then(Value::as_str).unwrap_or("");
+        let path_ok = !p.is_empty()
+            && !Path::new(p).is_absolute()
+            && !Path::new(p)
+                .components()
+                .any(|c| matches!(c, std::path::Component::ParentDir));
+        let sha_ok = sha.len() == 64 && sha.chars().all(|c| c.is_ascii_hexdigit());
+        if !path_ok || !sha_ok {
+            return Err(AppError::Data(format!(
+                "E_ROUNDS_ACCEPTANCE: {relpath} 条目 path／sha256 非法（{p}）"
+            )));
+        }
+        let mut findings = BTreeMap::new();
+        let list = item
+            .get("accepted_findings")
+            .and_then(Value::as_array)
+            .ok_or_else(|| AppError::Data(format!("E_ROUNDS_ACCEPTANCE: {relpath} {p} 缺 accepted_findings")))?;
+        for finding in list {
+            let code = finding.get("code").and_then(Value::as_str).unwrap_or("");
+            let reason = finding.get("reason").and_then(Value::as_str).unwrap_or("");
+            if !ACCEPTABLE_CODES.contains(&code) {
+                return Err(AppError::Data(format!(
+                    "E_ROUNDS_ACCEPTANCE: {relpath} {p} 的 {code} 不在可降级名单"
+                )));
+            }
+            if reason.trim().is_empty() {
+                return Err(AppError::Data(format!(
+                    "E_ROUNDS_ACCEPTANCE: {relpath} {p} 的 {code} 缺 reason"
+                )));
+            }
+            findings.insert(code.to_string(), reason.to_string());
+        }
+        if findings.is_empty() {
+            return Err(AppError::Data(format!(
+                "E_ROUNDS_ACCEPTANCE: {relpath} {p} 至少须一条 accepted_findings"
+            )));
+        }
+        files.insert(
+            p.to_string(),
+            AcceptedFile {
+                sha256: sha.to_string(),
+                findings,
+            },
+        );
+    }
+    Ok(Acceptance { path: relpath, files })
+}
+
+/// 核验验收清单的 SHA-256 并将命中「文件＋错误码」的错误降级为 `W_<CODE>_ACCEPTED` 告警。
+fn apply_acceptance(outcome: &mut Outcome, acceptance: &Acceptance, root: &Path) -> Result<usize, AppError> {
+    for (p, entry) in &acceptance.files {
+        let bytes =
+            fs::read(root.join(p)).map_err(|_| AppError::Data(format!("E_ROUNDS_ACCEPTANCE: 验收文件不存在：{p}")))?;
+        let actual = crate::lane_guard::sha256_bytes(&bytes);
+        if actual != entry.sha256 {
+            return Err(AppError::Data(format!(
+                "E_ROUNDS_ACCEPTANCE_HASH: {p} 实测 {actual} ≠ 验收 {}",
+                entry.sha256
+            )));
+        }
+    }
+    let mut downgraded = 0usize;
+    let mut kept: Vec<crate::outcome::Finding> = Vec::new();
+    let mut downgraded_warnings: Vec<crate::outcome::Finding> = Vec::new();
+    for finding in outcome.errors.drain(..) {
+        let file = finding.message.split_once(": ").map(|(f, _)| f).unwrap_or("");
+        if let Some(entry) = acceptance.files.get(file)
+            && let Some(reason) = entry.findings.get(&finding.code)
+        {
+            let code = format!("W_{}_ACCEPTED", finding.code.trim_start_matches("E_"));
+            downgraded_warnings.push(crate::outcome::Finding::warn(
+                &code,
+                format!("{}（历史批次验收放行：{}）", finding.message, reason),
+            ));
+            downgraded += 1;
+            continue;
+        }
+        kept.push(finding);
+    }
+    outcome.errors = kept;
+    outcome.warnings.extend(downgraded_warnings);
+    Ok(downgraded)
 }
 
 /// 088 门 1／2：`rounds write` 落点由 lane＋copy 登记推导，不接受任意 `--out`；
@@ -2189,6 +2332,7 @@ mod tests {
             &RoundsWhat::Check {
                 paths: vec![PathBuf::from("rounds")],
                 require_r17: false,
+                acceptance: None,
             },
             &root,
         )
@@ -2250,6 +2394,7 @@ mod tests {
             &RoundsWhat::Check {
                 paths: vec![PathBuf::from("nope")],
                 require_r17: false,
+                acceptance: None,
             },
             &root,
         )
@@ -2259,6 +2404,7 @@ mod tests {
             &RoundsWhat::Check {
                 paths: vec![],
                 require_r17: false,
+                acceptance: None,
             },
             &root,
         )
@@ -2279,6 +2425,7 @@ mod tests {
             &RoundsWhat::Check {
                 paths: vec![PathBuf::from("rounds")],
                 require_r17: false,
+                acceptance: None,
             },
             &root,
         )
@@ -2338,6 +2485,7 @@ mod tests {
             &RoundsWhat::Check {
                 paths: vec![PathBuf::from("rounds")],
                 require_r17: false,
+                acceptance: None,
             },
             &root,
         )
@@ -2351,6 +2499,7 @@ mod tests {
             &RoundsWhat::Check {
                 paths: vec![PathBuf::from("rounds")],
                 require_r17: false,
+                acceptance: None,
             },
             &root,
         )
@@ -2409,6 +2558,7 @@ mod tests {
             &RoundsWhat::Check {
                 paths: vec![PathBuf::from("_sources/ocr/vol6_arlima/rounds")],
                 require_r17: true,
+                acceptance: None,
             },
             &root,
         )
@@ -2535,6 +2685,7 @@ mod tests {
             &RoundsWhat::Check {
                 paths: vec![PathBuf::from("rounds")],
                 require_r17: true,
+                acceptance: None,
             },
             &root,
         )
@@ -2548,6 +2699,7 @@ mod tests {
             &RoundsWhat::Check {
                 paths: vec![PathBuf::from("rounds")],
                 require_r17: false,
+                acceptance: None,
             },
             &root,
         )
@@ -2770,6 +2922,62 @@ mod tests {
             "{:?}",
             out.warnings
         );
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn acceptance_downgrades_only_listed_findings_with_hash_binding() {
+        let root = md_check_root("accept");
+        fs::create_dir_all(root.join("rounds")).unwrap();
+        let value: Value = serde_json::from_str(SAMPLE).unwrap();
+        fs::write(root.join("rounds/a.json"), value.to_string()).unwrap();
+        let bytes = fs::read(root.join("rounds/a.json")).unwrap();
+        let sha = crate::lane_guard::sha256_bytes(&bytes);
+        let acc = json!({
+            "schema": "thorndike-rounds-acceptance/v1",
+            "files": [{
+                "path": "rounds/a.json",
+                "sha256": sha,
+                "accepted_findings": [{"code": "E_ROUNDS_META", "reason": "test"}]
+            }]
+        });
+        fs::write(root.join("accept.json"), acc.to_string()).unwrap();
+        let args = |acceptance: Option<PathBuf>| RoundsWhat::Check {
+            paths: vec![PathBuf::from("rounds")],
+            require_r17: true,
+            acceptance,
+        };
+
+        let plain = run(&args(None), &root).unwrap();
+        assert!(plain.errors.iter().any(|e| e.code == "E_ROUNDS_META"));
+
+        let accepted = run(&args(Some(PathBuf::from("accept.json"))), &root).unwrap();
+        assert!(accepted.is_ok(), "{:?}", accepted.errors);
+        assert!(
+            accepted.warnings.iter().any(|w| w.code == "W_ROUNDS_META_ACCEPTED"),
+            "{:?}",
+            accepted.warnings
+        );
+        assert_eq!(accepted.data["acceptance"]["downgraded"], 1);
+
+        // 篡改文件 → SHA-256 不符，拒绝放行
+        let mut changed: Value = serde_json::from_str(SAMPLE).unwrap();
+        changed["status"] = json!("unclear");
+        fs::write(root.join("rounds/a.json"), changed.to_string()).unwrap();
+        let tampered = run(&args(Some(PathBuf::from("accept.json"))), &root);
+        assert!(tampered.is_err());
+        let err = tampered.err().unwrap();
+        assert!(err.message().contains("E_ROUNDS_ACCEPTANCE_HASH"), "{}", err.message());
+
+        // 不可降级码拒绝
+        let bad = json!({
+            "schema": "thorndike-rounds-acceptance/v1",
+            "files": [{"path": "rounds/a.json", "sha256": crate::lane_guard::sha256_bytes(b"x"),
+                "accepted_findings": [{"code": "E_ROUNDS_JSON", "reason": "nope"}]}]
+        });
+        fs::write(root.join("bad.json"), bad.to_string()).unwrap();
+        let rejected = run(&args(Some(PathBuf::from("bad.json"))), &root);
+        assert!(rejected.is_err());
         let _ = fs::remove_dir_all(&root);
     }
 }

@@ -48,3 +48,13 @@
 * **聚合并入**：`check repo` 11→12 项、`check all` 12→13 项（`md-draft` 在 `transcription` 之后）；实测真实仓库 `copies_checked: 2`、`records: 54`、`matched: 54`、`missing: 0`、`drift: 0`，唯一警告为试验副本未建投影。
 * **测试**：`rounds` 单测 31→33（`check_md_draft_requires_matching_projection_and_reports_drift`、`check_md_draft_without_sources_passes_with_warning`）。
 * **门禁真跑**：`fmt --check`、`clippy -D warnings -D unsafe_code` 通过；`cargo test --locked --workspace` 0 failed（2060 passed 汇总）；`cargo llvm-cov … --fail-under-lines 90` exit 0（行覆盖 **91.18%**，LH 22,166／LF 24,311）；`check repo`／`check all` exit 0（`check all` 13 项 0 error；告警 `W_TR_LEDGER_PRE_EN`／`W_MD_DRAFT_ABSENT`／`W_TB_SYNC_UPSTREAM_AHEAD`）。commit `d3f5a2a`。
+
+## 2027-01-02（续）V1.1-B0 历史批次验收放行（ADR-0192）
+
+* **问题**：`_sources/ocr/vol1_1923_umich/rounds` 33 件（2026-12-29 生成，088 前批次）仅含 3 个 R-17 字段，按 T-2 实跑 **exit 1、34 errors**（33 `E_ROUNDS_META`＋1 `E_ROUNDS_FN_SPLIT`），挡 E0 归并；原件按记录不可变原则不得补写。
+* **方案**：`rounds check` 增 `--acceptance <JSON>`（默认行为不变）。清单 schema `thorndike-rounds-acceptance/v1`，逐文件 `path`＋`sha256`＋允许码（仅 `E_ROUNDS_META`／`E_ROUNDS_FN_SPLIT`／`E_ROUNDS_CONTINUATION`）＋理由；加载与运行都先实测 SHA-256，任一字节变化即 `E_ROUNDS_ACCEPTANCE_HASH`；只降级命中项为 `W_<CODE>_ACCEPTED`，其余照常判红。
+* **清单**：`baseline/transcription/vol1/rounds-acceptance.json`，33 件（r04/scan_0056 另列 `E_ROUNDS_FN_SPLIT`，理由引 2027-01-01 已批 B0 第三读与勘误核准）；`policy` 明示仅按哈希＋码放行，任何字节变化立即失效。
+* **实测**：不带清单 **exit 1／34 errors**（默认不放宽）；带清单 **exit 0／0 errors／34 降级**（33 `W_ROUNDS_META_ACCEPTED`＋1 `W_ROUNDS_FN_SPLIT_ACCEPTED`，另 33 `W_ROUNDS_PAGE_SIZE`）。33 件与 `md-draft` 零改动。
+* **测试**：`rounds` 单测 33→34（新增 `acceptance_downgrades_only_listed_findings_with_hash_binding`）。`fmt --check`／`clippy -D warnings -D unsafe_code` 通过。
+* **门禁真跑**：`cargo test --locked --workspace` 0 failed（2061 passed 汇总）；`cargo llvm-cov … --fail-under-lines 90` exit 0（行覆盖 **91.15%**，LH 22,314／LF 24,480）；`check repo`（12 项）／`check all`（13 项）均 exit 0，告警 `W_TR_LEDGER_PRE_EN`／`W_MD_DRAFT_ABSENT`／`W_TB_SYNC_UPSTREAM_AHEAD`；`sep check layout`／`sep clean --check --strict` exit 0；改动文档 0.25.0 定点 lint 0 issue。
+* **边界**：验收清单仅适用 088 前历史批次；088 后新批／重读必须经 `rounds write` 写真实 R-17，不得以清单绕过；`r04` 结构缺陷作为已裁定历史缺陷长期留档，不得据此重算或改原件。

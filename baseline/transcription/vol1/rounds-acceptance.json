@@ -1,0 +1,345 @@
+{
+  "schema": "thorndike-rounds-acceptance/v1",
+  "accepted_at": "2027-01-02",
+  "accepted_by": "main-session（用户 2027-01-02 批准继续；依据 2027-01-01 已批 B0 第三读裁定与勘误核准）",
+  "batch": "V1.1-B0",
+  "copy_id": "vol1_1923_umich",
+  "rounds_path": "_sources/ocr/vol1_1923_umich/rounds",
+  "policy": "仅按本清单列出的文件路径＋SHA-256＋错误码放行；文件任何字节变化即 E_ROUNDS_ACCEPTANCE_HASH；其余文件／错误码照常判红。",
+  "files": [
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r04/scan_0047.json",
+      "sha256": "888402511fe9f2efe08911fecca5205bf6855b67c7c2a3eb7f46f074842c3a76",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r04/scan_0048.json",
+      "sha256": "8359c447c39516b7021725c740565aa2ceff376189fc874518b87ad1205f2609",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r04/scan_0049.json",
+      "sha256": "965196afc4072c1fb17df74495622590c042923cd05b2a8bfe292009f90d6dc4",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r04/scan_0050.json",
+      "sha256": "e5ce78d7c991c140dd44dee63802ddc9b975134b8bc68613fba8e0a3ab0962c8",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r04/scan_0051.json",
+      "sha256": "4cba3628179ad6232a5dcc81ef10231ecbe4f562fc320518fefe2d7c4acc3178",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r04/scan_0052.json",
+      "sha256": "a5d5654aec09a1f1c7f7a64b3f419da4f185c94c820f439c8a6071080342ad1d",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r04/scan_0053.json",
+      "sha256": "197ccfd2ac53aa7abf3954f41e29cf064f8c0401862a34dc160f4d0ba7b6b5fd",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r04/scan_0054.json",
+      "sha256": "0f4831a1fcfc6a603ee85f7522cf2c203722e329ed3a2b252df040a93ae30191",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r04/scan_0055.json",
+      "sha256": "f7f3f23816bc9e40d604f4b70c2d06eaafc853e94ac3d33ee14d4db2778d203f",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r04/scan_0056.json",
+      "sha256": "aefdddf80419aa759aa1e9655577593bd246feda472d6d6de410dc544db6bfba",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        },
+        {
+          "code": "E_ROUNDS_FN_SPLIT",
+          "reason": "r04 整块漏印本脚注 ²（Budge, pp. xi, 170-1），并把印本 ³–⁶ 顺移读作 ²–⁵、末条保留印字 ⁷；layout.footnotes 列 7 条而脚注块仅 6 条。第三读已补足该注并以 en/ 定稿体现，原件保留为误读实证；证据 results/2026-12-29-b0-third-read-adjudication.md、results/2027-01-01-approved-rulings-verification.md §3.2。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r04/scan_0057.json",
+      "sha256": "82ddc4556d3dbcab571ee30c5ce2933dc6fe9b934a1d92530465526150d1ce6c",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r05/scan_0047.json",
+      "sha256": "dc9091a5922a307ed1ee68a8f95a9e287af6d78439d146821d306fc1546f8144",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r05/scan_0048.json",
+      "sha256": "dc7e4d5e5fa73af2821178e7d57dd6a1e19c091ae927e6c1f94a55d208eeb8ad",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r05/scan_0049.json",
+      "sha256": "64d367f9f61816d3b4447d98fd022a08c1f236d5ce99303ff8c8331ee8367248",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r05/scan_0050.json",
+      "sha256": "095775a3e910b81f77c23c1d4f04f03b527de310196b3817a752f410ead593df",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r05/scan_0051.json",
+      "sha256": "8323c408b7a3f05ca6c472a18af168c4684519df11503325b9dcc6867fc7a27b",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r05/scan_0052.json",
+      "sha256": "843a8159f3864324aff66e5a0ee213e23da0ca0fa5bae285f3fe8b9561eaf1af",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r05/scan_0053.json",
+      "sha256": "e1522984ef873266e9e01524c73d94bfe6b02828719ee26a59bc2b8692a19009",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r05/scan_0054.json",
+      "sha256": "d7ef76173279d9c617ae16a63a85a9e1a9c4d39b8e95b090458792e4982f0619",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r05/scan_0055.json",
+      "sha256": "d89c40e612695fe83ea31788e425aa43675f4bb08f732a8a5e2e2d398dd71124",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r05/scan_0056.json",
+      "sha256": "ff5eae4e6c632d57ba3da4de8f34f8451a6ab0375be851dd668a3d69498b9e0a",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r05/scan_0057.json",
+      "sha256": "764d4e23c75cd7f4506d4248be37b8a90d6070d84facd5152a8036c7533dbfec",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r06/scan_0047.json",
+      "sha256": "ff3a280c7a099a28168190f6c4fbbb3b9bfb9c8f0485a6dd9db9012a9c448aac",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r06/scan_0048.json",
+      "sha256": "89275bc7f0446c444c2fc18f129348dc00d378954a2d4a623c1b671acedf88d7",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r06/scan_0049.json",
+      "sha256": "97ea35eb15a16de8ff75e61df5a0a6abe01f44c4d78c4dc361c0378097cb34fa",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r06/scan_0050.json",
+      "sha256": "2ebb3444cbda730816d079c16aa234f35cb73b9e92baee20595ce7d25337f201",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r06/scan_0051.json",
+      "sha256": "9b122aa098bfbdbc8caf31040dbdedaeb82b35817e3501fd3ee39859842cced1",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r06/scan_0052.json",
+      "sha256": "48e1b5ee941b08ecb5827954cfb029be55d40585bbb959ad60156f64f246c470",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r06/scan_0053.json",
+      "sha256": "29b5b4070ffe738d4c097a75b8cf801be70b2d8fcebfcba5834a42e714964fa2",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r06/scan_0054.json",
+      "sha256": "adce0eeb0eae333c829b0f7071127b0e89bc6262cff0ec168a1dd247dc6f8a8b",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r06/scan_0055.json",
+      "sha256": "0b02354a02902e1544d82b405bf9c9e9eb7489aea2c20ec782751b488904565e",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r06/scan_0056.json",
+      "sha256": "f7573cf4603c3b1ff9c72c654db6ff90483e90360108167515fce902135c4cd8",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    },
+    {
+      "path": "_sources/ocr/vol1_1923_umich/rounds/r06/scan_0057.json",
+      "sha256": "e80b6afbf213bad9ca761f99caf0e71abf9dae3f7e85bd0c3c59bca52be1c158",
+      "accepted_findings": [
+        {
+          "code": "E_ROUNDS_META",
+          "reason": "2026-12-29 生成的 088 前历史批次：仅含 session_id／model／image_sha256，缺 created_at／output_sha256 属当时契约缺口；原件按记录不可变原则不改写。2027-01-01 用户核准 B0 第三读与 7 条勘误裁定，本验收记录仅用于 E0 归并放行；新读仍须经 rounds write 以真实元数据写入新 round 槽位。"
+        }
+      ]
+    }
+  ]
+}

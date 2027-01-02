@@ -225,6 +225,7 @@
 | [0189](0189-rounds-markdown逐轮导出与md-draft落地.md) | `rounds markdown` 逐轮 Markdown 导出与 V1.2 21 份草稿落地（D-25）：新增 `thorndike rounds markdown`（`--out`／`--batch`／`--check`，落点 `<out>/<copy>/r<RR>/<scan>.md`，幂等、漂移 `E_ROUNDS_MD_DRIFT`）；V1.1 既有 33 份逐字节一致（`--check` 33/33）、生成 V1.2 21 份入 `md-draft` 且 en 剖面 lint 54 文件 0 issue；关闭 088 T-4 `md_rounds.py` 职能缺口；T-4 保留期不豁免 | accepted（2027-01-02） |
 | [0190](0190-执行日志按年无损分卷以守doc-size门禁.md) | 执行日志按年无损分卷以守 `doc-size` 门禁：`execution-log.md` 追加 D-25 条后 104,483 B 超 100 KB 上限；按首个 2027 节标题切分，2026 条目（前 90,012 B 去 1 字节分隔空行＝90,011 B）移入 `execution-log-2026.md`（SHA-256 在案），当前卷新头记前后哈希＋2027 余部 14,471 B；不放宽门禁豁免、不改历史条目；`check repo`／`check all` 复绿 | accepted（2027-01-02） |
 | [0191](0191-check-md-draft投影一致性门禁并入repo-all.md) | `check md-draft` 投影一致性门禁并入 `repo`／`all`：新增只读检查，扫描 `_sources/ocr/*/rounds/`，仅对已建 `md-draft/en/_rounds/<copy>/` 的两副本（54 记录）逐份比对（缺失 `E_MD_DRAFT_MISSING`、漂移 `E_MD_DRAFT_DRIFT`）；无 `batch` 记录取草稿标签回填；试验副本／干净克隆显式警告跳过；`check repo` 11→12 项、`check all` 12→13 项；rounds 单测 31→33 | accepted（2027-01-02） |
+| [0192](0192-历史批次验收记录与rounds-check显式放行.md) | 历史批次验收记录与 `rounds check` 显式放行（V1.1-B0 33 件）：新增 `--acceptance <JSON>`（默认不放宽；schema v1，路径＋SHA-256＋错误码绑定；只降级 `E_ROUNDS_META`／`E_ROUNDS_FN_SPLIT`／`E_ROUNDS_CONTINUATION` 为 `W_*_ACCEPTED`）；清单 `baseline/transcription/vol1/rounds-acceptance.json` 覆盖 33 件（r04/scan_0056 另记脚注切分缺陷与第三读依据）；默认仍 34 errors，带清单 0 errors／34 降级；E0 验收命令落定 | accepted（2027-01-02） |
 
 ## 编号分界与上游 ADR 处置（ADR-0131，2026-12-19）
 

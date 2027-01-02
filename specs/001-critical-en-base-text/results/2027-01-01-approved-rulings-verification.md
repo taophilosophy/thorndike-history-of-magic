@@ -55,7 +55,7 @@
 * **T-2 对 V1.1 旧批的追溯判红**：2027-01-01 对 `_sources/ocr/vol1_1923_umich/rounds` 实跑 `thorndike rounds check` 返回 **exit 1、`ok=false`**（`files=33`、`valid=33`、`statuses.ok=33`，`warnings` 33 条 `W_ROUNDS_PAGE_SIZE`）：
   * 33 件全报 `E_ROUNDS_META`：因 2026-12-29 生成的这批历史轮次各含 3 个 R-17 字段（`session_id`、`model`、`image_sha256`），触发 088 T-2（2026-12-31 落地）“凡含任一 R-17 字段即强制全套 `created_at`＋`output_sha256` 并验哈希”规则。这批文件并非 088 之后按 T-1 `rounds write` 写入，按“原始轮次不可改写”铁律**不得用脚本补写元数据**。
   * 另 1 条 `E_ROUNDS_FN_SPLIT` 即上述 r04 `scan_0056` 自带块数矛盾（12-29 原样留存至今，mtime 2026-12-29，非本次修改）。
-* **影响与建议**：该红门不在 `check all`／`check repo` 内，故仓库聚合门禁不受影响；但它意味着 **V1.1 `vol1_1923_umich/rounds/` 33 件在当前工具判据下不能直接以“`rounds check` 全绿”放行入 E**。后续在 E0／V1.1 批次归并前须由用户或主会话在合规框架下裁定处置路径（二选一或组合：① 保留这 33 件为 12-29 用户已批历史批次的原始留痕，按已批第三读＋本次核准结论另建合规新轮次／正本台账；② 正式立项明确“088 前部分元数据批次”的迁移路径，但迁移只能用 Rust 工具重新生成带自算哈希的新批次记录而非篡改原件）。本批不擅自改写原件、不擅自放宽 T-2 门。
+* **影响与建议**：该红门不在 `check all`／`check repo` 内，故仓库聚合门禁不受影响；但它意味着 **V1.1 `vol1_1923_umich/rounds/` 33 件在当前工具判据下不能直接以“`rounds check` 全绿”放行入 E**。后续在 E0／V1.1 批次归并前须由用户或主会话在合规框架下裁定处置路径（二选一或组合：① 保留这 33 件为 12-29 用户已批历史批次的原始留痕，按已批第三读＋本次核准结论另建合规新轮次／正本台账；② 正式立项明确“088 前部分元数据批次”的迁移路径，但迁移只能用 Rust 工具重新生成带自算哈希的新批次记录而非篡改原件）。本批不擅自改写原件、不擅自放宽 T-2 门。**2027-01-02 追记（处置落定，ADR-0192）**：主会话按“用户或主会话在合规框架下裁定处置路径”授权采用①＋显式验收——33 件原件零改写；新增 `thorndike rounds check --acceptance`，以 `baseline/transcription/vol1/rounds-acceptance.json`（33 文件路径＋SHA-256＋逐码理由）将 `E_ROUNDS_META`（33）与 r04/scan_0056 的 `E_ROUNDS_FN_SPLIT`（1）降级为 `W_*_ACCEPTED`；不带清单仍 34 errors（默认不放宽），带清单 0 errors／34 降级、exit 0；E0 前按此命令验收。新批次仍须经 `rounds write` 写入完整 R-17。
 
 ### 3.3 未入库本地文件改动前后哈希（供本地复核）
 
@@ -79,7 +79,7 @@
 ## 5 门禁实测记录
 
 | 检查命令 | 实测结果 |
-| ---- | ---- |
+| -------- | -------- |
 | `target/release/thorndike.exe --json check all` | **exit 0，`ok: true`，0 error**；告警 2 条均为非阻断：`W_TR_LEDGER_PRE_EN`（卷四 p.261 预转写台账预期告警）与 `W_TB_SYNC_UPSTREAM_AHEAD`（SEP-CN 上游术语库有新提交提示，不属本批范围，未拉取上游以免触碰 TBX／同步清单） |
 | `thorndike --json errata check`／`errata check --shards`／`errata render --check`／`errata render --merge --check` | **四路全部 exit 0**；分片 8／记录 **44**（新增 8 条）；`schema_checks: 7`；merge `matches: true` |
 | `thorndike --json check pages` | exit 0（`en_files: 347`、`markers: 17`、`translated_markers: 0`） |
