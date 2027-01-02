@@ -1,14 +1,14 @@
 {
   "schema": "thorndike-termbase-sync/1",
   "upstream_repo": "C:/Users/ykla/Documents/SEP-CN",
-  "upstream_commit": "cce1939fbf1499480d2866280850980945f57a76",
-  "synced_at": "2027-01-02T10:31:57Z",
+  "upstream_commit": "612c445bda8f75bee7f74b40a549892cb4af35e5",
+  "synced_at": "2027-01-02T13:01:32Z",
   "files": {
     "baseline/termbase/audit.jsonl": {
       "sha256": "61d90f3b35cdadea866d8dda010c4f7614227060d1c5b51366568dadb95967a0"
     },
     "baseline/termbase/persons.tbx": {
-      "sha256": "2e0d62e82ddc40c9b0e86f3d75f01ce9099407a7f281b872c575b2a3b532985f",
+      "sha256": "2603dd4db6391a42d4cbcb0f5c71ae4f1b2ec71c7521def6974b87cad82fc1cf",
       "entries": 4963
     },
     "baseline/termbase/persons.tpl.md": {
@@ -37,7 +37,7 @@
       "sha256": "b2dca81a80411bd44149f2bdf98bfda798f828623450f515ea3ef8d97f51eb01"
     },
     "zh/ren-ming-biao.md": {
-      "sha256": "9ff815f41466325e8b379ca617ba4cef59eb0bcdacc7c446b369c1f818c2d945"
+      "sha256": "9af33c6f234eac8a06fa1c84f159b04c452aafc95c5ed28c135ec940a985faf9"
     },
     "zh/shu-yu-biao.md": {
       "sha256": "a2cc87ca7fa3d733f9cda9e5e958f6b12026f5db00e8fdd7828100f3d7a0990b"
@@ -3118,7 +3118,7 @@
       "Molesworth, William": "cba18b4492d0f7e0",
       "Molina, Luis de / Luis de Molina": "100b5f4c74953d98",
       "Molière": "1a58b78b9008d8ec",
-      "Moltmann, Friederike": "65811b41a03de7c7",
+      "Moltmann, Friederike": "4c8a24cb5dd7ff3b",
       "Moltmann, Jürgen": "6549af21189d158f",
       "Molyneux, William": "7d2575dd7639d216",
       "Monique Wittig": "8d524ff11a61f6c6",
