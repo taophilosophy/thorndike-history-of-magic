@@ -62,7 +62,7 @@
 ## 2027-01-02（续）E0 试点 11 页复核（结论待批）
 
 * **授权与范围**：用户 2027-01-02“批准继续”；按 E0 任务定义复核 `en/Volume_I.../01_Introduction.md`（115 行）与 `baseline/transcription/vol1/{pages,layout}.jsonl`（各 11 行），**未改 `en/` 与台账**。
-* **方法**：结构机检（11 页锚、36 引用／36 定义、14 边注、14 `paragraph_anchor`、11 行台账，全一致）；页图直读 1923 初印 p.1–6、p.11（7 页，0.5 倍整页）＋沿用 2027-01-01 p.7–10 原生高倍裁片；对 D1 九条与 2027-01-01 八条共 23 项“新读法在位／旧误读清零”断言全部通过。
+* **方法**：结构机检（11 页锚、36 引用／36 定义、14 边注、14 `paragraph_anchor`、11 行台账，全一致）；页图直读 1923 初印 p.1–6、p.11（7 页，0.5 倍整页）＋沿用 2027-01-01 p.7–10 原生高倍裁片；对 D1 九条与 2027-01-01 八条共 17 条记录、23 项“新读法在位／旧误读清零”断言全部通过。
 * **结论**：试点 11 页无新异文、无页锚／脚注键／边注待改项；建议**保留现状**、E0 以此收口（报告 `results/e0-legacy-pilot-review.md`；待用户逐项批准后方可标完成）。
 * **复核发现并修正**：`E-0010` 原记“两印均 `1914.`”与 2027-01-01 高清裁片（1923 句点／1929 逗号）及 `E-1008` 冲突；已更正为 `printing_variant`、默认取二印 `1914, 34 pp.`、locator 收窄、notes 记更正原因，并重装配 `errata.jsonl`／`errata.md`（commit `7eaa2f7`）。
 * **门禁**：`check pages`／`check transcription`（36/36、14 边注）／`errata check --shards`／`errata render --merge --check` 均 exit 0；`check repo` exit 0；报告 0.25.0 定点 lint 0 issue；`errata.md` lint 0 issue。报告提交 `3b06006`。

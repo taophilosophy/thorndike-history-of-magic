@@ -23,10 +23,10 @@
 | 4 | `subject`｜`sounder` | 无 | Definition of magic. | C-01 `umga`→`unga` 已落地 | 通过 |
 | 5 | `doings and`｜`notions` | `fn5-1`–`fn5-4`（4／4） | Magic of primitive man: does civilization originate in magic? | 无 | 通过 |
 | 6 | `have`｜`inclined` | `fn6-1`–`fn6-6`（6／6） | Divination in early China. | 无 | 通过 |
-| 7 | `regarded by`｜`some` | `fn7-1`（1／1；无 `fn7-2`） | Magic in ancient Egypt. | C-02 `l’Institut`→`l’institut` 已落地；R-01 `Ægypten`／`Ægypter`、R-03 `29-51` 已落地 | 通过 |
-| 8 | `four`｜`thousand` | `fn8-1`–`fn8-7`（7／7） | Magic and Egyptian religion.／Mortuary magic. | C-05 `xxiii-xxiv`→`xiii-xiv` 已落地 | 通过 |
+| 7 | `regarded by`｜`some` | `fn7-1`（1／1；无 `fn7-2`） | Magic in ancient Egypt. | C-02 `l’Institut`→`l’institut` 已落地；R-04 `Ægypten`／`Ægypter`、R-07 `29-51` 已落地；R-01 确认无 `fn7-2` | 通过 |
+| 8 | `four`｜`thousand` | `fn8-1`–`fn8-7`（7／7） | Magic and Egyptian religion.／Mortuary magic. | C-05 `xxiii-xxiv`→`xiii-xiv` 已落地；R-03 确认 `Chaldean` 分写无误 | 通过 |
 | 9 | `the Pyramid`｜`Texts` | `fn9-1`–`fn9-5`（5／5） | Magic in daily life. | C-08 取二印 `369-70` 在位；R-04 `Altægyptischen` 已落地 | 通过 |
-| 10 | `course as`｜`sleep` | `fn10-1`–`fn10-7`（7／7；`fn10-7` 续 p.11） | Power of words, images, amulets.／Magic in Egyptian medicine. | C-09 分号、C-11 `Lüring` 已落地；R-02 确认 `Holmes`／`Material,`；`1914,` 按二印（E-1008）在位；R-04 `Ægypter`（Lüring 书名内）已落地 | 通过 |
+| 10 | `course as`｜`sleep` | `fn10-1`–`fn10-7`（7／7；`fn10-7` 续 p.11） | Power of words, images, amulets.／Magic in Egyptian medicine. | C-09 分号、C-11 `Lüring` 已落地；R-02 确认 `Holmes`／`Material,` 并落 `1914,`（E-1008）；R-04 `Ægypter`（Lüring 书名内）已落地 | 通过 |
 | 11 | `magic`｜`logic` | `fn10-7` 续＋`fn11-1`–`fn11-3`（3／3） | Demons and disease.／Magic and science. | C-12 `Kyphirecept` 已落地；R-04 `ægypt.`、`Palæopathology` 已落地；正文止于 `dominate all the`（与印本一致） | 通过 |
 
 ## 3 机检与计数
@@ -39,7 +39,7 @@
 | 台账 | `pages.jsonl` 11 行、`layout.jsonl` 11 行；`source_sha256` 11 条同值且与卷 I 底本登记一致 |
 | `thorndike check pages` | exit 0（`en_files 347`、`markers 17`、`translated_markers 0`） |
 | `thorndike check transcription` | exit 0（`ledger_entries 24`、`footnotes 36/36`、`margin_headings 14`；仅预期 `W_TR_LEDGER_PRE_EN`） |
-| 差异断言 | D1 九条＋2027-01-01 八条共 23 项“新读法在位／旧误读清零”断言全部通过 |
+| 差异断言 | D1 九条＋2027-01-01 八条共 17 条记录，对应 23 项“新读法在位／旧误读清零”断言全部通过 |
 
 **差异计数**：H1 报 9 条候选（8 条两印同读的转写误读＋1 条两印异文 E-0008），D1 全部裁定并已落地；2027-01-01 追加 8 条连合字母与标点勘误（E-1002–E-1008），亦已落地。复核未发现新的正文异文，未发现页锚、脚注键或边注层面的待改项。
 
