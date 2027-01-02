@@ -97,4 +97,5 @@ V1.2 批 A 已按 `spec.md` §7-4 作废重做（2026-12-30，`results/2026-12-3
 
 * **T-4 保留期不豁免**：16 个隔离脚本继续留于 `state/_quarantine/088-t4-2027-01-01/`（`.py.quarantined`），不即时物理删除；`md_rounds.py` 职能缺口由 `rounds markdown` 关闭。
 * **新增 `thorndike rounds markdown`**（ADR-0189）：`--out` 落点 `<out>/<copy_id>/r<RR>/<scan:%04d>.md`、`--batch` 标签、`--check` 只读比对；同字节幂等不重写，缺失或漂移报 `E_ROUNDS_MD_DRIFT`；新增 2 项单测（`rounds` 单测 29→31）。实测：V1.1 33 份 `--check` 33/33 一致；V1.2 21 份生成入 `baseline/transcription/vol1/md-draft/en/_rounds/vol1_1929_dli/r01–r03/`，`--check` 21/21 一致、复跑 `written:0`；en 剖面 markdownlint 54 文件 0 issue；`rounds/` 与 `raw/` 42 件哈希未变。
+* **`check md-draft` 并入聚合门禁（ADR-0191）**：新增只读检查，严格核对已建投影的 2 副本／54 记录（缺失 `E_MD_DRAFT_MISSING`、漂移 `E_MD_DRAFT_DRIFT`），试验副本与缺源显式警告跳过；`check repo` 11→12 项、`check all` 12→13 项。
 * **V1.2 七页裁定批准**：用户按 R-17 批准选项 A，见 ADR-0188 与独立裁定清单 `results/001-lane-V1.2/2027-01-02-batch-a-user-adjudication.{json,md}`；`rounds/` 冻结不改。

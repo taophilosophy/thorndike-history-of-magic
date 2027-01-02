@@ -913,6 +913,140 @@ fn markdown_cmd(
     Ok(outcome)
 }
 
+/// 从草稿 HTML 注释提取 `batch` 标签（`<!-- copy X | batch Y | status … -->`）。
+///
+/// 仅用于 `check md-draft`：现行 V1.2 记录无 `batch` 字段，草稿的批次标签由生成时命令行给出；
+/// 核对时以既有草稿标签回填，避免「记录无 batch → 草稿无 batch」的误判。记录自带 `batch` 时
+/// 一律以记录为准，不读草稿。
+fn md_batch_from_comment(text: &[u8]) -> Option<String> {
+    let s = std::str::from_utf8(text).ok()?;
+    let line = s.lines().find(|l| l.starts_with("<!-- copy "))?;
+    let body = line.strip_prefix("<!-- ")?.strip_suffix(" -->")?;
+    for part in body.split(" | ") {
+        if let Some(rest) = part.strip_prefix("batch ") {
+            let batch = rest.trim();
+            if !batch.is_empty() {
+                return Some(batch.to_string());
+            }
+        }
+    }
+    None
+}
+
+/// `check md-draft`：核对已建逐轮 Markdown 投影与轮次记录一致（ADR-0191）。
+///
+/// 仅对存在 `baseline/transcription/vol<N>/md-draft/en/_rounds/<copy>/` 的副本做严格核对：
+/// 每个轮次记录须有对应草稿，且草稿与记录投影逐字节一致（记录自带 `batch` 时以记录为准；
+/// 无 `batch` 时取既有草稿注释中的标签回填）。有轮次但未建投影目录的副本记
+/// `W_MD_DRAFT_ABSENT`（不阻断，覆盖试验性副本）；`_sources/` 缺失（干净克隆／CI）时记
+/// `W_MD_DRAFT_NO_SOURCES` 并以 0 文件通过。
+pub fn check_md_draft(root: &Path) -> Result<Outcome, AppError> {
+    let copies = crate::lane_guard::registered_copies(root)?;
+    let ocr_root = root.join("_sources/ocr");
+    let mut copy_dirs: Vec<PathBuf> = Vec::new();
+    if let Ok(entries) = fs::read_dir(&ocr_root) {
+        for entry in entries.flatten() {
+            let dir = entry.path();
+            if dir.is_dir() && dir.join("rounds").is_dir() {
+                copy_dirs.push(dir);
+            }
+        }
+    }
+    copy_dirs.sort();
+    let mut outcome = Outcome::new(json!({}));
+    if copy_dirs.is_empty() {
+        outcome.warn(
+            "W_MD_DRAFT_NO_SOURCES",
+            format!(
+                "{} 无轮次目录（干净克隆或未拉取底本），跳过投影核对",
+                rel(root, &ocr_root)
+            ),
+        );
+        outcome.data = json!({
+            "copies_checked": 0,
+            "copies_skipped": 0,
+            "records": 0,
+            "matched": 0,
+            "missing": 0,
+            "drift": 0,
+        });
+        return Ok(outcome);
+    }
+    let mut copies_checked = 0usize;
+    let mut copies_skipped = 0usize;
+    let mut records = 0usize;
+    let mut matched = 0usize;
+    let mut missing = 0usize;
+    let mut drift = 0usize;
+    for copy_dir in &copy_dirs {
+        let copy = copy_dir.file_name().and_then(|s| s.to_str()).unwrap_or("");
+        let Some(&volume) = copies.get(copy) else {
+            copies_skipped += 1;
+            outcome.warn(
+                "W_MD_DRAFT_UNREGISTERED",
+                format!("{copy}: 不在 58 本登记内，跳过投影核对"),
+            );
+            continue;
+        };
+        let draft_root = root
+            .join(format!("baseline/transcription/vol{volume}/md-draft/en/_rounds"))
+            .join(copy);
+        if !draft_root.is_dir() {
+            copies_skipped += 1;
+            outcome.warn(
+                "W_MD_DRAFT_ABSENT",
+                format!("{copy}: 有轮次但未建投影目录（{}），跳过", rel(root, &draft_root)),
+            );
+            continue;
+        }
+        copies_checked += 1;
+        let rounds_dir = copy_dir.join("rounds");
+        let files = collect_json(std::slice::from_ref(&rounds_dir), root)?;
+        for path in &files {
+            records += 1;
+            let src = rel(root, path);
+            let text = read_text(path, &src)?;
+            let value: Value =
+                serde_json::from_str(&text).map_err(|e| AppError::Data(format!("{src} 非法 JSON: {e}")))?;
+            let round = value.get("round").and_then(Value::as_u64).unwrap_or(0);
+            let scan = value.get("scan_page").and_then(Value::as_u64).unwrap_or(0);
+            if round == 0 || scan == 0 {
+                return Err(AppError::Data(format!("E_MD_DRAFT_FIELD: {src} 缺 round／scan_page")));
+            }
+            let dest = draft_root.join(format!("r{round:02}")).join(format!("{scan:04}.md"));
+            let dest_rel = rel(root, &dest);
+            let existing = fs::read(&dest).ok();
+            let inferred = existing.as_deref().and_then(md_batch_from_comment);
+            let has_batch = value
+                .get("batch")
+                .and_then(Value::as_str)
+                .is_some_and(|b| !b.is_empty());
+            let batch = if has_batch { None } else { inferred.as_deref() };
+            let expected = render_round_markdown(&value, batch, &src)?;
+            match existing {
+                None => {
+                    missing += 1;
+                    outcome.err("E_MD_DRAFT_MISSING", format!("{dest_rel}: 缺对应 Markdown 草稿"));
+                }
+                Some(bytes) if bytes != expected.as_bytes() => {
+                    drift += 1;
+                    outcome.err("E_MD_DRAFT_DRIFT", format!("{dest_rel}: 与逐轮记录投影不一致"));
+                }
+                Some(_) => matched += 1,
+            }
+        }
+    }
+    outcome.data = json!({
+        "copies_checked": copies_checked,
+        "copies_skipped": copies_skipped,
+        "records": records,
+        "matched": matched,
+        "missing": missing,
+        "drift": drift,
+    });
+    Ok(outcome)
+}
+
 /// 分隔符级差异（字素与空白不敏感以外的原始字符比较）。
 #[derive(Debug, Default, PartialEq, Eq)]
 struct TextDiff {
@@ -2548,6 +2682,94 @@ mod tests {
             drift.errors
         );
         assert_eq!(fs::read_to_string(&dest).unwrap(), "tampered\n");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    fn md_check_root(tag: &str) -> PathBuf {
+        let root = std::env::temp_dir().join(format!("thorndike-rounds-mdcheck-{tag}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("baseline")).unwrap();
+        fs::write(
+            root.join("baseline/sources.json"),
+            r#"{"volumes":[{"volume":6,"witness":{"file":"_sources/vol6_arlima.pdf"}}]}"#,
+        )
+        .unwrap();
+        fs::write(root.join("baseline/alt-sources.json"), r#"{"copies":[]}"#).unwrap();
+        root
+    }
+
+    #[test]
+    fn check_md_draft_requires_matching_projection_and_reports_drift() {
+        let root = md_check_root("ok");
+        fs::create_dir_all(root.join("_sources/ocr/vol6_arlima/rounds/r01")).unwrap();
+        let mut value: Value = serde_json::from_str(SAMPLE).unwrap();
+        value["model"] = json!("m1");
+        fs::write(
+            root.join("_sources/ocr/vol6_arlima/rounds/r01/scan_0027.json"),
+            value.to_string(),
+        )
+        .unwrap();
+
+        let write = run(
+            &RoundsWhat::Markdown {
+                paths: vec![PathBuf::from("_sources/ocr/vol6_arlima/rounds")],
+                out: PathBuf::from("baseline/transcription/vol6/md-draft/en/_rounds"),
+                batch: Some("V6-T".to_string()),
+                check: false,
+            },
+            &root,
+        )
+        .unwrap();
+        assert!(write.is_ok(), "{:?}", write.errors);
+        let dest = root.join("baseline/transcription/vol6/md-draft/en/_rounds/vol6_arlima/r01/0027.md");
+        assert!(dest.exists());
+
+        let ok = check_md_draft(&root).unwrap();
+        assert!(ok.is_ok(), "{:?}", ok.errors);
+        assert_eq!(ok.data["copies_checked"], 1);
+        assert_eq!(ok.data["records"], 1);
+        assert_eq!(ok.data["matched"], 1);
+
+        fs::write(&dest, "tampered\n").unwrap();
+        let drift = check_md_draft(&root).unwrap();
+        assert!(!drift.is_ok());
+        assert!(
+            drift.errors.iter().any(|e| e.code == "E_MD_DRAFT_DRIFT"),
+            "{:?}",
+            drift.errors
+        );
+
+        fs::remove_file(&dest).unwrap();
+        let missing = check_md_draft(&root).unwrap();
+        assert!(
+            missing.errors.iter().any(|e| e.code == "E_MD_DRAFT_MISSING"),
+            "{:?}",
+            missing.errors
+        );
+
+        // 整目录缺失 → 警告跳过，不阻断
+        let _ = fs::remove_dir_all(root.join("baseline/transcription/vol6/md-draft"));
+        let absent = check_md_draft(&root).unwrap();
+        assert!(absent.is_ok());
+        assert!(
+            absent.warnings.iter().any(|w| w.code == "W_MD_DRAFT_ABSENT"),
+            "{:?}",
+            absent.warnings
+        );
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn check_md_draft_without_sources_passes_with_warning() {
+        let root = md_check_root("empty");
+        let out = check_md_draft(&root).unwrap();
+        assert!(out.is_ok());
+        assert_eq!(out.data["records"], 0);
+        assert!(
+            out.warnings.iter().any(|w| w.code == "W_MD_DRAFT_NO_SOURCES"),
+            "{:?}",
+            out.warnings
+        );
         let _ = fs::remove_dir_all(&root);
     }
 }

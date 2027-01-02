@@ -33,5 +33,5 @@
 ## 后果
 
 * **正面**：逐轮 Markdown 投影回到 Rust 工具链（无新增 Python）；V1.2 重做批 21 份逐轮草稿补齐入 `md-draft`，落实 ADR-0153；V1.1 33 份逐字节兼容证明迁移无损；088 T-4 的 `md_rounds.py` 职能缺口关闭。
-* **代价**：`rounds markdown --check` 尚未接入 `check all`／CI（本批只提供命令与实测，接入留待后续门禁批次）；V1.2 草稿的批次标签 `V1.2-A` 由命令行显式给出（记录内无 `batch` 字段）。
+* **代价**：`rounds markdown --check` 本批未接入聚合门禁（同日已由 ADR-0191 的 `check md-draft` 并入 `check repo`／`check all` 补齐）；V1.2 草稿的批次标签 `V1.2-A` 由命令行显式给出（记录内无 `batch` 字段）。
 * **验证**：`rounds` 模块单测 31 项通过（新增 2 项）；`clippy -D warnings -D unsafe_code`、`fmt --check`；真实 CLI 端到端（V1.1 check 33／V1.2 生成 21／复跑幂等／`--check` 21）；en 剖面 markdownlint 54 文件 0 issue；`check all` 12 项 0 error。

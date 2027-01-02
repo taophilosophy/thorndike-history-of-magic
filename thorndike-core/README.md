@@ -46,10 +46,11 @@ thorndike [--json] [--root <DIR>] check <WHAT>
 | `junk` | 根目录白名单（ADR-0023）＋ Git 索引卫生（无控制字符/反斜杠路径、禁 `.py`/`.pdf`、单文件 ≤10 MiB，存在 `.git` 时生效） |
 | `pages` | 核对 `en/` 页锚点与 `zh/` 页码脚注；`zh/` 骨架态不产生待译告警 |
 | `transcription` | 页级/版式台账、页锚点顺序、脚注配对、页边段落小标题与分栏/续接一致性 |
+| `md-draft` | 核对已建逐轮 Markdown 投影与轮次记录一致（ADR-0191）：仅严格核对有 `md-draft/en/_rounds/<copy>/` 的副本；缺草稿 `E_MD_DRAFT_MISSING`、内容漂移 `E_MD_DRAFT_DRIFT`；无 `batch` 记录取草稿注释标签回填；试验副本／缺源显式警告跳过 |
 | `toolchain` | 工具链铁律（ADR-0156）：活体宿主属 LLVM 原生宿主集；`.cargo/config.toml`／`rust-toolchain.toml`／`deny.toml`／`.github/workflows/*.yml` 无 MSVC／GNU 目标与工具、action 钉 SHA、默认 shell 为 pwsh；违例码 `E_TOOLCHAIN_*`／`E_ACTION_UNPINNED` |
 | `summary-build` | 比对三语 `SUMMARY.md` 与 `baseline/toc.json` 生成结果（禁手改）；并复算 `structure.paths_count`／`section_files_count`（ADR-0167／0168；违例码 `E_SUMMARY_BUILD_DRIFT`／`E_TOC_STRUCTURE_MISSING`／`E_TOC_PATHS_COUNT`／`E_TOC_SECTION_FILES`） |
-| `all` | 聚合全部九项（含 8 底本与 50 对校本哈希，58 本口径；需本地 `_sources/`，缺失即 `E_SOURCE_MISSING`） |
-| `repo` | 聚合除 `sources` 外的八项（CI 用，无需 PDF） |
+| `all` | 聚合全部检查项（13 项，含 8 底本与 50 对校本哈希，58 本口径；需本地 `_sources/`，缺失即 `E_SOURCE_MISSING`） |
+| `repo` | 聚合除 `sources` 外的 12 项（CI 用，无需 PDF；`md-draft` 与 `fb2` 在缺源时显式跳过并告警） |
 
 ### `thorndike summary` 子命令（ADR-0167）
 

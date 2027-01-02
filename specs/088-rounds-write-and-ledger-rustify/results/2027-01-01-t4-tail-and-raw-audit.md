@@ -165,4 +165,4 @@ $m = Get-Content specs/088-rounds-write-and-ledger-rustify/results/2027-01-01-t4
    * V1.2 生成实测：`rounds markdown _sources/ocr/vol1_1929_dli/rounds --out baseline/transcription/vol1/md-draft/en/_rounds --batch V1.2-A` → `files: 21, written: 21`；落盘 `md-draft/en/_rounds/vol1_1929_dli/r01–r03/0060–0066.md` 共 21 份；复跑 `--check` → `unchanged: 21, drift: []`；复跑写模式 → `written: 0`。
    * en 剖面 markdownlint（`en/.markdownlint-cli2.jsonc`）对 `baseline/transcription/vol1/md-draft/en/**/*.md`：**54 文件 0 issue**。
    * `rounds` 单测 29 → **31**（新增 `markdown_projects_all_block_kinds_and_is_idempotent`、`markdown_uses_record_batch_and_check_detects_drift`）。
-   * 残留：`rounds markdown --check` 尚未接入 `check all`／CI；`build_ledger.py`、`crop.py`、`render_pilot.py` 的职能缺口仍在隔离台账（不混称已迁移）。
+   * `rounds markdown --check` 已于同日由 **ADR-0191** 的 `check md-draft` 并入 `check repo`／`check all`（真实仓库 2 副本／54 记录全部匹配，0 缺 0 漂；试验副本 `vol1_1929_zl-a67d0506` 记 `W_MD_DRAFT_ABSENT` 跳过）。仍余：`build_ledger.py`、`crop.py`、`render_pilot.py` 的职能缺口在隔离台账（不混称已迁移）。

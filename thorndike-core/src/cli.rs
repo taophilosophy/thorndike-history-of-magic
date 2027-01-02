@@ -133,6 +133,8 @@ pub enum CheckWhat {
     Pages,
     /// 检查原文转写：页锚点、脚注配对、页级与版式台账
     Transcription,
+    /// 核对已建逐轮 Markdown 投影与轮次记录一致（ADR-0191）
+    MdDraft,
     /// 检查工具链铁律：LLVM 原生、淘汰 MSVC 通道、禁 GNU（ADR-0156）
     Toolchain,
     /// 核对三语 SUMMARY 与 `toc.json` 生成结果一致（禁手改，ADR-0167）
@@ -170,6 +172,7 @@ pub fn run(what: CheckWhat, root: &Path) -> Result<Outcome, AppError> {
         CheckWhat::Junk => checks::junk::check(root),
         CheckWhat::Pages => checks::pages::check(root),
         CheckWhat::Transcription => checks::transcription::check(root),
+        CheckWhat::MdDraft => crate::rounds::check_md_draft(root),
         CheckWhat::Toolchain => checks::toolchain::check(root),
         CheckWhat::SubagentPolicy => checks::subagent_policy::check(root),
         CheckWhat::TermbaseSync => crate::termbase_sync::check(root),
@@ -197,6 +200,7 @@ pub fn run(what: CheckWhat, root: &Path) -> Result<Outcome, AppError> {
                 ("junk", CheckWhat::Junk),
                 ("pages", CheckWhat::Pages),
                 ("transcription", CheckWhat::Transcription),
+                ("md-draft", CheckWhat::MdDraft),
                 ("summary-build", CheckWhat::SummaryBuild),
                 ("fb2", CheckWhat::Fb2),
                 ("toolchain", CheckWhat::Toolchain),
@@ -213,6 +217,7 @@ pub fn run(what: CheckWhat, root: &Path) -> Result<Outcome, AppError> {
                 ("junk", CheckWhat::Junk),
                 ("pages", CheckWhat::Pages),
                 ("transcription", CheckWhat::Transcription),
+                ("md-draft", CheckWhat::MdDraft),
                 ("summary-build", CheckWhat::SummaryBuild),
                 ("fb2", CheckWhat::Fb2),
                 ("toolchain", CheckWhat::Toolchain),
