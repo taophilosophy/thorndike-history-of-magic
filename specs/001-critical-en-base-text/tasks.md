@@ -41,7 +41,7 @@
 
 | 任务 | 状态 | 范围 |
 | ---- | ---- | ---- |
-| E0 既有 000 阶段试点页归并（补遗，2026-12-20） | 已批准（待执行） | 对 `en/Volume_I.../01_Introduction.md`（印刷页 1–11 试点）与 `baseline/transcription/vol1/`（各 11 行）按初版初印基准逐页核对；差异与处置（保留／补改／重做／替换）按批准执行；产物 `results/e0-legacy-pilot-review.md` |
+| E0 既有 000 阶段试点页归并（补遗，2026-12-20） | 已批准（待执行；前置 33 件判红已经 ADR-0192 验收放行，2027-01-02 起可执行复核） | 对 `en/Volume_I.../01_Introduction.md`（印刷页 1–11 试点）与 `baseline/transcription/vol1/`（各 11 行）按初版初印基准逐页核对；差异与处置（保留／补改／重做／替换）按批准执行；产物 `results/e0-legacy-pilot-review.md`；判红处置见 ADR-0192 与 `results/2027-01-01-approved-rulings-verification.md` §3.2 |
 | E1–E8 | 已批准（待执行） | 卷 I–VIII `en/` 正本与台账装配；页锚注释 `<!-- p.N -->`／`p.xii`／`scan.N` 按初版初印印刷页放置（表格内页锚随单元格词界）；Markdown 表、图版 `../assets/<volume>/<file>` 链接与 manifest、公式 `text` 定宽块按 `content-forms.md` §8 装配 |
 | E9 门禁 | 已批准（待执行） | markdownlint 只读全绿、`thorndike check repo` 与 `thorndike content check` 相关门禁全绿；页锚、台账、表格单元格、资产 manifest 与符号码位守恒 |
 
