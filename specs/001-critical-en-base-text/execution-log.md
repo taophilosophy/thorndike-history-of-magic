@@ -40,3 +40,11 @@
 * **ADR-0189（`rounds markdown`，commit `c2bc9f7`）**：`thorndike rounds markdown`（`--out`／`--batch`／`--check`；落点 `<out>/<copy_id>/r<RR>/<scan:%04d>.md`；同字节幂等、漂移 `E_ROUNDS_MD_DRIFT`；2 项新单测，rounds 单测 29→31）；V1.1 33 份 `--check` 逐字节一致；生成 V1.2 21 份入 `md-draft`；en 剖面 lint 54 文件 0 issue；T-4 保留期不豁免（隔离维持）。
 * **门禁真跑**：`fmt --check`、`clippy -D warnings -D unsafe_code` 通过；`cargo test --locked --workspace` 0 failed（2058 passed 汇总）；`cargo llvm-cov ... --fail-under-lines 90` exit 0（行覆盖 **91.13%**，LH 21,986／LF 24,126）；`check all` exit 0（0 error，告警 `W_TR_LEDGER_PRE_EN`／`W_TB_SYNC_UPSTREAM_AHEAD`）；`check repo`／`sep check layout`／`sep clean --check --strict` 均 exit 0；`rounds check` 21/21；新增／改动文档 0.25.0 定点 lint 0 issue（既有存量例外见 088 报告）。
 * **证据**：ADR-0187／0188／0189、`results/001-lane-V1.2/2027-01-02-batch-a-user-adjudication.*`、`specs/088/.../results/2027-01-01-t4-tail-and-raw-audit.md` §5。
+
+## 2027-01-02（续）`check md-draft` 门禁落地（ADR-0191）
+
+* **新增判据**：`thorndike check md-draft`（纯只读）扫描 `_sources/ocr/*/rounds/`，copy→卷号由 58 本登记推导；仅对已建 `baseline/transcription/vol<N>/md-draft/en/_rounds/<copy>/` 的副本逐份核对，缺草稿 `E_MD_DRAFT_MISSING`、内容漂移 `E_MD_DRAFT_DRIFT`；记录无 `batch`（V1.2 批）时取既有草稿注释标签回填，避免误判。
+* **跳过路径**：有轮次但未建投影目录 → `W_MD_DRAFT_ABSENT`（试验副本 `vol1_1929_zl-a67d0506`）；不在登记 → `W_MD_DRAFT_UNREGISTERED`；`_sources` 缺失（干净克隆／CI）→ `W_MD_DRAFT_NO_SOURCES` 且 0 文件通过。
+* **聚合并入**：`check repo` 11→12 项、`check all` 12→13 项（`md-draft` 在 `transcription` 之后）；实测真实仓库 `copies_checked: 2`、`records: 54`、`matched: 54`、`missing: 0`、`drift: 0`，唯一警告为试验副本未建投影。
+* **测试**：`rounds` 单测 31→33（`check_md_draft_requires_matching_projection_and_reports_drift`、`check_md_draft_without_sources_passes_with_warning`）。
+* **门禁真跑**：`fmt --check`、`clippy -D warnings -D unsafe_code` 通过；`cargo test --locked --workspace` 0 failed（2060 passed 汇总）；`cargo llvm-cov … --fail-under-lines 90` exit 0（行覆盖 **91.18%**，LH 22,166／LF 24,311）；`check repo`／`check all` exit 0（`check all` 13 项 0 error；告警 `W_TR_LEDGER_PRE_EN`／`W_MD_DRAFT_ABSENT`／`W_TB_SYNC_UPSTREAM_AHEAD`）。commit `d3f5a2a`。
