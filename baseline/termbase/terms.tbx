@@ -2,7 +2,7 @@
 <tbx xmlns="urn:iso:std:iso:30042:ed-2" style="dct" type="TBX-Core" xml:lang="en">
   <tbxHeader>
     <fileDesc><sourceDesc><p>SEP-CN 术语表（baseline/termbase/terms.tbx）</p></sourceDesc></fileDesc>
-    <encodingDesc><p>entries=11339; keys_unique=11339; owner_missing=0; basis_missing=0; und_lang=39</p></encodingDesc>
+    <encodingDesc><p>entries=11340; keys_unique=11340; owner_missing=0; basis_missing=0; und_lang=40</p></encodingDesc>
     <descrip type="profile">sep-cn/term</descrip>
     <descrip type="profileVersion">1</descrip>
     <descrip type="sortProfile">v1</descrip>
@@ -5713,7 +5713,7 @@
       </conceptEntry>
       <conceptEntry id="t-34eb4690bb35d205">
         <descrip type="key">Animalism</descrip>
-        <descrip type="source">学界惯例；身心问题通行（人即动物学说）；凭证 2026-11-25</descrip>
+        <descrip type="source">学界惯例；身心问题通行（人即动物学说）；凭证 2026-11-25；2027-01-01 095 复评：学界论文通行“动物主义”（《自然辩证法研究》《浙江理工大学学报》），主形改“动物主义（亦作‘动物论’）”（用户批准）</descrip>
         <descrip type="status">current</descrip>
         <descrip type="date">2026-11-25</descrip>
         <descrip type="owner">术语员</descrip>
@@ -5721,7 +5721,7 @@
         <descrip type="section">A</descrip>
         <descrip type="order">469</descrip>
         <descrip type="firstOccurrence">语料回收（ism 扫描 2026-11-25）</descrip>
-        <langSec xml:lang="zh-Hans"><termSec><term>动物论（心灵哲学）</term></termSec></langSec>
+        <langSec xml:lang="zh-Hans"><termSec><term>动物主义（亦作“动物论”；心灵哲学）</term></termSec></langSec>
       </conceptEntry>
       <conceptEntry id="t-de1339712445e803">
         <descrip type="key">animism</descrip>
@@ -16823,7 +16823,7 @@
       </conceptEntry>
       <conceptEntry id="t-789d18fee482bb97">
         <descrip type="key">Church-Turing thesis</descrip>
-        <descrip type="source">SUMMARY 定名沿用（日志 2024-05-20 同名）；2026-11-15 日志增补</descrip>
+        <descrip type="source">SUMMARY 定名沿用（日志 2024-05-20 同名）；2026-11-15 日志增补；2027-01-02 095 复评（用户裁定）：与人名表“阿隆佐·丘奇”、SUMMARY 472／2671 行“丘奇”统一，主形由“邱奇-图灵论题”改“丘奇-图灵论题”</descrip>
         <descrip type="status">current</descrip>
         <descrip type="date">2026-11-15</descrip>
         <descrip type="owner">术语员</descrip>
@@ -16831,7 +16831,7 @@
         <descrip type="section">C</descrip>
         <descrip type="order">1195</descrip>
         <descrip type="firstOccurrence">SUMMARY 题名（c/church-turing）</descrip>
-        <langSec xml:lang="zh-Hans"><termSec><term>邱奇-图灵论题</term></termSec></langSec>
+        <langSec xml:lang="zh-Hans"><termSec><term>丘奇-图灵论题</term></termSec></langSec>
       </conceptEntry>
       <conceptEntry id="t-f65dc838cf6117af">
         <descrip type="key">chymistry</descrip>
@@ -35513,7 +35513,7 @@
         <descrip type="section">D</descrip>
         <descrip type="order">2325</descrip>
         <descrip type="firstOccurrence">语料回收（specs/050 候选池）</descrip>
-        <langSec xml:lang="zh-Hans"><termSec><term>大弃赌论证（亦作“大弃赌论证（亦作“荷兰赌（论证）”“荷兰赌论证”）”）</term></termSec></langSec>
+        <langSec xml:lang="zh-Hans"><termSec><term>大弃赌论证（亦作“荷兰赌（论证）”“荷兰赌论证”）</term></termSec></langSec>
       </conceptEntry>
       <conceptEntry id="t-1a98a72801c2553c">
         <descrip type="key">dveṣa</descrip>
@@ -38644,7 +38644,7 @@
       </conceptEntry>
       <conceptEntry id="t-dac41c112159085f">
         <descrip type="key">empirical approaches</descrip>
-        <descrip type="source">学界惯例（词汇表并网迁移）；词汇表并网（ADR-0036）；审定库无相关命中（termonline-all 凭证 2026-11-13；2026-11-26 界面精确匹配复核：0 条）</descrip>
+        <descrip type="source">学界惯例（词汇表并网迁移）；词汇表并网（ADR-0036）；审定库无相关命中（termonline-all 凭证 2026-11-13；2026-11-26 界面精确匹配复核：0 条）；2027-01-02 095 复评：对应 SEP 题名 Empirical Approaches to …，学界译作“经验进路”（1083／1097 题名已用），主形改“经验进路”（用户批准）</descrip>
         <descrip type="status">current</descrip>
         <descrip type="date">2026-11-26</descrip>
         <descrip type="owner">术语员</descrip>
@@ -38652,7 +38652,7 @@
         <descrip type="section">E</descrip>
         <descrip type="order">2438</descrip>
         <descrip type="firstOccurrence">语料回收（词汇表并网）</descrip>
-        <langSec xml:lang="zh-Hans"><termSec><term>经验主义研究</term></termSec></langSec>
+        <langSec xml:lang="zh-Hans"><termSec><term>经验进路</term></termSec></langSec>
       </conceptEntry>
       <conceptEntry id="t-6845b57de139c36f">
         <descrip type="key">empirical consciousness</descrip>
@@ -67858,7 +67858,7 @@
       </conceptEntry>
       <conceptEntry id="t-bf7a2511149f9915">
         <descrip type="key">Kochen-Specker theorem</descrip>
-        <descrip type="source">沿词条 k/kochen-specker 定名（H1 同形）；凭证 2026-11-12</descrip>
+        <descrip type="source">沿词条 k/kochen-specker 定名（H1 同形）；凭证 2026-11-12；2027-01-02 095 复评（用户裁定）：题名与词条 H1 均作“科亨-施佩克尔定理（KS 定理）”，括注 KS 定理属主形一部分，主形同步补括注</descrip>
         <descrip type="status">current</descrip>
         <descrip type="date">2026-11-12</descrip>
         <descrip type="owner">术语员</descrip>
@@ -67866,7 +67866,7 @@
         <descrip type="section">K</descrip>
         <descrip type="order">4332</descrip>
         <descrip type="firstOccurrence">quantum-bayesian</descrip>
-        <langSec xml:lang="zh-Hans"><termSec><term>科亨-施佩克尔定理</term></termSec></langSec>
+        <langSec xml:lang="zh-Hans"><termSec><term>科亨-施佩克尔定理（KS 定理）</term></termSec></langSec>
       </conceptEntry>
       <conceptEntry id="t-d434c65ce453c16f">
         <descrip type="key">Kodō</descrip>
@@ -88060,6 +88060,21 @@
         <descrip type="firstOccurrence">causation-medieval</descrip>
         <langSec xml:lang="en"><termSec><term>—</term></termSec></langSec>
         <langSec xml:lang="zh-Hans"><termSec><term>自然运动</term></termSec></langSec>
+      </conceptEntry>
+      <conceptEntry id="t-97c00fce719b078e">
+        <descrip type="key">Négritude</descrip>
+        <descrip type="subjectField">哲学传统.非洲与非裔哲学</descrip>
+        <descrip type="definition">20 世纪法语非洲裔作家与思想家倡导的黑人自我肯定运动及其文化价值主张</descrip>
+        <descrip type="source">学界主用“黑人精神”：聂珍钊《黑人精神（Negritude）：非洲文学的伦理》（《华中科技大学学报（社会科学版）》）；上海社科院国际问题研究所（2023-07-04）作“黑人精神”；另有“黑人性”异形（《文教资料》）；与术语表 Blackness＝黑人性 译法区分（Blackness 主译“黑人性”，本词主译“黑人精神”）；095 复评（用户批准）</descrip>
+        <descrip type="status">current</descrip>
+        <descrip type="date">2027-01-01</descrip>
+        <descrip type="owner">术语员</descrip>
+        <descrip type="view">shu-yu</descrip>
+        <descrip type="section">N</descrip>
+        <descrip type="order">11430</descrip>
+        <descrip type="firstOccurrence">negritude</descrip>
+        <langSec xml:lang="und"><termSec><term>Négritude</term></termSec></langSec>
+        <langSec xml:lang="zh-Hans"><termSec><term>黑人精神</term></termSec></langSec>
       </conceptEntry>
       <conceptEntry id="t-f9a42efce38899ca">
         <descrip type="key">obex gratiae</descrip>
